@@ -1428,6 +1428,16 @@
   });
   var total = items.length;
 
+  // 확장 대비: 칩·전체 개수를 카드 data-cat 에서 다시 세어 맞춥니다.
+  var counts = { all: total };
+  items.forEach(function (it) { counts[it.cat] = (counts[it.cat] || 0) + 1; });
+  chips.forEach(function (chip) {
+    var n = chip.querySelector('.chip__n');
+    var c = counts[chip.getAttribute('data-cat')];
+    if (n && typeof c === 'number') n.textContent = c;
+  });
+  resetBtn.textContent = '전체 보기 (' + total + '개)';
+
   function render() {
     var q = norm(input.value);
     var shown = 0;
