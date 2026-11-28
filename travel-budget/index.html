@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VT5ZN84FWQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VT5ZN84FWQ');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>해외여행 경비 계산기 2026 | 환율·트래블카드·면세 800달러</title>
+<meta name="description" content="일본·동남아·유럽·미주 여행지를 고르면 항공권·숙박·식비·교통·쇼핑을 넣어 총 여행 경비와 1인당 경비, 1일 현지 경비(원화·현지통화)를 바로 계산합니다. 트래블카드와 공항·은행 환전 수수료 절약액, 면세 한도 800달러 초과 관세, 출국 D-14 준비 체크리스트까지 한 화면에 정리합니다.">
+<meta name="keywords" content="해외여행 경비 계산기, 여행 경비 계산, 여행 예산 계산기, 환전 계산기, 환율 계산, 트래블카드 비교, 트래블월렛 트래블로그, 공항 환전 수수료, 은행 환전 우대율, 면세 한도 800달러, 면세점 관세 계산, 자진신고 감면 30%, 일본 여행 경비, 도쿄 오사카 여행 경비, 후쿠오카 2박3일 경비, 베트남 다낭 경비, 태국 방콕 경비, 대만 타이베이 경비, 유럽 여행 경비, 미주 여행 경비, 1인당 여행 경비, 1일 여행 경비, 출국 준비 체크리스트">
+<meta name="author" content="이안이 아빠의 공간">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ufssdf987-creator.github.io/travel-budget/">
+<meta name="theme-color" content="#eef2f8">
+<meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070c16" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="여행 경비">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="해외여행 경비 계산기">
+<meta property="og:title" content="해외여행 경비 계산기 2026 — 환율·환전·면세 한 번에">
+<meta property="og:description" content="여행지만 고르면 항공권·숙박·현지 경비로 총 경비와 1인당·1일 경비가 바로 나옵니다. 트래블카드 절약액과 면세 800달러 초과 관세, D-14 준비 체크리스트까지.">
+<meta property="og:url" content="https://ufssdf987-creator.github.io/travel-budget/">
+<meta property="og:image" content="https://ufssdf987-creator.github.io/travel-budget/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="해외여행 경비 계산기 — 여행지 프리셋, 1인당 경비, 환전·면세 계산">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="해외여행 경비 계산기 2026 — 환율·환전·면세">
+<meta name="twitter:description" content="도쿄·후쿠오카·다낭·방콕·타이베이·유럽·미주 프리셋으로 총 경비와 1인당 경비, 1일 현지 경비를 3초에 계산합니다.">
+<meta name="twitter:image" content="https://ufssdf987-creator.github.io/travel-budget/icons/og-image.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script>
+  /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
+  (function () {
+    try {
+      var saved = localStorage.getItem('trv.theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light'));
+    } catch (e) { /* 저장소 접근 불가 시 기본 라이트 */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "해외여행 경비·환전 계산기",
+  "url": "https://ufssdf987-creator.github.io/travel-budget/",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "여행지 프리셋(도쿄·오사카, 후쿠오카, 베트남, 태국, 대만, 유럽, 미주)과 인원·숙박 일수·항공권·숙박비·현지 경비를 넣어 총 여행 경비, 1인당 경비, 1일 현지 경비를 원화와 현지 통화로 계산합니다. 트래블카드와 공항·은행 환전 수수료 절약액, 면세 한도 미화 800달러 초과 시 예상 관세, 출국 D-14 준비 체크리스트를 함께 제공합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "일본·동남아·유럽·미주 여행지 프리셋으로 기본 환율과 1일 평균 식비·교통·입장료 자동 반영",
+    "성인·아동 인원과 숙박 일수(N박 N+1일) 기준 총 여행 경비와 1인당 경비 계산",
+    "1일 현지 경비를 원화와 현지 통화로 함께 표시",
+    "트래블카드·공항 환전창구·은행 모바일 환전·사설 환전소의 수수료와 절약액 비교",
+    "면세 한도 1인당 미화 800달러 초과 여부와 예상 관세, 자진신고 감면액 계산",
+    "출국일 기준 D-day와 D-14 준비 체크리스트 로컬 저장"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "1일 현지 경비는 얼마로 잡아야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 계산기의 여행지 프리셋은 1인 1일 기준 식비·교통·입장료를 평균값으로 채워 둡니다. 일본 도시는 1인 하루 식비 4만~5만원, 교통 1만원 안팎이고, 동남아는 식비 2만원대, 유럽·미주는 식비 6만원대입니다. 실제 지출은 숙소 조식 포함 여부와 쇼핑 규모에서 크게 갈리므로, 프리셋을 출발점으로 삼고 본인 소비에 맞게 고쳐 쓰는 것이 정확합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "트래블카드는 정말 환전 수수료가 0원인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "트래블로그·트래블월렛 같은 트래블카드는 달러·엔·유로 같은 주요 통화를 미리 충전해 두면 환전 스프레드와 해외 결제 수수료를 면제합니다. 다만 현지 ATM 운영사가 따로 받는 기기 수수료는 카드사가 면제해 주지 않고, 현지 결제 화면에서 원화 결제(DCC)를 고르면 3~8%가 더 붙을 수 있습니다. ATM 인출 무료 한도(트래블월렛 월 500달러 등)도 카드마다 다르니 출국 전 앱 공지를 확인하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "면세 한도 800달러는 1인당인가요, 가족 합산인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "기본면세범위는 여행자 1명당 미화 800달러입니다. 함께 여행하는 가족도 각자 800달러씩 적용되며, 미성년자도 기본면세는 받지만 술·담배 면세는 없습니다. 다만 800달러를 넘는 물품 1개를 가족이 함께 반입하면 1명이 반입한 것으로 보아 과세할 수 있으므로, 고가 물품은 누구 이름으로 신고할지 미리 정해 두는 편이 좋습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "면세 한도를 넘으면 세금이 얼마나 나오나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "총 구매액에서 1인당 800달러를 뺀 금액에 세금이 붙습니다. 과세대상 물품가 합계가 미화 1,000달러 이하이면 단일 간이세율 20%(부가세 포함)로 계산하고, 1,000달러를 넘으면 품목별 간이세율(의류·신발 25%, 귀금속·고급시계 55% 등)이 적용됩니다. 세관에 자진신고하면 관세의 30%(20만원 한도)를 감면하고, 신고하지 않다 적발되면 납부세액의 40% 가산세가 붙습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "항공권과 숙박비는 어떤 금액을 넣어야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "항공권은 1인 왕복 총액(유류할증료·공항세 포함)을 넣습니다. 아동은 보통 성인의 75~90%이므로 아동 요금 비율을 조정하세요. 숙박비는 1박 1실 총액(세금·리조트피 포함)을 넣고 방 수를 따로 지정하면 됩니다. 2인 1실이면 방 1개, 4인 가족이면 방 2개가 일반적입니다." }
+    }
+  ]
+}
+</script>
+<!-- Google AdSense — 사이트 확인·광고 로딩용 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img" focusable="false">
+          <defs>
+            <linearGradient id="tvGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#0284c7"/>
+            </linearGradient>
+            <linearGradient id="tvGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#d97706"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="46" height="46" rx="13" fill="none" stroke="currentColor" stroke-opacity=".18"/>
+          <path d="M13 12.5h14.5a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3v-20a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-opacity=".55"/>
+          <rect x="10" y="12.5" width="20.5" height="6" rx="2" fill="url(#tvGrad)"/>
+          <rect x="13" y="22.5" width="6.5" height="8" rx="1.5" fill="currentColor" opacity=".28"/>
+          <path d="M22 25h5M22 29h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".45"/>
+          <path d="M20.5 37.5 39 26l-2.6 8.4L39 39z" fill="url(#tvGrad)"/>
+          <circle cx="35" cy="34" r="7" fill="url(#tvGold)"/>
+          <text x="35" y="37.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3b2604">₩</text>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>해외여행 경비 계산</h1>
+        <p>총 경비 · 환전 · 면세 800달러</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="icon-btn install-btn" id="installBtn" hidden>앱 설치</button>
+      <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-label="화면 테마 바꾸기" title="라이트/다크 전환">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="계산기 선택">
+    <button type="button" class="tab is-active" id="tabTrip" role="tab" aria-selected="true" aria-controls="panelTrip" tabindex="0">
+      <span class="tab-emoji" aria-hidden="true">🧳</span>
+      <span class="tab-label">여행 경비</span>
+    </button>
+    <button type="button" class="tab" id="tabFx" role="tab" aria-selected="false" aria-controls="panelFx" tabindex="-1" aria-label="환전과 면세">
+      <span class="tab-emoji" aria-hidden="true">💱</span>
+      <span class="tab-label">환전·면세</span>
+    </button>
+    <button type="button" class="tab" id="tabPrep" role="tab" aria-selected="false" aria-controls="panelPrep" tabindex="-1" aria-label="출국 D-14 준비">
+      <span class="tab-emoji" aria-hidden="true">✅</span>
+      <span class="tab-label">D-14 준비</span>
+    </button>
+  </nav>
+
+  <main id="main">
+    <div class="ad-slot" data-ad-slot="top" aria-hidden="true" hidden></div>
+
+    <!-- ══════════ 탭 1: 여행 경비 ══════════ -->
+    <section class="panel is-active" id="panelTrip" role="tabpanel" aria-labelledby="tabTrip" tabindex="0">
+
+      <section class="card">
+        <div class="card-head">
+          <h2>어디로, 누구와, 며칠</h2>
+          <p class="card-sub">여행지를 누르면 환율과 하루 경비 가이드가 채워집니다.</p>
+        </div>
+
+        <div class="quick-summary" id="tripSummary">
+          <div class="qs-cell">
+            <span>총 여행 경비</span>
+            <strong id="qsTotal">243만원</strong>
+          </div>
+          <div class="qs-cell">
+            <span>1인당 경비</span>
+            <strong id="qsPer">122만원</strong>
+          </div>
+          <div class="qs-cell">
+            <span>1일 현지 경비</span>
+            <strong id="qsDaily">13.8만원</strong>
+          </div>
+        </div>
+
+        <div class="chips preset-chips" id="presetChips" role="group" aria-label="여행지 선택">
+          <button type="button" data-preset="tokyo" class="is-active">🗼 도쿄·오사카</button>
+          <button type="button" data-preset="fukuoka">🍜 후쿠오카</button>
+          <button type="button" data-preset="vietnam">🏍️ 베트남</button>
+          <button type="button" data-preset="thailand">🐘 태국</button>
+          <button type="button" data-preset="taiwan">🏮 대만</button>
+          <button type="button" data-preset="europe">🏛️ 유럽</button>
+          <button type="button" data-preset="usa">🗽 미주</button>
+          <button type="button" data-preset="custom">✏️ 직접 입력</button>
+        </div>
+        <p class="field-help" id="presetTip">일본은 아직 현금 쓰는 가게가 많아요. 교통은 Suica·ICOCA, 결제는 트래블카드 조합이 편합니다.</p>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="adultsValue">성인 <small>만 19세 이상</small></label>
+            </div>
+            <div class="stepper">
+              <button type="button" id="adultsMinus" aria-label="성인 한 명 줄이기">−</button>
+              <output id="adultsValue" for="adultsMinus adultsPlus">2</output>
+              <button type="button" id="adultsPlus" aria-label="성인 한 명 늘리기">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="childrenValue">아동 <small>만 18세 이하</small></label>
+            </div>
+            <div class="stepper">
+              <button type="button" id="childrenMinus" aria-label="아동 한 명 줄이기">−</button>
+              <output id="childrenValue" for="childrenMinus childrenPlus">0</output>
+              <button type="button" id="childrenPlus" aria-label="아동 한 명 늘리기">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="nightsValue">숙박 <small>N박 = N+1일</small></label>
+            <span class="badge-soft is-on" id="daysBadge">3박 4일</span>
+          </div>
+          <div class="stepper">
+            <button type="button" id="nightsMinus" aria-label="숙박 하루 줄이기">−</button>
+            <output id="nightsValue" for="nightsMinus nightsPlus">3박</output>
+            <button type="button" id="nightsPlus" aria-label="숙박 하루 늘리기">+</button>
+          </div>
+          <p class="field-help">여행 일수는 <strong>숙박 + 1일</strong>입니다. 3박이면 식비·교통비도 4일치.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="inFlight">항공권 <small>1인 왕복</small></label>
+            <span class="badge-soft" id="flightBadge">45만원</span>
+          </div>
+          <div class="input-wrap">
+            <input id="inFlight" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="450000" autocomplete="off">
+            <span class="unit">원 / 1인</span>
+          </div>
+          <div class="chips" role="group" aria-label="항공권 빠른 선택">
+            <button type="button" data-field="flight" data-value="250000">25만</button>
+            <button type="button" data-field="flight" data-value="450000">45만</button>
+            <button type="button" data-field="flight" data-value="650000">65만</button>
+            <button type="button" data-field="flight" data-value="1250000">125만</button>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>숙소와 아동 요금</h2>
+          <p class="card-sub">숙박비는 <strong>1박 1실</strong> 기준입니다. 세금·리조트피를 포함해 넣으세요.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inHotelNight">숙박비 <small>1박 1실</small></label>
+              <span class="badge-soft" id="hotelBadge">16만원</span>
+            </div>
+            <div class="input-wrap">
+              <input id="inHotelNight" type="number" inputmode="numeric" min="0" max="10000000" step="10000" value="160000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="roomsValue">방 수</label>
+            </div>
+            <div class="stepper stepper-sm">
+              <button type="button" id="roomsMinus" aria-label="방 하나 줄이기">−</button>
+              <output id="roomsValue" for="roomsMinus roomsPlus">1</output>
+              <button type="button" id="roomsPlus" aria-label="방 하나 늘리기">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="chips" role="group" aria-label="숙박비 빠른 선택">
+          <button type="button" data-field="hotelNight" data-value="90000">9만</button>
+          <button type="button" data-field="hotelNight" data-value="130000">13만</button>
+          <button type="button" data-field="hotelNight" data-value="160000">16만</button>
+          <button type="button" data-field="hotelNight" data-value="220000">22만</button>
+        </div>
+
+        <details class="mini-box">
+          <summary>아동 항공권 요금 비율 <span class="summary-hint" id="childRateHint">80%</span></summary>
+          <div class="input-wrap input-wrap-sm">
+            <input id="inChildRate" type="number" inputmode="numeric" min="0" max="200" step="5" value="80" autocomplete="off" aria-label="아동 항공권 요금 비율">
+            <span class="unit">%</span>
+          </div>
+          <p class="field-help">성인 항공권 대비 아동 요금입니다. 보통 75~90%이고, 유아(만 2세 미만)는 별도 요금이라 여기에 넣지 않습니다.</p>
+        </details>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>현지에서 쓸 돈</h2>
+          <p class="card-sub">식비·교통·입장료는 <strong>1인 1일</strong>, 쇼핑·예비비는 <strong>1인 총액·전체 총액</strong> 기준입니다.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="inFx">적용 환율</label>
+            <span class="badge-soft" id="fxBadge">100엔 = 940원</span>
+          </div>
+          <div class="input-wrap">
+            <span class="unit unit-prefix" id="fxUnitLabel">100엔 =</span>
+            <input id="inFx" type="number" inputmode="decimal" min="0.0001" max="100000" step="0.1" value="940" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <div class="chips chips-3" role="group" aria-label="현지 통화 선택" id="currencyChips">
+            <button type="button" data-currency="JPY" class="is-active">일본 엔</button>
+            <button type="button" data-currency="VND">베트남 동</button>
+            <button type="button" data-currency="THB">태국 바트</button>
+            <button type="button" data-currency="TWD">대만 달러</button>
+            <button type="button" data-currency="EUR">유로</button>
+            <button type="button" data-currency="USD">미국 달러</button>
+          </div>
+          <p class="field-help">고정 참고 환율입니다. 실시간 시세가 아니니 출국 전 <strong>은행·카드사 고시 환율</strong>로 바꿔 주세요.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="inFood">식비 <small>1인 1일</small></label>
+            <span class="badge-soft" id="foodBadge">4.5만원</span>
+          </div>
+          <div class="input-wrap">
+            <input id="inFood" type="number" inputmode="numeric" min="0" max="1000000" step="1000" value="45000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <div class="chips" role="group" aria-label="식비 빠른 선택">
+            <button type="button" data-field="food" data-value="20000">2만</button>
+            <button type="button" data-field="food" data-value="30000">3만</button>
+            <button type="button" data-field="food" data-value="45000">4.5만</button>
+            <button type="button" data-field="food" data-value="65000">6.5만</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="inTransit">교통 <small>1인 1일</small></label>
+            <span class="badge-soft" id="transitBadge">1.2만원</span>
+          </div>
+          <div class="input-wrap">
+            <input id="inTransit" type="number" inputmode="numeric" min="0" max="1000000" step="1000" value="12000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <div class="chips" role="group" aria-label="교통비 빠른 선택">
+            <button type="button" data-field="transit" data-value="5000">5천</button>
+            <button type="button" data-field="transit" data-value="8000">8천</button>
+            <button type="button" data-field="transit" data-value="12000">1.2만</button>
+            <button type="button" data-field="transit" data-value="20000">2만</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="inSight">입장료·관광 <small>1인 1일</small></label>
+            <span class="badge-soft" id="sightBadge">1.2만원</span>
+          </div>
+          <div class="input-wrap">
+            <input id="inSight" type="number" inputmode="numeric" min="0" max="1000000" step="1000" value="12000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <p class="field-help">테마파크·미술관처럼 하루에 몰아 쓰는 날은 그날 기준으로 넣고, 안 가는 날은 0원으로 두면 정확해집니다.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inShopping">쇼핑·기념품 <small>1인 총액</small></label>
+            </div>
+            <div class="input-wrap">
+              <input id="inShopping" type="number" inputmode="numeric" min="0" max="10000000" step="10000" value="150000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inBuffer">예비비 <small>전체 총액</small></label>
+            </div>
+            <div class="input-wrap">
+              <input id="inBuffer" type="number" inputmode="numeric" min="0" max="10000000" step="10000" value="200000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+        </div>
+        <div class="chips chips-3" role="group" aria-label="쇼핑 빠른 선택">
+          <button type="button" data-field="shopping" data-value="0">쇼핑 없음</button>
+          <button type="button" data-field="shopping" data-value="150000">쇼핑 15만</button>
+          <button type="button" data-field="shopping" data-value="300000">쇼핑 30만</button>
+        </div>
+        <div class="chips chips-3 chips-tight" role="group" aria-label="예비비 빠른 선택">
+          <button type="button" data-field="buffer" data-value="100000">예비 10만</button>
+          <button type="button" data-field="buffer" data-value="200000">예비 20만</button>
+          <button type="button" data-field="buffer" data-value="400000">예비 40만</button>
+        </div>
+      </section>
+
+      <section class="card result-card" id="calcResultCard">
+        <div class="result-head">
+          <div>
+            <p class="result-label" id="totalLabel">총 여행 경비</p>
+            <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="totalAmount">2,432,000</span><span class="won">원</span></p>
+            <p class="result-sub" id="totalSub">2인 · 3박 4일 · 항공 90만원 + 숙박 48만원 + 현지 105.2만원</p>
+          </div>
+          <span class="tier-badge" id="tripBadge" data-tier="1">2인</span>
+        </div>
+
+        <div class="breakdown" id="tripRows"></div>
+
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <span>1인당 경비</span>
+            <strong id="statPerPerson">1,216,000원</strong>
+          </div>
+          <div class="stat-cell">
+            <span>1일 현지 경비</span>
+            <strong id="statDaily">138,000원</strong>
+          </div>
+          <div class="stat-cell">
+            <span>1일 현지 경비 (현지통화)</span>
+            <strong id="statDailyLocal">14,681엔</strong>
+          </div>
+          <div class="stat-cell">
+            <span>현지 경비 합계 (현지통화)</span>
+            <strong id="statLocalLocal">111,915엔</strong>
+          </div>
+        </div>
+
+        <p class="insight" id="calcInsight"></p>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="shareTrip">
+            <span aria-hidden="true">📋</span> 결과 복사하기
+          </button>
+        </div>
+      </section>
+
+      <div class="ad-slot" data-ad-slot="mid" aria-hidden="true" hidden></div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>계산 구조는 이렇게 됩니다</h2>
+          <p class="card-sub">총 경비는 <strong>항공권 + 숙박 + 현지 경비</strong> 세 덩어리이고, 현지 경비는 다시 5개로 나뉩니다.</p>
+        </div>
+        <div class="formula-box">
+          <div class="formula-step">
+            <span class="formula-num">1</span>
+            <div>
+              <strong>항공권</strong>
+              <p>1인 왕복 요금 × 성인 수 + (1인 왕복 요금 × 아동 비율) × 아동 수</p>
+            </div>
+          </div>
+          <div class="formula-step">
+            <span class="formula-num">2</span>
+            <div>
+              <strong>숙박</strong>
+              <p>1박 1실 요금 × 숙박 일수 × 방 수</p>
+            </div>
+          </div>
+          <div class="formula-step">
+            <span class="formula-num">3</span>
+            <div>
+              <strong>현지 경비</strong>
+              <p>(식비 + 교통 + 입장료) × 1인 1일 × 인원 × 여행 일수 + 쇼핑(1인 총액 × 인원) + 예비비</p>
+            </div>
+          </div>
+          <div class="formula-step">
+            <span class="formula-num">4</span>
+            <div>
+              <strong>1일 현지 경비</strong>
+              <p>(식비 + 교통 + 입장료) × 인원 — 하루에 현지에서 나가는 돈. 원화와 현지 통화로 함께 표시합니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>여행지별 하루 가이드</h2>
+          <p class="card-sub">프리셋에 넣어 둔 1인 1일 평균값입니다. 실제 지출에 맞게 고쳐 쓰세요.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table data-table--num" id="presetTable">
+            <caption class="sr-only">여행지별 1인 1일 경비 가이드(원)와 기본 환율</caption>
+            <thead>
+              <tr><th scope="col">여행지</th><th scope="col">식비</th><th scope="col">교통</th><th scope="col">관광</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <ul class="tips">
+          <li><strong>식비는 조식 포함 여부로 크게 갈립니다.</strong> 조식이 포함된 숙소라면 하루 1~2만원씩 줄여 잡으세요.</li>
+          <li><strong>관광지는 하루에 몰아서 도는 편이 쌉니다.</strong> 패스권이 있으면 입장료 합계보다 싼지 비교해 보세요.</li>
+          <li><strong>환율은 하루에도 몇 번씩 움직입니다.</strong> 계산기 숫자는 참고값이고, 실제 결제 금액은 결제일 환율로 정해집니다.</li>
+        </ul>
+      </section>
+
+      <section class="card faq-card">
+        <h2>여행 경비에서 자주 묻는 것</h2>
+        <details class="faq" open>
+          <summary>1일 현지 경비는 얼마로 잡아야 하나요?</summary>
+          <p>프리셋은 1인 1일 평균값입니다. 일본 도시는 <strong>식비 4만~5만원</strong>, 교통 1만원 안팎이고, 동남아는 식비 2만원대, 유럽·미주는 6만원대입니다. 숙소 조식과 쇼핑 규모에서 차이가 크니 프리셋을 출발점으로만 쓰세요.</p>
+        </details>
+        <details class="faq">
+          <summary>아동 경비는 어떻게 다르게 잡나요?</summary>
+          <p>이 계산기는 항공권에만 아동 비율(기본 80%)을 적용하고, 식비·교통·입장료는 성인과 같은 단가로 계산합니다. 아이가 어려서 식사량이 적다면 식비 단가를 20~30% 낮춰 넣는 편이 현실에 가깝습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>환율이 오르면 얼마나 더 드나요?</summary>
+          <p>현지 경비와 숙박비를 현지 통화로 결제한다면 환율이 10% 오를 때 그만큼 원화 지출이 늘어납니다. 위의 <strong>적용 환율</strong>을 +10%로 바꿔 보면 내 여행의 환율 민감도를 바로 확인할 수 있습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>유류할증료와 리조트피는 어디에 넣나요?</summary>
+          <p>항공권에는 유류할증료·공항세를 포함한 <strong>1인 왕복 총액</strong>을, 숙박비에는 세금·리조트피·관광세를 포함한 <strong>1박 1실 총액</strong>을 넣으세요. 결제 화면의 최종 금액을 그대로 옮기면 가장 정확합니다.</p>
+        </details>
+      </section>
+    </section>
+
+    <!-- ══════════ 탭 2: 환전·면세 ══════════ -->
+    <section class="panel" id="panelFx" role="tabpanel" aria-labelledby="tabFx" tabindex="0" hidden>
+      <div class="ad-slot" data-ad-slot="mid2" aria-hidden="true" hidden></div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>환전 수단, 어디가 쌀까</h2>
+          <p class="card-sub">현지에서 쓸 돈 중 <strong>현금으로 바꿀 비율</strong>을 정하면 수단별 수수료와 절약액이 나옵니다.</p>
+        </div>
+
+        <div class="input-readout">
+          <span>환전 대상</span>
+          <strong id="fxAmount">736,400원</strong>
+          <span id="fxAmountLocal">(78,340엔)</span>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label">현금 환전 비중</label>
+            <span class="badge-soft" id="cashBadge">70%</span>
+          </div>
+          <div class="chips" role="group" aria-label="현금 환전 비중 선택" id="cashChips">
+            <button type="button" data-cash="30">30%</button>
+            <button type="button" data-cash="50">50%</button>
+            <button type="button" data-cash="70" class="is-active">70%</button>
+            <button type="button" data-cash="100">100%</button>
+          </div>
+          <p class="field-help">카드로 결제할 몫은 환전하지 않아도 됩니다. 시장·교통·팁처럼 현금만 되는 곳을 생각해 비율을 정하세요.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inAirportRate">공항 우대율</label>
+            </div>
+            <div class="input-wrap">
+              <input id="inAirportRate" type="number" inputmode="numeric" min="0" max="100" step="5" value="50" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inBankRate">은행 우대율</label>
+            </div>
+            <div class="input-wrap">
+              <input id="inBankRate" type="number" inputmode="numeric" min="0" max="100" step="5" value="70" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+          </div>
+        </div>
+        <details class="mini-box">
+          <summary>사설 환전소 우대율 <span class="summary-hint" id="privateHint">85%</span></summary>
+          <div class="input-wrap input-wrap-sm">
+            <input id="inPrivateRate" type="number" inputmode="numeric" min="0" max="100" step="5" value="85" autocomplete="off" aria-label="사설 환전소 우대율">
+            <span class="unit">%</span>
+          </div>
+          <p class="field-help">명동·이태원 같은 사설 환전소의 우대율입니다. 현지 통화 재고가 없을 수 있으니 방문 전에 확인하세요.</p>
+        </details>
+
+        <div class="breakdown" id="fxRows"></div>
+
+        <p class="insight" id="fxInsight"></p>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="shareFx">
+            <span aria-hidden="true">📋</span> 환전 비교 복사하기
+          </button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>면세 한도, 넘으면 얼마 나올까</h2>
+          <p class="card-sub">1인당 <strong>미화 800달러</strong>까지 기본면세입니다. 술·담배·향수는 별도 한도가 있습니다.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="inDutyUsd">면세점·현지 구매액 <small>전체 합계</small></label>
+            <span class="badge-soft" id="dutyBadge">$600</span>
+          </div>
+          <div class="input-wrap">
+            <span class="unit unit-prefix">$</span>
+            <input id="inDutyUsd" type="number" inputmode="numeric" min="0" max="100000" step="50" value="600" autocomplete="off">
+            <span class="unit">USD</span>
+          </div>
+          <div class="chips" role="group" aria-label="면세 구매액 빠른 선택">
+            <button type="button" data-field="dutyUsd" data-value="0">0</button>
+            <button type="button" data-field="dutyUsd" data-value="800">$800</button>
+            <button type="button" data-field="dutyUsd" data-value="1600">$1,600</button>
+            <button type="button" data-field="dutyUsd" data-value="2500">$2,500</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="inUsdKrw">적용 환율 <small>1달러</small></label>
+            <span class="badge-soft" id="usdBadge">1,450원</span>
+          </div>
+          <div class="input-wrap">
+            <span class="unit unit-prefix">$1 =</span>
+            <input id="inUsdKrw" type="number" inputmode="numeric" min="500" max="3000" step="10" value="1450" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+        </div>
+
+        <div class="stat-grid" id="dutyStats">
+          <div class="stat-cell">
+            <span>면세 한도</span>
+            <strong id="dutyLimit">$1,600</strong>
+          </div>
+          <div class="stat-cell">
+            <span>한도 초과액</span>
+            <strong id="dutyExcess">$0</strong>
+          </div>
+          <div class="stat-cell">
+            <span>예상 세액</span>
+            <strong id="dutyTax">0원</strong>
+          </div>
+          <div class="stat-cell">
+            <span>자진신고 후 납부</span>
+            <strong id="dutyPay">0원</strong>
+          </div>
+        </div>
+
+        <p class="insight" id="dutyNote"></p>
+
+        <div class="table-wrap">
+          <table class="data-table data-table--num" id="dutyTable">
+            <caption class="sr-only">면세 한도와 초과 시 세금 계산</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">기준</th><th scope="col">설명</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">기본면세</th><td>1인 $800</td><td>해외·국내 면세점 구매 합계</td></tr>
+              <tr><th scope="row">술</th><td>2ℓ 이하 · $400 이하</td><td>1병 기준, 800달러와 별도</td></tr>
+              <tr><th scope="row">담배</th><td>200개비</td><td>궐련 기준, 미성년자 불가</td></tr>
+              <tr><th scope="row">향수</th><td>100㎖</td><td>용량 기준, 수량 제한 없음</td></tr>
+              <tr><th scope="row">간이세율</th><td>20%</td><td>과세대상 물품가 $1,000 이하</td></tr>
+              <tr><th scope="row">자진신고</th><td>30% 감면</td><td>관세 기준, 20만원 한도</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="tips">
+          <li><strong>물품가 $1,000을 넘으면 세율이 달라집니다.</strong> 의류·신발·가방은 25%, 귀금속·고급시계·고급가방은 55%까지 올라갑니다. 고가 물품은 세관 콜센터(125)나 관세청 예상세액 조회로 확인하세요.</li>
+          <li><strong>자진신고하면 30%(20만원 한도)를 깎아 줍니다.</strong> 신고하지 않다 적발되면 납부세액의 40%, 2년 내 두 번이면 60% 가산세가 붙습니다.</li>
+          <li><strong>미성년자는 술·담배 면세가 없습니다.</strong> 기본면세 800달러는 적용되지만, 술·담배는 만 19세 이상만 반입할 수 있습니다.</li>
+          <li><strong>현금·수표는 신고 대상입니다.</strong> 미화 1만 달러 상당을 넘으면 출입국 때 세관에 신고해야 합니다.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>환전, 이 순서로 준비하세요</h2>
+          <p class="card-sub">카드와 현금을 나눠 들고 가면 수수료도 줄고 분실 위험도 줄어듭니다.</p>
+        </div>
+        <ol class="step-list">
+          <li><strong>트래블카드 만들기 (D-10)</strong><span>트래블로그·트래블월렛 같은 충전식 카드를 신청하고 앱에서 현지 통화로 충전합니다. 발급에 3~5일 걸립니다.</span></li>
+          <li><strong>결제는 현지 통화로 (현지)</strong><span>결제 단말이 원화를 물으면 반드시 ‘현지 통화’를 고르세요. 원화 결제(DCC)는 3~8%가 더 붙습니다.</span></li>
+          <li><strong>현금은 소액부터 (D-5)</strong><span>공항 창구보다 은행 모바일 환전 우대율이 보통 높습니다. 다만 당일 수령은 지점·통화에 따라 안 될 수 있어 미리 확인하세요.</span></li>
+          <li><strong>ATM은 현지 통화로 인출</strong><span>트래블월렛은 월 500달러까지 무료, 넘으면 초과분 2%입니다. 현지 ATM 운영사 수수료는 따로 붙을 수 있습니다.</span></li>
+          <li><strong>남은 돈은 다음 여행에</strong><span>원화로 되돌리면 환차손과 환급 수수료가 붙습니다. 자주 가는 나라 통화라면 그대로 보관하는 편이 낫습니다.</span></li>
+        </ol>
+      </section>
+
+      <section class="card faq-card">
+        <h2>환전·면세에서 자주 묻는 것</h2>
+        <details class="faq" open>
+          <summary>트래블카드는 정말 환전 수수료가 0원인가요?</summary>
+          <p>달러·엔·유로 같은 주요 통화를 미리 충전하면 환전 스프레드와 해외 결제 수수료가 면제됩니다. 다만 <strong>현지 ATM 운영사 수수료</strong>는 카드사가 면제해 주지 않고, 무료 인출 한도(트래블월렛 월 500달러 등)도 카드마다 다릅니다. 출국 전 앱 공지를 한 번 더 확인하세요.</p>
+        </details>
+        <details class="faq">
+          <summary>공항 환전이 은행보다 얼마나 비싼가요?</summary>
+          <p>같은 스프레드라면 우대율 차이만큼 벌어집니다. 이 계산기는 현찰 스프레드 1.75%(달러·엔·유로) 기준으로 공항 우대 50%면 0.875%, 은행 우대 70%면 0.525%를 수수료로 잡습니다. 70만원을 바꾸면 차이는 2,500원 안팎입니다.</p>
+        </details>
+        <details class="faq">
+          <summary>면세 800달러는 1인당인가요, 가족 합산인가요?</summary>
+          <p>기본면세범위는 <strong>여행자 1명당 800달러</strong>입니다. 함께 가는 가족도 각자 적용되고 미성년자도 기본면세는 받습니다(술·담배 제외). 다만 800달러를 넘는 물품 1개를 가족이 함께 반입하면 1명이 반입한 것으로 보아 과세할 수 있으니, 고가 물품은 누구 이름으로 신고할지 정해 두세요.</p>
+        </details>
+        <details class="faq">
+          <summary>면세점에서 산 물건은 어떻게 신고하나요?</summary>
+          <p>입국장 세관 신고서에 구매액을 적고, 영수증을 함께 제시하면 됩니다. 자진신고 창구를 이용하면 관세의 30%(20만원 한도)를 감면받습니다. 신고서를 안 쓰고 통과하다 적발되면 40% 가산세가 붙습니다.</p>
+        </details>
+      </section>
+    </section>
+
+    <!-- ══════════ 탭 3: D-14 준비 ══════════ -->
+    <section class="panel" id="panelPrep" role="tabpanel" aria-labelledby="tabPrep" tabindex="0" hidden>
+      <section class="card">
+        <div class="card-head">
+          <h2>출국일을 넣으면 D-day가 나옵니다</h2>
+          <p class="card-sub">체크한 항목은 이 기기에 저장됩니다. 로그인 없이 다시 열어도 그대로 남아 있어요.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="inDeparture">출국일</label>
+            <span class="badge-soft is-on" id="ddayBadge">D-21</span>
+          </div>
+          <div class="input-wrap">
+            <input id="inDeparture" type="date" value="2026-12-20" autocomplete="off">
+          </div>
+          <p class="field-help">왕복 항공권의 <strong>가는 날</strong>을 넣으세요. 체크리스트 마감일이 출국일 기준으로 자동 계산됩니다.</p>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span>준비 진행률</span>
+            <strong id="prepProgress">0 / 10</strong>
+          </div>
+          <div class="progress-bar" role="progressbar" aria-label="준비 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prepBar"><i id="prepBarFill"></i></div>
+        </div>
+
+        <div class="chips" role="group" aria-label="출국일 빠른 선택">
+          <button type="button" data-depart="+7">1주 뒤</button>
+          <button type="button" data-depart="+14">2주 뒤</button>
+          <button type="button" data-depart="+30">한 달 뒤</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>출국 D-14 체크리스트</h2>
+          <p class="card-sub">마감이 지난 항목은 붉게 표시됩니다. 늦어도 출국 전에는 한 번씩 확인하세요.</p>
+        </div>
+        <ul class="check-list" id="checkList"></ul>
+        <div class="result-actions">
+          <button type="button" class="btn btn-ghost" id="resetChecks">체크 모두 지우기</button>
+          <button type="button" class="btn btn-primary" id="sharePrep">
+            <span aria-hidden="true">📋</span> 체크리스트 복사
+          </button>
+        </div>
+      </section>
+
+      <div class="ad-slot" data-ad-slot="bottom" aria-hidden="true" hidden></div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>돈 준비는 이 순서로</h2>
+          <p class="card-sub">예약 → 카드 → 현금 → 보험 순으로 하면 마지막 주에 몰리지 않습니다.</p>
+        </div>
+        <ol class="step-list">
+          <li><strong>D-30 · 여권·비자</strong><span>여권 유효기간 6개월 이상, 비자·ESTA·eTA 필요 여부를 확인합니다. 이름 철자가 항공권과 같아야 합니다.</span></li>
+          <li><strong>D-21 · 항공·숙소 확정</strong><span>무료 취소 기한을 달력에 넣고, 결제 통화와 수수료를 확인합니다.</span></li>
+          <li><strong>D-14 · 보험·통신</strong><span>여행자보험과 eSIM을 준비합니다. 가족은 인원수만큼 가입합니다.</span></li>
+          <li><strong>D-10 · 트래블카드</strong><span>발급·충전 후 해외결제 한도와 무료 환전 통화를 확인합니다.</span></li>
+          <li><strong>D-5 · 현금·면세 계획</strong><span>현금 환전액과 면세 구매 한도를 정합니다. 1인 800달러를 넘으면 관세를 미리 계산해 두세요.</span></li>
+          <li><strong>D-1 · 최종 점검</strong><span>여권·항공권·숙소 주소를 캡처하고, 공항 이동 시간과 체크인 마감을 확인합니다.</span></li>
+        </ol>
+        <ul class="tips">
+          <li><strong>체크리스트는 기기에만 저장됩니다.</strong> 브라우저 데이터를 지우면 함께 사라지니, 중요한 예약 번호는 따로 적어 두세요.</li>
+          <li><strong>출국일을 바꾸면 마감일도 다시 계산됩니다.</strong> 여행을 미루거나 앞당길 때 출국일만 고치면 됩니다.</li>
+        </ul>
+      </section>
+
+      <section class="card faq-card">
+        <h2>출국 준비에서 자주 묻는 것</h2>
+        <details class="faq" open>
+          <summary>여권 유효기간은 얼마나 남아야 하나요?</summary>
+          <p>나라마다 다르지만 대부분 <strong>출국일 기준 6개월 이상</strong>을 요구합니다. 미국은 입국 시 6개월 규정이 없지만, 항공사 탑승 심사에서 걸리는 경우가 있어 6개월을 기준으로 확인하는 편이 안전합니다.</p>
+        </details>
+        <details class="faq">
+          <summary>여행자보험은 꼭 들어야 하나요?</summary>
+          <p>의무는 아니지만 해외 병원비는 하루 수십만원이 나올 수 있습니다. 휴대품 손해·항공 지연까지 담보하는 상품이 많으니, 카드사 무료 보험이 있는지 먼저 확인하고 부족한 부분만 채우세요.</p>
+        </details>
+        <details class="faq">
+          <summary>현금은 얼마나 들고 가야 하나요?</summary>
+          <p>카드가 안 되는 곳(시장·버스·팁)을 생각해 <strong>현지 경비의 30~70%</strong>를 현금으로 잡습니다. 계산기의 ‘환전·면세’ 탭에서 비중을 바꿔 보면 수단별 차액이 바로 나옵니다.</p>
+        </details>
+      </section>
+    </section>
+
+    <!-- 제휴 상품: config.js 의 coupang.items 에 링크를 넣으면 나타납니다 -->
+    <section class="card promo-card" id="promoSection" hidden>
+      <div class="card-head">
+        <h2 id="promoHeading">여행 준비물, 미리 챙겨 두세요</h2>
+        <p class="card-sub" id="promoSub"></p>
+      </div>
+      <div class="promo-grid" id="promoList"></div>
+      <p class="ad-disclosure" id="promoDisclosure"></p>
+    </section>
+
+    <section class="related-apps" aria-labelledby="relatedAppsTitle">
+      <h2 id="relatedAppsTitle">함께 많이 쓰는 계산기</h2>
+      <div class="related-grid">
+        <a class="related-app" href="../kpass-transit/">
+          <strong>K-패스 환급 계산기</strong>
+          <span>대중교통 환급액·교통비 절약</span>
+        </a>
+        <a class="related-app" href="../living-cost/">
+          <strong>고정비 체크기</strong>
+          <span>매달 새는 돈 점검</span>
+        </a>
+        <a class="related-app" href="../card-tax/">
+          <strong>카드 공제 계산기</strong>
+          <span>신용·체크카드 연말정산</span>
+        </a>
+        <a class="related-app" href="../stock-tax/">
+          <strong>해외주식 양도소득세 계산기</strong>
+          <span>22% · 250만원 공제</span>
+        </a>
+        <a class="related-app" href="../salary-net/">
+          <strong>연봉 실수령액 계산기</strong>
+          <span>월급에서 실제로 남는 돈</span>
+        </a>
+        <a class="related-app" href="../medical-refund/">
+          <strong>병원비 환급 계산기</strong>
+          <span>본인부담상한제 초과 환급</span>
+        </a>
+        <a class="related-app" href="../utility-bill/">
+          <strong>전기·가스 요금 계산기</strong>
+          <span>공과금 아끼는 법</span>
+        </a>
+        <a class="related-app" href="../jeonse-safety/">
+          <strong>전세보증보험 계산기</strong>
+          <span>보증금 지키기</span>
+        </a>
+        <a class="related-app" href="../">
+          <strong>전체 계산기</strong>
+          <span>생활 계산기 전체 보기</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p class="disclaimer">
+        <strong>참고용 모의 계산입니다.</strong> 환율은 2026년 11월 29일 기준 참고값으로 고정되어 있고 실시간 시세가 아니며,
+        화면에서 직접 바꿀 수 있습니다. 실제 결제 금액은 결제일의 카드·은행 고시 환율로 정해집니다.
+        환전 수수료는 매매기준율 대비 현찰 스프레드(달러·엔·유로 1.75%, 동남아·대만 통화 2.5%)에서 우대율만큼을 뺀 값으로 계산했고,
+        현지 ATM 운영사 수수료와 원화결제(DCC) 수수료는 반영하지 않았습니다.
+        면세는 「여행자 및 승무원 휴대품 통관에 관한 고시」의 1인당 기본면세 미화 800달러, 술 2ℓ·400달러 이하, 담배 200개비, 향수 100㎖를 기준으로 했으며,
+        초과분은 과세대상 물품가 미화 1,000달러 이하일 때 단일 간이세율 20%(부가세 포함)로 계산했습니다.
+        1,000달러를 넘으면 품목별 간이세율(의류·신발 25%, 귀금속 55% 등)이 적용되어 실제 세액이 더 클 수 있습니다.
+        자진신고 감면 30%(20만원 한도)와 미신고 가산세 40%는 관세청 안내를 따랐습니다.
+        항공권·숙박·현지 경비는 입력한 단가에 인원·일수를 곱한 단순 계산이며, 유류할증료·리조트피·관광세·팁은 단가에 포함해 넣어야 합니다.
+        입력값과 체크리스트는 기기 안에만 저장되고 어디로도 전송되지 않습니다.
+      </p>
+      <p class="footer-links">
+        <a href="https://www.customs.go.kr/" target="_blank" rel="noopener">관세청</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://customs.go.kr/kcs/ad/tax/ItemTaxCalculation.do" target="_blank" rel="noopener">휴대품 예상세액</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.koreaexim.go.kr/wet/bizinfo/foreignexchange/foreignexchange01" target="_blank" rel="noopener">수출입은행 환율</a>
+        <span aria-hidden="true">·</span>
+        <a href="../">전체 계산기</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener">운영 블로그</a>
+        <span aria-hidden="true">·</span>
+        <a href="privacy.html">개인정보처리방침</a>
+      </p>
+      <p class="footer-meta">
+        <span>기준일 <time id="dataDate" datetime="2026-11-29">2026-11-29</time></span>
+        <span aria-hidden="true">·</span>
+        <span>v<span id="appVersion">1.0.0</span></span>
+        <span aria-hidden="true">·</span>
+        <span>개인정보를 저장하지 않습니다</span>
+      </p>
+      <p class="ad-disclosure" id="footerDisclosure" hidden></p>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript">이 계산기는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</div>
+</noscript>
+
+<script src="config.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

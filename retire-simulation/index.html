@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VT5ZN84FWQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VT5ZN84FWQ');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>은퇴자금 계산기 | 노후 생활비·자산 고갈 나이 시뮬레이터</title>
+<meta name="description" content="지금 나이와 은퇴 나이, 은퇴자산, 월 저축액, 국민연금·퇴직연금 예상 수령액, 희망 노후 생활비, 물가상승률을 넣으면 은퇴 시점 총자산과 자산 고갈 나이, 수명까지 쓸 수 있는 적정 월 생활비를 바로 계산합니다. 55~64세 국민연금 공백(크레바스) 현금흐름 표까지.">
+<meta name="keywords" content="은퇴자금 계산기, 노후생활비 계산기, 은퇴자산 시뮬레이터, 자산 고갈 나이, 연금 고갈, 국민연금 65세, 퇴직연금 개인연금, 연금소득세 5.5%, 사적연금 1500만원, 물가상승률 노후, 4% 룰, 은퇴 준비, 노후 자금, 크레바스, 국민연금 공백, 적정 생활비, 은퇴 시뮬레이션, 100세 시대, 노후 파산">
+<meta name="author" content="이안이 아빠의 공간">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ufssdf987-creator.github.io/retire-simulation/">
+<meta name="theme-color" content="#eef2f7">
+<meta name="theme-color" content="#eef2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070c16" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="은퇴자금 계산">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="은퇴자금·노후생활비 시뮬레이터">
+<meta property="og:title" content="은퇴자금 계산기 — 몇 살까지, 매달 얼마 쓸 수 있을까?">
+<meta property="og:description" content="은퇴 시점 자산과 자산 고갈 나이, 수명까지 쓸 수 있는 적정 월 생활비를 바로 계산합니다. 국민연금 65세 개시, 55~64세 공백 구간 현금흐름까지.">
+<meta property="og:url" content="https://ufssdf987-creator.github.io/retire-simulation/">
+<meta property="og:image" content="https://ufssdf987-creator.github.io/retire-simulation/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="은퇴자금·노후생활비 시뮬레이터 — 고갈 나이와 적정 생활비">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="은퇴자금 계산기 — 자산 고갈 나이와 적정 생활비">
+<meta name="twitter:description" content="은퇴자산·월 저축·국민연금·희망 생활비·물가를 넣으면 은퇴 시점 자산과 고갈 나이, 적정 월 생활비를 계산합니다.">
+<meta name="twitter:image" content="https://ufssdf987-creator.github.io/retire-simulation/icons/og-image.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script>
+  /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
+  (function () {
+    try {
+      var saved = localStorage.getItem('rst.theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light'));
+    } catch (e) { /* 저장소 접근 불가 시 기본 라이트 */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "은퇴자금·노후생활비 시뮬레이터",
+  "url": "https://ufssdf987-creator.github.io/retire-simulation/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "현재 나이, 은퇴 나이, 기대 수명, 현재 은퇴자산, 월 추가 저축액, 은퇴 전·후 연평균 수익률, 국민연금과 퇴직연금·개인연금 예상 월수령액, 희망 노후 생활비, 물가상승률을 넣으면 은퇴 시점 총자산과 자산이 고갈되는 나이, 수명까지 쓸 수 있는 적정 월 생활비, 55~64세 국민연금 공백 구간의 현금흐름을 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "은퇴 시점 예상 총자산과 오늘 가치 환산",
+    "기대 수명까지 자산 고갈 여부와 고갈 예상 나이",
+    "고갈되지 않고 쓸 수 있는 적정 월 생활비 역산",
+    "국민연금 65세 개시와 퇴직연금·개인연금 55세 이후 수령 반영",
+    "55~64세 국민연금 공백(크레바스) 구간 현금흐름 표",
+    "연금소득세 3.3~5.5%, 사적연금 1,500만원 초과분 16.5% 반영",
+    "생활비 수준별·은퇴 나이별 고갈 나이 비교"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "은퇴자금은 얼마나 있어야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "쓰고 싶은 노후 생활비와 기대 수명에 따라 달라집니다. 이 계산기의 기본값(40세·60세 은퇴·90세까지, 현재 은퇴자산 5,000만원, 월 50만원 저축, 국민연금 월 90만원, 개인연금 월 50만원)에서는 은퇴 시점 자산이 약 3억 8,700만원이고, 월 240만원(오늘 가치)을 쓰면 78세에 바닥납니다. 수명 90세까지 같은 생활비를 쓰려면 은퇴 시점에 약 5억 6,000만원이 필요합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "국민연금은 언제부터 나오나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 국민연금이 65세부터 나온다고 봅니다. 55~64세는 퇴직연금·개인연금만 나오고 국민연금은 아직이라 자산이 가장 빠르게 줄어드는 구간입니다. 이 구간을 '크레바스(절벽)'라고 부르며, 계산기는 이때 매달 자산에서 얼마를 꺼내야 하는지 따로 보여 줍니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "적정 월 생활비는 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "은퇴 시점 자산과 연금수입을 그대로 두고, 월 생활비를 조금씩 바꿔 가며 기대 수명까지 자산이 0원 아래로 내려가지 않는 가장 큰 금액을 찾습니다. 물가상승률을 반영해 매달 생활비가 오른다고 보고 계산하므로, 결과는 '오늘 돈' 기준입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "물가상승률은 몇 %로 넣어야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "최근 소비자물가 상승률은 2% 안팎이었습니다. 노후를 길게 보려면 2~2.5%를 넣고, 의료비·간병비가 늘어나는 점까지 감안해 생활비를 조금 넉넉히 잡는 편이 안전합니다. 물가를 3%로 올리면 같은 생활비라도 자산은 훨씬 빨리 줄어듭니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "계산 결과와 실제 노후가 다른 이유는?",
+      "acceptedAnswer": { "@type": "Answer", "text": "수익률과 물가가 매년 똑같다고 가정한 단순 모델입니다. 실제로는 수익률이 해마다 크게 흔들리고, 의료비·간병비처럼 나이 들수록 늘어나는 지출이 있습니다. 국민연금 조기·연기 수령, 기초연금, 주택연금, 세금과 건강보험료도 반영하지 않았습니다. 결과는 계획을 세우는 출발점으로 보고, 여유를 두고 여러 번 바꿔 보세요." }
+    }
+  ]
+}
+</script>
+<!-- Google AdSense — 사이트 확인·광고 로딩용 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img" focusable="false">
+          <defs>
+            <linearGradient id="rsSky" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#2563eb"/>
+            </linearGradient>
+            <linearGradient id="rsSun" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="46" height="46" rx="13" fill="none" stroke="currentColor" stroke-opacity=".18"/>
+          <circle cx="30" cy="20" r="8.5" fill="url(#rsSun)" opacity=".95"/>
+          <path d="M8 31h32" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+          <path d="M9 38c4.4-2.6 8.2-3.9 11.4-3.9 4.6 0 6.6 2.2 10.6 2.2 3 0 5.9-1.1 8.6-3.3" fill="none"
+                stroke="url(#rsSky)" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="14" cy="27" r="3.1" fill="none" stroke="currentColor" stroke-width="1.8" opacity=".7"/>
+          <path d="M14 25.4v1.7l1.2.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>은퇴자금 계산</h1>
+        <p>은퇴 자산 · 고갈 나이 · 적정 생활비</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="icon-btn install-btn" id="installBtn" hidden>앱 설치</button>
+      <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-label="화면 테마 바꾸기" title="라이트/다크 전환">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="계산기 선택">
+    <button type="button" class="tab is-active" id="tabPlan" role="tab" aria-selected="true" aria-controls="panelPlan" tabindex="0">
+      <span class="tab-emoji" aria-hidden="true">🌅</span>
+      <span class="tab-label">은퇴 시뮬</span>
+    </button>
+    <button type="button" class="tab" id="tabFlow" role="tab" aria-selected="false" aria-controls="panelFlow" tabindex="-1" aria-label="연금 수령 시점별 현금흐름">
+      <span class="tab-emoji" aria-hidden="true">💸</span>
+      <span class="tab-label">현금흐름</span>
+    </button>
+    <button type="button" class="tab" id="tabLiving" role="tab" aria-selected="false" aria-controls="panelLiving" tabindex="-1" aria-label="적정 노후 생활비 계산">
+      <span class="tab-emoji" aria-hidden="true">🧮</span>
+      <span class="tab-label">적정 생활비</span>
+    </button>
+  </nav>
+
+  <main id="main">
+    <div class="ad-slot" data-ad-slot="top" aria-hidden="true" hidden></div>
+
+    <!-- ══════════ 탭 1: 은퇴 시뮬레이션 ══════════ -->
+    <section class="panel is-active" id="panelPlan" role="tabpanel" aria-labelledby="tabPlan" tabindex="0">
+      <section class="card">
+        <div class="card-head">
+          <h2>내 은퇴 조건</h2>
+          <p class="card-sub">값을 바꾸면 은퇴 시점 자산·고갈 나이·적정 생활비가 바로 바뀝니다.</p>
+        </div>
+
+        <div class="quick-summary" id="planSummary">
+          <div class="qs-cell">
+            <span>은퇴 시점 자산</span>
+            <strong id="qsAssets">3억 8,708만원</strong>
+          </div>
+          <div class="qs-cell">
+            <span>자산 고갈</span>
+            <strong id="qsDepletion">78세</strong>
+          </div>
+          <div class="qs-cell">
+            <span>적정 월 생활비</span>
+            <strong id="qsLiving">202만원</strong>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inAge">현재 나이</label>
+              <span class="badge-soft" id="ageBadge">40세</span>
+            </div>
+            <div class="input-wrap">
+              <input id="inAge" type="number" inputmode="numeric" min="18" max="90" step="1" value="40" autocomplete="off">
+              <span class="unit">세</span>
+            </div>
+            <div class="chips" role="group" aria-label="현재 나이 빠른 선택">
+              <button type="button" data-age="30">30세</button>
+              <button type="button" data-age="40">40세</button>
+              <button type="button" data-age="50">50세</button>
+              <button type="button" data-age="58">58세</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inRetireAge">은퇴 나이</label>
+              <span class="badge-soft" id="retireBadge">60세</span>
+            </div>
+            <div class="input-wrap">
+              <input id="inRetireAge" type="number" inputmode="numeric" min="18" max="95" step="1" value="60" autocomplete="off">
+              <span class="unit">세</span>
+            </div>
+            <div class="chips" role="group" aria-label="은퇴 나이 빠른 선택">
+              <button type="button" data-retire="55">55세</button>
+              <button type="button" data-retire="60">60세</button>
+              <button type="button" data-retire="63">63세</button>
+              <button type="button" data-retire="65">65세</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="lifeLabel">기대 수명</span>
+          <div class="segmented" role="group" aria-labelledby="lifeLabel" data-segment="life">
+            <button type="button" data-value="85">85세 <span>짧게</span></button>
+            <button type="button" data-value="90" class="is-active">90세 <span>평균적</span></button>
+            <button type="button" data-value="95">95세 <span>길게</span></button>
+            <button type="button" data-value="100">100세 <span>아주 길게</span></button>
+          </div>
+          <p class="field-help">통계적으로 60세 남성의 기대여명은 20년 안팎이지만, 준비는 길게 잡는 편이 안전합니다.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inAssets">현재 은퇴자산</label>
+              <span class="badge-soft" id="assetsBadge">5,000만원</span>
+            </div>
+            <div class="input-wrap">
+              <input id="inAssets" type="number" inputmode="numeric" min="0" max="10000000000" step="1000000" value="50000000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <div class="chips" role="group" aria-label="현재 은퇴자산 빠른 선택">
+              <button type="button" data-assets="0">0원</button>
+              <button type="button" data-assets="50000000">5천만</button>
+              <button type="button" data-assets="100000000">1억</button>
+              <button type="button" data-assets="300000000">3억</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inSaving">월 추가 저축</label>
+              <span class="badge-soft" id="savingBadge">50만원</span>
+            </div>
+            <div class="input-wrap">
+              <input id="inSaving" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="500000" autocomplete="off">
+              <span class="unit">원 / 월</span>
+            </div>
+            <div class="chips" role="group" aria-label="월 추가 저축 빠른 선택">
+              <button type="button" data-saving="0">0원</button>
+              <button type="button" data-saving="300000">30만</button>
+              <button type="button" data-saving="500000">50만</button>
+              <button type="button" data-saving="1000000">100만</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inPreReturn">은퇴 전 수익률</label>
+              <span class="badge-soft" id="preBadge">연 6%</span>
+            </div>
+            <div class="input-wrap">
+              <input id="inPreReturn" type="number" inputmode="decimal" min="-10" max="20" step="0.1" value="6" autocomplete="off">
+              <span class="unit">% / 년</span>
+            </div>
+            <div class="chips" role="group" aria-label="은퇴 전 수익률 빠른 선택">
+              <button type="button" data-pre="3">3%</button>
+              <button type="button" data-pre="6">6%</button>
+              <button type="button" data-pre="8">8%</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inPostReturn">은퇴 후 수익률</label>
+              <span class="badge-soft" id="postBadge">연 3.5%</span>
+            </div>
+            <div class="input-wrap">
+              <input id="inPostReturn" type="number" inputmode="decimal" min="-5" max="15" step="0.1" value="3.5" autocomplete="off">
+              <span class="unit">% / 년</span>
+            </div>
+            <div class="chips" role="group" aria-label="은퇴 후 수익률 빠른 선택">
+              <button type="button" data-post="2">2%</button>
+              <button type="button" data-post="3.5">3.5%</button>
+              <button type="button" data-post="5">5%</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="field-help">퇴직금·퇴직연금 적립금·주택연금 예상액은 <strong>현재 은퇴자산</strong>에 합쳐 넣으세요. 퇴직연금에서 매달 받는 연금은 다음 칸에 따로 넣습니다.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>연금과 노후 생활비</h2>
+          <p class="card-sub">국민연금은 65세부터, 퇴직연금·개인연금은 55세 이후부터 받는 것으로 계산합니다.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inNps">국민연금 <small>65세~</small></label>
+              <span class="badge-soft" id="npsBadge">90만원</span>
+            </div>
+            <div class="input-wrap">
+              <input id="inNps" type="number" inputmode="numeric" min="0" max="10000000" step="10000" value="900000" autocomplete="off">
+              <span class="unit">원 / 월</span>
+            </div>
+            <div class="chips" role="group" aria-label="국민연금 월수령액 빠른 선택">
+              <button type="button" data-nps="500000">50만</button>
+              <button type="button" data-nps="900000">90만</button>
+              <button type="button" data-nps="1400000">140만</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inPension">퇴직·개인연금</label>
+              <span class="badge-soft" id="pensionBadge">50만원</span>
+            </div>
+            <div class="input-wrap">
+              <input id="inPension" type="number" inputmode="numeric" min="0" max="10000000" step="10000" value="500000" autocomplete="off">
+              <span class="unit">원 / 월</span>
+            </div>
+            <div class="chips" role="group" aria-label="퇴직·개인연금 월수령액 빠른 선택">
+              <button type="button" data-pension="0">0원</button>
+              <button type="button" data-pension="500000">50만</button>
+              <button type="button" data-pension="1000000">100만</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="field-help">국민연금 예상액은 <strong>오늘 돈 기준</strong>으로 넣으세요. 계산기는 연금도 물가만큼 오른다고 봅니다. 국민연금은 연금소득공제로 실제 세금이 거의 없어 빼지 않았습니다.</p>
+
+        <div class="field">
+          <span class="field-label" id="pensionStartLabel">개인연금 수령 시작</span>
+          <div class="segmented segmented-sm" role="group" aria-labelledby="pensionStartLabel" data-segment="pensionStart">
+            <button type="button" data-value="55" class="is-active">55세 <span>5.5%</span></button>
+            <button type="button" data-value="60">60세 <span>5.5%</span></button>
+            <button type="button" data-value="70">70세 <span>4.4%</span></button>
+          </div>
+          <p class="field-help">연금소득세는 받는 나이 기준 <strong>5.5%(70세 미만)·4.4%(70~79세)·3.3%(80세 이상)</strong>입니다. 연 1,500만원을 넘는 해에는 그해 사적연금 <strong>전액</strong>이 16.5% 분리과세(또는 종합과세) 대상이 됩니다. 계산기는 16.5%를 적용합니다.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="inLiving">은퇴 후 희망 월 생활비 <small>오늘 가치</small></label>
+            <span class="badge-soft" id="livingBadge">240만원</span>
+          </div>
+          <div class="input-wrap">
+            <input id="inLiving" type="number" inputmode="numeric" min="0" max="50000000" step="100000" value="2400000" autocomplete="off">
+            <span class="unit">원 / 월</span>
+          </div>
+          <div class="chips" role="group" aria-label="희망 월 생활비 빠른 선택">
+            <button type="button" data-living="1500000">150만</button>
+            <button type="button" data-living="2000000">200만</button>
+            <button type="button" data-living="2400000">240만</button>
+            <button type="button" data-living="3000000">300만</button>
+          </div>
+          <p class="field-help">부부 기준 식비·공과금·교통·의료비를 합친 금액입니다. 지금 쓰는 생활비에서 주거비(대출 상환)를 빼고 잡으면 대략 맞습니다.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="inInflation">물가상승률 <small>생활비·연금 연동</small></label>
+            <span class="badge-soft" id="inflationBadge">연 2.2%</span>
+          </div>
+          <div class="input-wrap input-wrap-sm">
+            <input id="inInflation" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="2.2" autocomplete="off">
+            <span class="unit">% / 년</span>
+          </div>
+          <div class="chips" role="group" aria-label="물가상승률 빠른 선택">
+            <button type="button" data-inflation="1">1%</button>
+            <button type="button" data-inflation="2.2">2.2%</button>
+            <button type="button" data-inflation="3">3%</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card result-card" id="planResultCard">
+        <div class="result-head">
+          <div>
+            <p class="result-label" id="planResultLabel">60세에 은퇴하면 이만큼 있습니다</p>
+            <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="planAssets">387,076,090</span><span class="won">원</span></p>
+            <p class="result-sub" id="planSub">지금 40세 · 20년 적립 · 오늘 가치 2억 5,048만원</p>
+          </div>
+          <span class="tier-badge" id="planTier" data-tier="3">78세 고갈</span>
+        </div>
+
+        <div class="split-bar" id="splitBar" aria-hidden="true">
+          <i class="split-principal" id="splitPrincipal"></i>
+          <i class="split-gain" id="splitGain"></i>
+        </div>
+        <div class="split-legend">
+          <span><i class="dot dot-principal"></i>납입 원금 <b id="splitPrincipalText">1억 7,000만원</b></span>
+          <span><i class="dot dot-gain"></i>운용 수익 <b id="splitGainText">2억 1,708만원</b></span>
+        </div>
+
+        <div class="breakdown" id="planRows"></div>
+
+        <div class="goal-box">
+          <div class="goal-cell" id="goalLivingCell">
+            <span>수명까지 쓸 수 있는 월 생활비</span>
+            <strong id="goalLivingOut">202만원</strong>
+            <em id="goalLivingNote">희망 240만원의 84% · 오늘 가치</em>
+          </div>
+          <div class="goal-cell" id="goalNeedCell">
+            <span>수명까지 필요한 은퇴자산</span>
+            <strong id="goalNeedOut">5억 5,985만원</strong>
+            <em id="goalNeedNote">예상보다 1억 7,277만원 부족</em>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <span>은퇴 첫 달 생활비</span>
+            <strong id="statLiving">371만원</strong>
+          </div>
+          <div class="stat-cell">
+            <span>은퇴 첫 달 연금수입</span>
+            <strong id="statIncome">73만원</strong>
+          </div>
+          <div class="stat-cell">
+            <span>고갈 후 월 부족</span>
+            <strong id="statShortfall">277만원</strong>
+          </div>
+          <div class="stat-cell">
+            <span>필요한 월 저축</span>
+            <strong id="statExtra">88만원</strong>
+          </div>
+        </div>
+
+        <p class="insight" id="planInsight"></p>
+
+        <details class="breakdown-box" id="groupBox" open>
+          <summary>
+            <span>연금 시점별 현금흐름</span>
+            <span class="summary-hint" id="groupHint">국민연금 전 5년 · 65세 이후 25년</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="data-table data-table--num" id="groupTable">
+              <caption class="sr-only">국민연금 개시 전후 구간별 월 연금수입·생활비·자산 인출</caption>
+              <thead>
+                <tr><th scope="col">구간</th><th scope="col">연금 월수입</th><th scope="col">생활비 월</th><th scope="col">자산 인출 월</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="field-help">월 금액은 그 구간의 평균입니다. 65세 전에는 국민연금이 없어 자산에서 꺼내는 돈이 가장 많습니다.</p>
+        </details>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="sharePlan">
+            <span aria-hidden="true">📋</span> 결과 복사하기
+          </button>
+        </div>
+      </section>
+
+      <div class="ad-slot" data-ad-slot="mid" aria-hidden="true" hidden></div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>이 계산에 쓴 기준</h2>
+        </div>
+        <ul class="tips">
+          <li><strong>월 복리</strong> 연 수익률을 <strong>(1+연이율)^(1/12)−1</strong>로 월 단위로 바꿔 매월 굴렸습니다. 저축은 매월 말에 넣는 것으로 봤습니다.</li>
+          <li><strong>생활비·연금</strong> 오늘 가치로 입력한 금액을 물가상승률만큼 매달 올렸습니다. 국민연금과 사적연금이 물가에 연동된다는 전제입니다.</li>
+          <li><strong>국민연금</strong> 65세부터 기대 수명까지 받습니다. 조기수령 감액·연기수령 증액, 배우자 연금, 기초연금은 넣지 않았습니다.</li>
+          <li><strong>연금소득세</strong> 퇴직연금·개인연금 수령액에 5.5%(70세 미만)·4.4%(70~79세)·3.3%(80세 이상)를 적용하고, 연 1,500만원을 넘는 해에는 전액 16.5%로 계산했습니다.</li>
+          <li><strong>1,500만원 절벽</strong> 퇴직연금·개인연금 연 수령액이 1,500만원을 넘으면 그해 전액이 16.5% 분리과세(또는 종합과세) 대상이 됩니다. 물가가 오르면 은퇴 후반에 이 선을 넘을 수 있습니다.</li>
+          <li><strong>빠진 것</strong> 이자·배당소득세, 건강보험료, 주택연금, 상속·증여, 의료비·간병비 증가, 수익률 변동성은 반영하지 않았습니다.</li>
+        </ul>
+      </section>
+
+      <section class="card faq-card">
+        <h2>은퇴자금에서 자주 묻는 것</h2>
+        <details class="faq" open>
+          <summary>은퇴자금은 얼마나 있어야 하나요?</summary>
+          <p>쓰고 싶은 <strong>노후 생활비</strong>와 <strong>기대 수명</strong>이 기준입니다. 기본값(40세·60세 은퇴·90세까지)에서는 은퇴 시점 자산이 약 <strong>3억 8,700만원</strong>이고, 월 240만원(오늘 가치)을 쓰면 <strong>78세</strong>에 바닥납니다. 같은 생활비로 90세까지 버티려면 은퇴할 때 약 <strong>5억 6,000만원</strong>이 필요합니다.</p>
+        </details>
+        <details class="faq">
+          <summary>국민연금은 언제부터 나오나요?</summary>
+          <p>이 계산기는 <strong>65세</strong>부터 나온다고 봅니다. 그래서 55~64세는 퇴직연금·개인연금만 나오는 <strong>크레바스(공백)</strong> 구간이고, 자산이 가장 빠르게 줄어듭니다. <strong>현금흐름</strong> 탭에서 이때 매달 얼마를 꺼내야 하는지 따로 볼 수 있습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>적정 월 생활비는 어떻게 계산하나요?</summary>
+          <p>은퇴 자산과 연금수입을 그대로 두고, 생활비를 조금씩 바꿔 가며 기대 수명까지 자산이 0원 아래로 내려가지 않는 <strong>가장 큰 금액</strong>을 찾습니다. 물가를 반영하므로 결과는 <strong>오늘 돈</strong> 기준입니다.</p>
+        </details>
+        <details class="faq">
+          <summary>물가상승률은 몇 %로 넣어야 하나요?</summary>
+          <p>최근 소비자물가 상승률은 2% 안팎이었습니다. 노후를 길게 보려면 <strong>2~2.5%</strong>를 넣고, 의료비·간병비가 늘어나는 점을 감안해 생활비를 조금 넉넉히 잡는 편이 안전합니다. 물가를 3%로 올리면 같은 생활비라도 자산은 훨씬 빨리 줄어듭니다.</p>
+        </details>
+      </section>
+    </section>
+
+    <!-- ══════════ 탭 2: 현금흐름 ══════════ -->
+    <section class="panel" id="panelFlow" role="tabpanel" aria-labelledby="tabFlow" tabindex="0" hidden>
+      <section class="card">
+        <div class="card-head">
+          <h2>연금은 언제부터, 얼마씩 들어오나</h2>
+          <p class="card-sub">같은 조건에서 국민연금 개시 전후로 생활비를 얼마나 자산에서 꺼내는지 비교합니다.</p>
+        </div>
+        <div class="rate-readout">
+          <strong id="flowReadout">60세 은퇴 · 월 240만원</strong>
+          <span id="flowPlanReadout">국민연금 90만 · 개인연금 50만 (오늘 가치)</span>
+        </div>
+
+        <div class="result-head" style="margin-top:16px">
+          <div>
+            <p class="result-label" id="flowResultLabel">65세부터 매달 들어오는 연금 (세후)</p>
+            <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="flowIncome65">2,364,747</span><span class="won">원</span></p>
+            <p class="result-sub" id="flowSub">65세 생활비 413만원의 57%</p>
+          </div>
+          <span class="tier-badge" id="flowTier" data-tier="2">생활비의 57%</span>
+        </div>
+
+        <div class="breakdown" id="flowRows"></div>
+
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <span>국민연금 (65세)</span>
+            <strong id="statNps65">155만원</strong>
+          </div>
+          <div class="stat-cell">
+            <span>개인연금 세후</span>
+            <strong id="statPension65">81만원</strong>
+          </div>
+          <div class="stat-cell">
+            <span>65세 생활비</span>
+            <strong id="statLiving65">413만원</strong>
+          </div>
+          <div class="stat-cell">
+            <span>65세 자산 인출</span>
+            <strong id="statWithdraw65">177만원</strong>
+          </div>
+        </div>
+
+        <p class="insight" id="flowInsight"></p>
+
+        <details class="breakdown-box" id="flowBandBox" open>
+          <summary>
+            <span>연금 수령 시점별 현금흐름 표</span>
+            <span class="summary-hint">55~64세 크레바스 · 65세 이후</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="data-table data-table--num" id="flowBandTable">
+              <caption class="sr-only">연령 구간별 월 연금수입·생활비·자산 인출·기말 자산</caption>
+              <thead>
+                <tr><th scope="col">구간</th><th scope="col">연금 월수입</th><th scope="col">생활비 월</th><th scope="col">자산 인출 월</th><th scope="col">기말 자산</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="field-help">음영 처리된 구간이 국민연금 개시 전 <strong>크레바스</strong>입니다. 월 금액은 구간 평균, 기말 자산은 그 구간이 끝날 때 잔고입니다.</p>
+        </details>
+
+        <div class="gap-box" id="gapBox">
+          <div class="gap-head">
+            <span>국민연금 공백 구간</span>
+            <strong id="gapYears">5년</strong>
+          </div>
+          <div class="gap-rows" id="gapRows"></div>
+        </div>
+
+        <details class="breakdown-box" id="flowYearBox">
+          <summary>
+            <span>연차별 현금흐름</span>
+            <span class="summary-hint" id="flowYearHint">30년 · 매년 합계</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="data-table data-table--num" id="flowYearTable">
+              <caption class="sr-only">은퇴 후 연차별 연금수입·생활비·자산 인출·기말 자산</caption>
+              <thead>
+                <tr><th scope="col">나이</th><th scope="col">연금수입</th><th scope="col">생활비</th><th scope="col">자산 인출</th><th scope="col">기말 자산</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="field-help">자산 인출이 <strong>+</strong>로 표시된 해는 연금이 생활비보다 많아 오히려 자산이 늘어난 해입니다. 음영 행은 국민연금 개시 전입니다.</p>
+        </details>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="shareFlow">
+            <span aria-hidden="true">📋</span> 결과 복사하기
+          </button>
+        </div>
+      </section>
+
+      <div class="ad-slot" data-ad-slot="mid2" aria-hidden="true" hidden></div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>자산 잔고 흐름</h2>
+          <p class="card-sub">은퇴할 때 가장 많고, 국민연금이 나오기 전까지 가장 빠르게 줄어듭니다. 5년 간격입니다.</p>
+        </div>
+        <div class="path-list" id="assetPath"></div>
+        <p class="field-help">막대 길이는 은퇴 시점 자산 대비 비율입니다. 0원 아래로 내려가면 그 나이에 자산이 바닥난 것입니다.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>크레바스, 왜 생기나</h2>
+        </div>
+        <ul class="tips">
+          <li><strong>국민연금은 65세부터</strong> 나옵니다. 은퇴가 60세라면 5년, 55세라면 10년을 국민연금 없이 버텨야 합니다.</li>
+          <li><strong>퇴직연금·개인연금</strong>은 55세부터 받을 수 있지만, 연 1,500만원을 넘으면 그해 수령액 전액이 16.5% 분리과세(또는 종합과세) 대상이 됩니다.</li>
+          <li><strong>이 구간을 줄이는 방법</strong>은 은퇴를 늦추거나, 국민연금 연기수령(최대 5년, 연 7.2% 증액)을 검토하거나, 55~64세 생활비를 낮추는 것입니다.</li>
+          <li><strong>현금흐름 표</strong>에서 해마다 자산 인출액이 가장 큰 해를 찾아, 그 시기를 버틸 현금(단기 채권·예금)을 미리 나눠 두는 편이 안전합니다.</li>
+        </ul>
+      </section>
+    </section>
+
+    <!-- ══════════ 탭 3: 적정 생활비 ══════════ -->
+    <section class="panel" id="panelLiving" role="tabpanel" aria-labelledby="tabLiving" tabindex="0" hidden>
+      <section class="card">
+        <div class="card-head">
+          <h2>얼마씩 쓰면 자산이 버틸까</h2>
+          <p class="card-sub">지금 계획을 그대로 두고, 수명까지 자산이 바닥나지 않는 생활비를 찾습니다.</p>
+        </div>
+
+        <div class="rate-readout">
+          <strong id="livingReadout">희망 월 240만원</strong>
+          <span id="livingPlanReadout">은퇴자산 3억 8,707만원 · 국민연금 90만원</span>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="livingQuickLabel">희망 생활비 빠르게 바꾸기</span>
+          <div class="chips" role="group" aria-labelledby="livingQuickLabel">
+            <button type="button" data-living="1500000">150만</button>
+            <button type="button" data-living="2000000">200만</button>
+            <button type="button" data-living="2400000">240만</button>
+            <button type="button" data-living="3000000">300만</button>
+            <button type="button" data-living="3500000">350만</button>
+          </div>
+        </div>
+
+        <div class="result-head" style="margin-top:16px">
+          <div>
+            <p class="result-label">수명까지 쓸 수 있는 월 생활비 (오늘 가치)</p>
+            <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="livingMax">2,030,000</span><span class="won">원</span></p>
+            <p class="result-sub" id="livingSub">희망 240만원보다 37만원 적습니다</p>
+          </div>
+          <span class="tier-badge" id="livingTier" data-tier="2">희망의 85%</span>
+        </div>
+
+        <div class="breakdown" id="livingRows"></div>
+
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <span>수명까지 유지</span>
+            <strong id="statSurvive">불가</strong>
+          </div>
+          <div class="stat-cell">
+            <span>고갈 나이</span>
+            <strong id="statDepletion">78세</strong>
+          </div>
+          <div class="stat-cell">
+            <span>부족한 자산</span>
+            <strong id="statGapAssets">1억 6,644만원</strong>
+          </div>
+          <div class="stat-cell">
+            <span>필요한 월 저축</span>
+            <strong id="statNeedSaving">87만원</strong>
+          </div>
+        </div>
+
+        <p class="insight" id="livingInsight"></p>
+
+        <details class="breakdown-box" id="livingTableBox" open>
+          <summary>
+            <span>생활비 수준별로 바꿔 보기</span>
+            <span class="summary-hint">희망 생활비의 60~120%</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="data-table data-table--num" id="livingTable">
+              <caption class="sr-only">생활비 수준별 고갈 나이와 필요 은퇴자산</caption>
+              <thead>
+                <tr><th scope="col">생활비</th><th scope="col">월 금액</th><th scope="col">고갈 나이</th><th scope="col">필요 자산</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="field-help">생활비를 10% 줄이면 필요한 자산도 10% 안팎 줄어듭니다. 다만 연금수입이 있으면 그만큼 덜 줄어듭니다.</p>
+        </details>
+
+        <details class="breakdown-box" id="retireTableBox">
+          <summary>
+            <span>은퇴 나이를 바꾸면</span>
+            <span class="summary-hint">같은 생활비·저축 기준</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="data-table data-table--num" id="retireTable">
+              <caption class="sr-only">은퇴 나이별 은퇴 시점 자산과 고갈 나이</caption>
+              <thead>
+                <tr><th scope="col">은퇴</th><th scope="col">은퇴 자산</th><th scope="col">고갈 나이</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="field-help">은퇴를 3년 늦추면 저축 기간이 늘고 운용 기간이 줄어 자산이 버티는 힘이 크게 달라집니다.</p>
+        </details>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="shareLiving">
+            <span aria-hidden="true">📋</span> 결과 복사하기
+          </button>
+        </div>
+      </section>
+
+      <div class="ad-slot" data-ad-slot="bottom" aria-hidden="true" hidden></div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>생활비를 낮추는 것보다 중요한 것</h2>
+        </div>
+        <ul class="tips">
+          <li><strong>고정비부터</strong> 주거비·통신비·보험료를 줄이면 매달 새는 돈이 줄어 같은 자산으로 더 오래 버팁니다.</li>
+          <li><strong>의료비는 따로</strong> 나이 들수록 의료비·간병비가 늘어납니다. 생활비와 별도로 2,000만~3,000만원의 비상금을 두는 편이 안전합니다.</li>
+          <li><strong>연금 개시 나이</strong> 국민연금을 5년 연기하면 65세 대신 70세부터 매달 36% 더 받습니다. 다만 그 5년을 버틸 자산이 있어야 합니다.</li>
+          <li><strong>수익률 가정</strong> 은퇴 후 수익률을 5%로 올리면 결과가 좋아 보이지만, 실제로는 해마다 흔들립니다. 3% 안팎으로 보수적으로 잡고 계산해 보세요.</li>
+        </ul>
+      </section>
+
+      <section class="card faq-card">
+        <h2>적정 생활비에서 자주 묻는 것</h2>
+        <details class="faq" open>
+          <summary>적정 생활비가 희망보다 적게 나오는 이유는?</summary>
+          <p>은퇴자산과 연금수입이 희망 생활비를 기대 수명까지 감당하지 못하기 때문입니다. 이 화면의 <strong>필요한 월 저축</strong>만큼 지금부터 더 넣거나, 은퇴를 늦추거나, 생활비를 낮추는 세 가지 방법 중에서 고르면 됩니다.</p>
+        </details>
+        <details class="faq">
+          <summary>4% 룰과 무엇이 다른가요?</summary>
+          <p>4% 룰은 첫해 자산의 4%를 꺼내고 이후 물가만큼 올려 쓰는 경험칙입니다. 이 계산기는 연금수입과 실제 생활비 흐름을 넣어 매달 계산하므로, 국민연금이 나오는 시점과 연금소득세까지 반영됩니다.</p>
+        </details>
+        <details class="faq">
+          <summary>생활비를 10% 줄이면 얼마나 오래 버티나요?</summary>
+          <p>생활비를 10% 줄이면 필요한 자산도 10% 안팎 줄어듭니다. 위 표에서 희망의 90%·80% 행을 보면 고갈 나이가 몇 살로 미뤄지는지 바로 확인할 수 있습니다.</p>
+        </details>
+      </section>
+    </section>
+
+    <!-- 제휴 상품: config.js 의 coupang.items 에 링크를 넣으면 나타납니다 -->
+    <section class="card promo-card" id="promoSection" hidden>
+      <div class="card-head">
+        <h2 id="promoHeading">노후 준비, 기록부터 남겨 보세요</h2>
+        <p class="card-sub" id="promoSub"></p>
+      </div>
+      <div class="promo-grid" id="promoList"></div>
+      <p class="ad-disclosure" id="promoDisclosure"></p>
+    </section>
+
+    <section class="related-apps" aria-labelledby="relatedAppsTitle">
+      <h2 id="relatedAppsTitle">함께 많이 쓰는 계산기</h2>
+      <div class="related-grid">
+        <a class="related-app" href="../national-pension/">
+          <strong>국민연금 예상수령액</strong>
+          <span>가입기간·소득으로 65세 연금</span>
+        </a>
+        <a class="related-app" href="../pension-tax/">
+          <strong>연금저축·IRP 계산기</strong>
+          <span>세액공제 900만원·수령 세금</span>
+        </a>
+        <a class="related-app" href="../compound-etf/">
+          <strong>ETF 복리 계산기</strong>
+          <span>월 적립 20년·세후 자산</span>
+        </a>
+        <a class="related-app" href="../living-cost/">
+          <strong>고정비 체크기</strong>
+          <span>매달 새는 돈 점검</span>
+        </a>
+        <a class="related-app" href="../health-insurance/">
+          <strong>건강보험료 계산기</strong>
+          <span>직장 vs 지역·피부양자</span>
+        </a>
+        <a class="related-app" href="../salary-net/">
+          <strong>연봉 실수령액 계산기</strong>
+          <span>월급에서 실제로 남는 돈</span>
+        </a>
+        <a class="related-app" href="../jeonse-vs-wolse/">
+          <strong>전세 vs 월세 계산기</strong>
+          <span>주거비 총비용 비교</span>
+        </a>
+        <a class="related-app" href="../medical-tax/">
+          <strong>의료비 세액공제 계산기</strong>
+          <span>노후 의료비 공제 확인</span>
+        </a>
+        <a class="related-app" href="../dividend-tax/">
+          <strong>배당소득세 계산기</strong>
+          <span>15.4%·금융소득 2,000만원</span>
+        </a>
+        <a class="related-app" href="../">
+          <strong>전체 계산기</strong>
+          <span>생활 계산기 전체 보기</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p class="disclaimer">
+        <strong>참고용 모의 계산입니다.</strong> 수익률과 물가가 매년 똑같다고 가정한 단순 모델이고, 실제 수익률은 해마다 크게 달라집니다.
+        국민연금은 65세 개시, 입력한 예상 월수령액을 기대 수명까지 받는 것으로 봤으며 조기·연기수령과 기초연금은 반영하지 않았습니다.
+        퇴직연금·개인연금은 55세 이후 수령으로 보고 연금소득세 5.5%(70세 미만)·4.4%(70~79세)·3.3%(80세 이상, 지방소득세 포함)를 적용했으며,
+        사적연금이 연 1,500만원을 넘는 해에는 그해 수령액 전액에 16.5% 분리과세를 적용했습니다(소득세법 제129조제1항, 제14조제3항제9호, 제64조의4).
+        이자·배당소득세, 건강보험료, 주택연금, 상속·증여, 의료비·간병비 증가는 반영하지 않았습니다.
+        노후 계획은 본인 책임으로 판단하시고, 큰 금액은 전문가와 상담하세요.
+        입력값은 기기 안에만 저장되고 어디로도 전송되지 않습니다.
+      </p>
+      <p class="footer-links">
+        <a href="https://www.nps.or.kr/" target="_blank" rel="noopener">국민연금공단</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.fss.or.kr/" target="_blank" rel="noopener">금융감독원</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청</a>
+        <span aria-hidden="true">·</span>
+        <a href="../">전체 계산기</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener">운영 블로그</a>
+        <span aria-hidden="true">·</span>
+        <a href="../privacy.html">개인정보처리방침</a>
+      </p>
+      <p class="footer-meta">
+        <span>기준일 <time id="dataDate" datetime="2026-11-29">2026-11-29</time></span>
+        <span aria-hidden="true">·</span>
+        <span>v<span id="appVersion">1.0.0</span></span>
+        <span aria-hidden="true">·</span>
+        <span>개인정보를 저장하지 않습니다</span>
+      </p>
+      <p class="ad-disclosure" id="footerDisclosure" hidden></p>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript">이 계산기는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</div>
+</noscript>
+
+<script src="config.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

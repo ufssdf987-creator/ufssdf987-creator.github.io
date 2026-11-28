@@ -1,0 +1,57 @@
+{
+  "id": "/travel-budget/",
+  "name": "해외여행 경비 계산기",
+  "short_name": "여행 경비",
+  "description": "일본·동남아·유럽·미주 여행지를 고르면 항공권·숙박·식비·교통·쇼핑으로 총 여행 경비와 1인당 경비, 1일 현지 경비를 원화·현지통화로 계산합니다. 트래블카드와 공항·은행 환전 수수료 절약액, 면세 한도 800달러 초과 관세, 출국 D-14 준비 체크리스트까지 한 화면에 정리합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "background_color": "#eef2f8",
+  "theme_color": "#0e1726",
+  "categories": ["travel", "finance", "utilities"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "여행 경비 계산",
+      "short_name": "경비 계산",
+      "url": "./index.html#trip",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "환전·면세 비교",
+      "short_name": "환전·면세",
+      "url": "./index.html#fx",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "출국 D-14 준비",
+      "short_name": "D-14 준비",
+      "url": "./index.html#prep",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}

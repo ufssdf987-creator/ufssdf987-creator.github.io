@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VT5ZN84FWQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VT5ZN84FWQ');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이사 비용 계산기 2026 | 포장이사·입주청소·복비 총비용</title>
+<meta name="description" content="이사 비용 계산기. 평수·톤수·날짜만 넣으면 포장이사비에 사다리차·입주청소·도배·중개보수·예비비를 더한 총비용이 바로 나옵니다. 평일로 옮기면 아끼는 금액과 D-30 체크리스트까지.">
+<meta name="keywords" content="이사 비용 계산기, 포장이사 비용, 반포장이사, 용달이사, 보관이사, 사다리차 비용, 입주청소 비용, 도배 비용, 중개보수 계산, 복비 계산기, 손없는날 이사, 이사 체크리스트">
+<meta name="author" content="이안이 아빠의 공간">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ufssdf987-creator.github.io/moving-budget/">
+<meta name="theme-color" content="#eef2f8">
+<meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070c16" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="이사 총비용">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이사·입주 총비용 계산기">
+<meta property="og:title" content="이사 비용 계산기 — 이삿짐·청소·복비 총비용">
+<meta property="og:description" content="24평 포장이사, 사다리차, 입주청소, 복비까지 한 번에. 평일로 옮기면 얼마 아끼는지와 D-30 준비 체크리스트도 함께.">
+<meta property="og:url" content="https://ufssdf987-creator.github.io/moving-budget/">
+<meta property="og:image" content="https://ufssdf987-creator.github.io/moving-budget/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="이사·입주 총비용 계산기 — 이삿짐·사다리차·입주청소·복비">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이사 비용 계산기 — 총비용·절약액">
+<meta name="twitter:description" content="24평 포장이사 95만원, 사다리차 33만원, 청소 31만원, 복비 90만원이면 총 얼마일까요?">
+<meta name="twitter:image" content="https://ufssdf987-creator.github.io/moving-budget/icons/og-image.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script>
+  /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
+  (function () {
+    try {
+      var saved = localStorage.getItem('movingbudget.theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light'));
+    } catch (e) { /* 저장소 접근 불가 시 기본 라이트 */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "이사·입주 총비용 계산기",
+  "url": "https://ufssdf987-creator.github.io/moving-budget/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "평수와 짐 톤수, 이사 날짜만 넣으면 포장이사비에 사다리차·입주청소·도배·가전설치·중개보수·예비비를 더한 이사 총비용을 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "톤수(1톤~7.5톤)별 포장이사·반포장·용달·보관이사 비용 계산",
+    "출발지·도착지 층수별 사다리차 비용 합산",
+    "평당 단가로 입주청소 비용과 최소 출장비 반영",
+    "도배 합지·실크, 가전 이전설치 비용 더하기",
+    "매매·전세·월세 중개보수 상한요율과 한도액 계산",
+    "예비비를 포함한 이사 총비용과 공개 시세 범위",
+    "성수기·주말·손 없는 날 할증과 평일 이동 시 절약액",
+    "D-30부터 이사 당일까지 준비 체크리스트 저장"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "24평 포장이사 비용은 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 공개 시세로 24평은 3.5톤 기준 80만~110만원, 5톤 기준 95만~150만원 사이에서 견적이 나옵니다. 짐의 양과 사다리차 포함 여부에 따라 달라지므로 같은 조건으로 2~3곳의 방문 견적을 비교하는 것이 정확합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "이사 비용은 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이삿짐센터 비용은 톤수별 기준가에 이사 유형(포장·반포장·용달·보관) 계수와 이동 거리, 날짜 할증을 더해 정해집니다. 여기에 사다리차(출발·도착 각각), 입주청소(평수×평당 단가), 도배·가전설치, 중개보수, 예비비를 더해야 실제 나가는 총액이 됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "손 없는 날이나 주말에 이사하면 얼마나 비싼가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "업계 공개 자료 기준으로 손 없는 날은 평일보다 18~30%, 주말·공휴일은 9~30%, 성수기(3~5월·9~11월)는 20~30% 할증이 붙습니다. 손 없는 날과 주말, 성수기가 겹치면 30%를 넘기도 합니다. 이 계산기는 성수기 20%·주말 12%·손 없는 날 18%를 더하고 합계를 35%에서 멈춥니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "사다리차 비용은 층수마다 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "5톤 기준 편도 1회에 2~5층 15만원, 10~11층 18만원, 15층 21만원, 20층 28만원, 24층 40만원 선입니다. 출발지와 도착지에 각각 붙기 때문에 양쪽 모두 쓰면 두 배가 됩니다. 25층 이상은 현장 협의로 정해집니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "입주청소는 평당 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "공급평수 기준 평당 1만2천~1만5천원이 흔한 시세이고, 신축 분진이 심하면 평당 1만8천원까지 올라갑니다. 10평 이하는 평당 계산 대신 18만~25만원의 최소 출장비가 붙습니다. 베란다 확장, 외창, 곰팡이 제거는 보통 별도입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "중개보수(복비)는 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "주택 중개보수는 공인중개사법 시행규칙 별표 1의 상한요율 안에서 협의해 정합니다. 매매는 5억원이면 0.4%(200만원), 9억~12억은 0.5%입니다. 전세·월세는 1억~6억 구간이 0.3%이고, 월세는 보증금에 월세×100을 더한 금액을 거래금액으로 봅니다. 부가세는 별도입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "보관이사는 왜 비싼가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "집에서 창고로, 창고에서 새 집으로 두 번 운반하기 때문입니다. 일반 포장이사의 1.5~2배에 보관료가 더해집니다. 보관료는 5톤 기준 하루 7천~1만5천원 선이지만, 총액에서 차지하는 비중은 10~15% 정도입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "이사비 예비비는 얼마나 잡아야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "견적에 없던 추가 인력, 자재, 특수작업(피아노·돌침대·대형 TV 벽걸이)과 당일 추가금을 대비해 이사 관련 비용의 10% 정도를 잡아 두는 것이 안전합니다. 이 계산기는 기본 10%를 넣고 0~30%까지 바꿀 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "이사비도 연말정산 공제가 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "세대주가 취업·학업·질병 등 부득이한 사유로 이사한 경우에만 이사비 공제가 가능하고, 한도와 증빙 요건이 따로 있습니다. 단순히 더 넓은 집으로 옮긴 경우는 해당되지 않으므로 국세청 안내를 확인하세요." }
+    }
+  ]
+}
+</script>
+<!-- Google AdSense — 사이트 확인·광고 로딩용 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img" focusable="false">
+          <defs>
+            <linearGradient id="moveGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5b9bff"/><stop offset="1" stop-color="#1d4ed8"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="46" height="46" rx="13" fill="none" stroke="currentColor" stroke-opacity=".18"/>
+          <path d="M6 29.5h26V24l4.5 3.2v6.3H36" fill="none" stroke="url(#moveGrad)" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M6 22.5h10V29H6z" fill="url(#moveGrad)" opacity=".55"/>
+          <path d="M18 17.5h9v12h-9z" fill="url(#moveGrad)" opacity=".8"/>
+          <circle cx="13" cy="33.5" r="3" fill="#0b1220" opacity=".55"/>
+          <circle cx="31" cy="33.5" r="3" fill="#0b1220" opacity=".55"/>
+          <path d="M30 33.5h4" stroke="url(#moveGrad)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M33.5 13.5l4 4-4 4" fill="none" stroke="#fff8d6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>이사 비용 계산기</h1>
+        <p>이삿짐 · 청소 · 복비 · 절약액</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="icon-btn install-btn" id="installBtn" hidden>앱 설치</button>
+      <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-label="화면 테마 바꾸기" title="라이트/다크 전환">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="ad-slot" data-ad-slot="top" aria-hidden="true" hidden></div>
+
+    <div class="rule-strip" role="note" aria-label="적용 중인 2026년 기준">
+      <span class="rule-chip">2026년</span>
+      <span class="rule-item">포장이사 <b>톤수별 시세</b></span>
+      <span class="rule-dot" aria-hidden="true">·</span>
+      <span class="rule-item">복비 <b>0.3~0.7%</b></span>
+      <span class="rule-dot" aria-hidden="true">·</span>
+      <span class="rule-item">청소 <b>평당 1.3만</b></span>
+    </div>
+
+    <!-- ══════════ 입력 ══════════ -->
+    <section class="card" id="inputCard">
+      <div class="card-head">
+        <h2>이사 조건 넣기</h2>
+        <p class="card-sub">평수와 이사 유형만 골라도 예상 총비용이 바로 나옵니다.</p>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="typeLabel">이사 유형 <small>포장 범위가 달라집니다</small></span>
+        <div class="segmented segmented-4" role="group" aria-labelledby="typeLabel" data-segment="typeId">
+          <button type="button" data-value="full" class="is-active" aria-pressed="true">포장이사<span>전부 업체</span></button>
+          <button type="button" data-value="half" aria-pressed="false">반포장<span>포장은 직접</span></button>
+          <button type="button" data-value="yongdal" aria-pressed="false">용달<span>운반만</span></button>
+          <button type="button" data-value="storage" aria-pressed="false">보관이사<span>창고 경유</span></button>
+        </div>
+        <p class="field-help" id="typeHelp">포장·운반·정리·가구 배치를 업체가 모두 합니다.</p>
+        <div class="field" id="storageField" hidden>
+          <label class="field-label" for="storageDays">보관 기간 <small>보관이사만</small></label>
+          <div class="input-wrap input-wrap-sm">
+            <input id="storageDays" type="text" inputmode="numeric" value="30" autocomplete="off" aria-describedby="storageHelp">
+            <span class="unit">일</span>
+          </div>
+          <div class="chips" role="group" aria-label="보관 기간 빠른 선택">
+            <button type="button" data-storage="7">7일</button>
+            <button type="button" data-storage="14">14일</button>
+            <button type="button" data-storage="30">30일</button>
+            <button type="button" data-storage="60">60일</button>
+          </div>
+          <p class="field-help" id="storageHelp">5톤 기준 하루 7천~1만5천원 선입니다. 보관이사는 운송을 두 번 해 이사비가 1.8배로 계산됩니다.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="pyeong">평수 <small>공급면적 기준</small></label>
+        <div class="input-wrap">
+          <input id="pyeong" type="text" inputmode="numeric" value="24" autocomplete="off" aria-describedby="pyeongHelp">
+          <span class="unit">평</span>
+        </div>
+        <div class="chips" role="group" aria-label="평수 빠른 선택">
+          <button type="button" data-pyeong="8">원룸</button>
+          <button type="button" data-pyeong="15">15</button>
+          <button type="button" data-pyeong="24">24</button>
+          <button type="button" data-pyeong="30">30</button>
+          <button type="button" data-pyeong="34">34</button>
+          <button type="button" data-pyeong="40">40</button>
+        </div>
+        <p class="field-help" id="pyeongHelp">24평은 보통 3.5톤과 5톤 사이에서 견적이 갈립니다.</p>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="tonLabel">짐 톤수 <small>차량 크기</small></span>
+        <div class="segmented segmented-6" role="group" aria-labelledby="tonLabel" data-segment="tonId">
+          <button type="button" data-value="1t" aria-pressed="false">1톤</button>
+          <button type="button" data-value="2.5t" aria-pressed="false">2.5톤</button>
+          <button type="button" data-value="3.5t" class="is-active" aria-pressed="true">3.5톤</button>
+          <button type="button" data-value="5t" aria-pressed="false">5톤</button>
+          <button type="button" data-value="6t" aria-pressed="false">6톤</button>
+          <button type="button" data-value="7.5t" aria-pressed="false">7.5톤+</button>
+        </div>
+        <p class="field-help" id="tonHelp">3.5톤 기준 95만원 (공개 시세 80만~110만원)</p>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="distLabel">이동 거리 <small>차량·유류비</small></span>
+        <div class="segmented segmented-3" role="group" aria-labelledby="distLabel" data-segment="distanceId">
+          <button type="button" data-value="same" class="is-active" aria-pressed="true">시내<span>10km 이내</span></button>
+          <button type="button" data-value="metro" aria-pressed="false">같은 시·도<span>10~50km</span></button>
+          <button type="button" data-value="other" aria-pressed="false">타시도<span>50km 이상</span></button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="dateLabel">이사 날짜 <small>할증은 이사비에만 붙습니다</small></span>
+        <div class="date-box" role="group" aria-labelledby="dateLabel">
+          <label class="check-row">
+            <input type="checkbox" id="peakChk" aria-label="성수기 3~5월 9~11월 할증 적용">
+            <span class="check-body"><b>성수기</b><small>3~5월 · 9~11월 · +20%</small></span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="weekendChk" aria-label="주말·공휴일 할증 적용">
+            <span class="check-body"><b>주말·공휴일</b><small>토·일 · +12%</small></span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="sonnalChk" aria-label="손 없는 날 할증 적용">
+            <span class="check-body"><b>손 없는 날</b><small>음력 끝자리 9·0 · +18%</small></span>
+          </label>
+        </div>
+        <p class="field-help" id="dateHelp">지금은 평일 비수기 기준입니다. 할증 합계는 35%에서 멈춥니다.</p>
+      </div>
+
+      <details class="mini-box" id="ladderBox" open>
+        <summary>
+          <span>사다리차</span>
+          <span class="badge-soft" id="ladderBadge">2회 · 32만원</span>
+        </summary>
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="fromFloor">출발지 층수</label>
+            <div class="input-wrap input-wrap-sm">
+              <input id="fromFloor" type="text" inputmode="numeric" value="5" autocomplete="off" aria-describedby="ladderHelp">
+              <span class="unit">층</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="toFloor">도착지 층수</label>
+            <div class="input-wrap input-wrap-sm">
+              <input id="toFloor" type="text" inputmode="numeric" value="12" autocomplete="off">
+              <span class="unit">층</span>
+            </div>
+          </div>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="fromElevChk" aria-label="출발지는 엘리베이터로 옮겨 사다리차를 쓰지 않음">
+          <span class="check-body"><b>출발지는 엘리베이터 사용</b><small>사다리차 없이 옮깁니다</small></span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="toElevChk" aria-label="도착지는 엘리베이터로 옮겨 사다리차를 쓰지 않음">
+          <span class="check-body"><b>도착지는 엘리베이터 사용</b><small>사다리차 없이 옮깁니다</small></span>
+        </label>
+        <p class="field-help" id="ladderHelp">5톤 기준 편도 2~5층 15만원, 10~11층 18만원, 20층 28만원입니다. 아파트 엘리베이터 사용료는 5만~20만원 별도입니다.</p>
+      </details>
+
+      <details class="mini-box" id="cleanBox" open>
+        <summary>
+          <span>입주청소</span>
+          <span class="badge-soft" id="cleanBadge">31만원</span>
+        </summary>
+        <label class="check-row">
+          <input type="checkbox" id="cleanChk" aria-label="입주청소 비용 포함" checked>
+          <span class="check-body"><b>입주청소 포함</b><small>이사 전 빈집 기준</small></span>
+        </label>
+        <div class="field">
+          <label class="field-label" for="cleanUnit">평당 단가 <small>공급평수 기준</small></label>
+          <div class="input-wrap input-wrap-sm">
+            <input id="cleanUnit" type="text" inputmode="numeric" data-money="1" value="13,000" autocomplete="off" aria-describedby="cleanHelp">
+            <span class="unit">원</span>
+          </div>
+          <div class="chips" role="group" aria-label="평당 단가 빠른 선택">
+            <button type="button" data-clean="12000">1.2만</button>
+            <button type="button" data-clean="13000">1.3만</button>
+            <button type="button" data-clean="15000">1.5만</button>
+            <button type="button" data-clean="18000" title="신축 분진 기준 평당 18,000원">신축</button>
+          </div>
+          <p class="field-help" id="cleanHelp">24평 × 13,000원 = 312,000원</p>
+        </div>
+      </details>
+
+      <details class="mini-box" id="extraBox">
+        <summary>
+          <span>도배 · 가전설치</span>
+          <span class="badge-soft" id="extraBadge">없음</span>
+        </summary>
+        <div class="field">
+          <label class="field-label" for="wallAmount">도배 비용 <small>합지·실크 프리셋 또는 직접 입력</small></label>
+          <div class="input-wrap input-wrap-sm">
+            <input id="wallAmount" type="text" inputmode="numeric" data-money="1" value="0" autocomplete="off" aria-describedby="wallHelp">
+            <span class="unit">원</span>
+          </div>
+          <div class="chips" role="group" aria-label="도배 종류 빠른 선택">
+            <button type="button" data-wall="none">안 함</button>
+            <button type="button" data-wall="hapji">합지 4만/평</button>
+            <button type="button" data-wall="silk">실크 6.5만/평</button>
+          </div>
+          <p class="field-help" id="wallHelp">24평 합지 63만~130만원, 실크 130만~180만원이 2026년 공개 범위입니다. 철거·천장 포함 여부를 확인하세요.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="appliance">가전 이전설치 <small>에어컨·세탁기 등</small></label>
+          <div class="input-wrap input-wrap-sm">
+            <input id="appliance" type="text" inputmode="numeric" data-money="1" value="0" autocomplete="off" aria-describedby="applianceHelp">
+            <span class="unit">원</span>
+          </div>
+          <div class="chips" role="group" aria-label="가전 이전설치 빠른 선택">
+            <button type="button" data-app="none">없음</button>
+            <button type="button" data-app="basic">세탁기 10만</button>
+            <button type="button" data-app="wall">벽걸이 20만</button>
+            <button type="button" data-app="stand">스탠드 32만</button>
+            <button type="button" data-app="set">에어컨+세탁기 45만</button>
+          </div>
+          <p class="field-help" id="applianceHelp">삼성 벽걸이 이전설치 193,000원, 스탠드 313,000원, 세탁기·건조기 140,000원(캐리어) 선입니다.</p>
+        </div>
+      </details>
+
+      <details class="mini-box" id="brokerBox" open>
+        <summary>
+          <span>중개보수(복비)</span>
+          <span class="badge-soft" id="brokerBadge">90만원</span>
+        </summary>
+        <div class="field">
+          <span class="field-label" id="dealLabel">거래 종류</span>
+          <div class="segmented segmented-4" role="group" aria-labelledby="dealLabel" data-segment="dealType">
+            <button type="button" data-value="none" aria-pressed="false">없음</button>
+            <button type="button" data-value="sale" aria-pressed="false">매매</button>
+            <button type="button" data-value="jeonse" class="is-active" aria-pressed="true">전세</button>
+            <button type="button" data-value="wolse" aria-pressed="false">월세</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="dealAmount" id="dealAmountLabel">전세 보증금</label>
+          <div class="input-wrap input-wrap-sm">
+            <input id="dealAmount" type="text" inputmode="numeric" data-money="1" value="300,000,000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <div class="chips" role="group" aria-label="거래금액 빠른 선택">
+            <button type="button" data-deal="200000000">2억</button>
+            <button type="button" data-deal="300000000">3억</button>
+            <button type="button" data-deal="500000000">5억</button>
+            <button type="button" data-deal="800000000">8억</button>
+          </div>
+        </div>
+        <div class="field" id="monthlyField" hidden>
+          <label class="field-label" for="monthly">월세</label>
+          <div class="input-wrap input-wrap-sm">
+            <input id="monthly" type="text" inputmode="numeric" data-money="1" value="0" autocomplete="off" aria-describedby="monthlyHelp">
+            <span class="unit">원</span>
+          </div>
+          <p class="field-help" id="monthlyHelp">월세는 보증금 + 월세×100으로 환산해 계산합니다(5천만원 미만이면 ×70).</p>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="brokerVatChk" aria-label="중개보수에 부가세 10퍼센트 포함">
+          <span class="check-body"><b>부가세 10% 포함</b><small>중개사무소가 일반과세자이면 붙습니다</small></span>
+        </label>
+        <p class="field-help" id="brokerHelp">전세 3억원 → 거래금액 3억원 × 0.3% = 900,000원</p>
+      </details>
+
+      <details class="mini-box" id="miscBox">
+        <summary>
+          <span>기타 · 예비비</span>
+          <span class="badge-soft" id="miscBadge">예비비 10%</span>
+        </summary>
+        <div class="field">
+          <label class="field-label" for="extraCost">기타 비용 <small>엘리베이터 사용료 · 폐기물 · 주차</small></label>
+          <div class="input-wrap input-wrap-sm">
+            <input id="extraCost" type="text" inputmode="numeric" data-money="1" value="0" autocomplete="off" aria-describedby="extraCostHelp">
+            <span class="unit">원</span>
+          </div>
+          <div class="chips" role="group" aria-label="기타 비용 빠른 선택">
+            <button type="button" data-extra="0">없음</button>
+            <button type="button" data-extra="100000">10만</button>
+            <button type="button" data-extra="200000">20만</button>
+            <button type="button" data-extra="300000">30만</button>
+          </div>
+          <p class="field-help" id="extraCostHelp">아파트 엘리베이터 사용료, 대형폐기물 스티커, 주차비처럼 견적에 없는 비용을 넣습니다.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="reserve">예비비 <small>이사 관련 비용 대비</small></label>
+          <div class="input-wrap input-wrap-sm">
+            <input id="reserve" type="number" inputmode="decimal" min="0" max="30" step="1" value="10" autocomplete="off" aria-describedby="reserveHelp">
+            <span class="unit">%</span>
+          </div>
+          <div class="chips" role="group" aria-label="예비비 빠른 선택">
+            <button type="button" data-reserve="0">0%</button>
+            <button type="button" data-reserve="5">5%</button>
+            <button type="button" data-reserve="10">10%</button>
+            <button type="button" data-reserve="15">15%</button>
+          </div>
+          <p class="field-help" id="reserveHelp">당일 추가 인력·자재·특수작업을 대비하는 금액입니다. 복비는 예비비 대상에서 뺍니다.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ══════════ 결과 ══════════ -->
+    <section class="card result-card" id="result">
+      <h2 class="sr-only">계산 결과</h2>
+      <div class="result-head">
+        <div>
+          <p class="result-label" id="resultLabel">예상 이사 총비용</p>
+          <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="totalMain">264</span><span class="won" id="totalUnit">만 200원</span></p>
+          <p class="result-sub" id="resultSub">24평 · 3.5톤 포장이사 · 평일 · 시내</p>
+        </div>
+        <span class="tier-badge" id="rangeBadge">249~279만</span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-cell">
+          <span>이삿짐</span>
+          <strong id="statMoving">95만원</strong>
+        </div>
+        <div class="stat-cell">
+          <span>사다리차</span>
+          <strong id="statLadder">32만원</strong>
+        </div>
+        <div class="stat-cell">
+          <span>청소·도배</span>
+          <strong id="statClean">31만원</strong>
+        </div>
+        <div class="stat-cell">
+          <span>중개보수</span>
+          <strong id="statBroker">90만원</strong>
+        </div>
+      </div>
+      <p class="save-split" id="costSplit"></p>
+
+      <div class="save-box" id="savingBox">
+        <p class="after-title">평일 비수기로 옮기면</p>
+        <p class="save-amount" id="savingAmount">0원 절약</p>
+        <p class="field-help" id="savingNote">지금은 할증이 없는 평일 비수기 기준입니다.</p>
+      </div>
+
+      <div class="cap-box">
+        <p class="after-title">총비용 계산 과정</p>
+        <div class="cap-rows" id="calcRows"></div>
+        <p class="field-help" id="calcNote">이사비는 공개 시세의 가운데 값입니다. 실제 견적은 업체·현장 조건에 따라 달라집니다.</p>
+      </div>
+
+      <p class="insight" id="insight"></p>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="shareBtn">
+          <span aria-hidden="true">📋</span> 결과 복사하기
+        </button>
+      </div>
+
+      <details class="breakdown-box" open id="costBox">
+        <summary>
+          <span>항목별 총비용</span>
+          <span class="summary-hint">비중까지</span>
+        </summary>
+        <div class="table-wrap">
+          <table class="data-table data-table--num" id="costTable">
+            <caption class="sr-only">이삿짐, 사다리차, 입주청소, 도배, 가전, 복비, 예비비 항목별 금액과 비중</caption>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">금액</th><th scope="col">비중</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="field-help">비중은 예비비까지 포함한 총비용 대비입니다. 이사비와 청소는 부가세 포함 견적이 많고, 사다리차와 중개보수는 별도인 경우가 있습니다.</p>
+      </details>
+
+      <details class="breakdown-box" id="brokerTableBox">
+        <summary>
+          <span>중개보수 계산 근거</span>
+          <span class="summary-hint">상한요율·한도액</span>
+        </summary>
+        <div class="table-wrap">
+          <table class="data-table data-table--num" id="brokerTable">
+            <caption class="sr-only">거래 종류별 거래금액, 상한요율, 한도액과 중개보수</caption>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">내용</th><th scope="col">금액</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="field-help" id="brokerNote">요율은 상한이므로 그 안에서 협의할 수 있습니다. 부가세는 별도입니다.</p>
+      </details>
+
+      <details class="breakdown-box" id="ladderTableBox">
+        <summary>
+          <span>사다리차 계산 근거</span>
+          <span class="summary-hint">층수별 편도</span>
+        </summary>
+        <div class="table-wrap">
+          <table class="data-table data-table--num" id="ladderTable">
+            <caption class="sr-only">출발지와 도착지 사다리차 층수와 금액</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">층수</th><th scope="col">금액</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="field-help">1톤은 5톤보다 구간마다 3만원 낮고, 6톤은 3만원, 7.5톤은 6만원 높습니다. 25층 이상은 현장 협의입니다.</p>
+      </details>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="mid" aria-hidden="true" hidden></div>
+
+    <!-- ══════════ 준비 체크리스트 ══════════ -->
+    <section class="card" id="checkCard">
+      <div class="card-head">
+        <h2>D-30 ~ 당일 준비 체크리스트</h2>
+        <p class="card-sub">체크한 항목은 이 기기에만 저장됩니다. 앱을 닫아도 남아 있습니다.</p>
+      </div>
+      <div class="check-progress">
+        <div class="check-bar" aria-hidden="true"><i id="checkBarFill"></i></div>
+        <p class="check-count" id="checkCount">0 / 0 완료</p>
+      </div>
+      <div id="checklist"></div>
+      <div class="result-actions">
+        <button type="button" class="btn btn-ghost" id="checkReset">체크 초기화</button>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="mid2" aria-hidden="true" hidden></div>
+
+    <section class="card faq-card">
+      <h2>자주 묻는 질문</h2>
+      <details class="faq">
+        <summary>24평 포장이사 비용은 얼마인가요?</summary>
+        <p>2026년 공개 시세로 24평은 <strong>3.5톤 기준 80만~110만원</strong>, <strong>5톤 기준 95만~150만원</strong> 사이에서 견적이 나옵니다. 짐의 양과 사다리차 포함 여부에 따라 달라지므로, 같은 조건으로 2~3곳의 방문 견적을 비교하는 것이 정확합니다. 위 계산기에서 톤수를 3.5톤과 5톤으로 바꿔 차이를 확인해 보세요.</p>
+      </details>
+      <details class="faq">
+        <summary>이사 비용은 어떻게 계산하나요?</summary>
+        <p>이삿짐센터 비용은 <strong>톤수별 기준가 × 이사 유형 계수 + 이동 거리 + 날짜 할증</strong>으로 정해집니다. 여기에 사다리차(출발·도착 각각), 입주청소(평수×평당 단가), 도배·가전설치, 중개보수, 예비비를 더해야 실제 나가는 총액이 됩니다. 이 계산기는 그 일곱 가지를 한 화면에서 더합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>손 없는 날이나 주말에 이사하면 얼마나 비싼가요?</summary>
+        <p>공개 자료 기준으로 <strong>손 없는 날 18~30%, 주말·공휴일 9~30%, 성수기(3~5월·9~11월) 20~30%</strong> 할증이 붙습니다. 세 조건이 겹치면 30%를 넘기도 합니다. 이 계산기는 성수기 20%·주말 12%·손 없는 날 18%를 더하고 합계를 35%에서 멈춥니다. 날짜를 평일로 옮기면 얼마가 남는지 위 결과의 ‘평일 비수기로 옮기면’에서 바로 볼 수 있습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>사다리차 비용은 층수마다 얼마인가요?</summary>
+        <p>5톤 기준 편도 1회에 <strong>2~5층 15만원, 10~11층 18만원, 15층 21만원, 20층 28만원, 24층 40만원</strong> 선입니다. 출발지와 도착지에 각각 붙기 때문에 양쪽 모두 쓰면 두 배가 됩니다. 25층 이상은 현장 협의입니다. 엘리베이터를 쓸 수 있다면 사용료 5만~20만원과 사다리차 요금을 비교해 보세요.</p>
+      </details>
+      <details class="faq">
+        <summary>입주청소는 평당 얼마인가요?</summary>
+        <p>공급평수 기준 <strong>평당 1만2천~1만5천원</strong>이 흔한 시세이고, 신축 분진이 심하면 평당 1만8천원까지 올라갑니다. 10평 이하는 평당 계산 대신 18만~25만원의 최소 출장비가 붙습니다. 베란다 확장, 외창, 곰팡이 제거, 에어컨 내부 청소는 보통 별도입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>중개보수(복비)는 어떻게 계산하나요?</summary>
+        <p>주택 중개보수는 <strong>공인중개사법 시행규칙 별표 1의 상한요율</strong> 안에서 협의해 정합니다. 매매는 5억원이면 0.4%(200만원), 9억~12억은 0.5%입니다. 전세·월세는 1억~6억 구간이 0.3%이고, 월세는 <strong>보증금 + 월세×100</strong>을 거래금액으로 봅니다(그 값이 5천만원 미만이면 ×70). 부가세는 별도입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>보관이사는 왜 비싼가요?</summary>
+        <p>집에서 창고로, 창고에서 새 집으로 <strong>두 번 운반</strong>하기 때문입니다. 일반 포장이사의 1.5~2배에 보관료가 더해집니다. 보관료는 5톤 기준 하루 7천~1만5천원 선이지만, 총액에서 차지하는 비중은 10~15% 정도입니다. 보관이사는 사다리차도 두 번 들 수 있어 미리 확인해야 합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>이사비 예비비는 얼마나 잡아야 하나요?</summary>
+        <p>견적에 없던 추가 인력, 자재, 특수작업(피아노·돌침대·대형 TV 벽걸이)과 당일 추가금을 대비해 <strong>이사 관련 비용의 10%</strong> 정도를 잡아 두는 것이 안전합니다. 이 계산기는 기본 10%를 넣고 0~30%까지 바꿀 수 있습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>이사비도 연말정산 공제가 되나요?</summary>
+        <p>세대주가 <strong>취업·학업·질병 등 부득이한 사유</strong>로 이사한 경우에만 이사비 공제가 가능하고, 한도와 증빙 요건이 따로 있습니다. 단순히 더 넓은 집으로 옮긴 경우는 해당되지 않으므로 국세청 안내를 확인하세요.</p>
+      </details>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="bottom" aria-hidden="true" hidden></div>
+
+    <!-- 제휴 상품: config.js 의 coupang.items 에 링크를 넣으면 나타납니다 -->
+    <section class="card promo-card" id="promoSection" hidden>
+      <div class="card-head">
+        <h2 id="promoHeading">이사 전에 챙기는 것</h2>
+        <p class="card-sub" id="promoSub"></p>
+      </div>
+      <div class="promo-grid" id="promoList"></div>
+      <p class="ad-disclosure" id="promoDisclosure"></p>
+    </section>
+
+    <section class="related-apps" aria-labelledby="relatedAppsTitle">
+      <h2 id="relatedAppsTitle">함께 많이 쓰는 계산기</h2>
+      <div class="related-grid">
+        <a class="related-app" href="../brokerage-fee/">
+          <strong>부동산 복비 계산기</strong>
+          <span>매매·전세·월세 요율</span>
+        </a>
+        <a class="related-app" href="../jeonse-safety/">
+          <strong>전세보증금 안전 계산기</strong>
+          <span>보증금 지키는 조건</span>
+        </a>
+        <a class="related-app" href="../jeonse-vs-wolse/">
+          <strong>전세 vs 월세 비교</strong>
+          <span>이사 후 주거비 비교</span>
+        </a>
+        <a class="related-app" href="../monthly-rent-tax/">
+          <strong>월세 세액공제 계산기</strong>
+          <span>이사하고 받는 공제</span>
+        </a>
+        <a class="related-app" href="../living-cost/">
+          <strong>고정비 체크기</strong>
+          <span>새 집 생활비 점검</span>
+        </a>
+        <a class="related-app" href="../housing-loan/">
+          <strong>주택담보대출 계산기</strong>
+          <span>이사와 함께 보는 대출</span>
+        </a>
+        <a class="related-app" href="../car-installment/">
+          <strong>자동차 할부 계산기</strong>
+          <span>차 옮기기 전 점검</span>
+        </a>
+        <a class="related-app" href="../">
+          <strong>전체 계산기</strong>
+          <span>생활 계산기 모아 보기</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p class="disclaimer">
+        <strong>참고용 모의 계산입니다.</strong>
+        이사비·사다리차·입주청소·도배·가전 이전설치는 정부 고시 요금이 없는 민간 시세라,
+        2026년 공개된 업체·플랫폼 자료를 교차 확인한 범위를 기준으로 계산했습니다.
+        중개보수는 공인중개사법 시행규칙 제20조와 별표 1(2021년 10월 19일 개정, 2026년 11월 현재 유지)의
+        상한요율·한도액을 적용했으며, 실제 금액은 중개사와의 협의로 정해집니다.
+        날짜 할증은 업계 공개 자료의 범위를 단순화한 가정값입니다.
+        실제 견적·고지 금액은 업체와 등록 관청 안내를 따르세요.
+        입력값과 체크리스트는 기기 안에만 저장되고 어디로도 전송되지 않습니다.
+      </p>
+      <p class="footer-links">
+        <a href="https://www.easylaw.go.kr/" target="_blank" rel="noopener">찾기쉬운 생활법령</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.iros.go.kr/" target="_blank" rel="noopener">인터넷등기소</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.gov.kr/" target="_blank" rel="noopener">정부24 전입신고</a>
+        <span aria-hidden="true">·</span>
+        <a href="../">전체 계산기</a>
+        <span aria-hidden="true">·</span>
+        <a href="../brokerage-fee/">복비 계산기</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener">운영 블로그</a>
+        <span aria-hidden="true">·</span>
+        <a href="privacy.html">개인정보처리방침</a>
+      </p>
+      <p class="footer-meta">
+        <span>기준일 <time id="dataDate" datetime="2026-11-29">2026-11-29</time></span>
+        <span aria-hidden="true">·</span>
+        <span>v<span id="appVersion">1.0.0</span></span>
+        <span aria-hidden="true">·</span>
+        <span>개인정보를 저장하지 않습니다</span>
+      </p>
+      <p class="ad-disclosure" id="footerDisclosure" hidden></p>
+    </footer>
+  </main>
+</div>
+
+<div class="sticky-result" id="stickyResult" hidden>
+  <div class="sticky-cell">
+    <span>총비용</span>
+    <strong id="stickyTotal">—</strong>
+  </div>
+  <div class="sticky-cell">
+    <span>이삿짐</span>
+    <strong id="stickyMoving">—</strong>
+  </div>
+  <a class="sticky-jump" href="#result">자세히</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript">이 계산기는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</div>
+</noscript>
+
+<script src="config.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

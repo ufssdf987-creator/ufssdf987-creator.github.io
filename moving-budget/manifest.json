@@ -1,0 +1,51 @@
+{
+  "id": "/moving-budget/",
+  "name": "이사·입주 총비용 계산기",
+  "short_name": "이사 총비용",
+  "description": "평수와 톤수만 넣으면 포장이사비에 사다리차·입주청소·도배·중개보수·예비비를 더한 이사 총비용과 평일 이동 시 절약액을 계산합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "background_color": "#eef2f8",
+  "theme_color": "#0e1726",
+  "categories": ["utilities", "productivity", "lifestyle"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "이사 비용 계산",
+      "short_name": "비용 계산",
+      "url": "./index.html#inputCard",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "이사 준비 체크리스트",
+      "short_name": "체크리스트",
+      "url": "./index.html#checkCard",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}

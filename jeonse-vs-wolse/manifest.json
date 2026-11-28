@@ -1,0 +1,57 @@
+{
+  "id": "/jeonse-vs-wolse/",
+  "name": "전세 vs 월세 계산기",
+  "short_name": "전세 vs 월세",
+  "description": "전세대출 이자·기회비용·보증료와 월세−세액공제를 같은 기준으로 비교하고, 2026년 법정 전환율 5.25% 기준 적정 월세와 손익분기 전세대출 금리·월세액을 계산합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "background_color": "#eef2f8",
+  "theme_color": "#0e1726",
+  "categories": ["finance", "lifestyle", "utilities"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "월 부담 비교",
+      "short_name": "비교",
+      "url": "./index.html#compare",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "적정 월세 판정",
+      "short_name": "적정 월세",
+      "url": "./index.html#rate",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "손익분기 보기",
+      "short_name": "손익분기",
+      "url": "./index.html#even",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}
