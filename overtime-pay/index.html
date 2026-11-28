@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VT5ZN84FWQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VT5ZN84FWQ');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>주휴·야간·연장수당 계산기 | 2026 최저시급 10,320원 실수령액</title>
+<meta name="description" content="2026년 최저시급 10,320원 기준으로 주휴수당, 연장·야간·휴일 가산수당, 주급·월급(4.345주), 3.3%·4대보험 세후 실수령액과 주휴 포함 환산시급을 바로 계산합니다. 주 15시간·개근 조건과 5인 미만 사업장 가산 제외까지 반영합니다.">
+<meta name="keywords" content="주휴수당 계산기, 주휴수당, 연장수당, 야간수당, 휴일수당, 알바 주휴수당, 2026 최저임금, 최저시급 10320, 시급 계산기, 실수령액 계산, 4대보험 공제, 3.3% 공제, 주휴 포함 시급">
+<meta name="author" content="이안이 아빠의 공간">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ufssdf987-creator.github.io/overtime-pay/">
+<meta name="theme-color" content="#eef2f7">
+<meta name="theme-color" content="#eef2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070c16" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="주휴·연장수당">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="주휴·야간·연장수당 계산기">
+<meta property="og:title" content="2026 주휴수당·연장·야간수당 계산기">
+<meta property="og:description" content="시급과 근무시간만 넣으면 주휴수당·가산수당·월 실수령액이 바로 나옵니다. 2026 최저시급 10,320원 기준.">
+<meta property="og:url" content="https://ufssdf987-creator.github.io/overtime-pay/">
+<meta property="og:image" content="https://ufssdf987-creator.github.io/overtime-pay/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 주휴수당·연장·야간수당 계산기">
+<meta name="twitter:description" content="주휴 15시간 조건, 연장·야간·휴일 가산, 3.3%·4대보험 세후 실수령액까지 한 화면에서.">
+<meta name="twitter:image" content="https://ufssdf987-creator.github.io/overtime-pay/icons/og-image.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script>
+  /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
+  (function () {
+    try {
+      var saved = localStorage.getItem('otp.theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light'));
+    } catch (e) { /* 저장소 접근 불가 시 기본 라이트 */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "주휴·야간·연장수당 계산기",
+  "url": "https://ufssdf987-creator.github.io/overtime-pay/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "2026년 최저시급 10,320원 기준으로 주휴수당과 연장·야간·휴일 가산수당, 주급·월급, 3.3%·4대보험 세후 실수령액을 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "2026년 최저시급 10,320원 자동 불러오기와 직접 입력",
+    "주 15시간·개근 조건에 따른 주휴수당 자동 판정",
+    "연장근로 50%, 야간근로(22~06시) 50%, 휴일근로 8시간 초과 100% 가산",
+    "5인 미만 사업장 가산수당 미적용 반영",
+    "주급과 월급(4.345주) 환산",
+    "3.3% 원천징수·4대보험·소득세 공제 후 실수령액",
+    "주휴 포함 환산시급과 세후 실질 시급"
+  ]
+}
+</script>
+<!-- Google AdSense — 사이트 확인·광고 로딩용 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img" focusable="false">
+          <defs>
+            <linearGradient id="clockGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="46" height="46" rx="13" fill="none" stroke="currentColor" stroke-opacity=".18"/>
+          <circle cx="24" cy="23" r="13.5" fill="none" stroke="url(#clockGrad)" stroke-width="4.4"/>
+          <path d="M24 15.5V23l5.4 3.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" opacity=".9"/>
+          <path d="M9.5 34.5c4 3.4 9 5 14.5 5s10.5-1.6 14.5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".28"/>
+          <circle cx="24" cy="23" r="2.4" fill="url(#clockGrad)"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>주휴·연장수당</h1>
+        <p>2026 최저시급 10,320원 · 주휴·야간·휴일</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="icon-btn install-btn" id="installBtn" hidden>앱 설치</button>
+      <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-label="화면 테마 바꾸기" title="라이트/다크 전환">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="ad-slot" data-ad-slot="top" aria-hidden="true" hidden></div>
+
+    <div class="rule-strip" role="note" aria-label="2026년 기준 요약">
+      <span class="rule-chip">2026</span>
+      <span class="rule-item">최저 <b>10,320원</b></span>
+      <span class="rule-dot" aria-hidden="true">·</span>
+      <span class="rule-item">주휴 <b>15시간</b></span>
+      <span class="rule-dot" aria-hidden="true">·</span>
+      <span class="rule-item">연장·야간 <b>+50%</b></span>
+      <span class="rule-dot" aria-hidden="true">·</span>
+      <span class="rule-item">휴일 <b>최대 2배</b></span>
+    </div>
+
+    <!-- ══════════ 입력 ══════════ -->
+    <section class="card" id="inputCard">
+      <div class="card-head">
+        <h2>내 근무 조건</h2>
+        <p class="card-sub">값을 바꾸면 아래 주급·월급이 바로 바뀝니다.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-label-row">
+          <label class="field-label" for="wage">시급</label>
+          <span class="mini-check" id="minWageBadge">2026 최저임금 10,320원</span>
+        </div>
+        <div class="input-wrap input-wrap-wage">
+          <input id="wage" type="text" inputmode="numeric" data-money="1" value="10,320" autocomplete="off" aria-describedby="wageHelp">
+          <span class="unit">원</span>
+        </div>
+        <div class="chips" role="group" aria-label="시급 빠른 선택">
+          <button type="button" data-wage="10320" class="is-active">최저 10,320</button>
+          <button type="button" data-wage="12000">12,000</button>
+          <button type="button" data-wage="15000">15,000</button>
+          <button type="button" data-wage="20000">20,000</button>
+        </div>
+        <p class="field-help" id="wageHelp">2026년 법정 최저임금 <strong>10,320원</strong> · 월 209시간 기준 2,156,880원. 수습 3개월 이내는 10% 감액(9,288원)도 가능합니다.</p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="field-label" for="hoursPerDay">1일 근무시간 <small>휴게 제외</small></label>
+          <div class="input-wrap input-wrap-sm">
+            <input id="hoursPerDay" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="8" autocomplete="off">
+            <span class="unit">시간</span>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="daysPerWeek">주 근무일수</label>
+          <div class="select-wrap">
+            <select id="daysPerWeek"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="hours-readout">
+        <div class="hours-cell">
+          <span>주 소정근로</span>
+          <strong id="scheduledText">40시간</strong>
+        </div>
+        <div class="hours-cell">
+          <span>주휴시간</span>
+          <strong id="holidayHoursText">8시간</strong>
+        </div>
+        <div class="hours-cell">
+          <span>주휴수당</span>
+          <strong id="holidayPayText">82,560원</strong>
+        </div>
+      </div>
+      <p class="field-help" id="holidayHelp">주 15시간 이상 + 그 주 소정근로일 개근이면 주휴수당이 생깁니다. 주휴시간은 주 40시간에 비례해 최대 8시간입니다.</p>
+
+      <label class="toggle toggle-line" for="attended">
+        <input type="checkbox" id="attended" checked>
+        <span class="toggle-track" aria-hidden="true"></span>
+        <span class="toggle-text">이번 주 소정근로일 개근<small>결근이 있는 주는 주휴수당이 없습니다</small></span>
+      </label>
+
+      <div class="field">
+        <span class="field-label" id="sizeLabel">사업장 규모 <small>가산수당 적용 여부</small></span>
+        <div class="segmented segmented-sm" role="group" aria-labelledby="sizeLabel" data-segment="size">
+          <button type="button" data-value="over5" class="is-active" aria-pressed="true">5인 이상</button>
+          <button type="button" data-value="under5" aria-pressed="false">5인 미만</button>
+        </div>
+        <p class="field-help" id="sizeHelp">5인 이상 사업장은 연장·야간·휴일 가산이 법으로 정해져 있습니다.</p>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="extraLabel">추가 근로 <small>주 기준 · 없으면 0</small></span>
+        <div class="extra-grid" role="group" aria-labelledby="extraLabel">
+          <div class="extra-cell">
+            <label for="overtimeHours">연장</label>
+            <div class="input-wrap input-wrap-xs">
+              <input id="overtimeHours" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="0" autocomplete="off">
+              <span class="unit">h</span>
+            </div>
+          </div>
+          <div class="extra-cell">
+            <label for="nightHours">야간</label>
+            <div class="input-wrap input-wrap-xs">
+              <input id="nightHours" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="0" autocomplete="off">
+              <span class="unit">h</span>
+            </div>
+          </div>
+          <div class="extra-cell">
+            <label for="holidayHours">휴일</label>
+            <div class="input-wrap input-wrap-xs">
+              <input id="holidayHours" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="0" autocomplete="off">
+              <span class="unit">h</span>
+            </div>
+          </div>
+        </div>
+        <p class="field-help" id="extraHelp">야간은 22시~06시 근로입니다. 연장·휴일과 겹치는 시간도 그대로 넣으면 가산이 더해집니다(연장+야간 = 2배).</p>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="deductLabel">공제 방식 <small>세후 실수령액</small></span>
+        <div class="segmented segmented-sm segmented-3" role="group" aria-labelledby="deductLabel" data-segment="deduction">
+          <button type="button" data-value="none" aria-pressed="false">공제 없음</button>
+          <button type="button" data-value="freelance" aria-pressed="false">3.3%</button>
+          <button type="button" data-value="social" class="is-active" aria-pressed="true">4대보험</button>
+        </div>
+        <p class="field-help" id="deductHelp">직장(근로소득)이면 4대보험, 프리랜서·사업소득으로 받으면 3.3%입니다.</p>
+      </div>
+
+      <details class="mini-box" id="socialBox">
+        <summary>
+          <span>4대보험·소득세 상세</span>
+          <span class="badge-soft" id="socialBadge">본인+1</span>
+        </summary>
+        <div class="step-grid">
+          <div class="step-row">
+            <span class="step-label">부양가족 <small>본인 제외</small></span>
+            <div class="stepper stepper-sm">
+              <button type="button" data-step="dependents" data-delta="-1" aria-label="부양가족 줄이기">−</button>
+              <output id="dependentsOut" aria-live="polite">1</output>
+              <button type="button" data-step="dependents" data-delta="1" aria-label="부양가족 늘리기">+</button>
+            </div>
+          </div>
+          <div class="step-row">
+            <span class="step-label">20세 이하 자녀 <small>자녀세액공제</small></span>
+            <div class="stepper stepper-sm">
+              <button type="button" data-step="children" data-delta="-1" aria-label="자녀 수 줄이기">−</button>
+              <output id="childrenOut" aria-live="polite">0</output>
+              <button type="button" data-step="children" data-delta="1" aria-label="자녀 수 늘리기">+</button>
+            </div>
+          </div>
+        </div>
+        <p class="field-help">부양가족(배우자·부모·자녀) 1인당 기본공제 150만원, 자녀 1명당 15만~30만원 세액공제를 반영합니다. 회사가 떼는 세금은 간이세액표를 쓰므로 몇만 원 차이가 날 수 있습니다.</p>
+      </details>
+    </section>
+
+    <!-- ══════════ 결과 ══════════ -->
+    <section class="card result-card" id="result">
+      <div class="result-head">
+        <div>
+          <p class="result-label" id="resultLabel">월 예상 급여 (세전)</p>
+          <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="payMain">215</span><span class="won" id="payUnit">만원</span></p>
+          <p class="result-sub" id="paySub">주 40시간 · 시급 10,320원 · 월 4.345주</p>
+        </div>
+        <span class="tier-badge" id="payBadge">주휴 포함</span>
+      </div>
+
+      <ul class="elig-list" id="eligList"></ul>
+
+      <div class="stat-grid">
+        <div class="stat-cell">
+          <span>주급 (세전)</span>
+          <strong id="statWeekly">—</strong>
+        </div>
+        <div class="stat-cell">
+          <span>주휴수당</span>
+          <strong id="statHoliday">—</strong>
+        </div>
+        <div class="stat-cell">
+          <span>월 실수령 (세후)</span>
+          <strong id="statNet">—</strong>
+        </div>
+        <div class="stat-cell">
+          <span>주휴 포함 시급</span>
+          <strong id="statHourly">—</strong>
+        </div>
+      </div>
+
+      <details class="breakdown-box" open id="breakBox">
+        <summary>
+          <span>주급 계산 내역</span>
+          <span class="summary-hint" id="breakHint">시급 10,320원</span>
+        </summary>
+        <div class="table-wrap">
+          <table class="data-table data-table--num" id="breakTable">
+            <caption class="sr-only">항목별 근로시간·가산배수·금액</caption>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">시간</th><th scope="col">배수</th><th scope="col">금액</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="field-help" id="breakNote">주급 합계에 4.345주를 곱해 월급을 냅니다. 실제 월급은 그 달의 주 수에 따라 조금 달라집니다.</p>
+      </details>
+
+      <div class="deduct-box" id="deductBox">
+        <div class="deduct-head">
+          <span id="deductTitle">4대보험·소득세 공제</span>
+          <strong id="deductTotal">—</strong>
+        </div>
+        <div class="deduct-rows" id="deductRows"></div>
+        <div class="deduct-net">
+          <span>월 실수령액</span>
+          <strong id="deductNet">—</strong>
+        </div>
+      </div>
+
+      <p class="insight" id="insight"></p>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="shareBtn">
+          <span aria-hidden="true">📋</span> 결과 복사하기
+        </button>
+      </div>
+
+      <details class="breakdown-box" open id="holidayTableBox">
+        <summary>
+          <span>주 소정근로시간별 주휴수당</span>
+          <span class="summary-hint">2026 최저시급</span>
+        </summary>
+        <div class="table-wrap">
+          <table class="data-table data-table--num" id="holidayTable">
+            <caption class="sr-only">2026년 최저시급 10,320원 기준 주휴수당</caption>
+            <thead>
+              <tr><th scope="col">주 소정근로</th><th scope="col">주휴시간</th><th scope="col">주휴수당</th><th scope="col">한 달(4.345주)</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="field-help">주 15시간 미만은 주휴수당이 없습니다. 주 40시간을 넘겨도 주휴시간은 8시간에서 멈춥니다.</p>
+      </details>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="mid" aria-hidden="true" hidden></div>
+
+    <!-- ══════════ 기준 설명 ══════════ -->
+    <section class="card">
+      <div class="card-head">
+        <h2>2026년 최저임금과 주휴수당</h2>
+        <p class="card-sub">고용노동부 고시 제2025-47호 · 2026년 1월 1일~12월 31일 적용</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="sr-only">2026년 최저임금</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">금액과 기준</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">시간급</th><td class="cell-wrap"><b>10,320원</b><small>모든 업종 동일하게 적용</small></td></tr>
+            <tr><th scope="row">일급</th><td class="cell-wrap"><b>82,560원</b><small>1일 8시간 기준</small></td></tr>
+            <tr><th scope="row">월급</th><td class="cell-wrap"><b>2,156,880원</b><small>주 40시간 · 월 209시간(유급주휴 8시간 포함)</small></td></tr>
+            <tr><th scope="row">수습 감액</th><td class="cell-wrap"><b>9,288원</b><small>1년 이상 계약 + 수습 3개월 이내, 최저임금의 10% 감액</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="tips">
+        <li><strong>주휴수당은 최저임금 비교에서 빠집니다.</strong> 유급휴일에 대한 임금이라 소정근로 시급과 따로 봅니다. 시급이 10,320원이면 주휴수당은 더 받아야 하고, ‘주휴 포함 시급 12,384원’처럼 적은 계약은 12,384원을 1.2로 나눈 기본시급이 10,320원 이상이면 적법합니다.</li>
+        <li><strong>주휴수당 조건은 두 가지</strong>입니다. 4주 평균 1주 소정근로시간 15시간 이상, 그리고 그 주 소정근로일 개근. 지각·조퇴·연차는 결근이 아닙니다.</li>
+        <li><strong>5인 미만 사업장도 주휴수당은 줍니다.</strong> 근로기준법 시행령 별표 1에 제55조 제1항이 들어 있어 가산수당만 빠집니다.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>연장·야간·휴일 가산수당</h2>
+        <p class="card-sub">근로기준법 제56조 · 상시 5명 이상 사업장에 적용</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="sr-only">가산수당 지급 기준</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">가산과 총 지급</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">연장근로<small>1일 8시간·주 40시간 초과</small></th>
+              <td class="cell-wrap"><b>50% 가산 → 1.5배</b><small>통상임금 기준</small></td></tr>
+            <tr><th scope="row">야간근로<small>22:00~06:00</small></th>
+              <td class="cell-wrap"><b>50% 가산 → 0.5배 추가</b><small>기본임금은 소정·연장 계산에 포함</small></td></tr>
+            <tr><th scope="row">휴일근로 8시간 이내</th>
+              <td class="cell-wrap"><b>50% 가산 → 1.5배</b><small>일하지 않아도 받는 유급휴일 임금과는 별도</small></td></tr>
+            <tr><th scope="row">휴일근로 8시간 초과</th>
+              <td class="cell-wrap"><b>100% 가산 → 2배</b><small>초과한 시간에만 적용</small></td></tr>
+            <tr><th scope="row">5인 미만 사업장</th>
+              <td class="cell-wrap"><b>가산 없음 → 1배</b><small>근로계약·취업규칙에 가산을 정했다면 약정대로</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="tips">
+        <li><strong>야간이면서 연장이면 가산이 겹칩니다.</strong> 22시 이후 2시간 연장근무는 1.5배(연장) + 0.5배(야간) = 2배로 계산합니다.</li>
+        <li><strong>야간 근로는 시간대 기준</strong>입니다. 저녁 10시부터 다음 날 오전 6시 사이에 일한 시간이면 됩니다.</li>
+        <li><strong>5인 미만이면 가산 의무가 없습니다.</strong> 다만 근로계약·취업규칙에 가산을 정했다면 그 약정이 우선합니다.</li>
+        <li><strong>연장근로는 주 12시간 한도</strong>가 있습니다(5인 이상). 한도를 넘겨 일했다면 그 시간도 임금은 받아야 합니다.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="mid2" aria-hidden="true" hidden></div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>3.3%와 4대보험, 뭐가 다른가요</h2>
+        <p class="card-sub">같은 월급이라도 떼는 금액이 다릅니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="sr-only">공제 방식 비교</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">떼는 항목과 부담</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">공제 없음</th><td class="cell-wrap"><b>0%</b><small>일용·단기·현금 지급처럼 아무것도 떼지 않는 경우</small></td></tr>
+            <tr><th scope="row">3.3%</th><td class="cell-wrap"><b>3.3%</b><small>소득세 3% + 지방소득세 0.3% (사업소득 원천징수)</small></td></tr>
+            <tr><th scope="row">4대보험</th><td class="cell-wrap"><b>9.7174% + 근로소득세</b><small>국민연금 4.75% · 건강 3.595% · 장기요양 0.4724% · 고용 0.9%</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="tips">
+        <li><strong>4대보험은 회사가 절반을 냅니다.</strong> 위 요율은 근로자 부담분만입니다. 회사 부담까지 합치면 국민연금·건강보험은 각각 두 배입니다.</li>
+        <li><strong>월 60시간 미만이면 4대보험 가입 대상이 아닐 수 있습니다.</strong> 1개월 이상 일하더라도 초단시간 근로자는 가입 의무가 없어 3.3%로 처리하는 경우가 많습니다.</li>
+        <li><strong>3.3%는 다음 해 5월 종합소득세 신고</strong>로 정산합니다. 4대보험은 연말정산으로 소득세를 정산합니다.</li>
+      </ul>
+    </section>
+
+    <section class="card faq-card">
+      <h2>자주 묻는 질문</h2>
+      <details class="faq">
+        <summary>주휴수당은 얼마인가요?</summary>
+        <p>하루치 소정근로시간에 시급을 곱한 금액입니다. 주 5일·하루 8시간이면 8시간분, 주 3일·하루 6시간(주 18시간)이면 18÷40×8=3.6시간분입니다. 2026년 최저시급 10,320원이면 각각 <strong>82,560원</strong>, <strong>37,152원</strong>입니다. 주 40시간을 넘겨도 8시간분에서 늘지 않습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>주 15시간은 어떻게 세나요?</summary>
+        <p>4주 동안(4주를 못 채우면 그 기간)을 <strong>평균</strong>해 1주 소정근로시간이 15시간 이상이면 됩니다. 계약서에 적힌 소정근로시간이 기준이고, 실제로 더 일한 연장근로 시간은 넣지 않습니다. 계약은 12시간인데 매주 20시간씩 일했다면 소정근로시간을 다툴 여지가 있으니 근무표·문자를 모아 두세요.</p>
+      </details>
+      <details class="faq">
+        <summary>결근하면 그 주 주휴수당은 없나요?</summary>
+        <p>네, 그 주는 없습니다. 다음 주를 개근하면 다음 주 몫은 그대로 받습니다. 지각·조퇴·연차·공휴일·회사 사정 휴업은 결근으로 보지 않습니다. 다만 한 주 소정근로일을 전부 연차로 쉬어 출근한 날이 하루도 없으면 개근으로 보지 않습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>알바인데 연장수당을 받을 수 있나요?</summary>
+        <p>상시 5명 이상 사업장이면 근로기준법 제56조가 적용돼 아르바이트도 받습니다. 단시간근로자는 계약한 소정근로시간을 넘긴 시간에 50% 가산이 붙습니다(기간제법 제6조 제3항). 5인 미만이면 법정 가산 의무는 없고, 계약에 정한 대로 받습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>야간수당은 22시 이후 전부인가요?</summary>
+        <p>22시부터 다음 날 06시 사이에 일한 시간 전부입니다. 그 시간이 연장근로나 휴일근로와 겹치면 가산을 각각 더합니다. 예를 들어 휴일 22시~24시 2시간은 휴일 1.5배 + 야간 0.5배 = 2배입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>월급은 어떻게 계산하나요?</summary>
+        <p>주급에 1년 평균 주 수 <strong>4.345주</strong>(365÷12÷7)를 곱합니다. 그래서 2월처럼 주가 적은 달은 실제로 덜 받고, 5주가 있는 달은 더 받습니다. 최저임금 월 환산액 2,156,880원은 209시간(주 48시간×4.345를 반올림) 기준이라 이 계산보다 몇천 원 클 수 있습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>계산한 실수령액과 통장에 들어온 돈이 달라요.</summary>
+        <p>회사는 국세청 <strong>근로소득 간이세액표</strong>로 소득세를 떼기 때문에 이 계산(연간 결정세액÷12)과 몇만 원 차이가 날 수 있습니다. 식대·교통비 비과세, 상여금, 연차수당, 회사별 복리후생비 공제도 여기에 없습니다. 급여명세서의 공제 내역과 비교해 보세요.</p>
+      </details>
+      <details class="faq">
+        <summary>주휴수당을 시급에 포함해 계약할 수 있나요?</summary>
+        <p>포함해 지급하기로 약정할 수는 있지만, 그때는 시급이 주휴를 포함한 금액(최저 12,384원)이어야 최저임금을 지키는 것입니다. 계약서에 "주휴 포함 시급"이라고 적혀 있다면 실제로 받는 총액을 209시간 기준으로 나눠 10,320원이 넘는지 확인하세요.</p>
+      </details>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="bottom" aria-hidden="true" hidden></div>
+
+    <!-- 제휴 상품: config.js 의 coupang.items 에 링크를 넣으면 나타납니다 -->
+    <section class="card promo-card" id="promoSection" hidden>
+      <div class="card-head">
+        <h2 id="promoHeading">함께 보면 좋은 것</h2>
+        <p class="card-sub" id="promoSub"></p>
+      </div>
+      <div class="promo-grid" id="promoList"></div>
+      <p class="ad-disclosure" id="promoDisclosure"></p>
+    </section>
+
+    <section class="related-apps" aria-labelledby="relatedAppsTitle">
+      <h2 id="relatedAppsTitle">함께 많이 쓰는 계산기</h2>
+      <div class="related-grid">
+        <a class="related-app" href="../salary-net/">
+          <strong>연봉 실수령액 계산기</strong>
+          <span>4대보험·소득세 공제</span>
+        </a>
+        <a class="related-app" href="../severance-pay/">
+          <strong>퇴직금·실업급여 계산기</strong>
+          <span>평균임금·구직급여</span>
+        </a>
+        <a class="related-app" href="../njob-tax/">
+          <strong>3.3% 프리랜서 세금</strong>
+          <span>원천징수·종합소득세</span>
+        </a>
+        <a class="related-app" href="../health-insurance/">
+          <strong>건강보험료·피부양자</strong>
+          <span>보험료 7.19%·자격</span>
+        </a>
+        <a class="related-app" href="../living-cost/">
+          <strong>고정비 체크기</strong>
+          <span>월급에서 새는 돈</span>
+        </a>
+        <a class="related-app" href="../kpass-transit/">
+          <strong>K패스 환급 계산기</strong>
+          <span>교통비 월 환급액</span>
+        </a>
+        <a class="related-app" href="../year-end-tax/">
+          <strong>연말정산 환급 계산기</strong>
+          <span>부양가족·세액공제</span>
+        </a>
+        <a class="related-app" href="../utility-bill/">
+          <strong>전기·가스요금 계산기</strong>
+          <span>누진제·에너지캐시백</span>
+        </a>
+        <a class="related-app" href="../">
+          <strong>전체 계산기</strong>
+          <span>생활 계산기 모아 보기</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p class="disclaimer">
+        <strong>참고용 모의 계산입니다.</strong>
+        2026년 최저임금은 고용노동부 고시 제2025-47호(2025.8.5., 시간급 10,320원)를,
+        주휴수당은 근로기준법 제18조 제3항·제55조와 시행령 제30조·별표 2를,
+        연장·야간·휴일 가산은 근로기준법 제56조를 반영했습니다.
+        4대보험료율은 2026년 기준(국민연금 9.5%·건강보험 7.19%·장기요양 0.9448%·고용보험 1.8%)의
+        근로자 부담분이고, 소득세는 소득세법 기본세율로 추정한 값입니다.
+        실제 금액은 근로계약·취업규칙·회사 급여 처리·세무 신고로 정해지며, 이 결과로 지급을 보장하지 않습니다.
+        입력값은 기기 안에만 저장되고 어디로도 전송되지 않습니다.
+      </p>
+      <p class="footer-links">
+        <a href="https://www.moel.go.kr/" target="_blank" rel="noopener">고용노동부</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://labor.moel.go.kr/minwonSysInfo/minwagesys.do" target="_blank" rel="noopener">최저임금 확인</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B7%BC%EB%A1%9C%EA%B8%B0%EC%A4%80%EB%B2%95" target="_blank" rel="noopener">근로기준법</a>
+        <span aria-hidden="true">·</span>
+        <a href="../">전체 계산기</a>
+        <span aria-hidden="true">·</span>
+        <a href="../salary-net/">연봉 실수령액</a>
+        <span aria-hidden="true">·</span>
+        <a href="../severance-pay/">퇴직금</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener">운영 블로그</a>
+        <span aria-hidden="true">·</span>
+        <a href="privacy.html">개인정보처리방침</a>
+      </p>
+      <p class="footer-meta">
+        <span>기준일 <time id="dataDate" datetime="2026-11-29">2026-11-29</time></span>
+        <span aria-hidden="true">·</span>
+        <span>v<span id="appVersion">1.0.0</span></span>
+        <span aria-hidden="true">·</span>
+        <span>개인정보를 저장하지 않습니다</span>
+      </p>
+      <p class="ad-disclosure" id="footerDisclosure" hidden></p>
+    </footer>
+  </main>
+</div>
+
+<div class="sticky-result" id="stickyResult" hidden>
+  <div class="sticky-cell">
+    <span>월 세전</span>
+    <strong id="stickyGross">—</strong>
+  </div>
+  <div class="sticky-cell">
+    <span>월 실수령</span>
+    <strong id="stickyNet">—</strong>
+  </div>
+  <a class="sticky-jump" href="#result">자세히</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript">이 계산기는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</div>
+</noscript>
+
+<script src="config.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

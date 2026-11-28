@@ -1,0 +1,57 @@
+{
+  "id": "/stock-tax/",
+  "name": "해외주식 양도소득세 계산기",
+  "short_name": "해외주식 양도세",
+  "description": "2026년 해외주식 양도소득세 22%(국세 20% + 지방 2%), 250만원 기본공제, 연말 손익통산 절세액과 세금 0원까지 필요한 손실, 증여 후 1년 이내 양도 이월과세를 계산합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "background_color": "#eef2f8",
+  "theme_color": "#0e1726",
+  "categories": ["finance", "utilities"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "세금 계산",
+      "short_name": "세금 계산",
+      "url": "./index.html#calc",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "연말 손익통산 절세",
+      "short_name": "연말 절세",
+      "url": "./index.html#save",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "증여 이월과세",
+      "short_name": "증여·신고",
+      "url": "./index.html#gift",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}

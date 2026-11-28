@@ -1,0 +1,51 @@
+{
+  "id": "/inheritance-tax/",
+  "name": "2026 상속세·공제 계산기 — 일괄공제 5억·배우자공제·사전증여",
+  "short_name": "상속세",
+  "description": "상속재산·채무·10년 내 사전증여를 넣으면 2026년 기준 상속세 과세가액·상속공제·과세표준·산출세액과 신고세액공제 3%를 반영한 납부할 세액, 상속세 0원 면제한도(배우자 유 10억·무 5억)를 계산합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "background_color": "#eef2f8",
+  "theme_color": "#0e1726",
+  "categories": ["finance", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "상속세 계산",
+      "short_name": "상속세",
+      "url": "./index.html#result",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "0원 면제한도",
+      "short_name": "면제한도",
+      "url": "./index.html#zeroBox",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}

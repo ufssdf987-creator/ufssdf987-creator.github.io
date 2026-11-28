@@ -1,0 +1,57 @@
+{
+  "id": "/jeonse-safety/",
+  "name": "전세보증보험·전세가율 계산기",
+  "short_name": "전세보증보험",
+  "description": "2026년 HUG·HF·SGI 전세보증금반환보증 가입 가능 여부와 최대 보증금, 전세가율 위험도, 보증료를 한 번에 계산합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "background_color": "#eef2f8",
+  "theme_color": "#0e1726",
+  "categories": ["finance", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "보증금 안전진단",
+      "short_name": "안전진단",
+      "url": "./index.html#check",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "전세가율 위험도",
+      "short_name": "전세가율",
+      "url": "./index.html#rate",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "보증료 비교",
+      "short_name": "보증료",
+      "url": "./index.html#fee",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}
