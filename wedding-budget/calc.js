@@ -96,6 +96,49 @@
     { limit: Infinity, rate: 0.50, deduction: 460000000 }
   ];
 
+  /* ── 2026년 평균 참고치 (화면의 '평균 예시 채우기' 버튼에서만 사용) ──
+     앱은 0원에서 시작하고, 사용자가 자기 견적을 넣는 것이 원칙입니다.
+     아래 값은 '요즘 평균이 궁금할 때' 눌러 보는 참고 예시일 뿐입니다. */
+  var AVERAGE_FILL = {
+    guests: 200,
+    guaranteed: 200,
+    mealPerGuest: 60000,
+    hallFee: 3500000,
+    decor: 780000,
+    sdmPackage: 3000000,
+    studio: 1400000,
+    dress: 1600000,
+    makeup: 820000,
+    snap: 750000,
+    jewelry: 5880000,
+    yedan: 10300000,
+    yibaji: 1550000,
+    honeymoon: 7630000,
+    appliance: 8000000,
+    furniture: 5000000,
+    living: 1450000,
+    deposit: 300000000,
+    loan: 100000000,
+    rate: 3.5,
+    giftPerGuest: 100000,
+    giftExtra: 0,
+    groomSupport: 100000000,
+    brideSupport: 100000000,
+    groomPrior: 0,
+    bridePrior: 0,
+    etcCost: 0,
+    reservePct: 5
+  };
+
+  /* ── 세금 혜택 (2026년 11월 현행) ─────────────────────────
+     · 결혼(혼인)세액공제: 조세특례제한법 §92. 2024.1.1~2026.12.31 혼인신고분,
+       1인 50만원, 생애 1회, 혼인신고한 해의 종합소득산출세액에서 공제.
+     · 혼인·출산 증여재산공제: 상증법 §53의2. 1억원(출산과 합산 1억 한도). */
+  var BENEFIT = {
+    marriageTaxCredit: 500000,
+    marriageTaxCreditCouple: 1000000
+  };
+
   var LIMITS = {
     guests: { min: 0, max: 2000 },
     guaranteed: { min: 0, max: 2000 },
@@ -532,6 +575,20 @@
     }
   ];
 
+  /* ── 세금 혜택 합계 ───────────────────────────────────────
+   * @param {number} taxSaved 혼인공제로 아낀 증여세
+   * 혼인세액공제는 '낼 소득세가 있을 때' 최대치이므로 max 로 표기합니다.
+   */
+  function benefitSummary(taxSaved) {
+    var saved = Math.max(0, Math.round(num(taxSaved, 0)));
+    return {
+      creditPerPerson: BENEFIT.marriageTaxCredit,
+      credit: BENEFIT.marriageTaxCreditCouple,
+      saved: saved,
+      total: BENEFIT.marriageTaxCreditCouple + saved
+    };
+  }
+
   function checklistItems() {
     var out = [];
     CHECKLIST.forEach(function (phase) {
@@ -547,6 +604,9 @@
     GIFT: GIFT,
     GIFT_BRACKETS: GIFT_BRACKETS,
     LIMITS: LIMITS,
+    AVERAGE_FILL: AVERAGE_FILL,
+    BENEFIT: BENEFIT,
+    benefitSummary: benefitSummary,
     VENUE_PRESETS: VENUE_PRESETS,
     SDM_PRESETS: SDM_PRESETS,
     CHECKLIST: CHECKLIST,
