@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VT5ZN84FWQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VT5ZN84FWQ');
+</script>
+<title>본인부담상한제 환급·실손 계산기 2026 | 90만~843만 · 최종 부담</title>
+<meta name="description" content="2026년 건강보험 본인부담상한액(1분위 90만~10분위 843만원, 요양병원 120일 초과 별도)으로 공단 환급 예상액을 계산하고, 실손보험 1~5세대 자기부담금과 통원 공제를 적용해 내가 실제로 부담하는 돈까지 한 번에 확인합니다.">
+<meta name="keywords" content="본인부담상한제 계산기, 본인부담상한제 환급금, 2026 본인부담상한액, 소득분위 상한액, 요양병원 120일 초과, 사전급여, 사후환급, 실손보험 계산기, 4세대 실손 자기부담금, 5세대 실손, 비급여 중복보상, 실손 청구, 건강보험 환급">
+<meta name="author" content="이안이 아빠의 공간">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ufssdf987-creator.github.io/medical-refund/">
+<meta name="theme-color" content="#eef2f8">
+<meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070c16" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="상한제 환급">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="본인부담상한제·실손 환급 계산기">
+<meta property="og:title" content="본인부담상한제 환급·실손 계산기 2026 — 최종 부담까지">
+<meta property="og:description" content="올해 낸 급여 본인부담금과 소득분위만 넣으면 공단 환급 예상액, 실손 청구 예상액, 내가 실제로 부담하는 돈을 한 번에 계산합니다.">
+<meta property="og:url" content="https://ufssdf987-creator.github.io/medical-refund/">
+<meta property="og:image" content="https://ufssdf987-creator.github.io/medical-refund/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="본인부담상한제·실손 환급 계산기 — 2026년 상한액 90만~843만원, 최종 부담 계산">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="본인부담상한제 환급·실손 계산기 2026">
+<meta name="twitter:description" content="상한제 환급금과 실손보험금은 겹쳐서 받을 수 없습니다. 실제로 내 주머니에서 나가는 돈을 계산하세요.">
+<meta name="twitter:image" content="https://ufssdf987-creator.github.io/medical-refund/icons/og-image.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script>
+  /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
+  (function () {
+    try {
+      var saved = localStorage.getItem('mrf.theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light'));
+    } catch (e) { /* 저장소 접근 불가 시 기본 라이트 */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "본인부담상한제 환급·실손 계산기",
+  "url": "https://ufssdf987-creator.github.io/medical-refund/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "2026년 건강보험 본인부담상한액과 실손보험 세대별 자기부담금을 함께 적용해 공단 환급 예상액, 실손 청구 예상액, 최종 자기부담금을 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "2026년 소득분위별 본인부담상한액(1분위 90만~10분위 843만원)과 요양병원 120일 초과 상한액",
+    "연간 급여 본인부담금에서 상한제 환급 예상액 계산",
+    "실손보험 1~5세대 자기부담률·통원 최소공제를 적용한 청구 예상액",
+    "상한제 환급금과 실손보험금의 중복보상 제외를 반영한 최종 자기부담금",
+    "월 건강보험료로 내 소득분위 짐작하기"
+  ]
+}
+</script>
+<!-- Google AdSense — 사이트 확인·광고 로딩용 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img" focusable="false">
+          <defs>
+            <linearGradient id="mrGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#2563eb"/>
+            </linearGradient>
+            <linearGradient id="mrGrad2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#0f9d76"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="46" height="46" rx="13" fill="none" stroke="currentColor" stroke-opacity=".18"/>
+          <path d="M24 6.5 11 12v11.5c0 8.2 5.5 14.4 13 17 7.5-2.6 13-8.8 13-17V12L24 6.5Z" fill="url(#mrGrad)"/>
+          <path d="M17 23.5l4.6 4.6L31 19.2" fill="none" stroke="#f8fbff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M31.5 34.5c3.1-2.7 5-6.3 5.4-10.3" fill="none" stroke="url(#mrGrad2)" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>본인부담상한제 환급 계산</h1>
+        <p>2026년 상한액 · 실손보험 · 최종 부담</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="icon-btn install-btn" id="installBtn" hidden>앱 설치</button>
+      <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-label="화면 테마 바꾸기" title="라이트/다크 전환">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="화면 선택">
+    <button type="button" class="tab is-active" id="tabCalc" role="tab" aria-selected="true" aria-controls="panelCalc" tabindex="0">
+      <span class="tab-emoji" aria-hidden="true">🧾</span>
+      <span class="tab-label">환급 계산</span>
+    </button>
+    <button type="button" class="tab" id="tabCap" role="tab" aria-selected="false" aria-controls="panelCap" tabindex="-1">
+      <span class="tab-emoji" aria-hidden="true">📊</span>
+      <span class="tab-label">상한액·분위</span>
+    </button>
+    <button type="button" class="tab" id="tabIns" role="tab" aria-selected="false" aria-controls="panelIns" tabindex="-1">
+      <span class="tab-emoji" aria-hidden="true">🛡️</span>
+      <span class="tab-label">실손 세대</span>
+    </button>
+    <button type="button" class="tab" id="tabGuide" role="tab" aria-selected="false" aria-controls="panelGuide" tabindex="-1">
+      <span class="tab-emoji" aria-hidden="true">📌</span>
+      <span class="tab-label">신청 안내</span>
+    </button>
+  </nav>
+
+  <main id="main">
+    <div class="ad-slot" data-ad-slot="top" aria-hidden="true" hidden></div>
+
+    <!-- ══════════ 탭 1: 환급 계산 ══════════ -->
+    <section class="panel is-active" id="panelCalc" role="tabpanel" aria-labelledby="tabCalc" tabindex="0">
+      <section class="card">
+        <div class="card-head">
+          <h2>올해 낸 병원비를 넣어 보세요</h2>
+          <p class="card-sub">급여 본인부담금이 상한액을 넘으면 넘은 만큼을 공단이 돌려줍니다. 그다음 실손보험이 남은 금액을 보상합니다.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="bandSelect">내 소득분위</label>
+            <span class="badge-soft" id="bandCapBadge">상한 446만원</span>
+          </div>
+          <div class="select-wrap">
+            <select id="bandSelect" aria-describedby="bandHelp">
+              <option value="b1">1분위 · 상한 90만원</option>
+              <option value="b2">2~3분위 · 상한 112만원</option>
+              <option value="b3">4~5분위 · 상한 173만원</option>
+              <option value="b4">6~7분위 · 상한 326만원</option>
+              <option value="b5" selected>8분위 · 상한 446만원</option>
+              <option value="b6">9분위 · 상한 536만원</option>
+              <option value="b7">10분위 · 상한 843만원</option>
+            </select>
+          </div>
+          <p class="field-help" id="bandHelp">분위는 그해 낸 건강보험료 수준으로 정해집니다. 잘 모르겠으면 <a href="#cap" data-goto="cap">상한액·분위</a> 탭에서 월 보험료로 찾아보세요.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="nursingDays">요양병원 입원일수 <small>연간</small></label>
+            <span class="badge-soft" id="nursingBadge">120일 이하</span>
+          </div>
+          <div class="input-wrap">
+            <input id="nursingDays" type="number" inputmode="numeric" min="0" max="366" step="1" value="0" autocomplete="off" aria-describedby="nursingHelp">
+            <span class="unit">일</span>
+          </div>
+          <div class="chips" role="group" aria-label="요양병원 입원일수 빠른 선택">
+            <button type="button" data-nursing="0">없음</button>
+            <button type="button" data-nursing="60">60일</button>
+            <button type="button" data-nursing="120">120일</button>
+            <button type="button" data-nursing="150">150일</button>
+            <button type="button" data-nursing="200">200일</button>
+          </div>
+          <p class="field-help" id="nursingHelp">같은 해 요양병원 입원이 <strong>120일을 넘으면</strong> 상한액이 더 높은 칸(예: 8분위 446만 → 580만원)으로 바뀝니다. 장애인 의료재활 요양병원은 빠집니다.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="benefitInpatient">급여 입원 본인부담금</label>
+            <div class="input-wrap">
+              <input id="benefitInpatient" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="5200000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="benefitOutpatient">급여 외래 본인부담금</label>
+            <div class="input-wrap">
+              <input id="benefitOutpatient" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="800000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+        </div>
+        <p class="field-help">병원·약국 영수증의 <strong>‘본인부담금’</strong>을 더한 금액입니다. 비급여와 전액본인부담은 빼고 넣으세요. 여러 병원 것을 모두 합산합니다.</p>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="nbInpatient">비급여 입원</label>
+            <div class="input-wrap">
+              <input id="nbInpatient" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="1200000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="nbOutpatient">비급여 외래</label>
+            <div class="input-wrap">
+              <input id="nbOutpatient" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="600000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+        </div>
+        <p class="field-help">상한제 대상이 아니라 <strong>실손보험으로만</strong> 돌려받을 수 있는 돈입니다. 도수치료·비급여 주사·상급병실료 차액 등이 여기에 들어갑니다.</p>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="excluded">상한제 산정 제외 금액 <small>선택</small></label>
+            <span class="badge-soft" id="excludedBadge">0원</span>
+          </div>
+          <div class="input-wrap input-wrap-sm">
+            <input id="excluded" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="0" autocomplete="off" aria-describedby="excludedHelp">
+            <span class="unit">원</span>
+          </div>
+          <p class="field-help" id="excludedHelp">위 급여 본인부담금 안에 <strong>2·3인실 상급병실료, 선별급여, 추나요법</strong>처럼 상한제에서 빠지는 금액이 섞여 있으면 여기에 넣으세요. 모르면 0원으로 두세요.</p>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="genLabel">실손보험 세대</span>
+          <div class="segmented segmented--wrap" id="genGroup" role="group" aria-labelledby="genLabel" data-segment="gen">
+            <button type="button" data-gen="g1">1세대</button>
+            <button type="button" data-gen="g2">2세대</button>
+            <button type="button" data-gen="g3">3세대</button>
+            <button type="button" data-gen="g4" class="is-active">4세대</button>
+            <button type="button" data-gen="g5">5세대</button>
+            <button type="button" data-gen="g0">미가입</button>
+          </div>
+          <p class="field-help" id="genHelp">가입 시기로 구분합니다. 2021.7~2026.5.5 가입은 4세대, 2026.5.6 이후 신규 가입은 5세대입니다. 증권의 자기부담률이 다르면 <a href="#ins" data-goto="ins">실손 세대</a> 탭 표를 보세요.<br><span id="genNote"></span></p>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="hospitalLabel">통원한 병원 규모 <small>통원 최소공제</small></span>
+          <div class="segmented" id="hospitalGroup" role="group" aria-labelledby="hospitalLabel" data-segment="hospital">
+            <button type="button" data-hospital="clinic" class="is-active">의원·병원 <span>1만원</span></button>
+            <button type="button" data-hospital="general">종합·상급종합 <span>2만원</span></button>
+          </div>
+        </div>
+
+        <div class="field" id="severeRow" hidden>
+          <label class="toggle" for="severe">
+            <input type="checkbox" id="severe">
+            <span class="toggle-track" aria-hidden="true"></span>
+            <span class="toggle-text">비급여가 중증(산정특례 대상)이다<small>5세대는 중증 30%·비중증 50%로 자기부담률이 다릅니다</small></span>
+          </label>
+        </div>
+
+        <details class="breakdown-box" style="margin-top:16px">
+          <summary>
+            <span>고급 설정 — 사전급여</span>
+            <span class="summary-hint">병원에서 이미 감면받은 금액</span>
+          </summary>
+          <div style="padding-top:12px">
+            <div class="field" style="margin-top:0">
+              <div class="field-label-row">
+                <label class="field-label" for="prepaid">사전급여 감면액</label>
+                <span class="badge-soft" id="prepaidBadge">0원</span>
+              </div>
+              <div class="input-wrap input-wrap-sm">
+                <input id="prepaid" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="0" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <p class="field-help">한 병원에서 낸 본인부담금이 그해 최고상한액(843만원)을 넘어 <strong>병원이 공단에 청구해 준 금액</strong>입니다. 요양병원은 사전급여 대상이 아니며, 120일 초과로 상한액이 올라가면 이 돈을 환수당할 수 있습니다.</p>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="card result-card" id="calcResult">
+        <div class="result-head">
+          <div>
+            <p class="result-label">내가 실제로 부담하는 돈</p>
+            <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="finalPay">1,472,000</span><span class="won">원</span></p>
+            <p class="result-sub" id="calcSub">병원비 780만원 · 8분위 · 4세대</p>
+          </div>
+          <span class="tier-badge" id="calcBadge" data-tier="1">상한제 환급 대상</span>
+        </div>
+
+        <div class="breakdown" id="calcRows"></div>
+
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <span>적용 상한액</span>
+            <strong id="calcStatCeiling">4,460,000원</strong>
+          </div>
+          <div class="stat-cell">
+            <span>공단 환급 예상</span>
+            <strong id="calcStatRefund">1,540,000원</strong>
+          </div>
+          <div class="stat-cell">
+            <span>실손 청구 예상</span>
+            <strong id="calcStatInsurance">4,788,000원</strong>
+          </div>
+          <div class="stat-cell">
+            <span>병원 창구 지출</span>
+            <strong id="calcStatHospital">7,800,000원</strong>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar"><i id="calcBar" style="width:0%"></i></div>
+          <p class="check-count" id="calcBarText">내 부담 0%</p>
+        </div>
+
+        <p class="insight" id="calcInsight"></p>
+
+        <details class="breakdown-box" id="calcTableBox">
+          <summary>
+            <span>계산 과정 한 줄씩</span>
+            <span class="summary-hint">상한제 → 실손</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="data-table data-table--num" id="calcTable">
+              <caption class="sr-only">상한제 환급과 실손보상 계산 과정</caption>
+              <thead>
+                <tr><th scope="col">단계</th><th scope="col">금액</th><th scope="col">설명</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="shareCalc">
+            <span aria-hidden="true">📋</span> 결과 복사하기
+          </button>
+        </div>
+      </section>
+
+      <div class="ad-slot" data-ad-slot="mid" aria-hidden="true" hidden></div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>상한제 환급금과 실손보험금은 겹쳐 받을 수 없습니다</h2>
+          <p class="card-sub">실손보험 약관은 “본인부담상한제로 지급받은 금액은 보상하지 않는다”고 정합니다.</p>
+        </div>
+        <p style="font-size:13px;line-height:1.7;color:var(--text-soft)">상한제 환급금을 먼저 받았다면 실손은 <strong>그 돈을 빼고 남은 본인부담금</strong>에 대해서만 계산됩니다. 위 계산에서 ‘공단 환급’과 ‘실손 청구’를 더해도 병원비를 넘지 않는 이유입니다.</p>
+        <p style="margin-top:10px;font-size:13px;line-height:1.7;color:var(--text-soft)">반대로 <strong>비급여</strong>는 상한제 대상이 아니어서 공단에서 돌려받지 못하고 실손으로만 받습니다. 비급여가 큰 병원비는 상한제보다 실손 가입 여부가 최종 부담을 좌우합니다.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>이 계산이 내 상황과 맞는지 3초 점검</h2>
+          <p class="card-sub">아래 세 가지만 맞으면 위 숫자를 그대로 믿어도 됩니다.</p>
+        </div>
+        <ul class="tips">
+          <li><strong>급여 본인부담금만 넣었나</strong> — 비급여, 전액본인부담(임플란트 등), 상급병실료 차액은 빼야 합니다. 헷갈리면 상한제 산정 제외 금액에 넣으세요.</li>
+          <li><strong>분위가 맞나</strong> — 분위는 소득이 아니라 그해 낸 <strong>건강보험료</strong>로 정해집니다. 직장가입자는 본인 부담 보험료, 지역가입자는 세대 보험료 기준입니다.</li>
+          <li><strong>실손 세대가 맞나</strong> — 최초 가입일로 정해집니다. 4세대는 급여 20%·비급여 30%, 3세대 이전은 통원 최소공제가 약관마다 다릅니다.</li>
+        </ul>
+      </section>
+
+      <section class="card faq-card">
+        <h2>환급 계산에서 자주 묻는 것</h2>
+        <details class="faq" open>
+          <summary>상한액을 넘으면 병원에서 바로 깎아 주나요?</summary>
+          <p>아닙니다. 원칙은 <strong>사후환급</strong>입니다. 다음 해 8월경 공단이 내 분위와 상한액을 확정한 뒤 초과금을 계좌로 돌려줍니다. 다만 한 병원에서 낸 금액이 그해 최고상한액(2026년 843만원)을 넘으면 병원이 공단에 청구해 창구에서 바로 감면하는 <strong>사전급여</strong>가 적용됩니다(요양병원 제외).</p>
+        </details>
+        <details class="faq">
+          <summary>실손을 먼저 청구하면 상한제 환급을 못 받나요?</summary>
+          <p>받을 수 있습니다. 다만 순서를 잘못 잡으면 나중에 보험사가 환급금만큼을 다시 회수할 수 있습니다. <strong>상한제 환급이 확정된 뒤 실손을 청구</strong>하거나, 먼저 청구할 때 상한제 환급 예상액을 보험사에 알리는 편이 안전합니다.</p>
+        </details>
+        <details class="faq">
+          <summary>가족 병원비를 합쳐서 계산하나요?</summary>
+          <p>아닙니다. 상한제는 <strong>사람마다</strong> 따로 계산합니다. 배우자·자녀의 본인부담금을 내가 낸 경우에도 각자의 상한액과 비교하며, 분위도 각자(지역가입자는 세대 단위) 보험료로 정해집니다.</p>
+        </details>
+      </section>
+    </section>
+
+    <!-- ══════════ 탭 2: 상한액·분위 ══════════ -->
+    <section class="panel" id="panelCap" role="tabpanel" aria-labelledby="tabCap" tabindex="0" hidden>
+      <section class="card">
+        <div class="card-head">
+          <h2>내 분위 찾기</h2>
+          <p class="card-sub">월 건강보험료(본인 부담분)를 넣으면 2026년 상한액을 바로 찾아 줍니다.</p>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="refTypeLabel">가입자 구분</span>
+          <div class="segmented" id="refTypeGroup" role="group" aria-labelledby="refTypeLabel" data-segment="refType">
+            <button type="button" data-ref-type="work" class="is-active">직장·피부양자 <span>개인별</span></button>
+            <button type="button" data-ref-type="region">지역가입자 <span>세대별</span></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="refPremium">월 건강보험료</label>
+            <span class="badge-soft" id="refPremiumBadge">142,000원</span>
+          </div>
+          <div class="input-wrap">
+            <input id="refPremium" type="number" inputmode="numeric" min="0" max="1000000" step="1000" value="142000" autocomplete="off">
+            <span class="unit">원 / 월</span>
+          </div>
+          <div class="chips" role="group" aria-label="월 보험료 빠른 선택">
+            <button type="button" data-ref="60000">6만원</button>
+            <button type="button" data-ref="100000">10만원</button>
+            <button type="button" data-ref="142000">14.2만</button>
+            <button type="button" data-ref="200000">20만원</button>
+            <button type="button" data-ref="300000">30만원</button>
+          </div>
+          <p class="field-help">급여명세서의 <strong>건강보험료(근로자 부담)</strong>입니다. 직장가입자는 개인별, 지역가입자는 세대가 낸 보험료를 넣으세요. 장기요양보험료는 빼고 넣습니다.</p>
+        </div>
+      </section>
+
+      <section class="card result-card" id="findResult">
+        <div class="result-head">
+          <div>
+            <p class="result-label">2026년 내 본인부담상한액</p>
+            <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="findCap">3,260,000</span><span class="won" id="findCapUnit">원</span></p>
+            <p class="result-sub" id="findSub">월 보험료 142,000원 · 직장가입자</p>
+          </div>
+          <span class="tier-badge" id="findBadge" data-tier="1">6~7분위</span>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <span>분위 경계</span>
+            <strong id="findRange">114,101~163,860원</strong>
+          </div>
+          <div class="stat-cell">
+            <span>다음 경계까지</span>
+            <strong id="findNext">21,860원</strong>
+          </div>
+          <div class="stat-cell">
+            <span>요양병원 120일 초과</span>
+            <strong id="findNursing">404만원</strong>
+          </div>
+          <div class="stat-cell">
+            <span>2025년 상한액</span>
+            <strong id="findPrev">320만원</strong>
+          </div>
+        </div>
+
+        <p class="insight" id="findInsight"></p>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="applyBand">
+            <span aria-hidden="true">↩️</span> 이 분위로 환급 계산하기
+          </button>
+        </div>
+      </section>
+
+      <div class="ad-slot" data-ad-slot="mid2" aria-hidden="true" hidden></div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>2026년 소득분위별 본인부담상한액</h2>
+          <p class="card-sub">2026.1.1.~12.31. 진료일 기준입니다. 표의 단위는 <strong>만원</strong>이며, 2026년 진료분 상한액은 공단이 2026년 1월에 안내한 금액입니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table data-table--num" id="capTable">
+            <caption class="sr-only">2026년 소득분위별 본인부담상한액</caption>
+            <thead>
+              <tr><th scope="col">분위</th><th scope="col">일반</th><th scope="col">요양병원<br>120일 초과</th><th scope="col">2025</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <ul class="tips">
+          <li><strong>10분위 843만원</strong>이 그해 최고상한액입니다. 한 병원에서 이 금액을 넘게 내면 사전급여로 창구에서 바로 감면됩니다.</li>
+          <li><strong>요양병원 120일 초과</strong>는 상한액이 더 높은 칸을 씁니다. 상한액이 높다는 것은 공단이 대신 내 주는 금액이 줄어든다는 뜻입니다.</li>
+          <li>2026년 진료분은 <strong>2027년 8월경</strong>에 분위가 확정되고 환급금이 지급됩니다.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>분위는 이렇게 정해집니다</h2>
+          <p class="card-sub">상한액기준보험료 구간표입니다. 아래 경계는 2025년 진료분 고시(제2026-126호) 값이라, 2026년 진료분을 짐작할 때만 쓰세요.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table data-table--num" id="refTable">
+            <caption class="sr-only">상한액기준보험료 구간(2025년 진료분)</caption>
+            <thead>
+              <tr><th scope="col">분위</th><th scope="col">직장·피부양자</th><th scope="col">지역가입자</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <ul class="tips">
+          <li><strong>직장가입자·피부양자</strong>는 개인의 월평균 직장보험료(회사 부담분 제외, 소득월액보험료 포함)로 나눕니다.</li>
+          <li><strong>지역가입자</strong>는 세대가 낸 월평균 지역보험료로 나누고, 최저보험료를 내는 세대는 1구간으로 봅니다.</li>
+          <li>2026년 진료분 기준보험료는 <strong>2027년</strong>에 고시됩니다. 그래서 진료한 해에는 내 분위가 확정되지 않습니다.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>상한제 합산에서 빠지는 돈</h2>
+          <p class="card-sub">영수증 금액을 그대로 더하면 환급액이 실제보다 크게 나옵니다. 아래 항목은 빼고 계산하세요.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="excludeTable">
+            <caption class="sr-only">본인부담상한제 산정에서 제외되는 항목</caption>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">이유</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card faq-card">
+        <h2>상한액·분위에서 자주 묻는 것</h2>
+        <details class="faq" open>
+          <summary>상한액은 왜 해마다 바뀌나요?</summary>
+          <p>시행령 별표 3이 2024년 금액만 숫자로 정하고, 2025년부터는 <strong>전년도 금액 × (1 + 전국소비자물가변동률)</strong>로 올리도록 했습니다. 물가변동률이 5%를 넘으면 5%까지만 반영하고, 1만원 미만은 버립니다. 그래서 2026년 1분위가 89만원에서 90만원으로, 10분위가 826만원에서 843만원으로 올랐습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>건강보험료를 많이 내면 상한액이 높아지나요?</summary>
+          <p>맞습니다. 보험료가 높을수록 높은 분위에 속해 상한액이 커집니다. 소득이 높은 사람이 병원비를 더 부담하는 구조입니다. 다만 상한액이 높아도 <strong>최고 843만원</strong>이라, 큰 병원비에서는 고소득자도 상당 부분을 돌려받습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>의료급여 수급자도 이 계산기를 쓰나요?</summary>
+          <p>아닙니다. 의료급여 수급자는 별도의 <strong>의료급여 본인부담상한제</strong>가 적용되어 이 계산기와 상한액이 다릅니다. 이 계산기는 건강보험 가입자·피부양자 기준입니다.</p>
+        </details>
+        <details class="faq">
+          <summary>분위가 확정되기 전에 환급금을 미리 알 수 있나요?</summary>
+          <p>정확히는 알 수 없습니다. 공단은 확정 전까지 모두 <strong>최고상한액(843만원)</strong> 기준으로 사전급여를 적용하고, 다음 해 8월경 실제 분위로 정산합니다. 이 계산기의 ‘예상’이라는 표현도 그 때문입니다.</p>
+        </details>
+      </section>
+    </section>
+
+    <!-- ══════════ 탭 3: 실손 세대 ══════════ -->
+    <section class="panel" id="panelIns" role="tabpanel" aria-labelledby="tabIns" tabindex="0" hidden>
+      <section class="card">
+        <div class="card-head">
+          <h2>같은 병원비, 세대별로 얼마 받나</h2>
+          <p class="card-sub">위 ‘환급 계산’ 탭에 넣은 병원비를 그대로 써서, 세대를 바꿔 가며 실손보험금과 최종 부담을 비교합니다.</p>
+        </div>
+        <div class="compare-rows" id="cmpRows"></div>
+        <p class="insight" id="cmpInsight"></p>
+        <p class="field-help" style="margin-top:10px">1세대는 손해보험사 계약(자기부담 0%) 기준으로 계산했습니다. 생명보험사 1세대나 2세대 표준형(급여 20%)처럼 약관이 다른 계약은 실제 지급액이 달라집니다.</p>
+      </section>
+
+      <div class="ad-slot" data-ad-slot="bottom" aria-hidden="true" hidden></div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>실손보험 세대별 자기부담률</h2>
+          <p class="card-sub">금융위원회 보도자료(2021.6.29.·2026.5.6.)와 실손의료보험 표준약관 기준입니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="genTable">
+            <caption class="sr-only">실손보험 세대별 자기부담률과 통원 공제</caption>
+            <thead>
+              <tr><th scope="col">세대</th><th scope="col">급여</th><th scope="col">비급여</th><th scope="col">통원 공제</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">1세대<br><small>~2009.9</small></th><td>손보 0%<br>생보 20%</td><td>손보 0%<br>생보 20%</td><td>약관별</td></tr>
+              <tr><th scope="row">2세대<br><small>2009.10~2017.3</small></th><td>10%<br><small>표준형 20%</small></td><td>20%</td><td>1만~2만원과 20% 중 큰 금액</td></tr>
+              <tr><th scope="row">3세대<br><small>2017.4~2021.6</small></th><td>10% 또는 20%</td><td>20%<br><small>3대 특약 30%</small></td><td>1만~2만원과 20% 중 큰 금액</td></tr>
+              <tr><th scope="row">4세대<br><small>2021.7~2026.5.5</small></th><td>20%</td><td>30%</td><td>급여 1만·2만원, 비급여 3만원</td></tr>
+              <tr><th scope="row">5세대<br><small>2026.5.6~</small></th><td>20%</td><td>중증 30%<br>비중증 50%</td><td>급여 1만·2만원, 중증 3만원·비중증 5만원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="tips">
+          <li><strong>자기부담률이 높을수록 보험료는 쌉니다.</strong> 대신 병원비가 클 때 받는 돈이 줄어 최종 부담이 커집니다.</li>
+          <li><strong>4세대는 급여 입원 자기부담이 연 200만원</strong>을 넘으면 초과분을 보상합니다. 큰 수술에서 4세대가 유리한 이유입니다.</li>
+          <li><strong>5세대는 비급여를 중증·비중증으로 나눴습니다.</strong> 비중증(도수치료 등)은 자기부담이 50%로 커졌습니다.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>실손 청구 순서 — 이렇게 하세요</h2>
+          <p class="card-sub">순서를 틀리면 환급금을 다시 토해내는 일이 생깁니다.</p>
+        </div>
+        <ol class="steps">
+          <li><strong>연말에 본인부담금 합계를 정리합니다.</strong> 병원·약국 영수증의 급여 본인부담금을 모두 더합니다. 비급여는 따로 모읍니다.</li>
+          <li><strong>다음 해 8월경 공단 환급금을 확인합니다.</strong> 공단 앱·홈페이지·1577-1000에서 지급 내역을 봅니다. 사전급여를 받았다면 그 금액도 함께 확인합니다.</li>
+          <li><strong>실손보험사에 청구합니다.</strong> 급여는 상한제 환급 후 남은 금액, 비급여는 전액을 청구합니다. 상한제 환급 예정액을 알려 주면 나중에 추징당하지 않습니다.</li>
+          <li><strong>보험금과 환급금을 비교합니다.</strong> 두 돈을 합쳐도 병원비를 넘지 않습니다. 넘게 받았다면 중복 지급분은 돌려줘야 합니다.</li>
+        </ol>
+      </section>
+
+      <section class="card faq-card">
+        <h2>실손에서 자주 묻는 것</h2>
+        <details class="faq" open>
+          <summary>상한제 환급금을 실손에 알려야 하나요?</summary>
+          <p>알리는 것이 안전합니다. 표준약관은 상한제로 지급받은 금액을 보상 대상에서 빼고, 나중에 확인되면 이미 준 보험금을 <strong>환수</strong>할 수 있게 합니다. 청구서에 상한제 환급 예정액을 적거나, 환급이 확정된 뒤 청구하세요.</p>
+        </details>
+        <details class="faq">
+          <summary>비급여도 상한제로 돌려받을 수 있나요?</summary>
+          <p>안 됩니다. 상한제는 건강보험이 적용되는 <strong>급여 본인부담금</strong>만 합산합니다. 비급여는 실손보험으로만 받을 수 있고, 실손에 가입하지 않았다면 전액 본인 부담입니다.</p>
+        </details>
+        <details class="faq">
+          <summary>실손 청구 기한이 있나요?</summary>
+          <p>있습니다. 보험금 청구권은 <strong>3년</strong>입니다(상법 제662조). 진료받은 날부터 3년이 지나면 청구할 수 없으니, 상한제 환급이 늦어져도 실손 청구는 먼저 해 두는 편이 좋습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>4세대 실손은 왜 병원비를 많이 쓰면 보험료가 오르나요?</summary>
+          <p>비급여 보험금을 많이 받은 사람의 갱신 보험료를 올리는 <strong>비급여 차등제</strong> 때문입니다. 비급여 보험금이 연 100만원을 넘으면 할증되고, 0원이면 할인됩니다. 급여는 이 차등제와 무관합니다.</p>
+        </details>
+      </section>
+    </section>
+
+    <!-- ══════════ 탭 4: 신청 안내 ══════════ -->
+    <section class="panel" id="panelGuide" role="tabpanel" aria-labelledby="tabGuide" tabindex="0" hidden>
+      <section class="card">
+        <div class="card-head">
+          <h2>본인부담상한제, 이렇게 돌려받습니다</h2>
+          <p class="card-sub">국민건강보험법 제44조·시행령 제19조 기준입니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">사전급여와 사후환급 비교</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">사전급여</th><th scope="col">사후환급</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">대상</th><td>한 요양기관에서 낸 본인부담금이 그해 최고상한액(843만원) 초과</td><td>여러 병·의원(약국 포함) 연간 본인부담금 합계가 내 상한액 초과</td></tr>
+              <tr><th scope="row">받는 때</th><td>진료비 낼 때 바로 감면</td><td>다음 해 8월경 공단이 통보·지급</td></tr>
+              <tr><th scope="row">신청</th><td>환자가 할 일 없음(병원이 공단에 청구)</td><td>공단이 보낸 지급신청서에 계좌를 적어 제출</td></tr>
+              <tr><th scope="row">요양병원</th><td colspan="2">2020년부터 사전급여 제외 — 요양병원은 사후환급으로만 받습니다</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="tips">
+          <li><strong>신청 기한은 따로 없지만</strong> 3년이 지나면 소멸시효가 문제될 수 있습니다. 안내문을 받으면 바로 신청하세요.</li>
+          <li>2026년 10월 8일 이후 통보분부터는 <strong>건강보험료 체납액</strong>이 있으면 환급금에서 먼저 공제될 수 있습니다.</li>
+          <li>지급 계좌는 <strong>본인 명의</strong>여야 합니다. 대리 신청은 위임장과 신분증이 필요합니다.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>신청 전 준비물 체크</h2>
+          <p class="card-sub">체크한 항목은 이 기기에만 저장됩니다.</p>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar"><i id="ckBar" style="width:0%"></i></div>
+          <p class="check-count" id="ckCount">0 / 8</p>
+        </div>
+        <div class="check-list" id="ckList" style="margin-top:10px">
+          <label class="check-item">
+            <input type="checkbox" data-check="k1">
+            <span><strong>공단 지급신청서(안내문) 확인</strong><small>매년 8월경 우편·알림으로 옵니다. 모바일 앱 ‘The건강보험’에서도 조회됩니다.</small></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check="k2">
+            <span><strong>본인 명의 계좌번호</strong><small>지급신청서에 적는 계좌입니다. 가족 계좌로는 지급되지 않습니다.</small></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check="k3">
+            <span><strong>올해 병원·약국 영수증 합계</strong><small>급여 본인부담금만 더합니다. 비급여·전액본인부담은 빠집니다.</small></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check="k4">
+            <span><strong>요양병원 입원일수 확인</strong><small>연간 120일을 넘으면 상한액이 달라집니다. 여러 요양병원을 옮겼다면 병원별 기간을 적어 두세요.</small></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check="k5">
+            <span><strong>사전급여 감면 내역</strong><small>병원에서 이미 감면받은 금액은 사후환급에서 제외됩니다. 요양병원 120일 초과 시 환수될 수 있습니다.</small></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check="k6">
+            <span><strong>실손 청구 내역</strong><small>보험사가 상한제 환급금을 확인할 수 있도록 지급 내역을 함께 보관하세요.</small></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check="k7">
+            <span><strong>체납 보험료 확인</strong><small>체납이 있으면 환급금에서 공제될 수 있습니다. 미리 정리하면 전액을 받습니다.</small></span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check="k8">
+            <span><strong>연말정산 의료비 자료와 대조</strong><small>상한제 환급금은 의료비 세액공제 대상금액에서도 빠집니다. 이중으로 공제받으면 가산세가 붙습니다.</small></span>
+          </label>
+        </div>
+        <div class="result-actions">
+          <button type="button" class="btn btn-ghost" id="ckReset">체크 초기화</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>신청 방법</h2>
+          <p class="card-sub">공단은 넷 중 어느 방법으로도 받습니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">본인부담상한제 환급 신청 방법</caption>
+            <thead>
+              <tr><th scope="col">방법</th><th scope="col">내용</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">모바일 앱</th><td>The건강보험 앱 → 본인부담상한제 환급 신청</td></tr>
+              <tr><th scope="row">홈페이지</th><td>nhis.or.kr → 민원여기요 → 개인민원 → 환급금 조회·신청</td></tr>
+              <tr><th scope="row">전화</th><td>1577-1000 (공단 고객센터) — 서류 안내와 접수 확인</td></tr>
+              <tr><th scope="row">방문·우편·팩스</th><td>가까운 지사에 지급신청서와 신분증 사본 제출</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="tips">
+          <li>지급까지는 보통 신청 후 <strong>1~2주</strong>가 걸립니다. 이의가 있으면 통보받은 날부터 90일 안에 이의신청을 하세요.</li>
+          <li>환급금은 <strong>과세 대상이 아닙니다</strong>. 다만 의료비 세액공제를 받은 경우 공제 대상금액에서 빼야 합니다.</li>
+          <li>공단 상담 1577-1000, 홈페이지 <a href="https://www.nhis.or.kr/" target="_blank" rel="noopener">nhis.or.kr</a>에서 내 분위와 상한액을 확인할 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section class="card faq-card">
+        <h2>신청·환급에서 자주 묻는 것</h2>
+        <details class="faq" open>
+          <summary>환급금이 생각보다 적게 나왔습니다.</summary>
+          <p>대개 세 가지 중 하나입니다. ① 비급여·전액본인부담을 합산해 계산했거나, ② 그해 최고상한액으로 적용된 사전급여분이 사후환급에서 빠졌거나, ③ 요양병원 120일 초과로 상한액이 높은 칸으로 바뀐 경우입니다. 공단 앱에서 <strong>산정 내역</strong>을 열어 확인하고, 다르면 이의신청을 하세요.</p>
+        </details>
+        <details class="faq">
+          <summary>사전급여를 받았는데 나중에 환수된다고요?</summary>
+          <p>사전급여는 확정 전까지 최고상한액(843만원)을 기준으로 적용됩니다. 그런데 요양병원에 120일을 넘게 입원해 상한액이 <strong>1,096만원</strong>으로 올라가면, 이미 감면받은 금액 중 차액을 공단이 환수할 수 있습니다. 계산기 고급 설정의 ‘사전급여 감면액’에 넣으면 환수 가능액이 표시됩니다.</p>
+        </details>
+        <details class="faq">
+          <summary>연말정산 의료비 공제와 겹치나요?</summary>
+          <p>겹치지 않습니다. 상한제로 돌려받은 금액은 실제로 낸 의료비가 아니므로 <strong>의료비 세액공제 대상금액에서 뺍니다</strong>. 실손보험금도 마찬가지입니다. 이중으로 공제받으면 나중에 가산세가 붙을 수 있습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>퇴직해서 지역가입자가 되면 상한액이 달라지나요?</summary>
+          <p>달라질 수 있습니다. 분위는 <strong>그해 실제로 낸 보험료</strong>로 정해지므로, 직장가입자에서 지역가입자로 바뀌면 보험료 수준도, 분위도 달라집니다. 진료한 해의 보험료를 기준으로 다음 해에 확정됩니다.</p>
+        </details>
+        <details class="faq">
+          <summary>병원비를 카드로 긁었는데 환급은 누구에게 오나요?</summary>
+          <p>진료받은 <strong>환자 본인</strong>에게 옵니다. 자녀 병원비를 부모 카드로 냈어도 자녀의 상한액과 비교해 자녀(법정대리인) 앞으로 지급됩니다. 가족의 병원비를 한 사람에게 몰아서 계산할 수 없는 이유입니다.</p>
+        </details>
+        <details class="faq">
+          <summary>상한제와 재난적의료비 지원을 같이 받을 수 있나요?</summary>
+          <p>같은 진료비에 대해 <strong>이중 지원은 되지 않습니다</strong>. 재난적의료비 지원을 받은 금액은 상한제 산정에서도 빠집니다. 두 제도 중 유리한 쪽을 먼저 판단하되, 지자체 지원금까지 겹치지 않게 확인하세요.</p>
+        </details>
+      </section>
+    </section>
+
+    <!-- 제휴 상품: config.js 의 coupang.items 에 링크를 넣으면 나타납니다 -->
+    <section class="card promo-card" id="promoSection" hidden>
+      <div class="card-head">
+        <h2 id="promoHeading">환급금으로 채우는 겨울</h2>
+        <p class="card-sub" id="promoSub"></p>
+      </div>
+      <div class="promo-grid" id="promoList"></div>
+      <p class="ad-disclosure" id="promoDisclosure"></p>
+    </section>
+
+    <section class="related-apps" aria-labelledby="relatedAppsTitle">
+      <h2 id="relatedAppsTitle">함께 많이 쓰는 계산기</h2>
+      <div class="related-grid">
+        <a class="related-app" href="../medical-tax/">
+          <strong>의료비 세액공제 계산기</strong>
+          <span>상한제 환급금은 공제에서 빼야 합니다</span>
+        </a>
+        <a class="related-app" href="../health-insurance/">
+          <strong>건강보험료 계산기</strong>
+          <span>내 분위를 정하는 월 보험료</span>
+        </a>
+        <a class="related-app" href="../salary-net/">
+          <strong>연봉 실수령액 계산기</strong>
+          <span>월급에서 건강보험료 떼고 얼마</span>
+        </a>
+        <a class="related-app" href="../severance-pay/">
+          <strong>퇴직금·실업급여 계산기</strong>
+          <span>퇴직 후 지역가입자 보험료</span>
+        </a>
+        <a class="related-app" href="../national-pension/">
+          <strong>국민연금 수령액 계산기</strong>
+          <span>연금소득도 보험료에 반영</span>
+        </a>
+        <a class="related-app" href="../living-cost/">
+          <strong>고정비 체크기</strong>
+          <span>병원비·보험료 함께 점검</span>
+        </a>
+        <a class="related-app" href="../loan-switch/">
+          <strong>갈아타기·중도상환 계산기</strong>
+          <span>대출이자와 의료비 함께</span>
+        </a>
+        <a class="related-app" href="../card-tax/">
+          <strong>카드 황금비율 계산기</strong>
+          <span>병원비 카드 결제 점검</span>
+        </a>
+        <a class="related-app" href="../property-tax/">
+          <strong>부동산 세금 계산기</strong>
+          <span>취득세·양도세·증여세</span>
+        </a>
+        <a class="related-app" href="../year-end-tax/">
+          <strong>연말정산 환급 계산기</strong>
+          <span>의료비·보험료 공제 한 번에</span>
+        </a>
+        <a class="related-app" href="../">
+          <strong>전체 계산기</strong>
+          <span>생활 계산기 모아 보기</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p class="disclaimer">
+        <strong>참고용 모의 계산입니다.</strong> 2026년 진료분 본인부담상한액(1분위 90만~10분위 843만원,
+        요양병원 120일 초과 별도)은 국민건강보험법 시행령 별표 3과 국민건강보험공단 2026년 안내를 따랐습니다.
+        실손보험 자기부담률·통원 공제는 실손의료보험 표준약관과 금융위원회 자료를 기준으로 했으며,
+        같은 세대라도 보험사·가입 시점에 따라 약관이 다를 수 있습니다. 상한제는 사람별로 계산되고
+        세대 단위 합산·소급 정산·체납 공제는 반영하지 않았으므로 실제 환급액과 다를 수 있습니다.
+        최종 금액은 국민건강보험공단(1577-1000)과 보험사에서 확인하세요. 입력값은 기기 안에만 저장되고
+        어디로도 전송되지 않습니다.
+      </p>
+      <p class="footer-links">
+        <a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.nhis.or.kr/" target="_blank" rel="noopener">국민건강보험공단</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.mohw.go.kr/" target="_blank" rel="noopener">보건복지부</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.fsc.go.kr/" target="_blank" rel="noopener">금융위원회</a>
+        <span aria-hidden="true">·</span>
+        <a href="../">전체 계산기</a>
+        <span aria-hidden="true">·</span>
+        <a href="../medical-tax/">의료비 공제</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener">운영 블로그</a>
+        <span aria-hidden="true">·</span>
+        <a href="../privacy.html">개인정보처리방침</a>
+      </p>
+      <p class="footer-meta">
+        <span>기준일 <time id="dataDate" datetime="2026-11-26">2026-11-26</time></span>
+        <span aria-hidden="true">·</span>
+        <span>v<span id="appVersion">1.0.0</span></span>
+        <span aria-hidden="true">·</span>
+        <span>개인정보를 저장하지 않습니다</span>
+      </p>
+      <p class="ad-disclosure" id="footerDisclosure" hidden></p>
+    </footer>
+  </main>
+</div>
+
+<div class="mini-summary" id="miniSummary" role="button" tabindex="0" aria-label="계산 결과로 이동">
+  <div class="mini-summary-body">
+    <span class="mini-summary-label" id="miniLabel">최종 부담 · 병원비 780만원</span>
+    <strong id="miniPay">1,472,000원</strong>
+  </div>
+  <span class="mini-summary-badge" id="miniBadge" data-tier="1">환급 154만원</span>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript">이 계산기는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</div>
+</noscript>
+
+<script src="config.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

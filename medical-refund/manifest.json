@@ -1,0 +1,57 @@
+{
+  "id": "/medical-refund/",
+  "name": "본인부담상한제·실손 환급 계산기",
+  "short_name": "상한제 환급",
+  "description": "2026년 건강보험 본인부담상한액과 실손보험 세대별 자기부담금으로 공단 환급 예상액과 최종 부담을 계산합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "background_color": "#eef2f8",
+  "theme_color": "#0e1726",
+  "categories": ["finance", "medical", "utilities"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "환급 계산",
+      "short_name": "환급 계산",
+      "url": "./index.html#calc",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "상한액·내 분위",
+      "short_name": "상한액",
+      "url": "./index.html#cap",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "실손 세대 비교",
+      "short_name": "실손 세대",
+      "url": "./index.html#ins",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}

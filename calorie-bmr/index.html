@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VT5ZN84FWQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VT5ZN84FWQ');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>기초대사량·탄단지 계산기 | BMR·TDEE로 하루 칼로리와 감량 기간</title>
+<meta name="description" content="키·몸무게·나이·활동량만 넣으면 기초대사량(BMR, 미플린-세인트 지어·해리스-베네딕트 비교)과 활동대사량(TDEE), 목표별 하루 칼로리, 탄수화물·단백질·지방(g), 권장 물 섭취량, 목표 체중까지 걸리는 기간(주)을 바로 계산합니다. 감량·유지·근비대 증량과 탄단지 비율 4종.">
+<meta name="keywords" content="기초대사량 계산기, BMR 계산기, 활동대사량 계산기, TDEE 계산기, 칼로리 계산기, 하루 권장 칼로리, 다이어트 칼로리, 탄단지 계산기, 탄수화물 단백질 지방, 매크로 계산, 고단백 다이어트, 저탄고지, 미플린 세인트 지어, 해리스 베네딕트, 기초대사량 공식, 감량 기간 계산, 주당 1kg, 물 섭취량 계산, 단백질 g/kg, 근비대 칼로리, 유지 칼로리, 적자 칼로리, 7700kcal">
+<meta name="author" content="이안이 아빠의 공간">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ufssdf987-creator.github.io/calorie-bmr/">
+<meta name="theme-color" content="#eef2f7">
+<meta name="theme-color" content="#eef2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070c16" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BMR 칼로리">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="기초대사량·탄단지 계산기">
+<meta property="og:title" content="기초대사량·탄단지 계산기 — 하루 몇 kcal 먹어야 할까">
+<meta property="og:description" content="키·몸무게·나이·활동량으로 BMR과 TDEE를 계산하고, 감량·유지·증량별 하루 칼로리와 탄단지(g), 물 섭취량, 목표 체중까지 걸리는 주를 확인하세요.">
+<meta property="og:url" content="https://ufssdf987-creator.github.io/calorie-bmr/">
+<meta property="og:image" content="https://ufssdf987-creator.github.io/calorie-bmr/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="기초대사량·탄단지 계산기 — BMR, TDEE, 하루 칼로리, 감량 기간">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="기초대사량·탄단지 계산기 — 하루 칼로리는 얼마">
+<meta name="twitter:description" content="BMR(미플린·해리스 비교)·TDEE·목표 칼로리·탄단지 g·물 섭취량·감량 기간을 한 번에 계산합니다.">
+<meta name="twitter:image" content="https://ufssdf987-creator.github.io/calorie-bmr/icons/og-image.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script>
+  /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
+  (function () {
+    try {
+      var saved = localStorage.getItem('cbm.theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light'));
+    } catch (e) { /* 저장소 접근 불가 시 기본 라이트 */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "기초대사량·탄단지 계산기",
+  "url": "https://ufssdf987-creator.github.io/calorie-bmr/",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "성별·만 나이·키·몸무게·활동량을 넣으면 기초대사량(BMR, 미플린-세인트 지어와 해리스-베네딕트 비교)과 활동대사량(TDEE), 감량·유지·근비대 증량 목표 칼로리, 하루 탄수화물·단백질·지방(g), 권장 물 섭취량, 목표 체중까지 걸리는 기간(주)을 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "기초대사량(BMR) 미플린-세인트 지어 공식과 해리스-베네딕트 개정식 비교",
+    "활동량 5단계 활동대사량(TDEE)과 활동량별 칼로리 표",
+    "감량 −20%·유지·근비대 증량 +10% 목표 칼로리",
+    "탄단지 프리셋 4종(균형 50:20:30·고단백 40:30:30·저탄고지 10:25:65·직접 조정) 그램 환산",
+    "체중 1kg당 33ml 기준 권장 물 섭취량",
+    "지방 1kg 7,700kcal 기준 목표 체중 달성 예상 기간(주)과 주당 감량 속도별 표"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "기초대사량은 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 미플린-세인트 지어 식을 기본으로 씁니다. 남성은 10×몸무게(kg)+6.25×키(cm)−5×나이+5, 여성은 같은 식에서 마지막을 −161로 계산합니다. 키 175cm·몸무게 72kg·32세 남성이면 1,659kcal입니다. 비교용으로 해리스-베네딕트 개정식(1,711kcal)도 함께 보여 드립니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "하루에 몇 칼로리를 먹어야 감량이 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "활동대사량(TDEE)에서 20%를 뺀 값으로 계산합니다. TDEE가 2,571kcal이면 2,057kcal이고, 하루 약 514kcal 적자라 주 0.47kg 정도 줄어드는 속도입니다. 지방 1kg을 7,700kcal로 보고 계산하므로 4kg을 줄이려면 약 8.6주가 걸립니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "탄수화물·단백질·지방은 몇 g씩 먹나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "목표 칼로리에 비율을 곱해 탄수화물·단백질은 4kcal/g, 지방은 9kcal/g으로 나눕니다. 2,057kcal에 균형 50:20:30을 적용하면 탄수화물 257g, 단백질 103g, 지방 69g입니다. 단백질은 몸무게 1kg당 1.2~2.0g 범위에서 함께 확인하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "물은 하루에 얼마나 마셔야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "몸무게 1kg당 33ml를 기준으로 계산합니다. 72kg이면 약 2,380ml로 200ml 컵 12잔, 500ml 생수 4.8병입니다. 운동을 많이 하거나 땀을 흘린 날은 30~40ml/kg 범위에서 더 마시면 됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "주 1kg씩 빼면 안 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "가능하지만 하루 1,100kcal를 줄여야 해서 근손실과 요요 위험이 커집니다. 일반적으로 주 0.5~1kg(체중의 0.5~1%)을 권하고, 이 계산기는 목표 칼로리가 남 1,500kcal·여 1,200kcal 아래로 내려가지 않게 막습니다. 그 아래로 떨어지면 단백질을 늘리고 속도를 낮추세요." }
+    }
+  ]
+}
+</script>
+<!-- Google AdSense — 사이트 확인·광고 로딩용 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img" focusable="false">
+          <defs>
+            <linearGradient id="cbGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#e8590c"/>
+            </linearGradient>
+            <linearGradient id="cbGrad2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#0f9d76"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="46" height="46" rx="13" fill="none" stroke="currentColor" stroke-opacity=".18"/>
+          <path d="M24 9c5.4 6.2 9.6 10.9 9.6 16a9.6 9.6 0 0 1-19.2 0c0-5.1 4.2-9.8 9.6-16Z" fill="url(#cbGrad)" opacity=".92"/>
+          <path d="M24 16.5c3 3.6 5.2 6.3 5.2 9.2a5.2 5.2 0 0 1-10.4 0c0-2.9 2.2-5.6 5.2-9.2Z" fill="#fff" opacity=".55"/>
+          <path d="M15 35.5h18" stroke="url(#cbGrad2)" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>기초대사량·탄단지</h1>
+        <p>BMR · TDEE · 하루 칼로리 · 감량 기간</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="icon-btn install-btn" id="installBtn" hidden>앱 설치</button>
+      <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-label="화면 테마 바꾸기" title="라이트/다크 전환">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="계산기 선택">
+    <button type="button" class="tab is-active" id="tabBmr" role="tab" aria-selected="true" aria-controls="panelBmr" tabindex="0">
+      <span class="tab-emoji" aria-hidden="true">🔥</span>
+      <span class="tab-label">기초대사량</span>
+    </button>
+    <button type="button" class="tab" id="tabMacro" role="tab" aria-selected="false" aria-controls="panelMacro" tabindex="-1" aria-label="탄수화물·단백질·지방 계산">
+      <span class="tab-emoji" aria-hidden="true">🥗</span>
+      <span class="tab-label">탄단지</span>
+    </button>
+    <button type="button" class="tab" id="tabGoal" role="tab" aria-selected="false" aria-controls="panelGoal" tabindex="-1" aria-label="목표 체중 기간 계산">
+      <span class="tab-emoji" aria-hidden="true">📅</span>
+      <span class="tab-label">목표 기간</span>
+    </button>
+  </nav>
+
+  <main id="main">
+    <div class="ad-slot" data-ad-slot="top" aria-hidden="true" hidden></div>
+
+    <!-- ══════════ 탭 1: 기초대사량 ══════════ -->
+    <section class="panel is-active" id="panelBmr" role="tabpanel" aria-labelledby="tabBmr" tabindex="0">
+      <section class="card">
+        <div class="card-head">
+          <h2>내 몸 정보만 넣으면 바로 나옵니다</h2>
+          <p class="card-sub">값을 바꾸면 기초대사량·활동대사량·목표 칼로리·탄단지가 동시에 바뀝니다.</p>
+        </div>
+
+        <div class="quick-summary" id="bmrSummary">
+          <div class="qs-cell">
+            <span>기초대사량</span>
+            <strong id="bmrQuickBmr">1,659</strong>
+          </div>
+          <div class="qs-cell">
+            <span>활동대사량</span>
+            <strong id="bmrQuickTdee">2,571</strong>
+          </div>
+          <div class="qs-cell">
+            <span>목표 칼로리</span>
+            <strong id="bmrQuickGoal">2,057</strong>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="sexLabel">성별</span>
+          <div class="segmented" role="group" aria-labelledby="sexLabel" data-segment="sex">
+            <button type="button" data-value="male" class="is-active">남성</button>
+            <button type="button" data-value="female">여성</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inAge">만 나이</label>
+              <span class="badge-soft" id="ageBadge">32세</span>
+            </div>
+            <div class="input-wrap input-wrap-sm">
+              <input id="inAge" type="number" inputmode="numeric" min="10" max="100" step="1" value="32" autocomplete="off">
+              <span class="unit">세</span>
+            </div>
+            <div class="chips" role="group" aria-label="나이 빠른 선택">
+              <button type="button" data-age="25">25</button>
+              <button type="button" data-age="32">32</button>
+              <button type="button" data-age="40">40</button>
+              <button type="button" data-age="50">50</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inHeight">키</label>
+              <span class="badge-soft" id="heightBadge">175cm</span>
+            </div>
+            <div class="input-wrap input-wrap-sm">
+              <input id="inHeight" type="number" inputmode="decimal" min="100" max="250" step="0.1" value="175" autocomplete="off">
+              <span class="unit">cm</span>
+            </div>
+            <div class="chips" role="group" aria-label="키 빠른 선택">
+              <button type="button" data-height="160">160</button>
+              <button type="button" data-height="170">170</button>
+              <button type="button" data-height="175">175</button>
+              <button type="button" data-height="182">182</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inWeight">몸무게</label>
+              <span class="badge-soft" id="weightBadge">72kg</span>
+            </div>
+            <div class="input-wrap input-wrap-sm">
+              <input id="inWeight" type="number" inputmode="decimal" min="25" max="250" step="0.1" value="72" autocomplete="off">
+              <span class="unit">kg</span>
+            </div>
+            <div class="chips" role="group" aria-label="몸무게 빠른 선택">
+              <button type="button" data-weight="55">55</button>
+              <button type="button" data-weight="65">65</button>
+              <button type="button" data-weight="72">72</button>
+              <button type="button" data-weight="85">85</button>
+            </div>
+          </div>
+          <div class="field" id="targetField">
+            <div class="field-label-row">
+              <label class="field-label" for="inTarget">목표 체중</label>
+              <span class="badge-soft" id="targetBadge">68kg</span>
+            </div>
+            <div class="input-wrap input-wrap-sm">
+              <input id="inTarget" type="number" inputmode="decimal" min="25" max="250" step="0.1" value="68" autocomplete="off">
+              <span class="unit">kg</span>
+            </div>
+            <div class="chips" role="group" aria-label="목표 체중 빠른 선택">
+              <button type="button" data-target="-3">−3kg</button>
+              <button type="button" data-target="-5">−5kg</button>
+              <button type="button" data-target="-10">−10kg</button>
+              <button type="button" data-target="0">현재</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="activityLabel">하루 활동량은 어느 쪽인가요</span>
+          <div class="segmented segmented-wrap" role="group" aria-labelledby="activityLabel" data-segment="activity">
+            <button type="button" data-value="sedentary">거의 안 함 <span>×1.2</span></button>
+            <button type="button" data-value="light">가볍게 <span>×1.375</span></button>
+            <button type="button" data-value="moderate" class="is-active">보통 <span>×1.55</span></button>
+            <button type="button" data-value="active">활발 <span>×1.725</span></button>
+            <button type="button" data-value="very">매우 활동 <span>×1.9</span></button>
+          </div>
+          <p class="field-help" id="activityHelp">주 3~5회 운동, 서서 일하는 시간이 있음</p>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="goalLabel">목표</span>
+          <div class="segmented" role="group" aria-labelledby="goalLabel" data-segment="goal">
+            <button type="button" data-value="lose" class="is-active">감량 <span>−20%</span></button>
+            <button type="button" data-value="keep">유지 <span>±0</span></button>
+            <button type="button" data-value="gain">근비대 증량 <span>+10%</span></button>
+          </div>
+          <p class="field-help" id="goalHelp">활동대사량에서 20%를 뺀 칼로리</p>
+        </div>
+      </section>
+
+      <section class="card result-card" id="bmrResultCard">
+        <div class="result-head">
+          <div>
+            <p class="result-label" id="goalKcalLabel">하루 목표 칼로리 (감량 −20%)</p>
+            <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="goalKcalValue">2,057</span><span class="won">kcal</span></p>
+            <p class="result-sub" id="goalKcalSub">남성 · 32세 · 175cm · 72kg · 보통 활동</p>
+          </div>
+          <span class="tier-badge" id="goalTier" data-tier="2">감량 −20%</span>
+        </div>
+
+        <div class="breakdown" id="bmrRows"></div>
+
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <span>기초대사량</span>
+            <strong id="statBmr">1,659 kcal</strong>
+          </div>
+          <div class="stat-cell">
+            <span>활동대사량</span>
+            <strong id="statTdee">2,571 kcal</strong>
+          </div>
+          <div class="stat-cell">
+            <span>물 섭취량</span>
+            <strong id="statWater">2,380 ml</strong>
+          </div>
+          <div class="stat-cell">
+            <span>주당 변화</span>
+            <strong id="statWeekly">−0.5 kg</strong>
+          </div>
+        </div>
+
+        <p class="insight" id="bmrInsight"></p>
+
+        <div class="goal-box">
+          <div class="goal-cell">
+            <span>목표 체중</span>
+            <strong id="periodTarget">68 kg</strong>
+            <em id="periodNote">현재보다 4kg 적게</em>
+          </div>
+          <div class="goal-cell">
+            <span>예상 기간</span>
+            <strong id="periodWeeks">8.6주</strong>
+            <em id="periodDate">약 2.0개월 · 2027-01-28쯤</em>
+          </div>
+        </div>
+
+        <p class="field-help">위 기간은 <strong>목표 칼로리(감량 −20% · 증량 +10%)</strong> 기준입니다. 주당 속도를 직접 정하려면 <strong>목표 기간</strong> 탭을 보세요.</p>
+
+        <div class="water-box">
+          <div class="water-head">
+            <span>💧 하루 권장 물 섭취량</span>
+            <strong id="waterMl">2,380 ml</strong>
+          </div>
+          <div class="water-rows">
+            <div class="water-row"><span>200ml 컵</span><b id="waterCups">12잔</b></div>
+            <div class="water-row"><span>500ml 생수병</span><b id="waterBottles">4.8병</b></div>
+            <div class="water-row"><span>권장 범위</span><b id="waterRange">2,160~2,880 ml</b></div>
+          </div>
+          <p class="field-help">몸무게 1kg당 33ml 기준입니다. 운동·땀·날씨에 따라 30~40ml/kg 사이에서 조절하세요.</p>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="shareBmr">
+            <span aria-hidden="true">📋</span> 결과 복사하기
+          </button>
+        </div>
+      </section>
+
+      <div class="ad-slot" data-ad-slot="mid" aria-hidden="true" hidden></div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>같은 몸, 활동량만 바꾸면</h2>
+          <p class="card-sub">지금 입력한 키·몸무게·나이·목표 그대로, 활동량 5단계별 하루 칼로리입니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table data-table--num" id="activityTable">
+            <caption class="sr-only">활동량 5단계별 활동대사량과 목표 칼로리</caption>
+            <thead>
+              <tr><th scope="col">활동량</th><th scope="col">계수</th><th scope="col">활동대사량</th><th scope="col">목표 칼로리</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="field-help">운동을 거의 하지 않는데 계수를 높게 잡으면 <strong>먹는 양이 실제보다 많아집니다.</strong> 2~3주 같은 값으로 먹어 보고 체중 변화로 맞추는 편이 정확합니다.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>감량 · 유지 · 증량을 나란히</h2>
+          <p class="card-sub">같은 활동대사량에서 목표만 바꿨을 때의 하루 칼로리와 속도입니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table data-table--num" id="goalCompareTable">
+            <caption class="sr-only">목표별 하루 칼로리와 주당 체중 변화</caption>
+            <thead>
+              <tr><th scope="col">목표</th><th scope="col">하루 칼로리</th><th scope="col">TDEE 대비</th><th scope="col">주당 변화</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="field-help">감량은 주 0.4~0.5kg, 증량은 주 0.1~0.3kg 속도가 일반적입니다. 이보다 빠르면 근손실·지방 증가 위험이 커집니다.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>이 계산에 쓴 기준</h2>
+        </div>
+        <ul class="tips">
+          <li><strong>기초대사량</strong> 미플린-세인트 지어 식(남 +5, 여 −161)을 기본값으로 썼습니다. 해리스-베네딕트 개정식은 비교용으로 함께 표시합니다.</li>
+          <li><strong>활동대사량</strong> 기초대사량 × 활동계수(1.2 / 1.375 / 1.55 / 1.725 / 1.9)입니다. 계수는 널리 쓰이는 추정치이며 개인차가 큽니다.</li>
+          <li><strong>목표 칼로리</strong> 감량은 −20%, 증량은 +10%입니다. 남 1,500kcal·여 1,200kcal 아래로는 내려가지 않게 막았습니다.</li>
+          <li><strong>탄단지</strong> 탄수화물·단백질 4kcal/g, 지방 9kcal/g으로 환산했습니다. 비율 합계가 100%가 되도록 자동 보정합니다.</li>
+          <li><strong>체중 변화</strong> 지방 1kg을 7,700kcal로 보고 계산했습니다. 첫 주의 수분·글리코겐 변화는 반영되지 않습니다.</li>
+          <li><strong>빠진 것</strong> 체지방률·근육량, 운동 소모 칼로리, 질환·약물, 임신·수유, 성장기, 소화·흡수 차이는 넣지 않았습니다.</li>
+        </ul>
+      </section>
+
+      <section class="card faq-card">
+        <h2>기초대사량에서 자주 묻는 것</h2>
+        <details class="faq" open>
+          <summary>기초대사량과 활동대사량은 뭐가 다른가요?</summary>
+          <p>기초대사량(BMR)은 <strong>아무것도 하지 않고 누워 있어도 쓰는 칼로리</strong>입니다. 활동대사량(TDEE)은 여기에 걷기·운동·일하는 움직임을 더한 <strong>하루 총소비 칼로리</strong>입니다. 다이어트 식단은 보통 TDEE에서 적자를 빼서 정합니다.</p>
+        </details>
+        <details class="faq">
+          <summary>미플린식과 해리스식 중 어느 것을 믿어야 하나요?</summary>
+          <p>최근에는 <strong>미플린-세인트 지어 식</strong>이 실제 측정값과 더 가깝다고 평가받습니다. 해리스-베네딕트 개정식은 비만한 경우 조금 높게 나오는 경향이 있습니다. 두 값의 차이가 100kcal를 넘는다면 2주 정도 먹어 보며 실제 체중 변화로 보정하는 것이 가장 정확합니다.</p>
+        </details>
+        <details class="faq">
+          <summary>기초대사량보다 적게 먹으면 살이 더 빨리 빠지나요?</summary>
+          <p>처음엔 체중이 줄지만 <strong>근육 손실과 대사 적응</strong>으로 곧 정체됩니다. 이 계산기는 목표 칼로리가 남 1,500kcal·여 1,200kcal 아래로 내려가지 않게 막습니다. 그 아래가 필요해 보인다면 활동량을 늘리거나 목표 속도를 낮추는 편이 안전합니다.</p>
+        </details>
+        <details class="faq">
+          <summary>계산 결과와 실제 체중 변화가 다른 이유는?</summary>
+          <p>활동계수와 대사량은 <strong>추정치</strong>이고, 실제 소비는 걸음 수·수면·스트레스·호르몬에 따라 달라집니다. 또 첫 1~2주는 수분과 글리코겐이 빠져 지방보다 빠르게 줄어듭니다. 2~3주 평균으로 보세요.</p>
+        </details>
+      </section>
+    </section>
+
+    <!-- ══════════ 탭 2: 탄단지 ══════════ -->
+    <section class="panel" id="panelMacro" role="tabpanel" aria-labelledby="tabMacro" tabindex="0" hidden>
+      <section class="card">
+        <div class="card-head">
+          <h2>하루 칼로리를 어떻게 나눌까요</h2>
+          <p class="card-sub">목표 칼로리는 기초대사량 탭에서 정한 값을 그대로 씁니다. 비율만 바꿔 보세요.</p>
+        </div>
+
+        <div class="rate-readout">
+          <strong id="macroKcalReadout">2,057 kcal</strong>
+          <span id="macroGoalReadout">감량 −20% · 남성 72kg</span>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="presetLabel">탄단지 비율</span>
+          <div class="segmented segmented-wrap" role="group" aria-labelledby="presetLabel" data-segment="preset">
+            <button type="button" data-value="balanced" class="is-active">균형 <span>50:20:30</span></button>
+            <button type="button" data-value="highprotein">고단백 <span>40:30:30</span></button>
+            <button type="button" data-value="lowcarb">저탄고지 <span>10:25:65</span></button>
+            <button type="button" data-value="custom">직접 조정 <span>%</span></button>
+          </div>
+          <p class="field-help" id="presetHelp">탄수화물 중심의 가장 무난한 배분. 식사 구성이 편합니다.</p>
+        </div>
+
+        <div class="field" id="customRatioBox" hidden>
+          <span class="field-label">비율 직접 넣기 <small>(합계 100%)</small></span>
+          <div class="ratio-inputs">
+            <div class="ratio-input">
+              <label for="inCarb">탄수화물</label>
+              <div class="input-wrap input-wrap-sm">
+                <input id="inCarb" type="number" inputmode="numeric" min="0" max="100" step="1" value="50" autocomplete="off">
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="ratio-input">
+              <label for="inProtein">단백질</label>
+              <div class="input-wrap input-wrap-sm">
+                <input id="inProtein" type="number" inputmode="numeric" min="0" max="100" step="1" value="20" autocomplete="off">
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="ratio-input">
+              <label for="inFat">지방</label>
+              <div class="input-wrap input-wrap-sm">
+                <input id="inFat" type="number" inputmode="numeric" min="0" max="100" step="1" value="30" autocomplete="off">
+                <span class="unit">%</span>
+              </div>
+            </div>
+          </div>
+          <p class="field-help" id="ratioSumNote">합계 100% · 나머지 두 값은 자동으로 맞춰집니다.</p>
+        </div>
+
+        <div class="ratio-bar" id="ratioBar" aria-hidden="true">
+          <i class="ratio-carb" id="ratioCarbBar"></i>
+          <i class="ratio-protein" id="ratioProteinBar"></i>
+          <i class="ratio-fat" id="ratioFatBar"></i>
+        </div>
+        <div class="ratio-legend">
+          <span><i class="dot dot-carb"></i>탄수화물 <b id="ratioCarbText">50%</b></span>
+          <span><i class="dot dot-protein"></i>단백질 <b id="ratioProteinText">20%</b></span>
+          <span><i class="dot dot-fat"></i>지방 <b id="ratioFatText">30%</b></span>
+        </div>
+      </section>
+
+      <section class="card result-card" id="macroResultCard">
+        <div class="result-head">
+          <div>
+            <p class="result-label" id="macroResultLabel">하루 단백질</p>
+            <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="macroProteinValue">103</span><span class="won">g</span></p>
+            <p class="result-sub" id="macroSub">2,057kcal · 균형 50:20:30 · 몸무게 1kg당 1.4g</p>
+          </div>
+          <span class="tier-badge" id="macroTier" data-tier="2">단백질 20%</span>
+        </div>
+
+        <div class="breakdown" id="macroRows"></div>
+
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <span>탄수화물</span>
+            <strong id="statCarb">257 g</strong>
+          </div>
+          <div class="stat-cell">
+            <span>단백질</span>
+            <strong id="statProtein">103 g</strong>
+          </div>
+          <div class="stat-cell">
+            <span>지방</span>
+            <strong id="statFat">69 g</strong>
+          </div>
+          <div class="stat-cell">
+            <span>단백질 g/kg</span>
+            <strong id="statProteinPerKg">1.4 g</strong>
+          </div>
+        </div>
+
+        <p class="insight" id="macroInsight"></p>
+
+        <details class="breakdown-box" id="mealBox" open>
+          <summary>
+            <span>한 끼로 나누면</span>
+            <span class="summary-hint">3끼 균등</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="data-table data-table--num" id="mealTable">
+              <caption class="sr-only">끼니별 칼로리와 탄수화물·단백질·지방</caption>
+              <thead>
+                <tr><th scope="col">끼니</th><th scope="col">칼로리</th><th scope="col">탄수</th><th scope="col">단백</th><th scope="col">지방</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="field-help">세 끼를 똑같이 나눈 값입니다. 아침을 가볍게 먹는다면 저녁에 그만큼 더 두세요.</p>
+        </details>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="shareMacro">
+            <span aria-hidden="true">📋</span> 결과 복사하기
+          </button>
+        </div>
+      </section>
+
+      <div class="ad-slot" data-ad-slot="mid2" aria-hidden="true" hidden></div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>비율만 바꿔도 그램은 이렇게 달라집니다</h2>
+          <p class="card-sub">같은 목표 칼로리에서 프리셋 4종을 나란히 놓았습니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table data-table--num" id="presetTable">
+            <caption class="sr-only">탄단지 프리셋별 비율과 그램</caption>
+            <thead>
+              <tr><th scope="col">비율</th><th scope="col">탄수</th><th scope="col">단백</th><th scope="col">지방</th><th scope="col">단백 g/kg</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="field-help">단백질은 감량 중 <strong>1.2~1.6g/kg</strong>, 근비대 목표면 <strong>1.6~2.2g/kg</strong>이 흔히 권장됩니다. 표의 g/kg을 내 몸무게와 비교해 보세요.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>고르는 기준</h2>
+        </div>
+        <ul class="tips">
+          <li><strong>균형 50:20:30</strong> 한국식 식사(밥·국·반찬)와 가장 잘 맞습니다. 특별한 목표가 없으면 여기서 시작하세요.</li>
+          <li><strong>고단백 40:30:30</strong> 감량 중 근손실을 줄이고 포만감을 높입니다. 단백질을 몸무게 1kg당 1.6g 이상 먹기 좋습니다.</li>
+          <li><strong>저탄고지 10:25:65</strong> 탄수화물을 크게 줄입니다. 2주 정도 적응 기간이 필요하고, 식비가 늘고 변비·두통이 생길 수 있습니다.</li>
+          <li><strong>직접 조정</strong> 특정 비율을 지시받았거나 채식·알레르기 제한이 있을 때 쓰세요. 합계가 100%가 되도록 자동으로 맞춰 줍니다.</li>
+          <li><strong>숫자는 출발점</strong> 배고픔·소화·운동 수행능력을 보고 2주 단위로 조정하는 것이 실제로는 더 중요합니다.</li>
+        </ul>
+      </section>
+
+      <section class="card faq-card">
+        <h2>탄단지에서 자주 묻는 것</h2>
+        <details class="faq" open>
+          <summary>탄수화물을 줄이면 살이 더 빨리 빠지나요?</summary>
+          <p>단기적으로는 <strong>수분이 함께 빠져</strong> 체중이 빨리 줄어 보입니다. 총칼로리가 같다면 몇 달 뒤 지방 감량 차이는 크지 않다는 연구가 많습니다. 결국 오래 지킬 수 있는 비율이 이깁니다.</p>
+        </details>
+        <details class="faq">
+          <summary>단백질은 몇 g이 적당한가요?</summary>
+          <p>몸무게 1kg당 감량 중 1.2~1.6g, 근비대 1.6~2.2g이 흔히 권장됩니다. 72kg이면 감량 86~115g, 근비대 115~158g입니다. 신장 질환이 있다면 의사와 상의하세요.</p>
+        </details>
+        <details class="faq">
+          <summary>지방을 너무 줄여도 되나요?</summary>
+          <p>지방은 호르몬·비타민 흡수에 필요합니다. 보통 <strong>총칼로리의 20% 아래</strong>로 오래 두지 않는 편이 좋습니다. 저탄고지처럼 지방 비율이 높은 경우에도 가공식품보다 견과·생선·식물성 기름을 쓰세요.</p>
+        </details>
+      </section>
+    </section>
+
+    <!-- ══════════ 탭 3: 목표 기간 ══════════ -->
+    <section class="panel" id="panelGoal" role="tabpanel" aria-labelledby="tabGoal" tabindex="0" hidden>
+      <section class="card">
+        <div class="card-head">
+          <h2>몇 kg을, 어떤 속도로 뺄까요</h2>
+          <p class="card-sub">목표 체중과 주당 변화량을 넣으면 걸리는 기간과 그때의 하루 칼로리를 계산합니다.</p>
+        </div>
+
+        <div class="rate-readout">
+          <strong id="goalPlanReadout">72kg → 68kg</strong>
+          <span id="goalTdeeReadout">활동대사량 2,571 kcal</span>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="inGoalTarget">목표 체중</label>
+            <span class="badge-soft" id="goalTargetBadge">68kg</span>
+          </div>
+          <div class="input-wrap">
+            <input id="inGoalTarget" type="number" inputmode="decimal" min="25" max="250" step="0.1" value="68" autocomplete="off">
+            <span class="unit">kg</span>
+          </div>
+          <div class="chips" role="group" aria-label="목표 체중 빠른 선택">
+            <button type="button" data-goal-target="-3">−3kg</button>
+            <button type="button" data-goal-target="-5">−5kg</button>
+            <button type="button" data-goal-target="-10">−10kg</button>
+            <button type="button" data-goal-target="0">현재</button>
+          </div>
+          <p class="field-help" id="goalTargetHelp">현재 72kg보다 4kg 적은 목표입니다.</p>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="paceLabel">주당 변화 속도</span>
+          <div class="segmented" role="group" aria-labelledby="paceLabel" data-segment="pace">
+            <button type="button" data-value="0.25">0.25kg <span>완만</span></button>
+            <button type="button" data-value="0.5" class="is-active">0.5kg <span>표준</span></button>
+            <button type="button" data-value="0.75">0.75kg <span>빠름</span></button>
+            <button type="button" data-value="1">1kg <span>매우 빠름</span></button>
+          </div>
+          <p class="field-help">주 0.5~1kg(체중의 0.5~1%)이 일반적인 상한입니다. 그보다 빠르면 근손실과 요요 위험이 커집니다.</p>
+        </div>
+      </section>
+
+      <section class="card result-card" id="goalPlanCard">
+        <div class="result-head">
+          <div>
+            <p class="result-label" id="goalWeeksLabel">목표까지 걸리는 기간</p>
+            <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="goalWeeks">8.0</span><span class="won">주</span></p>
+            <p class="result-sub" id="goalWeeksSub">4kg · 주 0.5kg · 하루 2,021kcal</p>
+          </div>
+          <span class="tier-badge" id="goalPlanTier" data-tier="1">표준 속도</span>
+        </div>
+
+        <div class="breakdown" id="goalRows"></div>
+
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <span>하루 칼로리</span>
+            <strong id="statGoalKcal">2,021 kcal</strong>
+          </div>
+          <div class="stat-cell">
+            <span>하루 적자</span>
+            <strong id="statDelta">550 kcal</strong>
+          </div>
+          <div class="stat-cell">
+            <span>예상 일수</span>
+            <strong id="statDays">56 일</strong>
+          </div>
+          <div class="stat-cell">
+            <span>단백질 20%</span>
+            <strong id="statGoalProtein">101 g</strong>
+          </div>
+        </div>
+
+        <p class="insight" id="goalInsight"></p>
+
+        <div class="goal-box">
+          <div class="goal-cell">
+            <span>도달 예상일</span>
+            <strong id="goalReachDate">2027-01-24</strong>
+            <em id="goalReachNote">오늘부터 8.0주</em>
+          </div>
+          <div class="goal-cell">
+            <span>안전 하한</span>
+            <strong id="goalFloor">1,500 kcal</strong>
+            <em id="goalFloorNote">이 아래로는 내려가지 않습니다</em>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="shareGoal">
+            <span aria-hidden="true">📋</span> 결과 복사하기
+          </button>
+        </div>
+      </section>
+
+      <div class="ad-slot" data-ad-slot="bottom" aria-hidden="true" hidden></div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>속도별로 비교하면</h2>
+          <p class="card-sub">같은 목표 체중이라도 속도에 따라 기간과 하루 칼로리가 이만큼 달라집니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table data-table--num" id="paceTable">
+            <caption class="sr-only">주당 감량 속도별 기간과 하루 칼로리</caption>
+            <thead>
+              <tr><th scope="col">속도</th><th scope="col">기간</th><th scope="col">하루 적자</th><th scope="col">하루 칼로리</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="field-help">안전 하한에 걸린 줄은 <strong>실제로는 그 속도로 줄이기 어렵다</strong>는 뜻입니다. 기간이 짧아도 몸이 못 버티면 의미가 없습니다.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>기간을 짧게 만드는 것보다 중요한 것</h2>
+        </div>
+        <ul class="tips">
+          <li><strong>첫 1~2주는 빠르게</strong> 수분·글리코겐이 빠져 지방보다 체중이 많이 줄어듭니다. 이 속도가 계속된다고 기대하지 마세요.</li>
+          <li><strong>정체기는 정상</strong> 3~4주 체중이 그대로면 활동량을 늘리거나 칼로리를 10% 정도만 조정합니다. 더 세게 조이면 근손실이 커집니다.</li>
+          <li><strong>단백질과 근력 운동</strong> 감량 중 근육을 지키는 두 가지입니다. 단백질 1.2~1.6g/kg과 주 2~3회 근력 운동을 함께 두세요.</li>
+          <li><strong>유지 기간을 넣기</strong> 목표의 70%에서 2~4주 유지 구간을 두면 요요와 피로가 줄어듭니다.</li>
+          <li><strong>도달일은 추정</strong> 수면·스트레스·호르몬·약물에 따라 달라집니다. 2주마다 다시 계산해 조정하세요.</li>
+        </ul>
+      </section>
+
+      <section class="card faq-card">
+        <h2>목표 기간에서 자주 묻는 것</h2>
+        <details class="faq" open>
+          <summary>4kg 빼는 데 얼마나 걸리나요?</summary>
+          <p>주 0.5kg이면 <strong>8주</strong>, 주 0.25kg이면 16주, 주 1kg이면 4주입니다. 지방 1kg을 7,700kcal로 계산한 값이고, 실제로는 첫 주에 수분이 빠져 조금 더 빨라 보일 수 있습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>하루 적자는 어떻게 정하나요?</summary>
+          <p>주당 빼고 싶은 kg × 7,700 ÷ 7로 계산합니다. 주 0.5kg이면 하루 550kcal, 주 1kg이면 1,100kcal입니다. 1,100kcal 적자는 일반적인 하루 섭취량의 절반에 가까워 오래 지키기 어렵습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>목표 칼로리가 안전 하한에 걸리면 어떻게 하나요?</summary>
+          <p>속도를 낮추거나 활동량을 늘리는 것이 먼저입니다. 남 1,500kcal·여 1,200kcal 아래로 오래 먹으면 영양 부족과 근손실이 생길 수 있어, 계산기가 임의로 그 아래 값을 주지 않습니다.</p>
+        </details>
+      </section>
+    </section>
+
+    <!-- 제휴 상품: config.js 의 coupang.items 에 링크를 넣으면 나타납니다 -->
+    <section class="card promo-card" id="promoSection" hidden>
+      <div class="card-head">
+        <h2 id="promoHeading">다이어트 기록, 이렇게 남겨 보세요</h2>
+        <p class="card-sub" id="promoSub"></p>
+      </div>
+      <div class="promo-grid" id="promoList"></div>
+      <p class="ad-disclosure" id="promoDisclosure"></p>
+    </section>
+
+    <section class="related-apps" aria-labelledby="relatedAppsTitle">
+      <h2 id="relatedAppsTitle">함께 많이 쓰는 계산기</h2>
+      <div class="related-grid">
+        <a class="related-app" href="../health-insurance/">
+          <strong>건강보험료 계산기</strong>
+          <span>직장 vs 지역·피부양자</span>
+        </a>
+        <a class="related-app" href="../medical-tax/">
+          <strong>의료비 세액공제 계산기</strong>
+          <span>실손 차감 후 공제액</span>
+        </a>
+        <a class="related-app" href="../living-cost/">
+          <strong>고정비 체크기</strong>
+          <span>매달 새는 돈 점검</span>
+        </a>
+        <a class="related-app" href="../salary-net/">
+          <strong>연봉 실수령액 계산기</strong>
+          <span>월급에서 실제로 남는 돈</span>
+        </a>
+        <a class="related-app" href="../savings-tax/">
+          <strong>예적금 이자 계산기</strong>
+          <span>만기 세후 수령액</span>
+        </a>
+        <a class="related-app" href="../utility-bill/">
+          <strong>전기·가스요금 계산기</strong>
+          <span>누진제·복지할인</span>
+        </a>
+        <a class="related-app" href="../overtime-pay/">
+          <strong>주휴·연장수당 계산기</strong>
+          <span>최저시급·가산수당</span>
+        </a>
+        <a class="related-app" href="../parenting-benefit/">
+          <strong>육아휴직·부모급여</strong>
+          <span>급여·지원금 계산</span>
+        </a>
+        <a class="related-app" href="../">
+          <strong>전체 계산기</strong>
+          <span>생활 계산기 전체 보기</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p class="disclaimer">
+        <strong>참고용 모의 계산입니다.</strong> 기초대사량은 미플린-세인트 지어 식(남 +5, 여 −161), 비교용으로 해리스-베네딕트 개정식(1984)을 썼습니다.
+        활동대사량은 활동계수 1.2·1.375·1.55·1.725·1.9를 곱한 추정치이고, 목표 칼로리는 감량 −20%·증량 +10%에 남 1,500kcal·여 1,200kcal의 안전 하한을 적용했습니다.
+        탄수화물·단백질은 4kcal/g, 지방은 9kcal/g, 체중 변화는 지방 1kg 7,700kcal로 계산했습니다. 물은 몸무게 1kg당 33ml(30~40ml 범위) 기준입니다.
+        실제 대사량과 체중 변화는 체지방률·근육량·수면·스트레스·질환·약물에 따라 크게 달라지므로, 이 결과는 진단이나 처방이 아닙니다.
+        질환이 있거나 임신·수유 중이거나 성장기라면 의사·영양사와 상담하세요.
+        입력값은 기기 안에만 저장되고 어디로도 전송되지 않습니다.
+      </p>
+      <p class="footer-links">
+        <a href="https://www.mohw.go.kr/" target="_blank" rel="noopener">보건복지부</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.kns.or.kr/" target="_blank" rel="noopener">대한영양사협회</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://health.kdca.go.kr/" target="_blank" rel="noopener">질병관리청 국가건강정보포털</a>
+        <span aria-hidden="true">·</span>
+        <a href="../">전체 계산기</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener">운영 블로그</a>
+        <span aria-hidden="true">·</span>
+        <a href="privacy.html">개인정보처리방침</a>
+      </p>
+      <p class="footer-meta">
+        <span>기준일 <time id="dataDate" datetime="2026-11-29">2026-11-29</time></span>
+        <span aria-hidden="true">·</span>
+        <span>v<span id="appVersion">1.0.0</span></span>
+        <span aria-hidden="true">·</span>
+        <span>개인정보를 저장하지 않습니다</span>
+      </p>
+      <p class="ad-disclosure" id="footerDisclosure" hidden></p>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript">이 계산기는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</div>
+</noscript>
+
+<script src="config.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

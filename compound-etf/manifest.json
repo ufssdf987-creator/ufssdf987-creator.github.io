@@ -1,0 +1,57 @@
+{
+  "id": "/compound-etf/",
+  "name": "ETF·적립식 복리 계산기",
+  "short_name": "ETF 복리",
+  "description": "초기 거치금과 매월 적립액, 연평균 주가 상승률, 배당률, 배당 재투자(DRIP)를 넣으면 1~40년 뒤 평가금액과 복리 수익, 세후 월 배당금, 목표 은퇴자산·월배당 달성 연도를 계산합니다. 일반계좌·ISA·연금저축 세금 비교까지.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "background_color": "#eef2f8",
+  "theme_color": "#0e1726",
+  "categories": ["finance", "utilities"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "복리 시뮬레이션",
+      "short_name": "복리 시뮬",
+      "url": "./index.html#plan",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "배당 현금흐름",
+      "short_name": "월 배당",
+      "url": "./index.html#income",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "일반계좌·ISA·연금 비교",
+      "short_name": "계좌 비교",
+      "url": "./index.html#compare",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}

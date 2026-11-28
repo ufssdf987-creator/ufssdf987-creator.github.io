@@ -1,0 +1,57 @@
+{
+  "id": "/seller-margin/",
+  "name": "마진율·오픈마켓 순수익 계산기",
+  "short_name": "마진 계산",
+  "description": "판매가·매입원가·배송비·광고비·마켓 수수료를 넣으면 개당 마진액과 마진율, 납부할 부가세, 손익분기 판매가, 목표 마진 판매가, 목표 월 순수익에 필요한 하루 판매량을 계산합니다. 스마트스토어·쿠팡·로켓그로스·지마켓·자사몰 수수료 비교까지.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "background_color": "#eef2f7",
+  "theme_color": "#0e1726",
+  "categories": ["business", "finance", "utilities"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "마진 계산",
+      "short_name": "마진",
+      "url": "./index.html#margin",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "목표 판매가·판매량",
+      "short_name": "판매가",
+      "url": "./index.html#price",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "마켓 수수료 비교",
+      "short_name": "마켓 비교",
+      "url": "./index.html#compare",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}
