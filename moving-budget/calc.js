@@ -31,13 +31,16 @@
  *       6억~12억 0.4%, 12억~15억 0.5%, 15억 이상 0.6%
  *     · 월세 거래금액 = 보증금 + 월세×100, 이 값이 5천만 미만이면 보증금 + 월세×70
  *     · 요율은 상한이므로 그 안에서 협의, 부가세는 별도(일반과세자 10%)
- *  9) 예비비: 견적에 없던 추가 인력·자재·특수작업을 대비해 이사 관련 비용의 10%를 기본으로 둡니다.
+ *  9) 예비비: 견적에 없던 추가 인력·자재·특수작업을 대비해 두는 금액입니다.
+ *     처음 화면에서는 0%로 두고, 사용자가 비율을 넣거나 '평균 예시 채우기'를 누를 때만 더합니다.
+ * 10) 업체 견적 직접 입력: 실제로 받은 이삿짐 견적을 넣으면 톤수 시세 대신 그 금액을 기준가로 씁니다
+ *     (시세 범위도 그 금액 하나로 고정). 이동 거리 추가·날짜 할증은 사용자가 고른 조건에 따라 이 금액 위에 더합니다.
  *
  * 계산식
- *  - 이사비 = 톤수 기준가 × 유형계수 + 거리 추가 + 할증(기준가×할증률)
+ *  - 이삿짐비 = (업체 견적 또는 톤수 기준가 × 유형계수) + 거리 추가 + 할증(기준가×할증률)
  *  - 보관료 = 보관일수 × 톤수별 일 단가 (보관이사일 때만)
- *  - 사다리차 = 출발지 편도 + 도착지 편도 (층수·톤수별 표)
- *  - 입주청소 = max(최소요금, 평수 × 평당 단가)
+ *  - 사다리차 = 출발지 편도 + 도착지 편도 (층수·톤수별 표) — 사용할 때만
+ *  - 입주청소 = max(최소요금, 평수 × 평당 단가) — 넣을 때만
  *  - 중개보수 = floor(거래금액 × 상한요율) (한도액 적용) + 부가세(선택)
  *  - 예비비 = (이사비 + 보관료 + 사다리차 + 청소 + 도배 + 가전) × 예비비율
  *  - 총비용 = 위 항목 합계
@@ -174,6 +177,37 @@
     reservePct: { min: 0, max: 30 }
   };
 
+  /* '평균 예시 채우기' 버튼이 넣는 참고값 (계산에 자동으로 들어가지 않음)
+     24평·3.5톤 포장이사·시내, 5층→12층 사다리차, 입주청소 1.3만/평, 전세 3억, 예비비 10%. */
+  var EXAMPLE_FILL = {
+    pyeong: 24,
+    tonId: '3.5t',
+    typeId: 'full',
+    distanceId: 'same',
+    peak: false,
+    weekend: false,
+    sonnal: false,
+    storageDays: 30,
+    fromFloor: 5,
+    toFloor: 12,
+    ladderUse: true,
+    fromElev: false,
+    toElev: false,
+    cleaning: true,
+    cleaningUnit: 13000,
+    wallpaperId: 'none',
+    wallAmount: 0,
+    applianceId: 'none',
+    applianceAmount: 0,
+    extraCost: 0,
+    reservePct: 10,
+    dealType: 'jeonse',
+    dealAmount: 300000000,
+    monthly: 0,
+    brokerVat: false,
+    moveQuote: 0
+  };
+
   /* ── 공통 도우미 ───────────────────────────────────────────── */
   function num(v, fallback) {
     var n = typeof v === 'number' ? v : parseFloat(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
@@ -256,7 +290,8 @@
   }
 
   /**
-   * @param {Object} o {tonId, typeId, distanceId, peak, weekend, sonnal}
+   * @param {Object} o {tonId, typeId, distanceId, peak, weekend, sonnal, quote}
+   *        quote 에 0보다 큰 금액을 주면 톤수 시세 대신 그 금액을 기준가로 씁니다.
    */
   function movingCost(o) {
     var opts = o || {};
@@ -264,10 +299,12 @@
     var type = typeOf(opts.typeId);
     var dist = distanceOf(opts.distanceId);
     var s = surchargeInfo(opts);
+    var quote = Math.max(0, Math.round(num(opts.quote, 0)));
+    var quoted = quote > 0;
 
-    var base = Math.round(ton.base * type.factor);
-    var low = Math.round(ton.low * type.factor);
-    var high = Math.round(ton.high * type.factor);
+    var base = quoted ? quote : Math.round(ton.base * type.factor);
+    var low = quoted ? quote : Math.round(ton.low * type.factor);
+    var high = quoted ? quote : Math.round(ton.high * type.factor);
     var surchargeAmount = Math.round(base * s.appliedPct);
     var lowSurcharge = Math.round(low * s.appliedPct);
     var highSurcharge = Math.round(high * s.appliedPct);
@@ -277,7 +314,9 @@
       typeId: type.id,
       distanceId: dist.id,
       base: base,
-      factor: type.factor,
+      factor: quoted ? 1 : type.factor,
+      quoted: quoted,
+      quote: quote,
       distanceAdd: dist.add,
       surcharge: s,
       surchargeAmount: surchargeAmount,
@@ -333,11 +372,12 @@
 
   /**
    * @param {Object} o {tonId, fromFloor, fromOn, toFloor, toOn}
+   *        fromOn/toOn 이 true 일 때만 그 쪽 사다리차를 더합니다(처음 화면은 0회).
    */
   function ladderCost(o) {
     var opts = o || {};
-    var fromOn = opts.fromOn !== false && num(opts.fromFloor, 1) > 1;
-    var toOn = opts.toOn !== false && num(opts.toFloor, 1) > 1;
+    var fromOn = opts.fromOn === true && num(opts.fromFloor, 1) > 1;
+    var toOn = opts.toOn === true && num(opts.toFloor, 1) > 1;
     var from = fromOn ? ladderPrice(opts.fromFloor, opts.tonId) : { floor: Math.round(num(opts.fromFloor, 1)), price: 0, enabled: false, negotiate: false };
     var to = toOn ? ladderPrice(opts.toFloor, opts.tonId) : { floor: Math.round(num(opts.toFloor, 1)), price: 0, enabled: false, negotiate: false };
     return {
@@ -352,12 +392,13 @@
   /* ── 입주청소 ─────────────────────────────────────────────── */
   /**
    * @param {Object} o {enabled, pyeong, unit}
+   *        enabled 를 true 로 줘야 더합니다(처음 화면 미포함).
    */
   function cleaningCost(o) {
     var opts = o || {};
     var pyeong = clamp(num(opts.pyeong, 24), LIMITS.pyeong.min, LIMITS.pyeong.max);
     var unit = clamp(num(opts.unit, CLEANING.unit), LIMITS.unit.min, LIMITS.unit.max);
-    var enabled = opts.enabled !== false;
+    var enabled = opts.enabled === true;
     var raw = Math.round(pyeong * unit);
     var amount = enabled ? Math.max(CLEANING.minCharge, raw) : 0;
     var minApplied = enabled && raw < CLEANING.minCharge;
@@ -467,7 +508,7 @@
     var typeId = typeOf(opts.typeId).id;
     var moving = movingCost({
       tonId: tonId, typeId: typeId, distanceId: opts.distanceId,
-      peak: opts.peak, weekend: opts.weekend, sonnal: opts.sonnal
+      peak: opts.peak, weekend: opts.weekend, sonnal: opts.sonnal, quote: opts.quote
     });
     var storage = storageCost({ tonId: tonId, typeId: typeId, days: opts.storageDays });
     var ladder = ladderCost({
@@ -483,7 +524,7 @@
     var broker = brokerageCost({
       dealType: opts.dealType, deposit: opts.dealAmount, monthly: opts.monthly, vat: opts.brokerVat
     });
-    var reservePct = clamp(num(opts.reservePct, 10), LIMITS.reservePct.min, LIMITS.reservePct.max) / 100;
+    var reservePct = clamp(num(opts.reservePct, 0), LIMITS.reservePct.min, LIMITS.reservePct.max) / 100;
     var extraCost = clamp(Math.round(num(opts.extraCost, 0)), 0, LIMITS.extra.max);
 
     var movingRelated = moving.total + storage.amount + ladder.total + cleaning.amount + wallpaper.amount + applianceAmount + extraCost;
@@ -607,6 +648,7 @@
     APPLIANCE: APPLIANCE,
     BROKER: BROKER,
     LIMITS: LIMITS,
+    EXAMPLE_FILL: EXAMPLE_FILL,
     CHECKLIST: CHECKLIST,
     checklistItems: checklistItems,
     tonOf: tonOf,

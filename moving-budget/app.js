@@ -116,33 +116,44 @@
     return (v > 0 ? '+' : '−') + wonKo(Math.abs(v));
   }
 
-  /* ── 상태 ─────────────────────────────────────────────── */
-  var state = {
+  /* ── 상태 ───────────────────────────────────────────────
+     2026-11-29: 처음 열었을 때 사용자가 넣지 않은 가정값(입주청소·사다리차·복비 3억·예비비 10%)이
+     저절로 합산되지 않도록 0원/미선택에서 시작합니다. 참고 평균값은 '평균 예시 채우기' 버튼을
+     눌렀을 때만 들어가고, '전체 초기화 (0원)'는 이 처음 상태로 되돌립니다. */
+  var DEFAULT_STATE = {
     pyeong: 24,
     tonId: '3.5t',
     typeId: 'full',
     distanceId: 'same',
+    moveQuote: 0,
     peak: false,
     weekend: false,
     sonnal: false,
     storageDays: 30,
     fromFloor: 5,
     toFloor: 12,
+    ladderUse: false,
     fromElev: false,
     toElev: false,
-    cleaning: true,
+    cleaning: false,
     cleaningUnit: 13000,
     wallpaperId: 'none',
     wallAmount: 0,
     applianceId: 'none',
     applianceAmount: 0,
     extraCost: 0,
-    reservePct: 10,
-    dealType: 'jeonse',
-    dealAmount: 300000000,
+    reservePct: 0,
+    dealType: 'none',
+    dealAmount: 0,
     monthly: 0,
     brokerVat: false
   };
+
+  var state = {};
+  function resetState() {
+    Object.keys(DEFAULT_STATE).forEach(function (k) { state[k] = DEFAULT_STATE[k]; });
+  }
+  resetState();
 
   function hasTon(id) {
     return C.TONS.some(function (t) { return t.id === id; });
@@ -165,16 +176,17 @@
     if (C.APPLIANCE.some(function (a) { return a.id === raw.applianceId; })) state.applianceId = raw.applianceId;
 
     ['pyeong', 'fromFloor', 'toFloor', 'cleaningUnit', 'wallAmount', 'applianceAmount',
-      'extraCost', 'reservePct', 'dealAmount', 'monthly', 'storageDays'].forEach(function (k) {
+      'extraCost', 'reservePct', 'dealAmount', 'monthly', 'storageDays', 'moveQuote'].forEach(function (k) {
       var v = parseFloat(raw[k]);
       if (isFinite(v) && v >= 0) state[k] = v;
     });
     state.peak = raw.peak === true;
     state.weekend = raw.weekend === true;
     state.sonnal = raw.sonnal === true;
+    state.ladderUse = raw.ladderUse === true;
     state.fromElev = raw.fromElev === true;
     state.toElev = raw.toElev === true;
-    state.cleaning = raw.cleaning !== false;
+    state.cleaning = raw.cleaning === true;
     state.brokerVat = raw.brokerVat === true;
 
     state.pyeong = clamp(Math.round(state.pyeong), C.LIMITS.pyeong.min, C.LIMITS.pyeong.max);
@@ -186,6 +198,7 @@
     state.applianceAmount = clamp(Math.round(state.applianceAmount), 0, C.LIMITS.extra.max);
     state.extraCost = clamp(Math.round(state.extraCost), 0, C.LIMITS.extra.max);
     state.reservePct = clamp(state.reservePct, C.LIMITS.reservePct.min, C.LIMITS.reservePct.max);
+    state.moveQuote = clamp(Math.round(state.moveQuote), 0, C.LIMITS.amount.max);
     state.dealAmount = clamp(Math.round(state.dealAmount), 0, C.LIMITS.amount.max);
     state.monthly = clamp(Math.round(state.monthly), 0, C.LIMITS.monthly.max);
   }
@@ -209,6 +222,8 @@
     el.pyeong = $('#pyeong');
     el.pyeongHelp = $('#pyeongHelp');
     el.tonHelp = $('#tonHelp');
+    el.moveQuote = $('#moveQuote');
+    el.quoteHelp = $('#quoteHelp');
     el.typeHelp = $('#typeHelp');
     el.peakChk = $('#peakChk');
     el.weekendChk = $('#weekendChk');
@@ -219,6 +234,8 @@
 
     el.ladderBox = $('#ladderBox');
     el.ladderBadge = $('#ladderBadge');
+    el.ladderUseChk = $('#ladderUseChk');
+    el.ladderFields = $('#ladderFields');
     el.fromFloor = $('#fromFloor');
     el.toFloor = $('#toFloor');
     el.fromElevChk = $('#fromElevChk');
@@ -285,6 +302,8 @@
     el.stickyTotal = $('#stickyTotal');
     el.stickyMoving = $('#stickyMoving');
     el.toast = $('#toast');
+    el.fillExample = $('#fillExample');
+    el.resetAll = $('#resetAll');
     el.themeBtn = $('#themeBtn');
     el.themeIcon = $('#themeIcon');
     el.installBtn = $('#installBtn');
@@ -305,14 +324,15 @@
       tonId: state.tonId,
       typeId: state.typeId,
       distanceId: state.distanceId,
+      quote: state.moveQuote,
       peak: state.peak,
       weekend: state.weekend,
       sonnal: state.sonnal,
       storageDays: state.storageDays,
       fromFloor: state.fromFloor,
       toFloor: state.toFloor,
-      ladderFrom: !state.fromElev,
-      ladderTo: !state.toElev,
+      ladderFrom: state.ladderUse && !state.fromElev,
+      ladderTo: state.ladderUse && !state.toElev,
       cleaning: state.cleaning,
       cleaningUnit: state.cleaningUnit,
       wallpaperId: state.wallpaperId,
@@ -356,6 +376,7 @@
     setSegment('dealType', state.dealType);
 
     if (document.activeElement !== el.pyeong) el.pyeong.value = moneyText(state.pyeong);
+    if (document.activeElement !== el.moveQuote) el.moveQuote.value = moneyText(state.moveQuote);
     if (document.activeElement !== el.storageDays) el.storageDays.value = moneyText(state.storageDays);
     if (document.activeElement !== el.fromFloor) el.fromFloor.value = moneyText(state.fromFloor);
     if (document.activeElement !== el.toFloor) el.toFloor.value = moneyText(state.toFloor);
@@ -370,6 +391,8 @@
     el.peakChk.checked = state.peak;
     el.weekendChk.checked = state.weekend;
     el.sonnalChk.checked = state.sonnal;
+    el.ladderUseChk.checked = state.ladderUse;
+    el.ladderFields.hidden = !state.ladderUse;
     el.fromElevChk.checked = state.fromElev;
     el.toElevChk.checked = state.toElev;
     el.cleanChk.checked = state.cleaning;
@@ -404,7 +427,13 @@
       el.typeHelp.textContent = type.note + ' 지금은 ' + st.days + '일 보관으로 ' + wonKo(st.amount) + '을 더합니다.';
     }
     el.tonHelp.textContent = ton.label + ' 기준 ' + manRounded(ton.base) + ' (공개 시세 ' +
-      manRounded(ton.low) + '~' + manRounded(ton.high) + ') · ' + ton.pyeongHint;
+      manRounded(ton.low) + '~' + manRounded(ton.high) + ') · ' + ton.pyeongHint +
+      (state.moveQuote > 0 ? ' — 받은 견적 ' + manRounded(state.moveQuote) + '을 이삿짐비로 씁니다.' : '');
+
+    el.quoteHelp.textContent = state.moveQuote > 0
+      ? '업체 견적 ' + wonKo(state.moveQuote) + '을 이삿짐비로 씁니다. 톤수 시세 대신 쓰고, 거리·날짜 할증은 고른 조건에 따라 이 금액 위에 더합니다.'
+      : '0원이면 ' + ton.label + ' ' + type.label + ' 시세 ' + manRounded(ton.base) +
+        '으로 계산합니다. 견적을 받았다면 그 금액을 넣으세요.';
 
     var sameAsRecommended = C.recommendedTon(state.pyeong) === state.tonId;
     el.pyeongHelp.innerHTML = state.pyeong + '평에는 <strong>' + C.tonOf(C.recommendedTon(state.pyeong)).label +
@@ -421,19 +450,22 @@
     }
 
     var ladder = C.ladderCost({
-      tonId: state.tonId, fromFloor: state.fromFloor, fromOn: !state.fromElev,
-      toFloor: state.toFloor, toOn: !state.toElev
+      tonId: state.tonId, fromFloor: state.fromFloor, fromOn: state.ladderUse && !state.fromElev,
+      toFloor: state.toFloor, toOn: state.ladderUse && !state.toElev
     });
-    el.ladderBadge.textContent = ladder.total > 0 ? ladder.count + '회 · ' + manRounded(ladder.total)
-      : (state.fromElev && state.toElev ? '사용 안 함' : '1층 · 없음');
-    el.ladderHelp.textContent = ladder.negotiate
-      ? '25층 이상은 업체와 협의해야 합니다. 지금은 24층 요금으로 계산했습니다. 아파트 엘리베이터 사용료는 5만~20만원 별도입니다.'
-      : '5톤 기준 편도 2~5층 15만원, 10~11층 18만원, 20층 28만원입니다. 아파트 엘리베이터 사용료는 5만~20만원 별도입니다.';
+    el.ladderBadge.textContent = !state.ladderUse ? '사용 안 함'
+      : ladder.total > 0 ? ladder.count + '회 · ' + manRounded(ladder.total)
+      : (state.fromElev && state.toElev ? '엘리베이터만' : '1층 · 없음');
+    el.ladderHelp.textContent = !state.ladderUse
+      ? '사다리차를 안 쓰면 0원입니다. 5층 이상이거나 엘리베이터를 못 쓰면 위 체크를 켜세요. 아파트 엘리베이터 사용료는 5만~20만원 별도입니다.'
+      : ladder.negotiate
+        ? '25층 이상은 업체와 협의해야 합니다. 지금은 24층 요금으로 계산했습니다. 아파트 엘리베이터 사용료는 5만~20만원 별도입니다.'
+        : '5톤 기준 편도 2~5층 15만원, 10~11층 18만원, 20층 28만원입니다. 아파트 엘리베이터 사용료는 5만~20만원 별도입니다.';
 
     var clean = C.cleaningCost({ enabled: state.cleaning, pyeong: state.pyeong, unit: state.cleaningUnit });
     el.cleanBadge.textContent = clean.enabled ? manRounded(clean.amount) : '미포함';
     if (!clean.enabled) {
-      el.cleanHelp.textContent = '입주청소를 빼고 계산합니다. 직접 청소하면 이 금액이 줄어듭니다.';
+      el.cleanHelp.textContent = '입주청소를 빼고 계산합니다. 필요하면 위 체크를 켜거나 평당 단가를 고르세요.';
     } else if (clean.minApplied) {
       el.cleanHelp.textContent = state.pyeong + '평은 최소 출장비 ' + won(C.CLEANING.minCharge) +
         '원이 적용됩니다. 10평 이하는 평당 계산보다 최소요금이 큽니다.';
@@ -507,17 +539,26 @@
       C.distanceOf(r.moving.distanceId).label
     ].join(' · ');
 
-    el.rangeBadge.textContent = manPlain(r.totalLow) + '~' + manPlain(r.totalHigh);
+    el.rangeBadge.textContent = r.moving.quoted
+      ? '견적 ' + manPlain(r.moving.base)
+      : manPlain(r.totalLow) + '~' + manPlain(r.totalHigh);
 
     el.statMoving.textContent = manRounded(r.moving.total);
     el.statLadder.textContent = r.ladder.total > 0 ? manRounded(r.ladder.total) : '없음';
     el.statClean.textContent = manRounded(r.cleaning.amount + r.wallpaper.amount);
     el.statBroker.textContent = r.broker.total > 0 ? manRounded(r.broker.total) : '없음';
 
-    var splitBits = ['이사 관련 ' + wonKo(r.subtotal)];
+    var splitBits = ['이삿짐 ' + wonKo(r.moving.total)];
+    if (r.storage.enabled && r.storage.amount > 0) splitBits.push('보관료 ' + wonKo(r.storage.amount));
+    if (r.ladder.total > 0) splitBits.push('사다리차 ' + wonKo(r.ladder.total));
+    if (r.cleaning.amount > 0) splitBits.push('입주청소 ' + wonKo(r.cleaning.amount));
+    if (r.wallpaper.amount > 0) splitBits.push('도배 ' + wonKo(r.wallpaper.amount));
+    if (r.appliance.amount > 0) splitBits.push('가전 ' + wonKo(r.appliance.amount));
+    if (r.extraCost > 0) splitBits.push('기타 ' + wonKo(r.extraCost));
     if (r.reserve > 0) splitBits.push('예비비 ' + wonKo(r.reserve));
     if (r.broker.total > 0) splitBits.push('중개보수 ' + wonKo(r.broker.total));
-    el.costSplit.textContent = splitBits.join(' + ') + ' = ' + wonKo(r.total);
+    el.costSplit.textContent = splitBits.join(' + ') + ' = ' + wonKo(r.total) +
+      (splitBits.length === 1 ? ' (이삿짐비만)' : '');
 
     renderSaving(r);
     renderCalcRows(r);
@@ -547,7 +588,9 @@
 
   function renderCalcRows(r) {
     var rows = [];
-    rows.push(['이삿짐 기준가 (' + C.tonOf(r.tonId).label + ' ' + C.typeOf(r.typeId).label + ')', manRounded(r.moving.base)]);
+    rows.push([r.moving.quoted ? '업체 견적 (직접 입력)'
+      : '이삿짐 기준가 (' + C.tonOf(r.tonId).label + ' ' + C.typeOf(r.typeId).label + ')',
+      manRounded(r.moving.base)]);
     if (r.moving.distanceAdd > 0) {
       rows.push(['이동 거리 (' + C.distanceOf(r.moving.distanceId).label + ')', '+' + manRounded(r.moving.distanceAdd)]);
     }
@@ -557,7 +600,7 @@
     if (r.storage.enabled) {
       rows.push(['보관료 (' + r.storage.days + '일)', '+' + manRounded(r.storage.amount)]);
     }
-    rows.push(['사다리차 (' + r.ladder.count + '회)', r.ladder.total > 0 ? '+' + manRounded(r.ladder.total) : '0원']);
+    rows.push(['사다리차' + (r.ladder.count > 0 ? ' (' + r.ladder.count + '회)' : ''), r.ladder.total > 0 ? '+' + manRounded(r.ladder.total) : '0원']);
     rows.push(['입주청소 (' + r.pyeong + '평)', r.cleaning.enabled ? '+' + manRounded(r.cleaning.amount) : '0원']);
     if (r.wallpaper.amount > 0) rows.push(['도배', '+' + manRounded(r.wallpaper.amount)]);
     if (r.appliance.amount > 0) rows.push(['가전 이전설치', '+' + manRounded(r.appliance.amount)]);
@@ -580,6 +623,16 @@
 
     if (r.total <= 0) {
       el.insight.innerHTML = '이사 유형과 평수를 고르면 예상 총비용이 바로 계산됩니다.';
+      return;
+    }
+
+    var optional = r.storage.amount + r.ladder.total + r.cleaning.amount + r.wallpaper.amount +
+      r.appliance.amount + r.extraCost + r.reserve + r.broker.total;
+    if (optional === 0) {
+      el.insight.classList.add('is-ok');
+      el.insight.innerHTML = '지금은 이삿짐비 ' + wonKo(r.moving.total) + '만 들어 있습니다. ' +
+        '입주청소·사다리차·중개보수·예비비는 위에서 넣으면 총비용에 더해집니다.' +
+        (r.moving.quoted ? ' 받은 견적 금액을 그대로 썼습니다.' : '');
       return;
     }
 
@@ -740,7 +793,8 @@
       '· ' + r.pyeong + '평 · ' + C.tonOf(r.tonId).label + ' ' + type.label + ' · ' +
         (r.moving.surcharge.parts.length ? r.moving.surcharge.label : '평일 비수기') + ' · ' +
         C.distanceOf(r.moving.distanceId).label,
-      '· 이삿짐 ' + wonKo(r.moving.total) + ' · 사다리차 ' + wonKo(r.ladder.total) + ' · 입주청소 ' + wonKo(r.cleaning.amount)
+      '· 이삿짐 ' + wonKo(r.moving.total) + (r.moving.quoted ? ' (업체 견적 금액)' : '') +
+        ' · 사다리차 ' + wonKo(r.ladder.total) + ' · 입주청소 ' + wonKo(r.cleaning.amount)
     ];
     if (r.wallpaper.amount > 0) lines.push('· 도배 ' + wonKo(r.wallpaper.amount));
     if (r.appliance.amount > 0) lines.push('· 가전 이전설치 ' + wonKo(r.appliance.amount));
@@ -954,6 +1008,17 @@
       });
     });
 
+    el.moveQuote.addEventListener('input', function () {
+      state.moveQuote = clamp(moneyValue(el.moveQuote.value), 0, C.LIMITS.amount.max);
+      refresh();
+    });
+    bindMoneyField(el.moveQuote, function () { return state.moveQuote; });
+
+    el.ladderUseChk.addEventListener('change', function () {
+      state.ladderUse = el.ladderUseChk.checked;
+      refresh();
+    });
+
     el.storageDays.addEventListener('input', function () {
       state.storageDays = clamp(moneyValue(el.storageDays.value), C.LIMITS.days.min, C.LIMITS.days.max);
       refresh();
@@ -1072,6 +1137,27 @@
     });
 
     el.shareBtn.addEventListener('click', doShare);
+
+    /* 2026년 참고 평균값을 한 번에 채우기 (원할 때만) */
+    if (el.fillExample) {
+      el.fillExample.addEventListener('click', function () {
+        var E = C.EXAMPLE_FILL;
+        Object.keys(E).forEach(function (k) { state[k] = E[k]; });
+        tonAuto = true;
+        refresh();
+        toast('24평 기준 예시를 채썼어요. 우리 집 조건과 견적에 맞게 고쳐 보세요.');
+      });
+    }
+
+    /* 청소·사다리차·복비·예비비를 모두 0원으로 되돌리기 */
+    if (el.resetAll) {
+      el.resetAll.addEventListener('click', function () {
+        resetState();
+        tonAuto = true;
+        refresh();
+        toast('선택 항목을 모두 0원으로 되돌렸어요. 이삿짐비는 톤수 시세로 계산합니다.');
+      });
+    }
 
     el.checklist.addEventListener('change', function (e) {
       var box = e.target.closest('input[data-check]');

@@ -13,7 +13,7 @@
   }
 
   var nf = new Intl.NumberFormat('ko-KR');
-  var STORE_KEY = 'weddingbudget.state.v1';
+  var STORE_KEY = 'weddingbudget.state.v2';
   var CHECK_KEY = 'weddingbudget.checklist.v1';
   var THEME_KEY = 'weddingbudget.theme';
 
@@ -104,6 +104,8 @@
     return parseInt(d, 10) || 0;
   }
   function moneyText(n) { return nf.format(Math.round(n || 0)); }
+  /* 0원은 빈칸으로 두고 placeholder 로 안내합니다(입력 전 상태를 분명히). */
+  function fieldMoney(v) { return v > 0 ? moneyText(v) : ''; }
   function numNice(v, digits) {
     if (!isFinite(v)) return '0';
     var s = digits ? Number(v).toFixed(digits) : String(Math.round(v));
@@ -115,43 +117,57 @@
     return (r % 1 === 0 ? String(Math.round(r)) : r.toFixed(1)) + '%';
   }
 
-  /* ── 상태 ─────────────────────────────────────────────── */
+  /* ── 상태 ───────────────────────────────────────────────
+     2026-11-29: 처음 열었을 때 임의의 평균값(예물 588만·예단 1,030만·보증금 3억 등)이
+     자동으로 합산되지 않도록 **0원에서 시작**합니다. 사용자가 넣은 항목만 더합니다.
+     평균값은 '평균 예시 채우기' 버튼을 눌렀을 때만 들어갑니다. */
   var state = {
-    guests: 200,
-    guaranteed: 200,
+    guests: 0,
+    guaranteed: 0,
     guaranteeOn: true,
-    mealPerGuest: 60000,
-    hallFee: 3500000,
-    decor: 780000,
+    mealPerGuest: 0,
+    hallFee: 0,
+    decor: 0,
     sdmMode: 'package',
-    sdmPackage: 3000000,
-    studio: 1400000,
-    dress: 1600000,
-    makeup: 820000,
-    snap: 750000,
-    jewelry: 5880000,
-    yedan: 10300000,
-    yibaji: 1550000,
-    honeymoon: 7630000,
-    appliance: 8000000,
-    furniture: 5000000,
-    living: 1450000,
-    deposit: 300000000,
-    loan: 100000000,
+    sdmPackage: 0,
+    studio: 0,
+    dress: 0,
+    makeup: 0,
+    snap: 0,
+    jewelry: 0,
+    yedan: 0,
+    yibaji: 0,
+    honeymoon: 0,
+    appliance: 0,
+    furniture: 0,
+    living: 0,
+    deposit: 0,
+    loan: 0,
     rate: 3.5,
     etcCost: 0,
     reservePct: 5,
-    giftPerGuest: 100000,
+    giftPerGuest: 0,
     giftExtra: 0,
-    groomSupport: 100000000,
-    brideSupport: 100000000,
+    groomSupport: 0,
+    brideSupport: 0,
     groomPrior: 0,
     bridePrior: 0,
     groomShare: 50
   };
 
+  /* '평균 예시 채우기' 버튼이 넣는 2026년 참고 평균값 (계산에 자동으로 들어가지 않음) */
+  var AVERAGE = {
+    guests: 200, guaranteed: 200, mealPerGuest: 60000, hallFee: 3500000, decor: 780000,
+    sdmPackage: 3000000, studio: 1400000, dress: 1600000, makeup: 820000,
+    snap: 750000, jewelry: 5880000, yedan: 10300000, yibaji: 1550000,
+    honeymoon: 7630000, appliance: 8000000, furniture: 5000000, living: 1450000,
+    deposit: 300000000, loan: 100000000, rate: 3.5, giftPerGuest: 100000,
+    giftExtra: 0, groomSupport: 100000000, brideSupport: 100000000,
+    groomPrior: 0, bridePrior: 0, etcCost: 0, reservePct: 5
+  };
+
   /* 예식장 프리셋을 쓰는 동안에는 하객·식대 칩과 프리셋을 함께 표시합니다. */
-  var venueAuto = true;
+  var venueAuto = false;
 
   function currentVenueId() {
     if (!venueAuto) return '';
@@ -179,7 +195,7 @@
     });
 
     state.guaranteeOn = raw.guaranteeOn !== false;
-    venueAuto = raw.venueAuto !== false;
+    venueAuto = raw.venueAuto === true;
 
     state.guests = clamp(Math.round(state.guests), C.LIMITS.guests.min, C.LIMITS.guests.max);
     state.guaranteed = clamp(Math.round(state.guaranteed), C.LIMITS.guaranteed.min, C.LIMITS.guaranteed.max);
@@ -206,7 +222,9 @@
   var el = {};
   function cacheEls() {
     ['guests', 'guestsHelp', 'mealPerGuest', 'mealHelp', 'venueHelp',
-      'guaranteed', 'guaranteeOn', 'guaranteedHelp', 'hallFee', 'hallHelp', 'decor', 'decorHelp',
+      'guaranteed', 'guaranteeOn', 'guaranteedHelp', 'hallFee', 'hallFeeTop', 'hallHelp', 'decor', 'decorHelp',
+      'fillAverage', 'resetAll', 'benefitBox', 'benefitLabel', 'benefitAmount', 'benefitNote',
+      'benefitSummaryLine', 'giftSplitNote',
       'venueBadge', 'sdmBadge', 'giftsBadge', 'honeymoonBadge', 'homeBadge', 'houseBadge',
       'miscBadge', 'giftBadge', 'supportBadge', 'splitBadge',
       'sdmPackage', 'sdmHelp', 'sdmPackageField', 'sdmDetailFields', 'studio', 'dress', 'makeup',
@@ -326,15 +344,19 @@
     var venueId = currentVenueId();
     setSegment('venueId', venueId || '__none__');
 
-    var moneyFields = ['mealPerGuest', 'hallFee', 'decor', 'sdmPackage', 'studio', 'dress', 'makeup',
+    var moneyFields = ['mealPerGuest', 'decor', 'sdmPackage', 'studio', 'dress', 'makeup',
       'snap', 'jewelry', 'yedan', 'yibaji', 'honeymoon', 'appliance', 'furniture', 'living',
       'deposit', 'loan', 'etcCost', 'giftPerGuest', 'giftExtra', 'groomSupport', 'brideSupport',
       'groomPrior', 'bridePrior'];
     moneyFields.forEach(function (k) {
-      if (el[k] && document.activeElement !== el[k]) el[k].value = moneyText(state[k]);
+      if (el[k] && document.activeElement !== el[k]) el[k].value = fieldMoney(state[k]);
     });
-    if (document.activeElement !== el.guests) el.guests.value = moneyText(state.guests);
-    if (document.activeElement !== el.guaranteed) el.guaranteed.value = moneyText(state.guaranteed);
+    /* 첫 화면 대관료와 예식장 상세 대관료는 같은 값입니다. */
+    ['hallFee', 'hallFeeTop'].forEach(function (k) {
+      if (el[k] && document.activeElement !== el[k]) el[k].value = fieldMoney(state.hallFee);
+    });
+    if (document.activeElement !== el.guests) el.guests.value = state.guests > 0 ? moneyText(state.guests) : '';
+    if (document.activeElement !== el.guaranteed) el.guaranteed.value = state.guaranteed > 0 ? moneyText(state.guaranteed) : '';
     if (document.activeElement !== el.reserve) el.reserve.value = numNice(state.reservePct, 0);
     if (document.activeElement !== el.rate) el.rate.value = numNice(state.rate, 1);
     if (document.activeElement !== el.groomShare) el.groomShare.value = numNice(state.groomShare, 0);
@@ -366,7 +388,9 @@
 
     el.venueHelp.textContent = C.VENUE_PRESETS.some(function (p) { return p.id === venueId; })
       ? C.venueOf(venueId).note
-      : '대관료·장식·식대를 직접 넣은 값으로 계산합니다. 위 프리셋을 누르면 중간값으로 돌아갑니다.';
+      : ((state.hallFee > 0 || state.mealPerGuest > 0 || state.decor > 0)
+        ? '대관료·장식·식대를 직접 넣은 값으로 계산합니다. 위 프리셋을 누르면 중간값으로 돌아갑니다.'
+        : '규모를 고르거나 대관료·식대를 직접 넣으면 예식장 비용이 계산됩니다.');
 
     if (state.guaranteeOn && venue.guaranteeExtra > 0) {
       el.guaranteedHelp.textContent = '하객 ' + venue.guests + '명이지만 보증인원 ' + venue.guaranteed +
@@ -402,7 +426,9 @@
         wonKo(C.housingCost(inputs()).monthInterest) + '입니다.';
 
     var reserve = C.evaluate(inputs());
-    el.miscBadge.textContent = state.reservePct > 0 ? '예비비 ' + numNice(state.reservePct, 0) + '%' : '예비비 없음';
+    el.miscBadge.textContent = state.reservePct > 0 && reserve.reserveBase > 0
+      ? '예비비 ' + numNice(state.reservePct, 0) + '%'
+      : '예비비 없음';
     el.etcCostHelp.textContent = state.etcCost > 0
       ? '기타 ' + wonKo(state.etcCost) + '을 예비비 대상에 더합니다.'
       : '청첩장·답례품·사회자·축가·한복·폐백처럼 따로 새는 돈을 모아 넣으세요.';
@@ -412,21 +438,24 @@
     el.supportBadge.textContent = support > 0
       ? '지원 ' + manRounded(support) + ' · 세금 ' + (tax.tax > 0 ? manRounded(tax.tax) : '0원')
       : '지원 없음';
-    el.giftBadge.textContent = manRounded(reserve.giftMoney.total);
+    el.giftBadge.textContent = reserve.giftMoney.total > 0 ? manRounded(reserve.giftMoney.total) : '미입력';
     el.splitBadge.textContent = numNice(reserve.groomPct, 0) + ' : ' + numNice(reserve.bridePct, 0);
-    el.groomShareHelp.textContent = '축의금을 뺀 ' + wonKo(reserve.netBurden) + ' 중 신랑 ' +
-      wonKo(reserve.split.groom) + ', 신부 ' + wonKo(reserve.split.bride) + '입니다.';
+    el.groomShareHelp.textContent = reserve.netBurden !== 0
+      ? '축의금을 뺀 ' + wonKo(reserve.netBurden) + ' 중 신랑 ' +
+        wonKo(reserve.split.groom) + ', 신부 ' + wonKo(reserve.split.bride) + '입니다.'
+      : '금액을 넣으면 신랑·신부 분담금이 계산됩니다.';
   }
 
   /* 금액 입력: 입력 중에는 숫자만, 포커스를 벗어나면 콤마를 붙입니다 */
   function bindMoneyField(input, getValue) {
     if (!input) return;
     input.addEventListener('focus', function () {
-      input.value = digitsOf(getValue());
+      var v = getValue();
+      input.value = v > 0 ? digitsOf(v) : '';
       try { input.select(); } catch (e) { /* 선택 불가 시 무시 */ }
     });
     input.addEventListener('blur', function () {
-      input.value = moneyText(getValue());
+      input.value = getValue() > 0 ? moneyText(getValue()) : '';
     });
   }
 
@@ -438,32 +467,38 @@
     el.totalMain.textContent = parts.main;
     el.totalUnit.textContent = parts.unit;
     el.resultLabel.textContent = '축의금 차감 후 실질 본인 부담금';
-    el.resultSub.textContent = [
-      '하객 ' + r.venue.guests + '명',
-      '1인 식대 ' + wonKo(r.venue.mealPerGuest),
-      '축의금 ' + wonKo(r.giftMoney.total)
-    ].join(' · ');
+    el.resultSub.textContent = r.venue.total > 0
+      ? [
+        '하객 ' + r.venue.guests + '명',
+        '1인 식대 ' + wonKo(r.venue.mealPerGuest),
+        '축의금 ' + wonKo(r.giftMoney.total)
+      ].join(' · ')
+      : (r.housing.deposit > 0
+        ? '신혼집 보증금 ' + wonKo(r.housing.deposit) + '이 따로 있습니다. 견적 항목을 넣으면 함께 계산합니다.'
+        : '하객 수와 식대를 넣으면 바로 계산됩니다');
 
     el.rangeBadge.textContent = '총 ' + manPlain(r.grandTotal);
     el.rangeBadge.title = '총 결혼 비용(예식·준비 + 신혼집 보증금) ' + wonKo(r.grandTotal);
 
-    el.statVenue.textContent = manRounded(r.venue.total);
-    el.statSdm.textContent = manRounded(r.sdm.total);
-    el.statGifts.textContent = manRounded(r.gifts.total);
-    el.statHome.textContent = manRounded(r.home.total);
+    el.statVenue.textContent = r.venue.total > 0 ? manRounded(r.venue.total) : '—';
+    el.statSdm.textContent = r.sdm.total > 0 ? manRounded(r.sdm.total) : '—';
+    el.statGifts.textContent = r.gifts.total > 0 ? manRounded(r.gifts.total) : '—';
+    el.statHome.textContent = r.home.total > 0 ? manRounded(r.home.total) : '—';
 
-    /* 접이식 항목 머리의 금액 배지 */
-    el.venueBadge.textContent = manRounded(r.venue.total);
-    el.sdmBadge.textContent = manRounded(r.sdm.total);
-    el.giftsBadge.textContent = manRounded(r.gifts.total);
-    el.honeymoonBadge.textContent = manRounded(r.honeymoon);
-    el.homeBadge.textContent = manRounded(r.home.total);
+    /* 접이식 항목 머리의 금액 배지 — 넣지 않은 항목은 '미입력'으로 */
+    el.venueBadge.textContent = r.venue.total > 0 ? manRounded(r.venue.total) : '미입력';
+    el.sdmBadge.textContent = r.sdm.total > 0 ? manRounded(r.sdm.total) : '미입력';
+    el.giftsBadge.textContent = r.gifts.total > 0 ? manRounded(r.gifts.total) : '미입력';
+    el.honeymoonBadge.textContent = r.honeymoon > 0 ? manRounded(r.honeymoon) : '미입력';
+    el.homeBadge.textContent = r.home.total > 0 ? manRounded(r.home.total) : '미입력';
 
     el.costSplit.textContent = '예식·준비 ' + wonKo(r.prepTotal) +
       (r.housing.ownFunds > 0 ? ' + 신혼집 자기자금 ' + wonKo(r.housing.ownFunds) : '') +
       ' − 축의금 ' + wonKo(r.giftMoney.total) + ' = ' + wonKo(r.netBurden);
 
     renderAfter(r);
+    renderBenefit(r);
+    renderGiftNote(r);
     renderSplit(r);
     renderCalcRows(r);
     renderInsight(r);
@@ -471,13 +506,17 @@
     renderTaxTable(r);
     renderSticky(r);
 
-    el.calcNote.textContent = r.reserve > 0
-      ? '예비비 ' + numNice(r.reservePct, 0) + '%는 예식·준비 비용(' + wonKo(r.reserveBase) + ')에 붙였습니다. 신혼집 보증금은 예비비 대상이 아닙니다.'
-      : '예비비를 0%로 두었습니다. 현장 추가금을 대비하려면 5~10%를 권합니다.';
+    el.calcNote.textContent = r.reserveBase <= 0
+      ? '금액을 넣으면 예비비 ' + numNice(r.reservePct, 0) + '%까지 함께 계산합니다. 신혼집 보증금은 예비비 대상이 아닙니다.'
+      : (r.reserve > 0
+        ? '예비비 ' + numNice(r.reservePct, 0) + '%는 예식·준비 비용(' + wonKo(r.reserveBase) + ')에 붙였습니다. 신혼집 보증금은 예비비 대상이 아닙니다.'
+        : '예비비를 0%로 두었습니다. 현장 추가금을 대비하려면 5~10%를 권합니다.');
 
-    el.splitNote.textContent = r.supportNet > 0 && r.netAfterSupport < 0
-      ? '양가 지원까지 반영하면 결혼 비용보다 들어오는 돈이 많습니다. 그래도 분담 비율은 그대로 보여 줍니다.'
-      : '축의금을 뺀 부담금을 ' + numNice(r.groomPct, 0) + '% : ' + numNice(r.bridePct, 0) + '으로 나눈 금액입니다.';
+    el.splitNote.textContent = r.netBurden === 0
+      ? '금액을 넣으면 신랑·신부 분담금이 계산됩니다.'
+      : (r.supportNet > 0 && r.netAfterSupport < 0
+        ? '양가 지원까지 반영하면 결혼 비용보다 들어오는 돈이 많습니다. 그래도 분담 비율은 그대로 보여 줍니다.'
+        : '축의금을 뺀 부담금을 ' + numNice(r.groomPct, 0) + '% : ' + numNice(r.bridePct, 0) + '으로 나눈 금액입니다.');
   }
 
   function renderAfter(r) {
@@ -512,6 +551,50 @@
     }
   }
 
+  /* 세금 혜택(결혼세액공제 + 혼인공제 절세)까지 반영한 부담금과, 혜택 카드 상단 요약 */
+  function renderBenefit(r) {
+    if (!el.benefitBox) return;
+    var b = C.benefitSummary
+      ? C.benefitSummary(r.tax.saved)
+      : { credit: 1000000, saved: r.tax.saved, total: 1000000 + r.tax.saved };
+    var show = r.prepTotal > 0 || r.housing.deposit > 0 || r.tax.support > 0;
+
+    el.benefitBox.hidden = !show;
+    if (el.benefitSummaryLine) {
+      el.benefitSummaryLine.classList.toggle('is-empty', !show);
+      el.benefitSummaryLine.innerHTML = show
+        ? '지금 입력한 조건이면 결혼세액공제 <b>최대 ' + wonKo(b.credit) + '</b>(부부 각 50만)에 혼인공제 절세 <b>' +
+          wonKo(b.saved) + '</b>을 더해 <b>' + wonKo(b.total) + '</b>만큼 세금을 덜 내는 셈입니다.'
+        : '결혼 비용이나 부모님 지원금을 넣으면, 받을 수 있는 세금 혜택까지 합쳐 얼마가 줄어드는지 여기에 보여 줍니다.';
+    }
+    if (!show) return;
+
+    var finalPay = r.netAfterSupport - b.total;
+    el.benefitLabel.textContent = '결혼세액공제·혼인공제까지 챙기면';
+    el.benefitAmount.textContent = finalPay >= 0
+      ? '본인 부담 ' + wonKo(finalPay)
+      : '남는 금액 ' + wonKo(-finalPay);
+    el.benefitNote.innerHTML = '결혼세액공제 최대 ' + wonKo(b.credit) + '(부부 각 50만)과 혼인공제로 아낀 증여세 ' +
+      wonKo(b.saved) + '을 합쳐 <strong>' + wonKo(b.total) + '</strong>만큼 세금을 덜 내는 셈입니다. ' +
+      '둘 다 신청해야 받을 수 있으니 아래 <b>지원·세금 혜택</b>에서 조건과 기한을 확인하세요.';
+  }
+
+  /* 부모님 지인 축의금을 넣었을 때의 귀속·증여 안내 */
+  function renderGiftNote(r) {
+    if (!el.giftSplitNote) return;
+    if (!(state.giftExtra > 0)) {
+      el.giftSplitNote.hidden = true;
+      el.giftSplitNote.innerHTML = '';
+      return;
+    }
+    var free = Math.max(0, r.tax.groom.freeLimit - r.tax.groom.amount) +
+      Math.max(0, r.tax.bride.freeLimit - r.tax.bride.amount);
+    el.giftSplitNote.hidden = false;
+    el.giftSplitNote.innerHTML = '부모님 지인 축의금 ' + wonKo(state.giftExtra) +
+      '은 원칙적으로 부모님 몫입니다. 이 돈을 받아 신혼집·혼수에 보태면 증여로 볼 수 있어 혼인공제·기본공제 한도에 합산됩니다. ' +
+      '지금 남은 비과세 한도는 ' + wonKo(free) + '입니다.';
+  }
+
   function renderSplit(r) {
     el.splitGroom.textContent = wonKo(r.split.groom);
     el.splitBride.textContent = wonKo(r.split.bride);
@@ -520,18 +603,24 @@
 
   function renderCalcRows(r) {
     var rows = [];
-    rows.push(['식대 (' + r.venue.paidGuests + '명 × ' + won(r.venue.mealPerGuest) + '원)', manRounded(r.venue.mealTotal)]);
-    rows.push(['대관료', manRounded(r.venue.hallFee)]);
-    rows.push(['꽃장식·기본장식', manRounded(r.venue.decor)]);
-    rows.push(['스드메' + (r.sdm.mode === 'detail' ? ' (개별 계약)' : ' (패키지)'), manRounded(r.sdm.sdmTotal)]);
+    /* 넣은 항목만 보이게: 0원인 줄은 계산 과정에서 숨깁니다. */
+    if (r.venue.mealTotal > 0) rows.push(['식대 (' + r.venue.paidGuests + '명 × ' + won(r.venue.mealPerGuest) + '원)', manRounded(r.venue.mealTotal)]);
+    if (r.venue.hallFee > 0) rows.push(['대관료', manRounded(r.venue.hallFee)]);
+    if (r.venue.decor > 0) rows.push(['꽃장식·기본장식', manRounded(r.venue.decor)]);
+    if (r.sdm.sdmTotal > 0) rows.push(['스드메' + (r.sdm.mode === 'detail' ? ' (개별 계약)' : ' (패키지)'), manRounded(r.sdm.sdmTotal)]);
     if (r.sdm.snap > 0) rows.push(['본식 스냅·촬영', manRounded(r.sdm.snap)]);
-    rows.push(['예물', manRounded(r.gifts.jewelry)]);
-    rows.push(['예단', manRounded(r.gifts.yedan)]);
+    if (r.gifts.jewelry > 0) rows.push(['예물', manRounded(r.gifts.jewelry)]);
+    if (r.gifts.yedan > 0) rows.push(['예단', manRounded(r.gifts.yedan)]);
     if (r.gifts.yibaji > 0) rows.push(['이바지', manRounded(r.gifts.yibaji)]);
-    rows.push(['신혼여행', manRounded(r.honeymoon)]);
-    rows.push(['혼수 (가전·가구·생활)', manRounded(r.home.total)]);
+    if (r.honeymoon > 0) rows.push(['신혼여행', manRounded(r.honeymoon)]);
+    if (r.home.total > 0) rows.push(['혼수 (가전·가구·생활)', manRounded(r.home.total)]);
     if (r.etcCost > 0) rows.push(['기타 비용', manRounded(r.etcCost)]);
-    rows.push(['예비비 (' + numNice(r.reservePct, 0) + '%)', manRounded(r.reserve)]);
+    if (r.reserve > 0) rows.push(['예비비 (' + numNice(r.reservePct, 0) + '%)', manRounded(r.reserve)]);
+
+    if (!rows.length && !(r.housing.deposit > 0)) {
+      el.calcRows.innerHTML = '<div class="cap-row is-empty"><span>아직 넣은 항목이 없습니다. 위에서 견적을 넣어 보세요.</span><b>0원</b></div>';
+      return;
+    }
 
     var html = rows.map(function (row) {
       return '<div class="cap-row"><span>' + row[0] + '</span><b>' + row[1] + '</b></div>';
@@ -556,7 +645,7 @@
     var bits = [];
 
     if (r.prepTotal <= 0) {
-      el.insight.textContent = '하객 수와 식대를 넣으면 예상 비용이 바로 계산됩니다.';
+      el.insight.textContent = '하객 수와 식대를 넣으면 예상 비용이 바로 계산됩니다. 아직 넣지 않은 항목은 합계에서 빠집니다.';
       return;
     }
 
@@ -572,7 +661,7 @@
     var cut = 20;
     var mealSaved = r.venue.guaranteeOn && r.venue.paidGuests > r.venue.guaranteed ? 0 : cut * r.venue.mealPerGuest;
     var giftLost = cut * r.giftMoney.perGuest;
-    if (r.venue.guaranteed > 0) {
+    if (r.venue.guaranteed > 0 && r.venue.mealPerGuest > 0) {
       bits.push('하객을 ' + cut + '명 줄이면 식대 ' + wonKo(mealSaved) + '이 줄고 축의금은 ' +
         wonKo(giftLost) + '이 줄어, 실질 부담은 ' + wonKo(Math.max(0, giftLost - mealSaved)) + ' 늘어납니다.');
     }
@@ -597,22 +686,24 @@
 
   function renderCostTable(r) {
     var rows = [];
-    rows.push(['예식장 (대관·식대·장식)', r.venue.total]);
-    rows.push(['스드메', r.sdm.sdmTotal]);
+    /* 0원 항목은 표에서도 숨깁니다. */
+    if (r.venue.total > 0) rows.push(['예식장 (대관·식대·장식)', r.venue.total]);
+    if (r.sdm.total > 0) rows.push(['스드메', r.sdm.sdmTotal]);
     if (r.sdm.snap > 0) rows.push(['본식 스냅·촬영', r.sdm.snap]);
-    rows.push(['예물', r.gifts.jewelry]);
-    rows.push(['예단', r.gifts.yedan]);
+    if (r.gifts.jewelry > 0) rows.push(['예물', r.gifts.jewelry]);
+    if (r.gifts.yedan > 0) rows.push(['예단', r.gifts.yedan]);
     if (r.gifts.yibaji > 0) rows.push(['이바지', r.gifts.yibaji]);
-    rows.push(['신혼여행', r.honeymoon]);
-    rows.push(['혼수 (가전·가구·생활)', r.home.total]);
+    if (r.honeymoon > 0) rows.push(['신혼여행', r.honeymoon]);
+    if (r.home.total > 0) rows.push(['혼수 (가전·가구·생활)', r.home.total]);
     if (r.etcCost > 0) rows.push(['기타 비용', r.etcCost]);
-    rows.push(['예비비 (' + numNice(r.reservePct, 0) + '%)', r.reserve]);
+    if (r.reserve > 0) rows.push(['예비비 (' + numNice(r.reservePct, 0) + '%)', r.reserve]);
 
     var html = rows.map(function (row) {
       return '<tr><th scope="row">' + row[0] + '</th><td>' + manRounded(row[1]) + '</td><td>' +
         shareOf(row[1], r.prepTotal) + '</td></tr>';
     }).join('');
-    html += '<tr class="is-base"><th scope="row">예식·준비 총액</th><td>' + won(r.prepTotal) + '원</td><td>100%</td></tr>';
+    html += '<tr class="is-base"><th scope="row">예식·준비 총액</th><td>' + won(r.prepTotal) + '원</td><td>' +
+      (r.prepTotal > 0 ? '100%' : '—') + '</td></tr>';
     if (r.housing.deposit > 0) {
       html += '<tr><th scope="row">신혼집 보증금</th><td>' + manRounded(r.housing.deposit) + '</td><td>—</td></tr>';
     }
@@ -979,6 +1070,7 @@
     });
 
     bindMoney('hallFee', 'hallFee');
+    bindMoney('hallFeeTop', 'hallFee');
     bindMoney('decor', 'decor');
 
     el.guaranteed.addEventListener('input', function () {
@@ -1033,6 +1125,34 @@
     });
 
     el.shareBtn.addEventListener('click', doShare);
+
+    /* 2026년 평균 예시를 한 번에 채우기 (원할 때만) */
+    if (el.fillAverage) {
+      el.fillAverage.addEventListener('click', function () {
+        var A = C.AVERAGE_FILL || AVERAGE;
+        Object.keys(A).forEach(function (k) { state[k] = A[k]; });
+        state.sdmMode = 'package';
+        state.guaranteeOn = true;
+        venueAuto = true;
+        refresh();
+        toast('2026년 평균 예시를 채썼어요. 우리 견적에 맞게 고쳐 보세요.');
+      });
+    }
+
+    /* 모든 입력을 0원으로 되돌리기 */
+    if (el.resetAll) {
+      el.resetAll.addEventListener('click', function () {
+        Object.keys(state).forEach(function (k) { state[k] = 0; });
+        state.sdmMode = 'package';
+        state.guaranteeOn = true;
+        state.rate = 3.5;
+        state.reservePct = 5;
+        state.groomShare = 50;
+        venueAuto = false;
+        refresh();
+        toast('모든 입력을 0원으로 되돌렸어요.');
+      });
+    }
 
     el.checklist.addEventListener('change', function (e) {
       var box = e.target.closest('input[data-check]');

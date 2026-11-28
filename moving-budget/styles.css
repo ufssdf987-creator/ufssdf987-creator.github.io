@@ -1485,6 +1485,28 @@ body.has-sticky { padding-bottom: 86px; }
 }
 .btn-ghost:hover { background: var(--card-3); }
 
+/* 입력 빠른 설정 (평균 예시 / 전체 초기화) */
+.quick-tools {
+  display: flex;
+  gap: 8px;
+  margin: 2px 0 10px;
+}
+.quick-tools .btn {
+  width: auto;
+  flex: 1 1 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  letter-spacing: -.02em;
+}
+.btn-soft {
+  border-color: color-mix(in srgb, var(--brand) 24%, transparent);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+}
+.btn-soft:hover { background: color-mix(in srgb, var(--brand-soft) 65%, var(--card-3)); }
+
 @media (min-width: 768px) {
   .date-box { grid-template-columns: 1fr 1fr 1fr; }
   .segmented-6 button { font-size: 13px; }

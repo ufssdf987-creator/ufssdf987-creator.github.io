@@ -42,7 +42,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=1.0.1">
 <script>
   /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
   (function () {
@@ -131,6 +131,20 @@
       "@type": "Question",
       "name": "신혼집 보증금도 결혼 비용에 넣어야 하나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "보증금은 나중에 돌려받는 돈이라 결혼식 비용과 성격이 다릅니다. 이 계산기는 보증금을 총 결혼 비용에 넣어 보여 주되, 실질 본인 부담금은 대출을 뺀 자기자금만 더합니다. 보증금을 비용에서 빼고 보고 싶으면 0으로 두세요. 대출 이자는 첫해 기준으로 따로 보여 줍니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "결혼세액공제 50만원은 어떻게 받나요?",      "acceptedAnswer": { "@type": "Answer", "text": "혼인신고한 사람 1명당 50만원을 혼인신고한 해의 종합소득산출세액에서 깎아 줍니다(조세특례제한법 제92조). 2024년 1월 1일부터 2026년 12월 31일 사이 혼인신고분이 대상이고 생애 1회입니다. 직장인은 다음 연도 2월분 급여일까지 회사 연말정산 때 공제신고서에 혼인세액공제를 표시하고 혼인관계증명서를 내며, 사업자·프리랜서는 다음 해 5월 종합소득세 신고에 넣습니다. 낼 세금이 없으면 효과가 없고, 놓쳤다면 5년 안에 경정청구로 돌려받을 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "축의금에 세금이 붙나요? 부모님 축의금과 제 축의금은 어떻게 나누나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "신랑·신부 본인이 받은 축의금은 사회통념상 인정되는 축하금으로서 혼수·예식비 등 해당 용도에 직접 지출하면 증여세가 비과세됩니다(상속세 및 증여세법 제46조 제5호, 시행령 제35조 제4항 제3호). 다만 부모님 지인의 축의금은 원칙적으로 혼주인 부모님 몫이라, 그 돈을 자녀가 받아 신혼집 보증금 등에 보태면 증여로 보아 혼인공제 1억·기본공제 5천만원 한도에 합산될 수 있습니다. 방명록·계좌이체 내역·식대 정산서를 보관해 본인 몫임을 입증할 수 있어야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "예비부부도 보건소에서 가임력 검사비를 지원받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 임신 사전건강관리 지원으로 주민등록지 기준 20~49세 남녀 누구나 받을 수 있고 결혼·자녀 여부는 따지지 않습니다. 여성은 난소기능검사(AMH)와 부인과 초음파 최대 13만원, 남성은 정액검사 최대 5만원이며 29세 이하·30~34세·35~49세 주기별 1회 최대 3회입니다. e보건소나 주민등록지 보건소에 먼저 신청해 검사의뢰서를 받은 뒤 참여 의료기관에서 3개월 안에 검사하고, 검사일부터 1개월 안에 비용을 청구합니다." }
     }
   ]
 }
@@ -184,16 +198,21 @@
     <section class="card" id="inputCard">
       <div class="card-head">
         <h2>결혼 조건 넣기</h2>
-        <p class="card-sub">하객 수와 식대만 넣어도 예식장 비용과 실질 부담금이 바로 나옵니다.</p>
+        <p class="card-sub">처음엔 0원입니다. 내 견적에 있는 항목만 더해 계산하고, 2026년 평균 예시는 버튼을 눌러야 들어갑니다.</p>
+      </div>
+
+      <div class="quick-tools" role="group" aria-label="입력값 빠른 설정">
+        <button type="button" class="btn btn-soft btn-sm" id="fillAverage" title="2026년 공개 통계의 평균값을 참고용으로 채웁니다">평균 예시 채우기</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="resetAll" title="모든 입력을 0원으로 되돌립니다">전체 0원 초기화</button>
       </div>
 
       <div class="field">
-        <label class="field-label" for="guests">하객 수 <small>예상 식권 기준</small></label>
+        <label class="field-label" for="guests">하객 수 <small>예상 식권 기준 · 예: 200명</small></label>
         <div class="input-wrap">
-          <input id="guests" type="text" inputmode="numeric" value="200" autocomplete="off" aria-describedby="guestsHelp">
+          <input id="guests" type="text" inputmode="numeric" placeholder="0" autocomplete="off" aria-describedby="guestsHelp">
           <span class="unit">명</span>
         </div>
-        <div class="chips" role="group" aria-label="하객 수 빠른 선택">
+        <div class="chips chips-5" role="group" aria-label="하객 수 빠른 선택">
           <button type="button" data-guests="100">100명</button>
           <button type="button" data-guests="150">150명</button>
           <button type="button" data-guests="200">200명</button>
@@ -204,12 +223,12 @@
       </div>
 
       <div class="field">
-        <label class="field-label" for="mealPerGuest">1인 식대 <small>예식장 계약 단가</small></label>
+        <label class="field-label" for="mealPerGuest">1인 식대 <small>계약 단가 · 예: 6만원</small></label>
         <div class="input-wrap">
-          <input id="mealPerGuest" type="text" inputmode="numeric" data-money="1" value="60,000" autocomplete="off" aria-describedby="mealHelp">
+          <input id="mealPerGuest" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off" aria-describedby="mealHelp">
           <span class="unit">원</span>
         </div>
-        <div class="chips" role="group" aria-label="1인 식대 빠른 선택">
+        <div class="chips chips-5" role="group" aria-label="1인 식대 빠른 선택">
           <button type="button" data-meal="45000">4.5만</button>
           <button type="button" data-meal="55000">5.5만</button>
           <button type="button" data-meal="60000">6만</button>
@@ -222,12 +241,21 @@
       <div class="field">
         <span class="field-label" id="venueLabel">예식장 규모 <small>대관료·장식까지 함께 바뀝니다</small></span>
         <div class="segmented segmented-4" role="group" aria-labelledby="venueLabel" data-segment="venueId">
-          <button type="button" data-value="national" class="is-active" aria-pressed="true">전국 중간<span>대관 350만</span></button>
+          <button type="button" data-value="national" aria-pressed="false">전국 중간<span>대관 350만</span></button>
           <button type="button" data-value="seoul" aria-pressed="false">서울<span>대관 580만</span></button>
           <button type="button" data-value="gangnam" aria-pressed="false">강남<span>대관 750만</span></button>
           <button type="button" data-value="local" aria-pressed="false">지방<span>대관 111만</span></button>
         </div>
-        <p class="field-help" id="venueHelp">대관료 350만 · 기본장식 78만원이 함께 들어갑니다. 아래에서 직접 고칠 수 있습니다.</p>
+        <p class="field-help" id="venueHelp">규모를 누르면 2026년 중간값(대관료·식대·장식)이 채워집니다.</p>
+      </div>
+
+      <div class="field field--top-money field--inline">
+        <label class="field-label" for="hallFeeTop">대관료 <small>견적 금액 그대로</small></label>
+        <div class="input-wrap">
+          <input id="hallFeeTop" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off" aria-describedby="hallFeeTopHelp">
+          <span class="unit">원</span>
+        </div>
+        <p class="field-help" id="hallFeeTopHelp">요일·시간·할인에 따라 천차만별이라 직접 넣습니다. 할인 견적은 할인된 금액을, 무료 대관은 0원을 넣으세요. 아래 예식장 상세와 같은 값입니다.</p>
       </div>
     </section>
 
@@ -237,42 +265,48 @@
       <div class="result-head">
         <div>
           <p class="result-label" id="resultLabel">축의금 차감 후 실질 본인 부담금</p>
-          <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="totalMain">2억 4,283만</span><span class="won" id="totalUnit">2,000원</span></p>
-          <p class="result-sub" id="resultSub">하객 200명 · 1인 식대 6만원 · 축의금 2,000만원</p>
+          <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="totalMain">0</span><span class="won" id="totalUnit">원</span></p>
+          <p class="result-sub" id="resultSub">하객 수와 식대를 넣으면 바로 계산됩니다</p>
         </div>
-        <span class="tier-badge" id="rangeBadge">총 3억 6,283만</span>
+        <span class="tier-badge" id="rangeBadge">총 0원</span>
       </div>
 
       <div class="stat-grid">
         <div class="stat-cell">
           <span>예식장</span>
-          <strong id="statVenue">1,628만원</strong>
+          <strong id="statVenue">—</strong>
         </div>
         <div class="stat-cell">
           <span>스드메·스냅</span>
-          <strong id="statSdm">375만원</strong>
+          <strong id="statSdm">—</strong>
         </div>
         <div class="stat-cell">
           <span>예물·예단</span>
-          <strong id="statGifts">1,773만원</strong>
+          <strong id="statGifts">—</strong>
         </div>
         <div class="stat-cell">
           <span>혼수</span>
-          <strong id="statHome">1,445만원</strong>
+          <strong id="statHome">—</strong>
         </div>
       </div>
       <p class="save-split" id="costSplit"></p>
 
       <div class="save-box" id="afterBox">
-        <p class="after-title" id="afterLabel">양가 부모님 지원 2억 반영 후</p>
-        <p class="save-amount" id="afterAmount">본인 부담 4,283만 2,000원</p>
-        <p class="field-help" id="afterNote">축의금까지 반영한 부담금에서 지원금 실수령 2억을 뺀 금액입니다. 혼인공제로 아낀 증여세는 970만원입니다.</p>
+        <p class="after-title" id="afterLabel">양가 부모님 지원을 넣으면</p>
+        <p class="save-amount" id="afterAmount">본인 부담 0원</p>
+        <p class="field-help" id="afterNote">부모님이 주시는 금액을 넣으면 지원 후 부담과 혼인 증여공제 절세액이 함께 계산됩니다.</p>
+      </div>
+
+      <div class="save-box benefit-box" id="benefitBox" hidden>
+        <p class="after-title" id="benefitLabel">세금 혜택까지 챙기면</p>
+        <p class="save-amount" id="benefitAmount">본인 부담 0원</p>
+        <p class="field-help" id="benefitNote"></p>
       </div>
 
       <div class="split-box">
         <p class="after-title">신랑 · 신부 분담</p>
         <div class="split-bar" aria-hidden="true"><i id="splitBarFill" style="width:50%"></i></div>
-        <p class="split-line"><span>신랑 <b id="splitGroom">1억 2,141만 6,000원</b></span><span>신부 <b id="splitBride">1억 2,141만 6,000원</b></span></p>
+        <p class="split-line"><span>신랑 <b id="splitGroom">0원</b></span><span>신부 <b id="splitBride">0원</b></span></p>
         <p class="field-help" id="splitNote">축의금을 뺀 부담금을 50%씩 나눈 금액입니다. 아래에서 비율을 바꿀 수 있습니다.</p>
       </div>
 
@@ -320,20 +354,20 @@
       <details class="mini-box" id="venueBox" open>
         <summary>
           <span>예식장 상세</span>
-          <span class="badge-soft" id="venueBadge">1,628만원</span>
+          <span class="badge-soft" id="venueBadge">미입력</span>
         </summary>
         <div class="field">
-          <label class="field-label" for="hallFee">대관료 <small>보증인원·시간대 포함 여부 확인</small></label>
+          <label class="field-label" for="hallFee">대관료 <small>첫 화면 대관료와 같은 값</small></label>
           <div class="input-wrap input-wrap-sm">
-            <input id="hallFee" type="text" inputmode="numeric" data-money="1" value="3,500,000" autocomplete="off" aria-describedby="hallHelp">
+            <input id="hallFee" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off" aria-describedby="hallHelp">
             <span class="unit">원</span>
           </div>
-          <p class="field-help" id="hallHelp">2026년 9월 참가격 중간값 전국 350만원, 서울 강남 750만원입니다.</p>
+          <p class="field-help" id="hallHelp">2026년 9월 참가격 중간값은 전국 350만원, 서울 강남 750만원입니다. 여기서 고치면 위 입력칸도 같이 바뀝니다.</p>
         </div>
         <div class="field">
           <label class="field-label" for="decor">꽃장식·기본장식 <small>생화 장식은 별도인 경우가 많습니다</small></label>
           <div class="input-wrap input-wrap-sm">
-            <input id="decor" type="text" inputmode="numeric" data-money="1" value="780,000" autocomplete="off" aria-describedby="decorHelp">
+            <input id="decor" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off" aria-describedby="decorHelp">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="장식비 빠른 선택">
@@ -347,7 +381,7 @@
         <div class="field">
           <label class="field-label" for="guaranteed">최소보증인원 <small>계약상 반드시 내야 하는 식대 인원</small></label>
           <div class="input-wrap input-wrap-sm">
-            <input id="guaranteed" type="text" inputmode="numeric" value="200" autocomplete="off" aria-describedby="guaranteedHelp">
+            <input id="guaranteed" type="text" inputmode="numeric" placeholder="0" autocomplete="off" aria-describedby="guaranteedHelp">
             <span class="unit">명</span>
           </div>
         </div>
@@ -361,7 +395,7 @@
       <details class="mini-box" id="sdmBox" open>
         <summary>
           <span>스드메 · 본식 스냅</span>
-          <span class="badge-soft" id="sdmBadge">375만원</span>
+          <span class="badge-soft" id="sdmBadge">미입력</span>
         </summary>
         <div class="field">
           <span class="field-label" id="sdmLabel">계약 방식</span>
@@ -372,7 +406,7 @@
         </div>
         <div class="field" id="sdmPackageField">
           <div class="input-wrap input-wrap-sm">
-            <input id="sdmPackage" type="text" inputmode="numeric" data-money="1" value="3,000,000" autocomplete="off" aria-label="스드메 패키지 금액" aria-describedby="sdmHelp">
+            <input id="sdmPackage" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off" aria-label="스드메 패키지 금액" aria-describedby="sdmHelp">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="스드메 패키지 빠른 선택">
@@ -387,21 +421,21 @@
           <div class="field">
             <label class="field-label" for="studio">스튜디오 촬영</label>
             <div class="input-wrap input-wrap-sm">
-              <input id="studio" type="text" inputmode="numeric" data-money="1" value="1,400,000" autocomplete="off">
+              <input id="studio" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
           <div class="field">
             <label class="field-label" for="dress">드레스 <small>본식 1벌·촬영 3벌 기준</small></label>
             <div class="input-wrap input-wrap-sm">
-              <input id="dress" type="text" inputmode="numeric" data-money="1" value="1,600,000" autocomplete="off">
+              <input id="dress" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
           <div class="field">
             <label class="field-label" for="makeup">메이크업·헤어</label>
             <div class="input-wrap input-wrap-sm">
-              <input id="makeup" type="text" inputmode="numeric" data-money="1" value="820,000" autocomplete="off">
+              <input id="makeup" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
@@ -409,7 +443,7 @@
         <div class="field">
           <label class="field-label" for="snap">본식 스냅·촬영 <small>스드메와 별도인 경우</small></label>
           <div class="input-wrap input-wrap-sm">
-            <input id="snap" type="text" inputmode="numeric" data-money="1" value="750,000" autocomplete="off" aria-describedby="snapHelp">
+            <input id="snap" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off" aria-describedby="snapHelp">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="본식 스냅 빠른 선택">
@@ -424,12 +458,12 @@
       <details class="mini-box" id="giftsBox">
         <summary>
           <span>예물 · 예단 · 이바지</span>
-          <span class="badge-soft" id="giftsBadge">1,773만원</span>
+          <span class="badge-soft" id="giftsBadge">미입력</span>
         </summary>
         <div class="field">
           <label class="field-label" for="jewelry">예물 <small>반지·시계·귀금속</small></label>
           <div class="input-wrap input-wrap-sm">
-            <input id="jewelry" type="text" inputmode="numeric" data-money="1" value="5,880,000" autocomplete="off" aria-describedby="jewelryHelp">
+            <input id="jewelry" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off" aria-describedby="jewelryHelp">
             <span class="unit">원</span>
           </div>
           <p class="field-help" id="jewelryHelp">듀오 2026 조사 평균 588만원입니다. 가연 2024 조사는 530만원이었습니다.</p>
@@ -437,7 +471,7 @@
         <div class="field">
           <label class="field-label" for="yedan">예단 <small>양가 합계로 넣으세요</small></label>
           <div class="input-wrap input-wrap-sm">
-            <input id="yedan" type="text" inputmode="numeric" data-money="1" value="10,300,000" autocomplete="off" aria-describedby="yedanHelp">
+            <input id="yedan" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off" aria-describedby="yedanHelp">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="예단 빠른 선택">
@@ -450,7 +484,7 @@
         <div class="field">
           <label class="field-label" for="yibaji">이바지 <small>신부 측 음식 선물</small></label>
           <div class="input-wrap input-wrap-sm">
-            <input id="yibaji" type="text" inputmode="numeric" data-money="1" value="1,550,000" autocomplete="off" aria-describedby="yibajiHelp">
+            <input id="yibaji" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off" aria-describedby="yibajiHelp">
             <span class="unit">원</span>
           </div>
           <p class="field-help" id="yibajiHelp">2026년 평균 155만원입니다. 폐백·이바지를 생략하는 경우도 늘고 있습니다.</p>
@@ -460,12 +494,12 @@
       <details class="mini-box" id="honeymoonBox">
         <summary>
           <span>신혼여행</span>
-          <span class="badge-soft" id="honeymoonBadge">763만원</span>
+          <span class="badge-soft" id="honeymoonBadge">미입력</span>
         </summary>
         <div class="field">
           <label class="field-label" for="honeymoon">2인 항공·숙소 합계</label>
           <div class="input-wrap input-wrap-sm">
-            <input id="honeymoon" type="text" inputmode="numeric" data-money="1" value="7,630,000" autocomplete="off" aria-describedby="honeymoonHelp">
+            <input id="honeymoon" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off" aria-describedby="honeymoonHelp">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="신혼여행 빠른 선택">
@@ -481,41 +515,41 @@
       <details class="mini-box" id="homeBox">
         <summary>
           <span>혼수 가전 · 가구</span>
-          <span class="badge-soft" id="homeBadge">1,445만원</span>
+          <span class="badge-soft" id="homeBadge">미입력</span>
         </summary>
         <div class="field">
           <label class="field-label" for="appliance">가전 <small>냉장고·세탁기·에어컨·TV</small></label>
           <div class="input-wrap input-wrap-sm">
-            <input id="appliance" type="text" inputmode="numeric" data-money="1" value="8,000,000" autocomplete="off">
+            <input id="appliance" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
         </div>
         <div class="field">
           <label class="field-label" for="furniture">가구 <small>침대·소파·식탁</small></label>
           <div class="input-wrap input-wrap-sm">
-            <input id="furniture" type="text" inputmode="numeric" data-money="1" value="5,000,000" autocomplete="off">
+            <input id="furniture" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
         </div>
         <div class="field">
           <label class="field-label" for="living">침구·주방·생활용품</label>
           <div class="input-wrap input-wrap-sm">
-            <input id="living" type="text" inputmode="numeric" data-money="1" value="1,450,000" autocomplete="off" aria-describedby="livingHelp">
+            <input id="living" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off" aria-describedby="livingHelp">
             <span class="unit">원</span>
           </div>
-          <p class="field-help" id="livingHelp">듀오 2026 혼수 평균은 1,445만원입니다. 세 항목 합계가 이 값이 되도록 기본값을 두었습니다.</p>
+          <p class="field-help" id="livingHelp">듀오 2026 혼수 평균은 1,445만원입니다. ‘평균 예시 채우기’를 누르면 세 항목 합계가 이 값이 됩니다.</p>
         </div>
       </details>
 
       <details class="mini-box" id="houseBox">
         <summary>
           <span>신혼집 보증금 · 대출</span>
-          <span class="badge-soft" id="houseBadge">보증금 3억</span>
+          <span class="badge-soft" id="houseBadge">아직 없음</span>
         </summary>
         <div class="field">
           <label class="field-label" for="deposit">보증금 <small>전세·매매 자기자금 기준</small></label>
           <div class="input-wrap input-wrap-sm">
-            <input id="deposit" type="text" inputmode="numeric" data-money="1" value="300,000,000" autocomplete="off" aria-describedby="depositHelp">
+            <input id="deposit" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off" aria-describedby="depositHelp">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="보증금 빠른 선택">
@@ -524,12 +558,12 @@
             <button type="button" data-deposit="200000000">2억</button>
             <button type="button" data-deposit="300000000">3억</button>
           </div>
-          <p class="field-help" id="depositHelp">기본값은 전세 3억·대출 1억 예시입니다. 보증금은 돌려받는 돈이라 실질 부담금에는 대출을 뺀 자기자금만 들어갑니다. 빼고 보려면 0으로 두세요.</p>
+          <p class="field-help" id="depositHelp">보증금은 돌려받는 돈이라 실질 부담금에는 대출을 뺀 자기자금만 들어갑니다. 보증금을 빼고 보려면 0으로 두세요. 평균 예시는 전세 3억·대출 1억입니다.</p>
         </div>
         <div class="field">
           <label class="field-label" for="loan">대출 <small>전세자금·신혼부부 대출</small></label>
           <div class="input-wrap input-wrap-sm">
-            <input id="loan" type="text" inputmode="numeric" data-money="1" value="100,000,000" autocomplete="off" aria-describedby="loanHelp">
+            <input id="loan" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off" aria-describedby="loanHelp">
             <span class="unit">원</span>
           </div>
           <p class="field-help" id="loanHelp">보증금보다 큰 대출은 보증금까지만 반영합니다.</p>
@@ -552,7 +586,7 @@
         <div class="field">
           <label class="field-label" for="etcCost">기타 비용 <small>청첩장·답례품·사회자·한복</small></label>
           <div class="input-wrap input-wrap-sm">
-            <input id="etcCost" type="text" inputmode="numeric" data-money="1" value="0" autocomplete="off" aria-describedby="etcCostHelp">
+            <input id="etcCost" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off" aria-describedby="etcCostHelp">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="기타 비용 빠른 선택">
@@ -589,12 +623,12 @@
       <details class="mini-box" id="giftMoneyBox" open>
         <summary>
           <span>예상 축의금</span>
-          <span class="badge-soft" id="giftBadge">2,000만원</span>
+          <span class="badge-soft" id="giftBadge">미입력</span>
         </summary>
         <div class="field">
           <label class="field-label" for="giftPerGuest">1인 평균 축의금</label>
           <div class="input-wrap input-wrap-sm">
-            <input id="giftPerGuest" type="text" inputmode="numeric" data-money="1" value="100,000" autocomplete="off" aria-describedby="giftPerHelp">
+            <input id="giftPerGuest" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off" aria-describedby="giftPerHelp">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="축의금 빠른 선택">
@@ -608,22 +642,23 @@
         <div class="field">
           <label class="field-label" for="giftExtra">추가 축의금 <small>부모님 지인 봉투 등</small></label>
           <div class="input-wrap input-wrap-sm">
-            <input id="giftExtra" type="text" inputmode="numeric" data-money="1" value="0" autocomplete="off" aria-describedby="giftExtraHelp">
+            <input id="giftExtra" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off" aria-describedby="giftExtraHelp">
             <span class="unit">원</span>
           </div>
-          <p class="field-help" id="giftExtraHelp">하객 수에 잡히지 않는 봉투가 있으면 여기에 넣으세요. 축의금은 사회통념상 인정되는 범위에서 증여세를 매기지 않습니다.</p>
+          <p class="field-help" id="giftExtraHelp">하객 수에 잡히지 않는 봉투가 있으면 여기에 넣으세요. <b>부모님 지인의 축의금은 원칙적으로 부모님 몫</b>이라, 그 돈을 받아 신혼집 보증금 등에 보태면 증여세 과세 대상이 될 수 있습니다(아래 '축의금·세금' 참고).</p>
         </div>
+        <p class="tax-hint" id="giftSplitNote" hidden></p>
       </details>
 
       <details class="mini-box" id="supportBox" open>
         <summary>
           <span>양가 부모님 지원 · 혼인공제</span>
-          <span class="badge-soft" id="supportBadge">지원 2억 · 세금 0원</span>
+          <span class="badge-soft" id="supportBadge">지원 없음</span>
         </summary>
         <div class="field">
           <label class="field-label" for="groomSupport">신랑 측 부모님 지원 <small>신랑이 받는 금액</small></label>
           <div class="input-wrap input-wrap-sm">
-            <input id="groomSupport" type="text" inputmode="numeric" data-money="1" value="100,000,000" autocomplete="off">
+            <input id="groomSupport" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="신랑 측 지원 빠른 선택">
@@ -637,7 +672,7 @@
         <div class="field">
           <label class="field-label" for="brideSupport">신부 측 부모님 지원 <small>신부가 받는 금액</small></label>
           <div class="input-wrap input-wrap-sm">
-            <input id="brideSupport" type="text" inputmode="numeric" data-money="1" value="100,000,000" autocomplete="off">
+            <input id="brideSupport" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="신부 측 지원 빠른 선택">
@@ -647,7 +682,7 @@
             <button type="button" data-bride="100000000">1억</button>
             <button type="button" data-bride="150000000">1.5억</button>
           </div>
-          <p class="field-help">기본값은 양가 각 1억 예시이니 실제 금액으로 바꿔 주세요. 신랑·신부가 각자 자기 부모님(직계존속)에게 받은 금액이며, 부모님이 두 분이어도 한 사람 기준으로 합산하고, 형제·친척이나 배우자의 부모에게 받은 돈은 직계존속 증여가 아니라서 혼인공제가 적용되지 않습니다.</p>
+          <p class="field-help">‘평균 예시 채우기’를 누르면 양가 각 1억이 들어갑니다. 실제 지원 금액으로 바꿔 주세요. 신랑·신부가 각자 자기 부모님(직계존속)에게 받은 금액이며, 부모님이 두 분이어도 한 사람 기준으로 합산하고, 형제·친척이나 배우자의 부모에게 받은 돈은 직계존속 증여가 아니라서 혼인공제가 적용되지 않습니다.</p>
         </div>
         <details class="mini-box mini-box--sub">
           <summary>
@@ -657,14 +692,14 @@
           <div class="field">
             <label class="field-label" for="groomPrior">신랑이 10년 내 받은 증여</label>
             <div class="input-wrap input-wrap-sm">
-              <input id="groomPrior" type="text" inputmode="numeric" data-money="1" value="0" autocomplete="off">
+              <input id="groomPrior" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
           <div class="field">
             <label class="field-label" for="bridePrior">신부가 10년 내 받은 증여</label>
             <div class="input-wrap input-wrap-sm">
-              <input id="bridePrior" type="text" inputmode="numeric" data-money="1" value="0" autocomplete="off">
+              <input id="bridePrior" type="text" inputmode="numeric" data-money="1" placeholder="0" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
@@ -706,6 +741,91 @@
 
     <div class="ad-slot" data-ad-slot="mid2" aria-hidden="true" hidden></div>
 
+    <section class="card" id="benefitCard">
+      <div class="card-head">
+        <h2>챙길 수 있는 지원·세금 혜택</h2>
+        <p class="card-sub">조건과 기한을 놓치면 못 받는 돈입니다. 2026년 11월 현행 기준으로 확인한 제도만 담았습니다.</p>
+      </div>
+
+      <p class="benefit-sum" id="benefitSummaryLine"></p>
+
+      <details class="mini-box benefit-item" open>
+        <summary>
+          <span>① 결혼세액공제 — 부부 최대 100만원</span>
+          <span class="badge-soft">각 50만</span>
+        </summary>
+        <ul class="benefit-list">
+          <li><b>얼마</b> 혼인신고한 사람 1인당 50만원. 부부가 각자 낼 소득세가 있으면 합계 100만원이고, 생애 1회만 받습니다(초혼·재혼 무관).</li>
+          <li><b>기한</b> 2024년 1월 1일~2026년 12월 31일 사이에 <b>혼인신고</b>를 해야 합니다. 예식 날이 아니라 신고일 기준이라, 2026년에 식을 올리고 2027년에 신고하면 현행법으로는 대상이 아닙니다.</li>
+          <li><b>신청</b> 직장인은 혼인신고한 해의 다음 연도 2월분 급여일까지 회사 연말정산 때 소득·세액공제신고서의 '혼인세액공제'에 ○표 하고 혼인관계증명서를 냅니다. 사업자·프리랜서는 다음 해 5월 1~31일 종합소득세 확정신고에 넣습니다. 2026년 신고분은 2027년 2월 연말정산에서 받습니다.</li>
+          <li><b>놓쳤다면</b> 법정신고기한이 지난 뒤 5년 안에 홈택스 경정청구로 돌려받을 수 있습니다.</li>
+          <li><b>주의</b> 낼 세금에서 빼 주는 방식이라 낼 소득세가 없으면 효과가 없고, 남은 금액을 다음 해로 넘기거나 배우자에게 옮길 수 없습니다.</li>
+        </ul>
+      </details>
+
+      <details class="mini-box benefit-item">
+        <summary>
+          <span>② 혼인·출산 증여공제 — 부부 3억까지 비과세</span>
+          <span class="badge-soft">1인 1.5억</span>
+        </summary>
+        <ul class="benefit-list">
+          <li><b>요건</b> 혼인신고일 전후 2년 이내에 직계존속(부모·조부모)에게 받은 재산이 대상입니다. 배우자의 부모·형제에게 받은 돈은 해당되지 않습니다.</li>
+          <li><b>얼마</b> 직계존속 기본공제 5천만원(10년 합산)에 혼인공제 1억원이 더해져 1인 1억 5천만원, 부부가 각자 자기 부모에게 받으면 합계 3억원까지 증여세가 0원입니다. 혼인공제와 출산공제는 합쳐 1억원이 한도입니다.</li>
+          <li><b>기한</b> 증여받은 달의 말일부터 3개월 안에 홈택스에서 증여세를 신고해야 합니다. 기한 안에 신고하면 산출세액의 3%를 신고세액공제로 빼 줍니다.</li>
+          <li><b>주의</b> 한도(1인 1.5억)를 넘긴 금액은 10~20% 세율로 과세됩니다. 부모님이 두 분이어도 자녀 1인 기준으로 합산하고, 이미 받은 증여가 있으면 남은 한도가 줄어듭니다.</li>
+        </ul>
+      </details>
+
+      <details class="mini-box benefit-item">
+        <summary>
+          <span>③ 축의금 세금 — 부모님 몫과 내 몫 구분</span>
+          <span class="badge-soft">증빙이 핵심</span>
+        </summary>
+        <ul class="benefit-list">
+          <li><b>내 몫은 비과세</b> 신랑·신부 본인이 받은 축의금은 사회통념상 인정되는 축하금으로서 혼수·예식비 등 <b>그 용도에 직접 지출</b>하면 증여세가 부과되지 않습니다(상속세 및 증여세법 제46조 제5호, 시행령 제35조 제4항 제3호).</li>
+          <li><b>부모님 지인 축의금은 원칙적으로 부모님 몫</b>입니다. 혼주에게 돌아간 돈을 자녀가 받아 신혼집 보증금 등에 보태면 <b>부모님→자녀 증여</b>로 볼 수 있어, 혼인공제 1억·기본공제 5천만원 한도에 합산됩니다.</li>
+          <li><b>증빙</b> 나중에 전세·주택 자금출처를 소명할 때를 위해 <b>방명록(누구의 하객인지), 계좌이체 내역, 식대 정산서</b>를 함께 보관하세요. 이 자료가 있어야 '내 몫 축의금'임을 입증할 수 있습니다.</li>
+          <li><b>참고</b> 조문에 금액 상한이 정해져 있지 않아, 지급한 사람별로 통상 필요하다고 인정되는 범위인지로 판단합니다. 판단이 어려우면 세무 전문가와 상담하세요.</li>
+        </ul>
+      </details>
+
+      <details class="mini-box benefit-item">
+        <summary>
+          <span>④ 보건소 가임력 검사 — 여 13만·남 5만</span>
+          <span class="badge-soft">사전 신청 필수</span>
+        </summary>
+        <ul class="benefit-list">
+          <li><b>대상</b> '임신 사전건강관리 지원'으로, 주민등록지 기준 20~49세 남녀 누구나 받을 수 있습니다(결혼·자녀 여부 무관). 15~19세는 부부(예비부부·사실혼 포함)만 가능합니다.</li>
+          <li><b>얼마</b> 여성은 난소기능검사(AMH)·부인과 초음파 최대 13만원, 남성은 정액검사 최대 5만원. 29세 이하·30~34세·35~49세 주기별 1회, 최대 3회까지 받습니다.</li>
+          <li><b>신청</b> <a href="https://www.e-health.go.kr/" target="_blank" rel="noopener">e보건소</a> 온라인 또는 주민등록지 관할 보건소 방문으로 <b>먼저 신청</b>해 검사의뢰서를 받습니다. 그 뒤 사업 참여 의료기관에서 신청일부터 3개월 안에 검사하고, 검사일부터 1개월 안에 검사비를 청구합니다. 검사 후 신청은 소급 지원되지 않습니다.</li>
+        </ul>
+      </details>
+
+      <details class="mini-box benefit-item">
+        <summary>
+          <span>⑤ 지자체 결혼장려금·예식 지원</span>
+          <span class="badge-soft">거주지 확인</span>
+        </summary>
+        <ul class="benefit-list">
+          <li><b>금액은 시·군·구마다 다릅니다</b> 결혼축하금, 예식장 대관료 지원, 신혼부부 건강검진 등이 지자체 조례로 운영됩니다. 조건(전입신고일·거주기간·혼인신고 시기)과 금액이 매년 바뀌므로 이 계산기에서 특정 금액을 단정하지 않습니다.</li>
+          <li><b>확인·신청</b> <a href="https://www.gov.kr/" target="_blank" rel="noopener">정부24 보조금24</a>에서 거주지 시·군·구를 넣고 '결혼'으로 검색하면 내가 받을 수 있는 항목이 나옵니다. 신청은 주민센터 방문 또는 정부24 온라인 신청으로 합니다.</li>
+        </ul>
+      </details>
+
+      <details class="mini-box benefit-item">
+        <summary>
+          <span>⑥ 신혼부부 전세·구입자금 대출</span>
+          <span class="badge-soft">기금e든든</span>
+        </summary>
+        <ul class="benefit-list">
+          <li><b>버팀목 전세자금(신혼부부전용)</b> 혼인 7년 이내 또는 3개월 안에 결혼할 예정인 무주택 세대주. 부부합산 연소득 7,500만원 이하(넘어도 신청인 1인 5,000만원 이하면 가능), 순자산 3.45억원 이하. 보증금 수도권 4억원·그 외 3억원 이하, 한도 수도권 2.5억원·그 외 1.6억원(보증금의 80%). 금리 연 1.9~3.3%. <b>잔금일과 전입일 중 빠른 날부터 3개월 안</b>에 신청합니다.</li>
+          <li><b>디딤돌 구입자금</b> 담보주택 5억원 이하(신혼·2자녀 이상 6억원), 부부합산 연소득 8,500만원 이하, 순자산 5.11억원 이하. 한도 3.2억원(LTV 70%, 생애최초 80%), 금리 연 2.85~4.15%. 소유권이전등기 전에 신청하고, 이미 등기했다면 등기 접수일부터 3개월 안에 신청합니다.</li>
+          <li><b>신청</b> <a href="https://enhuf.molit.go.kr/" target="_blank" rel="noopener">기금e든든</a>에서 온라인 신청하거나 우리·KB국민·신한·NH농협·하나은행 등 수탁은행에 방문합니다. 결혼 예정이면 청첩장이나 예식장 계약서로 결혼 예정을 증명합니다.</li>
+          <li><b>미리 계산</b> <a href="../rent-loan/">전세대출 이자 계산기</a>로 버팀목 금리 이자를, <a href="../housing-loan/">주택담보대출 계산기</a>로 디딤돌 원리금을 미리 확인해 보세요.</li>
+        </ul>
+      </details>
+    </section>
+
     <section class="card" id="checkCard">
       <div class="card-head">
         <h2>D-180 ~ 당일 웨딩 체크리스트</h2>
@@ -727,7 +847,7 @@
       <h2>자주 묻는 질문</h2>
       <details class="faq">
         <summary>결혼 준비 비용은 평균 얼마인가요?</summary>
-        <p>듀오 <strong>2026 결혼비용 보고서</strong>(2025년 11월 조사, 신혼부부 1,000명)에서 주택을 제외한 결혼 준비 비용은 평균 <strong>5,912만원</strong>입니다. 예식홀 1,460만원, 혼수 1,445만원, 신혼여행 763만원, 예단 1,030만원, 예물 588만원, 웨딩패키지 471만원, 이바지 155만원입니다. 주택까지 넣은 총액은 <strong>3억 8,113만원</strong>(주택 3억 2,201만원)입니다. 이 계산기의 기본값도 이 조사에 맞춰 두었으니, 견적이 있으면 각 항목을 바꿔 보세요.</p>
+        <p>듀오 <strong>2026 결혼비용 보고서</strong>(2025년 11월 조사, 신혼부부 1,000명)에서 주택을 제외한 결혼 준비 비용은 평균 <strong>5,912만원</strong>입니다. 예식홀 1,460만원, 혼수 1,445만원, 신혼여행 763만원, 예단 1,030만원, 예물 588만원, 웨딩패키지 471만원, 이바지 155만원입니다. 주택까지 넣은 총액은 <strong>3억 8,113만원</strong>(주택 3억 2,201만원)입니다. 이 계산기의 ‘평균 예시 채우기’도 이 조사에 맞춰 두었으니, 내 견적이 있으면 그 금액으로 바꿔 보세요.</p>
       </details>
       <details class="faq">
         <summary>예식장 비용은 어떻게 계산하나요?</summary>
@@ -765,8 +885,21 @@
         <summary>신혼집 보증금도 결혼 비용에 넣어야 하나요?</summary>
         <p>보증금은 나중에 돌려받는 돈이라 결혼식 비용과 성격이 다릅니다. 이 계산기는 보증금을 <strong>총 결혼 비용</strong>에 넣어 보여 주되, <strong>실질 본인 부담금</strong>은 대출을 뺀 자기자금만 더합니다. 보증금을 빼고 보고 싶으면 0으로 두세요. 대출 이자는 첫해·월평균 기준으로 따로 보여 줍니다.</p>
       </details>
+      <details class="faq">
+        <summary>결혼세액공제 50만원은 어떻게 받나요?</summary>
+        <p>혼인신고한 사람 <strong>1명당 50만원</strong>을 혼인신고한 해의 종합소득산출세액에서 깎아 줍니다(조세특례제한법 제92조). <strong>2024년 1월 1일~2026년 12월 31일 혼인신고분</strong>이 대상이고 생애 1회입니다. 부부가 각자 낼 세금이 있으면 합계 100만원입니다.</p>
+        <p>직장인은 <strong>다음 연도 2월분 급여일까지</strong> 회사 연말정산 때 소득·세액공제신고서의 '혼인세액공제'에 ○표 하고 혼인관계증명서를 내면 되고, 사업자·프리랜서는 다음 해 5월 1~31일 종합소득세 확정신고에 넣습니다. 2026년에 혼인신고했다면 2027년 2월 연말정산에서 받습니다. 낼 세금이 없으면 효과가 없고 다음 해로 넘길 수 없지만, 놓쳤다면 법정신고기한 뒤 5년 안에 홈택스 경정청구로 되찾을 수 있습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>축의금에 세금이 붙나요? 부모님 축의금과 제 축의금은 어떻게 나누나요?</summary>
+        <p>신랑·신부 <strong>본인이 받은 축의금은 비과세</strong>입니다. 사회통념상 인정되는 축하금으로서 혼수·예식비처럼 <strong>해당 용도에 직접 지출</strong>하면 증여세를 매기지 않습니다(상속세 및 증여세법 제46조 제5호, 시행령 제35조 제4항 제3호).</p>
+        <p>문제가 되는 건 <strong>부모님 지인의 축의금</strong>입니다. 이 돈은 원칙적으로 혼주인 부모님께 귀속되므로, 부모님이 자녀에게 건네 신혼집 보증금 등에 보태면 <strong>부모님→자녀 증여</strong>로 보아 혼인공제 1억·기본공제 5천만원 한도에 합산될 수 있습니다. 나중에 자금출처를 소명할 때를 위해 <strong>방명록(누구의 하객인지), 계좌이체 내역, 식대 정산서</strong>를 함께 보관해 두세요.</p>
+      </details>
+      <details class="faq">
+        <summary>예비부부도 보건소에서 가임력 검사비를 지원받을 수 있나요?</summary>
+        <p>네. <strong>임신 사전건강관리 지원</strong>으로 주민등록지 기준 <strong>20~49세 남녀 누구나</strong> 받을 수 있고, 결혼·자녀 여부는 따지지 않습니다(15~19세는 예비부부·사실혼 포함 부부만). 여성은 난소기능검사(AMH)·부인과 초음파 <strong>최대 13만원</strong>, 남성은 정액검사 <strong>최대 5만원</strong>이며 29세 이하·30~34세·35~49세 주기별 1회, 최대 3회입니다. e보건소나 주민등록지 보건소에 <strong>먼저 신청</strong>해 검사의뢰서를 받고 → 참여 의료기관에서 신청일부터 3개월 안에 검사 → 검사일부터 1개월 안에 비용을 청구합니다. 검사 후 신청은 소급 지원되지 않습니다.</p>
+      </details>
     </section>
-
     <!-- 제휴 상품: config.js 의 coupang.items 에 링크를 넣으면 나타납니다 -->
     <section class="card promo-card" id="promoSection" hidden>
       <div class="card-head">
@@ -843,7 +976,7 @@
       <p class="footer-meta">
         <span>기준일 <time id="dataDate" datetime="2026-11-29">2026-11-29</time></span>
         <span aria-hidden="true">·</span>
-        <span>v<span id="appVersion">1.0.0</span></span>
+        <span>v<span id="appVersion">1.0.1</span></span>
         <span aria-hidden="true">·</span>
         <span>개인정보를 저장하지 않습니다</span>
       </p>
@@ -863,15 +996,14 @@
   </div>
   <a class="sticky-jump" href="#result">자세히</a>
 </div>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <noscript>
   <div class="noscript">이 계산기는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</div>
 </noscript>
 
-<script src="config.js"></script>
-<script src="calc.js"></script>
-<script src="app.js"></script>
+<script src="config.js?v=1.0.1"></script>
+<script src="calc.js?v=1.0.1"></script>
+<script src="app.js?v=1.0.1"></script>
 </body>
 </html>

@@ -42,7 +42,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=1.0.1">
 <script>
   /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
   (function () {
@@ -89,7 +89,7 @@
     {
       "@type": "Question",
       "name": "이사 비용은 어떻게 계산하나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "이삿짐센터 비용은 톤수별 기준가에 이사 유형(포장·반포장·용달·보관) 계수와 이동 거리, 날짜 할증을 더해 정해집니다. 여기에 사다리차(출발·도착 각각), 입주청소(평수×평당 단가), 도배·가전설치, 중개보수, 예비비를 더해야 실제 나가는 총액이 됩니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "이삿짐센터 비용은 톤수별 기준가에 이사 유형(포장·반포장·용달·보관) 계수와 이동 거리, 날짜 할증을 더해 정해집니다. 업체에서 받은 견적이 있으면 '받은 이사 견적'에 그 금액을 넣어 톤수 시세 대신 쓸 수 있습니다. 여기에 사다리차(출발·도착 각각), 입주청소(평수×평당 단가), 도배·가전설치, 중개보수, 예비비를 더해야 실제 나가는 총액이 됩니다." }
     },
     {
       "@type": "Question",
@@ -119,7 +119,7 @@
     {
       "@type": "Question",
       "name": "이사비 예비비는 얼마나 잡아야 하나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "견적에 없던 추가 인력, 자재, 특수작업(피아노·돌침대·대형 TV 벽걸이)과 당일 추가금을 대비해 이사 관련 비용의 10% 정도를 잡아 두는 것이 안전합니다. 이 계산기는 기본 10%를 넣고 0~30%까지 바꿀 수 있습니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "견적에 없던 추가 인력, 자재, 특수작업(피아노·돌침대·대형 TV 벽걸이)과 당일 추가금을 대비해 이사 관련 비용의 5~10%를 잡아 두는 것이 안전합니다. 이 계산기는 0%에서 시작하고 0~30%까지 바꿀 수 있으니 필요할 때 직접 넣으세요." }
     },
     {
       "@type": "Question",
@@ -184,7 +184,12 @@
     <section class="card" id="inputCard">
       <div class="card-head">
         <h2>이사 조건 넣기</h2>
-        <p class="card-sub">평수와 이사 유형만 골라도 예상 총비용이 바로 나옵니다.</p>
+        <p class="card-sub">처음엔 이삿짐비만 계산합니다. 입주청소·사다리차·복비는 직접 넣어야 더해지고, 참고용 평균값은 버튼을 눌렀을 때만 들어갑니다.</p>
+      </div>
+
+      <div class="quick-tools" role="group" aria-label="입력값 빠른 설정">
+        <button type="button" class="btn btn-soft btn-sm" id="fillExample" title="24평·3.5톤 포장이사·전세 3억 등 2026년 참고 평균값을 채웁니다">평균 예시 채우기</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="resetAll" title="청소·사다리차·복비·예비비를 모두 0원으로 되돌립니다">전체 초기화 (0원)</button>
       </div>
 
       <div class="field">
@@ -243,6 +248,15 @@
       </div>
 
       <div class="field">
+        <label class="field-label" for="moveQuote">받은 이사 견적 <small>선택 · 업체에서 받은 금액</small></label>
+        <div class="input-wrap">
+          <input id="moveQuote" type="text" inputmode="numeric" data-money="1" value="0" placeholder="0" autocomplete="off" aria-describedby="quoteHelp">
+          <span class="unit">원</span>
+        </div>
+        <p class="field-help" id="quoteHelp">0원이면 톤수 기준 시세로 계산합니다. 견적을 받았다면 그 금액을 넣으면 톤수 대신 이 금액을 이삿짐비로 씁니다.</p>
+      </div>
+
+      <div class="field">
         <span class="field-label" id="distLabel">이동 거리 <small>차량·유류비</small></span>
         <div class="segmented segmented-3" role="group" aria-labelledby="distLabel" data-segment="distanceId">
           <button type="button" data-value="same" class="is-active" aria-pressed="true">시내<span>10km 이내</span></button>
@@ -273,43 +287,49 @@
       <details class="mini-box" id="ladderBox" open>
         <summary>
           <span>사다리차</span>
-          <span class="badge-soft" id="ladderBadge">2회 · 32만원</span>
+          <span class="badge-soft" id="ladderBadge">사용 안 함</span>
         </summary>
-        <div class="field-row">
-          <div class="field">
-            <label class="field-label" for="fromFloor">출발지 층수</label>
-            <div class="input-wrap input-wrap-sm">
-              <input id="fromFloor" type="text" inputmode="numeric" value="5" autocomplete="off" aria-describedby="ladderHelp">
-              <span class="unit">층</span>
+        <label class="check-row">
+          <input type="checkbox" id="ladderUseChk" aria-label="사다리차 사용">
+          <span class="check-body"><b>사다리차 쓰기</b><small>5층 이상이면 필요할 수 있습니다</small></span>
+        </label>
+        <div id="ladderFields" hidden>
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label" for="fromFloor">출발지 층수</label>
+              <div class="input-wrap input-wrap-sm">
+                <input id="fromFloor" type="text" inputmode="numeric" value="5" autocomplete="off" aria-describedby="ladderHelp">
+                <span class="unit">층</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="toFloor">도착지 층수</label>
+              <div class="input-wrap input-wrap-sm">
+                <input id="toFloor" type="text" inputmode="numeric" value="12" autocomplete="off">
+                <span class="unit">층</span>
+              </div>
             </div>
           </div>
-          <div class="field">
-            <label class="field-label" for="toFloor">도착지 층수</label>
-            <div class="input-wrap input-wrap-sm">
-              <input id="toFloor" type="text" inputmode="numeric" value="12" autocomplete="off">
-              <span class="unit">층</span>
-            </div>
-          </div>
+          <label class="check-row">
+            <input type="checkbox" id="fromElevChk" aria-label="출발지는 엘리베이터로 옮겨 사다리차를 쓰지 않음">
+            <span class="check-body"><b>출발지는 엘리베이터 사용</b><small>사다리차 없이 옮깁니다</small></span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="toElevChk" aria-label="도착지는 엘리베이터로 옮겨 사다리차를 쓰지 않음">
+            <span class="check-body"><b>도착지는 엘리베이터 사용</b><small>사다리차 없이 옮깁니다</small></span>
+          </label>
         </div>
-        <label class="check-row">
-          <input type="checkbox" id="fromElevChk" aria-label="출발지는 엘리베이터로 옮겨 사다리차를 쓰지 않음">
-          <span class="check-body"><b>출발지는 엘리베이터 사용</b><small>사다리차 없이 옮깁니다</small></span>
-        </label>
-        <label class="check-row">
-          <input type="checkbox" id="toElevChk" aria-label="도착지는 엘리베이터로 옮겨 사다리차를 쓰지 않음">
-          <span class="check-body"><b>도착지는 엘리베이터 사용</b><small>사다리차 없이 옮깁니다</small></span>
-        </label>
         <p class="field-help" id="ladderHelp">5톤 기준 편도 2~5층 15만원, 10~11층 18만원, 20층 28만원입니다. 아파트 엘리베이터 사용료는 5만~20만원 별도입니다.</p>
       </details>
 
       <details class="mini-box" id="cleanBox" open>
         <summary>
           <span>입주청소</span>
-          <span class="badge-soft" id="cleanBadge">31만원</span>
+          <span class="badge-soft" id="cleanBadge">미포함</span>
         </summary>
         <label class="check-row">
-          <input type="checkbox" id="cleanChk" aria-label="입주청소 비용 포함" checked>
-          <span class="check-body"><b>입주청소 포함</b><small>이사 전 빈집 기준</small></span>
+          <input type="checkbox" id="cleanChk" aria-label="입주청소 비용 포함">
+          <span class="check-body"><b>입주청소 포함</b><small>이사 전 빈집 기준 · 필요할 때만</small></span>
         </label>
         <div class="field">
           <label class="field-label" for="cleanUnit">평당 단가 <small>공급평수 기준</small></label>
@@ -365,21 +385,21 @@
       <details class="mini-box" id="brokerBox" open>
         <summary>
           <span>중개보수(복비)</span>
-          <span class="badge-soft" id="brokerBadge">90만원</span>
+          <span class="badge-soft" id="brokerBadge">미포함</span>
         </summary>
         <div class="field">
           <span class="field-label" id="dealLabel">거래 종류</span>
           <div class="segmented segmented-4" role="group" aria-labelledby="dealLabel" data-segment="dealType">
-            <button type="button" data-value="none" aria-pressed="false">없음</button>
+            <button type="button" data-value="none" class="is-active" aria-pressed="true">없음</button>
             <button type="button" data-value="sale" aria-pressed="false">매매</button>
-            <button type="button" data-value="jeonse" class="is-active" aria-pressed="true">전세</button>
+            <button type="button" data-value="jeonse" aria-pressed="false">전세</button>
             <button type="button" data-value="wolse" aria-pressed="false">월세</button>
           </div>
         </div>
         <div class="field">
-          <label class="field-label" for="dealAmount" id="dealAmountLabel">전세 보증금</label>
+          <label class="field-label" for="dealAmount" id="dealAmountLabel">거래금액</label>
           <div class="input-wrap input-wrap-sm">
-            <input id="dealAmount" type="text" inputmode="numeric" data-money="1" value="300,000,000" autocomplete="off">
+            <input id="dealAmount" type="text" inputmode="numeric" data-money="1" value="0" placeholder="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="거래금액 빠른 선택">
@@ -401,13 +421,13 @@
           <input type="checkbox" id="brokerVatChk" aria-label="중개보수에 부가세 10퍼센트 포함">
           <span class="check-body"><b>부가세 10% 포함</b><small>중개사무소가 일반과세자이면 붙습니다</small></span>
         </label>
-        <p class="field-help" id="brokerHelp">전세 3억원 → 거래금액 3억원 × 0.3% = 900,000원</p>
+        <p class="field-help" id="brokerHelp">거래 종류를 고르고 거래금액을 넣으면 상한요율과 한도액으로 계산합니다. 예: 전세 3억원 → 900,000원.</p>
       </details>
 
       <details class="mini-box" id="miscBox">
         <summary>
           <span>기타 · 예비비</span>
-          <span class="badge-soft" id="miscBadge">예비비 10%</span>
+          <span class="badge-soft" id="miscBadge">예비비 없음</span>
         </summary>
         <div class="field">
           <label class="field-label" for="extraCost">기타 비용 <small>엘리베이터 사용료 · 폐기물 · 주차</small></label>
@@ -426,7 +446,7 @@
         <div class="field">
           <label class="field-label" for="reserve">예비비 <small>이사 관련 비용 대비</small></label>
           <div class="input-wrap input-wrap-sm">
-            <input id="reserve" type="number" inputmode="decimal" min="0" max="30" step="1" value="10" autocomplete="off" aria-describedby="reserveHelp">
+            <input id="reserve" type="number" inputmode="decimal" min="0" max="30" step="1" value="0" autocomplete="off" aria-describedby="reserveHelp">
             <span class="unit">%</span>
           </div>
           <div class="chips" role="group" aria-label="예비비 빠른 선택">
@@ -435,7 +455,7 @@
             <button type="button" data-reserve="10">10%</button>
             <button type="button" data-reserve="15">15%</button>
           </div>
-          <p class="field-help" id="reserveHelp">당일 추가 인력·자재·특수작업을 대비하는 금액입니다. 복비는 예비비 대상에서 뺍니다.</p>
+          <p class="field-help" id="reserveHelp">처음엔 0%입니다. 당일 추가 인력·자재·특수작업을 대비하려면 5~10%를 넣으세요. 복비는 예비비 대상에서 뺍니다.</p>
         </div>
       </details>
     </section>
@@ -446,10 +466,10 @@
       <div class="result-head">
         <div>
           <p class="result-label" id="resultLabel">예상 이사 총비용</p>
-          <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="totalMain">264</span><span class="won" id="totalUnit">만 200원</span></p>
-          <p class="result-sub" id="resultSub">24평 · 3.5톤 포장이사 · 평일 · 시내</p>
+          <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="totalMain">95만</span><span class="won" id="totalUnit">원</span></p>
+          <p class="result-sub" id="resultSub">24평 · 3.5톤 포장이사 · 평일 비수기 · 시내</p>
         </div>
-        <span class="tier-badge" id="rangeBadge">249~279만</span>
+        <span class="tier-badge" id="rangeBadge">80만~110만</span>
       </div>
 
       <div class="stat-grid">
@@ -459,15 +479,15 @@
         </div>
         <div class="stat-cell">
           <span>사다리차</span>
-          <strong id="statLadder">32만원</strong>
+          <strong id="statLadder">없음</strong>
         </div>
         <div class="stat-cell">
           <span>청소·도배</span>
-          <strong id="statClean">31만원</strong>
+          <strong id="statClean">0원</strong>
         </div>
         <div class="stat-cell">
           <span>중개보수</span>
-          <strong id="statBroker">90만원</strong>
+          <strong id="statBroker">없음</strong>
         </div>
       </div>
       <p class="save-split" id="costSplit"></p>
@@ -572,7 +592,7 @@
       </details>
       <details class="faq">
         <summary>이사 비용은 어떻게 계산하나요?</summary>
-        <p>이삿짐센터 비용은 <strong>톤수별 기준가 × 이사 유형 계수 + 이동 거리 + 날짜 할증</strong>으로 정해집니다. 여기에 사다리차(출발·도착 각각), 입주청소(평수×평당 단가), 도배·가전설치, 중개보수, 예비비를 더해야 실제 나가는 총액이 됩니다. 이 계산기는 그 일곱 가지를 한 화면에서 더합니다.</p>
+        <p>이삿짐센터 비용은 <strong>톤수별 기준가 × 이사 유형 계수 + 이동 거리 + 날짜 할증</strong>으로 정해집니다. 업체에서 받은 견적이 있으면 <strong>‘받은 이사 견적’</strong>에 그 금액을 넣어 톤수 시세 대신 쓸 수 있습니다. 여기에 사다리차(출발·도착 각각), 입주청소(평수×평당 단가), 도배·가전설치, 중개보수, 예비비를 더해야 실제 나가는 총액이 됩니다. 이 계산기는 그 일곱 가지를 한 화면에서 더하고, 넣지 않은 항목은 0원으로 둡니다.</p>
       </details>
       <details class="faq">
         <summary>손 없는 날이나 주말에 이사하면 얼마나 비싼가요?</summary>
@@ -596,7 +616,7 @@
       </details>
       <details class="faq">
         <summary>이사비 예비비는 얼마나 잡아야 하나요?</summary>
-        <p>견적에 없던 추가 인력, 자재, 특수작업(피아노·돌침대·대형 TV 벽걸이)과 당일 추가금을 대비해 <strong>이사 관련 비용의 10%</strong> 정도를 잡아 두는 것이 안전합니다. 이 계산기는 기본 10%를 넣고 0~30%까지 바꿀 수 있습니다.</p>
+        <p>견적에 없던 추가 인력, 자재, 특수작업(피아노·돌침대·대형 TV 벽걸이)과 당일 추가금을 대비해 <strong>이사 관련 비용의 5~10%</strong>를 잡아 두는 것이 안전합니다. 이 계산기는 <strong>0%에서 시작</strong>하고 0~30%까지 바꿀 수 있으니, 필요할 때 직접 넣으세요.</p>
       </details>
       <details class="faq">
         <summary>이사비도 연말정산 공제가 되나요?</summary>
@@ -683,7 +703,7 @@
       <p class="footer-meta">
         <span>기준일 <time id="dataDate" datetime="2026-11-29">2026-11-29</time></span>
         <span aria-hidden="true">·</span>
-        <span>v<span id="appVersion">1.0.0</span></span>
+        <span>v<span id="appVersion">1.0.1</span></span>
         <span aria-hidden="true">·</span>
         <span>개인정보를 저장하지 않습니다</span>
       </p>
@@ -710,8 +730,8 @@
   <div class="noscript">이 계산기는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</div>
 </noscript>
 
-<script src="config.js"></script>
-<script src="calc.js"></script>
-<script src="app.js"></script>
+<script src="config.js?v=1.0.1"></script>
+<script src="calc.js?v=1.0.1"></script>
+<script src="app.js?v=1.0.1"></script>
 </body>
 </html>
