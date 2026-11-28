@@ -1,0 +1,57 @@
+{
+  "id": "/youth-savings/",
+  "name": "청년도약계좌·주택드림 계산기",
+  "short_name": "청년도약 계산",
+  "description": "2026년 기준 청년도약계좌의 정부기여금·비과세를 반영한 만기 수령액과 3년 중도해지 손익, 청년 주택드림 청약통장의 금리·비과세·소득공제를 비교합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "background_color": "#eef2f8",
+  "theme_color": "#0e1726",
+  "categories": ["finance", "utilities"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "도약 만기 계산",
+      "short_name": "도약 만기",
+      "url": "./index.html#leap",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "3년 중도해지 비교",
+      "short_name": "중도해지",
+      "url": "./index.html#mid",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "주택드림 청약통장 비교",
+      "short_name": "주택드림",
+      "url": "./index.html#house",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}
