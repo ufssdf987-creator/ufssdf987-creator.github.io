@@ -473,6 +473,84 @@
       '네, 내가 직접 구매한 것도 365,000원마다 1세트로 인정됩니다. 다만 산 제품에 대한 홍보 콘텐츠를 만들어 제출하고 회사의 승인을 받아야 하며, 같은 제품을 5개 넘게 사거나 한 번에 100만 원 이상 구매하면 사용 목적(본인 사용·선물 등)을 소명해야 합니다.']
   ];
 
+  /* ── 실적 인증: 적립/입금 전환 · 캐처 확대(라이트박스) ──────── */
+  function initProof() {
+    var tabs = $$('.proof__tab');
+    var sets = { earn: $('#proofEarn'), deposit: $('#proofDeposit') };
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        var name = t.getAttribute('data-set');
+        tabs.forEach(function (o) {
+          var on = o === t;
+          o.classList.toggle('is-active', on);
+          o.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        Object.keys(sets).forEach(function (k) {
+          if (sets[k]) sets[k].hidden = k !== name;
+        });
+        track('proof_switch', { set: name });
+      });
+    });
+
+    var lb = $('#lightbox');
+    if (!lb) return;
+    var img = $('#lightboxImg');
+    var cap = $('#lightboxCap');
+    var pos = $('#lightboxPos');
+    var list = [];
+    var idx = 0;
+    var lastFocus = null;
+
+    function visibleShots() {
+      return $$('.shot__btn').filter(function (b) { return !b.closest('[hidden]'); });
+    }
+
+    function show(i) {
+      if (!list.length) return;
+      idx = (i + list.length) % list.length;
+      var b = list[idx];
+      img.src = b.getAttribute('data-shot');
+      var inner = b.querySelector('img');
+      img.alt = inner ? inner.alt : '';
+      cap.textContent = b.getAttribute('data-cap') || '';
+      pos.textContent = (idx + 1) + ' / ' + list.length;
+      $('#lightboxStage').scrollTop = 0;
+    }
+
+    function open(btn) {
+      list = visibleShots();
+      var i = list.indexOf(btn);
+      show(i < 0 ? 0 : i);
+      lastFocus = document.activeElement;
+      lb.hidden = false;
+      document.body.classList.add('lb-open');
+      $('#lightboxClose').focus();
+      track('proof_zoom', { shot: btn.getAttribute('data-shot') });
+    }
+
+    function close() {
+      lb.hidden = true;
+      document.body.classList.remove('lb-open');
+      img.removeAttribute('src');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.shot__btn') : null;
+      if (btn) { e.preventDefault(); open(btn); return; }
+      if (e.target === lb) { close(); return; }
+      if (e.target.closest && e.target.closest('#lightboxClose, #lightboxClose2')) close();
+    });
+    $('#lightboxPrev').addEventListener('click', function () { show(idx - 1); });
+    $('#lightboxNext').addEventListener('click', function () { show(idx + 1); });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
+    });
+  }
+
   function renderFaq() {
     $('#faqList').innerHTML = FAQ.map(function (q, i) {
       return '<details class="faq__item"' + (i === 0 ? ' open' : '') + '>' +
@@ -483,10 +561,10 @@
   }
 
   /* ── 탭 ─────────────────────────────────────────────────────────── */
-  var TAB_IDS = ['routine', 'system', 'start'];
+  var TAB_IDS = ['system', 'start', 'routine'];
 
   function setTab(name, updateHash) {
-    if (TAB_IDS.indexOf(name) < 0) name = 'routine';
+    if (TAB_IDS.indexOf(name) < 0) name = 'system';
     TAB_IDS.forEach(function (t) {
       var tab = $('#tab-' + t);
       var panel = $('#panel-' + t);
@@ -737,6 +815,17 @@
       updateCheckCount();
     });
 
+    /* 본문 안에서 다른 탭으로 보내는 링크 (예: 피부 루틴 → 파이업 구조) */
+    $$('[data-tab-link]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        setTab(a.getAttribute('data-tab-link'), true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    initProof();
+
     $$('.tab').forEach(function (tab) {
       tab.addEventListener('click', function () {
         var from = document.querySelector('.tab.is-active');
@@ -773,11 +862,11 @@
     initEvents();
     initStickyCta();
     var hash = (location.hash || '').replace('#', '');
-    setTab(TAB_IDS.indexOf(hash) >= 0 ? hash : 'routine', false);
+    setTab(TAB_IDS.indexOf(hash) >= 0 ? hash : 'system', false);
     var v = $('#appVersion');
     if (v && CFG.version) v.textContent = CFG.version;
     var d = $('#dataDate');
-    if (d) d.textContent = '2026-11-27';
+    if (d) d.textContent = '2026-11-30';
   }
 
   if (document.readyState === 'loading') {
