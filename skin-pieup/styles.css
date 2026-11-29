@@ -1769,7 +1769,9 @@ html[data-theme="dark"] .cta { background: linear-gradient(135deg, #2a1a22, #5a2
   aspect-ratio: 4 / 5;
   overflow: hidden;
 }
-.shot--wide .shot__btn { aspect-ratio: 16 / 10; }
+/* 가로 캡처는 카드가 늘어나 흰 여백이 생기지 않게 내용 높이에 맞춘다 */
+.shot--wide { align-self: start; }
+.shot--wide .shot__btn { aspect-ratio: 16 / 9; }
 .shot__btn img {
   display: block;
   width: 100%;
