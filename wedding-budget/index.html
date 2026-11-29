@@ -42,7 +42,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=1.0.1">
+<link rel="stylesheet" href="styles.css?v=1.0.2">
 <script>
   /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
   (function () {
@@ -259,96 +259,11 @@
       </div>
     </section>
 
-    <!-- ══════════ 결과 ══════════ -->
-    <section class="card result-card" id="result">
-      <h2 class="sr-only">계산 결과</h2>
-      <div class="result-head">
-        <div>
-          <p class="result-label" id="resultLabel">축의금 차감 후 실질 본인 부담금</p>
-          <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="totalMain">0</span><span class="won" id="totalUnit">원</span></p>
-          <p class="result-sub" id="resultSub">하객 수와 식대를 넣으면 바로 계산됩니다</p>
-        </div>
-        <span class="tier-badge" id="rangeBadge">총 0원</span>
-      </div>
-
-      <div class="stat-grid">
-        <div class="stat-cell">
-          <span>예식장</span>
-          <strong id="statVenue">—</strong>
-        </div>
-        <div class="stat-cell">
-          <span>스드메·스냅</span>
-          <strong id="statSdm">—</strong>
-        </div>
-        <div class="stat-cell">
-          <span>예물·예단</span>
-          <strong id="statGifts">—</strong>
-        </div>
-        <div class="stat-cell">
-          <span>혼수</span>
-          <strong id="statHome">—</strong>
-        </div>
-      </div>
-      <p class="save-split" id="costSplit"></p>
-
-      <div class="save-box" id="afterBox">
-        <p class="after-title" id="afterLabel">양가 부모님 지원을 넣으면</p>
-        <p class="save-amount" id="afterAmount">본인 부담 0원</p>
-        <p class="field-help" id="afterNote">부모님이 주시는 금액을 넣으면 지원 후 부담과 혼인 증여공제 절세액이 함께 계산됩니다.</p>
-      </div>
-
-      <div class="save-box benefit-box" id="benefitBox" hidden>
-        <p class="after-title" id="benefitLabel">세금 혜택까지 챙기면</p>
-        <p class="save-amount" id="benefitAmount">본인 부담 0원</p>
-        <p class="field-help" id="benefitNote"></p>
-      </div>
-
-      <div class="split-box">
-        <p class="after-title">신랑 · 신부 분담</p>
-        <div class="split-bar" aria-hidden="true"><i id="splitBarFill" style="width:50%"></i></div>
-        <p class="split-line"><span>신랑 <b id="splitGroom">0원</b></span><span>신부 <b id="splitBride">0원</b></span></p>
-        <p class="field-help" id="splitNote">축의금을 뺀 부담금을 50%씩 나눈 금액입니다. 아래에서 비율을 바꿀 수 있습니다.</p>
-      </div>
-
-      <div class="cap-box">
-        <p class="after-title">총비용 계산 과정</p>
-        <div class="cap-rows" id="calcRows"></div>
-        <p class="field-help" id="calcNote">결혼 비용은 2026년 공개 통계·시세의 가운데 값입니다. 실제 계약 금액은 업체·지역·날짜에 따라 달라집니다.</p>
-      </div>
-
-      <p class="insight" id="insight"></p>
-
-      <div class="result-actions">
-        <button type="button" class="btn btn-primary" id="shareBtn">
-          <span aria-hidden="true">📋</span> 결과 복사하기
-        </button>
-      </div>
-
-      <details class="breakdown-box" open id="costBox">
-        <summary>
-          <span>항목별 총비용</span>
-          <span class="summary-hint">비중까지</span>
-        </summary>
-        <div class="table-wrap">
-          <table class="data-table data-table--num" id="costTable">
-            <caption class="sr-only">예식장, 스드메, 예물·예단, 신혼여행, 혼수, 기타, 예비비 항목별 금액과 비중</caption>
-            <thead>
-              <tr><th scope="col">항목</th><th scope="col">금액</th><th scope="col">비중</th></tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p class="field-help">비중은 예식·준비 총액(신혼집 제외) 대비입니다. 신혼집 보증금은 아래 계산 과정에 따로 표시합니다.</p>
-      </details>
-    </section>
-
-    <div class="ad-slot" data-ad-slot="mid" aria-hidden="true" hidden></div>
-
     <!-- ══════════ 세부 항목 ══════════ -->
     <section class="card" id="detailCard">
       <div class="card-head">
         <h2>항목별로 고치기</h2>
-        <p class="card-sub">견적서가 있으면 그 금액을 넣으세요. 넣는 즉시 위 결과가 바뀝니다.</p>
+        <p class="card-sub">견적서가 있으면 그 금액을 넣으세요. 넣는 즉시 아래 결과가 바뀝니다.</p>
       </div>
 
       <details class="mini-box" id="venueBox" open>
@@ -739,7 +654,90 @@
       </details>
     </section>
 
-    <div class="ad-slot" data-ad-slot="mid2" aria-hidden="true" hidden></div>
+    <!-- ══════════ 결과 ══════════ -->
+    <section class="card result-card" id="result">
+      <h2 class="sr-only">계산 결과</h2>
+      <div class="result-head">
+        <div>
+          <p class="result-label" id="resultLabel">축의금 차감 후 실질 본인 부담금</p>
+          <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="totalMain">0</span><span class="won" id="totalUnit">원</span></p>
+          <p class="result-sub" id="resultSub">하객 수와 식대를 넣으면 바로 계산됩니다</p>
+        </div>
+        <span class="tier-badge" id="rangeBadge">총 0원</span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-cell">
+          <span>예식장</span>
+          <strong id="statVenue">—</strong>
+        </div>
+        <div class="stat-cell">
+          <span>스드메·스냅</span>
+          <strong id="statSdm">—</strong>
+        </div>
+        <div class="stat-cell">
+          <span>예물·예단</span>
+          <strong id="statGifts">—</strong>
+        </div>
+        <div class="stat-cell">
+          <span>혼수</span>
+          <strong id="statHome">—</strong>
+        </div>
+      </div>
+      <p class="save-split" id="costSplit"></p>
+
+      <div class="save-box" id="afterBox">
+        <p class="after-title" id="afterLabel">양가 부모님 지원을 넣으면</p>
+        <p class="save-amount" id="afterAmount">본인 부담 0원</p>
+        <p class="field-help" id="afterNote">부모님이 주시는 금액을 넣으면 지원 후 부담과 혼인 증여공제 절세액이 함께 계산됩니다.</p>
+      </div>
+
+      <div class="save-box benefit-box" id="benefitBox" hidden>
+        <p class="after-title" id="benefitLabel">세금 혜택까지 챙기면</p>
+        <p class="save-amount" id="benefitAmount">본인 부담 0원</p>
+        <p class="field-help" id="benefitNote"></p>
+      </div>
+
+      <div class="split-box">
+        <p class="after-title">신랑 · 신부 분담</p>
+        <div class="split-bar" aria-hidden="true"><i id="splitBarFill" style="width:50%"></i></div>
+        <p class="split-line"><span>신랑 <b id="splitGroom">0원</b></span><span>신부 <b id="splitBride">0원</b></span></p>
+        <p class="field-help" id="splitNote">축의금을 뺀 부담금을 50%씩 나눈 금액입니다. 위 '신랑 · 신부 분담 비율'에서 비율을 바꿀 수 있습니다.</p>
+      </div>
+
+      <div class="cap-box">
+        <p class="after-title">총비용 계산 과정</p>
+        <div class="cap-rows" id="calcRows"></div>
+        <p class="field-help" id="calcNote">결혼 비용은 2026년 공개 통계·시세의 가운데 값입니다. 실제 계약 금액은 업체·지역·날짜에 따라 달라집니다.</p>
+      </div>
+
+      <p class="insight" id="insight"></p>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="shareBtn">
+          <span aria-hidden="true">📋</span> 결과 복사하기
+        </button>
+      </div>
+
+      <details class="breakdown-box" open id="costBox">
+        <summary>
+          <span>항목별 총비용</span>
+          <span class="summary-hint">비중까지</span>
+        </summary>
+        <div class="table-wrap">
+          <table class="data-table data-table--num" id="costTable">
+            <caption class="sr-only">예식장, 스드메, 예물·예단, 신혼여행, 혼수, 기타, 예비비 항목별 금액과 비중</caption>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">금액</th><th scope="col">비중</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="field-help">비중은 예식·준비 총액(신혼집 제외) 대비입니다. 신혼집 보증금은 아래 계산 과정에 따로 표시합니다.</p>
+      </details>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="mid" aria-hidden="true" hidden></div>
 
     <section class="card" id="benefitCard">
       <div class="card-head">
@@ -825,6 +823,8 @@
         </ul>
       </details>
     </section>
+
+    <div class="ad-slot" data-ad-slot="mid2" aria-hidden="true" hidden></div>
 
     <section class="card" id="checkCard">
       <div class="card-head">
@@ -976,7 +976,7 @@
       <p class="footer-meta">
         <span>기준일 <time id="dataDate" datetime="2026-11-29">2026-11-29</time></span>
         <span aria-hidden="true">·</span>
-        <span>v<span id="appVersion">1.0.1</span></span>
+        <span>v<span id="appVersion">1.0.2</span></span>
         <span aria-hidden="true">·</span>
         <span>개인정보를 저장하지 않습니다</span>
       </p>
@@ -1002,8 +1002,8 @@
   <div class="noscript">이 계산기는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</div>
 </noscript>
 
-<script src="config.js?v=1.0.1"></script>
-<script src="calc.js?v=1.0.1"></script>
-<script src="app.js?v=1.0.1"></script>
+<script src="config.js?v=1.0.2"></script>
+<script src="calc.js?v=1.0.2"></script>
+<script src="app.js?v=1.0.2"></script>
 </body>
 </html>
