@@ -1772,6 +1772,14 @@ html[data-theme="dark"] .cta { background: linear-gradient(135deg, #2a1a22, #5a2
 /* 가로 캡처는 카드가 늘어나 흰 여백이 생기지 않게 내용 높이에 맞춘다 */
 .shot--wide { align-self: start; }
 .shot--wide .shot__btn { aspect-ratio: 16 / 9; }
+/* 숫자가 잘리면 안 되는 캡처(짧은 잔액 줄·세로로 긴 내역)는 비율 그대로 보여 준다 */
+.shot--full .shot__btn { aspect-ratio: auto; }
+.shot--full .shot__btn img { height: auto; object-fit: contain; }
+/* 금액 줄이 화면 아래쪽에 있는 긴 캡처는 아래를 기준으로 보여 준다 */
+.shot--foot .shot__btn img { object-position: bottom center; }
+.shot--foot .shot__btn::after { top: 6px; bottom: auto; }
+/* 짧은 카드에서는 ‘확대’ 배지가 금액을 가리지 않도록 왼쪽 아래로 */
+.shot--full .shot__btn::after { right: auto; left: 6px; }
 .shot__btn img {
   display: block;
   width: 100%;
