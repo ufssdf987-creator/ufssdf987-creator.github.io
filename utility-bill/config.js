@@ -36,7 +36,6 @@ window.APP_CONFIG = {
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     kepco: 'https://cyber.kepco.co.kr/',
     kepcoon: 'https://online.kepco.co.kr/',
     seoulgas: 'https://www.seoulgas.co.kr/',

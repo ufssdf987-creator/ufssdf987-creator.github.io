@@ -36,7 +36,6 @@ window.APP_CONFIG = {
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     hometax: 'https://www.hometax.go.kr/',
     nts: 'https://www.nts.go.kr/',
     myhome: 'https://www.myhome.go.kr/',

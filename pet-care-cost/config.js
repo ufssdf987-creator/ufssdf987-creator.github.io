@@ -32,7 +32,6 @@ window.APP_CONFIG = {
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     animal: 'https://www.animal.go.kr/',
     qia: 'https://www.qia.go.kr/',
     easylaw: 'https://www.easylaw.go.kr/'

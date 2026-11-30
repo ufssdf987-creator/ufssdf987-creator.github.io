@@ -32,7 +32,6 @@ window.APP_CONFIG = {
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     gov24: 'https://www.gov.kr/',
     easylaw: 'https://www.easylaw.go.kr/',
     iros: 'https://www.iros.go.kr/'

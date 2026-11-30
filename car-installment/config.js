@@ -32,7 +32,6 @@ window.APP_CONFIG = {
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     wetax: 'https://www.wetax.go.kr/',
     efine: 'https://www.efine.go.kr/',
     easylaw: 'https://www.easylaw.go.kr/'

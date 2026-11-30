@@ -36,7 +36,6 @@ window.APP_CONFIG = {
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     kpass: 'https://korea-pass.kr/',
     kotsa: 'https://www.kotsa.or.kr/',
     seoul: 'https://news.seoul.go.kr/traffic/public/climatecard-faq/faq-climatepass',

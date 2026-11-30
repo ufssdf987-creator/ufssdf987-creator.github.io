@@ -34,7 +34,6 @@ window.APP_CONFIG = {
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     customs: 'https://www.customs.go.kr/',
     dutyCalc: 'https://customs.go.kr/kcs/ad/tax/ItemTaxCalculation.do',
     koreaexim: 'https://www.koreaexim.go.kr/'

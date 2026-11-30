@@ -36,7 +36,6 @@ window.APP_CONFIG = {
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     applyhome: 'https://www.applyhome.co.kr/ap/apg/selectAddpntCalculatorView.do',
     nhuf: 'https://nhuf.molit.go.kr/'
   },

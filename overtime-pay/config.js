@@ -32,7 +32,6 @@ window.APP_CONFIG = {
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     moel: 'https://www.moel.go.kr/',
     minWage: 'https://labor.moel.go.kr/minwonSysInfo/minwagesys.do'
   },

@@ -32,7 +32,6 @@ window.APP_CONFIG = {
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     fsc: 'https://better.fsc.go.kr/',
     kfb: 'https://portal.kfb.or.kr/compare/stress_loan.php'
   },

@@ -32,7 +32,6 @@ window.APP_CONFIG = {
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     ev: 'https://ev.or.kr/',
     evSubsidy: 'https://ev.or.kr/nportal/buySupport/statusSubsidy.do',
     evCharge: 'https://ev.or.kr/nportal/charge/chargeFee.do',

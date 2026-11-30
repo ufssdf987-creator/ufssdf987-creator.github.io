@@ -36,7 +36,6 @@ window.APP_CONFIG = {
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     molit: 'https://www.molit.go.kr/',
     mois: 'https://www.mois.go.kr/',
     nts: 'https://www.nts.go.kr/',

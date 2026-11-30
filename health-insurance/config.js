@@ -36,7 +36,6 @@ window.APP_CONFIG = {
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     nhis: 'https://www.nhis.or.kr/',
     law: 'https://www.law.go.kr/',
     mohw: 'https://www.mohw.go.kr/'
