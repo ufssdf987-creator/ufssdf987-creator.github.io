@@ -619,7 +619,7 @@ body.night .proj-links a{background:#1c2a45;color:#8db2ff}
 .dday-strip::-webkit-scrollbar{display:none}
 .dday{
   flex:0 0 auto;display:flex;align-items:center;gap:8px;
-  padding:8px 11px 8px 9px;border-radius:12px;
+  padding:8px 13px 8px 9px;border-radius:12px;
   background:var(--bg-warm);border:1.5px solid var(--card-line);
 }
 .dday-num{
