@@ -754,7 +754,7 @@
           '<div class="sheet-ava" style="--acc-soft:' + acc + '22">' + avatarSVG(s) + '</div>' +
           '<div class="sheet-id">' +
             '<h3 id="sheetName">' + s.name + '</h3>' +
-            '<div class="role">' + s.role + '</div>' +
+            '<div class="sheet-role">' + s.role + '</div>' +
             '<div class="sheet-pills">' +
               '<span class="pill dept">' + d.emoji + ' ' + d.name + '</span>' +
               '<span class="pill ' + (st.state === 'working' ? 'work' : '') + '">' +
