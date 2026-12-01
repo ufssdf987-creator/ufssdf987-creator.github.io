@@ -481,6 +481,12 @@ body.night .tl-item.is-now .tl-title{color:#5adcb6}
 .auto-cell b{display:block;font-size:14px;font-weight:900;letter-spacing:-.4px;line-height:1.25;margin-top:1px;font-variant-numeric:tabular-nums}
 .auto-cell em{display:block;font-size:9px;font-style:normal;color:var(--ink-soft);letter-spacing:-.2px;margin-top:1px}
 .auto-empty{grid-column:1/-1;font-size:10.5px;color:var(--ink-faint);padding:10px 2px;line-height:1.5}
+.auto-note{
+  grid-column:1/-1;margin-top:3px;font-size:10px;font-weight:600;color:var(--ink-faint);
+  line-height:1.45;padding:6px 8px;border-radius:8px;background:var(--bg-warm);letter-spacing:-.2px;
+}
+.auto-note.on{color:#0f7a5c;background:#e6f8f1}
+body.night .auto-note.on{color:#5adcb6;background:#12332b}
 .auto-fail{grid-column:1/-1;margin-top:2px;display:flex;flex-direction:column;gap:3px}
 .auto-fail li{font-size:10px;color:#c0392b;background:#fdecea;border-radius:6px;padding:4px 7px}
 body.night .auto-fail li{background:#3a1c1a;color:#ff9b8a}

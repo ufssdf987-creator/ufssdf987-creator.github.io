@@ -770,18 +770,24 @@
     function renderAuto(data) {
       if (!data || !data.checked_at_kst) {
         autoTag.textContent = '대기';
-        autoGrid.innerHTML = '<div class="auto-empty">아직 점검 기록이 없어요. 첫 자동 점검(매일 04:00·10:00·16:00·22:00)이 끝나면 여기에 결과가 채워집니다.</div>';
+        autoGrid.innerHTML = '<div class="auto-empty">아직 점검 기록이 없어요. 첫 점검이 끝나면 여기에 결과가 채워집니다.</div>';
         return;
       }
       var ok = data.ok || 0, total = data.pages_total || 0;
       var allOk = total > 0 && ok === total;
-      autoTag.textContent = allOk ? '정상 가동' : (ok + '/' + total + ' 정상');
-      autoTag.className = 'panel-tag ' + (allOk ? 'ok' : 'warn');
+      var auto = data.source === 'github-actions';
+      if (auto) {
+        autoTag.textContent = allOk ? '정상 가동' : (ok + '/' + total + ' 정상');
+        autoTag.className = 'panel-tag ' + (allOk ? 'ok' : 'warn');
+      } else {
+        autoTag.textContent = '수동 점검';
+        autoTag.className = 'panel-tag';
+      }
       var rows = [
         { k: '최근 점검', v: data.checked_at_kst, s: relTime(data.checked_at) },
         { k: '정상 페이지', v: ok + ' / ' + total, s: data.apps_total ? '웹앱 ' + data.apps_total + '개 포함' : '' },
         { k: '평균 응답', v: (data.avg_ms || 0) + 'ms', s: '가장 느린 곳 ' + (data.slowest_ms || 0) + 'ms' },
-        { k: '하늘 한도', v: '무관', s: 'GitHub 서버에서 실행' }
+        { k: 'sitemap', v: (data.sitemap && data.sitemap.status === 200) ? '정상' : '확인', s: data.sitemap ? data.sitemap.urls + '개 URL' : '' }
       ];
       autoGrid.innerHTML = rows.map(function (r) {
         return '<div class="auto-cell"><span>' + r.k + '</span><b>' + r.v + '</b><em>' + r.s + '</em></div>';
@@ -790,7 +796,10 @@
           ? '<ul class="auto-fail">' + data.failed.slice(0, 5).map(function (f) {
               return '<li><code>' + f.path + '</code> ' + (f.status || '응답 없음') + '</li>';
             }).join('') + '</ul>'
-          : '');
+          : '') +
+        (auto
+          ? '<div class="auto-note on">⏱ GitHub 서버에서 자동 실행 중 — 하늘 사용 한도와 무관해요.</div>'
+          : '<div class="auto-note">예약 자동화는 아직 연결 전이에요. 위 값은 마지막 수동 점검 결과입니다.</div>');
     }
 
     fetch('./status.json?_=' + Date.now(), { cache: 'no-store' })

@@ -1,7 +1,7 @@
 {
- "checked_at": "2026-12-01T07:32:17Z",
- "checked_at_kst": "2026-12-01 16:32",
- "source": "github-actions",
+ "checked_at": "2026-12-01T07:34:41Z",
+ "checked_at_kst": "2026-12-01 16:34",
+ "source": "manual",
  "run_id": "",
  "run_number": "",
  "ref": "main",
@@ -10,260 +10,260 @@
  "apps_total": 47,
  "ok": 48,
  "failed": [],
- "avg_ms": 183,
- "slowest_ms": 481,
- "slowest_path": "/moving-budget/",
+ "avg_ms": 123,
+ "slowest_ms": 150,
+ "slowest_path": "/baby-due-date/",
  "sitemap": {
   "status": 200,
-  "ms": 134,
+  "ms": 108,
   "urls": 49,
   "missing_apps": []
  },
  "ads_txt": {
   "status": 200,
-  "ms": 138
+  "ms": 113
  },
- "duration_s": 1.9,
+ "duration_s": 1.3,
  "pages": [
   {
    "path": "/",
    "status": 200,
-   "ms": 292
+   "ms": 142
   },
   {
    "path": "/baby-due-date/",
    "status": 200,
-   "ms": 440
+   "ms": 150
   },
   {
    "path": "/brokerage-fee/",
    "status": 200,
-   "ms": 184
+   "ms": 145
   },
   {
    "path": "/calorie-bmr/",
    "status": 200,
-   "ms": 339
+   "ms": 135
   },
   {
    "path": "/car-installment/",
    "status": 200,
-   "ms": 174
+   "ms": 124
   },
   {
    "path": "/car-tax/",
    "status": 200,
-   "ms": 167
+   "ms": 131
   },
   {
    "path": "/card-tax/",
    "status": 200,
-   "ms": 132
+   "ms": 118
   },
   {
    "path": "/childcare-edu/",
    "status": 200,
-   "ms": 218
+   "ms": 114
   },
   {
    "path": "/compound-etf/",
    "status": 200,
-   "ms": 129
+   "ms": 127
   },
   {
    "path": "/dividend-tax/",
    "status": 200,
-   "ms": 123
+   "ms": 148
   },
   {
    "path": "/donation-tax/",
    "status": 200,
-   "ms": 161
+   "ms": 125
   },
   {
    "path": "/dsr-mortgage/",
    "status": 200,
-   "ms": 132
+   "ms": 136
   },
   {
    "path": "/electric-car/",
    "status": 200,
-   "ms": 135
+   "ms": 118
   },
   {
    "path": "/health-insurance/",
    "status": 200,
-   "ms": 204
+   "ms": 116
   },
   {
    "path": "/holding-tax/",
    "status": 200,
-   "ms": 200
+   "ms": 113
   },
   {
    "path": "/housing-loan/",
    "status": 200,
-   "ms": 129
+   "ms": 127
   },
   {
    "path": "/inheritance-tax/",
    "status": 200,
-   "ms": 181
+   "ms": 123
   },
   {
    "path": "/jeonse-safety/",
    "status": 200,
-   "ms": 131
+   "ms": 112
   },
   {
    "path": "/jeonse-vs-wolse/",
    "status": 200,
-   "ms": 190
+   "ms": 111
   },
   {
    "path": "/kpass-transit/",
    "status": 200,
-   "ms": 160
+   "ms": 124
   },
   {
    "path": "/living-cost/",
    "status": 200,
-   "ms": 134
+   "ms": 119
   },
   {
    "path": "/loan-switch/",
    "status": 200,
-   "ms": 208
+   "ms": 115
   },
   {
    "path": "/medical-refund/",
    "status": 200,
-   "ms": 160
+   "ms": 114
   },
   {
    "path": "/medical-tax/",
    "status": 200,
-   "ms": 156
+   "ms": 113
   },
   {
    "path": "/monthly-rent-tax/",
    "status": 200,
-   "ms": 150
+   "ms": 119
   },
   {
    "path": "/moving-budget/",
    "status": 200,
-   "ms": 481
+   "ms": 118
   },
   {
    "path": "/national-pension/",
    "status": 200,
-   "ms": 121
+   "ms": 119
   },
   {
    "path": "/njob-tax/",
    "status": 200,
-   "ms": 119
+   "ms": 115
   },
   {
    "path": "/overtime-pay/",
    "status": 200,
-   "ms": 183
+   "ms": 147
   },
   {
    "path": "/parenting-benefit/",
    "status": 200,
-   "ms": 190
+   "ms": 116
   },
   {
    "path": "/pension-tax/",
    "status": 200,
-   "ms": 190
+   "ms": 124
   },
   {
    "path": "/pet-care-cost/",
    "status": 200,
-   "ms": 117
+   "ms": 119
   },
   {
    "path": "/property-tax/",
    "status": 200,
-   "ms": 120
+   "ms": 111
   },
   {
    "path": "/rent-loan/",
    "status": 200,
-   "ms": 343
+   "ms": 132
   },
   {
    "path": "/retire-simulation/",
    "status": 200,
-   "ms": 123
+   "ms": 118
   },
   {
    "path": "/salary-net/",
    "status": 200,
-   "ms": 127
+   "ms": 115
   },
   {
    "path": "/savings-tax/",
    "status": 200,
-   "ms": 128
+   "ms": 149
   },
   {
    "path": "/seller-margin/",
    "status": 200,
-   "ms": 168
+   "ms": 111
   },
   {
    "path": "/severance-pay/",
    "status": 200,
-   "ms": 305
+   "ms": 117
   },
   {
    "path": "/skin-pieup/",
    "status": 200,
-   "ms": 169
+   "ms": 114
   },
   {
    "path": "/stock-tax/",
    "status": 200,
-   "ms": 129
+   "ms": 120
   },
   {
    "path": "/travel-budget/",
    "status": 200,
-   "ms": 165
+   "ms": 122
   },
   {
    "path": "/utility-bill/",
    "status": 200,
-   "ms": 211
+   "ms": 124
   },
   {
    "path": "/vat-biz/",
    "status": 200,
-   "ms": 121
+   "ms": 120
   },
   {
    "path": "/wedding-budget/",
    "status": 200,
-   "ms": 158
+   "ms": 123
   },
   {
    "path": "/winter-power/",
    "status": 200,
-   "ms": 151
+   "ms": 127
   },
   {
    "path": "/year-end-tax/",
    "status": 200,
-   "ms": 156
+   "ms": 119
   },
   {
    "path": "/youth-savings/",
    "status": 200,
-   "ms": 185
+   "ms": 119
   }
  ]
 }
