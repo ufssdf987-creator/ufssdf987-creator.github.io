@@ -1,0 +1,269 @@
+{
+ "checked_at": "2026-12-01T07:32:17Z",
+ "checked_at_kst": "2026-12-01 16:32",
+ "source": "github-actions",
+ "run_id": "",
+ "run_number": "",
+ "ref": "main",
+ "base_url": "https://ufssdf987-creator.github.io",
+ "pages_total": 48,
+ "apps_total": 47,
+ "ok": 48,
+ "failed": [],
+ "avg_ms": 183,
+ "slowest_ms": 481,
+ "slowest_path": "/moving-budget/",
+ "sitemap": {
+  "status": 200,
+  "ms": 134,
+  "urls": 49,
+  "missing_apps": []
+ },
+ "ads_txt": {
+  "status": 200,
+  "ms": 138
+ },
+ "duration_s": 1.9,
+ "pages": [
+  {
+   "path": "/",
+   "status": 200,
+   "ms": 292
+  },
+  {
+   "path": "/baby-due-date/",
+   "status": 200,
+   "ms": 440
+  },
+  {
+   "path": "/brokerage-fee/",
+   "status": 200,
+   "ms": 184
+  },
+  {
+   "path": "/calorie-bmr/",
+   "status": 200,
+   "ms": 339
+  },
+  {
+   "path": "/car-installment/",
+   "status": 200,
+   "ms": 174
+  },
+  {
+   "path": "/car-tax/",
+   "status": 200,
+   "ms": 167
+  },
+  {
+   "path": "/card-tax/",
+   "status": 200,
+   "ms": 132
+  },
+  {
+   "path": "/childcare-edu/",
+   "status": 200,
+   "ms": 218
+  },
+  {
+   "path": "/compound-etf/",
+   "status": 200,
+   "ms": 129
+  },
+  {
+   "path": "/dividend-tax/",
+   "status": 200,
+   "ms": 123
+  },
+  {
+   "path": "/donation-tax/",
+   "status": 200,
+   "ms": 161
+  },
+  {
+   "path": "/dsr-mortgage/",
+   "status": 200,
+   "ms": 132
+  },
+  {
+   "path": "/electric-car/",
+   "status": 200,
+   "ms": 135
+  },
+  {
+   "path": "/health-insurance/",
+   "status": 200,
+   "ms": 204
+  },
+  {
+   "path": "/holding-tax/",
+   "status": 200,
+   "ms": 200
+  },
+  {
+   "path": "/housing-loan/",
+   "status": 200,
+   "ms": 129
+  },
+  {
+   "path": "/inheritance-tax/",
+   "status": 200,
+   "ms": 181
+  },
+  {
+   "path": "/jeonse-safety/",
+   "status": 200,
+   "ms": 131
+  },
+  {
+   "path": "/jeonse-vs-wolse/",
+   "status": 200,
+   "ms": 190
+  },
+  {
+   "path": "/kpass-transit/",
+   "status": 200,
+   "ms": 160
+  },
+  {
+   "path": "/living-cost/",
+   "status": 200,
+   "ms": 134
+  },
+  {
+   "path": "/loan-switch/",
+   "status": 200,
+   "ms": 208
+  },
+  {
+   "path": "/medical-refund/",
+   "status": 200,
+   "ms": 160
+  },
+  {
+   "path": "/medical-tax/",
+   "status": 200,
+   "ms": 156
+  },
+  {
+   "path": "/monthly-rent-tax/",
+   "status": 200,
+   "ms": 150
+  },
+  {
+   "path": "/moving-budget/",
+   "status": 200,
+   "ms": 481
+  },
+  {
+   "path": "/national-pension/",
+   "status": 200,
+   "ms": 121
+  },
+  {
+   "path": "/njob-tax/",
+   "status": 200,
+   "ms": 119
+  },
+  {
+   "path": "/overtime-pay/",
+   "status": 200,
+   "ms": 183
+  },
+  {
+   "path": "/parenting-benefit/",
+   "status": 200,
+   "ms": 190
+  },
+  {
+   "path": "/pension-tax/",
+   "status": 200,
+   "ms": 190
+  },
+  {
+   "path": "/pet-care-cost/",
+   "status": 200,
+   "ms": 117
+  },
+  {
+   "path": "/property-tax/",
+   "status": 200,
+   "ms": 120
+  },
+  {
+   "path": "/rent-loan/",
+   "status": 200,
+   "ms": 343
+  },
+  {
+   "path": "/retire-simulation/",
+   "status": 200,
+   "ms": 123
+  },
+  {
+   "path": "/salary-net/",
+   "status": 200,
+   "ms": 127
+  },
+  {
+   "path": "/savings-tax/",
+   "status": 200,
+   "ms": 128
+  },
+  {
+   "path": "/seller-margin/",
+   "status": 200,
+   "ms": 168
+  },
+  {
+   "path": "/severance-pay/",
+   "status": 200,
+   "ms": 305
+  },
+  {
+   "path": "/skin-pieup/",
+   "status": 200,
+   "ms": 169
+  },
+  {
+   "path": "/stock-tax/",
+   "status": 200,
+   "ms": 129
+  },
+  {
+   "path": "/travel-budget/",
+   "status": 200,
+   "ms": 165
+  },
+  {
+   "path": "/utility-bill/",
+   "status": 200,
+   "ms": 211
+  },
+  {
+   "path": "/vat-biz/",
+   "status": 200,
+   "ms": 121
+  },
+  {
+   "path": "/wedding-budget/",
+   "status": 200,
+   "ms": 158
+  },
+  {
+   "path": "/winter-power/",
+   "status": 200,
+   "ms": 151
+  },
+  {
+   "path": "/year-end-tax/",
+   "status": 200,
+   "ms": 156
+  },
+  {
+   "path": "/youth-savings/",
+   "status": 200,
+   "ms": 185
+  }
+ ]
+}
