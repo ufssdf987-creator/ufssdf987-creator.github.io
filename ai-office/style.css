@@ -795,18 +795,18 @@ body.night .la-window{border-color:#38506a;background:linear-gradient(180deg,#0f
 }
 body.night .la-window::before{background:#e8f1ff;box-shadow:0 0 8px 2px rgba(200,225,255,.7)}
 .la-desk{
-  position:absolute;left:16px;right:16px;bottom:15px;height:9px;border-radius:3px;
-  background:linear-gradient(180deg,#d79a63,#b8783f);box-shadow:0 3px 0 #8e5a2c;
+  position:absolute;left:18px;right:18px;bottom:11px;height:8px;border-radius:3px;z-index:3;
+  background:linear-gradient(180deg,#d79a63,#b8783f);box-shadow:0 3px 0 #8e5a2c, 0 6px 12px -6px rgba(0,0,0,.35);
 }
 .la-seat{
-  position:absolute;bottom:24px;width:16px;height:16px;border-radius:50%;
-  background:#ffd9bf;border:2.5px solid #fff;
-  box-shadow:0 0 0 2px rgba(31,44,58,.06);
+  position:absolute;bottom:19px;width:18px;height:18px;border-radius:50%;z-index:2;
+  background:#ffd9bf;border:2px solid #fff;
+  box-shadow:0 1px 0 rgba(31,44,58,.12);
   animation:seatBob 2.6s ease-in-out infinite;
 }
 .la-seat::after{
-  content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:8px;
-  transform:translateX(-50%);border-radius:6px 6px 2px 2px;
+  content:"";position:absolute;left:50%;bottom:-11px;width:15px;height:12px;
+  transform:translateX(-50%);border-radius:7px 7px 2px 2px;
 }
 .la-seat.a{left:34%;background:#ffd9bf;animation-delay:0s}
 .la-seat.a::after{background:#2fb59b}
