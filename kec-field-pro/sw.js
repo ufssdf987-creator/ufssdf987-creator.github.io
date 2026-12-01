@@ -4,7 +4,7 @@
  */
 'use strict';
 
-var VERSION = '1.0.1';
+var VERSION = '1.0.2';
 var CACHE_NAME = 'kec-v' + VERSION;
 var CORE_ASSETS = [
   './',
@@ -75,7 +75,7 @@ self.addEventListener('fetch', function (event) {
 
   // 정적 자산: 캐시 우선 + 백그라운드 갱신
   event.respondWith(
-    caches.match(request).then(function (cached) {
+    caches.match(request, { ignoreSearch: true }).then(function (cached) {
       var fetching = fetch(request).then(function (response) {
         if (response && response.status === 200 && response.type === 'basic') {
           var copy = response.clone();
