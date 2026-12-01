@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VT5ZN84FWQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VT5ZN84FWQ');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KEC 전압강하·전선 굵기·차단기 용량 계산기 | 전기 현장 실무 견적서 PDF</title>
+<meta name="description" content="단상 220V·삼상 380V 부하의 전압강하(V·%)와 KEC 232.3.9 허용 기준, KS C IEC 60364-5-52 허용전류 표로 적정 전선 굵기(SQ)와 차단기 정격(AF/AT)을 한 번에 계산합니다. 공사방법(A1·B1·C)과 주위온도·회로수 보정, 접지선 굵기(KEC 142.3.2), 자재 수량과 견적서 A4 인쇄·PDF 저장까지.">
+<meta name="keywords" content="KEC 전압강하 계산, 전압강하 계산기, 전선 굵기 계산, 전선 굵기 선정, 허용전류 표, KEC 232.3.9, KS C IEC 60364-5-52, 배선용차단기 용량, 차단기 정격 선정, MCCB AF AT, 누전차단기 용량, 단상 220V 전압강하, 삼상 380V 전압강하, 35.6 30.8 전압강하, 전선 허용전류 보정, 주위온도 보정계수, 집합 감소계수, 공사방법 B1, HIV 허용전류, CV 케이블 허용전류, XLPE 90도, 접지선 굵기, 보호도체 142.3, 전기 견적서, 전기공사 견적서 양식, 전기 현장 계산기">
+<meta name="author" content="이안이 아빠의 공간">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ufssdf987-creator.github.io/kec-field-pro/">
+<meta name="theme-color" content="#0d1726">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KEC 현장 계산">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="KEC 전기 현장 실무 계산기">
+<meta property="og:title" content="KEC 전압강하·전선 굵기·차단기 용량 계산기 — 전기 현장 실무">
+<meta property="og:description" content="단상 220V·삼상 380V 전압강하와 KEC 232.3.9 허용 기준, 허용전류 표로 전선 굵기와 차단기 AF/AT을 동시에 계산합니다. 자재 수량과 A4 견적서 인쇄·PDF까지.">
+<meta property="og:url" content="https://ufssdf987-creator.github.io/kec-field-pro/">
+<meta property="og:image" content="https://ufssdf987-creator.github.io/kec-field-pro/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KEC 전기 현장 실무 계산기 — 전압강하·전선 굵기·차단기·견적서">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KEC 전압강하·전선 굵기·차단기 용량 계산기">
+<meta name="twitter:description" content="전압강하·허용전류·차단기 협조(KEC 212.4.1)를 한 화면에서. 자재 수량과 A4 견적서 PDF 저장까지.">
+<meta name="twitter:image" content="https://ufssdf987-creator.github.io/kec-field-pro/icons/og-image.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script>
+  /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
+  (function () {
+    try {
+      var saved = localStorage.getItem('kec.theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light'));
+    } catch (e) { /* 저장소 접근 불가 시 기본 라이트 */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "KEC 전기 현장 실무 계산기 (전압강하·전선 굵기·차단기·견적서)",
+  "url": "https://ufssdf987-creator.github.io/kec-field-pro/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "단상 2선 220V, 삼상 3선·4선 380V 회로의 전압강하(V·%)를 구리 도체 약산식(35.6·30.8)과 정밀식(역률·리액턴스)으로 계산하고, KEC 232.3.9 표 232.3-1의 허용 전압강하(저압 조명 3%·기타 5%, 고압 6%·8%, 100m 초과 m당 0.005% 가산)와 비교합니다. KS C IEC 60364-5-52 부속서 B 허용전류 표에 공사방법(A1·B1·C)과 주위온도·회로 집합 보정을 적용해 적정 전선 단면적과 차단기 정격(AF·AT)을 선정하고 KEC 212.4.1 협조 조건을 확인합니다. 접지선 굵기(KEC 142.3.2), 자재 수량, A4 견적서 인쇄·PDF 저장을 제공합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "단상 2선 220V · 삼상 3선 380V · 삼상 4선 380/220V 평형 회로 전압강하 계산",
+    "KEC 232.3.9 표 232.3-1 허용 전압강하 자동 적용(저압 3%·5%, 고압 6%·8%, 100 m 초과 가산)",
+    "KS C IEC 60364-5-52 허용전류 표 + 주위온도·회로 집합 보정으로 전선 굵기 선정",
+    "KEC 212.4.1 과부하 보호 협조(IB ≤ IN ≤ IZ, I2 ≤ 1.45 IZ) 확인",
+    "KS C 8321 배선용차단기 정격(AF·AT)·주택용 MCB·누전차단기 정격 추천",
+    "KEC 142.3.2 표 142.3-1 보호도체(접지선) 최소 단면적",
+    "자재 수량 산출과 A4 견적서 인쇄·PDF 저장"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "전압강하 허용 기준은 몇 퍼센트인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "KEC 232.3.9 표 232.3-1은 수용가 설비의 인입구부터 기기까지 전압강하를 저압으로 수전하면 조명 3%·기타(동력·전열) 5%, 고압 이상으로 수전하면 조명 6%·기타 8% 이하로 정합니다. 사용자 배선설비가 100 m를 넘으면 넘는 부분 1 m당 0.005%를 더할 수 있고, 더하는 양은 0.5%를 넘지 않습니다. 기준점은 저압 수전이면 계량기 2차측 단자, 고압 수전이면 변압기 2차측 단자부터 부하까지입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "전압강하 약산식의 35.6과 30.8은 무엇인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "구리 도체 고유저항 17.8 Ω·㎟/km(연동선 1/58에 도전율 97%를 적용)에 배선 방식을 곱한 계수입니다. 단상 2선식은 가는 선과 돌아오는 선 2가닥이라 17.8×2=35.6, 삼상 3선식은 선간 강하가 1선 강하의 √3배라 17.8×√3≒30.8입니다. 식은 e=35.6×L×I÷(1000×A)(단상), e=30.8×L×I÷(1000×A)(삼상)이고 L은 왕복이 아닌 편도 거리입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "전선 굵기는 허용전류와 전압강하 중 무엇으로 정하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "둘 다 만족하는 굵기 중 큰 값을 고릅니다. 먼저 허용전류로 KEC 212.4.1의 IN ≤ IZ 조건을 만족하는 최소 단면적을 구하고, 다음으로 전압강하가 허용치 이하가 되는 최소 단면적을 구해 두 값 중 큰 쪽을 선정합니다. 거리가 길면 전압강하가, 부하가 크면 허용전류가 지배합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "차단기 AF와 AT는 어떻게 다른가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "AT(Ampere Trip)는 실제로 과전류를 차단하는 정격전류값이고, AF(Ampere Frame)는 차단기 본체 크기(프레임)로 그 안에 들어갈 수 있는 AT의 상한과 차단용량을 결정합니다. 예를 들어 30AF 프레임에는 15·20·30AT가 들어갑니다. KEC 212.4.1은 설계전류 IB ≤ 차단기 정격 IN ≤ 전선 허용전류 IZ와, 규약동작전류 I2 ≤ 1.45 IZ를 만족하도록 선정하라고 정합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "허용전류 표의 공사방법 A1·B1·C는 무엇인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "KS C IEC 60364-5-52가 정한 배선 설치 방법 구분입니다. A1은 단열벽 속 전선관에 절연전선을 넣는 가장 불리한 조건, B1은 전선관 노출배관이나 콘크리트 매입, 금속덕트에 절연전선을 넣는 조건으로 일반 건물 배선의 대부분입니다. C는 케이블을 벽면에 직접 고정하는 조건입니다. 표 값은 동 도체, 주위 공기 30℃, 1회로 기준이므로 주위온도 보정계수(표 B.52.14)와 회로 집합 감소계수(표 B.52.17)를 곱해 써야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "접지선(보호도체) 굵기는 어떻게 정하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "KEC 142.3.2 표 142.3-1은 선도체와 같은 재질일 때 선도체 단면적이 16㎟ 이하면 같은 굵기, 16㎟ 초과 35㎟ 이하면 16㎟, 35㎟를 넘으면 절반 이상으로 정합니다. 계산식 S=√(I²t)/k로 구할 수도 있지만 차단시간이 5초 이하일 때만 적용합니다. 케이블 밖에 따로 배선하는 보호도체는 기계적 보호가 있으면 2.5㎟, 없으면 4㎟ 이상이어야 합니다." }
+    }
+  ]
+}
+</script>
+<!-- Google AdSense — 사이트 확인·광고 로딩용 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="app">
+  <header class="head">
+    <div class="head__bar">
+      <a class="brand" href="./" aria-label="KEC 전기 현장 실무 계산기 홈">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></svg>
+        </span>
+        <span class="brand__text">
+          <strong>KEC 현장 계산</strong>
+          <small>전압강하 · 전선 굵기 · 차단기 · 견적</small>
+        </span>
+      </a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="화면 밝기 전환">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="화면 선택">
+      <button class="tab is-on" id="tabBtnCalc" role="tab" aria-selected="true" aria-controls="panelCalc" data-tab="calc" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
+        계산
+      </button>
+      <button class="tab" id="tabBtnQuote" role="tab" aria-selected="false" aria-controls="panelQuote" data-tab="quote" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+        견적서
+      </button>
+      <button class="tab" id="tabBtnRef" role="tab" aria-selected="false" aria-controls="panelRef" data-tab="ref" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v6h6"/></svg>
+        기준표
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="ad-slot" data-ad-slot="top" aria-hidden="true" hidden></div>
+
+    <!-- ══════════════ 계산 ══════════════ -->
+    <section class="panel is-on" id="panelCalc" role="tabpanel" aria-labelledby="tabBtnCalc">
+
+      <div class="card">
+        <div class="card__head">
+          <h1 class="card__title">회로 조건 입력</h1>
+          <p class="card__sub">부하·거리만 넣으면 전압강하와 적정 굵기, 차단기를 같이 계산합니다.</p>
+        </div>
+
+        <div class="field">
+          <span class="field__label">전원 방식</span>
+          <div class="seg" role="group" aria-label="전원 방식">
+            <button class="seg__btn is-on" type="button" data-system="1p220">단상 2선 220V</button>
+            <button class="seg__btn" type="button" data-system="3p380">삼상 3선 380V</button>
+            <button class="seg__btn" type="button" data-system="3p4w">삼상 4선 380/220V</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field__row">
+            <span class="field__label">부하 용량</span>
+            <div class="mini-seg" role="group" aria-label="입력 단위">
+              <button class="mini-seg__btn is-on" type="button" data-inputmode="kW">kW</button>
+              <button class="mini-seg__btn" type="button" data-inputmode="A">A</button>
+            </div>
+          </div>
+          <div class="grid2">
+            <label class="input" id="wrapKw">
+              <span>부하</span>
+              <input type="text" inputmode="decimal" id="kw" value="4.4" autocomplete="off">
+              <em>kW</em>
+            </label>
+            <label class="input" id="wrapAmp" hidden>
+              <span>부하전류</span>
+              <input type="text" inputmode="decimal" id="amp" value="20" autocomplete="off">
+              <em>A</em>
+            </label>
+            <label class="input">
+              <span>역률</span>
+              <input type="text" inputmode="decimal" id="pf" value="1.0" autocomplete="off">
+              <em>cosφ</em>
+            </label>
+          </div>
+          <p class="hint" id="currentHint">I = P ÷ (220 × 역률) = 20.0 A</p>
+        </div>
+
+        <div class="grid2">
+          <label class="input">
+            <span>배선 거리 (편도)</span>
+            <input type="text" inputmode="decimal" id="len" value="30" autocomplete="off">
+            <em>m</em>
+          </label>
+          <label class="input">
+            <span>설계 여유율</span>
+            <input type="text" inputmode="decimal" id="margin" value="0" autocomplete="off">
+            <em>%</em>
+          </label>
+        </div>
+        <p class="hint">거리는 분전반에서 부하까지 <strong>한쪽 길이</strong>입니다. 왕복으로 넣으면 2배 과다 설계가 됩니다.</p>
+
+        <div class="field">
+          <span class="field__label">부하 종류 <small>(KEC 232.3.9 허용 전압강하)</small></span>
+          <div class="seg seg--sm" role="group" aria-label="부하 종류">
+            <button class="seg__btn is-on" type="button" data-loadtype="other">기타 (동력·전열) 5%</button>
+            <button class="seg__btn" type="button" data-loadtype="lighting">조명 3%</button>
+          </div>
+        </div>
+
+        <details class="more" id="moreOptions">
+          <summary>전선·시공 조건 (공사방법·온도·회로수)</summary>
+          <div class="more__body">
+            <div class="field">
+              <span class="field__label">전선 절연물</span>
+              <div class="seg seg--sm" role="group" aria-label="전선 절연물">
+                <button class="seg__btn is-on" type="button" data-insulation="xlpe">XLPE 90℃ (HFIX·CV·F-CV)</button>
+                <button class="seg__btn" type="button" data-insulation="pvc">PVC 70℃ (IV·HIV)</button>
+              </div>
+            </div>
+            <label class="input input--block">
+              <span>공사방법 (KS C IEC 60364-5-52)</span>
+              <select id="method">
+                <option value="B1" selected>B1 — 전선관 노출·콘크리트 매입·금속덕트</option>
+                <option value="A1">A1 — 단열벽 속 전선관</option>
+                <option value="C">C — 케이블 벽면 직접 고정</option>
+              </select>
+            </label>
+            <div class="grid2">
+              <label class="input">
+                <span>주위 온도</span>
+                <select id="ambient">
+                  <option value="20">20 ℃</option>
+                  <option value="25">25 ℃</option>
+                  <option value="30" selected>30 ℃ (표준)</option>
+                  <option value="35">35 ℃</option>
+                  <option value="40">40 ℃</option>
+                  <option value="45">45 ℃</option>
+                  <option value="50">50 ℃</option>
+                </select>
+              </label>
+              <label class="input">
+                <span>같은 관 회로 수</span>
+                <select id="circuits">
+                  <option value="1" selected>1회로</option>
+                  <option value="2">2회로</option>
+                  <option value="3">3회로</option>
+                  <option value="4">4회로</option>
+                  <option value="5">5회로</option>
+                  <option value="6">6회로</option>
+                </select>
+              </label>
+            </div>
+            <label class="input input--block">
+              <span>보호장치</span>
+              <select id="breakerType">
+                <option value="MCCB" selected>MCCB — 산업용 배선차단기</option>
+                <option value="MCB">MCB — 주택용 배선차단기 (63A 이하)</option>
+                <option value="ELB">ELB — 누전차단기</option>
+              </select>
+            </label>
+            <div class="field">
+              <span class="field__label">전압강하 계산식</span>
+              <div class="seg seg--sm" role="group" aria-label="전압강하 계산식">
+                <button class="seg__btn is-on" type="button" data-dropmode="simple">약산식 (역률 1)</button>
+                <button class="seg__btn" type="button" data-dropmode="exact">정밀식 (역률·리액턴스)</button>
+              </div>
+            </div>
+            <label class="check">
+              <input type="checkbox" id="tempMode">
+              <span>도체 온도 보정 (운전 시 70/90℃ 저항 적용)</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="lengthCredit" checked>
+              <span>100 m 초과 가산 적용 (KEC 232.3.9)</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="includePE" checked>
+              <span>접지선(PE) 포함해 전선 수량 계산</span>
+            </label>
+          </div>
+        </details>
+
+        <div class="runbar">
+          <button class="btn btn--primary" type="button" id="btnCalc">계산하기</button>
+          <button class="btn" type="button" id="btnReset">초기화</button>
+        </div>
+        <p class="hint hint--tight">입력값은 서버로 보내지 않고 이 기기에서만 계산합니다.</p>
+      </div>
+
+      <div class="ad-slot" data-ad-slot="mid" aria-hidden="true" hidden></div>
+
+      <!-- 결과 -->
+      <div class="card card--result" id="resultCard" aria-live="polite">
+        <div class="card__head">
+          <h2 class="card__title">산출 결과</h2>
+          <p class="card__sub" id="resultSub">단상 2선 220V · 20.0A · 30m</p>
+        </div>
+
+        <div class="hero">
+          <div class="hero__box hero__box--main">
+            <span class="hero__label">적정 전선 굵기</span>
+            <strong class="hero__value" id="resSq">4<small>㎟</small></strong>
+            <span class="hero__note" id="resSqNote">허용전류·전압강하 동시 충족</span>
+          </div>
+          <div class="hero__row">
+            <div class="hero__box">
+              <span class="hero__label">차단기</span>
+              <strong class="hero__value hero__value--sm" id="resBreaker">30AF/20AT</strong>
+              <span class="hero__note" id="resBreakerNote">MCCB · 2P</span>
+            </div>
+            <div class="hero__box">
+              <span class="hero__label">전압강하</span>
+              <strong class="hero__value hero__value--sm" id="resDrop">2.43%</strong>
+              <span class="hero__note" id="resDropNote">5.34 V / 허용 5.0%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="statlist">
+          <div class="stat"><span>부하전류 IB</span><strong id="resIb">20.0 A</strong></div>
+          <div class="stat"><span>보정 허용전류 IZ</span><strong id="resIz">28.0 A</strong></div>
+          <div class="stat"><span>접지선 PE</span><strong id="resPe">2.5 ㎟</strong></div>
+          <div class="stat"><span>전선 소요량</span><strong id="resMeter">90 m</strong></div>
+        </div>
+
+        <div class="basis" id="resBasis"></div>
+        <ul class="warnList" id="resWarn" hidden></ul>
+        <div class="notes" id="resNotes"></div>
+
+        <div class="runbar">
+          <button class="btn btn--primary" type="button" id="btnAddQuote">견적 항목에 담기</button>
+          <button class="btn" type="button" id="btnCopy">결과 복사</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <h2 class="card__title">단면적별 비교</h2>
+          <p class="card__sub" id="tableSub">보정 허용전류와 전압강하를 같은 조건으로 비교합니다.</p>
+        </div>
+        <div class="tablewrap">
+          <table class="sqtable">
+            <thead>
+              <tr>
+                <th scope="col">단면적</th>
+                <th scope="col">표 허용전류<small>30℃</small></th>
+                <th scope="col">보정 IZ</th>
+                <th scope="col">강하 V</th>
+                <th scope="col">강하 %</th>
+                <th scope="col">판정</th>
+              </tr>
+            </thead>
+            <tbody id="sqTableBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">판정 <span class="tag tag--ok">적합</span>은 차단기 정격 이하 조건(IZ ≥ IN)과 허용 전압강하를 모두 만족한 줄입니다.</p>
+      </div>
+
+      <div class="card card--soft">
+        <h2 class="card__title card__title--sm">이 계산이 쓰는 기준</h2>
+        <ul class="deflist">
+          <li><strong>허용 전압강하</strong> KEC 232.3.9 표 232.3-1 — 저압 수전 조명 3%·기타 5%, 고압 이상 조명 6%·기타 8%. 100 m 초과분은 1 m당 0.005%(최대 0.5%) 가산.</li>
+          <li><strong>전압강하 식</strong> 구리 도체 약산식 e = 35.6·L·I ÷ (1000·A)(단상 2선), e = 30.8·L·I ÷ (1000·A)(삼상 3선·4선). 고유저항 17.8 Ω·㎟/km는 연동선 1/58에 도전율 97%를 적용한 값.</li>
+          <li><strong>허용전류</strong> KS C IEC 60364-5-52 부속서 B 표 B.52.2(2도체)·B.52.4(3도체) — 동, 주위 공기 30℃, 1회로 기준. 주위온도 보정(표 B.52.14)과 회로 집합 감소(표 B.52.17)를 곱해 IZ를 구함.</li>
+          <li><strong>과부하 보호 협조</strong> KEC 212.4.1 — IB ≤ IN ≤ IZ, I2 ≤ 1.45 IZ. 산업용 배선차단기·누전차단기 I2 = 1.3 IN, 주택용 배선차단기 I2 = 1.45 IN.</li>
+          <li><strong>접지선</strong> KEC 142.3.2 표 142.3-1 — 상도체 16㎟ 이하면 동일, 35㎟ 이하면 16㎟, 35㎟ 초과면 1/2 이상.</li>
+        </ul>
+        <p class="disclaimer"><strong>현장 참고용 모의 계산입니다.</strong> 최종 시공·준공 시에는 KEC 원문, 설계도서, 제조사 기술자료를 반드시 확인하세요. 전동기 기동 시 전압강하, 단락전류에 대한 차단용량, 보호협조(선택차단)는 이 계산 범위에 포함되지 않습니다.</p>
+      </div>
+    </section>
+
+    <!-- ══════════════ 견적서 ══════════════ -->
+    <section class="panel" id="panelQuote" role="tabpanel" aria-labelledby="tabBtnQuote" hidden>
+      <div class="card">
+        <div class="card__head">
+          <h2 class="card__title">견적서 정보</h2>
+          <p class="card__sub">계산 결과를 담은 뒤 단가만 넣으면 A4 견적서로 바로 인쇄·PDF 저장할 수 있습니다.</p>
+        </div>
+        <div class="grid2">
+          <label class="input"><span>현장명</span><input type="text" id="qSite" placeholder="예: ○○아파트 3단지 지하주차장 증설" autocomplete="off"></label>
+          <label class="input"><span>수신 (고객)</span><input type="text" id="qClient" placeholder="예: ○○건설 현장소장" autocomplete="off"></label>
+          <label class="input"><span>작성일</span><input type="date" id="qDate"></label>
+          <label class="input"><span>견적 유효기간</span><input type="text" id="qValid" placeholder="예: 30일" autocomplete="off"></label>
+          <label class="input"><span>작성자</span><input type="text" id="qWriter" placeholder="이름 / 상호" autocomplete="off"></label>
+          <label class="input"><span>연락처</span><input type="tel" id="qPhone" placeholder="010-0000-0000" autocomplete="off"></label>
+        </div>
+        <label class="input input--block"><span>비고 (시공 조건·일정)</span><textarea id="qNote" rows="2" placeholder="예: 자재 공급 후 2일 시공, 부가세 포함"></textarea></label>
+        <div class="field">
+          <span class="field__label">단가 기준</span>
+          <div class="seg seg--sm" role="group" aria-label="단가 기준">
+            <button class="seg__btn is-on" type="button" data-vat="excluded">공급가액 (부가세 10% 별도)</button>
+            <button class="seg__btn" type="button" data-vat="included">부가세 포함 단가</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <h2 class="card__title">견적 항목</h2>
+          <p class="card__sub">품명·규격·수량·단가를 고치면 합계가 바로 바뀝니다. 단가를 비우면 합계에서 0원으로 잡힙니다.</p>
+        </div>
+        <div class="tablewrap">
+          <table class="qtable">
+            <thead>
+              <tr>
+                <th scope="col">품명</th>
+                <th scope="col">규격</th>
+                <th scope="col">수량</th>
+                <th scope="col">단가</th>
+                <th scope="col">금액</th>
+                <th scope="col"><span class="sr">삭제</span></th>
+              </tr>
+            </thead>
+            <tbody id="itemsBody"></tbody>
+          </table>
+        </div>
+        <div class="runbar runbar--wrap">
+          <button class="btn" type="button" id="btnAddRow">+ 빈 항목 추가</button>
+          <button class="btn btn--ghost" type="button" id="btnClearItems">항목 비우기</button>
+        </div>
+
+        <div class="totals">
+          <div><span>공급가액</span><strong id="qSupply">0 원</strong></div>
+          <div><span>부가세</span><strong id="qVat">0 원</strong></div>
+          <div class="totals__sum"><span>합계</span><strong id="qTotal">0 원</strong></div>
+        </div>
+
+        <div class="runbar">
+          <button class="btn btn--primary" type="button" id="btnPrint">인쇄 / PDF 저장</button>
+          <button class="btn" type="button" id="btnExport">JSON 내보내기</button>
+          <label class="btn btn--file">JSON 불러오기<input type="file" id="importFile" accept="application/json,.json" hidden></label>
+        </div>
+        <p class="hint">인쇄 창에서 프린터를 <strong>PDF로 저장</strong>으로 고르면 견적서 파일이 됩니다. 견적 항목은 이 기기에 자동 저장됩니다.</p>
+      </div>
+
+      <div class="card card--soft">
+        <h2 class="card__title card__title--sm">산출 근거 메모</h2>
+        <p class="hint" id="quoteBasis">계산 탭에서 결과를 내면 적용 조건이 여기에 함께 기록됩니다.</p>
+        <p class="disclaimer">이 견적서는 현장 실무 참고용 양식입니다. 최종 금액·시공 범위는 계약서와 설계도서로 확정하세요.</p>
+      </div>
+    </section>
+
+    <!-- ══════════════ 기준표 ══════════════ -->
+    <section class="panel" id="panelRef" role="tabpanel" aria-labelledby="tabBtnRef" hidden>
+      <div class="card">
+        <div class="card__head">
+          <h2 class="card__title">허용 전압강하 (KEC 232.3.9 표 232.3-1)</h2>
+          <p class="card__sub">인입구부터 기기까지 합계로 판정합니다(간선 + 분기).</p>
+        </div>
+        <div class="tablewrap">
+          <table class="reftable">
+            <thead><tr><th scope="col">설비 유형</th><th scope="col">조명</th><th scope="col">기타(동력·전열)</th></tr></thead>
+            <tbody>
+              <tr><td>A — 저압으로 수전</td><td>3 %</td><td>5 %</td></tr>
+              <tr><td>B — 고압 이상으로 수전</td><td>6 %</td><td>8 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="deflist">
+          <li>사용자 배선설비가 100 m를 넘으면 넘는 부분 1 m당 0.005 %를 더할 수 있고, 가산분은 0.5 %를 넘지 않습니다(200 m에서 상한).</li>
+          <li>기준점: 저압 수전은 계량기 2차측 단자, 고압 이상 수전은 변압기 2차측 단자부터 부하까지.</li>
+          <li>기동 시간 중의 전동기와 돌입전류가 큰 기기는 표보다 큰 전압강하를 허용할 수 있습니다(정상 운전 기준의 예외).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <h2 class="card__title">전선 허용전류 — 공사방법 B1</h2>
+          <p class="card__sub">동 도체, 주위 공기 30℃, 1회로 기준. KS C IEC 60364-5-52 표 B.52.2(2도체)·B.52.4(3도체).</p>
+        </div>
+        <div class="tabs2" role="group" aria-label="허용전류 표 선택">
+          <button class="tabs2__btn is-on" type="button" data-reftable="pvc">PVC 70℃ (IV·HIV)</button>
+          <button class="tabs2__btn" type="button" data-reftable="xlpe">XLPE 90℃ (HFIX·CV)</button>
+        </div>
+        <div class="tablewrap">
+          <table class="reftable reftable--num">
+            <thead><tr><th scope="col">㎟</th><th scope="col">단상 2도체</th><th scope="col">삼상 3도체</th></tr></thead>
+            <tbody id="refAmpBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">표 값은 기준 조건입니다. 실제 허용전류 = 표 값 × 주위온도 보정계수 × 회로 집합 감소계수.</p>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <h2 class="card__title">보정계수</h2>
+          <p class="card__sub">KS C IEC 60364-5-52 표 B.52.14(주위온도) · 표 B.52.17(회로 집합).</p>
+        </div>
+        <div class="tablewrap">
+          <table class="reftable reftable--num">
+            <thead><tr><th scope="col">주위 온도</th><th scope="col">PVC 70℃</th><th scope="col">XLPE 90℃</th></tr></thead>
+            <tbody id="refTempBody"></tbody>
+          </table>
+        </div>
+        <div class="tablewrap">
+          <table class="reftable reftable--num">
+            <thead><tr><th scope="col">회로 수</th><th scope="col">감소계수</th></tr></thead>
+            <tbody id="refGroupBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head">
+          <h2 class="card__title">차단기 정격 · 접지선</h2>
+        </div>
+        <ul class="deflist">
+          <li><strong>MCCB 정격 (KS C 8321)</strong> 15·20·30·40·50·60·75·100·125·150·175·200·225·250·300·350·400·500·600·630·700·800·1000·1250·1600 A</li>
+          <li><strong>주택용 MCB 정격</strong> 6·10·16·20·25·32·40·50·63 A — 일반인이 접촉할 우려가 있는 장소(세대 내 분전반 등)에 사용</li>
+          <li><strong>협조 조건</strong> IB ≤ IN ≤ IZ, I2 ≤ 1.45 IZ (KEC 212.4.1). I2는 산업용 MCCB·ELB 1.3 IN, 주택용 MCB 1.45 IN</li>
+          <li><strong>AF(Amp Frame)</strong>는 AT를 수용하는 본체 크기입니다. 예: 30AF → 15·20·30AT, 50AF → 40·50AT, 100AF → 75·100AT</li>
+        </ul>
+        <div class="tablewrap">
+          <table class="reftable reftable--num">
+            <thead><tr><th scope="col">상도체 S</th><th scope="col">보호도체(PE)</th></tr></thead>
+            <tbody id="refPeBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">KEC 142.3.2 표 142.3-1 (선도체와 같은 재질 기준).</p>
+      </div>
+
+      <div class="card card--soft">
+        <h2 class="card__title card__title--sm">출처와 한계</h2>
+        <ul class="deflist">
+          <li>한국전기설비규정(KEC) 232.3.9·212.4.1·142.3.2 — 국가법령정보센터 행정규칙 「한국전기설비규정」</li>
+          <li>KS C IEC 60364-5-52 부속서 B(허용전류·보정계수), KS C IEC 60364-5-54(보호도체)</li>
+          <li>KS C 8321 배선용차단기 정격 계열, 제조사(LS일렉트릭 Metasol) 프레임 구성</li>
+        </ul>
+        <p class="disclaimer">표 값은 기준 조건에서의 설계 참고값입니다. 고조파가 많은 부하, 지중 매설(D), 트레이(E·F) 포설, 60℃ 이상 고온, 병렬 도체는 별도 검토가 필요합니다. 최종 선정은 전기안전관리자·설계도서와 제조사 카탈로그로 확정하세요.</p>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="bottom" aria-hidden="true" hidden></div>
+
+    <!-- 제휴·장비 안내 -->
+    <section class="card promo" id="promoSection">
+      <div class="card__head">
+        <h2 class="card__title card__title--sm">현장 계측기·공구, 이 스펙은 확인하고 사세요</h2>
+        <p class="card__sub">계산은 기준값일 뿐, 최종 확인은 측정기로 합니다.</p>
+      </div>
+      <ul class="deflist deflist--tight">
+        <li><strong>클램프미터</strong> — 측정하고자 하는 회로의 전류(A)를 덮을 AC/DC 범위인지, 누설전류 측정용 mA 레인지가 있는지 확인합니다.</li>
+        <li><strong>절연저항계</strong> — 500V/1000V 출력과 MΩ 레인지를 확인합니다. 저압 회로 절연저항 측정에 500V를 씁니다.</li>
+        <li><strong>검전기·전압측정기</strong> — 사용 전압(220/380V)과 감전 보호 등급(CAT III 300V 이상)을 확인합니다.</li>
+        <li><strong>전선탈피기·압착공구</strong> — 취급 단면적(㎟) 범위가 현장 굵기를 덮는지, 압착 다이 규격이 맞는지 봅니다.</li>
+        <li><strong>누전차단기 점검</strong> — 테스트 버튼과 정격감도전류(30mA 등) 표기를 확인합니다.</li>
+      </ul>
+      <div id="promoList" class="promo__list"></div>
+      <p class="promo__note" id="promoNote">제휴 상품 링크는 실제 판매처 확인이 끝난 것만 게시하며, 게시 시점에 쿠팡파트너스 활동 고지를 함께 표시합니다.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__links">
+      <a href="../">전체 앱</a>
+      <span aria-hidden="true">·</span>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+    <p><strong>현장 참고용 모의 계산이며, 최종 시공·준공 시 KEC 원문 및 설계도서를 반드시 확인하세요.</strong></p>
+    <p>전동기 기동 전압강하, 단락전류 차단용량, 보호협조(선택차단)는 별도 검토 항목입니다. 입력한 값은 서버로 보내지 않고 기기 안에서만 계산·저장됩니다.</p>
+    <p class="copy">© 2026 이안이 아빠의 공간 · ufssdf987-creator.github.io</p>
+  </footer>
+</div>
+
+<!-- 인쇄 전용 A4 견적서 -->
+<div class="print-sheet" id="printSheet" aria-hidden="true"></div>
+
+<script src="config.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
