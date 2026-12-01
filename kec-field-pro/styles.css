@@ -390,7 +390,9 @@ caption { text-align: left; }
 .promo-name { font-size: 13px; font-weight: 800; overflow-wrap: anywhere; }
 .promo-meta { font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
 .promo-cta {
-  flex: none; padding: 8px 12px; border-radius: 9px;
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; min-width: 88px;
+  padding: 8px 12px; border-radius: 9px;
   background: var(--accent); color: var(--accent-ink);
   font-size: 12px; font-weight: 800;
 }

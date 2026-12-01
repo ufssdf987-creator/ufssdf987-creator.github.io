@@ -392,9 +392,9 @@
       </div>
 
       <label class="toggle">
-        <input type="checkbox" id="insChk" aria-label="펫보험에 가입했어요" checked>
+        <input type="checkbox" id="insChk" aria-label="펫보험에 가입했어요">
         <span class="toggle-track" aria-hidden="true"></span>
-        <span class="toggle-text">펫보험에 가입했어요<small>보험료와 보장 조건을 넣으면 가입·미가입을 비교합니다</small></span>
+        <span class="toggle-text">펫보험에 가입했어요<small>가입한 경우에만 켜세요. 켜면 보험료와 보장 조건으로 가입·미가입을 비교합니다</small></span>
       </label>
 
       <div id="insFields">
@@ -413,6 +413,10 @@
             <button type="button" data-value="70" class="is-active" aria-pressed="true">70%<span>기본형</span></button>
             <button type="button" data-value="75" aria-pressed="false">75%<span>중간형</span></button>
             <button type="button" data-value="80" aria-pressed="false">80%<span>고급형</span></button>
+          </div>
+          <div class="input-wrap input-wrap-sm" style="margin-top:8px">
+            <input id="coverageInput" type="number" inputmode="numeric" min="1" max="100" step="1" value="70" autocomplete="off" aria-label="보장비율 직접 입력(%)">
+            <span class="unit">%</span>
           </div>
           <p class="field-help" id="coverageHelp">2025년 5월 개정으로 보장비율 상한 70%, 최소 자기부담금 3만원이 기준이 된 상품이 늘었습니다.</p>
         </div>
@@ -488,11 +492,11 @@
     <section class="card" id="checkCard">
       <div class="card-head">
         <h2>정기 관리 체크리스트</h2>
-        <p class="card-sub" id="checkSub">성견 기준 예방접종·구충·검진 주기와 예상 비용입니다.</p>
+        <p class="card-sub" id="checkSub">성견 기준 예방접종·구충·검진 주기와 예상 비용입니다. 필요한 항목만 체크하세요(기본은 모두 해제).</p>
       </div>
       <ul class="elig-list" id="checkList"></ul>
       <p class="save-split" id="checkTotal"></p>
-      <p class="field-help">체크한 항목의 연간 비용이 양육비에 더해집니다. 가격은 서울·수도권 동물병원 평균적인 예시이며, 병원과 지역에 따라 다릅니다.</p>
+      <p class="field-help">체크한 항목의 연간 비용이 양육비에 더해집니다. <b>권장</b> 표시는 일반적으로 챙기는 항목이지만 기본값으로 더하지 않습니다. 가격은 서울·수도권 동물병원 평균적인 예시이며, 병원과 지역에 따라 다릅니다.</p>
     </section>
 
     <div class="ad-slot" data-ad-slot="mid2" aria-hidden="true" hidden></div>
@@ -671,6 +675,36 @@
   </div>
   <a class="sticky-jump" href="#result">자세히</a>
 </div>
+
+<style>
+  /* 입력값 초기화 — 이 기기에 저장된 값만 지웁니다 */
+  .reset-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 20px 2px 8px; }
+  .reset-btn { padding: 9px 14px; min-height: 40px; border-radius: 10px; border: 1px solid rgba(125,140,160,.45); background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .reset-btn:hover, .reset-btn:focus-visible { border-color: rgba(125,140,160,.8); }
+  .reset-hint { font-size: 11.5px; line-height: 1.45; color: #8b98ab; }
+</style>
+<div class="reset-bar" id="resetBar">
+  <button type="button" class="reset-btn" id="resetStored">저장된 입력값 초기화</button>
+  <span class="reset-hint">이 기기에 저장된 입력값을 지우고 처음 화면으로 돌아갑니다.</span>
+</div>
+<script>
+(function () {
+  var KEYS = ['petcare.state.v1', 'petcare.theme'];
+  function bind() {
+    var btn = document.getElementById('resetStored');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      if (!window.confirm('이 기기에 저장된 입력값을 지우고 처음 상태로 돌아갈까요?')) return;
+      try {
+        for (var i = 0; i < KEYS.length; i++) localStorage.removeItem(KEYS[i]);
+      } catch (e) { /* 저장소를 쓸 수 없으면 새로 고침만 */ }
+      location.reload();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();
+</script>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

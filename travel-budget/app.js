@@ -68,6 +68,9 @@
     return (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일';
   }
 
+  /* 출국일 기본값: 오늘부터 3주 뒤 (지나간 날짜가 남지 않게) */
+  function defaultDeparture() { return C.addDays(todayIso(), 21); }
+
   /* ── 상태 ─────────────────────────────────────────────── */
   var state = {
     tab: 'trip',
@@ -83,8 +86,8 @@
     food: 45000,
     transit: 12000,
     sight: 12000,
-    shopping: 150000,
-    buffer: 200000,
+    shopping: 0,
+    buffer: 0,
     fxUnit: 100,
     fxKrw: 940,
     dutyUsd: 600,
@@ -93,7 +96,7 @@
     airportRate: 50,
     bankRate: 70,
     privateRate: 85,
-    departure: '2026-12-20'
+    departure: defaultDeparture()
   };
 
   var checks = {};
@@ -246,6 +249,7 @@
     el.fxAmount = $('#fxAmount');
     el.fxAmountLocal = $('#fxAmountLocal');
     el.cashBadge = $('#cashBadge');
+    el.inCashShare = $('#inCashShare');
     el.inAirportRate = $('#inAirportRate');
     el.inBankRate = $('#inBankRate');
     el.inPrivateRate = $('#inPrivateRate');
@@ -385,6 +389,7 @@
     el.transitBadge.textContent = wonShort(state.transit);
     el.sightBadge.textContent = wonShort(state.sight);
     el.cashBadge.textContent = state.cashShare + '%';
+    setInputValue(el.inCashShare, state.cashShare);
     el.privateHint.textContent = state.privateRate + '%';
     el.dutyBadge.textContent = usd(state.dutyUsd);
     el.usdBadge.textContent = won(state.usdKrw) + '원';
@@ -913,6 +918,12 @@
         state.cashShare = Number(b.getAttribute('data-cash'));
         refresh();
       });
+    });
+    el.inCashShare.addEventListener('input', function () {
+      var v = parseFloat(el.inCashShare.value);
+      if (!isFinite(v)) return;
+      state.cashShare = clamp(Math.round(v), 0, 100);
+      refresh();
     });
     [['airportRate', el.inAirportRate], ['bankRate', el.inBankRate], ['privateRate', el.inPrivateRate]].forEach(function (pair) {
       var key = pair[0], input = pair[1];

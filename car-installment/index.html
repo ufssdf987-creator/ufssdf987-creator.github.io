@@ -235,7 +235,7 @@
       </div>
 
       <div class="field">
-        <span class="field-label" id="monthsLabel">할부 기간 <small>12~60개월</small></span>
+        <span class="field-label" id="monthsLabel">할부 기간 <small>직접 입력도 됩니다</small></span>
         <div class="segmented segmented-5" role="group" aria-labelledby="monthsLabel" data-segment="months">
           <button type="button" data-value="12" aria-pressed="false">12<span>1년</span></button>
           <button type="button" data-value="24" aria-pressed="false">24<span>2년</span></button>
@@ -243,6 +243,11 @@
           <button type="button" data-value="48" aria-pressed="false">48<span>4년</span></button>
           <button type="button" data-value="60" aria-pressed="false">60<span>5년</span></button>
         </div>
+        <div class="input-wrap input-wrap-sm" style="margin-top:8px">
+          <input id="inMonths" type="number" inputmode="numeric" min="6" max="84" step="1" value="36" autocomplete="off" aria-label="할부 기간 직접 입력(개월)">
+          <span class="unit">개월</span>
+        </div>
+        <p class="field-help">딜러가 제시하는 66·72개월처럼 버튼에 없는 기간은 위 칸에 직접 넣으세요(6~84개월).</p>
       </div>
 
       <div class="field">
@@ -274,9 +279,10 @@
           <p class="field-help" id="taxHelp">과세표준 3,181만원 × 7% = 2,227,270원</p>
         </div>
         <label class="check-row">
-          <input type="checkbox" id="exemptionChk" aria-label="취득세 감면 적용" checked>
+          <input type="checkbox" id="exemptionChk" aria-label="취득세 감면 적용">
           <span class="check-body"><b>취득세 감면 적용</b><small>경차 75만원 · 전기·수소차 140만원</small></span>
         </label>
+        <p class="field-help">감면은 개인 1대·2026년 12월 31일 이전 취득 같은 요건이 있어 기본은 꺼 두었습니다. 해당되면 위 항목을 켜세요.</p>
         <div class="field">
           <label class="field-label" for="cc">배기량 <small>자동차세 계산</small></label>
           <div class="input-wrap input-wrap-sm">
@@ -626,6 +632,36 @@
   </div>
   <a class="sticky-jump" href="#result">자세히</a>
 </div>
+
+<style>
+  /* 입력값 초기화 — 이 기기에 저장된 값만 지웁니다 */
+  .reset-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 20px 2px 8px; }
+  .reset-btn { padding: 9px 14px; min-height: 40px; border-radius: 10px; border: 1px solid rgba(125,140,160,.45); background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .reset-btn:hover, .reset-btn:focus-visible { border-color: rgba(125,140,160,.8); }
+  .reset-hint { font-size: 11.5px; line-height: 1.45; color: #8b98ab; }
+</style>
+<div class="reset-bar" id="resetBar">
+  <button type="button" class="reset-btn" id="resetStored">저장된 입력값 초기화</button>
+  <span class="reset-hint">이 기기에 저장된 입력값을 지우고 처음 화면으로 돌아갑니다.</span>
+</div>
+<script>
+(function () {
+  var KEYS = ['carfin.state.v1', 'carfin.theme'];
+  function bind() {
+    var btn = document.getElementById('resetStored');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      if (!window.confirm('이 기기에 저장된 입력값을 지우고 처음 상태로 돌아갈까요?')) return;
+      try {
+        for (var i = 0; i < KEYS.length; i++) localStorage.removeItem(KEYS[i]);
+      } catch (e) { /* 저장소를 쓸 수 없으면 새로 고침만 */ }
+      location.reload();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();
+</script>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

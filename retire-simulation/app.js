@@ -62,7 +62,8 @@
     pension: 500000,
     pensionStart: 55,
     living: 2400000,
-    inflation: 2.2
+    inflation: 2.2,
+    example: true
   };
 
   var FIELDS = {
@@ -155,6 +156,7 @@
 
     el.planResultLabel = $('#planResultLabel');
     el.planAssets = $('#planAssets');
+    el.exampleNote = $('#exampleNote');
     el.planSub = $('#planSub');
     el.planTier = $('#planTier');
     el.splitPrincipal = $('#splitPrincipal');
@@ -337,7 +339,8 @@
     el.qsLiving.textContent = r.maxLivingCapped ? '5천만원↑' : wonShort(maxShort);
 
     el.planResultLabel.textContent = state.retireAge + '세에 은퇴하면 이만큼 있습니다';
-    el.planAssets.textContent = won(r.retirementAssets);
+    el.planAssets.textContent = wonShort(r.retirementAssets).replace(/원$/, '');
+    if (el.exampleNote) el.exampleNote.hidden = !state.example;
     el.planSub.textContent = '지금 ' + state.age + '세 · ' + r.yearsToRetire + '년 적립 · 오늘 가치 ' +
       wonShort(r.retirementAssetsReal);
     el.planTier.textContent = depAge === null ? '수명까지 유지' : Math.floor(depAge) + '세 고갈';
@@ -917,6 +920,7 @@
         var v = parseFloat(input.value);
         if (!isFinite(v)) v = 0;
         state[key] = clamp(v, f.min, f.max);
+        state.example = false;
         refresh();
       });
       input.addEventListener('change', function () {
@@ -946,6 +950,7 @@
       var key = chips[attr];
       $$('.chips [data-' + attr + ']').forEach(function (b) {
         b.addEventListener('click', function () {
+          state.example = false;
           setField(key, b.getAttribute('data-' + attr));
           syncInputValue(key);
           syncChips(attr, state[key]);
@@ -975,12 +980,14 @@
     $$('.segmented[data-segment="life"] button').forEach(function (b) {
       b.addEventListener('click', function () {
         state.lifeExp = parseInt(b.getAttribute('data-value'), 10);
+        state.example = false;
         refresh();
       });
     });
     $$('.segmented[data-segment="pensionStart"] button').forEach(function (b) {
       b.addEventListener('click', function () {
         state.pensionStart = parseInt(b.getAttribute('data-value'), 10);
+        state.example = false;
         refresh();
       });
     });

@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.0',
+  version: '1.0.1',
   siteName: '반려동물 양육비·펫보험 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/pet-care-cost/',
 
@@ -30,7 +30,8 @@ window.APP_CONFIG = {
     subheading: '차에 태워 외출할 때와 산책 후 위생용품입니다.',
     items: [
       { name: '몽비앙 강아지 카시트 (차량용 이동가방)', tag: '차량용 · 이동가방', emoji: '🐶', url: 'https://link.coupang.com/a/iJZppvuiWW', cta: '쿠팡에서 보기' },
-      { name: '랩신 새니타이저 겔 60ml 3개', tag: '60ml · 3개 · 손 소독', emoji: '🧼', url: 'https://link.coupang.com/a/i2uAFqo3d6', cta: '쿠팡에서 보기' }
+      { name: '랩신 새니타이저 겔 60ml 3개', tag: '60ml · 3개 · 손 소독', emoji: '🧼', url: 'https://link.coupang.com/a/i2uAFqo3d6', cta: '쿠팡에서 보기' },
+      { name: '코멧 사선컷팅 테이프 클리너 핸들+리필 10개', tag: '핸들+거치대+리필 10개 · 털·먼지 제거', emoji: '🧹', url: 'https://link.coupang.com/a/i2lfmNPxjo', cta: '쿠팡에서 보기' }
     ]
   },
 

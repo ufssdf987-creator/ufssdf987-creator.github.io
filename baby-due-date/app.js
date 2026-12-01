@@ -49,7 +49,8 @@
     declining: 'none',
     multiple: false,
     weakArea: false,
-    checks: {}
+    checks: {},
+    example: true
   };
 
   var last = { pregnancy: null, benefits: null };
@@ -77,6 +78,7 @@
       });
     }
     if (TABS.indexOf(raw.tab) >= 0) state.tab = raw.tab;
+    state.example = raw.example !== false && !(raw.lmp && raw.lmp !== D.lmp);
   }
 
   function saveState() {
@@ -98,6 +100,7 @@
     el.dateInput = $('#dateInput');
     el.dateLabel = $('#dateLabel');
     el.dateHelp = $('#dateHelp');
+    el.exampleHint = $('#exampleHint');
     el.eddBadge = $('#eddBadge');
     el.cycleField = $('#cycleField');
     el.cycleInput = $('#cycleInput');
@@ -195,6 +198,8 @@
     var info = LABELS[state.mode] || LABELS.lmp;
     if (el.dateLabel) el.dateLabel.textContent = info.label;
     if (el.dateHelp) el.dateHelp.textContent = info.help;
+
+    if (el.exampleHint) el.exampleHint.hidden = !state.example;
 
     var anchor = state[state.mode];
     if (el.dateInput) {
@@ -748,6 +753,7 @@
         var v = C.parseDate(el.dateInput.value);
         if (v === null) return;
         state[state.mode] = el.dateInput.value;
+        state.example = false;
         resyncDates();
         renderAll();
         saveState();
@@ -759,6 +765,7 @@
         var shift = Number(b.getAttribute('data-shift'));
         var anchor = state[state.mode];
         state[state.mode] = C.addDays(anchor, shift);
+        state.example = false;
         resyncDates();
         renderAll();
         saveState();

@@ -89,7 +89,7 @@
   var LIMITS = {
     price: { min: 0, max: 300000000 },
     downPct: { min: 0, max: 100 },
-    months: { min: 12, max: 60 },
+    months: { min: 6, max: 84 },
     rate: { min: 0, max: 25 },
     taxRate: { min: 0, max: 20 },
     cc: { min: 0, max: 10000 },

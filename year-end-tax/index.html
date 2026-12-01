@@ -803,6 +803,25 @@
   <button type="button" class="btn-primary" id="install-btn">앱 설치</button>
 </section>
 
+<section class="card promo-card" id="welloCard">
+  <div class="card-head">
+    <h2>기부금 공제, 고향사랑기부로 채우기</h2>
+    <span class="card-hint">파트너스 링크</span>
+  </div>
+  <p class="card-sub">고향사랑기부금은 10만원까지 전액 세액공제되고(초과분 15%), 답례품도 받습니다. 연말정산 공제 항목에 그대로 잡힙니다.</p>
+  <div class="promo-grid">
+    <div class="promo-item">
+      <span class="promo-thumb" aria-hidden="true">🎁</span>
+      <div class="promo-body">
+        <p class="promo-name">웰로에서 지자체 답례품 비교하고 기부하기</p>
+        <p class="promo-meta">10만원 전액 공제 · 본인인증 3분</p>
+      </div>
+      <a class="promo-cta" href="https://www.welfarehello.com/r/P6Yxbj" target="_blank" rel="sponsored noopener">웰로에서 보기</a>
+    </div>
+  </div>
+  <p class="ad-disclosure">이 추천 링크를 통해 기부하시면 작성자에게 웰로 파트너스 활동에 따른 소정의 수익이 지급될 수 있으며, 기부자의 공제·답례품 혜택은 같습니다.</p>
+</section>
+
 <section class="related-post" aria-labelledby="relatedPostTitle">
   <p class="related-post__label" id="relatedPostTitle">관련 글</p>
   <a class="related-post__link" href="../skin-pieup/">💡 파이업(PIE-UP) 수익구조·가입 안내 보기</a>
@@ -837,6 +856,75 @@
     </div>
   </div>
 </div>
+
+<style>
+  /* 결과가 화면 밖으로 밀렸을 때 하단에 핵심 숫자만 붙여 둡니다 */
+  .qs-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: none; align-items: center; gap: 10px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--card, #fff);
+    border-top: 1px solid rgba(125,140,160,.25); box-shadow: 0 -6px 18px rgba(15,23,42,.08); }
+  .qs-bar.is-on { display: flex; }
+  body.qs-has { padding-bottom: 84px; }
+  .qs-cell { min-width: 0; flex: 1 1 auto; }
+  .qs-cell span { display: block; font-size: 11px; font-weight: 700; color: #8b98ab; }
+  .qs-cell strong { display: block; font-size: 17px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .qs-jump { flex: 0 0 auto; margin-left: auto; display: inline-flex; align-items: center; min-height: 36px; padding: 8px 12px;
+    border: 1px solid rgba(125,140,160,.45); border-radius: 999px; font-size: 12.5px; font-weight: 800; color: inherit; text-decoration: none; }
+</style>
+<style>
+  /* 입력값 초기화 — 이 기기에 저장된 값만 지웁니다 */
+  .reset-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 20px 2px 8px; }
+  .reset-btn { padding: 9px 14px; min-height: 40px; border-radius: 10px; border: 1px solid rgba(125,140,160,.45); background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .reset-btn:hover, .reset-btn:focus-visible { border-color: rgba(125,140,160,.8); }
+  .reset-hint { font-size: 11.5px; line-height: 1.45; color: #8b98ab; }
+</style>
+<div class="reset-bar" id="resetBar">
+  <button type="button" class="reset-btn" id="resetStored">저장된 입력값 초기화</button>
+  <span class="reset-hint">이 기기에 저장된 입력값을 지우고 처음 화면으로 돌아갑니다.</span>
+</div>
+<script>
+(function () {
+  var KEYS = ['yecalc.state.v1'];
+  function bind() {
+    var btn = document.getElementById('resetStored');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      if (!window.confirm('이 기기에 저장된 입력값을 지우고 처음 상태로 돌아갈까요?')) return;
+      try {
+        for (var i = 0; i < KEYS.length; i++) localStorage.removeItem(KEYS[i]);
+      } catch (e) { /* 저장소를 쓸 수 없으면 새로 고침만 */ }
+      location.reload();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();
+</script>
+
+<div class="qs-bar" id="qsBar">
+  <div class="qs-cell"><span>예상 환급액</span><strong id="qsValue">—</strong></div>
+  <a class="qs-jump" href="#refund-result">결과 보기</a>
+</div>
+<script>
+(function () {
+  var src = document.getElementById('stat-refund');
+  var out = document.getElementById('qsValue');
+  var bar = document.getElementById('qsBar');
+  if (!src || !out || !bar) return;
+  var suffix = '';
+  function sync() {
+    var v = (src.textContent || '').trim();
+    out.textContent = v ? (suffix === '원' ? v + '원' : (suffix ? v + ' ' + suffix : v)) : '—';
+    var r = src.getBoundingClientRect();
+    var visible = r.width > 0 && r.bottom > 0 && r.top < window.innerHeight;
+    bar.classList.toggle('is-on', !visible);
+    document.body.classList.toggle('qs-has', !visible);
+  }
+  new MutationObserver(sync).observe(src, { childList: true, subtree: true, characterData: true });
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
 
 <script src="calc.js"></script>
 <script src="app.js"></script>

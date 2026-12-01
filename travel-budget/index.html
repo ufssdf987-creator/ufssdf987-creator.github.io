@@ -382,7 +382,7 @@
               <label class="field-label" for="inShopping">쇼핑·기념품 <small>1인 총액</small></label>
             </div>
             <div class="input-wrap">
-              <input id="inShopping" type="number" inputmode="numeric" min="0" max="10000000" step="10000" value="150000" autocomplete="off">
+              <input id="inShopping" type="number" inputmode="numeric" min="0" max="10000000" step="10000" value="0" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
@@ -391,7 +391,7 @@
               <label class="field-label" for="inBuffer">예비비 <small>전체 총액</small></label>
             </div>
             <div class="input-wrap">
-              <input id="inBuffer" type="number" inputmode="numeric" min="0" max="10000000" step="10000" value="200000" autocomplete="off">
+              <input id="inBuffer" type="number" inputmode="numeric" min="0" max="10000000" step="10000" value="0" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
@@ -556,7 +556,11 @@
             <button type="button" data-cash="70" class="is-active">70%</button>
             <button type="button" data-cash="100">100%</button>
           </div>
-          <p class="field-help">카드로 결제할 몫은 환전하지 않아도 됩니다. 시장·교통·팁처럼 현금만 되는 곳을 생각해 비율을 정하세요.</p>
+          <div class="input-wrap input-wrap-sm" style="margin-top:8px">
+            <input id="inCashShare" type="number" inputmode="numeric" min="0" max="100" step="5" value="70" autocomplete="off" aria-label="현금 환전 비중 직접 입력">
+            <span class="unit">%</span>
+          </div>
+          <p class="field-help">카드로 결제할 몫은 환전하지 않아도 됩니다. 시장·교통·팁처럼 현금만 되는 곳을 생각해 비율을 정하세요. 30·50·70·100% 밖의 비율은 위 칸에 직접 넣으세요.</p>
         </div>
 
         <div class="field-row">
@@ -729,7 +733,7 @@
             <span class="badge-soft is-on" id="ddayBadge">D-21</span>
           </div>
           <div class="input-wrap">
-            <input id="inDeparture" type="date" value="2026-12-20" autocomplete="off">
+            <input id="inDeparture" type="date" autocomplete="off">
           </div>
           <p class="field-help">왕복 항공권의 <strong>가는 날</strong>을 넣으세요. 체크리스트 마감일이 출국일 기준으로 자동 계산됩니다.</p>
         </div>
@@ -888,6 +892,36 @@
     </footer>
   </main>
 </div>
+
+<style>
+  /* 입력값 초기화 — 이 기기에 저장된 값만 지웁니다 */
+  .reset-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 20px 2px 8px; }
+  .reset-btn { padding: 9px 14px; min-height: 40px; border-radius: 10px; border: 1px solid rgba(125,140,160,.45); background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .reset-btn:hover, .reset-btn:focus-visible { border-color: rgba(125,140,160,.8); }
+  .reset-hint { font-size: 11.5px; line-height: 1.45; color: #8b98ab; }
+</style>
+<div class="reset-bar" id="resetBar">
+  <button type="button" class="reset-btn" id="resetStored">저장된 입력값 초기화</button>
+  <span class="reset-hint">이 기기에 저장된 입력값을 지우고 처음 화면으로 돌아갑니다.</span>
+</div>
+<script>
+(function () {
+  var KEYS = ['trv.state.v1', 'trv.checks.v1', 'trv.theme'];
+  function bind() {
+    var btn = document.getElementById('resetStored');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      if (!window.confirm('이 기기에 저장된 입력값을 지우고 처음 상태로 돌아갈까요?')) return;
+      try {
+        for (var i = 0; i < KEYS.length; i++) localStorage.removeItem(KEYS[i]);
+      } catch (e) { /* 저장소를 쓸 수 없으면 새로 고침만 */ }
+      location.reload();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();
+</script>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

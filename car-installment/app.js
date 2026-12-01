@@ -107,7 +107,7 @@
     months: 36,
     annualRate: 5.7,
     taxRate: 7,
-    applyExemption: true,
+    applyExemption: false,
     cc: 1598,
     extraCost: 0,
     rentOn: false,
@@ -130,11 +130,11 @@
       var v = parseFloat(raw[k]);
       if (isFinite(v) && v >= 0) state[k] = v;
     });
-    state.applyExemption = raw.applyExemption !== false;
+    state.applyExemption = raw.applyExemption === true;
     state.rentOn = raw.rentOn === true;
 
     state.price = clamp(state.price, C.LIMITS.price.min, C.LIMITS.price.max);
-    state.months = clamp(Math.round(state.months), 12, 60);
+    state.months = clamp(Math.round(state.months), C.LIMITS.months.min, C.LIMITS.months.max);
     state.annualRate = clamp(state.annualRate, 0, 25);
     state.taxRate = clamp(state.taxRate, 0, 20);
     state.cc = clamp(state.cc, 0, 10000);
@@ -165,6 +165,7 @@
     el.down = $('#down');
     el.downUnit = $('#downUnit');
     el.downHelp = $('#downHelp');
+    el.inMonths = $('#inMonths');
     el.rate = $('#rate');
     el.rateHelp = $('#rateHelp');
     el.taxBox = $('#taxBox');
@@ -276,6 +277,7 @@
     }
     el.downUnit.textContent = state.downMode === 'percent' ? '%' : '원';
     el.down.setAttribute('inputmode', state.downMode === 'percent' ? 'decimal' : 'numeric');
+    if (document.activeElement !== el.inMonths) el.inMonths.value = state.months;
     if (document.activeElement !== el.rate) el.rate.value = numNice(state.annualRate, 1);
     if (document.activeElement !== el.taxRate) el.taxRate.value = numNice(state.taxRate, 1);
     if (document.activeElement !== el.cc) el.cc.value = moneyText(state.cc);
@@ -845,10 +847,22 @@
           setDownMode(value);
           return;
         } else if (name === 'months') {
-          state.months = clamp(parseInt(value, 10) || 36, 12, 60);
+          state.months = clamp(parseInt(value, 10) || 36, C.LIMITS.months.min, C.LIMITS.months.max);
         }
         refresh();
       });
+    });
+
+    el.inMonths.addEventListener('input', function () {
+      var v = parseInt(el.inMonths.value, 10);
+      if (!isFinite(v)) return;
+      state.months = clamp(v, C.LIMITS.months.min, C.LIMITS.months.max);
+      setSegment('months', state.months);
+      renderResult();
+      saveState();
+    });
+    el.inMonths.addEventListener('blur', function () {
+      el.inMonths.value = state.months;
     });
 
     el.price.addEventListener('input', function () {

@@ -13,8 +13,8 @@
   }
 
   var nf = new Intl.NumberFormat('ko-KR');
-  var STORE_KEY = 'hln.state.v1';
-  var THEME_KEY = 'hln.theme';
+  var STORE_KEY = 'hloan.state.v1';
+  var THEME_KEY = 'hloan.theme';
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -63,15 +63,15 @@
     },
     loan: {
       product: 'buy',
-      newborn: true,
-      noHome: true,
+      newborn: false,
+      noHome: false,
       income: 60000000,
       spouseIncome: 40000000,
       dual: false,
       netAssets: 250000000,
       price: 500000000,
       capital: true,
-      firstHome: true,
+      firstHome: false,
       amount: 350000000,
       term: 30,
       method: 'equal',

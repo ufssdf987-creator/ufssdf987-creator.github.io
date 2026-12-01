@@ -901,7 +901,9 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 .promo-meta { margin-top: 2px; font-size: 10.5px; color: var(--muted); }
 .promo-cta {
   flex: 0 0 auto;
-  padding: 8px 9px;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; min-width: 88px;
+  padding: 8px 12px;
   border-radius: 10px;
   background: var(--brand-soft);
   color: var(--brand-ink);
@@ -1694,3 +1696,7 @@ tr.is-now > td { background: color-mix(in srgb, var(--mint) 8%, transparent); }
 
 /* ── 앵커 이동 시 고정 헤더에 가리지 않게 ─────────────────── */
 .card, .result-card, .related-apps { scroll-margin-top: 84px; }
+
+/* 예시 날짜 안내 (기본값이 채워져 있다는 표시) */
+.field-help--example { color: var(--muted); }
+.field-help--example strong { color: var(--text); }

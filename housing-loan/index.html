@@ -323,15 +323,15 @@
         </div>
 
         <div class="field">
-          <span class="field-label">기본 요건</span>
+          <span class="field-label">기본 요건 <small>해당하는 항목을 켜세요</small></span>
           <div class="toggle-grid">
             <label class="toggle" for="newbornOn">
-              <input type="checkbox" id="newbornOn" checked>
+              <input type="checkbox" id="newbornOn">
               <span class="toggle-track" aria-hidden="true"></span>
               <span class="toggle-text">접수일 기준 2년 내 출산·입양<small>2023.1.1 이후 출생아</small></span>
             </label>
             <label class="toggle" for="noHomeOn">
-              <input type="checkbox" id="noHomeOn" checked>
+              <input type="checkbox" id="noHomeOn">
               <span class="toggle-track" aria-hidden="true"></span>
               <span class="toggle-text">세대원 전원 무주택<small>1주택자는 대환만</small></span>
             </label>
@@ -391,7 +391,7 @@
         <p class="field-help" id="priceHelp">평가액 9억원·전용 85㎡ 이하가 대상입니다. 지방 주택은 금리 0.2%p 인하가 적용됩니다.</p>
 
         <label class="toggle toggle-line" id="firstHomeField" for="firstHome">
-          <input type="checkbox" id="firstHome" checked>
+          <input type="checkbox" id="firstHome">
           <span class="toggle-track" aria-hidden="true"></span>
           <span class="toggle-text">생애최초 주택구입<small>LTV 80% (수도권·규제지역은 70%)</small></span>
         </label>
@@ -751,6 +751,36 @@
     </footer>
   </main>
 </div>
+
+<style>
+  /* 입력값 초기화 — 이 기기에 저장된 값만 지웁니다 */
+  .reset-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 20px 2px 8px; }
+  .reset-btn { padding: 9px 14px; min-height: 40px; border-radius: 10px; border: 1px solid rgba(125,140,160,.45); background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .reset-btn:hover, .reset-btn:focus-visible { border-color: rgba(125,140,160,.8); }
+  .reset-hint { font-size: 11.5px; line-height: 1.45; color: #8b98ab; }
+</style>
+<div class="reset-bar" id="resetBar">
+  <button type="button" class="reset-btn" id="resetStored">저장된 입력값 초기화</button>
+  <span class="reset-hint">이 기기에 저장된 입력값을 지우고 처음 화면으로 돌아갑니다.</span>
+</div>
+<script>
+(function () {
+  var KEYS = ['hloan.state.v1', 'hloan.theme'];
+  function bind() {
+    var btn = document.getElementById('resetStored');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      if (!window.confirm('이 기기에 저장된 입력값을 지우고 처음 상태로 돌아갈까요?')) return;
+      try {
+        for (var i = 0; i < KEYS.length; i++) localStorage.removeItem(KEYS[i]);
+      } catch (e) { /* 저장소를 쓸 수 없으면 새로 고침만 */ }
+      location.reload();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();
+</script>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

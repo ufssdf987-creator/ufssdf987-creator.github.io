@@ -483,7 +483,9 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 .badge-soft.is-on { background: var(--brand-soft); color: var(--brand-ink); }
 
 .link-btn {
-  border: 0; padding: 0;
+  border: 0;
+  /* 손가락으로 누를 수 있게 탭 영역만 넓히고 레이아웃은 유지 */
+  padding: 9px 6px; margin: -9px -6px;
   background: transparent;
   color: var(--brand-ink);
   font-size: 11.5px; font-weight: 800;
@@ -904,7 +906,9 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 .promo-meta { margin-top: 2px; font-size: 10.5px; color: var(--muted); }
 .promo-cta {
   flex: 0 0 auto;
-  padding: 8px 9px;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; min-width: 88px;
+  padding: 8px 12px;
   border-radius: 10px;
   background: var(--brand-soft);
   color: var(--brand-ink);
@@ -1421,4 +1425,17 @@ body.has-sticky { padding-bottom: 86px; }
 /* 하단 고정 바가 마지막 내용을 가리지 않게 */
 @media (max-width: 767px) {
   .has-sticky .app-shell { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+
+/* 체크리스트 '권장' 표시 — 기본으로 더하지 않고 안내만 */
+.check-badge {
+  display: inline-block;
+  margin-left: 2px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--brand-soft, #eef4ff);
+  color: var(--brand, #2563eb);
+  font-size: 10.5px;
+  font-weight: 800;
+  vertical-align: 1px;
 }

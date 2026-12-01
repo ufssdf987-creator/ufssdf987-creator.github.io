@@ -1056,6 +1056,75 @@
   </main>
 </div>
 
+<style>
+  /* 결과가 화면 밖으로 밀렸을 때 하단에 핵심 숫자만 붙여 둡니다 */
+  .qs-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: none; align-items: center; gap: 10px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--card, #fff);
+    border-top: 1px solid rgba(125,140,160,.25); box-shadow: 0 -6px 18px rgba(15,23,42,.08); }
+  .qs-bar.is-on { display: flex; }
+  body.qs-has { padding-bottom: 84px; }
+  .qs-cell { min-width: 0; flex: 1 1 auto; }
+  .qs-cell span { display: block; font-size: 11px; font-weight: 700; color: #8b98ab; }
+  .qs-cell strong { display: block; font-size: 17px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .qs-jump { flex: 0 0 auto; margin-left: auto; display: inline-flex; align-items: center; min-height: 36px; padding: 8px 12px;
+    border: 1px solid rgba(125,140,160,.45); border-radius: 999px; font-size: 12.5px; font-weight: 800; color: inherit; text-decoration: none; }
+</style>
+<style>
+  /* 입력값 초기화 — 이 기기에 저장된 값만 지웁니다 */
+  .reset-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 20px 2px 8px; }
+  .reset-btn { padding: 9px 14px; min-height: 40px; border-radius: 10px; border: 1px solid rgba(125,140,160,.45); background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .reset-btn:hover, .reset-btn:focus-visible { border-color: rgba(125,140,160,.8); }
+  .reset-hint { font-size: 11.5px; line-height: 1.45; color: #8b98ab; }
+</style>
+<div class="reset-bar" id="resetBar">
+  <button type="button" class="reset-btn" id="resetStored">저장된 입력값 초기화</button>
+  <span class="reset-hint">이 기기에 저장된 입력값을 지우고 처음 화면으로 돌아갑니다.</span>
+</div>
+<script>
+(function () {
+  var KEYS = ['mtc.state.v1'];
+  function bind() {
+    var btn = document.getElementById('resetStored');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      if (!window.confirm('이 기기에 저장된 입력값을 지우고 처음 상태로 돌아갈까요?')) return;
+      try {
+        for (var i = 0; i < KEYS.length; i++) localStorage.removeItem(KEYS[i]);
+      } catch (e) { /* 저장소를 쓸 수 없으면 새로 고침만 */ }
+      location.reload();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();
+</script>
+
+<div class="qs-bar" id="qsBar">
+  <div class="qs-cell"><span>예상 의료비 세액공제</span><strong id="qsValue">—</strong></div>
+  <a class="qs-jump" href="#bsResultCard">결과 보기</a>
+</div>
+<script>
+(function () {
+  var src = document.getElementById('bsCredit');
+  var out = document.getElementById('qsValue');
+  var bar = document.getElementById('qsBar');
+  if (!src || !out || !bar) return;
+  var suffix = '원';
+  function sync() {
+    var v = (src.textContent || '').trim();
+    out.textContent = v ? (suffix === '원' ? v + '원' : (suffix ? v + ' ' + suffix : v)) : '—';
+    var r = src.getBoundingClientRect();
+    var visible = r.width > 0 && r.bottom > 0 && r.top < window.innerHeight;
+    bar.classList.toggle('is-on', !visible);
+    document.body.classList.toggle('qs-has', !visible);
+  }
+  new MutationObserver(sync).observe(src, { childList: true, subtree: true, characterData: true });
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <noscript>

@@ -112,13 +112,13 @@
     inflation: 3,
     medicalAnnual: 300000,
     scenarioId: 'checkup',
-    insured: true,
+    insured: false,
     premiumMonthly: 37000,
     coverage: 70,
     deductible: 30000,
     visits: 4,
     annualLimit: 3000000,
-    routineSelected: null
+    routineSelected: []
   };
 
   function validKind(id) { return C.KINDS.some(function (k) { return k.id === id; }); }
@@ -138,7 +138,7 @@
       if (isFinite(v) && v >= 0) state[k] = v;
     });
 
-    state.insured = raw.insured !== false;
+    state.insured = raw.insured === true;
     if (typeof raw.scenarioId === 'string') state.scenarioId = raw.scenarioId;
     if (Array.isArray(raw.routineSelected)) state.routineSelected = raw.routineSelected.slice();
 
@@ -211,6 +211,7 @@
     el.premium = $('#premium');
     el.premiumHelp = $('#premiumHelp');
     el.coverageHelp = $('#coverageHelp');
+    el.coverageInput = $('#coverageInput');
     el.deductible = $('#deductible');
     el.visits = $('#visits');
     el.annualLimit = $('#annualLimit');
@@ -288,7 +289,7 @@
     state.groom = p.groom;
     state.supply = p.supply;
     state.premiumMonthly = C.kindOf(state.kindId).premium;
-    state.routineSelected = null;
+    state.routineSelected = [];
     if (includeAge) state.ageYears = C.ageOf(state.ageId).years;
   }
 
@@ -324,6 +325,7 @@
     setSegment('kindId', state.kindId);
     setSegment('ageId', state.ageId);
     setSegment('coverage', state.coverage);
+    if (el.coverageInput && document.activeElement !== el.coverageInput) el.coverageInput.value = state.coverage;
 
     el.kindHelp.textContent = kind.weight + ' · ' + kind.examples + '. ' + kind.note;
     el.litterLabel.textContent = kind.litterLabel;
@@ -350,6 +352,7 @@
     syncChips('.chips [data-inflation]', 'data-inflation', state.inflation, 0.01);
 
     el.insChk.checked = state.insured;
+    if (el.insFields) el.insFields.hidden = !state.insured;
     if (document.activeElement !== el.premium) el.premium.value = moneyText(state.premiumMonthly);
     if (document.activeElement !== el.deductible) el.deductible.value = moneyText(state.deductible);
     if (document.activeElement !== el.visits) el.visits.value = numNice(state.visits, 0);
@@ -590,8 +593,7 @@
 
   /* ── 체크리스트 ───────────────────────────────────────── */
   function selectedIds() {
-    if (state.routineSelected) return state.routineSelected;
-    return C.defaultSelection(state.kindId, state.ageId);
+    return state.routineSelected || [];
   }
 
   function renderChecklist() {
@@ -603,14 +605,14 @@
       return '<li><label class="check-row">' +
         '<input type="checkbox" data-item="' + it.id + '"' + (on ? ' checked' : '') +
         ' aria-label="' + it.label + ' 연간 ' + won(it.annual) + '원">' +
-        '<span class="check-body"><b>' + it.label + '</b><small>' + note + '</small></span>' +
+        '<span class="check-body"><b>' + it.label + (it.optional ? '' : ' <span class="check-badge">권장</span>') + '</b><small>' + note + '</small></span>' +
         '<span class="check-cost">' + manShort(it.annual) + '<small>연</small></span>' +
         '</label></li>';
     }).join('');
 
     var kind = C.kindOf(state.kindId);
     var age = C.ageOf(state.ageId);
-    el.checkSub.textContent = kind.label + ' ' + age.label + ' 기준 예방접종·구충·검진 주기입니다. 항목을 누르면 비용이 양육비에 더해집니다.';
+    el.checkSub.textContent = kind.label + ' ' + age.label + ' 기준 예방접종·구충·검진 주기입니다. 필요한 항목만 체크하세요(기본은 모두 해제).';
   }
 
   function renderChecklistTotal(r) {
@@ -966,6 +968,19 @@
         refresh();
       });
     });
+    if (el.coverageInput) {
+      el.coverageInput.addEventListener('input', function () {
+        var v = parseInt(el.coverageInput.value, 10);
+        if (!isFinite(v)) return;
+        state.coverage = clamp(v, 1, 100);
+        setSegment('coverage', state.coverage);
+        renderResult();
+        saveState();
+      });
+      el.coverageInput.addEventListener('blur', function () {
+        el.coverageInput.value = state.coverage;
+      });
+    }
     el.visits.addEventListener('input', function () {
       var v = parseInt(el.visits.value, 10);
       state.visits = clamp(isFinite(v) ? v : 1, 1, C.LIMITS.visits.max);

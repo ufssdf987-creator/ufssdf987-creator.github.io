@@ -1372,7 +1372,9 @@ a { color: var(--brand); }
 .promo-meta { margin-top: 3px; font-size: 10.5px; color: var(--ink-3, var(--muted)); }
 .promo-cta {
   flex: 0 0 auto;
-  padding: 8px 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; min-width: 88px;
+  padding: 8px 12px;
   border-radius: 10px;
   background: var(--brand-soft);
   color: var(--brand);

@@ -20,6 +20,20 @@
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
+  function todayISO() {
+    var d = new Date();
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function addDaysISO(iso, days) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return iso;
+    var t = Date.UTC(+m[1], +m[2] - 1, +m[3]) + days * 86400000;
+    var d = new Date(t);
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate());
+  }
+
   function won(n) { return nf.format(Math.round(n || 0)); }
   function signed(n) {
     var v = Math.round(n || 0);
@@ -76,8 +90,8 @@
       salePrice: 15000000,
       giftTax: 0,
       fees: 0,
-      giftDate: '2026-06-01',
-      saleDate: '2026-12-01'
+      giftDate: todayISO(),
+      saleDate: addDaysISO(todayISO(), 180)
     }
   };
 
