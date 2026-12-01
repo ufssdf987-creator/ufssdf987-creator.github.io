@@ -451,11 +451,40 @@ body.night .tl-item.is-now .tl-title{color:#5adcb6}
   box-shadow:0 3px 0 rgba(31,44,58,.22);
 }
 .memo-form button:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(31,44,58,.22)}
-.memo-list{margin-top:8px;display:flex;flex-direction:column;gap:5px}
-.memo-list:empty::before{
-  content:"아직 메모가 없어요. 오늘 할 일을 적어보세요!";
-  display:block;font-size:10.5px;color:var(--ink-faint);padding:8px 2px;
+.memo-kinds{display:flex;gap:5px;margin-top:8px}
+.kind{
+  font-size:10.5px;font-weight:800;letter-spacing:-.3px;padding:4px 10px;border-radius:8px;
+  border:1.5px solid var(--card-line);background:var(--card);color:var(--ink-soft);cursor:pointer;
 }
+.kind.is-on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.memo-group-title{
+  font-size:9.5px;font-weight:800;color:var(--ink-faint);letter-spacing:-.2px;
+  margin:10px 0 5px;display:flex;align-items:center;gap:5px;
+}
+.memo-group-title::after{content:"";flex:1;height:1px;background:var(--card-line)}
+.memo-list{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.memo-item .bullet{width:19px;flex:0 0 19px;display:grid;place-items:center;font-size:11px}
+.memo-item.idea{background:#f8f3ff;border-color:#e7dcff}
+body.night .memo-item.idea{background:#241d36;border-color:#3b3054}
+.memo-empty{font-size:10.5px;color:var(--ink-faint);padding:9px 2px;line-height:1.5}
+.memo-list:empty::before{content:none}
+
+/* ── 빠른 이동 탭 ────────────────────────── */
+.quicknav{
+  position:sticky;top:6px;z-index:30;display:flex;gap:5px;
+  overflow-x:auto;padding:6px 2px;margin:8px -3px 2px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(180deg, rgba(238,244,251,.96) 62%, rgba(238,244,251,0));
+}
+body.night .quicknav{background:linear-gradient(180deg, rgba(14,23,34,.96) 62%, rgba(14,23,34,0))}
+.quicknav::-webkit-scrollbar{display:none}
+.quicknav a{
+  flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:-.3px;
+  padding:5px 10px;border-radius:999px;text-decoration:none;
+  color:var(--ink-soft);background:var(--card);border:1.5px solid var(--card-line);
+  transition:background .15s,color .15s;
+}
+.quicknav a.is-active{background:var(--ink);border-color:var(--ink);color:#fff}
 .memo-item{
   display:flex;align-items:center;gap:8px;padding:7px 8px;
   border-radius:10px;background:var(--bg-warm);border:1.5px solid var(--card-line);
@@ -502,6 +531,120 @@ body.night .auto-fail li{background:#3a1c1a;color:#ff9b8a}
 .panel-tag.warn{color:#a4580c;background:#ffedd6}
 body.night .panel-tag.ok{color:#5adcb6;background:#12332b}
 body.night .panel-tag.warn{color:#ffc06b;background:#3a2a10}
+
+/* ── 역할 분담 ────────────────────────────── */
+.role-grid{display:grid;gap:8px;margin-top:10px}
+@media(min-width:760px){.role-grid{grid-template-columns:repeat(3,1fr);gap:10px}}
+.role{
+  position:relative;padding:11px 12px 11px 13px;border-radius:14px;
+  background:var(--bg-warm);border:2px solid var(--card-line);overflow:hidden;
+}
+.role::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--tier-color,#2fb59b);
+}
+.role[data-tier="1"]{--tier-color:#2fb59b;--tier-soft:#e6f8f2}
+.role[data-tier="2"]{--tier-color:#5b7cfa;--tier-soft:#eef2ff}
+.role[data-tier="3"]{--tier-color:#a97cff;--tier-soft:#f4eeff}
+body.night .role[data-tier="1"]{--tier-soft:#12332b}
+body.night .role[data-tier="2"]{--tier-soft:#1c2547}
+body.night .role[data-tier="3"]{--tier-soft:#2a2140}
+.role-head{display:flex;align-items:center;gap:6px}
+.role-ico{font-size:14px;line-height:1}
+.role-head b{font-size:12.5px;font-weight:900;letter-spacing:-.45px}
+.role-badge{
+  margin-left:auto;font-size:8px;font-weight:800;letter-spacing:-.2px;
+  padding:2px 6px;border-radius:999px;background:var(--tier-soft);color:var(--tier-color);
+  white-space:nowrap;
+}
+.role-sub{font-size:9.5px;color:var(--ink-faint);font-weight:700;letter-spacing:-.2px;margin-top:1px}
+.role ul{margin-top:7px;display:flex;flex-direction:column;gap:3px}
+.role li{
+  position:relative;padding-left:9px;font-size:10.5px;line-height:1.45;
+  letter-spacing:-.25px;color:var(--ink);
+}
+.role li::before{
+  content:"";position:absolute;left:1px;top:6px;width:3px;height:3px;border-radius:50%;
+  background:var(--tier-color);opacity:.8;
+}
+.role li b{font-weight:800;color:var(--tier-color);font-variant-numeric:tabular-nums}
+.role-state{
+  margin-top:7px;font-size:9px;font-weight:700;color:var(--ink-faint);letter-spacing:-.2px;
+  line-height:1.4;padding-top:6px;border-top:1px dashed var(--card-line);
+}
+.role-state.on{color:#12815f}
+
+/* ── 프로젝트 현황 ────────────────────────── */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+@media(min-width:720px){.proj-grid{grid-template-columns:repeat(4,1fr)}}
+.proj{
+  display:flex;flex-direction:column;gap:2px;padding:10px 10px 9px;
+  border-radius:13px;border:2px solid var(--card-line);background:var(--bg-warm);
+  text-decoration:none;color:inherit;min-width:0;
+  transition:transform .12s, box-shadow .15s, border-color .15s;
+}
+.proj[href]:hover{transform:translateY(-1px);border-color:#b9ccec;box-shadow:0 8px 16px -10px rgba(31,44,58,.5)}
+.proj-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.proj-ico{font-size:15px;line-height:1}
+.proj-badge{
+  font-size:8px;font-weight:800;padding:2px 6px;border-radius:999px;
+  background:var(--idle-soft);color:var(--ink-soft);white-space:nowrap;letter-spacing:-.2px;
+}
+.proj-badge.ok{background:var(--ok-soft);color:#12815f}
+.proj-badge.wait{background:#fff0d8;color:#a4580c}
+.proj-badge.info{background:#eaf0ff;color:#3a63c9}
+body.night .proj-badge.info{background:#1c2a45;color:#8db2ff}
+body.night .proj-badge.wait{background:#3a2a10;color:#ffc06b}
+.proj b{font-size:11.5px;font-weight:800;letter-spacing:-.4px;line-height:1.3;margin-top:4px}
+.proj em{font-size:9px;font-style:normal;color:var(--ink-soft);letter-spacing:-.25px;line-height:1.35}
+.proj-metric{
+  margin-top:auto;padding-top:6px;font-size:9.5px;font-weight:700;color:var(--ink-faint);
+  letter-spacing:-.2px;font-variant-numeric:tabular-nums;line-height:1.3;
+}
+.proj-links{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.proj-links a{
+  font-size:9px;font-weight:800;color:#2b63c8;text-decoration:none;
+  background:#eaf0ff;border-radius:6px;padding:3px 6px;letter-spacing:-.2px;
+}
+body.night .proj-links a{background:#1c2a45;color:#8db2ff}
+
+/* ── 디데이 · 루틴 ─────────────────────────── */
+.dday-strip{
+  display:flex;gap:7px;overflow-x:auto;padding:10px 1px 3px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.dday-strip::-webkit-scrollbar{display:none}
+.dday{
+  flex:0 0 auto;display:flex;align-items:center;gap:8px;
+  padding:8px 11px 8px 9px;border-radius:12px;
+  background:var(--bg-warm);border:1.5px solid var(--card-line);
+}
+.dday-num{
+  font-size:13px;font-weight:900;letter-spacing:-.6px;color:#c0392b;
+  font-variant-numeric:tabular-nums;min-width:34px;text-align:center;
+}
+.dday-num.soon{color:#d9822b}
+.dday-num.far{color:var(--ink-soft)}
+.dday-num.today{color:#fff;background:#e0503c;border-radius:6px;padding:1px 5px}
+.dday-meta{min-width:0}
+.dday-meta b{display:block;font-size:11px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;line-height:1.3}
+.dday-meta em{display:block;font-size:9px;font-style:normal;color:var(--ink-soft);letter-spacing:-.15px;white-space:nowrap;line-height:1.35}
+.dday-meta .mini{
+  display:inline-block;font-size:8px;font-weight:800;color:#8a5cc0;background:#f1eaff;
+  border-radius:4px;padding:1px 4px;margin-left:3px;vertical-align:1px;
+}
+body.night .dday-meta .mini{background:#2a2140;color:#c0a6ff}
+
+.routine-strip{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.rt{
+  display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;
+  padding:5px 9px;border-radius:9px;background:var(--card);
+  border:1.5px solid var(--card-line);color:var(--ink-soft);letter-spacing:-.25px;
+}
+.rt b{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;font-weight:800;letter-spacing:0}
+.rt.done{opacity:.45}
+.rt.now{background:var(--ok-soft);border-color:#b9ead9;color:#12815f}
+.rt.next{border-color:#c7d8ff;color:#3a63c9;background:#f2f6ff}
+body.night .rt.next{background:#182742;border-color:#2c4370;color:#8db2ff}
 
 /* ── 푸터 ─────────────────────────────────── */
 .foot{margin-top:16px;text-align:center;padding:0 4px 6px}

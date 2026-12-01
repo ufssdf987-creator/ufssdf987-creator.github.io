@@ -97,20 +97,92 @@
     </div>
   </section>
 
+  <nav class="quicknav" id="quicknav" aria-label="빠른 이동">
+    <a href="#rolePanel" class="is-active">🧩 역할</a>
+    <a href="#projPanel">📌 프로젝트</a>
+    <a href="#ddayPanel">⏳ 디데이</a>
+    <a href="#rooms">🏢 사무실</a>
+    <a href="#timelinePanel">🕒 루틴</a>
+    <a href="#memoPanel">📝 메모</a>
+  </nav>
+
+  <section class="panel" id="rolePanel">
+    <div class="panel-head">
+      <h2>🧩 역할 분담</h2>
+      <span class="panel-tag">한도 정리</span>
+    </div>
+    <p class="panel-sub">한도 때문에 못 하는 일은 아래 두 곳으로 넘깁니다.</p>
+    <div class="role-grid">
+      <article class="role" data-tier="1">
+        <div class="role-head">
+          <span class="role-ico" aria-hidden="true">🤍</span>
+          <b>피클</b>
+          <span class="role-badge">일일 한도 내</span>
+        </div>
+        <p class="role-sub">핵심 실행 담당</p>
+        <ul>
+          <li>네이버 블로그 발행·임시저장·댓글 답글</li>
+          <li>서치콘솔 색인 요청 <b>17:10</b></li>
+          <li>애드센스·웹앱 수정 배포</li>
+          <li><b>09:07</b> 아침 브리핑</li>
+        </ul>
+      </article>
+
+      <article class="role" data-tier="2">
+        <div class="role-head">
+          <span class="role-ico" aria-hidden="true">⚙️</span>
+          <b>GitHub Actions</b>
+          <span class="role-badge">0원 · 한도 무관</span>
+        </div>
+        <p class="role-sub">자동 점검 담당</p>
+        <ul>
+          <li>웹앱 47종·파이업 정상 작동(HTTP 200)</li>
+          <li>사이트맵·ads.txt 확인</li>
+          <li>응답시간 기록 → 이 화면에 표시</li>
+        </ul>
+        <p class="role-state" id="roleAutoState">상태 확인 중…</p>
+      </article>
+
+      <article class="role" data-tier="3">
+        <div class="role-head">
+          <span class="role-ico" aria-hidden="true">💻</span>
+          <b>오멘16 로컬AI</b>
+          <span class="role-badge">0원 · 밤샘 가능</span>
+        </div>
+        <p class="role-sub">초안 대량 생성 담당</p>
+        <ul>
+          <li>블로그 초안 대량 생성</li>
+          <li>후킹 제목 뽑기</li>
+          <li>전자책·웹앱 아이디어 초고</li>
+        </ul>
+        <p class="role-state">내 PC(오멘16)가 켜져 있을 때 동작해요</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel" id="projPanel">
+    <div class="panel-head">
+      <h2>📌 진행 중 프로젝트</h2>
+      <span class="panel-tag">현황</span>
+    </div>
+    <div class="proj-grid" id="projGrid"></div>
+  </section>
+
+  <section class="panel" id="ddayPanel">
+    <div class="panel-head">
+      <h2>⏳ 디데이 · 매일 루틴</h2>
+      <span class="panel-tag" id="ddayTag">D-Day</span>
+    </div>
+    <div class="dday-strip" id="ddayStrip"></div>
+    <div class="routine-strip" id="routineStrip"></div>
+    <p class="panel-sub tiny" id="ddayFoot"></p>
+  </section>
+
   <nav class="filters" id="filters" aria-label="부서 필터">
     <button class="chip is-on" data-dept="all" type="button">전체 <b>12</b></button>
   </nav>
 
   <main id="rooms" class="rooms"></main>
-
-  <section class="panel" id="autoPanel">
-    <div class="panel-head">
-      <h2>🤖 자동 점검 · GitHub Actions</h2>
-      <span class="panel-tag" id="autoTag">확인 중</span>
-    </div>
-    <p class="panel-sub">하늘 사용 한도와 상관없이, GitHub 서버가 정해진 시각에 사이트를 직접 확인합니다.</p>
-    <div class="auto-grid" id="autoGrid"></div>
-  </section>
 
   <section class="panel" id="timelinePanel">
     <div class="panel-head">
@@ -121,15 +193,28 @@
     <ol class="timeline" id="timeline"></ol>
   </section>
 
+  <section class="panel" id="autoPanel">
+    <div class="panel-head">
+      <h2>🤖 자동 점검 · GitHub Actions</h2>
+      <span class="panel-tag" id="autoTag">확인 중</span>
+    </div>
+    <p class="panel-sub">하늘 사용 한도와 상관없이, GitHub 서버가 정해진 시각에 사이트를 직접 확인합니다.</p>
+    <div class="auto-grid" id="autoGrid"></div>
+  </section>
+
   <section class="panel" id="memoPanel">
     <div class="panel-head">
       <h2>📝 내 메모 · 할 일</h2>
       <span class="panel-tag" id="memoCount">0</span>
     </div>
     <form class="memo-form" id="memoForm" autocomplete="off">
-      <input id="memoInput" type="text" maxlength="80" placeholder="오늘 할 일을 적어두세요 (예: 임시저장 3편 확인)" aria-label="메모 입력">
-      <button type="submit" aria-label="메모 추가">추가</button>
+      <input id="memoInput" type="text" maxlength="80" placeholder="할 일이나 아이디어를 적어두세요" aria-label="메모 입력">
+      <button type="submit" aria-label="추가">추가</button>
     </form>
+    <div class="memo-kinds" role="group" aria-label="메모 종류">
+      <button type="button" class="kind is-on" data-kind="task">✅ 할 일</button>
+      <button type="button" class="kind" data-kind="idea">💡 아이디어</button>
+    </div>
     <ul class="memo-list" id="memoList"></ul>
     <p class="panel-sub tiny">이 브라우저에만 저장돼요. 다른 기기와는 공유되지 않아요.</p>
   </section>

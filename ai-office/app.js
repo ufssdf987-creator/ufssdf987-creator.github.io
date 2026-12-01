@@ -203,7 +203,41 @@
   var ONCE = [
     { date: '2026-12-02', at: '09:00', title: '피클 협업 수익 변화 1주 체크', desc: '블로그·쿠팡·애드센스·파이업·크몽 수익 변화 비교', who: ['haneul', 'ads', 'partner', 'pie'] },
     { date: '2026-12-04', at: '10:00', title: '블로그스캔 무료체험 해지', desc: '월 22,000원 유료 전환 전에 해지 + 노출 상태 확인', who: ['gift'] },
+    { date: '2026-12-09', at: '23:59', title: '마이세움 체험단 마감', desc: '검토 중 — 지원 여부 결정 필요', who: ['gift'] },
     { date: '2027-01-02', at: '09:00', title: '웹앱 세법·지원금 반기 점검', desc: '세법·최저임금·지원금 바뀐 값 반영', who: ['calc'] }
+  ];
+
+  var DDAYS = [
+    { date: '2026-12-02', at: '09:00', title: '수익 1주 체크', sub: '12/02 09:00 · 블로그·쿠팡·애드센스' },
+    { date: '2026-12-04', at: '10:00', title: '블로그스캔 해지', sub: '12/04 10:00 · 월 22,000원 전환 전' },
+    { date: '2026-12-09', at: '23:59', title: '마이세움 체험단 마감', sub: '12/09 · 검토 중', mini: '검토 중' }
+  ];
+
+  var PROJECTS = [
+    {
+      id: 'webapp', ico: '🧮', title: '수익형 웹앱 47종', sub: '허브 + 생활 계산기 전체',
+      href: 'https://ufssdf987-creator.github.io/', badge: { t: '정상', c: 'ok' },
+      metric: '점검 기록 불러오는 중…'
+    },
+    {
+      id: 'pie', ico: '💠', title: '파이업 웹앱', sub: '무료 가입 우선 동선 v1.2.1',
+      href: 'https://ufssdf987-creator.github.io/skin-pieup/', badge: { t: '운영 중', c: 'ok' },
+      metric: '가입 3칸 무료 → 크리에이터 365,000원 세트'
+    },
+    {
+      id: 'ads', ico: '💵', title: '애드센스 · 서치콘솔', sub: '심사 · 색인 상태',
+      badge: { t: '준비 중', c: 'wait' },
+      metric: '애드센스 11/29 확인 · 색인은 매일 17:10',
+      links: [
+        { t: '애드센스', u: 'https://adsense.google.com/' },
+        { t: '서치콘솔', u: 'https://search.google.com/search-console' }
+      ]
+    },
+    {
+      id: 'kmong', ico: '📚', title: '크몽 전자책 22종', sub: '심사 대기',
+      badge: { t: '대기', c: 'info' },
+      metric: '승인 전이라 판매 링크 없음'
+    }
   ];
 
   /* ── 잠금 화면 ───────────────────────────────────────────────── */
@@ -522,7 +556,7 @@
     var lastMin = kstNow().min;
     setInterval(function () {
       var n = kstNow();
-      if (n.min !== lastMin) { lastMin = n.min; applyStatus(); renderTimeline(); }
+      if (n.min !== lastMin) { lastMin = n.min; applyStatus(); renderTimeline(); renderDday(); }
     }, 20000);
 
     /* ── 테마 ── */
@@ -589,20 +623,74 @@
         });
       });
 
-      ONCE.forEach(function (o) {
-        var off = dayDiffFrom(parseDate(o.date), now);
-        if (off < 0) return;
-        var t = hm(o.at), start = t.h * 60 + t.m, p = o.date.split('-');
-        items.push({
-          sort: off * 1440 + start, at: o.at, dayOff: off, dur: 40, title: o.title, desc: o.desc,
-          who: o.who, dateLabel: (+p[1]) + '/' + (+p[2]),
-          now: false, past: off === 0 && now.min >= start
-        });
-      });
-
       items.sort(function (a, b) { return a.sort - b.sort; });
       return items.filter(function (i) { return i.dayOff <= 3; })
         .concat(items.filter(function (i) { return i.dayOff > 3; }));
+    }
+
+    /* ── 진행 중 프로젝트 ── */
+    function renderProjects(status) {
+      var grid = document.getElementById('projGrid');
+      if (!grid) return;
+      grid.innerHTML = PROJECTS.map(function (p) {
+        var metric = p.metric, badge = p.badge;
+        if (p.id === 'webapp') {
+          if (status && status.pages_total) {
+            metric = status.ok + '/' + status.pages_total + ' 정상 · 평균 ' + status.avg_ms + 'ms';
+            badge = (status.ok === status.pages_total) ? { t: '정상', c: 'ok' } : { t: '확인 필요', c: 'wait' };
+          } else {
+            metric = '점검 기록 없음 · 자동 점검 대기';
+            badge = { t: '확인 중', c: '' };
+          }
+        }
+        var inner =
+          '<div class="proj-top"><span class="proj-ico" aria-hidden="true">' + p.ico + '</span>' +
+          '<span class="proj-badge ' + badge.c + '">' + badge.t + '</span></div>' +
+          '<b>' + p.title + '</b>' +
+          '<em>' + p.sub + '</em>' +
+          '<span class="proj-metric">' + metric + '</span>' +
+          (p.links ? '<span class="proj-links">' + p.links.map(function (l) {
+            return '<a href="' + l.u + '" target="_blank" rel="noopener">' + l.t + ' ↗</a>';
+          }).join('') + '</span>' : '');
+
+        return p.href
+          ? '<a class="proj" href="' + p.href + '" target="_blank" rel="noopener">' + inner + '</a>'
+          : '<div class="proj">' + inner + '</div>';
+      }).join('');
+    }
+
+    /* ── 디데이 · 매일 루틴 ── */
+    function renderDday() {
+      var now = kstNow();
+      var strip = document.getElementById('ddayStrip');
+      if (strip) {
+        strip.innerHTML = DDAYS.map(function (d) {
+          var diff = dayDiffFrom(parseDate(d.date), now);
+          var label, cls;
+          if (diff === 0) { label = '오늘'; cls = 'today'; }
+          else if (diff > 0) { label = 'D-' + diff; cls = diff <= 2 ? '' : (diff <= 7 ? 'soon' : 'far'); }
+          else { label = '지남'; cls = 'far'; }
+          return '<div class="dday">' +
+            '<span class="dday-num ' + cls + '">' + label + '</span>' +
+            '<div class="dday-meta"><b>' + d.title +
+              (d.mini ? '<span class="mini">' + d.mini + '</span>' : '') + '</b>' +
+              '<em>' + d.sub + '</em></div></div>';
+        }).join('');
+      }
+
+      var rs = document.getElementById('routineStrip');
+      if (rs) {
+        rs.innerHTML = DAILY.filter(function (r) { return !r.paused; }).map(function (r) {
+          var t = hm(r.at), start = t.h * 60 + t.m;
+          var cls = 'done', tail = '지남';
+          if (now.min >= start && now.min < start + r.dur) { cls = 'now'; tail = '진행 중'; }
+          else if (now.min < start) { cls = 'next'; tail = '예정'; }
+          return '<span class="rt ' + cls + '"><b>' + r.at + '</b> ' + r.title + ' · ' + tail + '</span>';
+        }).join('');
+      }
+
+      var foot = document.getElementById('ddayFoot');
+      if (foot) foot.textContent = '그 밖의 예정 · 2027-01-02 웹앱 세법·지원금 반기 점검';
     }
 
     function renderTimeline() {
@@ -625,6 +713,25 @@
 
     renderRooms();
     renderTimeline();
+    renderProjects(null);
+    renderDday();
+
+    /* ── 빠른 이동 탭 활성 표시 ── */
+    (function () {
+      var nav = document.getElementById('quicknav');
+      if (!nav || !('IntersectionObserver' in window)) return;
+      var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+      var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var i = targets.indexOf(en.target);
+          if (i < 0) return;
+          links.forEach(function (a, j) { a.classList.toggle('is-active', i === j); });
+        });
+      }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+      targets.forEach(function (t) { if (t) obs.observe(t); });
+    })();
 
     /* ── 상세 시트 ── */
     var sheet = document.getElementById('sheet');
@@ -708,11 +815,13 @@
     var memos = [];
     try { memos = JSON.parse(safeGet(MEMO_KEY) || '[]'); } catch (e) { memos = []; }
     if (!Array.isArray(memos)) memos = [];
+    memos.forEach(function (m) { if (m.kind !== 'idea') m.kind = 'task'; });
 
     var memoList = document.getElementById('memoList');
     var memoForm = document.getElementById('memoForm');
     var memoInput = document.getElementById('memoInput');
     var memoCount = document.getElementById('memoCount');
+    var memoKind = 'task';
 
     function saveMemos() { safeStore(MEMO_KEY, JSON.stringify(memos)); }
 
@@ -722,21 +831,52 @@
       });
     }
 
-    function renderMemos() {
-      memoList.innerHTML = memos.map(function (m) {
-        return '<li class="memo-item' + (m.done ? ' done' : '') + '" data-id="' + m.id + '">' +
-          '<button class="check" type="button" aria-label="완료 표시">✓</button>' +
-          '<span class="txt">' + escapeHTML(m.text) + '</span>' +
-          '<button class="del" type="button" aria-label="삭제">✕</button></li>';
-      }).join('');
-      memoCount.textContent = memos.filter(function (m) { return !m.done; }).length + '개 남음';
+    function itemHTML(m) {
+      var idea = m.kind === 'idea';
+      return '<li class="memo-item' + (m.done ? ' done' : '') + (idea ? ' idea' : '') + '" data-id="' + m.id + '">' +
+        (idea
+          ? '<span class="bullet" aria-hidden="true">💡</span>'
+          : '<button class="check" type="button" aria-label="완료 표시">✓</button>') +
+        '<span class="txt">' + escapeHTML(m.text) + '</span>' +
+        '<button class="del" type="button" aria-label="삭제">✕</button></li>';
     }
+
+    function renderMemos() {
+      var tasks = memos.filter(function (m) { return m.kind !== 'idea'; });
+      var ideas = memos.filter(function (m) { return m.kind === 'idea'; });
+      var html = '';
+      if (tasks.length) {
+        html += '<li class="memo-group-title">✅ 할 일 · ' + tasks.filter(function (m) { return !m.done; }).length + '개 남음</li>';
+        html += tasks.map(itemHTML).join('');
+      }
+      if (ideas.length) {
+        html += '<li class="memo-group-title">💡 아이디어 · ' + ideas.length + '개</li>';
+        html += ideas.map(itemHTML).join('');
+      }
+      if (!html) {
+        html = '<li class="memo-empty">아직 비어 있어요. 할 일이나 아이디어를 적어보세요!</li>';
+      }
+      memoList.innerHTML = html;
+      memoCount.textContent = tasks.filter(function (m) { return !m.done; }).length + '개 남음';
+    }
+
+    document.querySelectorAll('.memo-kinds .kind').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        memoKind = btn.dataset.kind;
+        document.querySelectorAll('.memo-kinds .kind').forEach(function (b) {
+          b.classList.toggle('is-on', b === btn);
+        });
+        memoInput.placeholder = memoKind === 'idea'
+          ? '아이디어를 적어두세요 (예: 계산기 48호 알바 급여)'
+          : '할 일을 적어두세요 (예: 임시저장 3편 확인)';
+      });
+    });
 
     memoForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var v = memoInput.value.trim();
       if (!v) return;
-      memos.unshift({ id: 'm' + Date.now(), text: v, done: false });
+      memos.unshift({ id: 'm' + Date.now(), text: v, done: false, kind: memoKind });
       memoInput.value = '';
       saveMemos(); renderMemos();
     });
@@ -803,9 +943,19 @@
           : '<div class="auto-note">예약 자동화는 아직 연결 전이에요. 위 값은 마지막 수동 점검 결과입니다.</div>');
     }
 
+    function setRoleState(data) {
+      var el = document.getElementById('roleAutoState');
+      if (!el) return;
+      var auto = data && data.source === 'github-actions';
+      el.className = 'role-state' + (auto ? ' on' : '');
+      el.textContent = auto
+        ? '● 가동 중 · 마지막 점검 ' + data.checked_at_kst
+        : '○ 예약 연결 전 · 마지막 수동 점검 ' + (data && data.checked_at_kst ? data.checked_at_kst : '-');
+    }
+
     fetch('./status.json?_=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('no status'); return r.json(); })
-      .then(renderAuto)
-      .catch(function () { renderAuto(null); });
+      .then(function (data) { renderAuto(data); renderProjects(data); setRoleState(data); })
+      .catch(function () { renderAuto(null); setRoleState(null); });
   }
 })();
