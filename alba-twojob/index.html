@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VT5ZN84FWQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VT5ZN84FWQ');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 알바·투잡 실수령액 계산기 | 최저임금 10,320원 주휴수당·3.3% vs 4대보험</title>
+<meta name="description" content="2026 최저임금 10,320원과 주휴수당으로 알바 월 급여를 계산하고, 3.3% 프리랜서와 4대보험 근로자의 실수령액을 나란히 비교합니다. 부업·투잡 소득의 5월 종합소득세 추가납부액과 건강보험료까지 한 화면에서 확인하세요.">
+<meta name="keywords" content="알바 실수령액 계산기, 알바 급여 계산, 2026 최저임금 10320, 최저시급, 주휴수당 계산, 3.3% 프리랜서, 4대보험 알바, 투잡 세금, N잡 세금, 부업 종합소득세, 5월 종합소득세, 건강보험료 추가, 피부양자, 아르바이트 주휴수당, 연장수당 야간수당">
+<meta name="author" content="이안이 아빠의 공간">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ufssdf987-creator.github.io/alba-twojob/">
+<meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070c16" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="알바·투잡">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2026 알바·투잡 실수령 &amp; N잡 세금 계산기">
+<meta property="og:title" content="2026 알바·투잡 실수령 계산기 — 3.3% vs 4대보험">
+<meta property="og:description" content="최저임금 10,320원 주휴수당부터 3.3%와 4대보험 실수령 비교, 부업 5월 종합소득세·건강보험료까지 한 번에 계산합니다.">
+<meta property="og:url" content="https://ufssdf987-creator.github.io/alba-twojob/">
+<meta property="og:image" content="https://ufssdf987-creator.github.io/alba-twojob/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2026 알바·투잡 실수령 계산기 — 주휴수당과 3.3% vs 4대보험">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 알바·투잡 실수령 계산기 — 3.3% vs 4대보험">
+<meta name="twitter:description" content="주 20시간 알바의 주휴수당과 실수령액, 3.3%와 4대보험 중 뭐가 나은지, 부업 5월 세금까지.">
+<meta name="twitter:image" content="https://ufssdf987-creator.github.io/alba-twojob/icons/og-image.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('atj.theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light'));
+    } catch (e) { /* 저장소 접근 불가 시 기본 라이트 */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 알바·투잡 실수령 & N잡 세금 계산기",
+  "url": "https://ufssdf987-creator.github.io/alba-twojob/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "2026년 최저임금 10,320원과 근로기준법 주휴수당(주 15시간 이상) 기준으로 알바 월 급여와 실수령액을 계산하고, 3.3% 사업소득 원천징수와 4대보험 근로자의 실수령액을 비교합니다. 연장·야간·휴일 가산수당, 퇴직금, 부업 소득의 5월 종합소득세 추가납부액과 직장가입자 보수외소득 건강보험료까지 함께 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "2026 최저임금 10,320원 기준 시급·주 근로시간으로 월 급여 계산",
+    "주 15시간 이상 주휴수당(주 소정근로시간÷40×8시간) 자동 반영",
+    "연장 1.5배·야간 0.5배·휴일 1.5배 가산수당 계산",
+    "3.3% 프리랜서와 4대보험 근로자 월·연 실수령액 비교",
+    "1년 이상 근속 시 퇴직금 1개월분 안내",
+    "본업 급여에 부업 소득을 더한 5월 종합소득세 추가납부·환급 계산",
+    "보수외소득 2,000만원 초과 시 건강보험료 추가와 피부양자 위험 안내"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026년 최저임금은 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 최저임금은 시급 10,320원입니다. 하루 8시간, 주 5일(주 40시간) 근무 기준으로 월 209시간을 곱한 월 환산액은 2,156,880원입니다. 주휴수당을 포함한 금액이며, 수습 기간에도 3개월 이내라면 최저임금의 90% 이상을 지급해야 합니다(1년 이상 근로계약, 단순노무 제외)." }
+    },
+    {
+      "@type": "Question",
+      "name": "주휴수당은 언제 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "1주 소정근로시간이 15시간 이상이고 그 주의 소정근로일을 개근하면 받을 수 있습니다. 금액은 1일 소정근로시간에 시급을 곱한 값이고, 주 40시간 미만 근로자는 (주 소정근로시간 ÷ 40) × 8시간으로 계산합니다. 주 20시간 근무라면 주휴시간은 4시간, 시급 10,320원이면 주 41,280원입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "3.3% 떼는 알바와 4대보험 알바 중 뭐가 유리한가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "당장 받는 현금은 3.3%가 조금 많습니다. 4대보험은 근로자 부담이 월 급여의 9% 안팎이기 때문입니다. 하지만 4대보험 근로자는 1년 이상 근속하면 퇴직금(1개월분), 실업급여, 산재·건강보험 혜택을 받고, 소득이 낮으면 소득세가 0원인 경우도 많습니다. 반대로 3.3% 사업소득은 5월 종합소득세 신고 때 더 낼 수 있고, 소득이 잡히면 건강보험료·피부양자 자격에도 영향을 줍니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "부업으로 번 돈도 5월에 세금을 내나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 3.3%만 떼고 받은 사업소득(프리랜서·강사·배달·블로그 수익 등)은 다음 해 5월 종합소득세 신고 때 본업 근로소득과 합산됩니다. 3.3%는 미리 낸 세금이라 최종 세금이 그보다 적으면 돌려받고, 많으면 차액을 더 냅니다. 부업 소득이 연 300만원 이하면 신고 의무가 면제되는 경우가 있지만, 3.3%를 떼였다면 환급을 받으려면 신고해야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "부업 소득이 있으면 건강보험료가 오르나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "직장가입자는 보수외소득(이자·배당·사업·기타소득)이 연 2,000만원을 넘으면 초과분에 대해 추가 건강보험료가 붙습니다. 연간 보수외소득이 2,000만원 이하라면 추가 보험료는 없지만, 가족의 피부양자로 등록된 경우 연 소득 2,000만원을 넘으면 피부양자 자격을 잃을 수 있습니다." }
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img" focusable="false">
+          <defs>
+            <linearGradient id="atGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#0d9488"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="46" height="46" rx="13" fill="none" stroke="currentColor" stroke-opacity=".18"/>
+          <circle cx="21" cy="24" r="12.5" fill="none" stroke="url(#atGrad)" stroke-width="2.6"/>
+          <path d="M21 16.5V24l5 3.2" fill="none" stroke="url(#atGrad)" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="34" cy="33" r="7.5" fill="url(#atGrad)"/>
+          <text x="34" y="36.4" text-anchor="middle" font-size="9" font-weight="800" fill="#04231f">₩</text>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>알바·투잡 실수령</h1>
+        <p>최저임금 · 주휴수당 · 3.3% vs 4대보험</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="icon-btn install-btn" id="installBtn" hidden>앱 설치</button>
+      <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-label="화면 테마 바꾸기" title="라이트/다크 전환">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="메뉴 선택">
+    <button type="button" class="tab is-active" id="tabAlba" data-tab="alba" role="tab" aria-selected="true" aria-controls="panelAlba" tabindex="0">
+      <span class="tab-emoji" aria-hidden="true">🕒</span>
+      <span class="tab-label">알바 실수령</span>
+    </button>
+    <button type="button" class="tab" id="tabSide" data-tab="side" role="tab" aria-selected="false" aria-controls="panelSide" tabindex="-1">
+      <span class="tab-emoji" aria-hidden="true">💼</span>
+      <span class="tab-label">투잡 세금</span>
+    </button>
+  </nav>
+
+  <main id="main">
+    <div class="ad-slot" data-ad-slot="top" aria-hidden="true" hidden></div>
+
+    <!-- ══════════ 탭 1: 알바 실수령 ══════════ -->
+    <section class="panel is-active" id="panelAlba" role="tabpanel" aria-labelledby="tabAlba" tabindex="0">
+      <section class="card">
+        <div class="card-head">
+          <h2>시급과 주 근무시간만</h2>
+          <p class="card-sub">2026 최저임금은 <strong>10,320원</strong>입니다. 주휴수당과 3.3%·4대보험을 자동으로 반영합니다.</p>
+        </div>
+
+        <div class="quick-summary">
+          <div class="qs-cell">
+            <span>월 급여(세전)</span>
+            <strong id="qsGross">—</strong>
+          </div>
+          <div class="qs-cell">
+            <span>주휴수당</span>
+            <strong id="qsHoliday">—</strong>
+          </div>
+          <div class="qs-cell">
+            <span>월 실수령(3.3%)</span>
+            <strong id="qsNet">—</strong>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="inHourly">시급</label>
+            <span class="badge-soft" id="hourlyBadge">0원</span>
+          </div>
+          <div class="input-wrap">
+            <input id="inHourly" type="number" inputmode="numeric" min="0" max="1000000" step="10" value="" placeholder="예: 10,320" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <div class="chips" role="group" aria-label="시급 빠른 선택">
+            <button type="button" data-field="hourly" data-value="10320">2026 최저 10,320</button>
+            <button type="button" data-field="hourly" data-value="11000">11,000</button>
+            <button type="button" data-field="hourly" data-value="12000">12,000</button>
+            <button type="button" data-field="hourly" data-value="15000">15,000</button>
+          </div>
+          <p class="field-help" id="minWageNote">2026년 최저임금 10,320원보다 낮으면 최저임금법 위반입니다(수습 3개월·단순노무 제외).</p>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="inWeekly">주 소정근로시간</label>
+            <span class="badge-soft" id="weeklyBadge">0시간</span>
+          </div>
+          <div class="input-wrap">
+            <input id="inWeekly" type="number" inputmode="numeric" min="0" max="80" step="1" value="" placeholder="예: 20" autocomplete="off">
+            <span class="unit">시간 / 주</span>
+          </div>
+          <div class="chips" role="group" aria-label="주 근무시간 빠른 선택">
+            <button type="button" data-field="weekly" data-value="10">주 10시간</button>
+            <button type="button" data-field="weekly" data-value="15">15시간</button>
+            <button type="button" data-field="weekly" data-value="20">20시간</button>
+            <button type="button" data-field="weekly" data-value="30">30시간</button>
+            <button type="button" data-field="weekly" data-value="40">40시간</button>
+          </div>
+          <p class="field-help">계약서에 적힌 <strong>하루 근무시간 × 주 근무일수</strong>입니다. 주 15시간 이상이면 주휴수당이 붙습니다.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label">주 근무일수</label>
+            <span class="badge-soft" id="daysBadge">5일</span>
+          </div>
+          <div class="stepper">
+            <button type="button" id="daysMinus" aria-label="근무일 하루 줄이기">−</button>
+            <output id="daysValue" for="daysMinus daysPlus">5</output>
+            <button type="button" id="daysPlus" aria-label="근무일 하루 늘리기">+</button>
+          </div>
+        </div>
+
+        <details class="mini-box">
+          <summary>연장·야간·휴일 근로 시간 <span class="summary-hint" id="extraHint">0시간</span></summary>
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label" for="inOvertime">연장 <small>월</small></label>
+              <div class="input-wrap input-wrap-sm">
+                <input id="inOvertime" type="number" inputmode="numeric" min="0" max="200" step="1" value="" placeholder="0" autocomplete="off">
+                <span class="unit">시간</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="inNight">야간 <small>22~06시</small></label>
+              <div class="input-wrap input-wrap-sm">
+                <input id="inNight" type="number" inputmode="numeric" min="0" max="200" step="1" value="" placeholder="0" autocomplete="off">
+                <span class="unit">시간</span>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="inHolidayWork">휴일 근로 <small>월, 8시간 이내</small></label>
+            <div class="input-wrap input-wrap-sm">
+              <input id="inHolidayWork" type="number" inputmode="numeric" min="0" max="100" step="1" value="" placeholder="0" autocomplete="off">
+              <span class="unit">시간</span>
+            </div>
+            <p class="field-help">연장 1.5배, 야간 0.5배 추가, 휴일 8시간 이내 1.5배로 계산합니다. 5인 미만 사업장은 가산수당 의무가 없을 수 있습니다.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="card result-card" id="calcResultCard">
+        <div class="result-head">
+          <div>
+            <p class="result-label" id="totalLabel">월 실수령액 (3.3%)</p>
+            <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="totalAmount">0</span><span class="won">원</span></p>
+            <p class="result-sub" id="totalSub">시급과 주 근무시간을 넣으면 바로 계산됩니다.</p>
+          </div>
+          <span class="tier-badge" id="netBadge">입력 대기</span>
+        </div>
+
+        <div class="chips chips-3" role="group" aria-label="급여 유형 선택">
+          <button type="button" class="is-active" data-paytype="freelance">3.3% 프리랜서</button>
+          <button type="button" data-paytype="employee">4대보험 근로자</button>
+        </div>
+
+        <div class="breakdown" id="breakRows"></div>
+
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <span>월 급여(세전)</span>
+            <strong id="statGross">—</strong>
+          </div>
+          <div class="stat-cell">
+            <span>공제 합계</span>
+            <strong id="statDeduct">—</strong>
+          </div>
+          <div class="stat-cell">
+            <span>연 실수령</span>
+            <strong id="statAnnual">—</strong>
+          </div>
+          <div class="stat-cell">
+            <span>실효 시급</span>
+            <strong id="statEffective">—</strong>
+          </div>
+        </div>
+
+        <p class="insight" id="calcInsight">시급과 주 근무시간을 넣으면 3.3%와 4대보험 실수령액을 함께 비교합니다.</p>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="shareResult">
+            <span aria-hidden="true">📋</span> 결과 복사하기
+          </button>
+        </div>
+      </section>
+
+      <div class="ad-slot" data-ad-slot="mid" aria-hidden="true" hidden></div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>3.3% vs 4대보험, 한눈에</h2>
+          <p class="card-sub">같은 급여라도 떼는 돈과 받는 혜택이 다릅니다. <strong>당장 현금</strong>과 <strong>1년 뒤</strong>를 같이 보세요.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table data-table--num">
+            <caption class="sr-only">3.3% 프리랜서와 4대보험 근로자 비교</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">3.3% 프리랜서</th><th scope="col">4대보험 근로자</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">월 급여</th><td id="cmpGross1">—</td><td id="cmpGross2">—</td></tr>
+              <tr><th scope="row">떼는 돈</th><td id="cmpTax1">—</td><td id="cmpTax2">—</td></tr>
+              <tr><th scope="row">월 실수령</th><td id="cmpNet1">—</td><td id="cmpNet2">—</td></tr>
+              <tr><th scope="row">연 실수령</th><td id="cmpAnnual1">—</td><td id="cmpAnnual2">—</td></tr>
+              <tr><th scope="row">퇴직금(1년)</th><td>없음</td><td id="cmpSeverance">—</td></tr>
+              <tr><th scope="row">실업급여·산재</th><td>없음</td><td>가입 시 적용</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="insight" id="compareInsight"></p>
+        <ul class="tips">
+          <li><strong>4대보험은 월 급여의 9% 안팎</strong>을 근로자가 냅니다. 국민연금 4.75%, 건강보험 3.595%, 장기요양 0.4724%, 고용보험 0.9%입니다.</li>
+          <li><strong>퇴직금은 1년 이상 근속</strong>하면 1개월분 이상이 쌓입니다. 3.3% 계약에는 퇴직금이 없습니다.</li>
+          <li><strong>주 15시간 미만</strong>이면 주휴수당·연차·퇴직금이 없고, 4대보험도 일부만 적용됩니다.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>이번 달 급여 항목</h2>
+          <p class="card-sub">주휴수당과 가산수당이 얼마씩 붙는지 확인하세요.</p>
+        </div>
+        <div class="breakdown" id="payRows"></div>
+        <p class="field-help" id="holidayNote"></p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>주휴수당, 이렇게 계산합니다</h2>
+          <p class="card-sub">주 15시간 이상 · 소정근로일 개근이면 받을 수 있습니다.</p>
+        </div>
+        <div class="formula-box">
+          <div class="formula-step">
+            <span class="formula-num">1</span>
+            <div><strong>주휴시간</strong><p>주 40시간 이상이면 8시간, 40시간 미만이면 (주 소정근로시간 ÷ 40) × 8시간. 주 20시간이면 4시간입니다.</p></div>
+          </div>
+          <div class="formula-step">
+            <span class="formula-num">2</span>
+            <div><strong>주휴수당</strong><p>주휴시간 × 시급. 주 20시간 · 시급 10,320원이면 주 41,280원, 월 약 17만 9,000원입니다.</p></div>
+          </div>
+          <div class="formula-step">
+            <span class="formula-num">3</span>
+            <div><strong>월 환산</strong><p>(주 소정근로 + 주휴시간) × 시급 × 4.345주. 1년은 52.14주라 월 평균 4.345주입니다.</p></div>
+          </div>
+          <div class="formula-step">
+            <span class="formula-num">4</span>
+            <div><strong>가산수당</strong><p>연장 1.5배, 야간 0.5배 추가, 휴일 8시간 이내 1.5배. 5인 이상 사업장에 적용됩니다.</p></div>
+          </div>
+        </div>
+        <ul class="tips">
+          <li><strong>주휴수당은 ‘개근’ 조건</strong>입니다. 지각·조퇴는 개근으로 보지만, 결근하면 그 주 주휴수당이 없습니다.</li>
+          <li><strong>주 15시간 경계</strong>는 4주 평균이 아니라 <strong>1주 단위</strong>로 봅니다. 방학·시험 기간에 시간이 줄어도 그 주가 15시간 이상이면 지급 대상입니다.</li>
+          <li><strong>최저임금 위반 신고</strong>는 노동청(1350)이나 고용노동부 신고 사이트에서 할 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section class="card faq-card">
+        <h2>알바 급여에서 자주 묻는 것</h2>
+        <details class="faq" open>
+          <summary>주휴수당은 언제 받을 수 있나요?</summary>
+          <p>1주 소정근로시간이 <strong>15시간 이상</strong>이고 소정근로일을 개근하면 받을 수 있습니다. 금액은 1일 소정근로시간 × 시급이고, 주 40시간 미만이면 (주 소정근로시간 ÷ 40) × 8시간으로 계산합니다.</p>
+        </details>
+        <details class="faq">
+          <summary>3.3%와 4대보험 중 뭐가 유리한가요?</summary>
+          <p>당장 받는 현금은 3.3%가 조금 많습니다. 4대보험은 근로자 부담이 월 급여의 9% 안팎이기 때문입니다. 대신 4대보험 근로자는 퇴직금·실업급여·산재·건강보험 혜택을 받고, 소득이 낮으면 소득세가 0원인 경우도 많습니다. 3.3%는 5월 종합소득세와 건강보험료로 다시 나올 수 있습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>5인 미만 사업장도 가산수당을 받나요?</summary>
+          <p>5인 미만은 근로기준법 제56조(연장·야간·휴일 가산)가 적용되지 않아 <strong>1.5배 가산수당 의무가 없습니다</strong>. 다만 최저임금·주휴수당·퇴직금·연차는 적용됩니다. 실제 근무한 시간만큼은 시급 그대로 받아야 합니다.</p>
+        </details>
+        <details class="faq">
+          <summary>퇴직금은 얼마나 되나요?</summary>
+          <p>1년 이상 계속 근로하면 <strong>1개월분 급여</strong>(평균임금 30일분) 이상이 쌓입니다. 주 20시간 알바라면 월 급여 107만원 기준 1년에 107만원 안팎입니다. 3.3% 계약에는 퇴직금이 없으니 계약서에 ‘프리랜서’로 적혀 있어도 실제로는 근로자라면 퇴직금을 청구할 수 있는 경우가 많습니다.</p>
+        </details>
+      </section>
+    </section>
+
+    <!-- ══════════ 탭 2: 투잡 세금 ══════════ -->
+    <section class="panel" id="panelSide" role="tabpanel" aria-labelledby="tabSide" tabindex="0" hidden>
+      <div class="ad-slot" data-ad-slot="mid2" aria-hidden="true" hidden></div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>부업, 5월에 얼마 더 낼까</h2>
+          <p class="card-sub">3.3%만 떼고 받은 부업 소득은 <strong>본업과 합산</strong>해 종합소득세를 냅니다.</p>
+        </div>
+
+        <div class="quick-summary">
+          <div class="qs-cell">
+            <span>부업 연 수입</span>
+            <strong id="qsSideRevenue">—</strong>
+          </div>
+          <div class="qs-cell">
+            <span>5월 추가 납부</span>
+            <strong id="qsSettle">—</strong>
+          </div>
+          <div class="qs-cell">
+            <span>건보 추가</span>
+            <strong id="qsHealth">—</strong>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="inDayGross">본업 총급여 <small>연간</small></label>
+            <span class="badge-soft" id="dayBadge">0원</span>
+          </div>
+          <div class="input-wrap">
+            <input id="inDayGross" type="number" inputmode="numeric" min="0" max="200000000" step="1000000" value="" placeholder="예: 40,000,000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <div class="chips" role="group" aria-label="본업 총급여 빠른 선택">
+            <button type="button" data-field="dayGross" data-value="30000000">3,000만</button>
+            <button type="button" data-field="dayGross" data-value="40000000">4,000만</button>
+            <button type="button" data-field="dayGross" data-value="55000000">5,500만</button>
+            <button type="button" data-field="dayGross" data-value="70000000">7,000만</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inSideMonthly">부업 월 수입</label>
+            </div>
+            <div class="input-wrap">
+              <input id="inSideMonthly" type="number" inputmode="numeric" min="0" max="20000000" step="100000" value="" placeholder="예: 1,000,000" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inSideMonths">부업 개월</label>
+            </div>
+            <div class="input-wrap">
+              <input id="inSideMonths" type="number" inputmode="numeric" min="0" max="12" step="1" value="" placeholder="12" autocomplete="off">
+              <span class="unit">개월</span>
+            </div>
+          </div>
+        </div>
+        <div class="chips" role="group" aria-label="부업 수입 빠른 선택">
+          <button type="button" data-field="sideMonthly" data-value="300000">월 30만</button>
+          <button type="button" data-field="sideMonthly" data-value="500000">월 50만</button>
+          <button type="button" data-field="sideMonthly" data-value="1000000">월 100만</button>
+          <button type="button" data-field="sideMonthly" data-value="2000000">월 200만</button>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="inExpenseRate">필요경비율</label>
+            <span class="badge-soft" id="expenseBadge">60%</span>
+          </div>
+          <div class="input-wrap">
+            <input id="inExpenseRate" type="number" inputmode="numeric" min="0" max="100" step="5" value="60" autocomplete="off">
+            <span class="unit">%</span>
+          </div>
+          <div class="chips" role="group" aria-label="필요경비율 빠른 선택">
+            <button type="button" data-field="expenseRate" data-value="0">0% (경비 없음)</button>
+            <button type="button" data-field="expenseRate" data-value="40">40%</button>
+            <button type="button" data-field="expenseRate" data-value="60">60%</button>
+            <button type="button" data-field="expenseRate" data-value="70">70%</button>
+          </div>
+          <p class="field-help">실제 쓴 경비(재료비·교통비·수수료)를 <strong>수입의 몇 %</strong>로 볼지 정합니다. 장부를 쓰지 않으면 업종별 단순경비율(프리랜서·서비스 60~70%대)을 씁니다.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label">부양가족 <small>본인 제외</small></label>
+            </div>
+            <div class="stepper">
+              <button type="button" id="depMinus" aria-label="부양가족 한 명 줄이기">−</button>
+              <output id="depValue" for="depMinus depPlus">0</output>
+              <button type="button" id="depPlus" aria-label="부양가족 한 명 늘리기">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label">자녀 <small>20세 이하</small></label>
+            </div>
+            <div class="stepper">
+              <button type="button" id="kidMinus" aria-label="자녀 한 명 줄이기">−</button>
+              <output id="kidValue" for="kidMinus kidPlus">0</output>
+              <button type="button" id="kidPlus" aria-label="자녀 한 명 늘리기">+</button>
+            </div>
+          </div>
+        </div>
+
+        <details class="mini-box">
+          <summary>본업에서 미리 낸 세금 직접 입력 <span class="summary-hint" id="dayWithheldHint">자동 추정</span></summary>
+          <div class="input-wrap input-wrap-sm">
+            <input id="inDayWithheld" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="" placeholder="0" autocomplete="off" aria-label="본업 기납부세액">
+            <span class="unit">원 / 연</span>
+          </div>
+          <p class="field-help">급여명세서의 소득세+지방소득세를 12개월 더한 금액입니다. 비우면 같은 조건 근로자의 세금으로 추정합니다.</p>
+        </details>
+      </section>
+
+      <section class="card result-card" id="sideResultCard">
+        <div class="result-head">
+          <div>
+            <p class="result-label" id="sideTotalLabel">5월 종합소득세 추가 납부</p>
+            <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="sideTotalAmount">0</span><span class="won">원</span></p>
+            <p class="result-sub" id="sideTotalSub">본업 총급여와 부업 수입을 넣으면 계산됩니다.</p>
+          </div>
+          <span class="tier-badge" id="sideBadge">입력 대기</span>
+        </div>
+
+        <div class="breakdown" id="sideRows"></div>
+
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <span>종합소득세</span>
+            <strong id="sideStatTax">—</strong>
+          </div>
+          <div class="stat-cell">
+            <span>3.3% 원천징수</span>
+            <strong id="sideStatWithheld">—</strong>
+          </div>
+          <div class="stat-cell">
+            <span>부업 실효세율</span>
+            <strong id="sideStatRate">—</strong>
+          </div>
+          <div class="stat-cell">
+            <span>건보 추가</span>
+            <strong id="sideStatHealth">—</strong>
+          </div>
+        </div>
+
+        <p class="insight" id="sideInsight">본업 총급여와 부업 수입을 넣으면 5월에 더 낼 세금이 나옵니다.</p>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="shareSide">
+            <span aria-hidden="true">📋</span> 결과 복사하기
+          </button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>3.3%의 함정</h2>
+          <p class="card-sub">원천징수는 ‘미리 낸 세금’입니다. 최종 세금은 5월에 정해집니다.</p>
+        </div>
+        <ul class="tips">
+          <li><strong>3.3%는 소득세 3% + 지방소득세 0.3%</strong>입니다. 부업 소득이 연 500만원이면 16만 5,000원을 미리 냅니다.</li>
+          <li><strong>본업과 합산하면 세율이 올라갑니다.</strong> 본업으로 이미 15% 구간이라면 부업 소득도 15%(+지방 1.5%)로 과세되어 3.3%보다 훨씬 많이 낼 수 있습니다.</li>
+          <li><strong>필요경비를 빼야 실제 소득</strong>입니다. 재료비·교통비·수수료를 증빙하면 세금이 줄어듭니다. 장부가 없으면 단순경비율을 적용합니다.</li>
+          <li><strong>연 300만원 이하 부업</strong>은 신고 의무가 면제되는 경우가 있지만, 3.3%를 뗀 경우 환급을 받으려면 신고해야 합니다.</li>
+          <li><strong>노란우산공제·연금저축</strong>에 넣으면 종합소득세를 더 줄일 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>건강보험료와 피부양자</h2>
+          <p class="card-sub">부업 소득이 커지면 5월 세금보다 보험료가 더 아플 수 있습니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table data-table--num">
+            <caption class="sr-only">부업 소득과 건강보험료 기준</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">기준</th><th scope="col">결과</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">직장가입자 추가보험료</th><td>보수외소득 연 2,000만원 초과</td><td>초과분 × 7.19% + 장기요양</td></tr>
+              <tr><th scope="row">피부양자 자격</th><td>연 소득 합계 2,000만원 초과</td><td>자격 상실 → 지역가입자 전환</td></tr>
+              <tr><th scope="row">지역가입자</th><td>소득·재산 기준 부과</td><td>부업 소득이 늘면 보험료 상승</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="insight" id="healthInsight"></p>
+        <ul class="tips">
+          <li><strong>2,000만원은 ‘소득’ 기준</strong>이고, 사업소득은 필요경비를 뺀 금액입니다. 매출이 아니라 소득으로 따집니다.</li>
+          <li><strong>피부양자로 올라가 있는 배우자·자녀</strong>가 부업을 하면 가족 전체 보험료가 오를 수 있습니다.</li>
+          <li><strong>건강보험료는 다음 해 11월</strong>에 정산·부과되는 경우가 많아, 부업을 접은 뒤에도 한 번 더 나올 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section class="card faq-card">
+        <h2>투잡 세금에서 자주 묻는 것</h2>
+        <details class="faq" open>
+          <summary>부업 수입이 적으면 신고 안 해도 되나요?</summary>
+          <p>연 300만원 이하 사업소득은 신고 의무가 면제되는 경우가 있습니다. 다만 <strong>3.3%를 뗀 경우</strong>에는 신고하면 돌려받을 수 있고, 다른 소득과 합산해 세율이 올라가면 더 낼 수도 있습니다. 소득이 2,000만원을 넘으면 건강보험료도 확인해야 합니다.</p>
+        </details>
+        <details class="faq">
+          <summary>3.3% 떼고 받았는데 왜 더 내나요?</summary>
+          <p>3.3%는 <strong>최저 세율(6%)보다도 낮은</strong> 미리 내는 세금입니다. 본업 소득과 합치면 15%·24% 구간이 되기 때문에 차액이 발생합니다. 반대로 본업 소득이 낮아 최종 세율이 6%보다 낮으면 환급됩니다.</p>
+        </details>
+        <details class="faq">
+          <summary>필요경비율은 어떻게 정하나요?</summary>
+          <p>장부를 쓰면 실제 지출한 경비를 인정받습니다. 장부가 없으면 업종별 <strong>단순경비율</strong>을 적용하는데, 프리랜서·서비스업은 60~70%대입니다. 다만 단순경비율은 수입이 일정 규모를 넘으면 기준경비율로 바뀌니, 정확한 값은 국세청 ‘경비율 고시’에서 확인하세요.</p>
+        </details>
+        <details class="faq">
+          <summary>부업 소득이 생기면 실업급여를 받을 수 없나요?</summary>
+          <p>실업급여 수급 중 <strong>부업으로 소득이 발생하면 신고</strong>해야 하고, 소득에 따라 급여가 감액되거나 지급이 중단될 수 있습니다. 3.3% 사업소득도 예외가 아니므로, 수급 중이라면 고용센터에 먼저 확인하세요.</p>
+        </details>
+      </section>
+    </section>
+
+    <!-- 파이업 부업 안내: 가입은 무료, 크리에이터 활동은 세트 결제 필요 -->
+    <section class="card promo-card" id="pieupSection">
+      <div class="card-head">
+        <h2>부업을 하나 더 늘린다면</h2>
+        <p class="card-sub">파이업(PIE-UP) 뷰티 부업의 적립 구조와 시작 절차를 정리해 두었습니다.</p>
+      </div>
+      <div class="promo-grid">
+        <div class="promo-item">
+          <span class="promo-thumb" aria-hidden="true">🧴</span>
+          <div class="promo-body">
+            <p class="promo-name">파이업 가입·수익구조 8단계 안내</p>
+            <p class="promo-meta">회원가입은 무료 · 크리에이터 활동은 세트 365,000원 결제가 필요합니다</p>
+          </div>
+          <a class="promo-cta" href="../skin-pieup/">구조 보기</a>
+        </div>
+      </div>
+      <p class="ad-disclosure">파이업은 회원가입(이메일·비밀번호)만 무료이고, 크리에이터로 활동하려면 세트 상품 결제가 필요합니다. 수익은 판매·재구매 실적에 따라 달라지며 고정 수입이 아닙니다.</p>
+    </section>
+
+    <!-- 제휴 상품: config.js 의 coupang.items 로 켜집니다 -->
+    <section class="card promo-card" id="promoSection" hidden>
+      <div class="card-head">
+        <h2 id="promoHeading">알바·투잡 준비물</h2>
+        <p class="card-sub" id="promoSub"></p>
+      </div>
+      <div class="promo-grid" id="promoList"></div>
+      <p class="ad-disclosure" id="promoDisclosure"></p>
+    </section>
+
+    <section class="related-apps" aria-labelledby="relatedAppsTitle">
+      <h2 id="relatedAppsTitle">함께 많이 쓰는 계산기</h2>
+      <div class="related-grid">
+        <a class="related-app" href="../overtime-pay/">
+          <strong>주휴·연장수당 계산기</strong>
+          <span>가산수당·세후 실수령</span>
+        </a>
+        <a class="related-app" href="../njob-tax/">
+          <strong>N잡 세금 계산기</strong>
+          <span>3.3%·건강보험료</span>
+        </a>
+        <a class="related-app" href="../salary-net/">
+          <strong>연봉 실수령액 계산기</strong>
+          <span>4대보험·소득세</span>
+        </a>
+        <a class="related-app" href="../severance-pay/">
+          <strong>퇴직금·실업급여 계산기</strong>
+          <span>퇴사 전 정산</span>
+        </a>
+        <a class="related-app" href="../health-insurance/">
+          <strong>건강보험료 계산기</strong>
+          <span>피부양자 자격</span>
+        </a>
+        <a class="related-app" href="../year-end-quick/">
+          <strong>연말정산 10초 진단</strong>
+          <span>환급액 바로 보기</span>
+        </a>
+        <a class="related-app" href="../living-cost/">
+          <strong>고정비 체크기</strong>
+          <span>월급에서 새는 돈</span>
+        </a>
+        <a class="related-app" href="../skin-pieup/">
+          <strong>파이업 수익구조</strong>
+          <span>가입·크리에이터 절차</span>
+        </a>
+        <a class="related-app" href="../">
+          <strong>전체 계산기</strong>
+          <span>생활 계산기 전체 보기</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p class="disclaimer">
+        <strong>참고용 모의 계산입니다.</strong> 2026년 최저임금 시급 10,320원과 근로기준법 제55조(주휴수당)·제56조(가산수당), 근로자퇴직급여 보장법 제8조(퇴직금)를 기준으로 했습니다.
+        4대보험료는 2026년 요율(국민연금 9.5% 중 근로자 4.75%, 건강보험 7.19% 중 3.595%, 장기요양 0.9448% 중 0.4724%, 고용보험 1.8% 중 0.9%)로 계산했습니다.
+        소득세는 근로소득공제·기본공제·근로소득세액공제·자녀세액공제·표준세액공제를 반영한 연간 결정세액을 12로 나눈 값이라, 사업장이 적용하는 간이세액표와 차이가 날 수 있습니다.
+        부업 종합소득세는 본업 근로소득과 부업 사업소득을 합산해 계산했으며, 필요경비율·다른 소득·세액공제·기부금·연금계좌에 따라 달라집니다. 실제 신고는 홈택스 모의계산이나 세무 전문가 확인을 권합니다.
+        건강보험료 추가는 직장가입자 보수외소득 2,000만원 초과분 기준으로 추정했습니다. 입력값은 기기 안에만 저장되고 어디로도 전송되지 않습니다.
+      </p>
+      <p class="footer-links">
+        <a href="https://www.minimumwage.go.kr/" target="_blank" rel="noopener">최저임금위원회</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.hometax.go.kr/" target="_blank" rel="noopener">국세청 홈택스</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.4insure.or.kr/" target="_blank" rel="noopener">4대보험 정보연계센터</a>
+        <span aria-hidden="true">·</span>
+        <a href="../">전체 계산기</a>
+        <span aria-hidden="true">·</span>
+        <a href="privacy.html">개인정보처리방침</a>
+      </p>
+      <p class="footer-meta">
+        <span>기준일 <time id="dataDate" datetime="2026-12-01">2026-12-01</time></span>
+        <span aria-hidden="true">·</span>
+        <span>v<span id="appVersion">1.0.0</span></span>
+        <span aria-hidden="true">·</span>
+        <span>개인정보를 저장하지 않습니다</span>
+      </p>
+      <p class="ad-disclosure" id="footerDisclosure" hidden></p>
+    </footer>
+  </main>
+</div>
+
+<div class="reset-bar" id="resetBar">
+  <button type="button" class="reset-btn" id="resetStored">저장된 입력값 초기화</button>
+  <span class="reset-hint">이 기기에 저장된 입력값을 지우고 처음 화면으로 돌아갑니다.</span>
+</div>
+<script>
+(function () {
+  var KEYS = ['atj.state.v1', 'atj.theme'];
+  function bind() {
+    var btn = document.getElementById('resetStored');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      if (!window.confirm('이 기기에 저장된 입력값을 지우고 처음 상태로 돌아갈까요?')) return;
+      try { for (var i = 0; i < KEYS.length; i++) localStorage.removeItem(KEYS[i]); } catch (e) { /* 무시 */ }
+      location.reload();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();
+</script>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript">이 계산기는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</div>
+</noscript>
+
+<script src="config.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

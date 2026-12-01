@@ -1,0 +1,45 @@
+{
+  "id": "/year-end-quick/",
+  "name": "2026 연말정산 환급액 10초 진단기",
+  "short_name": "연말정산 10초",
+  "description": "총급여·기납부세액·카드·월세·연금저축·고향사랑기부금만 넣으면 2027년 2월 예상 환급액이 바로 나옵니다. 카드 25% 문턱, 월세 17%, 연금저축 16.5%, 고향사랑 10만원 전액 공제까지 한 화면에서 진단합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#eef2f8",
+  "theme_color": "#070c16",
+  "categories": [
+    "finance",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "prefer_related_applications": false
+}

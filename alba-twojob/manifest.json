@@ -1,0 +1,45 @@
+{
+  "id": "/alba-twojob/",
+  "name": "2026 알바·투잡 실수령 & N잡 세금 계산기",
+  "short_name": "알바·투잡",
+  "description": "2026 최저임금 10,320원과 주휴수당으로 월 급여를 계산하고, 3.3% 프리랜서와 4대보험 근로자의 실수령액을 나란히 비교합니다. 부업 소득의 5월 종합소득세 추가납부액과 건강보험료까지 확인하세요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#eef2f8",
+  "theme_color": "#070c16",
+  "categories": [
+    "finance",
+    "business",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "prefer_related_applications": false
+}

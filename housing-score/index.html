@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VT5ZN84FWQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VT5ZN84FWQ');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026 주택청약 가점 계산기 | 84점 만점·분양 계약금 중도금 잔금 DSR</title>
+<meta name="description" content="무주택기간·부양가족수·청약통장 가입기간으로 청약 가점 84점 만점을 바로 계산합니다. 분양가 대비 계약금 10%·중도금 60%·잔금 30%와 취득세·옵션비를 더한 필요 자기자금, 중도금 대출 이자, 스트레스 DSR 대출 한도와 월 상환액까지 한 화면에서 시뮬레이션하세요.">
+<meta name="keywords" content="청약 가점 계산기, 주택청약 가점, 84점 만점, 무주택기간 점수, 부양가족수 점수, 청약통장 가입기간, 분양 자금 계산, 계약금 중도금 잔금, 중도금 대출 이자, 취득세 계산, DSR 계산, 스트레스 DSR, 주담대 한도, 분양가 상한제, 2026 청약">
+<meta name="author" content="이안이 아빠의 공간">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ufssdf987-creator.github.io/housing-score/">
+<meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070c16" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="청약·분양자금">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="2026 주택청약 가점·분양자금 계산기">
+<meta property="og:title" content="2026 주택청약 가점·분양자금 계산기 — 84점과 필요 자기자금">
+<meta property="og:description" content="무주택기간·부양가족·통장 가입기간으로 가점 84점을 계산하고, 계약금·중도금·잔금과 취득세·DSR까지 분양 자금을 시뮬레이션합니다.">
+<meta property="og:url" content="https://ufssdf987-creator.github.io/housing-score/">
+<meta property="og:image" content="https://ufssdf987-creator.github.io/housing-score/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2026 주택청약 가점·분양자금 계산기 — 84점 만점 가점과 계약금·중도금·잔금">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 주택청약 가점·분양자금 계산기">
+<meta name="twitter:description" content="내 청약 가점 84점 중 몇 점인지, 분양 계약금·중도금·잔금과 DSR 한도까지 한 번에.">
+<meta name="twitter:image" content="https://ufssdf987-creator.github.io/housing-score/icons/og-image.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('hsc.theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light'));
+    } catch (e) { /* 저장소 접근 불가 시 기본 라이트 */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 주택청약 가점·분양자금 계산기",
+  "url": "https://ufssdf987-creator.github.io/housing-score/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "무주택기간(32점)·부양가족수(35점)·청약통장 가입기간(17점)으로 청약 가점 84점 만점을 계산하고, 분양가 대비 계약금·중도금·잔금과 취득세·옵션비를 더한 필요 자기자금, 중도금 대출 이자, 스트레스 DSR 기준 주택담보대출 한도와 월 상환액을 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "무주택기간·부양가족수·청약통장 가입기간으로 청약 가점 84점 만점 계산",
+    "배우자 통장 가입기간 50% 합산(최대 3점) 반영",
+    "1년 뒤 예상 가점과 부양가족 1명 추가 시 점수 변화",
+    "분양가 대비 계약금·중도금·잔금 납부 일정과 금액",
+    "취득세 1~3%·지방교육세·농어촌특별세 자동 계산",
+    "중도금 대출 이자(이자후불제)와 필요 자기자금 계산",
+    "스트레스 DSR 40%·50% 기준 최대 대출 한도와 월 상환액"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "청약 가점 84점은 어떻게 구성되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "무주택기간 32점, 부양가족수 35점, 청약통장 가입기간 17점으로 모두 84점입니다. 무주택기간은 만 30세(미혼은 30세가 되는 날) 또는 혼인신고일 중 빠른 날부터 1년마다 2점씩 올라 15년 이상이면 32점입니다. 부양가족수는 0명 5점에서 시작해 1명마다 5점씩, 6명 이상이면 35점입니다. 통장 가입기간은 6개월 미만 1점, 6개월~1년 2점, 1년 이상은 1년마다 1점씩 올라 15년 이상 17점입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "부양가족은 누구까지 넣을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "청약 가점의 부양가족은 신청자와 같은 주민등록등본에 등재된 배우자·직계존속(부모·조부모)·직계비속(자녀)입니다. 3년 이상 같은 등본에 있어야 하고, 부모님은 만 65세 이상이어야 합니다. 배우자의 부모도 같은 등본에 있으면 포함됩니다. 단순히 함께 사는 친척이나 형제자매는 부양가족으로 인정되지 않습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "분양 계약금·중도금·잔금은 어떻게 나눠 내나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "보통 분양가의 10%를 계약금으로 계약 시 내고, 60%를 중도금으로 6회에 나눠 내며, 나머지 30%를 입주 시 잔금으로 냅니다. 중도금은 보통 무이자 또는 이자후불제로 중도금 대출을 받고, 이자는 입주 때 한꺼번에 내는 경우가 많습니다. 단지마다 비율과 납부 일정이 다르므로 입주자모집공고를 확인해야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "DSR 40%는 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "모든 대출의 1년 원리금 상환액을 연소득으로 나눈 비율입니다. 은행권은 40%, 2금융권은 50%가 기준입니다. 연소득 6,000만원이고 기존 대출 원리금이 연 600만원이라면, 새 대출에 쓸 수 있는 원리금은 1,800만원(2,400만원의 40%에서 600만원 차감)입니다. 여기에 스트레스 DSR 가산금리를 더해 한도가 더 줄어들 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "취득세는 얼마나 나오나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "1주택 기준 6억원 이하는 1%, 6억~9억원은 1~3% 선형, 9억원 초과는 3%입니다. 여기에 지방교육세 0.1%가 붙고, 전용면적 85㎡를 넘으면 농어촌특별세 0.2%가 더해집니다. 다주택자는 8%, 조정대상지역은 더 높을 수 있고, 생애최초 취득세 감면은 요건과 기한을 확인해야 합니다." }
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img" focusable="false">
+          <defs>
+            <linearGradient id="hsGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c5cff"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="46" height="46" rx="13" fill="none" stroke="currentColor" stroke-opacity=".18"/>
+          <path d="M24 8 40 20v19H8V20z" fill="none" stroke="url(#hsGrad)" stroke-width="2.4" stroke-linejoin="round"/>
+          <rect x="17" y="28" width="3.4" height="8" rx="1" fill="url(#hsGrad)"/>
+          <rect x="22.3" y="24" width="3.4" height="12" rx="1" fill="url(#hsGrad)"/>
+          <rect x="27.6" y="20" width="3.4" height="16" rx="1" fill="url(#hsGrad)"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>청약 가점·분양자금</h1>
+        <p>84점 만점 · 계약금·중도금·잔금 · DSR</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="icon-btn install-btn" id="installBtn" hidden>앱 설치</button>
+      <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-label="화면 테마 바꾸기" title="라이트/다크 전환">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="메뉴 선택">
+    <button type="button" class="tab is-active" id="tabScore" data-tab="score" role="tab" aria-selected="true" aria-controls="panelScore" tabindex="0">
+      <span class="tab-emoji" aria-hidden="true">🎯</span>
+      <span class="tab-label">청약 가점</span>
+    </button>
+    <button type="button" class="tab" id="tabFund" data-tab="fund" role="tab" aria-selected="false" aria-controls="panelFund" tabindex="-1">
+      <span class="tab-emoji" aria-hidden="true">🏠</span>
+      <span class="tab-label">분양 자금</span>
+    </button>
+  </nav>
+
+  <main id="main">
+    <div class="ad-slot" data-ad-slot="top" aria-hidden="true" hidden></div>
+
+    <!-- ══════════ 탭 1: 청약 가점 ══════════ -->
+    <section class="panel is-active" id="panelScore" role="tabpanel" aria-labelledby="tabScore" tabindex="0">
+      <section class="card">
+        <div class="card-head">
+          <h2>무주택기간·부양가족·통장</h2>
+          <p class="card-sub">세 항목이 전부입니다. 84점 만점에 내 점수가 몇 점인지 바로 나옵니다.</p>
+        </div>
+
+        <div class="quick-summary">
+          <div class="qs-cell">
+            <span>내 가점</span>
+            <strong id="qsScore">—</strong>
+          </div>
+          <div class="qs-cell">
+            <span>1년 뒤</span>
+            <strong id="qsNext">—</strong>
+          </div>
+          <div class="qs-cell">
+            <span>부양가족 +1</span>
+            <strong id="qsFamily">—</strong>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label">무주택기간 <small>만 30세 또는 혼인신고일부터</small></label>
+            <span class="badge-soft" id="houseBadge">0년</span>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <div class="input-wrap input-wrap-sm">
+                <input id="inHouseYear" type="number" inputmode="numeric" min="0" max="50" step="1" value="" placeholder="0" autocomplete="off" aria-label="무주택기간 년">
+                <span class="unit">년</span>
+              </div>
+            </div>
+            <div class="field">
+              <div class="input-wrap input-wrap-sm">
+                <input id="inHouseMonth" type="number" inputmode="numeric" min="0" max="11" step="1" value="" placeholder="0" autocomplete="off" aria-label="무주택기간 개월">
+                <span class="unit">개월</span>
+              </div>
+            </div>
+          </div>
+          <div class="chips" role="group" aria-label="무주택기간 빠른 선택">
+            <button type="button" data-house="0">1년 미만</button>
+            <button type="button" data-house="3">3년</button>
+            <button type="button" data-house="5">5년</button>
+            <button type="button" data-house="10">10년</button>
+            <button type="button" data-house="15">15년 이상</button>
+          </div>
+          <p class="field-help">1년 미만 2점, 1년마다 2점, 15년 이상 32점입니다. 유주택 세대거나 만 30세 미만 미혼이면 0점입니다.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label">부양가족수 <small>본인 제외</small></label>
+            <span class="badge-soft" id="familyBadge">0명</span>
+          </div>
+          <div class="stepper">
+            <button type="button" id="famMinus" aria-label="부양가족 한 명 줄이기">−</button>
+            <output id="famValue" for="famMinus famPlus">0</output>
+            <button type="button" id="famPlus" aria-label="부양가족 한 명 늘리기">+</button>
+          </div>
+          <p class="field-help">0명 5점에서 1명마다 5점, 6명 이상 35점입니다. 3년 이상 같은 등본에 있어야 인정됩니다.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label">청약통장 가입기간</label>
+            <span class="badge-soft" id="accountBadge">0년</span>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <div class="input-wrap input-wrap-sm">
+                <input id="inAccYear" type="number" inputmode="numeric" min="0" max="50" step="1" value="" placeholder="0" autocomplete="off" aria-label="청약통장 가입기간 년">
+                <span class="unit">년</span>
+              </div>
+            </div>
+            <div class="field">
+              <div class="input-wrap input-wrap-sm">
+                <input id="inAccMonth" type="number" inputmode="numeric" min="0" max="11" step="1" value="" placeholder="0" autocomplete="off" aria-label="청약통장 가입기간 개월">
+                <span class="unit">개월</span>
+              </div>
+            </div>
+          </div>
+          <div class="chips" role="group" aria-label="통장 가입기간 빠른 선택">
+            <button type="button" data-acc="0">6개월 미만</button>
+            <button type="button" data-acc="1">1년</button>
+            <button type="button" data-acc="3">3년</button>
+            <button type="button" data-acc="7">7년</button>
+            <button type="button" data-acc="15">15년 이상</button>
+          </div>
+        </div>
+
+        <details class="mini-box">
+          <summary>배우자 통장 합산 <span class="summary-hint" id="spouseHint">없음</span></summary>
+          <div class="input-wrap input-wrap-sm">
+            <input id="inSpouseYear" type="number" inputmode="numeric" min="0" max="50" step="1" value="" placeholder="0" autocomplete="off" aria-label="배우자 통장 가입기간 년">
+            <span class="unit">년</span>
+          </div>
+          <p class="field-help">배우자 통장 가입기간의 50%를 같은 표로 환산해 최대 3점까지 더합니다. 2015년 9월 이후 혼인한 경우 등 요건이 있습니다.</p>
+        </details>
+
+        <label class="toggle">
+          <input type="checkbox" id="ownsHome">
+          <span>유주택 세대입니다 (무주택기간 점수 0점)</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="under30">
+          <span>만 30세 미만 미혼입니다 (무주택기간 점수 0점)</span>
+        </label>
+      </section>
+
+      <section class="card result-card" id="scoreResultCard">
+        <div class="result-head">
+          <div>
+            <p class="result-label">내 청약 가점</p>
+            <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="scoreAmount">0</span><span class="won">점</span></p>
+            <p class="result-sub" id="scoreSub">무주택기간·부양가족·통장을 넣으면 계산됩니다.</p>
+          </div>
+          <span class="tier-badge" id="scoreBadge">84점 만점</span>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span>84점 중 내 점수</span>
+            <strong id="scorePercent">0%</strong>
+          </div>
+          <div class="progress-bar" role="progressbar" aria-label="청약 가점 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="scoreBar"><i id="scoreBarFill"></i></div>
+        </div>
+
+        <div class="breakdown" id="scoreRows"></div>
+
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <span>무주택기간</span>
+            <strong id="statHouse">—</strong>
+          </div>
+          <div class="stat-cell">
+            <span>부양가족</span>
+            <strong id="statFamily">—</strong>
+          </div>
+          <div class="stat-cell">
+            <span>통장 가입기간</span>
+            <strong id="statAccount">—</strong>
+          </div>
+          <div class="stat-cell">
+            <span>1년 뒤</span>
+            <strong id="statNext">—</strong>
+          </div>
+        </div>
+
+        <p class="insight" id="scoreInsight">무주택기간·부양가족·통장을 넣으면 84점 만점 가점이 바로 나옵니다.</p>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="shareScore">
+            <span aria-hidden="true">📋</span> 결과 복사하기
+          </button>
+        </div>
+      </section>
+
+      <div class="ad-slot" data-ad-slot="mid" aria-hidden="true" hidden></div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>점수를 더 올리는 방법</h2>
+          <p class="card-sub">바꿀 수 있는 것과 기다려야 하는 것을 나눠 보세요.</p>
+        </div>
+        <div class="save-points" id="scoreTips"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>가점 배점표</h2>
+          <p class="card-sub">「주택공급에 관한 규칙」 별표1 기준입니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table data-table--num">
+            <caption class="sr-only">청약 가점 배점표</caption>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">구간</th><th scope="col">점수</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row" rowspan="3">무주택기간<br>(32점)</th><td>1년 미만</td><td>2점</td></tr>
+              <tr><td>1년 이상</td><td>2 + 2×년수</td></tr>
+              <tr><td>15년 이상</td><td>32점</td></tr>
+              <tr><th scope="row" rowspan="3">부양가족수<br>(35점)</th><td>0명</td><td>5점</td></tr>
+              <tr><td>1~5명</td><td>5 + 5×명수</td></tr>
+              <tr><td>6명 이상</td><td>35점</td></tr>
+              <tr><th scope="row" rowspan="3">통장 가입기간<br>(17점)</th><td>6개월 미만</td><td>1점</td></tr>
+              <tr><td>6개월~1년</td><td>2점</td></tr>
+              <tr><td>15년 이상</td><td>17점</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="tips">
+          <li><strong>무주택기간은 만 30세부터</strong> 셉니다. 30세 이전에 결혼했다면 혼인신고일부터입니다.</li>
+          <li><strong>부양가족은 3년 이상 같은 등본</strong>에 있어야 인정됩니다. 부모님은 만 65세 이상이어야 합니다.</li>
+          <li><strong>배우자 통장 합산은 최대 3점</strong>입니다. 통장 가입기간 점수가 낮은 사람이 배우자 통장을 쓰는 편이 유리합니다.</li>
+          <li><strong>당첨 커트라인은 단지마다 다릅니다.</strong> 청약홈의 단지별 경쟁률·가점 통계를 함께 보세요.</li>
+        </ul>
+      </section>
+
+      <section class="card faq-card">
+        <h2>청약 가점에서 자주 묻는 것</h2>
+        <details class="faq" open>
+          <summary>부양가족은 누구까지 인정되나요?</summary>
+          <p>신청자와 <strong>같은 주민등록등본</strong>에 있는 배우자·직계존속(만 65세 이상)·직계비속입니다. 3년 이상 같은 등본에 있어야 하고, 배우자의 부모도 포함됩니다. 형제자매나 단순 동거인은 인정되지 않습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>무주택기간은 언제부터 세나요?</summary>
+          <p>만 30세가 되는 날과 혼인신고일 중 <strong>빠른 날</strong>부터입니다. 30세 이전에 주택을 소유한 적이 있으면 처분한 날부터 다시 셉니다. 미혼으로 30세가 되기 전에는 0점입니다.</p>
+        </details>
+        <details class="faq">
+          <summary>가점이 낮으면 청약이 불가능한가요?</summary>
+          <p>아닙니다. 가점제는 <strong>투기과열지구·청약과열지역의 85㎡ 이하</strong> 등 일부 물량에 적용되고, 나머지는 추첨제입니다. 또 신혼부부·생애최초·다자녀 등 <strong>특별공급</strong>은 가점이 아니라 별도 요건으로 당첨됩니다. 특별공급 자격이 된다면 가점보다 유리할 수 있습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>1년 기다리면 몇 점 오르나요?</summary>
+          <p>무주택기간은 1년에 2점, 통장 가입기간은 1년에 1점 오릅니다. 배우자 통장을 합산했다면 그 점수도 함께 오릅니다. 이 계산기의 ‘1년 뒤’ 값으로 확인할 수 있습니다.</p>
+        </details>
+      </section>
+    </section>
+
+    <!-- ══════════ 탭 2: 분양 자금 ══════════ -->
+    <section class="panel" id="panelFund" role="tabpanel" aria-labelledby="tabFund" tabindex="0" hidden>
+      <div class="ad-slot" data-ad-slot="mid2" aria-hidden="true" hidden></div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>분양가와 계약 조건</h2>
+          <p class="card-sub">입주자모집공고의 분양가와 계약금·중도금·잔금 비율을 넣으세요.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="inPrice">분양가 <small>부가세 포함</small></label>
+            <span class="badge-soft" id="priceBadge">0원</span>
+          </div>
+          <div class="input-wrap">
+            <input id="inPrice" type="number" inputmode="numeric" min="0" max="5000000000" step="10000000" value="" placeholder="예: 600,000,000" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <div class="chips" role="group" aria-label="분양가 빠른 선택">
+            <button type="button" data-field="price" data-value="300000000">3억</button>
+            <button type="button" data-field="price" data-value="500000000">5억</button>
+            <button type="button" data-field="price" data-value="700000000">7억</button>
+            <button type="button" data-field="price" data-value="1000000000">10억</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inContract">계약금</label>
+            </div>
+            <div class="input-wrap input-wrap-sm">
+              <input id="inContract" type="number" inputmode="numeric" min="0" max="100" step="5" value="10" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inMid">중도금</label>
+            </div>
+            <div class="input-wrap input-wrap-sm">
+              <input id="inMid" type="number" inputmode="numeric" min="0" max="100" step="5" value="60" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inBalance">잔금</label>
+            </div>
+            <div class="input-wrap input-wrap-sm">
+              <input id="inBalance" type="number" inputmode="numeric" min="0" max="100" step="5" value="30" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inMonths">입주까지</label>
+            </div>
+            <div class="input-wrap input-wrap-sm">
+              <input id="inMonths" type="number" inputmode="numeric" min="0" max="120" step="6" value="30" autocomplete="off">
+              <span class="unit">개월</span>
+            </div>
+          </div>
+        </div>
+        <p class="field-help" id="ratioNote">계약금 10% + 중도금 60% + 잔금 30% = 100%. 합이 100%가 아니면 남는 금액은 잔금에 더합니다.</p>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="inOptions">옵션·인테리어 <small>발코니 확장·가전 등</small></label>
+          </div>
+          <div class="input-wrap">
+            <input id="inOptions" type="number" inputmode="numeric" min="0" max="300000000" step="1000000" value="" placeholder="0" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="areaOver85">
+          <span>전용면적 85㎡ 초과 (농어촌특별세 0.2% 추가)</span>
+        </label>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>내 자금과 대출 조건</h2>
+          <p class="card-sub">보유 현금과 연소득을 넣으면 필요 대출과 DSR 한도가 나옵니다.</p>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="inCash">보유 현금 <small>자기자금</small></label>
+            <span class="badge-soft" id="cashBadge">0원</span>
+          </div>
+          <div class="input-wrap">
+            <input id="inCash" type="number" inputmode="numeric" min="0" max="5000000000" step="10000000" value="" placeholder="0" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+          <div class="chips" role="group" aria-label="보유 현금 빠른 선택">
+            <button type="button" data-field="cash" data-value="50000000">5,000만</button>
+            <button type="button" data-field="cash" data-value="100000000">1억</button>
+            <button type="button" data-field="cash" data-value="200000000">2억</button>
+            <button type="button" data-field="cash" data-value="300000000">3억</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inIncome">연소득 <small>부부 합산</small></label>
+            </div>
+            <div class="input-wrap input-wrap-sm">
+              <input id="inIncome" type="number" inputmode="numeric" min="0" max="500000000" step="1000000" value="" placeholder="0" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inExisting">기존 대출 <small>연 원리금</small></label>
+            </div>
+            <div class="input-wrap input-wrap-sm">
+              <input id="inExisting" type="number" inputmode="numeric" min="0" max="300000000" step="1000000" value="" placeholder="0" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inRate">주담대 금리</label>
+            </div>
+            <div class="input-wrap input-wrap-sm">
+              <input id="inRate" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="4.5" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inYears">기간</label>
+            </div>
+            <div class="input-wrap input-wrap-sm">
+              <input id="inYears" type="number" inputmode="numeric" min="1" max="50" step="1" value="30" autocomplete="off">
+              <span class="unit">년</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="inStress">스트레스 가산금리</label>
+            <span class="badge-soft" id="stressBadge">0.75%p</span>
+          </div>
+          <div class="input-wrap">
+            <input id="inStress" type="number" inputmode="decimal" min="0" max="5" step="0.25" value="0.75" autocomplete="off">
+            <span class="unit">%p</span>
+          </div>
+          <div class="chips" role="group" aria-label="스트레스 가산금리 빠른 선택">
+            <button type="button" data-field="stress" data-value="0">0 (미적용)</button>
+            <button type="button" data-field="stress" data-value="0.75">0.75%p</button>
+            <button type="button" data-field="stress" data-value="1.5">1.5%p</button>
+            <button type="button" data-field="stress" data-value="3">3%p</button>
+          </div>
+          <p class="field-help">스트레스 DSR은 실제 금리에 가산금리를 더해 한도를 줄입니다. 2026년 적용 수준은 금융위 고시와 은행 안내를 확인하세요.</p>
+        </div>
+
+        <details class="mini-box">
+          <summary>중도금 대출 <span class="summary-hint" id="midHint">사용</span></summary>
+          <label class="toggle">
+            <input type="checkbox" id="midLoan" checked>
+            <span>중도금 대출을 받습니다 (분양가의 중도금 비율만큼)</span>
+          </label>
+          <div class="field">
+            <label class="field-label" for="inMidRate">중도금 대출 금리</label>
+            <div class="input-wrap input-wrap-sm">
+              <input id="inMidRate" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="5.0" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+            <p class="field-help">중도금 대출 이자는 보통 입주 때 한꺼번에 내는 이자후불제입니다. 이 계산기는 입주까지 기간 전체 이자를 한 번에 계산합니다.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="card result-card" id="fundResultCard">
+        <div class="result-head">
+          <div>
+            <p class="result-label">총 필요자금 · 분양가 + 부대비용</p>
+            <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="fundAmount">0</span><span class="won">원</span></p>
+            <p class="result-sub" id="fundSub">분양가와 보유 현금을 넣으면 계산됩니다.</p>
+          </div>
+          <span class="tier-badge" id="fundBadge">입력 대기</span>
+        </div>
+
+        <div class="breakdown" id="fundRows"></div>
+
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <span>계약금</span>
+            <strong id="statContract">—</strong>
+          </div>
+          <div class="stat-cell">
+            <span>중도금</span>
+            <strong id="statMid">—</strong>
+          </div>
+          <div class="stat-cell">
+            <span>잔금</span>
+            <strong id="statBalance">—</strong>
+          </div>
+          <div class="stat-cell">
+            <span>취득세·부대비용</span>
+            <strong id="statTax">—</strong>
+          </div>
+        </div>
+
+        <p class="insight" id="fundInsight">분양가와 보유 현금을 넣으면 계약금·중도금·잔금과 대출 필요액이 나옵니다.</p>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="shareFund">
+            <span aria-hidden="true">📋</span> 결과 복사하기
+          </button>
+        </div>
+      </section>
+
+      <div class="ad-slot" data-ad-slot="bottom" aria-hidden="true" hidden></div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>납부 일정</h2>
+          <p class="card-sub">계약금은 계약할 때, 중도금은 6회 분납, 잔금은 입주 때가 일반적입니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table data-table--num" id="scheduleTable">
+            <caption class="sr-only">분양 대금 납부 일정</caption>
+            <thead>
+              <tr><th scope="col">시기</th><th scope="col">항목</th><th scope="col">금액</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="insight" id="midInterestNote"></p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>DSR, 빌릴 수 있는 만큼만</h2>
+          <p class="card-sub">연소득 대비 1년 원리금이 40%(은행)·50%(2금융)를 넘으면 대출이 어렵습니다.</p>
+        </div>
+        <div class="breakdown" id="dsrRows"></div>
+        <p class="insight" id="dsrInsight"></p>
+        <div class="table-wrap">
+          <table class="data-table data-table--num">
+            <caption class="sr-only">DSR 계산 기준</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">기준</th><th scope="col">설명</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">DSR</th><td>40% (은행)</td><td>모든 대출 연 원리금 ÷ 연소득</td></tr>
+              <tr><th scope="row">DSR</th><td>50% (2금융)</td><td>저축은행·카드론 등</td></tr>
+              <tr><th scope="row">스트레스 DSR</th><td>가산금리</td><td>실제 금리에 더해 한도 산정</td></tr>
+              <tr><th scope="row">LTV</th><td>70% (무주택)</td><td>주택 가격 대비 대출 비율</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="tips">
+          <li><strong>중도금 대출도 DSR에 포함</strong>됩니다. 잔금대출로 전환할 때 기존 중도금이 합산됩니다.</li>
+          <li><strong>신용대출·자동차 할부</strong>도 모두 DSR에 들어갑니다. 대출을 먼저 정리하면 한도가 늘어납니다.</li>
+          <li><strong>생애최초·신혼부부</strong>는 LTV 우대(최대 80%)나 디딤돌·보금자리론으로 조건이 달라질 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section class="card faq-card">
+        <h2>분양 자금에서 자주 묻는 것</h2>
+        <details class="faq" open>
+          <summary>계약금·중도금·잔금 비율은 정해져 있나요?</summary>
+          <p>보통 <strong>계약금 10%·중도금 60%·잔금 30%</strong>지만 단지마다 다릅니다. 계약금을 5%나 20%로 올리는 곳도 있고, 중도금을 6회 또는 3회로 나누기도 합니다. 반드시 입주자모집공고의 납부 일정을 확인하세요.</p>
+        </details>
+        <details class="faq">
+          <summary>중도금 대출 이자는 언제 내나요?</summary>
+          <p>대부분 <strong>이자후불제</strong>로, 입주 때 잔금과 함께 한꺼번에 냅니다. 선이자 방식이면 매달 나가니 현금 흐름이 달라집니다. 이 계산기는 입주까지 기간 전체 이자를 한 번에 계산해 자기자금에 반영했습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>필요 자기자금에는 무엇이 들어가나요?</summary>
+          <p>계약금 + 중도금 중 대출받지 않는 부분 + 잔금 + 취득세·지방교육세·농어촌특별세 + 옵션·인테리어비입니다. 중도금 대출 이자와 등기·법무 비용도 실제로는 추가됩니다. 이 계산기의 ‘기타’ 항목에 넣으면 함께 계산됩니다.</p>
+        </details>
+        <details class="faq">
+          <summary>DSR 40%면 6억 주택을 살 수 없나요?</summary>
+          <p>연소득과 기존 대출에 따라 다릅니다. 연소득 6,000만원·기존 대출 0원이면 연 원리금 2,400만원까지 가능해, 30년·4.5% 기준 약 4억 3,000만원까지 빌릴 수 있습니다. 여기에 자기자금을 더한 금액이 살 수 있는 집값입니다. 계산기의 ‘최대 분양가’ 값을 확인하세요.</p>
+        </details>
+      </section>
+    </section>
+
+    <!-- 제휴 상품: config.js 의 coupang.items 로 켜집니다 -->
+    <section class="card promo-card" id="promoSection" hidden>
+      <div class="card-head">
+        <h2 id="promoHeading">입주 준비물</h2>
+        <p class="card-sub" id="promoSub"></p>
+      </div>
+      <div class="promo-grid" id="promoList"></div>
+      <p class="ad-disclosure" id="promoDisclosure"></p>
+    </section>
+
+    <section class="related-apps" aria-labelledby="relatedAppsTitle">
+      <h2 id="relatedAppsTitle">함께 많이 쓰는 계산기</h2>
+      <div class="related-grid">
+        <a class="related-app" href="../housing-loan/">
+          <strong>청약 가점·특례대출 계산기</strong>
+          <span>신생아 특례·디딤돌</span>
+        </a>
+        <a class="related-app" href="../dsr-mortgage/">
+          <strong>스트레스 DSR 계산기</strong>
+          <span>대출 한도 정밀 계산</span>
+        </a>
+        <a class="related-app" href="../jeonse-vs-wolse/">
+          <strong>전세 vs 월세</strong>
+          <span>실질 월 부담 비교</span>
+        </a>
+        <a class="related-app" href="../property-tax/">
+          <strong>취득세·양도세 계산기</strong>
+          <span>부동산 세금</span>
+        </a>
+        <a class="related-app" href="../moving-budget/">
+          <strong>이사·입주 비용</strong>
+          <span>포장이사·청소</span>
+        </a>
+        <a class="related-app" href="../loan-switch/">
+          <strong>대출 갈아타기</strong>
+          <span>중도상환·손익분기</span>
+        </a>
+        <a class="related-app" href="../holding-tax/">
+          <strong>재산세·종부세</strong>
+          <span>보유세 계산</span>
+        </a>
+        <a class="related-app" href="../retire-simulation/">
+          <strong>은퇴자금 시뮬</strong>
+          <span>노후 현금 흐름</span>
+        </a>
+        <a class="related-app" href="../">
+          <strong>전체 계산기</strong>
+          <span>생활 계산기 전체 보기</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p class="disclaimer">
+        <strong>참고용 모의 계산입니다.</strong> 청약 가점은 「주택공급에 관한 규칙」 별표1(무주택기간 32점·부양가족수 35점·청약통장 가입기간 17점)을 기준으로 계산했고, 유주택 세대·만 30세 미만 미혼은 무주택기간 0점으로 처리했습니다.
+        부양가족 인정 범위(3년 이상 동일 등본, 만 65세 이상 직계존속)와 배우자 통장 합산 요건은 공고문과 청약홈 안내를 따라야 합니다.
+        취득세는 1주택 6억원 이하 1%, 6억~9억원 1~3% 선형, 9억원 초과 3%에 지방교육세 0.1%를 더했고, 85㎡ 초과 시 농어촌특별세 0.2%를 반영했습니다. 다주택 중과·생애최초 감면·조정대상지역 여부는 반영하지 않았습니다.
+        계약금·중도금·잔금 비율과 납부 일정은 단지별 공고문에 따라 다르며, 중도금 대출 이자는 입력한 금리와 입주까지 기간으로 단순 계산한 이자후불제 기준입니다.
+        DSR은 모든 대출의 연 원리금을 연소득으로 나눈 값이며, 스트레스 가산금리를 더한 금리로 한도를 계산했습니다. 실제 한도는 금융기관 심사·LTV·신용도에 따라 달라집니다. 입력값은 기기 안에만 저장되고 어디로도 전송되지 않습니다.
+      </p>
+      <p class="footer-links">
+        <a href="https://www.applyhome.co.kr/" target="_blank" rel="noopener">청약홈</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.molit.go.kr/" target="_blank" rel="noopener">국토교통부</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.fss.or.kr/" target="_blank" rel="noopener">금융감독원</a>
+        <span aria-hidden="true">·</span>
+        <a href="../">전체 계산기</a>
+        <span aria-hidden="true">·</span>
+        <a href="privacy.html">개인정보처리방침</a>
+      </p>
+      <p class="footer-meta">
+        <span>기준일 <time id="dataDate" datetime="2026-12-01">2026-12-01</time></span>
+        <span aria-hidden="true">·</span>
+        <span>v<span id="appVersion">1.0.0</span></span>
+        <span aria-hidden="true">·</span>
+        <span>개인정보를 저장하지 않습니다</span>
+      </p>
+      <p class="ad-disclosure" id="footerDisclosure" hidden></p>
+    </footer>
+  </main>
+</div>
+
+<style>
+  .save-points { display: grid; gap: 8px; }
+  .save-point {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+    background: var(--card-2);
+  }
+  .sp-icon { flex: 0 0 34px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: var(--card); font-size: 16px; }
+  .sp-body { flex: 1 1 auto; min-width: 0; }
+  .sp-title { font-size: 13px; font-weight: 800; letter-spacing: -.02em; }
+  .sp-text { margin-top: 3px; font-size: 11.5px; line-height: 1.55; color: var(--muted); }
+  .sp-tag { flex: 0 0 auto; padding: 4px 8px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-ink); font-size: 10px; font-weight: 800; white-space: nowrap; }
+  @media (max-width: 359px) {
+    .save-point { flex-wrap: wrap; }
+    .sp-tag { margin-left: 44px; }
+  }
+</style>
+
+<div class="reset-bar" id="resetBar">
+  <button type="button" class="reset-btn" id="resetStored">저장된 입력값 초기화</button>
+  <span class="reset-hint">이 기기에 저장된 입력값을 지우고 처음 화면으로 돌아갑니다.</span>
+</div>
+<script>
+(function () {
+  var KEYS = ['hsc.state.v1', 'hsc.theme'];
+  function bind() {
+    var btn = document.getElementById('resetStored');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      if (!window.confirm('이 기기에 저장된 입력값을 지우고 처음 상태로 돌아갈까요?')) return;
+      try { for (var i = 0; i < KEYS.length; i++) localStorage.removeItem(KEYS[i]); } catch (e) { /* 무시 */ }
+      location.reload();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();
+</script>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript">이 계산기는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</div>
+</noscript>
+
+<script src="config.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
