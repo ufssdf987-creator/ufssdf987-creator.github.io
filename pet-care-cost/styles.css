@@ -1439,3 +1439,8 @@ body.has-sticky { padding-bottom: 86px; }
   font-weight: 800;
   vertical-align: 1px;
 }
+
+/* 320px 소형 화면: 하단 바 두 번째 값을 숨겨 가운데 버튼과 겹치지 않게 */
+@media (max-width: 360px) {
+  .sticky-result .sticky-cell:nth-of-type(2) { display: none; }
+}

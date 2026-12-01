@@ -1134,3 +1134,9 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
   .promo-name, .promo-meta { word-break: keep-all; overflow-wrap: break-word; }
   .promo-cta { padding-left: 8px; padding-right: 8px; }
 }
+
+/* 320px 소형 화면: 결과 배지가 가로로 넘치지 않게 줄바꿈 허용 */
+@media (max-width: 360px) {
+  .result-head { flex-wrap: wrap; }
+  .tier-badge { flex: 1 1 100%; white-space: normal; text-align: center; }
+}

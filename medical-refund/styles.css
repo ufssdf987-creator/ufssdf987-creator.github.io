@@ -1586,3 +1586,9 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
   .toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
 @media print { .mini-summary { display: none !important; } }
+
+/* 320px 소형 화면: 하단 요약의 긴 라벨을 접고 값만 남겨 가운데 버튼과 겹치지 않게 */
+@media (max-width: 360px) {
+  .mini-summary-label { display: none; }
+  .mini-summary-badge { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}
