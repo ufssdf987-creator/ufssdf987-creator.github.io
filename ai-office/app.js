@@ -5,7 +5,7 @@
   /* ── PIN 확인 ─────────────────────────────────────────────────
      PIN은 코드에 평문으로 남기지 않는다. SHA-256 해시만 보관하고
      Web Crypto로 입력값을 해싱해 비교한다. (GitHub Pages = https) */
-  var PIN_HASH = '0ffe1abd1a08215353c233d6e009613e95eec4253832a761af28ff37ac5a150c';
+  var PIN_HASH = '605e9e90d5370dfd14f2b61f34cbc58c2c9cf5686160cc483a0c5a4b4f421fc9';
   var AUTH_KEY = 'ianOffice.auth.v1';
 
   function hashPin(text) {
