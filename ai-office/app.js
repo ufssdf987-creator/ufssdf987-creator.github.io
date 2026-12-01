@@ -192,10 +192,10 @@
   ];
 
   var DAILY = [
-    { at: '04:05', dur: 70, title: '새벽 4트랙 루틴', desc: '네이버·블로거·웹앱·크몽 점검과 임시저장 원고 준비', who: ['haneul', 'wongo', 'photo', 'calc', 'deploy', 'ads'] },
-    { at: '09:07', dur: 35, title: '아침 브리핑', desc: '밤사이 메일·일정 스캔해서 오늘 할 일 정리', who: ['haneul', 'reels', 'reply'] },
-    { at: '17:10', dur: 45, title: '서치콘솔 색인 요청', desc: '할당량 초기화 후 남은 URL 색인 요청 이어가기', who: ['index', 'deploy'] },
-    { at: '21:00', dur: 25, title: '수익 일일 보고서', desc: '일시중지 상태 — 다시 켜면 매일 저녁 보고', who: ['haneul', 'ads'], paused: true }
+    { at: '04:05', dur: 70, short: '새벽 점검', title: '새벽 4트랙 루틴', desc: '네이버·블로거·웹앱·크몽 점검과 임시저장 원고 준비', who: ['haneul', 'wongo', 'photo', 'calc', 'deploy', 'ads'] },
+    { at: '09:07', dur: 35, short: '아침 스캔', title: '아침 브리핑', desc: '밤사이 메일·일정 스캔해서 오늘 할 일 정리', who: ['haneul', 'reels', 'reply'] },
+    { at: '17:10', dur: 45, short: '색인 요청', title: '서치콘솔 색인 요청', desc: '할당량 초기화 후 남은 URL 색인 요청 이어가기', who: ['index', 'deploy'] },
+    { at: '21:00', dur: 25, short: '수익 보고', title: '수익 일일 보고서', desc: '일시중지 상태 — 다시 켜면 매일 저녁 보고', who: ['haneul', 'ads'], paused: true }
   ];
   var WEEKLY = [
     { weekday: 5, at: '19:00', title: '로또 수동 5게임', desc: '최근 당첨 번호 분석 후 수동 5게임 구매', who: ['haneul'] }
@@ -375,7 +375,7 @@
           '<rect x="70" y="43" width="5" height="9" rx="2.5" fill="#3c4d60"/>' +
           '<path d="M30 52c0 7 5 11 10 11" fill="none" stroke="#3c4d60" stroke-width="1.8" stroke-linecap="round"/>' : '';
 
-      return '<svg viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      return '<svg viewBox="0 14 100 98" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
         '<ellipse cx="50" cy="106" rx="24" ry="4" fill="rgba(31,44,58,.10)"/>' +
         hairExtra(s.hair, hc) +
         '<rect x="45" y="60" width="10" height="10" rx="4" fill="' + SKIN_D + '"/>' +
@@ -501,7 +501,7 @@
       } else {
         var n = nextOfficeRoutine(now);
         line.innerHTML = '<b>' + STAFF.length + '명</b> 모두 대기 중 <span class="sub">' +
-          (n ? '다음 근무 ' + n.at + ' ' + n.title : '다음 근무 없음') + '</span>';
+          (n ? '다음 ' + n.at + ' ' + (n.short || n.title) : '다음 근무 없음') + '</span>';
         dot.classList.remove('on');
       }
     }
@@ -512,7 +512,7 @@
         if (r.paused) return;
         var t = hm(r.at), start = t.h * 60 + t.m;
         var diff = now.min < start ? start - now.min : 1440 - now.min + start;
-        if (!best || diff < best.diff) best = { diff: diff, at: r.at, title: r.title };
+        if (!best || diff < best.diff) best = { diff: diff, at: r.at, title: r.title, short: r.short };
       });
       return best;
     }

@@ -200,15 +200,19 @@ body.night .statusbar p b{color:#57d9b4}
 /* 벽 + 바닥 */
 .stage{
   position:relative;
-  padding:30px 10px 12px;
+  padding:48px 10px 12px;
   background:
-    linear-gradient(180deg, var(--wall) 0, var(--wall-2) 58%, var(--floor) 58%, var(--floor-2) 100%);
+    linear-gradient(180deg,
+      var(--wall) 0 54px,
+      var(--wall-2) 56px,
+      var(--floor) 58px,
+      var(--floor-2) 100%);
   overflow:hidden;
 }
 .stage::after{
   /* 바닥 판자 */
-  content:"";position:absolute;left:0;right:0;bottom:0;height:42%;
-  background-image:repeating-linear-gradient(90deg, rgba(120,80,40,.10) 0 1px, transparent 1px 34px);
+  content:"";position:absolute;left:0;right:0;top:58px;bottom:0;
+  background-image:repeating-linear-gradient(90deg, rgba(120,80,40,.09) 0 1px, transparent 1px 34px);
   pointer-events:none;
 }
 body.night .stage::after{background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 34px)}
@@ -290,7 +294,7 @@ body.night .bubble::after{background:#1e3040;border-color:#31485e}
 /* 캐릭터 */
 .figure{position:relative;width:100%;aspect-ratio:1/.92;display:block}
 .avatar{
-  position:absolute;left:50%;bottom:23%;width:66%;max-width:112px;
+  position:absolute;left:50%;bottom:20%;width:70%;max-width:118px;
   transform:translateX(-50%);
   animation:bob 3.6s ease-in-out infinite;
   filter:drop-shadow(0 3px 0 rgba(31,44,58,.07));
