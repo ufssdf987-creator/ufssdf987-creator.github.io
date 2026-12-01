@@ -24,19 +24,18 @@ window.APP_CONFIG = {
   },
 
   coupang: {
-    // 공정위 문구는 카드·푸터에 그대로 노출됩니다.
+    // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '고지서 확인하는 밤에 챙길 것',
-    subheading: '재산세·종부세 계산하다 보면 밤이 깊어집니다. 발밑부터 따뜻하게.',
+    heading: '고지서 확인하는 날 집 정리',
+    subheading: '집 안 먼지와 빨래, 화장지까지 한 번에 정리합니다.',
     items: [
-      { name: '한일의료기 탄소열선 고급 전기요 HL-D205', tag: '150W · 탄소열선 전기요', emoji: '🔌', url: 'https://link.coupang.com/a/iUKxRtUptk', cta: '쿠팡에서 보기' },
-      { name: 'RYNOVEX USB 전기무릎담요 SML-201DY', tag: '9W · 150×85cm · 워셔블', emoji: '🧣', url: 'https://link.coupang.com/a/i0ieOKw9ZI', cta: '쿠팡에서 보기' },
-      { name: '탐사 군인 포켓타입 핫팩 200g 10개입', tag: '200g · 국내생산 · KC인증', emoji: '🔥', url: 'https://link.coupang.com/a/iVlbr5H31M', cta: '쿠팡에서 보기' }
+      { name: '코멧 사선컷팅 테이프 클리너 핸들+리필 10개', tag: '핸들+거치대+리필 10개', emoji: '🧹', url: 'https://link.coupang.com/a/i2lfmNPxjo', cta: '쿠팡에서 보기' },
+      { name: '피죤 강력탈취 섬유유연제 3.1L 4개', tag: '3.1L · 4개 · 강력탈취', emoji: '🫧', url: 'https://link.coupang.com/a/iUWEdEoELc', cta: '쿠팡에서 보기' },
+      { name: '크리넥스 데코 앤 소프트 화장지 3겹 24개입', tag: '37m · 3겹 · 24개입', emoji: '🧻', url: 'https://link.coupang.com/a/i7PB4a3Ciy', cta: '쿠팡에서 보기' }
     ]
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     nts: 'https://www.nts.go.kr/',
     wetax: 'https://www.wetax.go.kr/',
     hometax: 'https://hometax.go.kr/',

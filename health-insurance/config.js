@@ -24,19 +24,18 @@ window.APP_CONFIG = {
   },
 
   coupang: {
-    // 공정위 문구는 카드·푸터에 그대로 노출됩니다.
+    // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '부모님 댁 겨울나기',
-    subheading: '피부양자 신청하러 가기 전, 댁 난방부터 한 번 살펴보세요.',
+    heading: '병원·약국 다니는 날',
+    subheading: '손 소독과 건강 관리, 집에서 챙기는 것들입니다.',
     items: [
-      { name: '한일의료기 탄소열선 고급 전기요 HL-D205', tag: '150W · 탄소열선 전기요', emoji: '🔌', url: 'https://link.coupang.com/a/iUKxRtUptk', cta: '쿠팡에서 보기' },
-      { name: 'RYNOVEX USB 전기무릎담요 SML-201DY', tag: '9W · 150×85cm · 워셔블', emoji: '🧣', url: 'https://link.coupang.com/a/i0ieOKw9ZI', cta: '쿠팡에서 보기' },
-      { name: '탐사 군인 포켓타입 핫팩 200g 10개입', tag: '200g · 국내생산 · KC인증', emoji: '🔥', url: 'https://link.coupang.com/a/iVlbr5H31M', cta: '쿠팡에서 보기' }
+      { name: '랩신 새니타이저 겔 60ml 3개', tag: '60ml · 3개 · 손 소독', emoji: '🧼', url: 'https://link.coupang.com/a/i2uAFqo3d6', cta: '쿠팡에서 보기' },
+      { name: '카르시움 60정 건강식품', tag: '60정 · 1개', emoji: '💊', url: 'https://link.coupang.com/a/hS1tEYBV7Y', cta: '쿠팡에서 보기' },
+      { name: '크리넥스 데코 앤 소프트 화장지 3겹 24개입', tag: '37m · 3겹 · 24개입', emoji: '🧻', url: 'https://link.coupang.com/a/i7PB4a3Ciy', cta: '쿠팡에서 보기' }
     ]
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     nhis: 'https://www.nhis.or.kr/',
     law: 'https://www.law.go.kr/',
     mohw: 'https://www.mohw.go.kr/'

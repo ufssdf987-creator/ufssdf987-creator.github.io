@@ -24,15 +24,17 @@ window.APP_CONFIG = {
   },
 
   coupang: {
-    // 공정위 문구는 카드·푸터에 그대로 노출됩니다.
+    // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '배당 받는 계좌, 한 번 정리해 두세요',
-    subheading: '세금 고지서와 계좌 서류를 한곳에 모아 두면 5월 신고가 훨씬 가벼워집니다.',
-    items: []
+    heading: '배당 받는 날, 책상 위',
+    subheading: '배당금 계산하며 마실 한 잔과 탕비실 물건입니다.',
+    items: [
+      { name: '락앤락 메트로 머그 텀블러 600ml', tag: '600ml · 스테인리스 304 · 보온보냉', emoji: '☕', url: 'https://link.coupang.com/a/iUQfdkygHQ', cta: '쿠팡에서 보기' },
+      { name: '키친아트 솔리드 전기주전자 1.5L', tag: '1.5L · 자동 전원차단 · KC인증', emoji: '🫖', url: 'https://link.coupang.com/a/iWeEd4KCXY', cta: '쿠팡에서 보기' }
+    ]
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     nts: 'https://www.nts.go.kr/',
     nhis: 'https://www.nhis.or.kr/',
     law: 'https://www.law.go.kr/'

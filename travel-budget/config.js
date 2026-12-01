@@ -24,17 +24,18 @@ window.APP_CONFIG = {
   },
 
   coupang: {
-    // 공정위 문구는 카드·푸터에 그대로 노출됩니다.
+    // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     heading: '여행 준비물, 출국 전에 챙겨 두세요',
-    subheading: '여행용 멀티어댑터·보조배터리·압축팩처럼 현지에서 사면 비싼 물건을 미리 준비하면 경비도 줄어듭니다.',
-    // 검증된 파트너스 링크가 준비되면 아래 형식으로 2~3개 넣어 주세요.
-    // { emoji: '🔌', name: '상품명', tag: '설명 한 줄', url: 'https://link.coupang.com/a/...', cta: '쿠팡에서 보기' }
-    items: []
+    subheading: '유심과 변환 어댑터, 캐리어 압축팩입니다.',
+    items: [
+      { name: 'SoftBank 일본 코코 데이터 전용 유심 4일', tag: '4일 · 1일 2GB', emoji: '📶', url: 'https://link.coupang.com/a/i2phqsKeOa', cta: '쿠팡에서 보기' },
+      { name: '라이프디 110V·220V 변환 돼지코 어댑터 3개', tag: '3개 · 변환 플러그', emoji: '🔌', url: 'https://link.coupang.com/a/i2m5dti3UW', cta: '쿠팡에서 보기' },
+      { name: '코멧 여행용 압축팩 10개입', tag: '10개입 · 캐리어 압축', emoji: '🧳', url: 'https://link.coupang.com/a/i2m7sKlBng', cta: '쿠팡에서 보기' }
+    ]
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     customs: 'https://www.customs.go.kr/',
     dutyCalc: 'https://customs.go.kr/kcs/ad/tax/ItemTaxCalculation.do',
     koreaexim: 'https://www.koreaexim.go.kr/'

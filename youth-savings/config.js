@@ -24,19 +24,18 @@ window.APP_CONFIG = {
   },
 
   coupang: {
-    // 공정위 문구는 카드·푸터에 그대로 노출됩니다.
+    // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     heading: '목돈 모으는 청년, 새는 돈부터',
-    subheading: '커피값과 구독료는 매달 조용히 나가는 돈이에요. 아낀 만큼 적금이 커집니다.',
+    subheading: '생활용품을 대용량으로 바꾸면 매달 나가는 돈이 줄어듭니다.',
     items: [
       { name: '락앤락 메트로 머그 텀블러 600ml', tag: '600ml · 스테인리스 304 · 보온보냉', emoji: '☕', url: 'https://link.coupang.com/a/iUQfdkygHQ', cta: '쿠팡에서 보기' },
       { name: '키친아트 솔리드 전기주전자 1.5L', tag: '1.5L · 자동 전원차단 · KC인증', emoji: '🫖', url: 'https://link.coupang.com/a/iWeEd4KCXY', cta: '쿠팡에서 보기' },
-      { name: 'RYNOVEX USB 전기무릎담요 SML-201DY', tag: '9W · 150×85cm · 워셔블', emoji: '🧣', url: 'https://link.coupang.com/a/i0ieOKw9ZI', cta: '쿠팡에서 보기' }
+      { name: '피죤 강력탈취 섬유유연제 3.1L 4개', tag: '3.1L · 4개 · 강력탈취', emoji: '🫧', url: 'https://link.coupang.com/a/iUWEdEoELc', cta: '쿠팡에서 보기' }
     ]
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     kinfa: 'https://www.kinfa.or.kr/',
     fsc: 'https://www.fsc.go.kr/',
     hf: 'https://www.hf.go.kr/',

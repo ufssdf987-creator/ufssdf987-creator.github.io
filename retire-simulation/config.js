@@ -24,15 +24,18 @@ window.APP_CONFIG = {
   },
 
   coupang: {
-    // 공정위 문구는 카드·푸터에 그대로 노출됩니다.
+    // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '노후 준비, 기록부터 남겨 보세요',
-    subheading: '가계부와 연금 수령 기록을 한곳에 모아 두면 노후 현금흐름이 보입니다.',
-    items: []
+    heading: '노후 준비, 건강부터',
+    subheading: '건강 관리와 매일 쓰는 물건들입니다.',
+    items: [
+      { name: '카르시움 60정 건강식품', tag: '60정 · 1개', emoji: '💊', url: 'https://link.coupang.com/a/hS1tEYBV7Y', cta: '쿠팡에서 보기' },
+      { name: '락앤락 메트로 머그 텀블러 600ml', tag: '600ml · 스테인리스 304 · 보온보냉', emoji: '☕', url: 'https://link.coupang.com/a/iUQfdkygHQ', cta: '쿠팡에서 보기' },
+      { name: '키친아트 솔리드 전기주전자 1.5L', tag: '1.5L · 자동 전원차단 · KC인증', emoji: '🫖', url: 'https://link.coupang.com/a/iWeEd4KCXY', cta: '쿠팡에서 보기' }
+    ]
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     nps: 'https://www.nps.or.kr/',
     fss: 'https://www.fss.or.kr/',
     nts: 'https://www.nts.go.kr/'

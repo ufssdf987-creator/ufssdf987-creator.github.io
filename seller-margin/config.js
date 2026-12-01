@@ -24,15 +24,18 @@ window.APP_CONFIG = {
   },
 
   coupang: {
-    // 공정위 문구는 카드·푸터에 그대로 노출됩니다.
+    // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '장사 기록, 숫자로 남겨 보세요',
-    subheading: '판매·정산·원가를 한곳에 적어 두면 어느 상품이 실제로 남는지 보입니다.',
-    items: []
+    heading: '작업대 정리',
+    subheading: '포장하고 청소할 때 쓰는 것들입니다.',
+    items: [
+      { name: '코멧 사선컷팅 테이프 클리너 핸들+리필 10개', tag: '핸들+거치대+리필 10개', emoji: '🧹', url: 'https://link.coupang.com/a/i2lfmNPxjo', cta: '쿠팡에서 보기' },
+      { name: '크리넥스 데코 앤 소프트 화장지 3겹 24개입', tag: '37m · 3겹 · 24개입', emoji: '🧻', url: 'https://link.coupang.com/a/i7PB4a3Ciy', cta: '쿠팡에서 보기' },
+      { name: '락앤락 메트로 머그 텀블러 600ml', tag: '600ml · 스테인리스 304 · 보온보냉', emoji: '☕', url: 'https://link.coupang.com/a/iUQfdkygHQ', cta: '쿠팡에서 보기' }
+    ]
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     nts: 'https://www.nts.go.kr/',
     law: 'https://www.law.go.kr/',
     smartstore: 'https://sell.smartstore.naver.com/',

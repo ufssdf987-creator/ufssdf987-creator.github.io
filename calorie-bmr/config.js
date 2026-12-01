@@ -24,17 +24,17 @@ window.APP_CONFIG = {
   },
 
   coupang: {
-    // 공정위 문구는 카드·푸터에 그대로 노출됩니다.
-    // 주제(체중 관리·식단)에 맞는 검증된 파트너스 링크가 아직 없어 비워 두었습니다.
-    // 링크를 넣으면 섹션이 자동으로 나타납니다.
+    // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '체중 관리, 기록부터 남겨 보세요',
-    subheading: '체중계·식단 기록 도구가 있으면 계산한 칼로리가 지켜지는지 눈으로 확인할 수 있어요.',
-    items: []
+    heading: '체중 관리, 기록하며',
+    subheading: '건강 관리와 물 마시며 기록할 때 곁에 두는 것들입니다.',
+    items: [
+      { name: '카르시움 60정 건강식품', tag: '60정 · 1개', emoji: '💊', url: 'https://link.coupang.com/a/hS1tEYBV7Y', cta: '쿠팡에서 보기' },
+      { name: '락앤락 메트로 머그 텀블러 600ml', tag: '600ml · 스테인리스 304 · 보온보냉', emoji: '☕', url: 'https://link.coupang.com/a/iUQfdkygHQ', cta: '쿠팡에서 보기' }
+    ]
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     mohw: 'https://www.mohw.go.kr/',
     kns: 'https://www.kns.or.kr/',
     kdca: 'https://health.kdca.go.kr/'

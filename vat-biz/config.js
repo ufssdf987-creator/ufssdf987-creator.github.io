@@ -24,19 +24,18 @@ window.APP_CONFIG = {
   },
 
   coupang: {
-    // 공정위 문구는 카드·푸터에 그대로 노출됩니다.
+    // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '부가세 신고 끝나면, 매장·작업실 난방비부터',
-    subheading: '손님 없는 시간의 난방은 소비전력이 낮은 기기로 바꾸는 게 먼저예요.',
+    heading: '매장·작업실 살림',
+    subheading: '작업실 청소와 빨래, 매장 비품으로 쓰는 것들입니다.',
     items: [
-      { name: '홈플래닛 접이식 파티션 히터 D2401', tag: '195W · 접이식 파티션 히터', emoji: '🟧', url: 'https://link.coupang.com/a/iW05pEKhWK', cta: '쿠팡에서 보기' },
-      { name: '시프이컴 PTC 미니 온풍기 CIF-FH04W', tag: '500W · 책상 위 미니 온풍기', emoji: '♨️', url: 'https://link.coupang.com/a/iUNrRsAlDE', cta: '쿠팡에서 보기' },
+      { name: '코멧 사선컷팅 테이프 클리너 핸들+리필 10개', tag: '핸들+거치대+리필 10개', emoji: '🧹', url: 'https://link.coupang.com/a/i2lfmNPxjo', cta: '쿠팡에서 보기' },
+      { name: '크리넥스 데코 앤 소프트 화장지 3겹 24개입', tag: '37m · 3겹 · 24개입', emoji: '🧻', url: 'https://link.coupang.com/a/i7PB4a3Ciy', cta: '쿠팡에서 보기' },
       { name: '락앤락 메트로 머그 텀블러 600ml', tag: '600ml · 스테인리스 304 · 보온보냉', emoji: '☕', url: 'https://link.coupang.com/a/iUQfdkygHQ', cta: '쿠팡에서 보기' }
     ]
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     nts: 'https://www.nts.go.kr/',
     hometax: 'https://www.hometax.go.kr/',
     law: 'https://www.law.go.kr/',

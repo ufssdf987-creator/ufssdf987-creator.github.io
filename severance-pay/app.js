@@ -567,19 +567,6 @@
     });
   }
 
-  /* ── 관련 글 카드 ────────────────────────────────────────── */
-  function applyConfig() {
-    var post = CFG.relatedPost || {};
-    var link = $("related-post-link");
-    if (link) {
-      if (post.url) link.href = post.url;
-      if (post.title) link.textContent = post.title;
-    }
-    var label = document.querySelector(".related-post__label");
-    if (label && post.label) label.textContent = post.label;
-    if (post.note) setText("related-post-note", post.note);
-  }
-
   /* ── PWA ─────────────────────────────────────────────────── */
   function initPwa() {
     if ("serviceWorker" in navigator) {
@@ -595,7 +582,6 @@
     clamp();
     syncInputs();
     bindEvents();
-    applyConfig();
     mountAds();
     initPwa();
     var hash = String(window.location.hash || "").replace("#", "");

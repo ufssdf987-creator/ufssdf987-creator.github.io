@@ -24,19 +24,18 @@ window.APP_CONFIG = {
   },
 
   coupang: {
-    // 공정위 문구는 카드·푸터에 그대로 노출됩니다.
-    disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.',
-    heading: '이사 첫날, 새집에서 잘 때',
-    subheading: '짐을 다 풀고 첫날 밤. 결로·건조함과 이불 하나면 첫 겨울이 편해집니다.',
+    // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
+    disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
+    heading: '이사 첫날, 새집 정리',
+    subheading: '청소하고 빨래하고 화장지까지, 첫날 필요한 것들입니다.',
     items: [
-      { name: '위닉스 뽀송 인버터 제습기 22L', tag: '22L · 340W · 1등급', emoji: '🌫️', url: 'https://naver.me/FTduLTjB', cta: '네이버에서 보기' },
-      { name: '듀플렉스 3.5L 통세척 가습기', tag: '3.5L · 통세척 · 상품평 2만 건 이상', emoji: '💧', url: 'https://naver.me/xONoH7O5', cta: '네이버에서 보기' },
-      { name: '코멧 홈 양면 극세사 차렵이불', tag: 'SS 150×200cm · 사계절 겸용', emoji: '🛏️', url: 'https://link.coupang.com/a/iUOXTBaGe4', cta: '쿠팡에서 보기' }
+      { name: '코멧 사선컷팅 테이프 클리너 핸들+리필 10개', tag: '핸들+거치대+리필 10개', emoji: '🧹', url: 'https://link.coupang.com/a/i2lfmNPxjo', cta: '쿠팡에서 보기' },
+      { name: '크리넥스 데코 앤 소프트 화장지 3겹 24개입', tag: '37m · 3겹 · 24개입', emoji: '🧻', url: 'https://link.coupang.com/a/i7PB4a3Ciy', cta: '쿠팡에서 보기' },
+      { name: '피죤 강력탈취 섬유유연제 3.1L 4개', tag: '3.1L · 4개 · 강력탈취', emoji: '🫧', url: 'https://link.coupang.com/a/iUWEdEoELc', cta: '쿠팡에서 보기' }
     ]
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     law: 'https://www.law.go.kr/',
     iros: 'https://www.iros.go.kr/',
     khug: 'https://www.khug.or.kr/',

@@ -39,18 +39,18 @@ window.APP_CONFIG = {
   },
 
   coupang: {
-    // 공정위 문구는 카드·푸터에 그대로 노출됩니다.
+    // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '기부하고 받은 답례품, 명절 선물로',
-    subheading: '연말정산 환급금이 들어오는 2월, 겨울 끝자락에 쓰기 좋은 물건이에요.',
+    heading: '기부 답례품, 명절 선물로',
+    subheading: '답례품으로 받거나 명절에 돌릴 만한 소품입니다.',
     items: [
-      { name: '코멧 홈 양면 극세사 차렵이불', tag: 'SS 150×200cm · 사계절 겸용', emoji: '🛏️', url: 'https://link.coupang.com/a/iUOXTBaGe4', cta: '쿠팡에서 보기' },
-      { name: '키친아트 솔리드 전기주전자 1.5L', tag: '1.5L · 자동 전원차단 · KC인증', emoji: '🫖', url: 'https://link.coupang.com/a/iWeEd4KCXY', cta: '쿠팡에서 보기' }
+      { name: '루시아이 크리스마스 어드벤트 캘린더', tag: '2종 · 24일 카운트다운', emoji: '🎄', url: 'https://link.coupang.com/a/i0kxEBX9GK', cta: '쿠팡에서 보기' },
+      { name: '리드홈 크리스마스 홈파티 소품 머리띠 4종 세트', tag: '4종 세트 · 홈파티', emoji: '🎅', url: 'https://link.coupang.com/a/i2nKtJEt3c', cta: '쿠팡에서 보기' },
+      { name: '코멧 홈 양면 극세사 차렵이불 SS', tag: '150×200cm · 사계절 겸용', emoji: '🛏️', url: 'https://link.coupang.com/a/iUOXTBaGe4', cta: '쿠팡에서 보기' }
     ]
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     gohyang: 'https://www.ilovegohyang.go.kr/',
     hometax: 'https://www.hometax.go.kr/',
     nts: 'https://www.nts.go.kr/',

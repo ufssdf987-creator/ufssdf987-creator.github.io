@@ -24,19 +24,18 @@ window.APP_CONFIG = {
   },
 
   coupang: {
-    // 공정위 문구는 카드·푸터에 그대로 노출됩니다.
-    disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.',
-    heading: '아이 낮잠·등원 준비에 챙길 것',
-    subheading: '어린이집 낮잠 이불, 등원 전 보습, 분유 온도까지 — 매일 쓰는 물건이에요.',
+    // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
+    disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
+    heading: '아이 등원·놀이 준비',
+    subheading: '실내 놀이터에서 미끄러지지 않는 양말과 아기 로션입니다.',
     items: [
-      { name: '코멧 홈 양면 극세사 차렵이불', tag: 'SS 150×200cm · 사계절 겸용', emoji: '🛏️', url: 'https://link.coupang.com/a/iUOXTBaGe4', cta: '쿠팡에서 보기' },
-      { name: '일리윤 세라마이드 아토 로션 무향 508ml', tag: '508ml · 향료 무첨가 · 민감성 테스트', emoji: '🧴', url: 'https://link.coupang.com/a/iUUr7UDy9c', cta: '쿠팡에서 보기' },
-      { name: '데아트 자동출수형 국민 분유포트 버전3', tag: '2.5L · 1도 단위 · 스테인리스 316', emoji: '🍼', url: 'https://naver.me/G0p5HWP5', cta: '네이버에서 보기' }
+      { name: '아이뿜 아동용 점핑 스포츠 미끄럼방지 양말 5켤레', tag: '5켤레 · 미끄럼방지', emoji: '🧦', url: 'https://link.coupang.com/a/i2uzuDQBr2', cta: '쿠팡에서 보기' },
+      { name: '베이스알파에센셜 아동 키즈카페 미끄럼방지 양말 3켤레', tag: '3켤레 · 미끄럼방지', emoji: '🧦', url: 'https://link.coupang.com/a/i2nKp7r7My', cta: '쿠팡에서 보기' },
+      { name: '일리윤 세라마이드 아토 로션 무향 508ml', tag: '508ml · 향료 무첨가 · 민감성 테스트', emoji: '🧴', url: 'https://link.coupang.com/a/iUUr7UDy9c', cta: '쿠팡에서 보기' }
     ]
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     bokjiro: 'https://www.bokjiro.go.kr/',
     moe: 'https://www.moe.go.kr/',
     childcare: 'https://central.childcare.go.kr/',

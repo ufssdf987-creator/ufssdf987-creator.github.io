@@ -24,19 +24,18 @@ window.APP_CONFIG = {
   },
 
   coupang: {
-    // 공정위 문구는 카드·푸터에 그대로 노출됩니다.
+    // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     heading: '출산 전에 미리 챙기는 것',
-    subheading: '분유포트, 아기 피부 보습, 낮잠 이불까지 — 미리 사 두면 마음이 놓이는 물건이에요.',
+    subheading: '아기 로션과 외출 준비물, 미리 사 두면 마음이 놓이는 물건이에요.',
     items: [
-      { name: '데아트 자동출수형 국민 분유포트 버전3', tag: '2.5L · 1도 단위 · 스테인리스 316', emoji: '🍼', url: 'https://naver.me/G0p5HWP5', cta: '네이버에서 보기' },
       { name: '일리윤 세라마이드 아토 로션 무향 508ml', tag: '508ml · 향료 무첨가 · 민감성 테스트', emoji: '🧴', url: 'https://link.coupang.com/a/iUUr7UDy9c', cta: '쿠팡에서 보기' },
-      { name: '코멧 홈 양면 극세사 차렵이불', tag: 'SS 150×200cm · 사계절 겸용', emoji: '🛏️', url: 'https://link.coupang.com/a/iUOXTBaGe4', cta: '쿠팡에서 보기' }
+      { name: '누다 어린이 휴대용 아기변기 + 리필클린백 25매 세트', tag: '휴대용 · 리필 25매 · 파우치', emoji: '🚽', url: 'https://link.coupang.com/a/iJZwolQUk8', cta: '쿠팡에서 보기' },
+      { name: '베이스알파에센셜 아동 키즈카페 미끄럼방지 양말 3켤레', tag: '3켤레 · 미끄럼방지', emoji: '🧦', url: 'https://link.coupang.com/a/i2nKp7r7My', cta: '쿠팡에서 보기' }
     ]
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     bokjiro: 'https://www.bokjiro.go.kr/',
     gov24: 'https://www.gov.kr/',
     nhis: 'https://www.nhis.or.kr/',

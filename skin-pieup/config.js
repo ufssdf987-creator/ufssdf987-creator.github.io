@@ -19,7 +19,6 @@ window.APP_CONFIG = {
   },
 
   links: {
-    blog: 'https://blog.naver.com/ufssdf987',
     pieup: 'https://pie-up.com/',
     partner: 'https://pie-up.com/partner/',
     terms: 'https://pie-up.com/legal/partner',
