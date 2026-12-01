@@ -170,7 +170,7 @@ body.night .statusbar p b{color:#57d9b4}
 .chip:active{transform:scale(.95)}
 
 /* ── 사무실(부서) ─────────────────────────── */
-.rooms{display:grid;gap:14px;margin-top:8px}
+.rooms{display:grid;gap:14px;margin-top:8px;align-items:start}
 @media(min-width:820px){.rooms{grid-template-columns:1fr 1fr;gap:16px}}
 
 .room{
@@ -240,9 +240,12 @@ body.night .win::before{background:#e8f1ff;box-shadow:0 0 10px 2px rgba(200,225,
 .plant span{display:inline-block;animation:sway 4.6s ease-in-out infinite;transform-origin:bottom center}
 @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 .frame{
-  top:11px;left:50%;transform:translateX(-50%);
-  font-size:14px;opacity:.18;
+  top:12px;left:50%;transform:translateX(-50%);
+  width:26px;height:22px;display:grid;place-items:center;
+  border:3px solid #e2cdae;border-radius:4px;background:rgba(255,255,255,.55);
+  font-size:10px;opacity:.55;
 }
+body.night .frame{border-color:#3a5069;background:rgba(255,255,255,.06)}
 
 /* 책상 + 캐릭터 */
 .desks{
@@ -251,7 +254,8 @@ body.night .win::before{background:#e8f1ff;box-shadow:0 0 10px 2px rgba(200,225,
   gap:4px 6px;
 }
 @media(min-width:520px){.desks{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}}
-.room[data-dept="secretariat"] .desks{grid-template-columns:repeat(2,minmax(0,1fr))}
+.room[data-dept="secretariat"] .desks{display:flex;justify-content:center}
+.room[data-dept="secretariat"] .emp{width:min(190px,58%)}
 @media(min-width:520px){.room[data-dept="secretariat"] .desks{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .emp{
@@ -306,17 +310,20 @@ body.night .bubble::after{background:#1e3040;border-color:#31485e}
   box-shadow:inset 0 2px 0 rgba(255,255,255,.35), 0 3px 0 #8e5a2c;
 }
 body.night .desk-top{background:linear-gradient(180deg,#7a5636,#5c3f27);box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 3px 0 #3d2817}
-.desk-top::before{
-  content:"";position:absolute;left:8%;right:8%;top:-42%;height:52%;
+.monitor{
+  position:absolute;left:4%;bottom:52%;width:36%;height:42%;z-index:1;
   border-radius:3px;
-  background:linear-gradient(180deg,#3d4c5c,#2b3746);
-  box-shadow:inset 0 0 0 2px rgba(255,255,255,.12);
+  background:linear-gradient(180deg,#48596b,#33424f);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18), 0 2px 0 rgba(0,0,0,.18);
 }
-.desk-top::after{
-  content:"";position:absolute;left:34%;right:34%;top:-30%;height:34%;
-  border-radius:2px 2px 0 0;background:#8fd0ff;opacity:.5;
-  box-shadow:0 0 8px 1px rgba(143,208,255,.55);
-  animation:screenFlicker 4.5s steps(1) infinite;
+.monitor::before{
+  content:"";position:absolute;inset:2px 2px 5px;
+  border-radius:1.5px;background:linear-gradient(160deg,#a9e0ff,#7cc4f0);
+  opacity:.85;animation:screenFlicker 5s steps(1) infinite;
+}
+.monitor::after{
+  content:"";position:absolute;left:38%;right:38%;bottom:-3px;height:3px;
+  background:#3d4c5c;border-radius:0 0 2px 2px;
 }
 @keyframes screenFlicker{0%,96%{opacity:.5}97%{opacity:.28}98%{opacity:.62}99%{opacity:.4}}
 .desk .leg{position:absolute;bottom:0;width:5px;height:28%;border-radius:2px;background:#9a6534}
@@ -324,7 +331,7 @@ body.night .desk .leg{background:#4d3420}
 .desk .leg.l{left:9%}
 .desk .leg.r{right:9%}
 .desk .mug{
-  position:absolute;right:2%;bottom:56%;width:9px;height:8px;border-radius:1px 1px 3px 3px;
+  position:absolute;right:5%;bottom:56%;width:9px;height:8px;border-radius:1px 1px 3px 3px;
   background:#ff9b85;box-shadow:inset 0 2px 0 rgba(255,255,255,.4);
 }
 .desk .mug::after{
@@ -332,7 +339,7 @@ body.night .desk .leg{background:#4d3420}
   border:1.6px solid #ff9b85;
 }
 .desk .paper{
-  position:absolute;left:1%;bottom:60%;width:13px;height:9px;border-radius:1px;
+  position:absolute;left:44%;bottom:58%;width:12px;height:8px;border-radius:1px;
   background:#fff;transform:rotate(-8deg);box-shadow:0 1px 0 rgba(0,0,0,.12);
 }
 

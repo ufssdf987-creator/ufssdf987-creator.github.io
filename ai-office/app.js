@@ -405,6 +405,7 @@
         '<span class="figure">' +
           '<span class="avatar">' + avatarSVG(s) + '</span>' +
           '<span class="desk" aria-hidden="true">' +
+            '<span class="monitor"></span>' +
             '<span class="desk-top"></span><span class="leg l"></span><span class="leg r"></span>' +
             '<span class="mug"></span><span class="paper"></span>' +
           '</span>' +
