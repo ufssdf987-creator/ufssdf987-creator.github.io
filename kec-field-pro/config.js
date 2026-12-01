@@ -9,7 +9,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.0',
+  version: '1.0.1',
   siteName: 'KEC 전기 현장 실무 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/kec-field-pro/',
 

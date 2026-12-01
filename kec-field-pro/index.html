@@ -96,7 +96,7 @@
     {
       "@type": "Question",
       "name": "차단기 AF와 AT는 어떻게 다른가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "AT(Ampere Trip)는 실제로 과전류를 차단하는 정격전류값이고, AF(Ampere Frame)는 차단기 본체 크기(프레임)로 그 안에 들어갈 수 있는 AT의 상한과 차단용량을 결정합니다. 예를 들어 30AF 프레임에는 15·20·30AT가 들어갑니다. KEC 212.4.1은 설계전류 IB ≤ 차단기 정격 IN ≤ 전선 허용전류 IZ와, 규약동작전류 I2 ≤ 1.45 IZ를 만족하도록 선정하라고 정합니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "AT(Ampere Trip)는 실제로 과전류를 차단하는 정격전류값이고, AF(Ampere Frame)는 차단기 본체 크기(프레임)로 그 안에 들어갈 수 있는 AT의 상한과 차단용량을 결정합니다. 예를 들어 30AF 프레임에는 15 · 20 · 30AT가 들어갑니다. KEC 212.4.1은 설계전류 IB ≤ 차단기 정격 IN ≤ 전선 허용전류 IZ와, 규약동작전류 I2 ≤ 1.45 IZ를 만족하도록 선정하라고 정합니다." }
     },
     {
       "@type": "Question",
@@ -428,6 +428,7 @@
             <tbody id="itemsBody"></tbody>
           </table>
         </div>
+        <p class="hint">휴대폰에서는 표를 좌우로 넘겨 품명·규격·수량·단가 칸을 모두 채울 수 있습니다.</p>
         <div class="runbar runbar--wrap">
           <button class="btn" type="button" id="btnAddRow">+ 빈 항목 추가</button>
           <button class="btn btn--ghost" type="button" id="btnClearItems">항목 비우기</button>
@@ -521,10 +522,10 @@
           <h2 class="card__title">차단기 정격 · 접지선</h2>
         </div>
         <ul class="deflist">
-          <li><strong>MCCB 정격 (KS C 8321)</strong> 15·20·30·40·50·60·75·100·125·150·175·200·225·250·300·350·400·500·600·630·700·800·1000·1250·1600 A</li>
-          <li><strong>주택용 MCB 정격</strong> 6·10·16·20·25·32·40·50·63 A — 일반인이 접촉할 우려가 있는 장소(세대 내 분전반 등)에 사용</li>
-          <li><strong>협조 조건</strong> IB ≤ IN ≤ IZ, I2 ≤ 1.45 IZ (KEC 212.4.1). I2는 산업용 MCCB·ELB 1.3 IN, 주택용 MCB 1.45 IN</li>
-          <li><strong>AF(Amp Frame)</strong>는 AT를 수용하는 본체 크기입니다. 예: 30AF → 15·20·30AT, 50AF → 40·50AT, 100AF → 75·100AT</li>
+          <li><strong>MCCB 정격 (KS C 8321)</strong> 15 · 20 · 30 · 40 · 50 · 60 · 75 · 100 · 125 · 150 · 175 · 200 · 225 · 250 · 300 · 350 · 400 · 500 · 600 · 630 · 700 · 800 · 1000 · 1250 · 1600 A</li>
+          <li><strong>주택용 MCB 정격</strong> 6 · 10 · 16 · 20 · 25 · 32 · 40 · 50 · 63 A — 일반인이 접촉할 우려가 있는 장소(세대 내 분전반 등)에 사용</li>
+          <li><strong>협조 조건</strong> IB ≤ IN ≤ IZ, I2 ≤ 1.45 IZ (KEC 212.4.1). I2는 산업용 MCCB · ELB 1.3 IN, 주택용 MCB 1.45 IN</li>
+          <li><strong>AF(Amp Frame)</strong>는 AT를 수용하는 본체 크기입니다. 예: 30AF → 15 · 20 · 30AT, 50AF → 40 · 50AT, 100AF → 75 · 100AT</li>
         </ul>
         <div class="tablewrap">
           <table class="reftable reftable--num">
