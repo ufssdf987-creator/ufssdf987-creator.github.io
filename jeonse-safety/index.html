@@ -798,6 +798,8 @@
         <span>개인정보를 저장하지 않습니다</span>
       </p>
       <p class="ad-disclosure" id="footerDisclosure" hidden></p>
+    
+      <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
     </footer>
   </main>
 </div>
@@ -956,9 +958,11 @@
     if (!target) return;
     var scope = target.closest('section, article, .card');
     if (!scope || scope === promo || scope.contains(promo) || promo.contains(scope)) return;
-    if (scope.nextElementSibling === promo) { promo.setAttribute('data-pk-placed', '1'); return; }
+    var after = scope;
+    if (scope.nextElementSibling && scope.nextElementSibling.getAttribute('data-pk-row')) after = scope.nextElementSibling;
+    if (after.nextElementSibling === promo) { promo.setAttribute('data-pk-placed', '1'); return; }
     if (!scope.parentNode) return;
-    scope.parentNode.insertBefore(promo, scope.nextSibling);
+    scope.parentNode.insertBefore(promo, after.nextSibling);
     promo.setAttribute('data-pk-placed', '1');
   }
   function boot() { try { addButtons(); placePromo(); } catch (e) {} }
