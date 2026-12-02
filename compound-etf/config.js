@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.3',
+  version: '1.0.2',
   siteName: 'ETF·적립식 복리 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/compound-etf/',
 
@@ -26,12 +26,12 @@ window.APP_CONFIG = {
   coupang: {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '적립 전에 매달 나가는 고정비부터',
-    subheading: '자동이체 하루 전에 생활비·난방비를 줄여 적립 여력을 만드세요.',
+    heading: '적립은 자동으로, 생활비는 대용량으로',
+    subheading: '자동이체 하루 전에 생활용품값부터 줄여 보세요.',
     items: [
-      { name: '탐사 파워워시 액체세제 본품 2.5L × 4개', tag: '2.5L × 4 · 석 달치 대용량', emoji: '🧼', url: 'https://link.coupang.com/a/i9BJr8I6z6', cta: '쿠팡에서 보기' },
-      { name: '코멧 국내생산 사계절 우레탄 문풍지 3M × 5개', tag: '문틈 바람막이 · 6,010원', emoji: '🚪', url: 'https://link.coupang.com/a/i9GOvCvaFg', cta: '쿠팡에서 보기' },
-      { name: '탐사 국내생산 3중 단열뽁뽁이', tag: '3중 단열 · 창문 냉기 차단', emoji: '🪟', url: 'https://link.coupang.com/a/i9GNOj6Dy8', cta: '쿠팡에서 보기' }
+      { name: '탐사 파워워시 액체세제 본품 2.5L × 4개', tag: '2.5L × 4개 · 석 달치 대용량', emoji: '🧼', url: 'https://link.coupang.com/a/i9BJr8I6z6', cta: '쿠팡에서 보기' },
+      { name: '크리넥스 데코 앤 소프트 화장지 3겹 24개입', tag: '37m · 3겹 · 24개입', emoji: '🧻', url: 'https://link.coupang.com/a/i7PB4a3Ciy', cta: '쿠팡에서 보기' },
+      { name: '락앤락 메트로 머그 텀블러 600ml', tag: '600ml · 보온보냉', emoji: '☕', url: 'https://link.coupang.com/a/iUQfdkygHQ', cta: '쿠팡에서 보기' }
     ]
   },
 

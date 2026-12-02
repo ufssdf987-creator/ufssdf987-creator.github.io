@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.4',
+  version: '1.0.3',
   siteName: '반려동물 양육비·펫보험 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/pet-care-cost/',
 
@@ -27,11 +27,11 @@ window.APP_CONFIG = {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     heading: '반려동물과 사는 매일',
-    subheading: '배변패드·물티슈·카시트, 줄이기 어려운 고정 지출입니다.',
+    subheading: '배변패드·카시트, 줄이기 어려운 고정 지출입니다.',
     items: [
-      { name: '탐사 실속형 배변패드 100개입', tag: '100개입 · 대용량', emoji: '🐕', url: 'https://link.coupang.com/a/i9BK4aL8Wy', cta: '쿠팡에서 보기' },
-      { name: '펫케어 반려동물 안심 물티슈 60매 × 6개', tag: '60개입 × 6 · 12,550원', emoji: '🐾', url: 'https://link.coupang.com/a/i9GRhPk9dY', cta: '쿠팡에서 보기' },
-      { name: '몽비앙 강아지 카시트 (차량용 이동가방)', tag: '차량용 · 이동가방', emoji: '🚗', url: 'https://link.coupang.com/a/iJZppvuiWW', cta: '쿠팡에서 보기' }
+      { name: '탐사 실속형 배변패드 100개입', tag: '100매 · 6,000원대 실속', emoji: '🐾', url: 'https://link.coupang.com/a/i9BK4aL8Wy', cta: '쿠팡에서 보기' },
+      { name: '몽비앙 강아지 카시트 (차량용 이동가방)', tag: '차량용 이동가방', emoji: '🐶', url: 'https://link.coupang.com/a/iJZppvuiWW', cta: '쿠팡에서 보기' },
+      { name: '크리넥스 데코 앤 소프트 화장지 3겹 24개입', tag: '37m · 3겹 · 24개입', emoji: '🧻', url: 'https://link.coupang.com/a/i7PB4a3Ciy', cta: '쿠팡에서 보기' }
     ]
   },
 

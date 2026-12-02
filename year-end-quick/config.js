@@ -9,7 +9,7 @@
  * 4) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.2',
+  version: '1.0.1',
   siteName: '2026 연말정산 환급액 10초 진단기',
   siteUrl: 'https://ufssdf987-creator.github.io/year-end-quick/',
 
@@ -42,11 +42,11 @@ window.APP_CONFIG = {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     heading: '환급액 확인하고 장바구니',
-    subheading: '10초 진단 후 바로 담아도 되는 사무용품 3종.',
+    subheading: '10초 진단 후 바로 담는 생활용품입니다.',
     items: [
-      { name: '카시오 일반용 계산기 AX-120ST', tag: '12자리 사무용 · 14,830원', emoji: '🧮', url: 'https://link.coupang.com/a/i9GHcPSfSu', cta: '쿠팡에서 보기' },
-      { name: '뉴트리디데이 프리미엄 루테인 골드 90정 × 2개', tag: '90정 × 2 · 눈 건강', emoji: '👀', url: 'https://link.coupang.com/a/i9GCisWhrM', cta: '쿠팡에서 보기' },
-      { name: '홈플래닛 3단 높이조절 모니터 받침대', tag: '3단 높이조절 · 9,790원', emoji: '🖥️', url: 'https://link.coupang.com/a/i9GFFwMARE', cta: '쿠팡에서 보기' }
+      { name: '크리넥스 데코 앤 소프트 화장지 3겹 24개입', tag: '37m · 3겹 · 24개입', emoji: '🧻', url: 'https://link.coupang.com/a/i7PB4a3Ciy', cta: '쿠팡에서 보기' },
+      { name: '탐사 파워워시 액체세제 본품 2.5L × 4개', tag: '2.5L × 4개 · 석 달치 대용량', emoji: '🧼', url: 'https://link.coupang.com/a/i9BJr8I6z6', cta: '쿠팡에서 보기' },
+      { name: '카르시움 60정 건강식품', tag: '60정 · 건강식품', emoji: '💊', url: 'https://link.coupang.com/a/hS1tEYBV7Y', cta: '쿠팡에서 보기' }
     ]
   },
 

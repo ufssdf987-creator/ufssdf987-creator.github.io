@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.11',
+  version: '1.0.10',
   siteName: 'K-패스·대중교통 환급 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/kpass-transit/',
 
@@ -29,8 +29,8 @@ window.APP_CONFIG = {
     heading: '비 오는 출퇴근, 젖지 않게',
     subheading: '출근길 가방에 넣어 두는 것들입니다.',
     items: [
-      { name: 'Naccessory 다회용 판초 우의 2개 세트', tag: '2개 세트 · 가방 수납', emoji: '☔', url: 'https://link.coupang.com/a/i2wv75CwiO', cta: '쿠팡에서 보기' },
-      { name: '코멧 포켓형 손난로 핫팩 150g, 30개', tag: '150g × 30개 · 한 달치', emoji: '🔥', url: 'https://link.coupang.com/a/i9BolNRJSu', cta: '쿠팡에서 보기' },
+      { name: 'Naccessory 다회용 판초 우의 2개 세트', tag: '2개 세트 · 가방에 쏙', emoji: '☔', url: 'https://link.coupang.com/a/i2wv75CwiO', cta: '쿠팡에서 보기' },
+      { name: '코멧 포켓형 손난로 핫팩 150g, 30개', tag: '150g × 30개 · 하루 하나씩 한 달', emoji: '🔥', url: 'https://link.coupang.com/a/i9BolNRJSu', cta: '쿠팡에서 보기' },
       { name: '비안 스마트폰 터치 방한 스포츠 장갑', tag: '장갑 낀 채 터치 · 5,000원대', emoji: '🧤', url: 'https://link.coupang.com/a/i9BDkRvJXo', cta: '쿠팡에서 보기' }
     ]
   },

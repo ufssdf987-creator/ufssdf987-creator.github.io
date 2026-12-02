@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.7',
+  version: '1.0.6',
   siteName: '2026 전기요금·도시가스·복지할인 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/utility-bill/',
 
@@ -29,9 +29,9 @@ window.APP_CONFIG = {
     heading: '난방비 아끼는 겨울 필수품',
     subheading: '전기요금 계산기로 확인한 뒤, 실제로 난방비를 줄이는 물건입니다.',
     items: [
-      { name: '한일의료기 탄소열선 고급 전기요 HL-D205', tag: '탄소열선 · 전기요', emoji: '🛌', url: 'https://link.coupang.com/a/iUKxRtUptk', cta: '쿠팡에서 보기' },
-      { name: '일월 숲속애 온수매트', tag: '온수매트 · 건조함 적음', emoji: '♨️', url: 'https://link.coupang.com/a/iV0FQzRrHg', cta: '쿠팡에서 보기' },
-      { name: '코멧 포켓형 손난로 핫팩 150g, 30개', tag: '150g × 30개 · 한 달치', emoji: '🔥', url: 'https://link.coupang.com/a/i9BolNRJSu', cta: '쿠팡에서 보기' }
+      { name: '한일의료기 탄소열선 고급 전기요 HL-D205', tag: '탄소열선 · 온도조절', emoji: '♨️', url: 'https://link.coupang.com/a/iUKxRtUptk', cta: '쿠팡에서 보기' },
+      { name: '일월 숲속애 온수매트', tag: '온수매트 · 겨울 숙면', emoji: '🛌', url: 'https://link.coupang.com/a/iV0FQzRrHg', cta: '쿠팡에서 보기' },
+      { name: '코멧 포켓형 손난로 핫팩 150g, 30개', tag: '150g × 30개 · 하루 하나씩 한 달', emoji: '🔥', url: 'https://link.coupang.com/a/i9BolNRJSu', cta: '쿠팡에서 보기' }
     ]
   },
 

@@ -9,7 +9,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.5',
+  version: '1.0.4',
   siteName: 'KEC 전기 현장 실무 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/kec-field-pro/',
 
@@ -31,7 +31,7 @@ window.APP_CONFIG = {
     items: [
       { name: '퓨리트 엔지니어장갑 400V 절연 방수 방유', tag: '400V 절연 · 감전 방지', emoji: '🧰', url: 'https://link.coupang.com/a/i9BFmLt34C', cta: '쿠팡에서 보기' },
       { name: '홈플래닛 40구 LED 충전식 다용도 작업등', tag: '충전식 40구 · 야간 작업', emoji: '🔦', url: 'https://link.coupang.com/a/i9BG5KX216', cta: '쿠팡에서 보기' },
-      { name: '코멧 포켓형 손난로 핫팩 150g, 30개', tag: '150g × 30개 · 한 달치', emoji: '🔥', url: 'https://link.coupang.com/a/i9BolNRJSu', cta: '쿠팡에서 보기' }
+      { name: '코멧 포켓형 손난로 핫팩 150g, 30개', tag: '150g × 30개 · 하루 하나씩 한 달', emoji: '🔥', url: 'https://link.coupang.com/a/i9BolNRJSu', cta: '쿠팡에서 보기' }
     ]
   },
 
