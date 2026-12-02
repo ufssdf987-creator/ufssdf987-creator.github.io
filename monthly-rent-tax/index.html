@@ -1245,7 +1245,7 @@
     }
   }
   function pickResult() {
-    var sels = ['.result-amount', '[id$="-result"]', '[id$="Result"]', '[id$="-total"]', '.result'];
+    var sels = ['.result-amount', '.card--result', '[class*="--result"]', '[id$="-result"]', '[id$="Result"]', '[id$="-total"]', '.result'];
     for (var i = 0; i < sels.length; i++) {
       var els = document.querySelectorAll(sels[i]);
       for (var j = 0; j < els.length; j++) {
