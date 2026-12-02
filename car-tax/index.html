@@ -696,7 +696,8 @@
   function fill(host, scopeGetter) {
     if (host.getAttribute('data-pk')) return;
     host.setAttribute('data-pk', '1');
-    if (!/복사/.test(host.textContent)) {
+    var hasCopy = /복사/.test(host.textContent) || host.getAttribute('data-pk-copy-near');
+    if (!hasCopy) {
       host.appendChild(makeBtn('📋 결과 복사', false, function (b) { copy(summary(scopeGetter(b))); }));
     }
     if (!/공유/.test(host.textContent)) {
@@ -716,6 +717,7 @@
       var row = document.createElement('div');
       row.setAttribute('data-pk-row', '1');
       row.style.cssText = 'margin-top:10px;display:flex;flex-wrap:wrap';
+      if (/복사/.test((host && host.textContent) || '')) row.setAttribute('data-pk-copy-near', '1');
       host.insertBefore(row, anchor.nextSibling);
       fill(row, function () { return scopeOf(anchor); });
     }
