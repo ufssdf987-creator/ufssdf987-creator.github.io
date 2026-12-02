@@ -912,9 +912,14 @@
   function boot() { try { addButtons(); placePromo(); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 200); });
   else setTimeout(boot, 200);
+  function reposition() {
+    var promo = document.getElementById('promoSection') || document.querySelector('.promo-card');
+    if (promo) promo.removeAttribute('data-pk-placed');
+    placePromo();
+  }
   window.addEventListener('load', function () { setTimeout(boot, 400); });
-  document.addEventListener('click', function () { setTimeout(placePromo, 350); }, true);
-  window.addEventListener('hashchange', function () { setTimeout(placePromo, 350); });
+  document.addEventListener('click', function () { setTimeout(reposition, 350); }, true);
+  window.addEventListener('hashchange', function () { setTimeout(reposition, 350); });
 })();
 </script>
 </body>
