@@ -1,0 +1,57 @@
+<p></p><div class="separator" style="clear: both; text-align: center;"><div class="separator" style="clear: both; text-align: center;"><div class="BLOG_html_snippet"><style>.pb-t{border-collapse:collapse;width:100%;font-size:14px;margin:18px 0;}.pb-t th,.pb-t td{border:1px solid #4a4a4a;padding:8px;text-align:left;vertical-align:top;}.pb-t th{background:#2b2b2b;color:#fff;font-weight:700;}</style>
+<p>12월이 다가오면 창고에서 트리와 전구 상자를 꺼내게 됩니다. 1년 만에 나온 전구 줄은 대개 엉켜 있고, 콘센트에는 트리 전구와 온풍기, 스탠드가 나눠 꽂혀 있습니다. 이맘때 가장 많이 나오는 질문이 두 가지예요. "트리 전구 한 달 켜 두면 전기요금 얼마나 나올까", "한 콘센트에 같이 꽂아도 괜찮을까".</p>
+<p>한전 주택용 요금표와 가정용 콘센트 정격을 기준으로 직접 계산해 봤습니다. 결론부터 적으면 이렇습니다. 300구짜리 백열 트리 전구를 LED로 바꾸면 한 달에 1,500원 가까이 차이가 나고, 트리 전구와 온풍기를 같은 멀티탭에 꽂는 것은 그 멀티탭 용량의 60%를 조명과 히터가 나눠 쓰는 일이 됩니다.</p>
+<div style="margin: 20px 0; text-align: center;"><img alt="겨울 저녁 거실, 전구를 감은 트리와 여러 플러그가 꽂힌 멀티탭, 옆에 놓인 전기 히터를 표현한 일러스트" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgg314iIN_z7hk-1b_ii8inHxXfwYB1J2hP0S5MPqQ3J0rJ22omSNKyOBI_Wyvk0QITd2bRsElOLJlHbVUWY46IvPBX4zfDxS2Jqs2gK1KKfE7bOZhA3aQD-n-MK1ikRClb3gPbpE9XuZ2oXjgJQshf1hRyOIjslpQGX7h_auFI2Sbnjy9ppZI-_7vdf-M/s1200/tree-lights-1.png" style="border-radius: 8px; height: auto; max-width: 100%;" /><p style="font-size: 13px; margin-top: 8px; opacity: .7;">글의 이해를 돕기 위한 일러스트입니다.</p><h2>한눈에 보는 3줄 요약</h2><table class="pb-t"><tr><th>구분</th><th>내용</th></tr><tr><td>전기요금</td><td>300구 백열(60W) 한 달 1,635원 vs LED(4.5W) 123원, 1단계 기준 1,512원 차이</td></tr><tr><td>누진</td><td>이미 3단계 구간이면 같은 전구가 1단계 집의 2.4배(3,920원)</td></tr><tr><td>안전</td><td>히터는 벽 콘센트에 직접, 멀티탭 정격(A·W)과 코드 상태를 먼저 확인</td></tr></table></div><h2>1. 계산의 기준이 되는 1kWh 값</h2>
+<p>전기요금은 사용량(kWh)에 단가를 곱해 계산합니다. 주택용 저압 기준 전력량요금은 누진 1단계 120원, 2단계 214.6원, 3단계 307.3원/kWh입니다. 여기에 기후환경요금 9원과 2026년 4분기 연료비조정단가 5원이 더해지고, 마지막에 부가가치세 10%와 전력산업기반기금 2.7%가 붙습니다.</p>
+<table class="pb-t">
+<tr><th>누진 구간</th><th>전력량요금</th><th>1kWh당 실제 부담</th><th>겨울(12~2월) 경계</th></tr>
+<tr><td>1단계</td><td>120.0원</td><td>약 151원</td><td>200kWh 이하</td></tr>
+<tr><td>2단계</td><td>214.6원</td><td>약 258원</td><td>200~400kWh</td></tr>
+<tr><td>3단계</td><td>307.3원</td><td>약 363원</td><td>400kWh 초과</td></tr>
+<tr><td>슈퍼유저</td><td>736.2원</td><td>약 850원</td><td>1,000kWh 초과분</td></tr>
+</table>
+<p>실제 부담은 기본요금까지 포함한 평균이 아니라, 그 구간에서 1kWh를 더 쓸 때 늘어나는 금액입니다. 같은 전구라도 이미 3단계에 걸쳐 있는 집에서는 1단계 집보다 두 배 넘게 비싼 셈이에요. 조명 하나 바꾸는 일이 작아 보여도 누진 구간 위에서는 이야기가 달라집니다.</p>
+<h2>2. 조명별 한 달 요금 — 하루 6시간, 30일 기준</h2>
+<p>겨울에 트리를 켜 두는 시간을 하루 6시간으로 잡고 한 달(180시간) 요금을 계산했습니다. 백열 60W와 LED 8W는 밝기가 비슷한 짝입니다.</p>
+<table class="pb-t">
+<tr><th>조명</th><th>소비전력</th><th>한 달 사용량</th><th>1단계 요금</th><th>3단계 요금</th></tr>
+<tr><td>백열 램프 60W</td><td>60W</td><td>10.8kWh</td><td>1,635원</td><td>3,920원</td></tr><tr><td>LED 램프 8W (백열 60W 대체)</td><td>8W</td><td>1.44kWh</td><td>218원</td><td>523원</td></tr>
+<tr><td>할로겐 램프 100W</td><td>100W</td><td>18kWh</td><td>2,725원</td><td>6,534원</td></tr>
+<tr><td>트리 전구 백열 300구</td><td>약 60W</td><td>10.8kWh</td><td>1,635원</td><td>3,920원</td></tr>
+<tr><td>트리 전구 LED 300구</td><td>약 4.5W</td><td>0.81kWh</td><td>123원</td><td>294원</td></tr>
+<tr><td>LED 스트링 5m (실내형)</td><td>약 5W</td><td>0.9kWh</td><td>136원</td><td>327원</td></tr>
+</table>
+<p>백열 60W와 LED 8W의 차이는 한 달 1,417원입니다. 트리 전구는 300구 백열과 LED를 비교하면 1,512원 차이. 트리를 매일 여섯 시간씩 한 달 내내 켜 두는 집은 많지 않으니 실제 차이는 이보다 작습니다.</p>
+<p>대신 거실 등, 주방 등, 아이 방 등까지 한꺼번에 바꾸면 겨울 석 달에 몇 천 원이 쌓입니다. 정확한 값은 제품 라벨에서 확인하는 게 가장 빠릅니다. 전구 상자나 어댑터에 4.5W, 0.045A처럼 적혀 있고, 300구 제품은 LED가 대개 3~6W, 백열이 40~60W 범위입니다.</p>
+<h2>3. 트리 전구와 온풍기, 한 콘센트에 꽂아도 될까</h2>
+<p>가정용 콘센트는 16A·250V 정격이 일반적이지만, 배선과 멀티탭 여유를 감안해 15A를 실사용 한도로 잡으면 220V × 15A = 3,300W입니다. 실제 조합을 이 한도에 대 보겠습니다.</p>
+<table class="pb-t">
+<tr><th>콘센트에 꽂힌 조합</th><th>합계 소비전력</th><th>전류(220V)</th><th>3,300W 대비</th></tr>
+<tr><td>트리 전구 60W + 스탠드 20W</td><td>80W</td><td>0.4A</td><td>2%</td></tr><tr><td>트리 전구 60W + 온풍기 1,000W</td><td>1,060W</td><td>4.8A</td><td>32%</td></tr>
+<tr><td>트리 전구 60W + 온풍기 2,000W</td><td>2,060W</td><td>9.4A</td><td>62%</td></tr>
+<tr><td>트리 전구 60W + 전기히터 1,500W + 스탠드 20W</td><td>1,580W</td><td>7.2A</td><td>48%</td></tr>
+</table>
+<p>표만 보면 3,300W까지 여유가 있어 보입니다. 문제는 그 앞에 놓인 멀티탭과 배선입니다. 시중 멀티탭은 15A·3,300W 제품이 많지만, 10m 넘는 긴 코드형이나 오래 쓴 제품은 12A·2,640W처럼 정격이 낮은 경우도 있습니다. 멀티탭 뒷면 표시를 한 번 확인해 보세요.</p>
+<p>히터처럼 전류를 많이 먹는 기기는 멀티탭이 아니라 벽 콘센트에 직접 꽂는 편이 안전합니다. 트리 전구는 벽 콘센트 하나를 따로 쓰고, 히터는 다른 콘센트로 나누면 두 기기가 같은 회로에 몰리는 일도 줄어듭니다. 차단기까지 확인하려면 콘센트가 어느 차단기에 속하는지 봐야 합니다. 20A 차단기 하나가 4,400W를 감당하고, 그 회로에 거실 콘센트 여러 개가 함께 물려 있습니다.</p><div style="margin: 20px 0; text-align: center;"><img alt="백열 전구와 LED 전구를 나란히 비교하고 콘센트와 멀티탭을 그린 일러스트" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgo01nE1YBrNjBXbUw53nDNUQyG6gTmO7dbca8mwSbtCXM24ISjUMW6aLy7zrwS7ujjSTaCXG6pFCBXnHB_L8CpPHwcfqxu46I1IZhTlx3vD5xephHO0gWv047U2374KLEA_uf1OCLSVD-FwMi9FtnpHFYu3Py0ymv8LODTYwRzv80JzECZB2ESQGgJhYc/s1200/tree-lights-2.png" style="border-radius: 8px; height: auto; max-width: 100%;" /><p style="font-size: 13px; margin-top: 8px; opacity: .7;">글의 이해를 돕기 위한 일러스트입니다.</p></div>
+<h2>4. 트리 조명 안전 체크리스트 7가지</h2>
+<ul>
+<li>✔ KC 인증 마크와 정격 전압(220V) 표시를 확인합니다. 인증 표시가 없는 전구 줄은 코드 피복이 얇은 경우가 있습니다.</li>
+<li>✔ 코드 피복이 갈라졌거나 접힌 자국이 있는 줄은 교체합니다. 1년 만에 꺼낸 전구는 접힌 부분부터 살핍니다.</li>
+<li>✔ 베란다·마당에 거는 스트링은 IP 등급이 표시된 실외용을 씁니다. 실내용을 눈·비 맞는 곳에 걸면 젖은 상태로 전기가 흐릅니다.</li>
+<li>✔ 어댑터나 콘센트가 따뜻해지면 바로 뽑습니다. 미지근한 것과 뜨거운 것은 다릅니다.</li>
+<li>✔ 켜 둔 백열 전구 표면은 100℃ 안팎까지 올라갑니다. 트리 아래 전구는 아이 손이 닿지 않는 높이에 답니다.</li>
+<li>✔ 트리와 커튼, 소파, 종이 상자는 30cm 이상 띄웁니다.</li>
+<li>✔ 외출하거나 잘 때는 전원을 끕니다. 밤새 켜 두지 않는 습관만으로 위험이 크게 줄어듭니다.</li>
+</ul>
+<h2>5. 직렬 전구와 반짝이 모드에서 놓치는 것</h2><p>미니 전구 줄은 대개 직렬로 이어져 있습니다. 한 개가 끊어지면 그 줄 전체가 꺼지고, 어느 전구가 문제인지 찾으려면 한 개씩 확인해야 합니다. 여분 전구를 한 봉지 남겨 두면 이때 편합니다.</p>
+<p>반짝이 모드는 컨트롤러가 전원을 빠르게 끊었다 붙였다 하는 방식입니다. 깜빡인다고 소비전력이 눈에 띄게 줄지는 않으니, 요금 계산에서는 켜 둔 시간을 그대로 넣는 게 맞습니다.</p>
+<h2>6. 오늘 3분이면 끝나는 점검</h2>
+<ul>
+<li>✔ 트리 전구 라벨에서 소비전력을 확인합니다. 100구당 20W가 넘으면 LED 교체를 검토합니다.</li>
+<li>✔ 멀티탭 뒷면 정격(A, W)을 확인하고, 히터는 벽 콘센트로 옮깁니다.</li>
+<li>✔ 연장 코드가 문에 눌리거나 가구 밑에 깔린 곳이 없는지 봅니다.</li>
+<li>✔ 나가기 전 전원을 끄고, 자주 잊는다면 타이머 콘센트를 씁니다.</li>
+</ul>
+<p>우리 집이 지금 몇 단계 누진 구간에 있는지, 트리 전구와 히터가 요금을 얼마나 더하는지는 계산기로 바로 확인할 수 있습니다.</p>
+<h2>7. 12월에 바꾸면 효과 큰 순서</h2><ul><li>✔ 1순위는 거실·주방의 오래 켜 두는 조명입니다. 트리 전구보다 켜 두는 시간이 길어 절감액이 큽니다.</li><li>✔ 2순위는 트리 전구 교체입니다. 300구 백열을 LED로 바꾸면 한 달 1,500원 안팎, 크리스마스 시즌 두 달이면 3,000원입니다.</li><li>✔ 3순위는 멀티탭 정리입니다. 요금보다 화재 위험을 줄이는 쪽에 의미가 있습니다.</li><li>✔ 전구를 살 때는 상자에 적힌 소비전력(W)과 KC 인증 표시를 확인합니다. 100구당 20W가 넘으면 LED를 검토하세요.</li></ul><p>요금만 보면 트리 전구는 큰돈이 아닙니다. 그러나 12월에는 트리 전구와 함께 히터·온풍기를 동시에 쓰는 날이 많아, 같은 콘센트에 몰리면 요금보다 화재 위험이 먼저 커집니다.</p><h2>8. 숫자로 대입한 사례 3가지</h2><table class="pb-t"><tr><th>사례</th><th>사용 패턴</th><th>한 달 사용량</th><th>1단계 / 3단계 요금</th></tr><tr><td>A. 백열 300구, 하루 6시간</td><td>180시간</td><td>10.8kWh</td><td>1,635원 / 3,920원</td></tr><tr><td>B. LED 300구로 교체</td><td>180시간</td><td>0.81kWh</td><td>123원 / 294원</td></tr><tr><td>C. 백열 2줄(600구) + 스탠드</td><td>하루 8시간, 240시간</td><td>19.2kWh</td><td>2,900원 / 6,970원</td></tr></table><p>C처럼 전구 줄을 두 개 두는 집은 차이가 두 배로 벌어집니다. 두 달만 켜도 3단계 구간에서는 1만 원 가까이 되니, 새 전구를 살 때 LED를 고르는 것만으로 다음 시즌까지 이어집니다.</p><div style="text-align:left;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin:26px 0 14px;background:#fafafa;"><p style="margin:0 0 6px;font-size:12px;color:#6b7280;">무료 계산기</p><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#111827;">우리 집 누진 단계와 추가 요금은?</p><p style="margin:0 0 14px;font-size:14px;line-height:1.7;color:#374151;">이번 달 사용량과 기기별 소비전력을 넣으면 누진 구간과 조명·난방이 더한 요금을 계산해 줍니다.</p><p style="margin:0;"><a href="https://ufssdf987-creator.github.io/winter-power/" style="display:inline-block;background:#111827;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:8px;">겨울 전기요금 계산기 열기 →</a></p></div>
+<p>트리 전구를 꽂을 콘센트가 걱정된다면 <a href="https://ufssdf987.blogspot.com/2026/11/blog-post_24.html">겨울철 멀티탭 과부하 화재 예방법</a>에 기기별 조합을 정리해 두었고, 차단기 용량 계산은 <a href="https://ufssdf987.blogspot.com/2026/11/220v20a4400w.html">220V×20A=4,400W로 확인하는 차단기 용량 계산법</a>에서 이어집니다. 히터를 새로 들였다면 <a href="https://ufssdf987.blogspot.com/2026/11/3_01810009647.html">겨울철 전기히터·온풍기 전기요금</a>도 같이 보세요.</p><p style="font-size: 13px; opacity: .75;">※ 2026년 12월 3일 기준, 한전 주택용 저압 요금표(전력량요금 1단계 120원·2단계 214.6원·3단계 307.3원/kWh)에 기후환경요금, 2026년 4분기 연료비조정단가, 부가가치세·전력산업기반기금을 반영해 계산한 추정치입니다. 소비전력은 제품 라벨 기준 예시이며 제품마다 다릅니다. 콘센트·멀티탭 정격은 제품에 표시된 값을 우선 확인하세요.</p></div></div><br /><div class="separator" style="clear: both; text-align: center;"><br /></div></div><p></p>
