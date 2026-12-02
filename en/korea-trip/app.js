@@ -19,11 +19,11 @@
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
-  function krw(n) { return '₩' + Math.round(Math.abs(n || 0)).toLocaleString('en-US'); }
+  function krw(n) { return 'KRW ' + Math.round(Math.abs(n || 0)).toLocaleString('en-US'); }
   function krwShort(v) {
     var n = Math.abs(v || 0);
-    if (n >= 1000000) return '₩' + (n / 1000000).toFixed(n >= 10000000 ? 0 : 1).replace(/\.0$/, '') + 'M';
-    if (n >= 1000) return '₩' + Math.round(n / 1000) + 'K';
+    if (n >= 1000000) return 'KRW ' + (n / 1000000).toFixed(n >= 10000000 ? 0 : 1).replace(/\.0$/, '') + 'M';
+    if (n >= 1000) return 'KRW ' + Math.round(n / 1000) + 'K';
     return krw(n);
   }
   function sym(code) {
@@ -211,7 +211,7 @@
 
   function update() {
     var p = per();
-    el.rateBadge.textContent = state.currency === 'KRW' ? '₩1 = ₩1' : '₩' + (state.rate * p).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' / ' + (p > 1 ? '¥' + p : sym(state.currency) + '1');
+    el.rateBadge.textContent = state.currency === 'KRW' ? 'KRW 1 = 1' : 'KRW ' + (state.rate * p).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' / ' + (p > 1 ? '¥' + p : sym(state.currency) + '1');
     el.rateUnit.textContent = state.currency === 'KRW' ? 'KRW' : p > 1 ? 'KRW / ¥100' : 'KRW';
     ['hotel', 'food', 'transport', 'activities', 'shopping'].forEach(function (k) {
       var unit = document.getElementById(k + 'Unit');
