@@ -897,7 +897,7 @@
     if (!target) return;
     var scope = target.closest('section, article, .card');
     if (!scope || scope === promo || scope.contains(promo) || promo.contains(scope)) return;
-    if (scope.compareDocumentPosition(promo) & Node.DOCUMENT_POSITION_FOLLOWING) { promo.setAttribute('data-pk-placed', '1'); return; }
+    if (scope.nextElementSibling === promo) { promo.setAttribute('data-pk-placed', '1'); return; }
     if (!scope.parentNode) return;
     scope.parentNode.insertBefore(promo, scope.nextSibling);
     promo.setAttribute('data-pk-placed', '1');
