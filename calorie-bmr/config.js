@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.3',
+  version: '1.0.4',
   siteName: '기초대사량·탄단지 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/calorie-bmr/',
 
@@ -26,12 +26,12 @@ window.APP_CONFIG = {
   coupang: {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '물 2L 마시기, 그릇부터 바꾸기',
-    subheading: '식단은 그대로 두고 매일 쓰는 물건만 바꿔도 유지가 쉬워집니다.',
+    heading: '먹는 양부터 재보면 계산이 맞습니다',
+    subheading: '기초대사량·탄단지 계산 후 실제 계량과 물 섭취로 이어지는 3종.',
     items: [
+      { name: '홈플래닛 스테인레스 디지털 주방저울 1kg', tag: '1g 단위 계량 · 6,590원', emoji: '⚖️', url: 'https://link.coupang.com/a/i9GSyLM9Xo', cta: '쿠팡에서 보기' },
       { name: '락앤락 메트로 머그 텀블러 600ml', tag: '600ml · 보온보냉', emoji: '☕', url: 'https://link.coupang.com/a/iUQfdkygHQ', cta: '쿠팡에서 보기' },
-      { name: '키친아트 솔리드 전기주전자 1.5L', tag: '1.5L · 자동 전원차단', emoji: '🫖', url: 'https://link.coupang.com/a/iWeEd4KCXY', cta: '쿠팡에서 보기' },
-      { name: '카르시움 60정 건강식품', tag: '60정 · 건강식품', emoji: '💊', url: 'https://link.coupang.com/a/hS1tEYBV7Y', cta: '쿠팡에서 보기' }
+      { name: '홈플래닛 에어프라이어 5L', tag: '5L · 기름 없이 조리', emoji: '🍳', url: 'https://link.coupang.com/a/iUTnBeNN92', cta: '쿠팡에서 보기' }
     ]
   },
 

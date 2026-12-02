@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.4',
+  version: '1.0.5',
   siteName: '본인부담상한제·실손 환급 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/medical-refund/',
 
@@ -27,11 +27,11 @@ window.APP_CONFIG = {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     heading: '병원 다녀온 날, 집에서 챙기는 것',
-    subheading: '환급금 확인하고 장바구니에 담는 위생·건강용품.',
+    subheading: '환급금 확인하고 장바구니에 담는 3종.',
     items: [
-      { name: '랩신 새니타이저 겔 60ml × 3개', tag: '60ml × 3개 · 차·가방용', emoji: '🧴', url: 'https://link.coupang.com/a/i2uAFqo3d6', cta: '쿠팡에서 보기' },
-      { name: '카르시움 60정 건강식품', tag: '60정 · 건강식품', emoji: '💊', url: 'https://link.coupang.com/a/hS1tEYBV7Y', cta: '쿠팡에서 보기' },
-      { name: '크리넥스 데코 앤 소프트 화장지 3겹 24개입', tag: '37m · 3겹 · 24개입', emoji: '🧻', url: 'https://link.coupang.com/a/i7PB4a3Ciy', cta: '쿠팡에서 보기' }
+      { name: '아이사랑 비접촉 적외선 가정용 체온계', tag: '1초 측정 · 9,900원', emoji: '🌡️', url: 'https://link.coupang.com/a/i9GPCJwo8a', cta: '쿠팡에서 보기' },
+      { name: '에어데이즈 보건용 마스크 대형 KF94 50개', tag: '숨쉬기 편한 KF94', emoji: '😷', url: 'https://link.coupang.com/a/i9GQpXdSxM', cta: '쿠팡에서 보기' },
+      { name: '랩신 새니타이저 겔 60ml × 3개', tag: '휴대용 손소독제', emoji: '🧴', url: 'https://link.coupang.com/a/i2uAFqo3d6', cta: '쿠팡에서 보기' }
     ]
   },
 

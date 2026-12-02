@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.3',
+  version: '1.0.4',
   siteName: '임신 주수·출산 혜택 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/baby-due-date/',
 
@@ -30,8 +30,8 @@ window.APP_CONFIG = {
     subheading: '기저귀·물티슈·휴대용 변기, 막달에 사면 이미 늦습니다.',
     items: [
       { name: '하기스 2025 네이처메이드 밴드형 기저귀 1단계 66매', tag: '신생아 1단계 · 로켓배송', emoji: '🍼', url: 'https://link.coupang.com/a/i9BIhheYOy', cta: '쿠팡에서 보기' },
-      { name: '코멧 오리지널 유아용 아기물티슈 캡형 100매 × 10개', tag: '100매 × 10팩 · 한 달치', emoji: '👶', url: 'https://link.coupang.com/a/i9BBXJRfCS', cta: '쿠팡에서 보기' },
-      { name: '누다 어린이 휴대용 아기변기 + 리필클린백 25매', tag: '외출용 · 리필 25매 포함', emoji: '🚽', url: 'https://link.coupang.com/a/iJZwolQUk8', cta: '쿠팡에서 보기' }
+      { name: '코멧 오리지널 유아용 아기물티슈 100매 × 10개', tag: '100매 × 10팩 · 한 달치', emoji: '👶', url: 'https://link.coupang.com/a/i9BBXJRfCS', cta: '쿠팡에서 보기' },
+      { name: '누다 어린이 휴대용 아기변기 + 리필 25매', tag: '외출용 · 리필 포함', emoji: '🚽', url: 'https://link.coupang.com/a/iJZwolQUk8', cta: '쿠팡에서 보기' }
     ]
   },
 

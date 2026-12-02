@@ -4,7 +4,7 @@
  */
 'use strict';
 
-var VERSION = '1.0.17';
+var VERSION = '1.0.11';
 var CACHE_NAME = 'kpx-v' + VERSION;
 var CORE_ASSETS = [
   './',

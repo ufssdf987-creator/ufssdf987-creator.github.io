@@ -7,7 +7,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.0',
+  version: '1.0.1',
   siteName: '12월 숨은 돈 4곳 조회 체크리스트',
   siteUrl: 'https://ufssdf987-creator.github.io/hidden-money/',
 
@@ -31,13 +31,14 @@ window.APP_CONFIG = {
   },
 
   coupang: {
+    // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '12월 생활 준비물',
-    subheading: '찾은 돈으로 채우는 생활용품입니다. 로켓배송 상품만 골랐습니다.',
+    heading: '찾은 돈으로 채우는 생활 준비물',
+    subheading: '환급금 확인하고 바로 담아도 되는 대용량 생활용품 3종.',
     items: [
+      { name: '탐사 파워워시 액체세제 본품 2.5L × 4개', tag: '2.5L × 4 · 석 달치 대용량', emoji: '🧼', url: 'https://link.coupang.com/a/i9BJr8I6z6', cta: '쿠팡에서 보기' },
       { name: '크리넥스 데코 앤 소프트 화장지 3겹 24개입', tag: '37m · 3겹 · 24개입', emoji: '🧻', url: 'https://link.coupang.com/a/i7PB4a3Ciy', cta: '쿠팡에서 보기' },
-      { name: '탐사 파워워시 액체세제 본품 2.5L × 4개', tag: '2.5L × 4개 · 석 달치 대용량', emoji: '🧼', url: 'https://link.coupang.com/a/i9BJr8I6z6', cta: '쿠팡에서 보기' },
-      { name: '피죤 강력탈취 섬유유연제 3.1L × 4개', tag: '3.1L × 4개 대용량', emoji: '🌸', url: 'https://link.coupang.com/a/iUWEdEoELc', cta: '쿠팡에서 보기' }
+      { name: '피죤 강력탈취 섬유유연제 3.1L × 4개', tag: '3.1L × 4 대용량', emoji: '🌸', url: 'https://link.coupang.com/a/iUWEdEoELc', cta: '쿠팡에서 보기' }
     ]
   },
 
