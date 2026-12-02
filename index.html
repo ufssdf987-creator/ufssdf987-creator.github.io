@@ -102,7 +102,10 @@
     { "@type": "WebApplication", "name": "KEC 전기 현장 실무 계산기(전압강하·전선 굵기·차단기 AF/AT·접지선·견적서)", "url": "https://ufssdf987-creator.github.io/kec-field-pro/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any" },
     { "@type": "WebApplication", "name": "2026 연말정산 환급액 10초 진단기", "url": "https://ufssdf987-creator.github.io/year-end-quick/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any" },
     { "@type": "WebApplication", "name": "2026 알바·투잡 실수령 & N잡 세금 계산기", "url": "https://ufssdf987-creator.github.io/alba-twojob/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any" },
-    { "@type": "WebApplication", "name": "2026 주택청약 가점·분양자금 계산기", "url": "https://ufssdf987-creator.github.io/housing-score/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any" }
+    { "@type": "WebApplication", "name": "2026 주택청약 가점·분양자금 계산기", "url": "https://ufssdf987-creator.github.io/housing-score/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any" },
+    { "@type": "WebApplication", "name": "12월 숨은 돈 4곳 조회·예상 환급 체크리스트", "url": "https://ufssdf987-creator.github.io/hidden-money/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
+    { "@type": "WebApplication", "name": "Compound Interest & FIRE Calculator", "url": "https://ufssdf987-creator.github.io/en/compound/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en" },
+    { "@type": "WebApplication", "name": "Korea Travel Budget & Tax Refund Calculator", "url": "https://ufssdf987-creator.github.io/en/korea-trip/", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "inLanguage": "en" }
   ]
 }
 </script>
@@ -635,7 +638,7 @@
   <section class="hero" aria-labelledby="heroTitle">
     <p class="eyebrow">생활비 계산기 · 검색 3초</p>
     <h1 id="heroTitle">12월 <span class="hl">연말정산·지원금</span>부터<br>부업 수익까지, 3초에.</h1>
-    <p>연말정산 환급·의료비·월세 공제, 놓친 지원금, 전세·대출 한도부터 여행·결혼까지. 설치 없이 바로 쓰는 무료 계산기 51종.</p>
+    <p>연말정산 환급·의료비·월세 공제, 놓친 지원금, 전세·대출 한도부터 여행·결혼까지. 설치 없이 바로 쓰는 무료 계산기 54종.</p>
   </section>
 
   <div class="hub-tools" role="search" aria-label="계산기 검색과 카테고리">
@@ -649,14 +652,14 @@
       </button>
     </div>
     <div class="chips" role="group" aria-label="카테고리 필터">
-      <button class="chip" type="button" data-cat="all" aria-pressed="true">전체<span class="chip__n">51</span></button>
+      <button class="chip" type="button" data-cat="all" aria-pressed="true">전체<span class="chip__n">54</span></button>
       <button class="chip" type="button" data-cat="electric" aria-pressed="false">전기·현장<span class="chip__n">1</span></button>
       <button class="chip" type="button" data-cat="tax" aria-pressed="false">세금·연말정산<span class="chip__n">9</span></button>
       <button class="chip" type="button" data-cat="home" aria-pressed="false">부동산·이사<span class="chip__n">9</span></button>
       <button class="chip" type="button" data-cat="pay" aria-pressed="false">급여·N잡·부업<span class="chip__n">8</span></button>
-      <button class="chip" type="button" data-cat="money" aria-pressed="false">금융·투자·은퇴<span class="chip__n">11</span></button>
+      <button class="chip" type="button" data-cat="money" aria-pressed="false">금융·투자·은퇴<span class="chip__n">13</span></button>
       <button class="chip" type="button" data-cat="family" aria-pressed="false">육아·가족·반려동물<span class="chip__n">5</span></button>
-      <button class="chip" type="button" data-cat="life" aria-pressed="false">생활·여행·건강<span class="chip__n">8</span></button>
+      <button class="chip" type="button" data-cat="life" aria-pressed="false">생활·여행·건강<span class="chip__n">9</span></button>
     </div>
   </div>
 
@@ -691,7 +694,7 @@
   </section>
 
   <div class="result-row">
-    <p class="result-count" id="resultCount" aria-live="polite">계산기 <b>51</b>개 · 검색어를 넣으면 바로 걸러집니다</p>
+    <p class="result-count" id="resultCount" aria-live="polite">계산기 <b>54</b>개 · 검색어를 넣으면 바로 걸러집니다</p>
   </div>
 
   <div class="apps" id="appGrid" data-filter="all">
@@ -800,6 +803,18 @@
       <p class="card__desc">총급여 25% 문턱을 넘긴 금액에 신용 15%·체크 30%·전통시장·대중교통 40%. 기본한도 300만원(자녀 1명 350·2명 400만원)과 추가한도 300만원까지 반영해 예상 절세액을 계산하고, 남은 12월 지출을 어디로 쓸지, 맞벌이 부부가 누구 카드로 몰아줄지 비교합니다.</p>
       <span class="card__tags"><span>25% 문턱</span><span>체크 30%</span><span>부부 몰아주기</span></span>
       <span class="card__go">공제액 계산하기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+    <a class="card" href="./hidden-money/" data-cat="money" data-slug="hidden-money" data-keywords="숨은 돈 찾기 카드포인트 현금화 숨은보험금 통신비 미환급금 국세 환급금 12월 환급 체크리스트" style="--accent: #059669">
+      <span class="card__top">
+        <img class="card__icon" src="./hidden-money/icons/icon-192.png" alt="" width="36" height="36" loading="lazy" decoding="async">
+        <span class="card__kicker">숨은 돈 · 12월 점검</span>
+      </span>
+      <h2 class="card__title">숨은 돈 4곳 찾기</h2>
+      <p class="card__desc">카드포인트·숨은보험금·통신비 미환급금·국세 환급금을 한 화면에서 체크합니다. 조회처와 이용 시간(카드포인트 입금 00:30~23:30, 통신비 평일 09~20시), 1P=1원·3영업일 지급·5년 소멸 같은 조건을 그대로 담았고, 찾은 금액을 적으면 합계와 지금 할 일이 바로 나옵니다.</p>
+      <span class="card__tags"><span>1P = 1원</span><span>3영업일 입금</span><span>5년 소멸</span></span>
+      <span class="card__go">숨은 돈 찾기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
       </span>
     </a>
@@ -1139,6 +1154,18 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
       </span>
     </a>
+    <a class="card" href="./en/compound/" data-cat="money" data-slug="en-compound" data-keywords="compound interest calculator FIRE calculator 4% rule monthly investing inflation financial independence" style="--accent: #2563eb">
+      <span class="card__top">
+        <img class="card__icon" src="./en/compound/icons/icon-192.png" alt="" width="36" height="36" loading="lazy" decoding="async">
+        <span class="card__kicker">English · Compound &amp; FIRE</span>
+      </span>
+      <h2 class="card__title">Compound Interest &amp; FIRE Calculator</h2>
+      <p class="card__desc">An English calculator for global visitors: starting balance, monthly contribution, annual return and inflation produce the nominal and inflation-adjusted balance, a year-by-year chart and table, your FIRE number from annual spending and withdrawal rate (the 4% rule) and the years left to reach it.</p>
+      <span class="card__tags"><span>Monthly compounding</span><span>Today's dollars</span><span>4% rule</span></span>
+      <span class="card__go">Open the calculator
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
     <a class="card" href="./retire-simulation/" data-cat="money" data-slug="retire-simulation" data-keywords="은퇴자금 노후생활비 자산 고갈 노후 준비 연금 시뮬레이터 노후" style="--accent: #6366f1">
       <span class="card__top">
         <img class="card__icon" src="./retire-simulation/icons/icon-192.png" alt="" width="36" height="36" loading="lazy" decoding="async">
@@ -1280,6 +1307,18 @@
       <p class="card__desc">도쿄·후쿠오카·다낭·방콕·타이베이·유럽·미주 프리셋을 고르면 항공권·숙박·식비·교통·쇼핑으로 총 여행 경비와 1인당 경비, 1일 현지 경비(원화·현지통화)가 바로 나옵니다. 트래블카드와 공항·은행 환전 수수료 절약액, 면세 한도 800달러 초과 관세, 출국 D-14 준비 체크리스트까지 한 화면에 정리합니다.</p>
       <span class="card__tags"><span>1인당·1일 경비</span><span>환전 수수료 절약</span><span>면세 800달러</span></span>
       <span class="card__go">여행 경비·환전 계산하기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+    <a class="card" href="./en/korea-trip/" data-cat="life" data-slug="en-korea-trip" data-keywords="Korea travel budget calculator AREX T-money tax refund VAT refund Incheon airport Seoul daily cost" style="--accent: #d97706">
+      <span class="card__top">
+        <img class="card__icon" src="./en/korea-trip/icons/icon-192.png" alt="" width="36" height="36" loading="lazy" decoding="async">
+        <span class="card__kicker">English · Korea trip budget</span>
+      </span>
+      <h2 class="card__title">Korea Travel Budget &amp; Tax Refund</h2>
+      <p class="card__desc">For visitors to Korea: hotel, food, T-money and AREX costs in KRW, converted to USD, JPY, EUR or CNY, with per-person and per-day totals. It also estimates the VAT tax refund on shopping using the ₩15,000 minimum per receipt and the ₩1,000,000 immediate-refund limit.</p>
+      <span class="card__tags"><span>KRW ↔ USD/JPY/EUR</span><span>AREX ₩4,750</span><span>Tax refund</span></span>
+      <span class="card__go">Plan the trip
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
       </span>
     </a>

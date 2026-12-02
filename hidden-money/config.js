@@ -1,0 +1,47 @@
+/*!
+ * config.js — 수익화·링크 설정 (이 파일만 고치면 됩니다)
+ * ------------------------------------------------------------------
+ * 1) AdSense: 광고 단위(슬롯) ID를 slots 에 넣으면 광고가 자동으로 붙습니다.
+ *    승인 전에는 빈 값으로 두면 광고 자리가 나오지 않습니다.
+ * 2) 제휴 카드: items 배열의 url 에 검증된 파트너스 링크를 넣으면 카드가 나타납니다.
+ * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
+ */
+window.APP_CONFIG = {
+  version: '1.0.0',
+  siteName: '12월 숨은 돈 4곳 조회 체크리스트',
+  siteUrl: 'https://ufssdf987-creator.github.io/hidden-money/',
+
+  adsense: {
+    client: 'ca-pub-4355917079579050',
+    slots: {
+      top: '',
+      mid: '',
+      mid2: '',
+      bottom: ''
+    },
+    showPlaceholders: false
+  },
+
+  official: {
+    cardpoint: 'https://cardpoint.or.kr/',
+    insure: 'https://cont.insure.or.kr/',
+    smartchoice: 'https://www.smartchoice.or.kr/',
+    hometax: 'https://www.hometax.go.kr/',
+    wetax: 'https://www.wetax.go.kr/'
+  },
+
+  coupang: {
+    disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
+    heading: '12월 생활 준비물',
+    subheading: '찾은 돈으로 채우는 생활용품입니다. 로켓배송 상품만 골랐습니다.',
+    items: [
+      { name: '크리넥스 데코 앤 소프트 화장지 3겹 24개입', tag: '37m · 3겹 · 24개입', emoji: '🧻', url: 'https://link.coupang.com/a/i7PB4a3Ciy', cta: '쿠팡에서 보기' },
+      { name: '탐사 파워워시 액체세제 본품 2.5L × 4개', tag: '2.5L × 4개 · 석 달치 대용량', emoji: '🧼', url: 'https://link.coupang.com/a/i9BJr8I6z6', cta: '쿠팡에서 보기' },
+      { name: '피죤 강력탈취 섬유유연제 3.1L × 4개', tag: '3.1L × 4개 대용량', emoji: '🌸', url: 'https://link.coupang.com/a/iUWEdEoELc', cta: '쿠팡에서 보기' }
+    ]
+  },
+
+  share: {
+    hashtag: '#숨은돈 #카드포인트 #숨은보험금 #12월'
+  }
+};

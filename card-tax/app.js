@@ -282,6 +282,26 @@
     saveState();
   }
 
+  function initDecember() {
+    var btn = $('#goGolden');
+    if (btn) btn.addEventListener('click', function () {
+      setTab('golden');
+      var panel = document.getElementById('panelGolden');
+      if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (window.gtag) window.gtag('event', 'december_jump', { app: 'card-tax' });
+    });
+    var dday = $('#dday');
+    if (dday) {
+      var now = new Date();
+      var end = new Date(now.getFullYear(), 11, 31);
+      var base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var left = Math.max(0, Math.round((end - base) / 86400000));
+      dday.textContent = left === 0 ? 'D-DAY' : 'D-' + left;
+      var sub = $('#ddaySub');
+      if (sub && left <= 10) sub.textContent = '남은 ' + left + '일. 카드 실적과 공제 한도를 마지막에 몰아 쓰면 놓치기 쉬우니 지금 정하세요.';
+    }
+  }
+
   function initTabs() {
     el.tabBasic.addEventListener('click', function () { setTab('basic'); });
     el.tabGolden.addEventListener('click', function () { setTab('golden'); });
@@ -1243,6 +1263,7 @@
   /* ── 시작 ─────────────────────────────────────────────── */
   function init() {
     cacheEls();
+    initDecember();
     loadState();
     if (el.dataDate && S.RULES.verifiedAt) el.dataDate.textContent = S.RULES.verifiedAt;
     if (el.appVersion && CFG.version) el.appVersion.textContent = CFG.version;

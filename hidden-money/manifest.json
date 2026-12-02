@@ -1,0 +1,44 @@
+{
+  "id": "/hidden-money/",
+  "name": "12월 숨은 돈 4곳 조회·예상 환급 체크리스트",
+  "short_name": "숨은 돈 찾기",
+  "description": "카드포인트·숨은보험금·통신비 미환급금·국세 환급금을 한 화면에서 체크하고 예상 환급액을 합산합니다. 공식 조회 사이트와 이용 시간, 미납금 차감·5년 소멸 같은 주의사항까지 정리했습니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#eef2f8",
+  "theme_color": "#070c16",
+  "categories": [
+    "finance",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "prefer_related_applications": false
+}

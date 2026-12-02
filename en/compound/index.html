@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VT5ZN84FWQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VT5ZN84FWQ');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compound Interest &amp; FIRE Calculator — Monthly Investing, Inflation, 4% Rule</title>
+<meta name="description" content="Free compound interest and FIRE calculator. Enter a starting balance, monthly contribution, return and inflation to see your balance in future and today's dollars, a year-by-year chart and table, your FIRE number and the years left to reach it.">
+<meta name="keywords" content="compound interest calculator, FIRE calculator, financial independence calculator, monthly investing calculator, 4% rule, inflation adjusted return, retirement calculator, compound growth chart">
+<meta name="author" content="Ian's Free Calculators">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ufssdf987-creator.github.io/en/compound/">
+<meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070c16" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Compound &amp; FIRE">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Compound Interest &amp; FIRE Calculator">
+<meta property="og:title" content="Compound Interest &amp; FIRE Calculator">
+<meta property="og:description" content="Monthly investing, inflation-adjusted returns, a year-by-year chart and your FIRE number using the 4% rule.">
+<meta property="og:url" content="https://ufssdf987-creator.github.io/en/compound/">
+<meta property="og:image" content="https://ufssdf987-creator.github.io/en/compound/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Compound Interest and FIRE Calculator">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compound Interest &amp; FIRE Calculator">
+<meta name="twitter:description" content="See what monthly investing becomes in 10, 20 or 30 years — in today's dollars — and how far you are from financial independence.">
+<meta name="twitter:image" content="https://ufssdf987-creator.github.io/en/compound/icons/og-image.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('cmp.theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light'));
+    } catch (e) { /* keep light theme */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Compound Interest & FIRE Calculator",
+  "url": "https://ufssdf987-creator.github.io/en/compound/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "description": "Projects a portfolio with monthly compounding and inflation: nominal and real balance, total contributions, growth, a year-by-year table and chart, plus the FIRE number and years to financial independence using a chosen withdrawal rate.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Monthly compounding with an editable annual return",
+    "Inflation-adjusted (today's dollars) balance",
+    "Year-by-year table and chart",
+    "FIRE number from annual spending and withdrawal rate",
+    "Years and age at financial independence"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the 4% rule?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The 4% rule comes from the Trinity study: withdrawing about 4% of a portfolio in the first year and raising that amount with inflation historically lasted 30 years in most US market periods. It implies a FIRE number of 25 times your annual spending. It is a planning rule of thumb, not a guarantee, and results depend on markets, fees, taxes and how long you need the money to last." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use nominal or real returns?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Both are shown. The nominal figure is the number on your statement in the future. The real figure is that balance converted back into today's purchasing power by dividing by (1 + inflation) each year, which is the number that matters for lifestyle planning." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator include taxes and fees?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It assumes a constant return with monthly compounding and no fees, taxes or currency changes. To approximate a fund expense ratio, reduce the annual return by that percentage (for example 7% minus 0.5% = 6.5%)." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my balance different from my broker's?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Markets do not return a constant percentage. A steady 7% is a planning assumption, while real portfolios rise and fall, and the order of returns changes the outcome. Contributions also usually happen at different times of the month." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to calculator</a>
+
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img" focusable="false">
+          <defs>
+            <linearGradient id="cmpBlue" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#2563eb"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="46" height="46" rx="13" fill="none" stroke="currentColor" stroke-opacity=".18"/>
+          <circle cx="24" cy="24" r="15" fill="url(#cmpBlue)"/>
+          <path d="M16 30l5-5 3 3 7-8" fill="none" stroke="#0b1a34" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M29 20h4v4" fill="none" stroke="#0b1a34" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>Compound &amp; FIRE</h1>
+        <p>Monthly investing · inflation · 4% rule</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="icon-btn install-btn" id="installBtn" hidden>Install app</button>
+      <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-label="Switch theme" title="Light / dark">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button type="button" class="tab is-active" id="tabGrow" data-tab="grow" role="tab" aria-selected="true" aria-controls="panelGrow" tabindex="0">
+      <span class="tab-emoji" aria-hidden="true">📈</span>
+      <span class="tab-label">Growth</span>
+    </button>
+    <button type="button" class="tab" id="tabFire" data-tab="fire" role="tab" aria-selected="false" aria-controls="panelFire" tabindex="-1">
+      <span class="tab-emoji" aria-hidden="true">🔥</span>
+      <span class="tab-label">FIRE</span>
+    </button>
+    <button type="button" class="tab" id="tabLearn" data-tab="learn" role="tab" aria-selected="false" aria-controls="panelLearn" tabindex="-1">
+      <span class="tab-emoji" aria-hidden="true">📚</span>
+      <span class="tab-label">How it works</span>
+    </button>
+  </nav>
+
+  <main id="main">
+    <div class="ad-slot" data-ad-slot="top" aria-hidden="true" hidden></div>
+
+    <!-- ══════════ Growth ══════════ -->
+    <section class="panel is-active" id="panelGrow" role="tabpanel" aria-labelledby="tabGrow" tabindex="0">
+      <section class="card">
+        <div class="quick-summary">
+          <div class="qs-cell">
+            <span>Balance at the end</span>
+            <strong id="qsFinal">—</strong>
+          </div>
+          <div class="qs-cell">
+            <span>In today's money</span>
+            <strong id="qsReal">—</strong>
+          </div>
+          <div class="qs-cell">
+            <span>Growth</span>
+            <strong id="qsGrowth">—</strong>
+          </div>
+        </div>
+
+        <div class="card-head" style="margin-top:14px">
+          <h2>Your assumptions</h2>
+          <p class="card-sub">Amounts in US dollars. Change any number and the chart, table and results update instantly.</p>
+        </div>
+
+        <div class="chips" role="group" aria-label="Presets">
+          <button type="button" class="ghost-chip" id="fillExample" aria-label="Fill the example: starting 10,000 dollars and 500 dollars a month">✏️ Example</button>
+          <button type="button" class="ghost-chip" data-preset="5.0" aria-label="Set the annual return to 5 percent">5% a year</button>
+          <button type="button" class="ghost-chip" data-preset="7.0" aria-label="Set the annual return to 7 percent">7% a year</button>
+          <button type="button" class="ghost-chip" data-preset="9.0" aria-label="Set the annual return to 9 percent">9% a year</button>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inStart">Starting balance <small>USD</small></label>
+            </div>
+            <div class="input-wrap">
+              <input id="inStart" type="number" inputmode="decimal" min="0" max="100000000" step="1000" value="" placeholder="10,000" autocomplete="off">
+              <span class="unit">$</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inMonthly">Monthly contribution <small>USD</small></label>
+            </div>
+            <div class="input-wrap">
+              <input id="inMonthly" type="number" inputmode="decimal" min="0" max="100000" step="50" value="" placeholder="500" autocomplete="off">
+              <span class="unit">$</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inReturn">Annual return <small>before fees</small></label>
+              <span class="badge-soft" id="returnBadge">7.0%</span>
+            </div>
+            <div class="input-wrap">
+              <input id="inReturn" type="number" inputmode="decimal" min="-10" max="30" step="0.1" value="7" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inInflation">Inflation</label>
+              <span class="badge-soft" id="inflationBadge">2.5%</span>
+            </div>
+            <div class="input-wrap">
+              <input id="inInflation" type="number" inputmode="decimal" min="0" max="15" step="0.1" value="2.5" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="inYears">Years invested</label>
+            <span class="badge-soft" id="yearsBadge">20 years</span>
+          </div>
+          <div class="range" aria-hidden="true"></div>
+          <input id="inYears" type="range" min="1" max="50" step="1" value="20" aria-label="Years invested">
+          <div class="chips" role="group" aria-label="Years quick pick">
+            <button type="button" data-years="10">10 yr</button>
+            <button type="button" data-years="20">20 yr</button>
+            <button type="button" data-years="30">30 yr</button>
+            <button type="button" data-years="40">40 yr</button>
+          </div>
+          <p class="field-help">The longer the horizon, the larger the share of the final balance that comes from growth rather than deposits.</p>
+        </div>
+      </section>
+
+      <section class="card result-card" id="resultCard">
+        <div class="result-head">
+          <div>
+            <p class="result-label" id="totalLabel">Projected balance</p>
+            <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="totalAmount">$0</span></p>
+            <p class="result-sub" id="totalSub">Enter an amount to start.</p>
+          </div>
+          <span class="tier-badge" id="totalBadge">No input</span>
+        </div>
+
+        <div class="breakdown" id="breakRows"></div>
+
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <span>Total contributed</span>
+            <strong id="statContrib">—</strong>
+          </div>
+          <div class="stat-cell">
+            <span>Growth earned</span>
+            <strong id="statGrowth">—</strong>
+          </div>
+          <div class="stat-cell">
+            <span>Real return / yr</span>
+            <strong id="statRealRate">—</strong>
+          </div>
+          <div class="stat-cell">
+            <span>Growth share</span>
+            <strong id="statShare">—</strong>
+          </div>
+        </div>
+
+        <p class="insight" id="insight">Assumes monthly compounding at a constant return, with each contribution made at the end of the month.</p>
+
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="shareResult">
+            <span aria-hidden="true">📋</span> Copy result
+          </button>
+          <button type="button" class="btn btn-ghost" id="shareNative">
+            <span aria-hidden="true">💬</span> Share
+          </button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Balance over time</h2>
+          <p class="card-sub">Solid line: nominal balance. Dashed line: the same money in today's dollars.</p>
+        </div>
+        <div id="chartWrap" style="margin-top:6px">
+          <svg id="growthChart" viewBox="0 0 340 190" role="img" aria-label="Chart of nominal and inflation-adjusted balance by year" style="width:100%;height:auto;display:block"></svg>
+        </div>
+        <p class="field-help" id="chartNote">Chart draws once you enter a starting balance or monthly contribution.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Year by year</h2>
+          <p class="card-sub">Contributions are cumulative. Real balance is discounted by inflation to today's dollars.</p>
+        </div>
+        <div class="table-wrap" style="max-height:340px;overflow:auto">
+          <table class="data-table data-table--num" id="yearTable">
+            <thead>
+              <tr><th scope="col">Year</th><th scope="col">Contributed</th><th scope="col">Balance</th><th scope="col">In today's $</th></tr>
+            </thead>
+            <tbody id="yearRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- ══════════ FIRE ══════════ -->
+    <section class="panel" id="panelFire" role="tabpanel" aria-labelledby="tabFire" tabindex="0" hidden>
+      <div class="ad-slot" data-ad-slot="mid2" aria-hidden="true" hidden></div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Your FIRE number</h2>
+          <p class="card-sub">Annual spending divided by your withdrawal rate. At 4%, every $1,000 of monthly spending needs $300,000 invested.</p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inSpend">Annual spending <small>USD</small></label>
+            </div>
+            <div class="input-wrap">
+              <input id="inSpend" type="number" inputmode="decimal" min="0" max="10000000" step="1000" value="" placeholder="40,000" autocomplete="off">
+              <span class="unit">$</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label class="field-label" for="inWithdraw">Withdrawal rate</label>
+              <span class="badge-soft" id="withdrawBadge">4.0%</span>
+            </div>
+            <div class="input-wrap">
+              <input id="inWithdraw" type="number" inputmode="decimal" min="1" max="10" step="0.1" value="4" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+          </div>
+        </div>
+        <div class="chips" role="group" aria-label="Withdrawal presets">
+          <button type="button" data-withdraw="3.5">3.5% safer</button>
+          <button type="button" data-withdraw="4">4% classic</button>
+          <button type="button" data-withdraw="4.5">4.5% lean</button>
+          <button type="button" data-withdraw="5">5% aggressive</button>
+        </div>
+        <div class="field">
+          <div class="field-label-row">
+            <label class="field-label" for="inAge">Your age now <small>optional</small></label>
+          </div>
+          <div class="input-wrap">
+            <input id="inAge" type="number" inputmode="numeric" min="16" max="90" step="1" value="" placeholder="30" autocomplete="off">
+            <span class="unit">yr</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card result-card">
+        <div class="result-head">
+          <div>
+            <p class="result-label">FIRE number</p>
+            <p class="result-amount" aria-live="polite"><span id="fireAmount">$0</span></p>
+            <p class="result-sub" id="fireSub">Enter your annual spending.</p>
+          </div>
+          <span class="tier-badge" id="fireBadge">—</span>
+        </div>
+        <div class="breakdown" id="fireRows"></div>
+        <p class="insight" id="fireInsight">With a 4% withdrawal rate your portfolio covers your spending without touching the principal in most historical 30-year periods — but sequence risk is real.</p>
+        <div class="result-actions">
+          <button type="button" class="btn btn-primary" id="shareFire">
+            <span aria-hidden="true">📋</span> Copy result
+          </button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>How far away is it?</h2>
+          <p class="card-sub">Uses the same starting balance, monthly contribution and return as the Growth tab.</p>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <span>Years to FIRE</span>
+            <strong id="statFireYears">—</strong>
+          </div>
+          <div class="stat-cell">
+            <span>Age at FIRE</span>
+            <strong id="statFireAge">—</strong>
+          </div>
+          <div class="stat-cell">
+            <span>Portfolio at FIRE</span>
+            <strong id="statFirePot">—</strong>
+          </div>
+          <div class="stat-cell">
+            <span>Gap from today</span>
+            <strong id="statFireGap">—</strong>
+          </div>
+        </div>
+        <p class="insight" id="fireGap">Fill in your numbers to see the gap.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Withdrawal rate vs FIRE number</h2>
+          <p class="card-sub">The same spending, at different withdrawal rates.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table data-table--num">
+            <thead><tr><th scope="col">Rate</th><th scope="col">Multiple of spending</th><th scope="col">FIRE number</th><th scope="col">Years to reach</th></tr></thead>
+            <tbody id="rateRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- ══════════ How it works ══════════ -->
+    <section class="panel" id="panelLearn" role="tabpanel" aria-labelledby="tabLearn" tabindex="0" hidden>
+      <div class="ad-slot" data-ad-slot="mid" aria-hidden="true" hidden></div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>The formula</h2>
+          <p class="card-sub">Every result on this page comes from one equation, applied month by month.</p>
+        </div>
+        <div class="formula-box">
+          <div class="formula-step">
+            <span class="formula-num">1</span>
+            <div>
+              <strong>Monthly rate</strong>
+              <p>(1 + annual return)<sup>1/12</sup> − 1. A 7% annual return is about 0.565% a month, not 7% ÷ 12, because growth compounds.</p>
+            </div>
+          </div>
+          <div class="formula-step">
+            <span class="formula-num">2</span>
+            <div>
+              <strong>Each month</strong>
+              <p>Balance = balance × (1 + monthly rate) + contribution. The contribution is added at the end of the month.</p>
+            </div>
+          </div>
+          <div class="formula-step">
+            <span class="formula-num">3</span>
+            <div>
+              <strong>Today's money</strong>
+              <p>Real balance = nominal balance ÷ (1 + inflation)<sup>years</sup>. This is what your future balance would buy at today's prices.</p>
+            </div>
+          </div>
+          <div class="formula-step">
+            <span class="formula-num">4</span>
+            <div>
+              <strong>FIRE number</strong>
+              <p>Annual spending ÷ withdrawal rate. At 4%: spending × 25. At 3.5%: spending × 28.6.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Three examples</h2>
+          <p class="card-sub">$500 a month at 7% a year with 2.5% inflation. Only the starting point and the horizon change.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table data-table--num">
+            <thead><tr><th scope="col">Case</th><th scope="col">Contributed</th><th scope="col">Nominal</th><th scope="col">Today's $</th></tr></thead>
+            <tbody>
+              <tr><td>$0 start, 20 years</td><td>$120,000</td><td>$253,768</td><td>$154,867</td></tr>
+              <tr><td>$10,000 start, 20 years</td><td>$130,000</td><td>$292,465</td><td>$178,483</td></tr>
+              <tr><td>$10,000 start, 35 years</td><td>$220,000</td><td>$962,473</td><td>$405,558</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="field-help">The $10,000 starting balance adds about $38,700 after 20 years, while 15 extra years add roughly $670,000 — a reminder that time does more of the work than the starting amount.</p>
+      </section>
+
+      <section class="card faq-card">
+        <h2>Common questions</h2>
+        <details class="faq" open>
+          <summary>Is 7% a realistic annual return?</summary>
+          <p>Historically the S&amp;P 500 has returned about 10% a year before inflation over long periods, and roughly 7% after inflation. Future returns are uncertain, and a global portfolio, bonds or cash will differ. Many planners use 5–7% nominal for a mixed portfolio, or 4–5% real. The point of the calculator is to test a range, not to pick one number.</p>
+        </details>
+        <details class="faq">
+          <summary>Why is my balance lower than the chart says?</summary>
+          <p>Three usual reasons: your fund charges fees (subtract the expense ratio from the return), markets do not deliver a steady percentage every year, and contributions happen on different dates. Sequence-of-returns risk means a bad decade early hurts more than the same decade late.</p>
+        </details>
+        <details class="faq">
+          <summary>Does the 4% rule still work?</summary>
+          <p>The 4% rule came from US data for a 30-year retirement. Longer retirements, high starting valuations and low bond yields have led researchers to suggest 3.3–3.8% for very long horizons, while some argue 4–5% is still fine with flexibility. Treat the FIRE number as a target that moves with your spending and the rate you trust.</p>
+        </details>
+        <details class="faq">
+          <summary>Should I include my pension or home?</summary>
+          <p>Only count assets you can sell or draw income from. A paid-off home lowers the spending you need to cover, which reduces the FIRE number, but it is not part of the invested portfolio. State pensions and annuities reduce the gap between spending and portfolio income.</p>
+        </details>
+        <details class="faq">
+          <summary>Is my data saved?</summary>
+          <p>Your numbers stay in this browser only. Nothing is uploaded, and the reset button at the bottom clears them.</p>
+        </details>
+      </section>
+
+      <section class="related-apps" aria-labelledby="relatedAppsTitle">
+        <h2 id="relatedAppsTitle">More free tools</h2>
+        <div class="related-grid">
+          <a class="related-app" href="../korea-trip/"><strong>Korea Travel Budget</strong><span>Daily costs &amp; tax refund</span></a>
+          <a class="related-app" href="../../compound-etf/"><strong>ETF 적립식 복리 계산기</strong><span>배당 재투자 (Korean)</span></a>
+          <a class="related-app" href="../../retire-simulation/"><strong>은퇴자금 시뮬레이터</strong><span>자산 고갈 나이 (Korean)</span></a>
+          <a class="related-app" href="../../"><strong>All calculators</strong><span>Back to the hub</span></a>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <p class="disclaimer">
+          <strong>Educational projection, not investment advice.</strong> Returns are assumed constant and compounded monthly; fees, taxes, currency changes and market volatility are not modelled. Inflation is applied as a constant annual rate. Results are estimates and do not guarantee any future balance. Data date 2 December 2026.
+          Your inputs stay in this browser and are never uploaded.
+        </p>
+        <p class="footer-links">
+          <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest" target="_blank" rel="noopener">Investor.gov: compound interest</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../">All calculators</a>
+          <span aria-hidden="true">·</span>
+          <a href="privacy.html">Privacy policy</a>
+        </p>
+        <p class="footer-meta">
+          <span>Data date <time id="dataDate" datetime="2026-12-02">2026-12-02</time></span>
+          <span aria-hidden="true">·</span>
+          <span>v<span id="appVersion">1.0.0</span></span>
+          <span aria-hidden="true">·</span>
+          <span>No personal data collected</span>
+        </p>
+        <p class="ad-disclosure" id="footerDisclosure" hidden></p>
+      
+      <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
+    </footer>
+    </section>
+  </main>
+</div>
+
+<style>
+  /* 이 앱 전용 — 차트·테이블 */
+  #growthChart text { font-family: inherit; }
+  .range { display: none; }
+  .data-table--num td, .data-table--num th { text-align: right; }
+  .data-table--num td:first-child, .data-table--num th:first-child { text-align: left; }
+  .data-table tbody tr.total-row td { font-weight: 800; color: var(--text); background: var(--card-2); }
+  .reset-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 28px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); }
+  .reset-btn { padding: 9px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--card); color: var(--text-soft); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .reset-hint { flex: 1 1 200px; min-width: 0; font-size: 11px; line-height: 1.5; color: var(--muted-2); }
+</style>
+
+<div class="reset-bar" id="resetBar">
+  <button type="button" class="reset-btn" id="resetStored">Clear saved inputs</button>
+  <span class="reset-hint">Deletes the numbers saved in this browser and reloads a blank calculator.</span>
+</div>
+<script>
+(function () {
+  var KEYS = ['cmp.state.v1', 'cmp.theme'];
+  function bind() {
+    var btn = document.getElementById('resetStored');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      if (!window.confirm('Clear the numbers saved in this browser?')) return;
+      try { for (var i = 0; i < KEYS.length; i++) localStorage.removeItem(KEYS[i]); } catch (e) { /* ignore */ }
+      location.reload();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();
+</script>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript">This calculator needs JavaScript. Please enable it in your browser settings.</div>
+</noscript>
+
+<script src="config.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
