@@ -4,7 +4,7 @@
  */
 'use strict';
 
-var VERSION = '1.0.23';
+var VERSION = '1.0.24';
 var CACHE_NAME = 'hln-v' + VERSION;
 var CORE_ASSETS = [
   './',

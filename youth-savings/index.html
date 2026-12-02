@@ -901,6 +901,7 @@
       fill(acts[i], function (b) { return scopeOf(b); });
     }
     if (!acts.length) {
+      if (document.querySelector('[data-pk-row]')) return;
       var anchor = pickResult();
       if (!anchor) return;
       var host = anchor.parentNode;
