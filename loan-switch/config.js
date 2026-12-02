@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.16',
+  version: '1.0.17',
   siteName: '대출 갈아타기·중도상환 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/loan-switch/',
 
@@ -29,9 +29,9 @@ window.APP_CONFIG = {
     heading: '이자 아낀 돈, 생활용품값부터',
     subheading: '금리 낮춘 만큼 매달 나가는 생활비도 줄여 보세요.',
     items: [
-      { name: '탐사 파워워시 액체세제 본품 2.5L × 4개', tag: '2.5L × 4개 · 석 달치 대용량', emoji: '🧼', url: 'https://link.coupang.com/a/i9BJr8I6z6', cta: '쿠팡에서 보기' },
+      { name: '탐사 파워워시 액체세제 본품 2.5L × 4개', tag: '2.5L × 4 · 석 달치 대용량', emoji: '🧼', url: 'https://link.coupang.com/a/i9BJr8I6z6', cta: '쿠팡에서 보기' },
       { name: '크리넥스 데코 앤 소프트 화장지 3겹 24개입', tag: '37m · 3겹 · 24개입', emoji: '🧻', url: 'https://link.coupang.com/a/i7PB4a3Ciy', cta: '쿠팡에서 보기' },
-      { name: '피죤 강력탈취 섬유유연제 3.1L × 4개', tag: '3.1L × 4개 대용량', emoji: '🌸', url: 'https://link.coupang.com/a/iUWEdEoELc', cta: '쿠팡에서 보기' }
+      { name: '피죤 강력탈취 섬유유연제 3.1L × 4개', tag: '3.1L × 4 대용량', emoji: '🌸', url: 'https://link.coupang.com/a/iUWEdEoELc', cta: '쿠팡에서 보기' }
     ]
   },
 

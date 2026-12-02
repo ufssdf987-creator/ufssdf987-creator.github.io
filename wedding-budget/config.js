@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.4',
+  version: '1.0.5',
   siteName: '결혼 총비용·혼인공제 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/wedding-budget/',
 
@@ -29,9 +29,9 @@ window.APP_CONFIG = {
     heading: '신혼 살림, 미리 맞춰 두면 좋은 것',
     subheading: '혼수 준비하며 결국 사게 되는 물건들입니다.',
     items: [
-      { name: '코멧 홈 양면 극세사 차렵이불 SS', tag: 'SS · 양면 극세사', emoji: '🛏️', url: 'https://link.coupang.com/a/iUOXTBaGe4', cta: '쿠팡에서 보기' },
+      { name: '코멧 홈 양면 극세사 차렵이불 SS', tag: 'SS · 사계절 차렵', emoji: '🛏️', url: 'https://link.coupang.com/a/iUOXTBaGe4', cta: '쿠팡에서 보기' },
       { name: '키친아트 솔리드 전기주전자 1.5L', tag: '1.5L · 자동 전원차단', emoji: '🫖', url: 'https://link.coupang.com/a/iWeEd4KCXY', cta: '쿠팡에서 보기' },
-      { name: '홈플래닛 에어프라이어 5L', tag: '5L · 1,500W', emoji: '🍟', url: 'https://link.coupang.com/a/iUTnBeNN92', cta: '쿠팡에서 보기' }
+      { name: '홈플래닛 에어프라이어 5L', tag: '5L · 기름 없이 조리', emoji: '🍳', url: 'https://link.coupang.com/a/iUTnBeNN92', cta: '쿠팡에서 보기' }
     ]
   },
 

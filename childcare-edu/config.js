@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.7',
+  version: '1.0.8',
   siteName: '2026 보육료·유아학비·교육비 세액공제 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/childcare-edu/',
 
@@ -30,7 +30,7 @@ window.APP_CONFIG = {
     subheading: '기저귀·물티슈·실내 양말은 떨어질 때 사면 이미 늦습니다.',
     items: [
       { name: '하기스 2025 네이처메이드 밴드형 기저귀 1단계 66매', tag: '신생아 1단계 · 로켓배송', emoji: '🍼', url: 'https://link.coupang.com/a/i9BIhheYOy', cta: '쿠팡에서 보기' },
-      { name: '코멧 오리지널 유아용 아기물티슈 캡형 100매 × 10개', tag: '100매 × 10팩 · 한 달치', emoji: '👶', url: 'https://link.coupang.com/a/i9BBXJRfCS', cta: '쿠팡에서 보기' },
+      { name: '코멧 오리지널 유아용 아기물티슈 100매 × 10개', tag: '100매 × 10팩 · 한 달치', emoji: '👶', url: 'https://link.coupang.com/a/i9BBXJRfCS', cta: '쿠팡에서 보기' },
       { name: '아이뿜 아동용 점핑 스포츠 미끄럼방지 양말 5켤레', tag: '5켤레 · 미끄럼방지', emoji: '🧦', url: 'https://link.coupang.com/a/i2uzuDQBr2', cta: '쿠팡에서 보기' }
     ]
   },

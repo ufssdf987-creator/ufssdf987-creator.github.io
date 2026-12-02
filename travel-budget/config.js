@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.2',
+  version: '1.0.3',
   siteName: '해외여행 경비 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/travel-budget/',
 
@@ -31,8 +31,7 @@ window.APP_CONFIG = {
     items: [
       { name: 'SoftBank 일본 코코 데이터 전용 유심 4일', tag: '4일 · 1일 2GB', emoji: '📶', url: 'https://link.coupang.com/a/i2phqsKeOa', cta: '쿠팡에서 보기' },
       { name: '라이프디 110V·220V 변환 돼지코 어댑터 3개', tag: '3개 · 변환 플러그', emoji: '🔌', url: 'https://link.coupang.com/a/i2m5dti3UW', cta: '쿠팡에서 보기' },
-      { name: '코멧 여행용 압축팩 10개입', tag: '10개입 · 캐리어 압축', emoji: '🧳', url: 'https://link.coupang.com/a/i2m7sKlBng', cta: '쿠팡에서 보기' },
-      { name: '비안 스마트폰 터치 방한 스포츠 장갑', tag: '장갑 낀 채 터치 · 5,000원대', emoji: '🧤', url: 'https://link.coupang.com/a/i9BDkRvJXo', cta: '쿠팡에서 보기' }
+      { name: '코멧 여행용 압축팩 10개입', tag: '10개입 · 캐리어 압축', emoji: '🧳', url: 'https://link.coupang.com/a/i2m7sKlBng', cta: '쿠팡에서 보기' }
     ]
   },
 
