@@ -617,7 +617,7 @@
 <script src="calc.js?v=1.0.1"></script>
 <script src="app.js?v=1.0.1"></script>
 <script>
-/* pk-enhance/v1 — 결과 공유 · 제휴 카드 배치 */
+/* pk-enhance/v2 — 결과 공유 · 제휴 카드 배치 */
 (function () {
   'use strict';
   function toast(msg) {
@@ -652,6 +652,10 @@
     if (amount) parts.push(clean(amount.textContent));
     if (sub) parts.push(clean(sub.textContent));
     var title = clean((document.title || '').split('·')[0].split('|')[0]);
+    if (!parts.length) {
+      var t = clean(scope.textContent).slice(0, 140);
+      if (t) parts.push(t);
+    }
     if (!parts.length) parts.push(title);
     return parts.join(' · ') + '\n' + title + ' — ' + location.origin + location.pathname;
   }
@@ -663,36 +667,58 @@
     }
     copy(text);
   }
+  var BTN = 'margin:6px 8px 0 0;padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer';
+  function makeBtn(text, primary, handler) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = primary ? 'btn btn-primary' : 'btn btn-secondary';
+    b.setAttribute(primary ? 'data-pk-share' : 'data-pk-copy', '1');
+    b.textContent = text;
+    b.style.cssText = primary ? BTN + ';border:0;background:#2563eb;color:#fff' : BTN + ';border:1px solid #cbd5e1;background:#fff;color:#0f172a';
+    b.addEventListener('click', function (e) { e.preventDefault(); handler(e.currentTarget); });
+    return b;
+  }
+  function scopeOf(node) { return (node && node.closest('section, article, .card')) || document.body; }
+  function fill(host, scopeGetter) {
+    if (host.getAttribute('data-pk')) return;
+    host.setAttribute('data-pk', '1');
+    if (!/복사/.test(host.textContent)) {
+      host.appendChild(makeBtn('📋 결과 복사', false, function (b) { copy(summary(scopeGetter(b))); }));
+    }
+    if (!/공유/.test(host.textContent)) {
+      host.appendChild(makeBtn('💬 친구에게 공유', true, function (b) { doShare(scopeGetter(b)); }));
+    }
+  }
   function addButtons() {
     var acts = document.querySelectorAll('.result-actions');
     for (var i = 0; i < acts.length; i++) {
-      var act = acts[i];
-      if (act.getAttribute('data-pk')) continue;
-      act.setAttribute('data-pk', '1');
-      var scope = act.closest('section, article, .card') || document.body;
-      if (!/복사/.test(act.textContent)) {
-        var cb = document.createElement('button');
-        cb.type = 'button'; cb.className = 'btn btn-secondary'; cb.setAttribute('data-pk-copy', '1');
-        cb.textContent = '📋 결과 복사';
-        cb.style.cssText = 'margin:6px 8px 0 0;padding:11px 16px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#0f172a;font-weight:700;font-size:14px;cursor:pointer';
-        cb.addEventListener('click', function (e) { e.preventDefault(); copy(summary(e.currentTarget.closest('section, article, .card') || document.body)); });
-        act.appendChild(cb);
-      }
-      if (!/공유/.test(act.textContent)) {
-        var sb = document.createElement('button');
-        sb.type = 'button'; sb.className = 'btn btn-primary'; sb.setAttribute('data-pk-share', '1');
-        sb.textContent = '💬 친구에게 공유';
-        sb.style.cssText = 'margin:6px 8px 0 0;padding:11px 16px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-weight:700;font-size:14px;cursor:pointer';
-        sb.addEventListener('click', function (e) { e.preventDefault(); doShare(e.currentTarget.closest('section, article, .card') || document.body); });
-        act.appendChild(sb);
+      fill(acts[i], function (b) { return scopeOf(b); });
+    }
+    if (!acts.length) {
+      var anchor = pickResult();
+      if (!anchor) return;
+      var host = anchor.parentNode;
+      var row = document.createElement('div');
+      row.setAttribute('data-pk-row', '1');
+      row.style.cssText = 'margin-top:10px;display:flex;flex-wrap:wrap';
+      host.insertBefore(row, anchor.nextSibling);
+      fill(row, function () { return scopeOf(anchor); });
+    }
+  }
+  function pickResult() {
+    var sels = ['.result-amount', '[id$="-result"]', '[id$="Result"]', '[id$="-total"]', '.result'];
+    for (var i = 0; i < sels.length; i++) {
+      var els = document.querySelectorAll(sels[i]);
+      for (var j = 0; j < els.length; j++) {
+        if (els[j].offsetParent !== null) return els[j];
       }
     }
+    return null;
   }
   function placePromo() {
     var promo = document.getElementById('promoSection') || document.querySelector('.promo-card');
     if (!promo || promo.getAttribute('data-pk-placed')) return;
-    var target = null, candidates = document.querySelectorAll('.result-amount, .result, [data-result]');
-    for (var i = 0; i < candidates.length; i++) { if (candidates[i].offsetParent !== null) { target = candidates[i]; break; } }
+    var target = pickResult();
     if (!target) return;
     var scope = target.closest('section, article, .card');
     if (!scope || scope === promo || scope.contains(promo) || promo.contains(scope)) return;
