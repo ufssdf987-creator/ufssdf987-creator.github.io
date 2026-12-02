@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.2',
+  version: '1.0.3',
   siteName: '주휴·야간·연장수당 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/overtime-pay/',
 
@@ -27,11 +27,11 @@ window.APP_CONFIG = {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     heading: '야근하는 날 책상 위',
-    subheading: '커피와 피부, 야근 뒤에 챙기는 것들입니다.',
+    subheading: '야근수당 계산하고 바로 쓰는 것들입니다.',
     items: [
-      { name: '락앤락 메트로 머그 텀블러 600ml', tag: '600ml · 스테인리스 304 · 보온보냉', emoji: '☕', url: 'https://link.coupang.com/a/iUQfdkygHQ', cta: '쿠팡에서 보기' },
-      { name: '키친아트 솔리드 전기주전자 1.5L', tag: '1.5L · 자동 전원차단 · KC인증', emoji: '🫖', url: 'https://link.coupang.com/a/iWeEd4KCXY', cta: '쿠팡에서 보기' },
-      { name: '일리윤 세라마이드 아토 로션 무향 508ml', tag: '508ml · 향료 무첨가 · 민감성 테스트', emoji: '🧴', url: 'https://link.coupang.com/a/iUUr7UDy9c', cta: '쿠팡에서 보기' }
+      { name: '락앤락 메트로 머그 텀블러 600ml', tag: '600ml · 보온보냉', emoji: '☕', url: 'https://link.coupang.com/a/iUQfdkygHQ', cta: '쿠팡에서 보기' },
+      { name: '카르시움 60정 건강식품', tag: '60정 · 건강식품', emoji: '💊', url: 'https://link.coupang.com/a/hS1tEYBV7Y', cta: '쿠팡에서 보기' },
+      { name: '랩신 새니타이저 겔 60ml × 3개', tag: '60ml × 3개 · 차·가방용', emoji: '🧴', url: 'https://link.coupang.com/a/i2uAFqo3d6', cta: '쿠팡에서 보기' }
     ]
   },
 

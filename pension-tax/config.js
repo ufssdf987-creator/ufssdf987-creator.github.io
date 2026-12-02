@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.11',
+  version: '1.0.12',
   siteName: '연금저축·IRP 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/pension-tax/',
 
@@ -26,12 +26,12 @@ window.APP_CONFIG = {
   coupang: {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '연금 계산하는 밤, 책상 위',
-    subheading: '밤에 앱 켜 두고 계산할 때 곁에 두는 것들입니다.',
+    heading: '연금 계산하는 밤, 따뜻하게',
+    subheading: '연금저축 계산하고 겨울밤에 쓰는 것들입니다.',
     items: [
-      { name: '락앤락 메트로 머그 텀블러 600ml', tag: '600ml · 스테인리스 304 · 보온보냉', emoji: '☕', url: 'https://link.coupang.com/a/iUQfdkygHQ', cta: '쿠팡에서 보기' },
-      { name: '키친아트 솔리드 전기주전자 1.5L', tag: '1.5L · 자동 전원차단 · KC인증', emoji: '🫖', url: 'https://link.coupang.com/a/iWeEd4KCXY', cta: '쿠팡에서 보기' },
-      { name: '크리넥스 데코 앤 소프트 화장지 3겹 24개입', tag: '37m · 3겹 · 24개입', emoji: '🧻', url: 'https://link.coupang.com/a/i7PB4a3Ciy', cta: '쿠팡에서 보기' }
+      { name: '카르시움 60정 건강식품', tag: '60정 · 건강식품', emoji: '💊', url: 'https://link.coupang.com/a/hS1tEYBV7Y', cta: '쿠팡에서 보기' },
+      { name: '한일의료기 탄소열선 고급 전기요 HL-D205', tag: '탄소열선 · 온도조절', emoji: '♨️', url: 'https://link.coupang.com/a/iUKxRtUptk', cta: '쿠팡에서 보기' },
+      { name: '락앤락 메트로 머그 텀블러 600ml', tag: '600ml · 보온보냉', emoji: '☕', url: 'https://link.coupang.com/a/iUQfdkygHQ', cta: '쿠팡에서 보기' }
     ]
   },
 

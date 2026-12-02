@@ -9,7 +9,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.3',
+  version: '1.0.4',
   siteName: 'KEC 전기 현장 실무 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/kec-field-pro/',
 
@@ -24,11 +24,15 @@ window.APP_CONFIG = {
   },
 
   coupang: {
+    // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '현장 계측기·공구',
-    subheading: '',
-    // 예) { name: '클램프미터 (AC/DC)', tag: '누설전류 mA 레인지', emoji: '🧰', url: '검증된 링크', cta: '쿠팡에서 보기' }
-    items: []
+    heading: '현장 필수 장비 — 절연장갑·작업등',
+    subheading: '시공 전후로 바로 쓰는 KEC 현장 실무템입니다.',
+    items: [
+      { name: '퓨리트 엔지니어장갑 400V 절연 방수 방유', tag: '400V 절연 · 감전 방지', emoji: '🧰', url: 'https://link.coupang.com/a/i9BFmLt34C', cta: '쿠팡에서 보기' },
+      { name: '홈플래닛 40구 LED 충전식 다용도 작업등', tag: '충전식 40구 · 야간 작업', emoji: '🔦', url: 'https://link.coupang.com/a/i9BG5KX216', cta: '쿠팡에서 보기' },
+      { name: '코멧 포켓형 손난로 핫팩 150g, 30개', tag: '150g × 30개 · 하루 하나씩 한 달', emoji: '🔥', url: 'https://link.coupang.com/a/i9BolNRJSu', cta: '쿠팡에서 보기' }
+    ]
   },
 
   links: {

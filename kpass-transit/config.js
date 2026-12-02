@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.9',
+  version: '1.0.10',
   siteName: 'K-패스·대중교통 환급 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/kpass-transit/',
 
@@ -26,12 +26,12 @@ window.APP_CONFIG = {
   coupang: {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '비 오는 출퇴근',
-    subheading: '우의와 텀블러, 출퇴근 가방에 넣어 두는 것들입니다.',
+    heading: '비 오는 출퇴근, 젖지 않게',
+    subheading: '출근길 가방에 넣어 두는 것들입니다.',
     items: [
-      { name: 'Naccessory 다회용 판초 우의 2개 세트', tag: '2개 세트 · 경량', emoji: '🧥', url: 'https://link.coupang.com/a/i2wv75CwiO', cta: '쿠팡에서 보기' },
-      { name: '락앤락 메트로 머그 텀블러 600ml', tag: '600ml · 스테인리스 304 · 보온보냉', emoji: '☕', url: 'https://link.coupang.com/a/iUQfdkygHQ', cta: '쿠팡에서 보기' },
-      { name: '크리넥스 데코 앤 소프트 화장지 3겹 24개입', tag: '37m · 3겹 · 24개입', emoji: '🧻', url: 'https://link.coupang.com/a/i7PB4a3Ciy', cta: '쿠팡에서 보기' }
+      { name: 'Naccessory 다회용 판초 우의 2개 세트', tag: '2개 세트 · 가방에 쏙', emoji: '☔', url: 'https://link.coupang.com/a/i2wv75CwiO', cta: '쿠팡에서 보기' },
+      { name: '코멧 포켓형 손난로 핫팩 150g, 30개', tag: '150g × 30개 · 하루 하나씩 한 달', emoji: '🔥', url: 'https://link.coupang.com/a/i9BolNRJSu', cta: '쿠팡에서 보기' },
+      { name: '비안 스마트폰 터치 방한 스포츠 장갑', tag: '장갑 낀 채 터치 · 5,000원대', emoji: '🧤', url: 'https://link.coupang.com/a/i9BDkRvJXo', cta: '쿠팡에서 보기' }
     ]
   },
 

@@ -4,7 +4,7 @@
  */
 'use strict';
 
-var VERSION = '1.0.0';
+var VERSION = '1.0.2';
 var CACHE_NAME = 'atj-v' + VERSION;
 var CORE_ASSETS = [
   './',

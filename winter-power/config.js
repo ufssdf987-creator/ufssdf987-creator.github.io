@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구와 sitemap 에 쓰는 실제 배포 주소로 바꿔 주세요.
  */
 window.APP_CONFIG = {
-  version: '1.0.23',
+  version: '1.0.24',
   siteName: '겨울 전기요금 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/winter-power/',
 
@@ -29,9 +29,9 @@ window.APP_CONFIG = {
     heading: '전기 덜 먹는 겨울 가전',
     subheading: '전기요금 계산기로 확인한 뒤, 실제로 전기를 덜 쓰는 난방용품입니다.',
     items: [
-      { name: '한일의료기 탄소열선 고급 전기요 HL-D205', tag: '150W · 탄소열선 전기요', emoji: '🛌', url: 'https://link.coupang.com/a/iUKxRtUptk', cta: '쿠팡에서 보기' },
-      { name: '홈플래닛 접이식 파티션 히터 D2401', tag: '195W · 접이식 파티션 히터', emoji: '🟧', url: 'https://link.coupang.com/a/iW05pEKhWK', cta: '쿠팡에서 보기' },
-      { name: '일월 숲속애 온수매트', tag: '480W · 온수매트(더블 기준)', emoji: '🛏️', url: 'https://link.coupang.com/a/iV0FQzRrHg', cta: '쿠팡에서 보기' }
+      { name: '한일의료기 탄소열선 고급 전기요 HL-D205', tag: '탄소열선 · 온도조절', emoji: '♨️', url: 'https://link.coupang.com/a/iUKxRtUptk', cta: '쿠팡에서 보기' },
+      { name: '일월 숲속애 온수매트', tag: '온수매트 · 겨울 숙면', emoji: '🛌', url: 'https://link.coupang.com/a/iV0FQzRrHg', cta: '쿠팡에서 보기' },
+      { name: '홈플래닛 접이식 파티션 히터 D2401', tag: '접이식 · 파티션 히터', emoji: '🔥', url: 'https://link.coupang.com/a/iW05pEKhWK', cta: '쿠팡에서 보기' }
     ]
   },
 

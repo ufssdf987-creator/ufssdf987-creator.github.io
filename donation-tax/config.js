@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.10',
+  version: '1.0.11',
   siteName: '2026 고향사랑기부제·기부금 세액공제 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/donation-tax/',
 
@@ -41,12 +41,12 @@ window.APP_CONFIG = {
   coupang: {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '기부 답례품, 명절 선물로',
-    subheading: '답례품으로 받거나 명절에 돌릴 만한 소품입니다.',
+    heading: '기부하고 집에 필요한 것까지',
+    subheading: '10만원 기부 전후로 장바구니에 담아 두는 생활용품.',
     items: [
-      { name: '루시아이 크리스마스 어드벤트 캘린더', tag: '2종 · 24일 카운트다운', emoji: '🎄', url: 'https://link.coupang.com/a/i0kxEBX9GK', cta: '쿠팡에서 보기' },
-      { name: '리드홈 크리스마스 홈파티 소품 머리띠 4종 세트', tag: '4종 세트 · 홈파티', emoji: '🎅', url: 'https://link.coupang.com/a/i2nKtJEt3c', cta: '쿠팡에서 보기' },
-      { name: '코멧 홈 양면 극세사 차렵이불 SS', tag: '150×200cm · 사계절 겸용', emoji: '🛏️', url: 'https://link.coupang.com/a/iUOXTBaGe4', cta: '쿠팡에서 보기' }
+      { name: '크리넥스 데코 앤 소프트 화장지 3겹 24개입', tag: '37m · 3겹 · 24개입', emoji: '🧻', url: 'https://link.coupang.com/a/i7PB4a3Ciy', cta: '쿠팡에서 보기' },
+      { name: '탐사 파워워시 액체세제 본품 2.5L × 4개', tag: '2.5L × 4개 · 석 달치 대용량', emoji: '🧼', url: 'https://link.coupang.com/a/i9BJr8I6z6', cta: '쿠팡에서 보기' },
+      { name: '피죤 강력탈취 섬유유연제 3.1L × 4개', tag: '3.1L × 4개 대용량', emoji: '🌸', url: 'https://link.coupang.com/a/iUWEdEoELc', cta: '쿠팡에서 보기' }
     ]
   },
 

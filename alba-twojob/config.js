@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.0',
+  version: '1.0.2',
   siteName: '2026 알바·투잡 실수령 & N잡 세금 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/alba-twojob/',
 
@@ -24,13 +24,14 @@ window.APP_CONFIG = {
   },
 
   coupang: {
+    // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '알바·투잡 준비물',
-    subheading: '출퇴근과 야간 근무에 쓸 생활용품입니다.',
+    heading: '야간·새벽 알바, 몸이 먼저 지킵니다',
+    subheading: '출근 전에 시키면 그날 밤부터 씁니다. 핫팩·장갑·넥워머 3종.',
     items: [
-      { name: '락앤락 메트로 머그 텀블러 600ml', tag: '600ml · 스테인리스 304 · 보온보냉', emoji: '☕', url: 'https://link.coupang.com/a/iUQfdkygHQ', cta: '쿠팡에서 보기' },
-      { name: '키친아트 솔리드 전기주전자 1.5L', tag: '1.5L · 자동 전원차단 · KC인증', emoji: '🫖', url: 'https://link.coupang.com/a/iWeEd4KCXY', cta: '쿠팡에서 보기' },
-      { name: '일리윤 세라마이드 아토 로션 무향 508ml', tag: '508ml · 향료 무첨가 · 민감성 테스트', emoji: '🧴', url: 'https://link.coupang.com/a/iUUr7UDy9c', cta: '쿠팡에서 보기' }
+      { name: '코멧 포켓형 손난로 핫팩 150g, 30개', tag: '150g × 30개 · 하루 하나씩 한 달', emoji: '🔥', url: 'https://link.coupang.com/a/i9BolNRJSu', cta: '쿠팡에서 보기' },
+      { name: '비안 스마트폰 터치 방한 스포츠 장갑', tag: '장갑 낀 채 터치 · 5,000원대', emoji: '🧤', url: 'https://link.coupang.com/a/i9BDkRvJXo', cta: '쿠팡에서 보기' },
+      { name: '롤리트리 아동용 페이크 목폴라 넥워머', tag: '4,000원대 · 아동 방한', emoji: '🧣', url: 'https://link.coupang.com/a/i9BzTGk8D6', cta: '쿠팡에서 보기' }
     ]
   },
 

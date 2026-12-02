@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.6',
+  version: '1.0.7',
   siteName: '2026 보육료·유아학비·교육비 세액공제 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/childcare-edu/',
 
@@ -26,12 +26,12 @@ window.APP_CONFIG = {
   coupang: {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '아이 등원·놀이 준비',
-    subheading: '실내 놀이터에서 미끄러지지 않는 양말과 아기 로션입니다.',
+    heading: '등원·놀이 준비, 떨어지기 전에',
+    subheading: '기저귀·물티슈·실내 양말은 떨어질 때 사면 이미 늦습니다.',
     items: [
-      { name: '아이뿜 아동용 점핑 스포츠 미끄럼방지 양말 5켤레', tag: '5켤레 · 미끄럼방지', emoji: '🧦', url: 'https://link.coupang.com/a/i2uzuDQBr2', cta: '쿠팡에서 보기' },
-      { name: '베이스알파에센셜 아동 키즈카페 미끄럼방지 양말 3켤레', tag: '3켤레 · 미끄럼방지', emoji: '🧦', url: 'https://link.coupang.com/a/i2nKp7r7My', cta: '쿠팡에서 보기' },
-      { name: '일리윤 세라마이드 아토 로션 무향 508ml', tag: '508ml · 향료 무첨가 · 민감성 테스트', emoji: '🧴', url: 'https://link.coupang.com/a/iUUr7UDy9c', cta: '쿠팡에서 보기' }
+      { name: '하기스 2025 네이처메이드 밴드형 기저귀 1단계 66매', tag: '신생아 1단계 · 로켓배송', emoji: '🍼', url: 'https://link.coupang.com/a/i9BIhheYOy', cta: '쿠팡에서 보기' },
+      { name: '코멧 오리지널 유아용 아기물티슈 캡형 100매 × 10개', tag: '100매 × 10팩 · 한 달치', emoji: '👶', url: 'https://link.coupang.com/a/i9BBXJRfCS', cta: '쿠팡에서 보기' },
+      { name: '아이뿜 아동용 점핑 스포츠 미끄럼방지 양말 5켤레', tag: '5켤레 · 미끄럼방지', emoji: '🧦', url: 'https://link.coupang.com/a/i2uzuDQBr2', cta: '쿠팡에서 보기' }
     ]
   },
 
