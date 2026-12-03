@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>이안아빠의 살림·꿀템 픽 | 영상에 나온 번호로 바로 찾기</title>
-<meta name="description" content="인스타 릴스·네이버 클립·유튜브 쇼츠에서 소개한 살림·꿀템을 번호(#01)와 제품명으로 바로 찾는 페이지입니다. 일부 링크는 제휴(광고) 링크입니다.">
+<meta name="description" content="인스타 릴스·네이버 클립·유튜브 쇼츠에서 소개한 살림·꿀템을 번호(#01)와 제품명으로 바로 찾고, 오늘의 쿠팡 골드박스 핫딜 8종까지 한 화면에서 보는 페이지입니다. 일부 링크는 제휴(광고) 링크입니다.">
 <meta name="author" content="이안이 아빠의 공간">
 <meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#070c16" media="(prefers-color-scheme: dark)">
@@ -22,7 +22,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="이안아빠의 살림·꿀템 픽">
 <meta property="og:title" content="이안아빠의 살림·꿀템 픽 — 영상에서 본 번호로 바로 찾기">
-<meta property="og:description" content="릴스·클립에서 소개한 제품을 #01, #02 번호와 제품명으로 찾는 모음 페이지입니다.">
+<meta property="og:description" content="릴스·클립에서 소개한 제품을 #01, #02 번호와 제품명으로 찾고, 오늘의 쿠팡 핫딜도 함께 보는 모음 페이지입니다.">
 <meta property="og:url" content="https://ufssdf987-creator.github.io/picks/">
 <meta property="og:image" content="https://ufssdf987-creator.github.io/picks/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -54,7 +54,7 @@
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">🛍️</span>
       <div class="brand-text">
-        <p class="brand-kicker">릴스 · 클립 · 쇼츠</p>
+        <p class="brand-kicker">릴스 · 클립 · 쇼츠 · 오늘의 핫딜</p>
         <h1 id="pageTitle">이안아빠의 살림·꿀템 픽</h1>
       </div>
     </div>
@@ -65,15 +65,29 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="heroTitle">
-      <p class="date-chip"><span>영상 → 번호 → 제품</span><span class="dot" aria-hidden="true">·</span><span id="countChip">1개 등록</span></p>
+      <p class="date-chip"><span>영상 → 번호 → 제품</span><span class="dot" aria-hidden="true">·</span><span id="countChip">추천템 1 · 핫딜 8</span></p>
       <h2 id="heroTitle">영상에서 보신 번호,<br>여기서 바로 찾으세요</h2>
       <p class="lead" id="leadText">영상에서 보신 번호나 제품명으로 바로 찾아보세요. 릴스·클립에서 소개한 살림·꿀템만 모았습니다.</p>
       <ul class="hero-badges" aria-label="이용 방법">
         <li>#01 번호로 찾기</li>
         <li>제품명으로 찾기</li>
         <li>바로 구매처로</li>
+        <li class="hot" id="hotBadge">🔥 오늘의 쿠팡 핫딜 <span id="hotBadgeCount">8</span></li>
       </ul>
     </section>
+
+    <nav class="view-tabs" id="viewTabs" aria-label="볼 목록 선택">
+      <button type="button" class="view-tab" data-view="picks" aria-pressed="true">
+        <span class="vt-ico" aria-hidden="true">🎬</span>
+        <span class="vt-label">영상 추천템</span>
+        <span class="vt-count" id="picksTabCount">1</span>
+      </button>
+      <button type="button" class="view-tab" data-view="deals" aria-pressed="false">
+        <span class="vt-ico" aria-hidden="true">🔥</span>
+        <span class="vt-label">오늘의 핫딜</span>
+        <span class="vt-count" id="dealsTabCount">8</span>
+      </button>
+    </nav>
 
     <div class="toolbar" id="toolbar">
       <div class="search-wrap">
@@ -85,11 +99,15 @@
       <div class="chips" id="filterChips" role="group" aria-label="카테고리 선택"></div>
     </div>
 
+    <p class="deal-ends" id="dealEnds" hidden></p>
+
     <p class="list-meta" id="listMeta" aria-live="polite"></p>
 
     <ul class="pick-list" id="pickList" aria-live="polite">
       <li class="loading">제품을 불러오는 중입니다…</li>
     </ul>
+
+    <ul class="deal-list" id="dealList" aria-live="polite" hidden></ul>
 
     <p class="tip" id="tipText">새 영상에서 소개한 제품은 다음 번호(#02, #03…)로 이어서 올라갑니다.</p>
 
@@ -100,7 +118,7 @@
 
     <footer class="app-footer">
       <p class="footer-links">
-        <a href="../deals/">오늘의 로켓배송 핫딜</a>
+        <a href="../deals/">오늘의 로켓배송 핫딜 전체</a>
         <span aria-hidden="true">·</span>
         <a href="../ebooks/">전자책 서재</a>
         <span aria-hidden="true">·</span>
@@ -113,7 +131,7 @@
       <p class="footer-meta">
         <span>정리 <time id="dataDate" datetime="2026-12-03">2026-12-03</time></span>
         <span aria-hidden="true">·</span>
-        <span>v<span id="appVersion">1.0.0</span></span>
+        <span>v<span id="appVersion">1.1.0</span></span>
       </p>
     </footer>
   </main>
@@ -121,7 +139,7 @@
 
 <noscript>
   <p style="max-width:600px;margin:24px auto;padding:0 14px;font-family:sans-serif;line-height:1.7">
-    제품 목록을 보려면 자바스크립트를 켜 주세요. 영상에 나온 제품은 영상 설명의 링크에서도 확인할 수 있습니다.
+    제품 목록을 보려면 자바스크립트를 켜 주세요. 영상에 나온 제품은 영상 설명의 링크에서, 오늘의 핫딜은 <a href="../deals/">오늘의 로켓배송 핫딜</a>에서도 확인할 수 있습니다.
   </p>
 </noscript>
 
