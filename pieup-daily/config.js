@@ -7,7 +7,7 @@
  * disclosure: 대가성 고지(카드·푸터에 그대로 노출).
  */
 window.PD_CONFIG = {
-  version: '1.0.1',
+  version: '1.0.2',
   siteName: '파이업 매일 장려금 대시보드',
   siteUrl: 'https://ufssdf987-creator.github.io/pieup-daily/',
 
