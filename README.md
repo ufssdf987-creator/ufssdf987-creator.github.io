@@ -111,6 +111,13 @@
 |---|---|
 | [Compound Interest & FIRE Calculator](https://ufssdf987-creator.github.io/en/compound/) | Starting balance, monthly contribution, real return, FIRE target |
 | [Korea Travel Budget Calculator](https://ufssdf987-creator.github.io/en/korea-trip/) | Daily costs in KRW with USD/JPY/EUR/CNY, AREX, tax refund |
+| [Korea Tax Refund Calculator](https://ufssdf987-creator.github.io/en/korea-tax-refund/) | Refund by receipt size, instant-refund limits, instant vs downtown vs airport, hotel VAT |
+
+## 日本語の計算機
+
+| 計算機 | 内容 |
+|---|---|
+| [韓国旅行 予算・割り勘・タックスリファンド計算機](https://ufssdf987-creator.github.io/ja/korea-trip/) | ソウル・釜山の2泊3日/3泊4日の予算をウォンと円で、1人あたりの割り勘、気候同行カードの比較、免税の戻り |
 
 ---
 

@@ -1,0 +1,44 @@
+{
+  "id": "/ja/korea-trip/",
+  "name": "韓国旅行 予算・割り勘計算機",
+  "short_name": "韓国旅行プランナー",
+  "description": "ソウル・釜山旅行のホテル、食費、交通、買い物をウォンと円で計算。1人あたりの割り勘とタックスリファンドの戻りまで一度に出ます。",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#eef2f8",
+  "theme_color": "#070c16",
+  "categories": [
+    "travel",
+    "finance"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "prefer_related_applications": false
+}

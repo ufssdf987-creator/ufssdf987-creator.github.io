@@ -1,0 +1,44 @@
+{
+  "id": "/en/korea-tax-refund/",
+  "name": "Korea Tax Refund Calculator",
+  "short_name": "Korea Tax Refund",
+  "description": "Refund on any Korea purchase from the published refund table, with instant-refund limits, the ₩15,000 minimum, the ₩5,000,000 cap and airport steps.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#eef2f8",
+  "theme_color": "#070c16",
+  "categories": [
+    "finance",
+    "travel"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "prefer_related_applications": false
+}
