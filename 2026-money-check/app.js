@@ -36,6 +36,7 @@
   function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
 
   var state = { age: '35', job: 'employee', income: 3500000, housing: 'wolse', kids: 1 };
+  var explicit = false;   // 내가 직접 고른 조건인지(첫 방문 예시와 구분)
 
   /* ── 상태 저장·주소 ─────────────────────────────────────── */
   function saveState() {
@@ -44,11 +45,12 @@
   function loadState() {
     var raw = null;
     try { raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { raw = null; }
-    if (raw && typeof raw === 'object') state = C.normalize(raw);
+    if (raw && typeof raw === 'object') { state = C.normalize(raw); explicit = true; }
     // 공유 링크의 조건이 저장값보다 우선
     var q;
     try { q = new URLSearchParams(location.search); } catch (e) { q = null; }
     if (q && (q.get('a') || q.get('j') || q.get('i'))) {
+      explicit = true;
       state = C.normalize({
         age: q.get('a') || state.age,
         job: q.get('j') || state.job,
@@ -124,6 +126,7 @@
       host.addEventListener('click', function (e) {
         var b = e.target.closest('button[data-value]');
         if (!b) return;
+        explicit = true;
         m[2](b.getAttribute('data-value'));
         if (window.gtag) window.gtag('event', 'chip_select', { group: m[1], value: b.getAttribute('data-value'), app: '2026-money-check' });
         renderChips();
@@ -212,7 +215,11 @@
     el.netAmount.textContent = signed(net).replace('원', '');
     el.netAmount.className = net < 0 ? 'is-minus' : '';
     el.netSub.textContent = '보험료 ' + signed(r.outTotal) + ' · 세금 ' + signed(r.inTotal) + ' · 연 ' + signed(r.netAnnual);
-    if (net < 0) {
+    if (!explicit) {
+      el.netBadge.textContent = '예시 조건';
+      el.netBadge.removeAttribute('data-tier');
+      el.netSub.textContent = '아래 5개를 내 조건으로 바꾸면 바로 다시 계산됩니다.';
+    } else if (net < 0) {
       el.netBadge.textContent = '월 마이너스';
       el.netBadge.setAttribute('data-tier', '3');
     } else if (net > 0) {
@@ -548,6 +555,7 @@
 
     var ex = $('#fillExample');
     if (ex) ex.addEventListener('click', function () {
+      explicit = true;
       state = { age: '35', job: 'employee', income: 3500000, housing: 'wolse', kids: 1 };
       renderChips();
       update(true);
@@ -559,6 +567,7 @@
       manual.addEventListener('input', function () {
         var v = parseInt(manual.value, 10);
         if (!isFinite(v)) return;
+        explicit = true;
         state.income = clamp(v, 0, MAX_INCOME);
         $('#incomeBadge').textContent = manwon(state.income);
         $$('#chipsIncome button').forEach(function (b) {
