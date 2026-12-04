@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VT5ZN84FWQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VT5ZN84FWQ');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>출퇴근 유류비 계산기 2026 | 왕복 거리·연비로 한 달 기름값·연간 주유비 계산</title>
+<meta name="description" content="편도·왕복 출퇴근 거리와 연비, 유종, L당 유가만 넣으면 한 달 유류비·연간 유류비·하루 출퇴근 기름값·1km당 주행 비용이 바로 나옵니다. 2026년 12월 4일 오피넷 전국 평균(휘발유 1,853원·경유 1,840원·LPG 1,178원) 기준. 운전만 해도 포인트가 쌓이는 앱 차덕 추천인 코드 안내와 연비 절약 팁까지.">
+<meta name="keywords" content="출퇴근 유류비 계산기, 기름값 계산기, 주유비 계산, 연비 계산, km당 유류비, 왕복 거리 기름값, 월 주유비, 연간 유류비, 휘발유 경유 LPG 유가, 오피넷 전국 평균, 차덕 추천인 코드, 운전 앱테크, 연비 절약">
+<meta name="author" content="이안이 아빠의 공간">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ufssdf987-creator.github.io/fuel-cost/">
+<meta name="theme-color" content="#eef2f8">
+<meta name="theme-color" content="#eef2f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070c16" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="출퇴근 유류비">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="출퇴근 유류비·주행 절약 계산기">
+<meta property="og:title" content="출퇴근 유류비 계산기 — 한 달 기름값, 3초에">
+<meta property="og:description" content="편도 15km를 왕복 30km로 다니면 한 달 660km, 휘발유 55L, 약 10만 2천원입니다. 거리·연비·유가만 넣으면 월·연 유류비와 1km당 비용까지 바로 계산합니다.">
+<meta property="og:url" content="https://ufssdf987-creator.github.io/fuel-cost/">
+<meta property="og:image" content="https://ufssdf987-creator.github.io/fuel-cost/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="출퇴근 유류비 계산기 — 한 달 기름값과 연간 주유비">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="출퇴근 유류비 계산기 — 한 달 기름값, 3초에">
+<meta name="twitter:description" content="왕복 30km·연비 12km/L·휘발유 1,853원이면 한 달 101,915원. 월·연 유류비와 1km당 주행 비용을 한 번에 계산합니다.">
+<meta name="twitter:image" content="https://ufssdf987-creator.github.io/fuel-cost/icons/og-image.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script>
+  /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
+  (function () {
+    try {
+      var saved = localStorage.getItem('fcx.theme');
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light'));
+    } catch (e) { /* 저장소 접근 불가 시 기본 라이트 */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "출퇴근 유류비·주행 절약 계산기",
+  "url": "https://ufssdf987-creator.github.io/fuel-cost/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "편도·왕복 출퇴근 거리, 월 출근 일수, 차량 연비, 유종, L당 유가를 입력하면 월 총 주행거리·월 예상 유류비·연간 유류비·1km당 주행 비용·하루 출퇴근 유류비를 계산합니다. 2026년 12월 4일 오피넷 전국 평균 유가를 기본값으로 두고, 연비 10%·20% 개선 시 절약액까지 보여 줍니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "편도/왕복 거리, 월 출근 일수, 연비, 유종(휘발유·경유·LPG), L당 유가 직접 입력",
+    "월 총 주행거리·월 예상 유류비·연간 유류비·1km당 주행 비용·하루 출퇴근 유류비 계산",
+    "월 사용 연료량과 50L 탱크 기준 월 주유 횟수 표시",
+    "연비 10%·20% 개선 시 월·연 절약액 계산",
+    "오피넷 전국 평균 유가(2026-12-04) 기본값과 유종별 1km 비용 비교",
+    "운전 리워드 앱 차덕 추천인 코드 복사와 설치 안내",
+    "연비를 올리는 운전 습관과 겨울철 유류비 체크리스트"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "왕복 30km를 연비 12km/L 휘발유 차로 다니면 한 달 기름값은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "월 22일 출근이면 660km를 달리고, 연비 12km/L로 55L가 필요합니다. 휘발유 1L에 1,853원(2026-12-04 오피넷 전국 평균)이면 월 101,915원, 하루 4,633원, 1km당 154원, 연간으로는 1,222,980원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "편도 거리를 넣으면 자동으로 두 배가 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "거리 기준을 '편도'로 두면 하루 왕복 거리를 편도×2로 계산하고, '왕복'으로 두면 입력한 거리를 그대로 하루 거리로 봅니다. 왕복을 고르면 같은 숫자에서 유류비가 절반이 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "LPG 차량은 휘발유보다 얼마나 아끼나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LPG는 1L에 1,178원으로 휘발유 1,853원보다 36% 싸지만 연비가 낮습니다. 휘발유 12km/L와 LPG 9km/L를 비교하면 1km당 154원과 131원으로 실제 차이는 15% 정도입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "주차비·통행료·보험료도 계산에 들어가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 연료비만 계산합니다. 주차비·통행료·보험료·정비비·감가상각은 넣지 않았습니다. 차량 총비용은 자동차세·유류비 계산기와 자동차 할부 계산기에서 함께 볼 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
+<!-- Google AdSense — 사이트 확인·광고 로딩용 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img" focusable="false">
+          <defs>
+            <linearGradient id="fcGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#f97316"/>
+            </linearGradient>
+            <linearGradient id="fcGrad2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#2563eb"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="46" height="46" rx="13" fill="none" stroke="currentColor" stroke-opacity=".18"/>
+          <rect x="12" y="9" width="19" height="30" rx="4" fill="none" stroke="url(#fcGrad)" stroke-width="3"/>
+          <path d="M15.5 15h12" stroke="url(#fcGrad)" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M16 22h11M16 26h11M16 30h11" stroke="url(#fcGrad2)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M31 16h4a3 3 0 0 1 3 3v14a3 3 0 0 0 3 3" fill="none" stroke="url(#fcGrad2)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M16 39h11" stroke="url(#fcGrad)" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>출퇴근 유류비 계산</h1>
+        <p>한 달 기름값 · 연비 절약 · 차덕 포인트</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="icon-btn install-btn" id="installBtn" hidden>앱 설치</button>
+      <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-label="화면 테마 바꾸기" title="라이트/다크 전환">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="ad-slot" data-ad-slot="top" aria-hidden="true" hidden></div>
+
+    <p class="lead">하루 왕복 거리와 내 차 연비만 알면 <strong>한 달 기름값</strong>이 바로 나옵니다. 편도로 넣어도 되고, 왕복으로 넣어도 됩니다. 유가는 2026년 12월 4일 <strong>오피넷 전국 평균</strong>이 기본값이니, 우리 동네 주유소 가격을 알면 그 숫자로 바꿔 보세요.</p>
+
+    <section class="card" id="fcInputCard">
+      <div class="card-head">
+        <h2>내 출퇴근 조건</h2>
+        <p class="card-sub">직접 입력하는 값이 기준입니다. 아래 회색 칩은 자주 쓰는 값일 뿐입니다.</p>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="fcModeLabel">거리 기준</span>
+        <div class="segmented segmented-sm segmented-rel" role="radiogroup" aria-labelledby="fcModeLabel" id="fcModeGroup">
+          <button type="button" role="radio" aria-checked="true" class="is-active" data-fc-mode="oneway">편도 거리로<small>×2 왕복</small></button>
+          <button type="button" role="radio" aria-checked="false" data-fc-mode="round">왕복 거리로<small>그대로</small></button>
+        </div>
+        <p class="field-help" id="fcModeHelp">집에서 회사까지 편도 15km면, 하루 30km를 다니는 것으로 계산합니다.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-label-row">
+          <label class="field-label" for="fcKm" id="fcKmLabel">편도 거리</label>
+          <span class="badge-soft" id="fcKmBadge">15km</span>
+        </div>
+        <div class="input-wrap">
+          <input id="fcKm" type="number" inputmode="decimal" min="0" max="200" step="0.5" value="15" autocomplete="off">
+          <span class="unit">km</span>
+        </div>
+        <div class="chips" role="group" aria-label="거리 빠른 선택">
+          <button type="button" data-fc-km="5">5km</button>
+          <button type="button" data-fc-km="10">10km</button>
+          <button type="button" data-fc-km="15">15km</button>
+          <button type="button" data-fc-km="25">25km</button>
+          <button type="button" data-fc-km="40">40km</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label-row">
+          <label class="field-label" for="fcDays">월 출근 일수</label>
+          <span class="badge-soft" id="fcDaysBadge">22일</span>
+        </div>
+        <div class="input-wrap">
+          <input id="fcDays" type="number" inputmode="numeric" min="0" max="31" step="1" value="22" autocomplete="off">
+          <span class="unit">일</span>
+        </div>
+        <div class="chips" role="group" aria-label="월 출근 일수 빠른 선택">
+          <button type="button" data-fc-days="20">20일</button>
+          <button type="button" data-fc-days="22">22일</button>
+          <button type="button" data-fc-days="24">24일</button>
+          <button type="button" data-fc-days="26">26일</button>
+        </div>
+        <p class="field-help">주 5일 근무면 보통 <strong>22일</strong>(주말·공휴일 제외), 주 6일이면 26일입니다. 연차·재택근무로 덜 나가는 달은 그만큼 빼세요.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-label-row">
+          <label class="field-label" for="fcMileage">차량 연비</label>
+          <span class="badge-soft" id="fcMileageBadge">12km/L</span>
+        </div>
+        <div class="input-wrap">
+          <input id="fcMileage" type="number" inputmode="decimal" min="1" max="60" step="0.1" value="12" autocomplete="off">
+          <span class="unit">km/L</span>
+        </div>
+        <div class="chips" role="group" aria-label="연비 빠른 선택">
+          <button type="button" data-fc-mileage="10">10</button>
+          <button type="button" data-fc-mileage="12">12</button>
+          <button type="button" data-fc-mileage="15">15</button>
+          <button type="button" data-fc-mileage="20">20</button>
+        </div>
+        <p class="field-help">계기판의 <strong>평균 연비</strong>를 그대로 넣으면 가장 정확합니다. 겨울에는 히터·도로 사정으로 평소보다 10~20% 낮게 나오기 쉽습니다.</p>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="fcFuelLabel">유종</span>
+        <div class="segmented segmented-sm" role="radiogroup" aria-labelledby="fcFuelLabel" id="fcFuelGroup">
+          <button type="button" role="radio" aria-checked="true" class="is-active" data-fc-fuel="gasoline">휘발유<small>1,853원</small></button>
+          <button type="button" role="radio" aria-checked="false" data-fc-fuel="diesel">경유<small>1,840원</small></button>
+          <button type="button" role="radio" aria-checked="false" data-fc-fuel="lpg">LPG<small>1,178원</small></button>
+        </div>
+        <p class="field-help">유종을 바꾸면 유가와 평균 연비가 그 유종의 기본값으로 함께 바뀝니다. 내 차 연비로 다시 고쳐 주세요.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-label-row">
+          <label class="field-label" for="fcPrice">L당 유가</label>
+          <span class="badge-soft" id="fcPriceBadge">1,853원</span>
+        </div>
+        <div class="input-wrap">
+          <input id="fcPrice" type="number" inputmode="numeric" min="100" max="5000" step="1" value="1853" autocomplete="off">
+          <span class="unit">원/L</span>
+        </div>
+        <div class="chips" role="group" aria-label="유가 빠른 선택">
+          <button type="button" data-fc-price="1853">전국 평균</button>
+          <button type="button" data-fc-price="1750">1,750원</button>
+          <button type="button" data-fc-price="1800">1,800원</button>
+          <button type="button" data-fc-price="1900">1,900원</button>
+        </div>
+        <p class="field-help">기본값은 <strong>2026-12-04 오피넷 전국 주유소 평균</strong>입니다. 셀프 주유소·카드 할인은 반영되지 않으니 실제로 넣는 가격을 적는 편이 정확합니다.</p>
+      </div>
+
+      <p class="field-help" id="fcFormulaHelp">계산식 — 하루 왕복 거리 × 출근 일수 = 월 주행거리, 월 주행거리 ÷ 연비 × L당 유가 = 월 유류비.</p>
+    </section>
+
+    <section class="card result-card" id="fcResultCard">
+      <div class="result-head">
+        <div>
+          <p class="result-label">한 달 출퇴근 유류비</p>
+          <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="fcTotal">0</span><span class="won">원</span></p>
+          <p class="result-sub" id="fcSub"></p>
+        </div>
+        <span class="tier-badge" id="fcBadge" data-tier="2">계산 중</span>
+      </div>
+
+      <div class="breakdown" id="fcRows"></div>
+
+      <div class="stat-grid">
+        <div class="stat-cell">
+          <span>월 총 주행거리</span>
+          <strong id="fcMonthKm">0km</strong>
+        </div>
+        <div class="stat-cell">
+          <span>하루 출퇴근 유류비</span>
+          <strong id="fcDailyCost">0원</strong>
+        </div>
+        <div class="stat-cell">
+          <span>1km당 주행 비용</span>
+          <strong id="fcPerKm">0원</strong>
+        </div>
+        <div class="stat-cell">
+          <span>연간 유류비</span>
+          <strong id="fcYearCost">0원</strong>
+        </div>
+      </div>
+
+      <div class="after-box" id="fcSaveBox">
+        <p class="after-title">연비를 10%만 올리면</p>
+        <p id="fcSaveText">계산 중</p>
+      </div>
+
+      <p class="insight" id="fcInsight"></p>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="fcShare">
+          <span aria-hidden="true">📋</span> 결과 복사하기
+        </button>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="mid" aria-hidden="true" hidden></div>
+
+    <!-- ══════════ 차덕 — 운전 앱테크 카드 ══════════ -->
+    <section class="card chaduck-card" id="chaduckCard" aria-labelledby="chaduckTitle">
+      <div class="card-head">
+        <span class="chaduck-badge">운전 앱테크</span>
+        <h2 id="chaduckTitle">운전만 해도 포인트가 쌓이는 앱, 차덕</h2>
+        <p class="card-sub">어차피 다니는 출퇴근길, 주행거리만큼 포인트가 쌓입니다.</p>
+      </div>
+
+      <p class="chaduck-desc">차덕은 운전할수록 포인트가 쌓이고, 그 포인트를 <strong>네이버페이·주유권·커피</strong> 같은 혜택으로 바꿀 수 있는 운전 리워드 앱입니다. 1P를 1원처럼 쓰는 구조라, 기름값 아끼는 계산과 함께 두면 출퇴근이 조금씩 돌아옵니다.</p>
+
+      <ul class="chaduck-points">
+        <li><strong>주행거리로 적립</strong><span>출퇴근·외출로 달린 거리가 그대로 포인트가 됩니다.</span></li>
+        <li><strong>현금처럼 교환</strong><span>네이버페이·주유권·커피 등으로 바꿔 씁니다.</span></li>
+        <li><strong>1P ≈ 1원</strong><span>적립한 포인트가 대략 1원 값으로 쓰입니다.</span></li>
+      </ul>
+
+      <div class="code-box" id="chaduckCodeBox">
+        <div class="code-head">
+          <span class="code-label">추천인 코드</span>
+          <span class="code-hint">가입할 때 입력</span>
+        </div>
+        <div class="code-row">
+          <strong class="code-value" id="chaduckCode">Z069DTBD</strong>
+          <button type="button" class="code-copy" id="copyCodeBtn" aria-label="추천인 코드 Z069DTBD 복사">
+            <span id="copyCodeLabel">코드 복사</span>
+          </button>
+        </div>
+        <p class="code-note">추천인 코드를 넣고 가입하면 <strong>500포인트 적립</strong> 이벤트가 진행 중입니다. (차덕 공식 안내 기준)</p>
+        <p class="code-status sr-only" role="status" aria-live="polite" id="copyCodeStatus"></p>
+      </div>
+
+      <a class="btn btn-primary chaduck-install" id="chaduckInstall" href="https://download.chaduck.kr/chaduck-notice/app_download_landing.html" target="_blank" rel="noopener">
+        <span aria-hidden="true">🚗</span> 차덕 설치하기
+      </a>
+      <p class="chaduck-fine">앱스토어·구글플레이 설치 페이지로 연결됩니다. 포인트 적립·교환 조건은 차덕 앱 안내를 따르며, 이 계산기와 차덕은 별개 서비스입니다.</p>
+    </section>
+
+    <section class="card tips-card">
+      <div class="card-head">
+        <h2>같은 거리, 덜 쓰는 다섯 가지</h2>
+        <p class="card-sub">차를 바꾸지 않아도 유류비가 줄어드는 습관입니다.</p>
+      </div>
+      <ul class="tips">
+        <li><strong>급가속·급제동을 줄입니다.</strong> 같은 거리도 신호마다 밟았다 놓았다 하면 연료가 더 듭니다. 앞차 흐름을 보고 미리 속도를 줄이는 것만으로 차이가 납니다.</li>
+        <li><strong>타이어 공기압을 월 1회 봅니다.</strong> 공기압이 낮으면 굴러가는 저항이 커져 연료를 더 씁니다. 운전석 문 안쪽 스티커의 권장 공기압이 기준입니다.</li>
+        <li><strong>트렁크 짐을 비웁니다.</strong> 쓰지 않는 공구·박스·생수는 무게로 남아 연비를 깎습니다. 겨울이면 특히 무거운 짐을 실은 채 다니기 쉽습니다.</li>
+        <li><strong>고속도로에서는 정속으로.</strong> 시속 100km를 넘으면 공기저항이 빠르게 커집니다. 크루즈 컨트롤이나 정속 주행이 연비에 유리합니다.</li>
+        <li><strong>공회전을 줄입니다.</strong> 오래 서 있을 때는 시동을 끄고, 겨울 예열은 길게 하지 않아도 됩니다. 요즘 차량은 출발 후 천천히 데우는 편이 낫습니다.</li>
+      </ul>
+      <p class="after-box" style="margin-top:12px">위 계산기에서 연비를 <strong>10%만 올려</strong> 다시 계산해 보세요. 한 달에 얼마가 남는지 바로 나옵니다.</p>
+    </section>
+
+    <!-- 제휴 상품: config.js 의 coupang.items 에 링크를 넣으면 나타납니다 -->
+    <section class="card promo-card" id="promoSection" hidden>
+      <div class="card-head">
+        <h2 id="promoHeading">겨울 출퇴근, 앞이 잘 보이게</h2>
+        <p class="card-sub" id="promoSub"></p>
+      </div>
+      <div class="promo-grid" id="promoList"></div>
+      <p class="ad-disclosure" id="promoDisclosure"></p>
+    </section>
+
+    <section class="card faq-card">
+      <h2>유류비 계산에서 자주 묻는 것</h2>
+      <details class="faq" open>
+        <summary>왕복 30km, 연비 12km/L, 휘발유면 한 달 얼마인가요?</summary>
+        <p>월 22일 출근이면 <strong>660km</strong>를 달리고, 12km/L로 나누면 <strong>55L</strong>가 필요합니다. 휘발유 1,853원(2026-12-04 오피넷 전국 평균)이면 월 <strong>101,915원</strong>입니다. 하루 4,633원, 1km당 154원, 1년이면 1,222,980원입니다.</p>
+      </details>
+      <details class="faq">
+        <summary>편도 거리를 넣으면 자동으로 두 배가 되나요?</summary>
+        <p>거리 기준을 <strong>편도</strong>로 두면 하루 거리를 편도×2로 계산합니다. <strong>왕복</strong>으로 바꾸면 입력한 숫자를 그대로 하루 거리로 봅니다. 같은 30을 넣어도 편도면 60km, 왕복이면 30km가 됩니다.</p>
+      </details>
+      <details class="faq">
+        <summary>LPG 차량은 휘발유보다 얼마나 아끼나요?</summary>
+        <p>LPG는 1L에 1,178원으로 휘발유 1,853원보다 <strong>36%</strong> 쌉니다. 다만 연비가 낮아서, 휘발유 12km/L와 LPG 9km/L를 비교하면 1km당 154원과 131원으로 실제 차이는 <strong>15% 정도</strong>입니다. 유종을 바꾸면 기본 연비가 함께 바뀌니 내 차 연비로 고쳐 보세요.</p>
+      </details>
+      <details class="faq">
+        <summary>주차비·통행료·보험료도 들어가나요?</summary>
+        <p>이 계산기는 <strong>연료비만</strong> 계산합니다. 주차비·통행료·보험료·정비비·감가상각은 넣지 않았습니다. 차량에 들어가는 돈 전체는 <a href="../car-tax/">자동차세·유류비 계산기</a>와 <a href="../car-installment/">자동차 할부 계산기</a>에서 함께 볼 수 있습니다.</p>
+      </details>
+      <details class="faq">
+        <summary>겨울에 유류비가 더 드는 이유는 무엇인가요?</summary>
+        <p>기온이 낮으면 엔진이 적정 온도에 빨리 도달하지 못하고, 히터·열선·김서림 제거로 전기 부하가 늘어 연비가 떨어집니다. 같은 거리를 다녀도 겨울에는 평소보다 10~20% 더 드는 경우가 흔합니다. 위 계산기의 연비를 그만큼 낮춰 넣으면 겨울 기준으로 볼 수 있습니다.</p>
+      </details>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="bottom" aria-hidden="true" hidden></div>
+
+    <section class="related-apps" aria-labelledby="relatedAppsTitle">
+      <h2 id="relatedAppsTitle">함께 많이 쓰는 계산기</h2>
+      <div class="related-grid">
+        <a class="related-app" href="../car-tax/">
+          <strong>자동차세·유류비 계산기</strong>
+          <span>연납 할인과 겨울 기름값</span>
+        </a>
+        <a class="related-app" href="../electric-car/">
+          <strong>전기차 보조금·유지비</strong>
+          <span>기름값과 충전비 비교</span>
+        </a>
+        <a class="related-app" href="../kpass-transit/">
+          <strong>K-패스 교통비 계산기</strong>
+          <span>차 대신 대중교통이면 얼마 아낄까</span>
+        </a>
+        <a class="related-app" href="../car-installment/">
+          <strong>자동차 할부·렌트 계산기</strong>
+          <span>차 바꿀 때 총비용</span>
+        </a>
+        <a class="related-app" href="../living-cost/">
+          <strong>고정비 체크기</strong>
+          <span>기름값·통신비 새는 곳 찾기</span>
+        </a>
+        <a class="related-app" href="../">
+          <strong>전체 계산기</strong>
+          <span>생활 계산기 모아 보기</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p class="disclaimer">
+        <strong>참고용 계산입니다.</strong> 유류비는 하루 왕복 거리 × 출근 일수 ÷ 연비 × L당 유가로 계산하고,
+        연간 금액은 같은 달이 12번 이어진다고 보고 단순 환산했습니다.
+        기본 유가는 한국석유공사 오피넷 전국 주유소 평균 판매가격(2026-12-04, 보통휘발유 1,853원·경유 1,840원·자동차용 LPG 1,178원/L, 원 단위 반올림)입니다.
+        실제 주행에서는 정체·에어컨·히터·짐·타이어 공기압에 따라 연비가 달라지고, 주차비·통행료·보험료·정비비·감가상각은 포함하지 않았습니다.
+        차덕의 포인트 적립·교환 조건과 추천인 이벤트는 앱 안내를 따르며, 이 계산기는 차덕과 별개로 만든 무료 도구입니다.
+        입력값은 기기 안에만 저장되고 어디로도 전송되지 않습니다.
+      </p>
+      <p class="footer-links">
+        <a href="https://www.opinet.co.kr/" target="_blank" rel="noopener">오피넷 유가</a>
+        <span aria-hidden="true">·</span>
+        <a href="../car-tax/">자동차세·유류비</a>
+        <span aria-hidden="true">·</span>
+        <a href="../kpass-transit/">K-패스 교통비</a>
+        <span aria-hidden="true">·</span>
+        <a href="../">전체 계산기</a>
+        <span aria-hidden="true">·</span>
+        <a href="../privacy.html">개인정보처리방침</a>
+      </p>
+      <p class="footer-meta">
+        <span>기준일 <time id="dataDate" datetime="2026-12-04">2026-12-04</time></span>
+        <span aria-hidden="true">·</span>
+        <span>v<span id="appVersion">1.0.0</span></span>
+        <span aria-hidden="true">·</span>
+        <span>입력값은 기기 안에만 저장됩니다</span>
+      </p>
+      <p class="ad-disclosure" id="footerDisclosure" hidden></p>
+    
+      <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
+    </footer>
+  </main>
+</div>
+
+<div class="reset-bar" id="resetBar">
+  <button type="button" class="reset-btn" id="resetStored">저장된 입력값 초기화</button>
+  <span class="reset-hint">이 기기에 저장된 입력값을 지우고 처음 화면으로 돌아갑니다.</span>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript">이 계산기는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</div>
+</noscript>
+
+<script src="config.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+<script>
+/* pk-enhance/v2 — 결과 공유 · 제휴 카드 배치 */
+(function () {
+  'use strict';
+  function toast(msg) {
+    var t = document.createElement('div');
+    t.textContent = msg;
+    t.style.cssText = 'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;line-height:1.4;z-index:9999;box-shadow:0 8px 24px rgba(15,23,42,.25);opacity:0;transition:opacity .18s;max-width:88vw;text-align:center';
+    document.body.appendChild(t);
+    requestAnimationFrame(function () { t.style.opacity = '1'; });
+    setTimeout(function () { t.style.opacity = '0'; setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 220); }, 1800);
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      document.execCommand('copy'); ta.parentNode.removeChild(ta);
+      toast('결과를 복사했어요. 카톡에 붙여넣기 하세요.');
+    } catch (e) { toast('복사가 안 되면 결과를 길게 눌러 복사하세요.'); }
+  }
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('결과를 복사했어요. 카톡에 붙여넣기 하세요.'); }, function () { legacyCopy(text); });
+      return;
+    }
+    legacyCopy(text);
+  }
+  function clean(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
+  function summary(scope) {
+    var parts = [], label = scope.querySelector('.result-label'), amount = scope.querySelector('.result-amount'), sub = scope.querySelector('.result-sub');
+    if (label) parts.push(clean(label.textContent));
+    if (amount) parts.push(clean(amount.textContent));
+    if (sub) parts.push(clean(sub.textContent));
+    var title = clean((document.title || '').split('·')[0].split('|')[0]);
+    if (!parts.length) {
+      var t = clean(scope.textContent).slice(0, 140);
+      if (t) parts.push(t);
+    }
+    if (!parts.length) parts.push(title);
+    return parts.join(' · ') + '\n' + title + ' — ' + location.origin + location.pathname;
+  }
+  function doShare(scope) {
+    var text = summary(scope);
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: text, url: location.href }).catch(function () {});
+      return;
+    }
+    copy(text);
+  }
+  var BTN = 'margin:6px 8px 0 0;padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer';
+  function makeBtn(text, primary, handler) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = primary ? 'btn btn-primary' : 'btn btn-secondary';
+    b.setAttribute(primary ? 'data-pk-share' : 'data-pk-copy', '1');
+    b.textContent = text;
+    b.style.cssText = primary ? BTN + ';border:0;background:#2563eb;color:#fff' : BTN + ';border:1px solid #cbd5e1;background:#fff;color:#0f172a';
+    b.addEventListener('click', function (e) { e.preventDefault(); handler(e.currentTarget); });
+    return b;
+  }
+  function scopeOf(node) { return (node && node.closest('section, article, .card')) || document.body; }
+  function fill(host, scopeGetter) {
+    if (host.getAttribute('data-pk')) return;
+    host.setAttribute('data-pk', '1');
+    var hasCopy = /복사/.test(host.textContent) || host.getAttribute('data-pk-copy-near');
+    if (!hasCopy) {
+      host.appendChild(makeBtn('📋 결과 복사', false, function (b) { copy(summary(scopeGetter(b))); }));
+    }
+    if (!/공유/.test(host.textContent)) {
+      host.appendChild(makeBtn('💬 친구에게 공유', true, function (b) { doShare(scopeGetter(b)); }));
+    }
+  }
+  function addButtons() {
+    var acts = document.querySelectorAll('.result-actions');
+    for (var i = 0; i < acts.length; i++) {
+      fill(acts[i], function (b) { return scopeOf(b); });
+    }
+    if (!acts.length) {
+      if (document.querySelector('[data-pk-row]')) return;
+      var anchor = pickResult();
+      if (!anchor) return;
+      var host = anchor.parentNode;
+      var row = document.createElement('div');
+      row.setAttribute('data-pk-row', '1');
+      row.style.cssText = 'margin-top:10px;display:flex;flex-wrap:wrap';
+      if (/복사/.test((host && host.textContent) || '')) row.setAttribute('data-pk-copy-near', '1');
+      host.insertBefore(row, anchor.nextSibling);
+      fill(row, function () { return scopeOf(anchor); });
+    }
+  }
+  function pickResult() {
+    var sels = ['.result-amount', '.card--result', '[class*="--result"]', '[id$="-result"]', '[id$="Result"]', '[id$="-total"]', '.result'];
+    for (var i = 0; i < sels.length; i++) {
+      var els = document.querySelectorAll(sels[i]);
+      for (var j = 0; j < els.length; j++) {
+        if (els[j].offsetParent !== null) return els[j];
+      }
+    }
+    return null;
+  }
+  function placePromo() {
+    var promo = document.getElementById('promoSection') || document.querySelector('.promo-card');
+    if (!promo || promo.getAttribute('data-pk-placed')) return;
+    var target = pickResult();
+    if (!target) return;
+    var scope = target.closest('section, article, .card');
+    if (!scope || scope === promo || scope.contains(promo) || promo.contains(scope)) return;
+    var after = scope;
+    if (scope.nextElementSibling && scope.nextElementSibling.getAttribute('data-pk-row')) after = scope.nextElementSibling;
+    if (after.nextElementSibling === promo) { promo.setAttribute('data-pk-placed', '1'); return; }
+    if (!scope.parentNode) return;
+    scope.parentNode.insertBefore(promo, after.nextSibling);
+    promo.setAttribute('data-pk-placed', '1');
+  }
+  function boot() { try { addButtons(); placePromo(); } catch (e) {} }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 200); });
+  else setTimeout(boot, 200);
+  function reposition() {
+    var promo = document.getElementById('promoSection') || document.querySelector('.promo-card');
+    if (promo) promo.removeAttribute('data-pk-placed');
+    placePromo();
+  }
+  window.addEventListener('load', function () { setTimeout(boot, 400); });
+  document.addEventListener('click', function () { setTimeout(reposition, 350); }, true);
+  window.addEventListener('hashchange', function () { setTimeout(reposition, 350); });
+})();
+</script>
+</body>
+</html>

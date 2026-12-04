@@ -1,0 +1,45 @@
+{
+  "id": "/fuel-cost/",
+  "name": "출퇴근 유류비·주행 절약 계산기 — 한 달 기름값",
+  "short_name": "출퇴근 유류비",
+  "description": "편도·왕복 출퇴근 거리와 연비, 유종, L당 유가를 넣으면 월 유류비·연간 유류비·하루 출퇴근 기름값·1km당 주행 비용을 계산합니다. 2026년 12월 4일 오피넷 전국 평균 유가 기준, 연비 10%·20% 개선 시 절약액까지.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "background_color": "#eef2f8",
+  "theme_color": "#0e1726",
+  "categories": ["finance", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "유류비 계산",
+      "short_name": "계산",
+      "url": "./index.html#main",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}

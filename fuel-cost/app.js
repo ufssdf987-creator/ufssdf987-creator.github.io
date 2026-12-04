@@ -1,0 +1,506 @@
+/*!
+ * app.js — 출퇴근 유류비·주행 절약 계산기
+ * 계산은 calc.js, 수익화·차덕 설정은 config.js 로 분리되어 있습니다.
+ */
+(function () {
+  'use strict';
+
+  var S = window.FuelCalc;
+  var CFG = window.APP_CONFIG || {};
+  if (!S) {
+    console.error('calc.js 를 불러오지 못했습니다.');
+    return;
+  }
+
+  var nf = new Intl.NumberFormat('ko-KR');
+  var STORE_KEY = 'fcx.state.v1';
+  var THEME_KEY = 'fcx.theme';
+  var DEFAULT_FUEL = 'gasoline';
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  function won(n) { return nf.format(Math.round(n || 0)); }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+  /** 660km · 7,920km · 0.5km 처럼 소수는 필요할 때만 */
+  function km(v) {
+    var n = Number(v) || 0;
+    var rounded = Math.round(n * 10) / 10;
+    return nf.format(rounded) + 'km';
+  }
+
+  /** 55L · 55.3L */
+  function liter(v) {
+    var n = Number(v) || 0;
+    if (n > 0 && n < 10) return (Math.round(n * 100) / 100) + 'L';
+    return nf.format(Math.round(n * 10) / 10) + 'L';
+  }
+
+  function readNum(input, fallback, min, max) {
+    var v = parseFloat(input.value);
+    if (!isFinite(v)) return fallback;
+    return clamp(v, min, max);
+  }
+
+  function fuelLabel(key) {
+    var f = S.fuelDef(key);
+    return f ? f.label : '휘발유';
+  }
+
+  /* ── 상태 ─────────────────────────────────────────────── */
+  var state = {
+    mode: 'oneway',
+    km: 15,
+    days: 22,
+    mileage: 12,
+    fuel: DEFAULT_FUEL,
+    price: 1853
+  };
+
+  var L = S.LIMITS;
+
+  function loadState() {
+    var raw;
+    try { raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { raw = null; }
+    if (!raw || typeof raw !== 'object') return;
+
+    if (raw.mode === 'round' || raw.mode === 'oneway') state.mode = raw.mode;
+    if (raw.fuel === 'gasoline' || raw.fuel === 'diesel' || raw.fuel === 'lpg') state.fuel = raw.fuel;
+
+    [['km', L.km], ['days', L.days], ['mileage', L.mileage], ['price', L.price]].forEach(function (k) {
+      var v = parseFloat(raw[k[0]]);
+      if (isFinite(v) && v >= 0) state[k[0]] = clamp(v, k[1].min, k[1].max);
+    });
+    state.days = Math.round(state.days);
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* 저장소 차단 */ }
+  }
+
+  /* ── 요소 ─────────────────────────────────────────────── */
+  var el = {};
+
+  function cacheEls() {
+    [
+      'themeBtn', 'themeIcon', 'installBtn', 'toast',
+      'fcModeGroup', 'fcModeHelp', 'fcKm', 'fcKmLabel', 'fcKmBadge',
+      'fcDays', 'fcDaysBadge', 'fcMileage', 'fcMileageBadge',
+      'fcFuelGroup', 'fcPrice', 'fcPriceBadge',
+      'fcResultCard', 'fcTotal', 'fcSub', 'fcBadge', 'fcRows',
+      'fcMonthKm', 'fcDailyCost', 'fcPerKm', 'fcYearCost',
+      'fcSaveBox', 'fcSaveText', 'fcInsight', 'fcShare',
+      'chaduckCode', 'copyCodeBtn', 'copyCodeLabel', 'copyCodeStatus', 'chaduckInstall',
+      'promoSection', 'promoHeading', 'promoSub', 'promoList', 'promoDisclosure',
+      'footerDisclosure', 'resetStored',
+      'dataDate', 'appVersion'
+    ].forEach(function (id) { el[id] = document.getElementById(id); });
+  }
+
+  function toast(msg) {
+    if (!el.toast) return;
+    el.toast.textContent = msg;
+    el.toast.classList.add('is-visible');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.toast.classList.remove('is-visible'); }, 2000);
+  }
+
+  /* ── 입력 → 화면 동기화 ──────────────────────────────── */
+  function syncForm() {
+    $$('#fcModeGroup [data-fc-mode]').forEach(function (b) {
+      var on = b.getAttribute('data-fc-mode') === state.mode;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    $$('#fcFuelGroup [data-fc-fuel]').forEach(function (b) {
+      var on = b.getAttribute('data-fc-fuel') === state.fuel;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+
+    el.fcKm.value = state.km;
+    el.fcDays.value = state.days;
+    el.fcMileage.value = state.mileage;
+    el.fcPrice.value = state.price;
+
+    el.fcKmLabel.textContent = state.mode === 'oneway' ? '편도 거리' : '왕복 거리';
+    el.fcModeHelp.textContent = state.mode === 'oneway'
+      ? '집에서 회사까지 편도 ' + km(state.km) + '면, 하루 ' + km(state.km * 2) + '를 다니는 것으로 계산합니다.'
+      : '집에서 회사까지 왕복 ' + km(state.km) + '를 그대로 하루 거리로 계산합니다.';
+
+    el.fcKmBadge.textContent = km(state.km);
+    el.fcDaysBadge.textContent = state.days + '일';
+    el.fcMileageBadge.textContent = state.mileage + 'km/L';
+    el.fcPriceBadge.textContent = won(state.price) + '원';
+
+    syncChips('[data-fc-km]', 'data-fc-km', state.km);
+    syncChips('[data-fc-days]', 'data-fc-days', state.days);
+    syncChips('[data-fc-mileage]', 'data-fc-mileage', state.mileage);
+    syncChips('[data-fc-price]', 'data-fc-price', state.price);
+  }
+
+  function syncChips(sel, attr, value) {
+    $$(sel).forEach(function (b) {
+      var on = Number(b.getAttribute(attr)) === Number(value);
+      b.classList.toggle('is-active', on);
+    });
+  }
+
+  /* ── 결과 렌더 ───────────────────────────────────────── */
+  function row(label, value, extra, cls) {
+    return '<div class="bd-row' + (cls ? ' ' + cls : '') + '">' +
+      '<span class="bd-label">' + label + (extra ? ' <small>' + extra + '</small>' : '') + '</span>' +
+      '<span class="bd-value">' + value + '</span></div>';
+  }
+
+  function render() {
+    var r = S.calc(state);
+
+    el.fcTotal.textContent = won(r.monthCost);
+    el.fcSub.textContent = (state.mode === 'oneway' ? '편도 ' + km(r.onewayKm) + ' · 왕복 ' : '왕복 ') +
+      km(r.dailyKm) + ' × ' + r.days + '일 · ' + r.fuelLabel + ' ' + liter(r.liters);
+
+    el.fcMonthKm.textContent = km(r.monthKm);
+    el.fcDailyCost.textContent = won(r.dailyCost) + '원';
+    el.fcPerKm.textContent = won(r.perKm) + '원';
+    el.fcYearCost.textContent = won(r.yearCost) + '원';
+
+    /* 금액대 배지 */
+    var tier = r.monthCost >= 150000 ? 3 : (r.monthCost >= 60000 ? 2 : 1);
+    el.fcBadge.setAttribute('data-tier', String(tier));
+    el.fcBadge.textContent = r.monthCost >= 150000 ? '무거운 편' : (r.monthCost >= 60000 ? '보통' : '가벼운 편');
+
+    el.fcRows.innerHTML = [
+      row('하루 왕복 거리', km(r.dailyKm), '출근 1회', ''),
+      row('월 사용 연료', liter(r.liters), r.fuelLabel + ' ' + won(r.price) + '원/L'),
+      row('월 주유 횟수', (Math.round(r.refills * 10) / 10) + '회', r.tank + 'L 탱크 기준'),
+      row('연간 주행거리', km(r.yearKm), '월 × 12'),
+      row('연간 사용 연료', liter(r.yearLiters), ''),
+      row('연간 유류비', won(r.yearCost) + '원', '', 'total')
+    ].join('');
+
+    /* 연비 10% 개선 */
+    var p10 = r.plans[0], p20 = r.plans[1];
+    if (p10) {
+      el.fcSaveText.innerHTML = '연비가 ' + r.mileage + 'km/L에서 <strong>' +
+        (Math.round(p10.mileage * 10) / 10) + 'km/L</strong>로 오르면 한 달 <strong>' +
+        won(p10.monthSave) + '원</strong>, 1년 <strong>' + won(p10.yearSave) + '원</strong>을 아낍니다.' +
+        (p20 ? ' 20%면 1년 ' + won(p20.yearSave) + '원입니다.' : '');
+    } else {
+      el.fcSaveText.textContent = '연비를 넣으면 절약액이 계산됩니다.';
+    }
+
+    /* 인사이트: 지하철 왕복과 비교 */
+    var transitDaily = 3100; // 서울 지하철 1,550원 × 왕복 2회
+    var diff = Math.round(r.dailyCost) - transitDaily;
+    var parts = [];
+    if (r.monthCost > 0) {
+      parts.push(diff > 0
+        ? '하루 출퇴근 유류비 <strong>' + won(r.dailyCost) + '원</strong>은 서울 지하철 왕복 3,100원보다 <strong>' + won(diff) + '원 더</strong> 듭니다.'
+        : '하루 출퇴근 유류비 <strong>' + won(r.dailyCost) + '원</strong>은 서울 지하철 왕복 3,100원보다 <strong>' + won(-diff) + '원 적습니다</strong>.');
+      parts.push('주차비·통행료를 더하면 차가 불리해질 수 있으니 <a href="../kpass-transit/">K-패스 계산기</a>와 함께 보세요.');
+    } else {
+      parts.push('거리와 출근 일수를 넣으면 하루·한 달 유류비가 계산됩니다.');
+    }
+    el.fcInsight.innerHTML = parts.join(' ');
+    el.fcInsight.className = 'insight' + (diff > 0 && r.monthCost > 0 ? ' is-warn' : ' is-ok');
+  }
+
+  function refresh() {
+    syncForm();
+    render();
+    saveState();
+  }
+
+  /* ── 복사·공유 ───────────────────────────────────────── */
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () { resolve(legacyCopy(text)); });
+        return;
+      }
+      resolve(legacyCopy(text));
+    });
+  }
+
+  function resultText() {
+    var r = S.calc(state);
+    return [
+      '출퇴근 유류비 — ' + (state.mode === 'oneway' ? '편도 ' + km(r.onewayKm) : '왕복 ' + km(r.dailyKm)) +
+        ' × ' + r.days + '일 · ' + r.fuelLabel + ' ' + won(r.price) + '원/L',
+      '한 달 ' + won(r.monthCost) + '원 · 하루 ' + won(r.dailyCost) + '원 · 1km당 ' + won(r.perKm) + '원',
+      '1년 ' + won(r.yearCost) + '원',
+      '출퇴근 유류비 계산기 — ' + (CFG.siteUrl || location.href)
+    ].join('\n');
+  }
+
+  function bindCopyCode() {
+    if (!el.copyCodeBtn) return;
+    var code = (CFG.chaduck && CFG.chaduck.code) || (el.chaduckCode ? el.chaduckCode.textContent.trim() : '');
+    if (el.chaduckCode && code) {
+      el.chaduckCode.textContent = code;
+      el.copyCodeBtn.setAttribute('aria-label', '추천인 코드 ' + code + ' 복사');
+    }
+    if (el.chaduckInstall && CFG.chaduck && CFG.chaduck.url) el.chaduckInstall.href = CFG.chaduck.url;
+
+    el.copyCodeBtn.addEventListener('click', function () {
+      copyText(code).then(function (ok) {
+        if (el.copyCodeLabel) el.copyCodeLabel.textContent = ok ? '복사됨!' : '다시 시도';
+        if (el.copyCodeStatus) el.copyCodeStatus.textContent = ok ? '추천인 코드 ' + code + '를 복사했습니다.' : '복사하지 못했습니다. 코드를 길게 눌러 직접 복사해 주세요.';
+        el.copyCodeBtn.classList.toggle('is-copied', ok);
+        if (ok) toast('추천인 코드 ' + code + ' 복사됨!');
+        setTimeout(function () {
+          if (el.copyCodeLabel) el.copyCodeLabel.textContent = '코드 복사';
+          el.copyCodeBtn.classList.remove('is-copied');
+        }, 1800);
+      });
+    });
+  }
+
+  /* ── 이벤트 ───────────────────────────────────────────── */
+  function bindEvents() {
+    $$('#fcModeGroup [data-fc-mode]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.mode = b.getAttribute('data-fc-mode') === 'round' ? 'round' : 'oneway';
+        refresh();
+      });
+    });
+
+    $$('#fcFuelGroup [data-fc-fuel]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var key = b.getAttribute('data-fc-fuel');
+        if (key === state.fuel) return;
+        state.fuel = key;
+        state.mileage = S.defaultMileage(key);
+        state.price = S.defaultPrice(key);
+        refresh();
+      });
+    });
+
+    el.fcKm.addEventListener('input', function () {
+      state.km = readNum(el.fcKm, state.km, L.km.min, L.km.max);
+      refresh();
+    });
+    el.fcDays.addEventListener('input', function () {
+      state.days = Math.round(readNum(el.fcDays, state.days, L.days.min, L.days.max));
+      refresh();
+    });
+    el.fcMileage.addEventListener('input', function () {
+      state.mileage = readNum(el.fcMileage, state.mileage, L.mileage.min, L.mileage.max);
+      refresh();
+    });
+    el.fcPrice.addEventListener('input', function () {
+      state.price = Math.round(readNum(el.fcPrice, state.price, L.price.min, L.price.max));
+      refresh();
+    });
+
+    [['[data-fc-km]', 'data-fc-km', 'km'], ['[data-fc-days]', 'data-fc-days', 'days'],
+     ['[data-fc-mileage]', 'data-fc-mileage', 'mileage'], ['[data-fc-price]', 'data-fc-price', 'price']].forEach(function (cfg) {
+      $$(cfg[0]).forEach(function (b) {
+        b.addEventListener('click', function () {
+          state[cfg[2]] = Number(b.getAttribute(cfg[1]));
+          refresh();
+        });
+      });
+    });
+
+    el.fcShare.addEventListener('click', function () {
+      var text = resultText();
+      if (navigator.share) {
+        navigator.share({ title: document.title, text: text, url: CFG.siteUrl || location.href }).catch(function () {});
+        return;
+      }
+      copyText(text).then(function (ok) {
+        toast(ok ? '결과를 복사했어요. 카톡에 붙여넣기 하세요.' : '복사가 안 되면 결과를 길게 눌러 복사하세요.');
+      });
+    });
+
+    if (el.resetStored) {
+      el.resetStored.addEventListener('click', function () {
+        if (!window.confirm('이 기기에 저장된 입력값을 지우고 처음 상태로 돌아갈까요?')) return;
+        try {
+          localStorage.removeItem(STORE_KEY);
+          localStorage.removeItem(THEME_KEY);
+        } catch (e) { /* 저장소를 쓸 수 없으면 새로 고침만 */ }
+        location.reload();
+      });
+    }
+  }
+
+  /* ── 테마 ─────────────────────────────────────────────── */
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (el.themeIcon) el.themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* 무시 */ }
+  }
+
+  function initTheme() {
+    var current = document.documentElement.getAttribute('data-theme') || 'light';
+    applyTheme(current);
+    el.themeBtn.addEventListener('click', function () {
+      applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  /* ── 광고 ─────────────────────────────────────────────── */
+  function initAds() {
+    var ads = CFG.adsense || {};
+    var slots = ads.slots || {};
+    var boxes = $$('.ad-slot');
+    if (!boxes.length) return;
+    if (ads.showPlaceholders) boxes.forEach(function (b) { b.hidden = false; });
+    if (!ads.client) return;
+
+    var live = boxes.filter(function (b) {
+      var slot = slots[b.getAttribute('data-ad-slot')];
+      if (!slot) return false;
+      var ins = document.createElement('ins');
+      ins.className = 'adsbygoogle';
+      ins.style.display = 'block';
+      ins.setAttribute('data-ad-client', ads.client);
+      ins.setAttribute('data-ad-slot', slot);
+      ins.setAttribute('data-ad-format', 'auto');
+      ins.setAttribute('data-full-width-responsive', 'true');
+      b.appendChild(ins);
+      b.hidden = false;
+      return true;
+    });
+    if (!live.length) return;
+
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(ads.client);
+    script.crossOrigin = 'anonymous';
+    script.onload = function () {
+      live.forEach(function () {
+        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* 광고 차단 등 */ }
+      });
+    };
+    document.head.appendChild(script);
+  }
+
+  /* ── 제휴 카드 ────────────────────────────────────────── */
+  function initPromo() {
+    var coupang = CFG.coupang || {};
+    var items = (coupang.items || []).filter(function (it) { return it && it.url; });
+    if (!items.length) {
+      if (el.promoSection) el.promoSection.hidden = true;
+      return;
+    }
+    el.promoSection.hidden = false;
+    el.promoHeading.textContent = coupang.heading || '겨울 출퇴근, 앞이 잘 보이게';
+    el.promoSub.textContent = coupang.subheading || '';
+    var disclosure = coupang.disclosure || '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
+    el.promoDisclosure.textContent = disclosure;
+    el.footerDisclosure.textContent = disclosure;
+    el.footerDisclosure.hidden = false;
+    el.promoList.innerHTML = items.map(function (it) {
+      return '<div class="promo-item">' +
+        '<span class="promo-thumb" aria-hidden="true">' + (it.emoji || '📦') + '</span>' +
+        '<div class="promo-body">' +
+        '<p class="promo-name">' + it.name + '</p>' +
+        '<p class="promo-meta">' + (it.tag || '') + '</p>' +
+        '</div>' +
+        '<a class="promo-cta" href="' + it.url + '" target="_blank" rel="sponsored nofollow noopener">' +
+        (it.cta || '쿠팡에서 보기') + '</a></div>';
+    }).join('');
+  }
+
+  /* ── PWA ──────────────────────────────────────────────── */
+  function initInstall() {
+    var deferred = null;
+    var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+    if (isIOS && !standalone) {
+      el.installBtn.hidden = false;
+      el.installBtn.addEventListener('click', function () {
+        toast('Safari 공유 버튼 → "홈 화면에 추가"를 누르면 앱처럼 열려요.');
+      });
+    }
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferred = e;
+      el.installBtn.hidden = false;
+    });
+    el.installBtn.addEventListener('click', function () {
+      if (!deferred) return;
+      deferred.prompt();
+      deferred.userChoice.then(function () {
+        deferred = null;
+        el.installBtn.hidden = true;
+      });
+    });
+    window.addEventListener('appinstalled', function () {
+      el.installBtn.hidden = true;
+      toast('홈 화면에 추가했어요. 앱처럼 열 수 있습니다.');
+    });
+    if (standalone) el.installBtn.hidden = true;
+  }
+
+  function initSW() {
+    if (!('serviceWorker' in navigator)) return;
+    if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+    var hadController = !!navigator.serviceWorker.controller;
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').then(function (reg) {
+        reg.addEventListener('updatefound', function () {
+          var worker = reg.installing;
+          if (!worker) return;
+          worker.addEventListener('statechange', function () {
+            if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+              toast('새 버전이 준비됐어요. 새로고침하면 적용됩니다.');
+            }
+          });
+        });
+      }).catch(function () { /* 오프라인 캐시는 없어도 동작 */ });
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (hadController) location.reload();
+      });
+    });
+  }
+
+  /* ── 시작 ─────────────────────────────────────────────── */
+  function init() {
+    cacheEls();
+    loadState();
+    if (el.appVersion) el.appVersion.textContent = CFG.version || '1.0.0';
+    if (el.dataDate) {
+      el.dataDate.textContent = S.DATA_DATE;
+      el.dataDate.setAttribute('datetime', S.DATA_DATE);
+    }
+
+    bindEvents();
+    bindCopyCode();
+    initTheme();
+    initAds();
+    initPromo();
+    initInstall();
+    initSW();
+    refresh();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
