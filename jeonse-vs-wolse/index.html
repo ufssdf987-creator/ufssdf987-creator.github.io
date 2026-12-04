@@ -115,6 +115,15 @@
 .pk-next-card strong{display:block;font-size:14.5px;line-height:1.4}
 .pk-next-card span{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;opacity:.72}
 </style>
+<style id="pkProfitStyle">
+.pk-profit{width:100%;max-width:960px;margin:20px auto 0;padding:0 16px;box-sizing:border-box}
+.pk-profit-inner{display:flex;flex-direction:column;gap:9px;padding:14px 16px;border:1px solid rgba(37,99,235,.22);border-radius:16px;background:linear-gradient(135deg,rgba(37,99,235,.07),rgba(251,146,60,.10))}
+.pk-profit-row{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.55;font-weight:700;color:inherit;text-decoration:none}
+.pk-profit-row:hover .pk-profit-text,.pk-profit-row:focus-visible .pk-profit-text{text-decoration:underline}
+.pk-profit-tag{flex:0 0 auto;margin-top:2px;padding:2px 7px;border-radius:999px;background:#2563eb;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.02em}
+.pk-profit-pieup .pk-profit-tag{background:#f59e0b}
+.pk-profit-note{margin:0;font-size:11px;line-height:1.5;opacity:.62}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -870,6 +879,20 @@
       <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
     </footer>
   
+    <!-- pk-profit/v1 — 오늘의 1등 특가 + 파이업 1줄 수익 배관 -->
+    <aside class="pk-profit" aria-label="오늘의 특가와 부업 정보">
+      <div class="pk-profit-inner">
+        <a class="pk-profit-row pk-profit-deal" href="https://link.coupang.com/a/jbZSJ5kekK" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="pk-profit-tag">오늘 1등</span>
+          <span class="pk-profit-text">🔥 오늘 쿠팡 최대 68% 특가: 맛선생 멸치 국물 한알 40개입 × 2 보러 가기 →</span>
+        </a>
+        <a class="pk-profit-row pk-profit-pieup" href="https://ufssdf987-creator.github.io/pieup-daily/">
+          <span class="pk-profit-tag">부업</span>
+          <span class="pk-profit-text">💡 모집 0명도 매일 장려금? 내 실제 적립금 구조 보기 →</span>
+        </a>
+        <p class="pk-profit-note">쿠팡 파트너스 링크로 구매하면 일정액의 수수료를 받습니다. 가격·재고는 쿠팡에서 확인하세요.</p>
+      </div>
+    </aside>
     <!-- pk-next/v1 — 내부 순환: 다음에 볼 계산기 -->
     <section class="pk-next" aria-labelledby="pkNextTitle">
       <p class="pk-next-kicker">Next step</p>
