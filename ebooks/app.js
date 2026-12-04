@@ -2,7 +2,6 @@
 (function () {
   'use strict';
 
-  var STORE = 'https://litt.ly/ufssdf987';
   var CAT_LABEL = { income: '부업·수익', tax: '절세·생활', electric: '전기·현장' };
   var STATUS_LABEL = { sale: '판매 중', review: '크몽 심사 중', store: '서점 준비' };
   /* 목록 정렬 — 판매 중(sale)을 맨 위로, 그다음 심사 중(review), 서점 준비(store) */
@@ -45,10 +44,11 @@
     var note = book.note ? '<p class="book-note">' + esc(book.note) + '</p>' : '';
     var cta;
     if (book.status === 'sale' && book.kmong) {
-      cta = '<a class="cta-kmong" href="' + esc(book.kmong) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(book.title) + ' — 크몽에서 구매">크몽에서 구매 →</a>' +
-            '<a class="cta-alt" href="' + STORE + '" target="_blank" rel="noopener noreferrer">리틀리에서 구매 →</a>';
+      cta = '<a class="cta-kmong" href="' + esc(book.kmong) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(book.title) + ' — 크몽에서 구매">크몽에서 구매 →</a>';
+    } else if (book.status === 'store') {
+      cta = '<span class="cta-wait">서점 유통 준비 중</span>';
     } else {
-      cta = '<a class="cta-alt" href="' + STORE + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(book.title) + ' — 리틀리에서 바로 보기">리틀리에서 바로 보기 →</a>';
+      cta = '<span class="cta-wait">크몽 심사 중 · 곧 오픈</span>';
     }
     return '' +
       '<li class="book">' +
@@ -136,7 +136,6 @@
         var el = document.getElementById(pair[0]);
         if (el) el.textContent = pair[1];
       });
-      if (data.store) STORE = data.store;
       if (data.updated) {
         var d = document.getElementById('dataDate');
         if (d) { d.textContent = data.updated; d.setAttribute('datetime', data.updated); }
@@ -145,8 +144,7 @@
       render();
     })
     .catch(function () {
-      grid.innerHTML = '<li class="loading">목록을 불러오지 못했습니다. 전체 전자책은 ' +
-        '<a href="' + STORE + '" target="_blank" rel="noopener">리틀리 스토어</a>에서 확인하실 수 있습니다.</li>';
+      grid.innerHTML = '<li class="loading">목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</li>';
       meta.textContent = '';
     });
 })();

@@ -423,17 +423,21 @@ a:hover { text-decoration: underline; }
 }
 [data-theme="dark"] .book-cta a.cta-kmong { color: #05261c; }
 [data-theme="dark"] .book-cta a.cta-kmong:hover { color: #041f17; }
-.book-cta a.cta-kmong + a.cta-alt {
-  padding: 9px 12px;
-  font-size: 12.5px;
-  border-color: var(--line-strong);
-  background: transparent;
-  color: var(--text-soft);
-}
-.book-cta a.cta-kmong + a.cta-alt:hover {
+.book-cta .cta-wait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px dashed var(--line-strong);
   background: var(--card-2);
-  border-color: var(--line-strong);
-  color: var(--text);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  word-break: keep-all;
 }
 
 .loading, .empty {
