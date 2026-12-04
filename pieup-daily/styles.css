@@ -362,7 +362,8 @@ html[data-theme="light"] .hero__glow { opacity: .55; }
 }
 
 /* ── 5) 섹션 ─────────────────────────────────────────────── */
-.sec { padding: 54px 0; border-top: 1px solid var(--line); }
+.sec { padding: 54px 0; border-top: 1px solid var(--line); scroll-margin-top: 76px; }
+.hero, #hero { scroll-margin-top: 76px; }
 .sec--tint { background: linear-gradient(180deg, transparent, var(--bg-soft) 12%, var(--bg-soft) 88%, transparent); }
 .sec__head { max-width: 720px; margin-bottom: 26px; }
 .sec__head h2 {
