@@ -330,6 +330,11 @@ a:hover { text-decoration: underline; }
 .tag-tax { background: var(--mint-soft); color: var(--mint-ink); }
 .tag-electric { background: var(--gold-soft); color: var(--gold-ink); }
 .tag-extra { background: var(--violet-soft); color: var(--violet-ink); }
+.tag-status { border: 1px solid transparent; }
+.tag-sale { background: var(--mint); color: #fff; }
+[data-theme="dark"] .tag-sale { color: #05261c; }
+.tag-review { background: var(--card-3); color: var(--muted); border-color: var(--line-strong); }
+.tag-store { background: var(--violet-soft); color: var(--violet-ink); border-color: transparent; }
 .book-price {
   margin-left: auto;
   font-size: 14px;
@@ -383,6 +388,8 @@ a:hover { text-decoration: underline; }
 .book-cta {
   margin-top: auto;
   padding-top: 13px;
+  display: grid;
+  gap: 7px;
 }
 .book-cta a {
   display: flex;
@@ -403,6 +410,30 @@ a:hover { text-decoration: underline; }
   background: var(--brand);
   border-color: var(--brand);
   color: #fff;
+}
+.book-cta a.cta-kmong {
+  border-color: var(--mint);
+  background: var(--mint);
+  color: #fff;
+}
+.book-cta a.cta-kmong:hover {
+  background: var(--mint-ink);
+  border-color: var(--mint-ink);
+  color: #fff;
+}
+[data-theme="dark"] .book-cta a.cta-kmong { color: #05261c; }
+[data-theme="dark"] .book-cta a.cta-kmong:hover { color: #041f17; }
+.book-cta a.cta-kmong + a.cta-alt {
+  padding: 9px 12px;
+  font-size: 12.5px;
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--text-soft);
+}
+.book-cta a.cta-kmong + a.cta-alt:hover {
+  background: var(--card-2);
+  border-color: var(--line-strong);
+  color: var(--text);
 }
 
 .loading, .empty {

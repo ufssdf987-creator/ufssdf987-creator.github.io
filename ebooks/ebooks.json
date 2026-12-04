@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "store": "https://litt.ly/ufssdf987",
   "categories": [
     { "key": "all", "label": "전체" },
@@ -11,6 +11,8 @@
     {
       "id": "webapp",
       "cat": "income",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/887329",
       "title": "수익형 웹앱 애드센스 1인 구축 실전 가이드",
       "price": 21000,
       "pages": 26,
@@ -20,6 +22,8 @@
     {
       "id": "keyword",
       "cat": "income",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/889983",
       "title": "고단가 키워드 블로그 광고 수익 구조 가이드",
       "price": 19000,
       "pages": 24,
@@ -29,6 +33,8 @@
     {
       "id": "blogaff",
       "cat": "income",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/887306",
       "title": "검색 유입부터 제휴 전환까지 블로그 수익 구조 가이드",
       "price": 19000,
       "pages": 29,
@@ -38,6 +44,8 @@
     {
       "id": "digital",
       "cat": "income",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/890001",
       "title": "전자책 템플릿 디지털 상품 판매 자동화",
       "price": 19000,
       "pages": 23,
@@ -47,6 +55,8 @@
     {
       "id": "sns",
       "cat": "income",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/889105",
       "title": "스레드 X 무자본 트래픽 제휴 전환 구조 가이드",
       "price": 19000,
       "pages": 25,
@@ -56,6 +66,8 @@
     {
       "id": "affiliate",
       "cat": "income",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/889385",
       "title": "쿠팡 파트너스 브랜드커넥트 상품 선정 배치 후기",
       "price": 19000,
       "blurb": "링크는 붙였는데 왜 안 팔릴까. 상품을 고르고, 글 안에서 놓고, 후기로 신뢰를 만드는 일을 8개 장과 부록 8종으로 정리했습니다.",
@@ -64,6 +76,8 @@
     {
       "id": "place",
       "cat": "income",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/890036",
       "title": "체험단에서 스마트플레이스 관리 대행까지",
       "price": 19000,
       "blurb": "매장이 없어도 지역 매장의 일은 있습니다. 체험단으로 시작해 플레이스 세팅·월 관리를 맡는 구조를 상담 문장과 계약 조항까지 담았습니다.",
@@ -72,6 +86,8 @@
     {
       "id": "njob",
       "cat": "income",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/877853",
       "title": "N잡러 종합소득세 경비처리 건보료 실전 가이드",
       "price": 14000,
       "blurb": "3.3% 떼인 부업의 세금을 5월에 정산하는 방법. 사업소득·기타소득 구분부터 경비율, 건보료, 홈택스 신고까지 순서대로.",
@@ -80,6 +96,8 @@
     {
       "id": "sideincome",
       "cat": "income",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/879414",
       "title": "직장인 부수입 파이프라인 12주 실전 가이드",
       "price": 12000,
       "blurb": "퇴근 후 두 시간을 어디에 쓸지 정하는 책. 여섯 갈래 부수입을 같은 자로 재고, 12주 시간표와 접을 기준까지 정합니다.",
@@ -88,6 +106,8 @@
     {
       "id": "blogset",
       "cat": "income",
+      "status": "sale",
+      "kmong": "https://kmong.com/gig/876736",
       "title": "블로그 부업 실전 세팅집",
       "price": 12000,
       "blurb": "750편을 쓰고 나서 알게 된 것. 계정과 구조를 먼저 만들고, 제목·가독성·링크로 수익이 걸리는 지점을 세팅합니다.",
@@ -96,6 +116,8 @@
     {
       "id": "kec",
       "cat": "electric",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/889097",
       "title": "전기기사 현장 실무 KEC 전압강하 접지 차단기 계산",
       "price": 21000,
       "pages": 27,
@@ -105,6 +127,8 @@
     {
       "id": "electric-life",
       "cat": "electric",
+      "status": "sale",
+      "kmong": "https://kmong.com/gig/876971",
       "title": "생활 전기 자가점검 — 불났을 때 3분 대처 가이드",
       "price": 15000,
       "blurb": "불이 꺼진 밤에 가장 먼저 필요한 것. 3분 대처법부터 멀티탭 위험 신호, 기사 부르기 전 점검과 바가지 피하는 법까지.",
@@ -113,21 +137,22 @@
     {
       "id": "elec-outsource",
       "cat": "electric",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/891513",
       "title": "전기기사 경력으로 만드는 1인 외주 수익화",
       "price": 21000,
       "pages": 23,
-      "badge": "리틀리 단독",
       "blurb": "자격증과 현장 경력은 이미 상품입니다. 기술이 팔리는 다섯 길부터 재능마켓 첫 수주, 견적·계약, 12주 실행표까지.",
-      "points": ["기술이 팔리는 다섯 길", "경력을 증명하는 자료와 첫 수주", "견적·마진 계산과 계약·책임"]
+      "points": ["기술이 팔리는 다섯 길", "경력을 증명하는 자료와 첫 수주", "견적·마진 계산과 계약·책임"],
+      "badge": "리틀리 단독"
     },
     {
       "id": "kec-handbook",
       "cat": "electric",
+      "status": "store",
       "title": "KEC 전기 현장 계산 핸드북",
       "price": 5900,
       "pages": 27,
-      "badge": "서점 유통",
-      "source": "작가와",
       "blurb": "현장에 들고 가는 계산 핸드북. 단위와 법칙부터 부하계산, 전압강하·차단기·접지, 자재산출·점검 서류까지 8개 장.",
       "points": ["단위·기본법칙부터 부하계산까지", "전압강하·차단기·접지 계산 예제", "공식 카드·단위환산·점검표 부록"],
       "note": "작가와 서점 유통 신청 완료(2026-12-03) — 검수와 ISBN 발급 뒤 교보·예스24·알라딘에서 만나실 수 있습니다. 지금은 리틀리의 같은 내용 KEC 편(21,000원)을 PDF로 바로 받으실 수 있습니다."
@@ -135,6 +160,8 @@
     {
       "id": "card",
       "cat": "tax",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/880269",
       "title": "2026 연말정산 카드공제 세액공제 12월 점검 가이드",
       "price": 12000,
       "blurb": "12월 31일 전에 움직여야 환급이 달라집니다. 홈택스 미리보기 읽는 법부터 카드 황금 비율, 무주택자 공제, 마지막 점검까지.",
@@ -143,6 +170,8 @@
     {
       "id": "couple",
       "cat": "tax",
+      "status": "sale",
+      "kmong": "https://kmong.com/gig/877053",
       "title": "직장인 맞벌이 연말정산 환급 실전 가이드",
       "price": 13000,
       "blurb": "맞벌이는 누가 무엇을 받느냐로 환급액이 갈립니다. 부양가족 몰아주기와 공제 배분을 체크리스트로 정리했습니다.",
@@ -151,6 +180,8 @@
     {
       "id": "salary",
       "cat": "tax",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/879722",
       "title": "2026 연봉 실수령 4대보험 퇴직금 실업급여 가이드",
       "price": 12000,
       "blurb": "월급명세서에서 사라지는 돈을 항목별로 설명합니다. 2026년 요율·상한, 퇴직금과 퇴직소득세, 실업급여까지 8개 장.",
@@ -159,6 +190,8 @@
     {
       "id": "vat",
       "cat": "tax",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/879974",
       "title": "2026 개인사업자 프리랜서 부가세 노란우산 절세",
       "price": 12000,
       "blurb": "물건을 파는 순간 부가세가 시작됩니다. 일반·간이과세 판단, 1월 25일 신고, 노란우산 소득공제를 한 번에 정리했습니다.",
@@ -167,6 +200,8 @@
     {
       "id": "proptax",
       "cat": "tax",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/880312",
       "title": "2026 부동산 취득세 양도세 증여세 절세 가이드",
       "price": 12000,
       "blurb": "집을 사고, 팔고, 물려줄 때 세금이 어떻게 붙는지 한 흐름으로 정리했습니다. 계산 예시로 실제 납부액을 확인합니다.",
@@ -175,6 +210,8 @@
     {
       "id": "nps",
       "cat": "tax",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/880757",
       "title": "2026 국민연금 수령액 조기연기 기초연금 실전 가이드",
       "price": 12000,
       "blurb": "언제 받기 시작하느냐로 평생 받는 금액이 달라집니다. 조기수령 감액과 연기 가산을 내 예상 수령액으로 비교합니다.",
@@ -183,6 +220,8 @@
     {
       "id": "isa",
       "cat": "tax",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/879841",
       "title": "2026 예적금 ISA 연금저축 비과세 절세 가이드",
       "price": 12000,
       "pages": 27,
@@ -192,6 +231,8 @@
     {
       "id": "dependent",
       "cat": "tax",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/879792",
       "title": "2026 피부양자 탈락 방어 지역가입자 보험료 절감",
       "price": 12000,
       "blurb": "11월 고지서가 1년을 정합니다. 소득 2,000만 원·재산 5.4억 요건과 반영 시점, 탈락 뒤 지역보험료를 줄이는 방법까지.",
@@ -200,6 +241,8 @@
     {
       "id": "medical",
       "cat": "tax",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/880465",
       "title": "2026 실손보험 청구 의료비 세액공제 환급 가이드",
       "price": 12000,
       "blurb": "병원비는 세 군데에서 돌아옵니다. 실손 청구, 의료비 세액공제, 본인부담상한제 환급을 순서대로 정리했습니다.",
@@ -208,6 +251,8 @@
     {
       "id": "loan",
       "cat": "tax",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/880365",
       "title": "2026 대출 갈아타기 금리인하요구권 신용점수 가이드",
       "price": 12000,
       "blurb": "금리를 낮추는 데도 순서가 있습니다. 갈아타기 전 총비용 비교부터 금리인하요구권, 신용점수 관리까지 한 번에.",
@@ -216,6 +261,8 @@
     {
       "id": "eitc",
       "cat": "tax",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/880441",
       "title": "2026 근로장려금 자녀장려금 생활비 지원금 가이드",
       "price": 12000,
       "blurb": "내가 받을 수 있는데 신청하지 않아 놓치는 돈을 정리했습니다. 근로·자녀장려금 판정부터 지급 일정, 생활비 지원금까지.",
@@ -224,6 +271,8 @@
     {
       "id": "childcare",
       "cat": "tax",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/880747",
       "title": "2026 보육료 유아학비 늘봄 교육비 세액공제 가이드",
       "price": 12000,
       "blurb": "아이를 키우며 나가는 교육비를 줄이고 돌려받는 방법. 보육료·유아학비, 늘봄학교, 교육비 세액공제를 함께 봅니다.",
@@ -232,6 +281,8 @@
     {
       "id": "parenting",
       "cat": "tax",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/879388",
       "title": "육아휴직 부모급여 출산지원금 실전 가이드",
       "price": 12000,
       "blurb": "아이가 태어나면 돈이 오갑니다. 부모급여·아동수당·육아휴직급여를 신청 순서대로, 60일 법칙까지 정리했습니다.",
@@ -240,6 +291,8 @@
     {
       "id": "cheongyak",
       "cat": "tax",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/879699",
       "title": "2026 청약 가점 84점 내 집 마련 실전 가이드",
       "price": 12000,
       "blurb": "84점은 세 칸입니다. 내 점수를 정확히 재고, 특별공급 다섯 갈래와 자금 조달, 당첨 후 90일까지 담았습니다.",
@@ -248,6 +301,8 @@
     {
       "id": "lease",
       "cat": "tax",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/879757",
       "title": "2026 전세·월세 계약 갱신청구 보증보험 가이드",
       "price": 12000,
       "blurb": "도장 찍기 전 30분이 보증금을 지킵니다. 등기부 점검부터 특약, 갱신요구권 5% 상한, 반환보증 3사 비교까지.",
@@ -256,6 +311,8 @@
     {
       "id": "jeonse-return",
       "cat": "tax",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/889391",
       "title": "전세금 반환 내용증명 임차권등기 지급명령",
       "price": 14000,
       "blurb": "계약은 끝났는데 돈이 들어오지 않을 때. 계약 직후 사흘부터 내용증명 문안, 임차권등기명령, 지급명령까지 절차대로.",
@@ -264,6 +321,8 @@
     {
       "id": "livingcost",
       "cat": "tax",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/878508",
       "title": "월 고정비 공과금 줄이기 숨은 지원금 실전 가이드",
       "price": 12000,
       "blurb": "아껴서 줄지 않는 돈의 구조를 뜯어봅니다. 전기·가스·통신·구독을 순서대로 손보고, 신청하지 않아 놓친 지원금을 찾습니다.",
@@ -272,6 +331,8 @@
     {
       "id": "car",
       "cat": "tax",
+      "status": "review",
+      "kmong": "https://kmong.com/gig/878880",
       "title": "자동차 유지비 세금 보험료 절감 실전 가이드",
       "price": 12000,
       "blurb": "차는 굴릴 때 돈이 듭니다. 1년 유지비 지도부터 자동차세 연납·차령 경감, 보험료 할인, 미환급 채권까지 6개 장.",

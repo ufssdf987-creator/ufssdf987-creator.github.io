@@ -4,6 +4,7 @@
 
   var STORE = 'https://litt.ly/ufssdf987';
   var CAT_LABEL = { income: '부업·수익', tax: '절세·생활', electric: '전기·현장' };
+  var STATUS_LABEL = { sale: '판매 중', review: '크몽 심사 중', store: '서점 준비' };
   var state = { cat: 'all', q: '', books: [], cats: [] };
 
   var grid = document.getElementById('bookGrid');
@@ -33,10 +34,20 @@
 
   function card(book) {
     var tag = '<span class="tag tag-' + esc(book.cat) + '">' + esc(CAT_LABEL[book.cat] || '') + '</span>';
+    if (book.status && STATUS_LABEL[book.status]) {
+      tag += '<span class="tag tag-status tag-' + esc(book.status) + '">' + esc(STATUS_LABEL[book.status]) + '</span>';
+    }
     if (book.badge) tag += '<span class="tag tag-extra">' + esc(book.badge) + '</span>';
     var pages = book.pages ? '<small>' + book.pages + '쪽</small>' : '';
     var points = book.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
     var note = book.note ? '<p class="book-note">' + esc(book.note) + '</p>' : '';
+    var cta;
+    if (book.status === 'sale' && book.kmong) {
+      cta = '<a class="cta-kmong" href="' + esc(book.kmong) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(book.title) + ' — 크몽에서 구매">크몽에서 구매 →</a>' +
+            '<a class="cta-alt" href="' + STORE + '" target="_blank" rel="noopener noreferrer">리틀리에서 구매 →</a>';
+    } else {
+      cta = '<a class="cta-alt" href="' + STORE + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(book.title) + ' — 리틀리에서 바로 보기">리틀리에서 바로 보기 →</a>';
+    }
     return '' +
       '<li class="book">' +
         '<div class="book-top">' + tag +
@@ -46,9 +57,7 @@
         '<p class="blurb">' + esc(book.blurb) + '</p>' +
         '<ul class="points">' + points + '</ul>' +
         note +
-        '<div class="book-cta">' +
-          '<a href="' + STORE + '" target="_blank" rel="noopener" aria-label="' + esc(book.title) + ' — 리틀리에서 바로 보기">리틀리에서 바로 보기 →</a>' +
-        '</div>' +
+        '<div class="book-cta">' + cta + '</div>' +
       '</li>';
   }
 
@@ -113,6 +122,12 @@
       state.cats = data.categories || [{ key: 'all', label: '전체' }];
       var total = document.getElementById('statTotal');
       if (total) total.textContent = state.books.length;
+      var counts = { sale: 0, review: 0, store: 0 };
+      state.books.forEach(function (b) { if (counts[b.status] !== undefined) counts[b.status] += 1; });
+      [['statSale', counts.sale], ['statReview', counts.review], ['statStore', counts.store]].forEach(function (pair) {
+        var el = document.getElementById(pair[0]);
+        if (el) el.textContent = pair[1];
+      });
       if (data.store) STORE = data.store;
       if (data.updated) {
         var d = document.getElementById('dataDate');
