@@ -77,6 +77,17 @@
 </script>
 <!-- Google AdSense — 사이트 확인·광고 로딩용 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+<style id="pkNextStyle">
+.pk-next{max-width:960px;margin:28px auto 0;padding:18px;border:1px solid rgba(148,163,184,.28);border-radius:18px}
+.pk-next-kicker{margin:0 0 4px;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#2563eb}
+.pk-next h2{margin:0 0 6px;font-size:18.5px;line-height:1.35;letter-spacing:-.02em}
+.pk-next-sub{margin:0 0 14px;font-size:13.5px;line-height:1.6;opacity:.72}
+.pk-next-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:520px){.pk-next-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.pk-next-card{display:block;padding:14px 16px;border:1px solid rgba(148,163,184,.35);border-radius:14px;background:rgba(148,163,184,.10);text-decoration:none;color:inherit}
+.pk-next-card strong{display:block;font-size:14.5px;line-height:1.4}
+.pk-next-card span{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;opacity:.72}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -722,10 +733,6 @@
     <section class="related-apps" aria-labelledby="relatedAppsTitle">
       <h2 id="relatedAppsTitle">함께 많이 쓰는 계산기</h2>
       <div class="related-grid">
-        <a class="related-app" href="../rent-loan/">
-          <strong>전세·월세 전환 계산기</strong>
-          <span>보증금 일부를 월세로 바꿀 때</span>
-        </a>
         <a class="related-app" href="../brokerage-fee/">
           <strong>복비·이사비용 계산기</strong>
           <span>중개보수 상한과 이사 총비용</span>
@@ -758,11 +765,7 @@
           <strong>연봉 실수령액 계산기</strong>
           <span>월세 낼 현금흐름 확인</span>
         </a>
-        <a class="related-app" href="../">
-          <strong>전체 계산기</strong>
-          <span>생활 계산기 모아 보기</span>
-        </a>
-      </div>
+        </div>
     </section>
 
     <footer class="app-footer">
@@ -801,7 +804,32 @@
     
       <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
     </footer>
-  </main>
+  
+    <!-- pk-next/v1 — 내부 순환: 다음에 볼 계산기 -->
+    <section class="pk-next" aria-labelledby="pkNextTitle">
+      <p class="pk-next-kicker">Next step</p>
+      <h2 id="pkNextTitle">이거 확인하셨다면 같이 챙기세요</h2>
+      <p class="pk-next-sub">지금 계산한 것과 이어지는 계산기입니다. 숫자만 바꾸면 30초면 끝납니다.</p>
+      <div class="pk-next-grid">
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/jeonse-vs-wolse/">
+          <strong>전세 vs 월세 계산기</strong>
+          <span>전세 유지가 맞나</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/rent-loan/">
+          <strong>전세·월세 전환 계산기</strong>
+          <span>보증금 줄이기</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/holding-tax/">
+          <strong>보유세 계산기</strong>
+          <span>집 있으면 보유세</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/">
+          <strong>전체 계산기</strong>
+          <span>생활 계산기 모아 보기</span>
+        </a>
+      </div>
+    </section>
+</main>
 </div>
 
 <div class="mini-summary" id="miniSummary" role="button" tabindex="0" aria-label="진단 결과로 이동">

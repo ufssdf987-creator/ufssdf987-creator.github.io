@@ -113,6 +113,17 @@
 </script>
 <!-- Google AdSense — 사이트 확인·광고 로딩용 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+<style id="pkNextStyle">
+.pk-next{max-width:960px;margin:28px auto 0;padding:18px;border:1px solid rgba(148,163,184,.28);border-radius:18px}
+.pk-next-kicker{margin:0 0 4px;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#2563eb}
+.pk-next h2{margin:0 0 6px;font-size:18.5px;line-height:1.35;letter-spacing:-.02em}
+.pk-next-sub{margin:0 0 14px;font-size:13.5px;line-height:1.6;opacity:.72}
+.pk-next-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:520px){.pk-next-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.pk-next-card{display:block;padding:14px 16px;border:1px solid rgba(148,163,184,.35);border-radius:14px;background:rgba(148,163,184,.10);text-decoration:none;color:inherit}
+.pk-next-card strong{display:block;font-size:14.5px;line-height:1.4}
+.pk-next-card span{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;opacity:.72}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -565,7 +576,32 @@
       <div id="promoList" class="promo__list"></div>
       <p class="promo__note" id="promoNote">제휴 상품 링크는 실제 판매처 확인이 끝난 것만 게시하며, 게시 시점에 쿠팡파트너스 활동 고지를 함께 표시합니다.</p>
     </section>
-  </main>
+  
+    <!-- pk-next/v1 — 내부 순환: 다음에 볼 계산기 -->
+    <section class="pk-next" aria-labelledby="pkNextTitle">
+      <p class="pk-next-kicker">Next step</p>
+      <h2 id="pkNextTitle">이거 확인하셨다면 같이 챙기세요</h2>
+      <p class="pk-next-sub">지금 계산한 것과 이어지는 계산기입니다. 숫자만 바꾸면 30초면 끝납니다.</p>
+      <div class="pk-next-grid">
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/utility-bill/">
+          <strong>전기요금·도시가스 계산기</strong>
+          <span>고객 댁 요금 설명</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/winter-power/">
+          <strong>겨울 전기요금·누진세</strong>
+          <span>난방 가전 요금</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/electric-car/">
+          <strong>전기차 보조금 계산기</strong>
+          <span>충전 설비 상담</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/">
+          <strong>전체 계산기</strong>
+          <span>생활 계산기 모아 보기</span>
+        </a>
+      </div>
+    </section>
+</main>
 
   <section aria-labelledby="relatedAppsTitle" style="margin:32px 0">
     <h2 id="relatedAppsTitle" style="margin:0 0 12px;font-size:17px;letter-spacing:-.01em">현장에서 같이 쓰는 계산기</h2>

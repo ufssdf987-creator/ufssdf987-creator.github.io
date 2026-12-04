@@ -74,6 +74,17 @@
 </script>
 <!-- Google AdSense — 사이트 확인·광고 로딩용 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+<style id="pkNextStyle">
+.pk-next{max-width:960px;margin:28px auto 0;padding:18px;border:1px solid rgba(148,163,184,.28);border-radius:18px}
+.pk-next-kicker{margin:0 0 4px;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#2563eb}
+.pk-next h2{margin:0 0 6px;font-size:18.5px;line-height:1.35;letter-spacing:-.02em}
+.pk-next-sub{margin:0 0 14px;font-size:13.5px;line-height:1.6;opacity:.72}
+.pk-next-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:520px){.pk-next-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.pk-next-card{display:block;padding:14px 16px;border:1px solid rgba(148,163,184,.35);border-radius:14px;background:rgba(148,163,184,.10);text-decoration:none;color:inherit}
+.pk-next-card strong{display:block;font-size:14.5px;line-height:1.4}
+.pk-next-card span{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;opacity:.72}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -709,14 +720,6 @@
     <section class="related-apps" aria-labelledby="relatedAppsTitle">
       <h2 id="relatedAppsTitle">함께 많이 쓰는 계산기</h2>
       <div class="related-grid">
-        <a class="related-app" href="../savings-tax/">
-          <strong>예적금·비과세 계산기</strong>
-          <span>세후 이자와 목돈 역산</span>
-        </a>
-        <a class="related-app" href="../housing-loan/">
-          <strong>청약 가점·특례대출 계산기</strong>
-          <span>내 집 마련 조건 점검</span>
-        </a>
         <a class="related-app" href="../rent-loan/">
           <strong>전세·월세 전환 계산기</strong>
           <span>주거비와 목돈 계획</span>
@@ -741,11 +744,7 @@
           <strong>국민연금·기초연금 계산기</strong>
           <span>예상 수령액 확인</span>
         </a>
-        <a class="related-app" href="../">
-          <strong>전체 계산기</strong>
-          <span>생활 계산기 전체 보기</span>
-        </a>
-      </div>
+        </div>
     </section>
 
     <footer class="app-footer">
@@ -782,7 +781,32 @@
     
       <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
     </footer>
-  </main>
+  
+    <!-- pk-next/v1 — 내부 순환: 다음에 볼 계산기 -->
+    <section class="pk-next" aria-labelledby="pkNextTitle">
+      <p class="pk-next-kicker">Next step</p>
+      <h2 id="pkNextTitle">이거 확인하셨다면 같이 챙기세요</h2>
+      <p class="pk-next-sub">지금 계산한 것과 이어지는 계산기입니다. 숫자만 바꾸면 30초면 끝납니다.</p>
+      <div class="pk-next-grid">
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/savings-tax/">
+          <strong>예적금 이자 계산기</strong>
+          <span>세후 이자 비교</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/compound-etf/">
+          <strong>ETF 적립식 복리</strong>
+          <span>만기 후 굴리기</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/housing-loan/">
+          <strong>청약·신생아 특례대출</strong>
+          <span>청년 주택드림</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/">
+          <strong>전체 계산기</strong>
+          <span>생활 계산기 모아 보기</span>
+        </a>
+      </div>
+    </section>
+</main>
 </div>
 
 <style>

@@ -102,6 +102,17 @@
 </script>
 <!-- Google AdSense — 사이트 확인·광고 로딩용 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+<style id="pkNextStyle">
+.pk-next{max-width:960px;margin:28px auto 0;padding:18px;border:1px solid rgba(148,163,184,.28);border-radius:18px}
+.pk-next-kicker{margin:0 0 4px;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#2563eb}
+.pk-next h2{margin:0 0 6px;font-size:18.5px;line-height:1.35;letter-spacing:-.02em}
+.pk-next-sub{margin:0 0 14px;font-size:13.5px;line-height:1.6;opacity:.72}
+.pk-next-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:520px){.pk-next-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.pk-next-card{display:block;padding:14px 16px;border:1px solid rgba(148,163,184,.35);border-radius:14px;background:rgba(148,163,184,.10);text-decoration:none;color:inherit}
+.pk-next-card strong{display:block;font-size:14.5px;line-height:1.4}
+.pk-next-card span{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;opacity:.72}
+</style>
 </head>
 <body>
 <div class="app">
@@ -603,7 +614,32 @@
     </section>
 
     <!-- ── FAQ ─────────────────────────────────────────────── -->
-    <section class="sec sec--tint" id="faq">
+    
+    <!-- pk-next/v1 — 내부 순환: 다음에 볼 계산기 -->
+    <section class="pk-next" aria-labelledby="pkNextTitle">
+      <p class="pk-next-kicker">Next step</p>
+      <h2 id="pkNextTitle">이거 확인하셨다면 같이 챙기세요</h2>
+      <p class="pk-next-sub">지금 계산한 것과 이어지는 계산기입니다. 숫자만 바꾸면 30초면 끝납니다.</p>
+      <div class="pk-next-grid">
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/skin-pieup/">
+          <strong>파이업 적립·입금 인증</strong>
+          <span>실제 기록과 가입 안내</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/njob-tax/">
+          <strong>N잡 세금 계산기</strong>
+          <span>부업 수입 세금</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/alba-twojob/">
+          <strong>알바·투잡 실수령액</strong>
+          <span>3.3% 떼고 얼마</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/">
+          <strong>전체 계산기</strong>
+          <span>생활 계산기 모아 보기</span>
+        </a>
+      </div>
+    </section>
+<section class="sec sec--tint" id="faq">
       <div class="wrap">
         <header class="sec__head">
           <p class="eyebrow">자주 묻는 질문</p>
