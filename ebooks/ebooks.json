@@ -86,7 +86,7 @@
     {
       "id": "njob",
       "cat": "income",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/877853",
       "title": "N잡러 종합소득세 경비처리 건보료 실전 가이드",
       "price": 14000,
@@ -96,7 +96,7 @@
     {
       "id": "sideincome",
       "cat": "income",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/879414",
       "title": "직장인 부수입 파이프라인 12주 실전 가이드",
       "price": 12000,
@@ -160,7 +160,7 @@
     {
       "id": "card",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/880269",
       "title": "2026 연말정산 카드공제 세액공제 12월 점검 가이드",
       "price": 12000,
@@ -178,9 +178,20 @@
       "points": ["부양가족 몰아주기 판단", "소득공제·세액공제 배분 계산", "신고 전 최종 체크리스트"]
     },
     {
+      "id": "newborn-loan",
+      "cat": "tax",
+      "status": "sale",
+      "kmong": "https://kmong.com/gig/880207",
+      "title": "2026 신생아 특례 디딤돌 보금자리론 대출 가이드",
+      "price": 12000,
+      "pages": 27,
+      "blurb": "같은 집, 같은 소득이라도 어떤 정책대출을 고르느냐에 따라 빌릴 수 있는 금액과 금리가 달라집니다. 신생아 특례·디딤돌·보금자리론 세 상품을 자격 판정부터 한도 계산, 대환 판단까지 집을 사는 순서대로 정리했습니다.",
+      "points": ["자격 판정 다섯 문과 한도 계산 세 숫자", "디딤돌·신생아 특례·보금자리론 금리·한도 비교", "대환 손익분기와 계약부터 실행까지 12단계"]
+    },
+    {
       "id": "salary",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/879722",
       "title": "2026 연봉 실수령 4대보험 퇴직금 실업급여 가이드",
       "price": 12000,
@@ -190,7 +201,7 @@
     {
       "id": "vat",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/879974",
       "title": "2026 개인사업자 프리랜서 부가세 노란우산 절세",
       "price": 12000,
@@ -200,7 +211,7 @@
     {
       "id": "proptax",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/880312",
       "title": "2026 부동산 취득세 양도세 증여세 절세 가이드",
       "price": 12000,
@@ -210,7 +221,7 @@
     {
       "id": "nps",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/880757",
       "title": "2026 국민연금 수령액 조기연기 기초연금 실전 가이드",
       "price": 12000,
@@ -220,7 +231,7 @@
     {
       "id": "isa",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/879841",
       "title": "2026 예적금 ISA 연금저축 비과세 절세 가이드",
       "price": 12000,
@@ -231,7 +242,7 @@
     {
       "id": "dependent",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/879792",
       "title": "2026 피부양자 탈락 방어 지역가입자 보험료 절감",
       "price": 12000,
@@ -241,7 +252,7 @@
     {
       "id": "medical",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/880465",
       "title": "2026 실손보험 청구 의료비 세액공제 환급 가이드",
       "price": 12000,
@@ -251,7 +262,7 @@
     {
       "id": "loan",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/880365",
       "title": "2026 대출 갈아타기 금리인하요구권 신용점수 가이드",
       "price": 12000,
@@ -261,7 +272,7 @@
     {
       "id": "eitc",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/880441",
       "title": "2026 근로장려금 자녀장려금 생활비 지원금 가이드",
       "price": 12000,
@@ -271,7 +282,7 @@
     {
       "id": "childcare",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/880747",
       "title": "2026 보육료 유아학비 늘봄 교육비 세액공제 가이드",
       "price": 12000,
@@ -281,7 +292,7 @@
     {
       "id": "parenting",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/879388",
       "title": "육아휴직 부모급여 출산지원금 실전 가이드",
       "price": 12000,
@@ -291,7 +302,7 @@
     {
       "id": "cheongyak",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/879699",
       "title": "2026 청약 가점 84점 내 집 마련 실전 가이드",
       "price": 12000,
@@ -301,7 +312,7 @@
     {
       "id": "lease",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/879757",
       "title": "2026 전세·월세 계약 갱신청구 보증보험 가이드",
       "price": 12000,
@@ -321,7 +332,7 @@
     {
       "id": "livingcost",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/878508",
       "title": "월 고정비 공과금 줄이기 숨은 지원금 실전 가이드",
       "price": 12000,
@@ -331,7 +342,7 @@
     {
       "id": "car",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/878880",
       "title": "자동차 유지비 세금 보험료 절감 실전 가이드",
       "price": 12000,

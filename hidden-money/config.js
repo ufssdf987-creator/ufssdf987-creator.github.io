@@ -7,7 +7,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.1',
+  version: '1.1.0',
   siteName: '12월 숨은 돈 4곳 조회 체크리스트',
   siteUrl: 'https://ufssdf987-creator.github.io/hidden-money/',
 

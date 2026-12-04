@@ -5,6 +5,8 @@
   var STORE = 'https://litt.ly/ufssdf987';
   var CAT_LABEL = { income: '부업·수익', tax: '절세·생활', electric: '전기·현장' };
   var STATUS_LABEL = { sale: '판매 중', review: '크몽 심사 중', store: '서점 준비' };
+  /* 목록 정렬 — 판매 중(sale)을 맨 위로, 그다음 심사 중(review), 서점 준비(store) */
+  var STATUS_ORDER = { sale: 0, review: 1, store: 2 };
   var state = { cat: 'all', q: '', books: [], cats: [] };
 
   var grid = document.getElementById('bookGrid');
@@ -69,8 +71,14 @@
     }).join('');
   }
 
+  function byStatus(a, b) {
+    var ao = STATUS_ORDER[a.status] === undefined ? 9 : STATUS_ORDER[a.status];
+    var bo = STATUS_ORDER[b.status] === undefined ? 9 : STATUS_ORDER[b.status];
+    return ao - bo;
+  }
+
   function render() {
-    var list = state.books.filter(matches);
+    var list = state.books.filter(matches).sort(byStatus);
     grid.innerHTML = list.map(card).join('');
     empty.hidden = list.length > 0;
     var catName = state.cat === 'all' ? '전체' : (state.cats.filter(function (c) { return c.key === state.cat; })[0] || {}).label;
@@ -118,7 +126,7 @@
       return r.json();
     })
     .then(function (data) {
-      state.books = data.books || [];
+      state.books = (data.books || []).slice().sort(byStatus);
       state.cats = data.categories || [{ key: 'all', label: '전체' }];
       var total = document.getElementById('statTotal');
       if (total) total.textContent = state.books.length;

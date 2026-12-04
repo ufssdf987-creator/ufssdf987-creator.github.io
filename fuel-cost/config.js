@@ -9,7 +9,7 @@
  * 4) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.0',
+  version: '1.1.0',
   siteName: '출퇴근 유류비·주행 절약 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/fuel-cost/',
 

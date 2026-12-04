@@ -90,7 +90,7 @@
       'fcFuelGroup', 'fcPrice', 'fcPriceBadge',
       'fcResultCard', 'fcTotal', 'fcSub', 'fcBadge', 'fcRows',
       'fcMonthKm', 'fcDailyCost', 'fcPerKm', 'fcYearCost',
-      'fcSaveBox', 'fcSaveText', 'fcInsight', 'fcShare',
+      'fcSaveBox', 'fcSaveText', 'fcInsight', 'fcShare', 'fcSaveCard', 'fcCopy',
       'chaduckCode', 'copyCodeBtn', 'copyCodeLabel', 'copyCodeStatus', 'chaduckInstall',
       'promoSection', 'promoHeading', 'promoSub', 'promoList', 'promoDisclosure',
       'footerDisclosure', 'resetStored',
@@ -252,6 +252,156 @@
     ].join('\n');
   }
 
+  /* ── 결과 카드(Canvas → PNG) ─────────────────────────── */
+  function roundRect(ctx, x, y, w, h, r) {
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function drawCard() {
+    var r = S.calc(state);
+    var W = 1080, H = 1350;
+    var cv = document.createElement('canvas');
+    cv.width = W;
+    cv.height = H;
+    var ctx = cv.getContext('2d');
+    var FONT = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+    function f(weight, size) { ctx.font = weight + ' ' + size + 'px ' + FONT; }
+
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#0b1f3a');
+    g.addColorStop(0.55, '#123a70');
+    g.addColorStop(1, '#081426');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    ctx.save();
+    ctx.globalAlpha = 0.13;
+    ctx.fillStyle = '#7fb2ff';
+    ctx.beginPath(); ctx.arc(950, 100, 200, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(40, 1290, 170, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    var pad = 76;
+    ctx.textBaseline = 'alphabetic';
+
+    f('700', 30);
+    ctx.fillStyle = '#8fc0ff';
+    ctx.fillText('출퇴근 유류비', pad, 100);
+    f('600', 25);
+    ctx.fillStyle = 'rgba(255,255,255,.78)';
+    ctx.fillText((state.mode === 'oneway' ? '편도 ' + km(r.onewayKm) : '왕복 ' + km(r.dailyKm)) +
+      ' · ' + r.days + '일 · ' + r.fuelLabel + ' ' + won(r.price) + '원/L', pad, 146);
+
+    var boxY = 196, boxH = 300;
+    ctx.fillStyle = 'rgba(255,255,255,.07)';
+    roundRect(ctx, pad, boxY, W - pad * 2, boxH, 32);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(143,192,255,.36)';
+    ctx.lineWidth = 2;
+    roundRect(ctx, pad, boxY, W - pad * 2, boxH, 32);
+    ctx.stroke();
+
+    f('700', 27);
+    ctx.fillStyle = 'rgba(255,255,255,.72)';
+    ctx.fillText('한 달 출퇴근 유류비', pad + 40, boxY + 62);
+
+    var amount = won(r.monthCost);
+    var amountSize = amount.length >= 10 ? 78 : (amount.length >= 8 ? 90 : 104);
+    f('800', amountSize);
+    ctx.fillStyle = '#8ff0cf';
+    ctx.fillText(amount, pad + 40, boxY + 186);
+    var amountW = ctx.measureText(amount).width;
+    f('700', 46);
+    ctx.fillText('원', pad + 40 + amountW + 14, boxY + 186);
+
+    f('600', 25);
+    ctx.fillStyle = 'rgba(255,255,255,.64)';
+    ctx.fillText('하루 ' + won(r.dailyCost) + '원 · 1km당 ' + won(r.perKm) + '원', pad + 40, boxY + 240);
+
+    var badge = r.monthCost >= 150000 ? '무거운 편' : (r.monthCost >= 60000 ? '보통' : '가벼운 편');
+    f('700', 24);
+    var bw = ctx.measureText(badge).width + 52;
+    var bx = W - pad - 40 - bw, by = boxY + 34;
+    ctx.fillStyle = 'rgba(143,240,207,.16)';
+    roundRect(ctx, bx, by, bw, 48, 24);
+    ctx.fill();
+    ctx.fillStyle = '#8ff0cf';
+    ctx.fillText(badge, bx + 26, by + 33);
+
+    var rows = [
+      ['월 총 주행거리', km(r.monthKm)],
+      ['월 사용 연료', liter(r.liters)],
+      ['하루 출퇴근 유류비', won(r.dailyCost) + '원'],
+      ['연간 유류비', won(r.yearCost) + '원']
+    ];
+    var y = boxY + boxH + 62;
+    f('700', 23);
+    ctx.fillStyle = 'rgba(255,255,255,.52)';
+    ctx.fillText('내 출퇴근 기준', pad, y);
+    rows.forEach(function (row, i) {
+      var ry = y + 34 + i * 104;
+      ctx.fillStyle = 'rgba(255,255,255,.06)';
+      roundRect(ctx, pad, ry, W - pad * 2, 84, 18);
+      ctx.fill();
+      f('600', 26);
+      ctx.fillStyle = 'rgba(255,255,255,.90)';
+      ctx.fillText(row[0], pad + 28, ry + 52);
+      f('800', 27);
+      ctx.fillStyle = 'rgba(255,255,255,.94)';
+      ctx.fillText(row[1], W - pad - 28 - ctx.measureText(row[1]).width, ry + 52);
+    });
+
+    var p10 = r.plans[0];
+    f('700', 24);
+    ctx.fillStyle = 'rgba(255,255,255,.62)';
+    ctx.fillText(p10
+      ? '연비를 10% 올리면 한 달 ' + won(p10.monthSave) + '원, 1년 ' + won(p10.yearSave) + '원 절약'
+      : '연비를 넣으면 절약액까지 계산합니다', pad + 4, H - 252);
+
+    ctx.fillStyle = 'rgba(255,255,255,.14)';
+    ctx.fillRect(pad, H - 200, W - pad * 2, 2);
+    f('700', 24);
+    ctx.fillStyle = 'rgba(255,255,255,.74)';
+    ctx.fillText('ufssdf987-creator.github.io/fuel-cost', pad, H - 148);
+    f('600', 20);
+    ctx.fillStyle = 'rgba(255,255,255,.45)';
+    ctx.fillText('2026.12.4 기준 · 유가 ' + won(r.price) + '원/L · 연비 ' + r.mileage + 'km/L', pad, H - 106);
+    ctx.fillText('주차비·통행료 제외 · 이안이아빠 생활 계산기', pad, H - 68);
+
+    return cv;
+  }
+
+  function cardFileName() {
+    var d = new Date();
+    var mm = String(d.getMonth() + 1).padStart(2, '0');
+    var dd = String(d.getDate()).padStart(2, '0');
+    return '출퇴근-유류비-' + mm + dd + '.png';
+  }
+
+  function saveCard() {
+    var cv;
+    try { cv = drawCard(); } catch (e) { toast('카드를 만들지 못했어요. 화면을 캡처해 주세요.'); return; }
+    if (window.gtag) window.gtag('event', 'card_download', { app: 'fuel-cost' });
+    cv.toBlob(function (blob) {
+      if (!blob) { toast('저장이 안 되면 화면을 길게 눌러 캡처해 주세요.'); return; }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = cardFileName();
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      toast('결과 카드를 저장했어요. 단톡방에 올려 보세요!');
+    }, 'image/png');
+  }
+
   function bindCopyCode() {
     if (!el.copyCodeBtn) return;
     var code = (CFG.chaduck && CFG.chaduck.code) || (el.chaduckCode ? el.chaduckCode.textContent.trim() : '');
@@ -324,11 +474,20 @@
 
     el.fcShare.addEventListener('click', function () {
       var text = resultText();
+      if (window.gtag) window.gtag('event', 'share_action', { app: 'fuel-cost' });
       if (navigator.share) {
         navigator.share({ title: document.title, text: text, url: CFG.siteUrl || location.href }).catch(function () {});
         return;
       }
       copyText(text).then(function (ok) {
+        toast(ok ? '결과를 복사했어요. 카톡에 붙여넣기 하세요.' : '복사가 안 되면 결과를 길게 눌러 복사하세요.');
+      });
+    });
+
+    if (el.fcSaveCard) el.fcSaveCard.addEventListener('click', saveCard);
+
+    if (el.fcCopy) el.fcCopy.addEventListener('click', function () {
+      copyText(resultText()).then(function (ok) {
         toast(ok ? '결과를 복사했어요. 카톡에 붙여넣기 하세요.' : '복사가 안 되면 결과를 길게 눌러 복사하세요.');
       });
     });

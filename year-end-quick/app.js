@@ -431,9 +431,9 @@
   function toast(msg) {
     if (!el.toast) return;
     el.toast.textContent = msg;
-    el.toast.classList.add('is-on');
+    el.toast.classList.add('is-visible');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.toast.classList.remove('is-on'); }, 2400);
+    toastTimer = setTimeout(function () { el.toast.classList.remove('is-visible'); }, 2400);
   }
 
   /* ── 복사 ─────────────────────────────────────────────── */
@@ -582,6 +582,171 @@
     });
   }
 
+  /* ── 결과 카드(Canvas → PNG) ─────────────────────────── */
+  function roundRect(ctx, x, y, w, h, r) {
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function drawCard() {
+    var r = result || compute();
+    var refundMode = r.hasWithheld;
+    var headline = refundMode ? (r.refund >= 0 ? '2027년 2월 예상 환급액' : '2027년 2월 추가 납부액')
+      : '2026년 결정세액 (예상)';
+    var headlineValue = refundMode ? Math.abs(r.refund) : r.totalTax;
+
+    var W = 1080, H = 1350;
+    var cv = document.createElement('canvas');
+    cv.width = W;
+    cv.height = H;
+    var ctx = cv.getContext('2d');
+    var FONT = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+    function f(weight, size) { ctx.font = weight + ' ' + size + 'px ' + FONT; }
+
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#0b1f3a');
+    g.addColorStop(0.55, '#123a70');
+    g.addColorStop(1, '#081426');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    ctx.save();
+    ctx.globalAlpha = 0.13;
+    ctx.fillStyle = '#7fb2ff';
+    ctx.beginPath(); ctx.arc(950, 100, 200, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(40, 1290, 170, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    var pad = 76;
+    ctx.textBaseline = 'alphabetic';
+
+    f('700', 30);
+    ctx.fillStyle = '#8fc0ff';
+    ctx.fillText('2026 연말정산 10초 진단', pad, 100);
+    f('600', 25);
+    ctx.fillStyle = 'rgba(255,255,255,.78)';
+    ctx.fillText('총급여 ' + wonShort(r.input.gross) + ' · 부양가족 ' + r.input.dependents + '명 · 자녀 ' + r.input.children + '명', pad, 146);
+
+    var boxY = 196, boxH = 300;
+    ctx.fillStyle = 'rgba(255,255,255,.07)';
+    roundRect(ctx, pad, boxY, W - pad * 2, boxH, 32);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(143,192,255,.36)';
+    ctx.lineWidth = 2;
+    roundRect(ctx, pad, boxY, W - pad * 2, boxH, 32);
+    ctx.stroke();
+
+    f('700', 27);
+    ctx.fillStyle = 'rgba(255,255,255,.72)';
+    ctx.fillText(headline, pad + 40, boxY + 62);
+
+    var amount = won(headlineValue);
+    var amountSize = amount.length >= 10 ? 78 : (amount.length >= 8 ? 90 : 104);
+    f('800', amountSize);
+    ctx.fillStyle = !refundMode ? '#ffffff' : (r.refund >= 0 ? '#8ff0cf' : '#ffb3b3');
+    ctx.fillText(amount, pad + 40, boxY + 186);
+    var amountW = ctx.measureText(amount).width;
+    f('700', 46);
+    ctx.fillText('원', pad + 40 + amountW + 14, boxY + 186);
+
+    f('600', 25);
+    ctx.fillStyle = 'rgba(255,255,255,.64)';
+    ctx.fillText(refundMode
+      ? '결정세액 ' + won(r.totalTax) + '원 · 기납부 ' + won(r.withheld) + '원'
+      : '기납부세액을 넣으면 환급·추납액까지 계산합니다', pad + 40, boxY + 240);
+
+    var badge = C.verdict(r.refund).label;
+    f('700', 24);
+    var bw = ctx.measureText(badge).width + 52;
+    var bx = W - pad - 40 - bw, by = boxY + 34;
+    ctx.fillStyle = 'rgba(143,240,207,.16)';
+    roundRect(ctx, bx, by, bw, 48, 24);
+    ctx.fill();
+    ctx.fillStyle = '#8ff0cf';
+    ctx.fillText(badge, bx + 26, by + 33);
+
+    var rows = [
+      ['산출세액', won(r.calculatedTax) + '원'],
+      ['세액공제 합계', '-' + won(r.credits.total) + '원'],
+      ['신용카드 소득공제', '-' + won(r.card.deduction) + '원'],
+      ['실효세율', pct(r.effectiveRate)]
+    ];
+    var y = boxY + boxH + 62;
+    f('700', 23);
+    ctx.fillStyle = 'rgba(255,255,255,.52)';
+    ctx.fillText('내 조건의 계산 결과', pad, y);
+    rows.forEach(function (row, i) {
+      var ry = y + 34 + i * 104;
+      ctx.fillStyle = 'rgba(255,255,255,.06)';
+      roundRect(ctx, pad, ry, W - pad * 2, 84, 18);
+      ctx.fill();
+      f('600', 26);
+      ctx.fillStyle = 'rgba(255,255,255,.90)';
+      ctx.fillText(row[0], pad + 28, ry + 52);
+      f('800', 27);
+      ctx.fillStyle = 'rgba(255,255,255,.94)';
+      ctx.fillText(row[1], W - pad - 28 - ctx.measureText(row[1]).width, ry + 52);
+    });
+
+    f('700', 24);
+    ctx.fillStyle = 'rgba(255,255,255,.62)';
+    ctx.fillText('연금저축·고향사랑기부로 더 줄일 수 있는 금액은 앱에서 확인하세요', pad + 4, H - 252);
+
+    ctx.fillStyle = 'rgba(255,255,255,.14)';
+    ctx.fillRect(pad, H - 200, W - pad * 2, 2);
+    f('700', 24);
+    ctx.fillStyle = 'rgba(255,255,255,.74)';
+    ctx.fillText('ufssdf987-creator.github.io/year-end-quick', pad, H - 148);
+    f('600', 20);
+    ctx.fillStyle = 'rgba(255,255,255,.45)';
+    ctx.fillText('2026년 귀속 소득세법 기준 · 국세청·기획재정부', pad, H - 106);
+    ctx.fillText('참고용 추정치입니다 · 이안이아빠 생활 계산기', pad, H - 68);
+
+    return cv;
+  }
+
+  function cardFileName() {
+    var d = new Date();
+    var mm = String(d.getMonth() + 1).padStart(2, '0');
+    var dd = String(d.getDate()).padStart(2, '0');
+    return '연말정산-진단-' + mm + dd + '.png';
+  }
+
+  function saveCard() {
+    if (!(state.gross > 0)) { toast('총급여를 먼저 넣어 주세요.'); return; }
+    var cv;
+    try { cv = drawCard(); } catch (e) { toast('카드를 만들지 못했어요. 화면을 캡처해 주세요.'); return; }
+    if (window.gtag) window.gtag('event', 'card_download', { app: 'year-end-quick' });
+    cv.toBlob(function (blob) {
+      if (!blob) { toast('저장이 안 되면 화면을 길게 눌러 캡처해 주세요.'); return; }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = cardFileName();
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      toast('결과 카드를 저장했어요. 단톡방에 올려 보세요!');
+    }, 'image/png');
+  }
+
+  function shareAction() {
+    if (window.gtag) window.gtag('event', 'share_action', { app: 'year-end-quick' });
+    var text = shareText();
+    if (!text) { toast('총급여를 먼저 넣어 주세요.'); return; }
+    if (navigator.share) {
+      navigator.share({ title: '2026 연말정산 10초 진단', text: text }).catch(function () { /* 취소 */ });
+      return;
+    }
+    copyText(text);
+  }
+
   function initShare() {
     var b1 = $('#shareResult');
     if (b1) b1.addEventListener('click', function () {
@@ -590,6 +755,10 @@
     });
     var b2 = $('#shareSim');
     if (b2) b2.addEventListener('click', function () { copyText(shareText()); });
+    var save = $('#saveCard');
+    if (save) save.addEventListener('click', saveCard);
+    var share = $('#shareAction');
+    if (share) share.addEventListener('click', shareAction);
   }
 
   function initChips() {
@@ -694,7 +863,7 @@
   }
 
   function initServiceWorker() {
-    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('sw.js?v=' + (CFG.version || '1.0.0')).catch(function () { /* 무시 */ });
       });

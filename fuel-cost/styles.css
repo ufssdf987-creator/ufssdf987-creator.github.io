@@ -1528,3 +1528,12 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 
 /* 인사이트 안의 링크 */
 .insight a { color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ── 결과 카드 저장 · 친구 공유 버튼 ─────────────────────── */
+.result-actions { flex-wrap: wrap; }
+.result-actions .btn { flex: 1 1 calc(50% - 4px); padding: 10px 12px; font-size: 13px; }
+.result-actions .btn-ghost { margin-top: 0; }
+.result-actions .btn-wide { flex: 1 1 100%; }
+@media (max-width: 359px) {
+  .result-actions .btn { flex: 1 1 100%; }
+}
