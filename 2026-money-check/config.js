@@ -10,7 +10,7 @@
 window.APP_DATA = {
   year: 2026,
   baseDate: '2026-12-04',
-  version: '1.0.0',
+  version: '1.0.1',
 
   /* ── 2026년 확정 수치 ─────────────────────────────────────── */
   rates: {
@@ -153,7 +153,7 @@ window.APP_DATA = {
 };
 
 window.APP_CONFIG = {
-  version: '1.0.0',
+  version: '1.0.1',
   siteName: '2026 달라지는 내 돈 10초 체크',
   siteUrl: 'https://ufssdf987-creator.github.io/2026-money-check/',
 
