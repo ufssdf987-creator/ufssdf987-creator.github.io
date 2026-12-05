@@ -209,7 +209,7 @@
           <p class="hint" id="textHint">재생 위치에 자막이 들어가요. 자막을 탭하면 아래에서 꾸밀 수 있고, <b>미리보기에서 끌어서 위치를 옮길 수 있어요.</b></p>
 
           <div id="textForm" hidden>
-            <div class="group" style="border-top:1px solid #1e2534; margin-top:11px;">
+            <div class="group tx-first">
               <div class="group-head">내용</div>
               <textarea id="txContent" rows="2" placeholder="자막을 입력하세요 (예: 우리 이안이 첫 바다 🌊)"></textarea>
               <div class="chip-row" id="styleChips" style="margin-top:9px">
@@ -220,6 +220,17 @@
                 <button class="chip" data-style="pastel">파스텔 라운드</button>
                 <button class="chip" data-style="title">큰 제목</button>
               </div>
+            </div>
+            <div class="group">
+              <div class="group-head">위치</div>
+              <div class="chip-row" id="txPos">
+                <button class="chip" data-pos="top">상단</button>
+                <button class="chip act" data-pos="mid">중앙</button>
+                <button class="chip" data-pos="bottom">하단</button>
+              </div>
+              <label class="srow mini"><span class="srow-lbl">가로</span><input type="range" id="txX" min="0" max="100" step="1"><em id="txXV">50%</em></label>
+              <label class="srow mini"><span class="srow-lbl">세로</span><input type="range" id="txY" min="0" max="100" step="1"><em id="txYV">84%</em></label>
+              <p class="hint mini-hint" id="txDragHint">미리보기의 자막을 <b>손가락으로 끌어서</b> 원하는 곳에 놓으세요.</p>
             </div>
             <div class="group">
               <div class="group-head">나오는 시간 <span class="val" id="txTimeVal">0.0초 ~ 0.0초</span></div>
@@ -242,17 +253,6 @@
                 <button class="sw" data-color="#111111" style="background:#111111" aria-label="검정색"></button>
               </div>
               <label class="sw-custom">직접 고르기 <input type="color" id="txColorPick" value="#ffffff"></label>
-            </div>
-            <div class="group">
-              <div class="group-head">위치</div>
-              <div class="chip-row" id="txPos">
-                <button class="chip" data-pos="top">상단</button>
-                <button class="chip act" data-pos="mid">중앙</button>
-                <button class="chip" data-pos="bottom">하단</button>
-              </div>
-              <label class="srow mini"><span class="srow-lbl">가로</span><input type="range" id="txX" min="0" max="100" step="1"><em id="txXV">50%</em></label>
-              <label class="srow mini"><span class="srow-lbl">세로</span><input type="range" id="txY" min="0" max="100" step="1"><em id="txYV">84%</em></label>
-              <p class="hint mini-hint" id="txDragHint">미리보기의 자막을 <b>손가락으로 끌어서</b> 원하는 곳에 놓으세요.</p>
             </div>
             <div class="group">
               <div class="group-head">글자 꾸미기</div>
