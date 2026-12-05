@@ -1,6 +1,6 @@
 /* ────────────────────────────────────────────────────────────────
    영상 편집 스튜디오 — 다크 UI (모바일 390px · 데스크톱 반응형)
-   외부 CDN·폰트 없이 시스템 폰트만 사용합니다.
+   자막 글씨체만 Google Fonts(한국어 24종)에서 받아오고, 나머지는 외부 CDN 없이 동작합니다.
    ──────────────────────────────────────────────────────────────── */
 :root{
   --bg:#0a0c11; --bg2:#0e1118; --card:#141826; --card2:#1c2131; --line:#2a3346;
@@ -334,6 +334,39 @@ textarea{resize:none; line-height:1.45;}
 .sw-custom input[type=color]{width:44px; height:38px; border:1px solid var(--line); border-radius:10px; background:#10141d; padding:2px;}
 .chip-row{display:flex; gap:7px; flex-wrap:wrap;}
 
+/* ── 자막 글씨체·디자인 고르기 ────────────────────────────────
+   390px 모바일에서 한 줄이 아니라 두 줄짜리 가로 스크롤이라
+   스크롤 길이를 절반으로 줄입니다. */
+.pick-head{margin-top:10px;}
+.pick-scroll{
+  position:relative;
+  display:grid; grid-auto-flow:column; grid-template-rows:repeat(2, 50px);
+  grid-auto-columns:max-content; gap:6px; margin-top:6px;
+  overflow-x:auto; overflow-y:hidden; padding:1px 1px 4px;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain;
+}
+.pick-scroll::-webkit-scrollbar{display:none;}
+.fchip{
+  width:76px; height:50px; padding:0 3px; border-radius:11px; background:#10141d;
+  border:1px solid #222a3a; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:1px; overflow:hidden; color:#dbe2f3; scroll-snap-align:start;
+}
+.fchip b{font-weight:400; font-size:18px; line-height:1.02; white-space:nowrap; letter-spacing:-.02em;}
+.fchip span{font-size:8.5px; font-weight:800; color:#8b95b0; white-space:nowrap; max-width:70px; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.03em;}
+.fchip.act{border-color:var(--accent); background:rgba(123,108,255,.17); box-shadow:inset 0 0 0 1px rgba(123,108,255,.45);}
+.fchip.act span{color:#cfc7ff;}
+.fchip:active{background:#242c40;}
+.schip{
+  width:88px; height:50px; padding:2px 2px 0; border-radius:11px; background:#10141d;
+  border:1px solid #222a3a; display:flex; flex-direction:column; align-items:center; gap:2px;
+  overflow:hidden; color:#cbd3e8; scroll-snap-align:start;
+}
+.schip canvas{width:84px; height:28px; border-radius:7px; display:block;}
+.schip span{font-size:8.5px; font-weight:800; color:#8b95b0; white-space:nowrap; max-width:84px; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.03em;}
+.schip.act{border-color:var(--accent); background:rgba(123,108,255,.17); box-shadow:inset 0 0 0 1px rgba(123,108,255,.45);}
+.schip.act span{color:#cfc7ff;}
+.schip:active{background:#242c40;}
+
 /* 내장 효과음 12종 — 4열 버튼 그리드 */
 .sfx-grid{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px;}
 .sfx-chip{
@@ -502,9 +535,14 @@ textarea{resize:none; line-height:1.45;}
   textarea{padding:6px 10px;font-size:13.5px;border-radius:10px;}
   .btn-row{margin-top:6px;}
   .tx-first{margin-top:4px;}
-  #styleChips{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-top:7px;}
-  #styleChips::-webkit-scrollbar{display:none;}
-  #styleChips .chip{flex:0 0 auto;}
+  .pick-head{margin-top:7px; font-size:11px;}
+  .pick-scroll{grid-template-rows:repeat(2, 46px); gap:5px; margin-top:4px;}
+  .fchip{width:68px; height:46px;}
+  .fchip b{font-size:16px;}
+  .fchip span{font-size:8px; max-width:62px;}
+  .schip{width:80px; height:46px;}
+  .schip canvas{width:76px; height:25px;}
+  .schip span{font-size:8px; max-width:76px;}
   /* 목록은 한 줄 가로 스크롤로 → '내용' 입력칸이 스크롤 없이 바로 보이게 */
   #textList,#stickerList,#boxList,#sfxList{flex-direction:row; overflow-x:auto; gap:5px; padding-bottom:0; scrollbar-width:none;}
   #textList::-webkit-scrollbar,#stickerList::-webkit-scrollbar,#boxList::-webkit-scrollbar,#sfxList::-webkit-scrollbar{display:none;}

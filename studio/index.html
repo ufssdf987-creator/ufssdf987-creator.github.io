@@ -9,6 +9,10 @@
 <title>영상 편집 스튜디오 · 우리 둘만의 편집실</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%237b6cff'/><path d='M24 19l19 13-19 13z' fill='white'/></svg>">
 <link rel="stylesheet" href="style.css">
+<!-- 자막 글씨체 24종 (Google Fonts). 화면을 막지 않도록 비동기로 받고, 고른 글씨체는 app.js 가 document.fonts.load 로 확실히 불러온 뒤 그립니다. -->
+<link id="gfLink" rel="stylesheet" media="print" onload="this.media='all'"
+  href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Black+Han+Sans&family=Cute+Font&family=Do+Hyeon&family=Dongle:wght@400;700&family=Gaegu:wght@400;700&family=Gamja+Flower&family=Gasoek+One&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Gugi&family=Hahmlet:wght@400;800&family=Hi+Melody&family=Jua&family=Kirang+Haerang&family=Nanum+Brush+Script&family=Nanum+Gothic:wght@400;800&family=Nanum+Myeongjo:wght@400;800&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;900&family=Noto+Serif+KR:wght@400;900&family=Poor+Story&family=Sunflower:wght@500;700&family=Yeon+Sung&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body>
 <div class="app" id="app">
@@ -238,14 +242,13 @@
             <div class="group tx-first">
               <div class="group-head">내용</div>
               <textarea id="txContent" rows="2" placeholder="자막을 입력하세요 (예: 우리 이안이 첫 바다 🌊)"></textarea>
-              <div class="chip-row" id="styleChips" style="margin-top:9px">
-                <button class="chip" data-style="basic">기본 흰색</button>
-                <button class="chip" data-style="youtube">유튜브 노랑</button>
-                <button class="chip" data-style="outline">흰색 외곽선</button>
-                <button class="chip" data-style="box">검정 박스</button>
-                <button class="chip" data-style="pastel">파스텔 라운드</button>
-                <button class="chip" data-style="title">큰 제목</button>
-              </div>
+
+              <div class="group-head pick-head">글씨체 <span class="val" id="fontVal">노토 산스</span></div>
+              <div class="pick-scroll" id="fontChips" role="group" aria-label="자막 글씨체 고르기"></div>
+
+              <div class="group-head pick-head">디자인 <span class="val" id="styleVal">기본 흰색</span></div>
+              <div class="pick-scroll pick-styles" id="styleChips" role="group" aria-label="자막 디자인 고르기"></div>
+              <p class="hint mini-hint">옆으로 넘기면 더 많아요 · 고른 글씨체와 디자인은 <b>저장한 영상에도 똑같이</b> 들어가요.</p>
             </div>
             <div class="group">
               <div class="group-head">위치</div>

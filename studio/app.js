@@ -1,6 +1,7 @@
 /* ────────────────────────────────────────────────────────────────
    영상 편집 스튜디오 — 브라우저 안에서만 동작하는 편집기
-   · 외부 라이브러리·CDN 없음 (Canvas · Web Audio · MediaRecorder)
+   · 외부 라이브러리 없음 (Canvas · Web Audio · MediaRecorder)
+   · 예외: 자막 글씨체 24종만 Google Fonts 에서 받아옵니다 (그 외 파일은 기기 안에서만 처리)
    · 파일은 기기 안에서만 처리되고 서버로 전송되지 않습니다.
    ──────────────────────────────────────────────────────────────── */
 (function () {
@@ -590,7 +591,82 @@
   }
 
   /* ── 자막 ────────────────────────────────────────────────── */
-  const TEXT_FONT = (fs, bold) => (bold ? '800 ' : '600 ') + fs.toFixed(1) + 'px "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif';
+  /* 자막 글씨체 24종 — Google Fonts 한국어 폰트.
+     w = 굵게일 때 굵기, wn = 보통일 때 굵기 (한 가지 굵기뿐인 폰트는 둘 다 400). */
+  const TEXT_FONTS = {
+    gothic:    { name: '노토 산스',  fam: 'Noto Sans KR',       w: 900, wn: 400 },
+    nanum:     { name: '나눔 고딕',  fam: 'Nanum Gothic',       w: 800, wn: 400 },
+    black:     { name: '블랙한산스', fam: 'Black Han Sans',     w: 400, wn: 400 },
+    gasoek:    { name: '가속',       fam: 'Gasoek One',         w: 400, wn: 400 },
+    dohyeon:   { name: '도현',       fam: 'Do Hyeon',           w: 400, wn: 400 },
+    jua:       { name: '주아',       fam: 'Jua',                w: 400, wn: 400 },
+    bagel:     { name: '베이글',     fam: 'Bagel Fat One',      w: 400, wn: 400 },
+    dongle:    { name: '동글',       fam: 'Dongle',             w: 700, wn: 400 },
+    gowun:     { name: '고운돋움',   fam: 'Gowun Dodum',        w: 400, wn: 400 },
+    gamja:     { name: '감자꽃',     fam: 'Gamja Flower',       w: 400, wn: 400 },
+    pen:       { name: '나눔펜',     fam: 'Nanum Pen Script',   w: 400, wn: 400 },
+    brush:     { name: '나눔붓',     fam: 'Nanum Brush Script', w: 400, wn: 400 },
+    yeon:      { name: '연성',       fam: 'Yeon Sung',          w: 400, wn: 400 },
+    gaegu:     { name: '개구',       fam: 'Gaegu',              w: 700, wn: 400 },
+    poor:      { name: '푸어스토리', fam: 'Poor Story',         w: 400, wn: 400 },
+    melody:    { name: '하이멜로디', fam: 'Hi Melody',          w: 400, wn: 400 },
+    cute:      { name: '큐트',       fam: 'Cute Font',          w: 400, wn: 400 },
+    gugi:      { name: '구기',       fam: 'Gugi',               w: 400, wn: 400 },
+    kirang:    { name: '기랑해랑',   fam: 'Kirang Haerang',     w: 400, wn: 400 },
+    serif:     { name: '노토 명조',  fam: 'Noto Serif KR',      w: 900, wn: 400 },
+    myeong:    { name: '나눔 명조',  fam: 'Nanum Myeongjo',     w: 800, wn: 400 },
+    batang:    { name: '고운 바탕',  fam: 'Gowun Batang',       w: 700, wn: 400 },
+    hahmlet:   { name: '함렛',       fam: 'Hahmlet',            w: 800, wn: 400 },
+    sunflower: { name: '해바라기',   fam: 'Sunflower',          w: 700, wn: 500 }
+  };
+  const FONT_KEYS = ['gothic', 'nanum', 'black', 'gasoek', 'dohyeon', 'jua', 'bagel', 'dongle',
+    'gowun', 'gamja', 'pen', 'brush', 'yeon', 'gaegu', 'poor', 'melody', 'cute', 'gugi',
+    'kirang', 'serif', 'myeong', 'batang', 'hahmlet', 'sunflower'];
+  const FONT_SAMPLE = '가나다라 이안이 오늘 123';
+  const fontPromises = {};
+
+  /* Google Fonts CSS 가 도착했는지 기다리는 약속 (화면을 막지 않도록 비동기로 받습니다) */
+  const gfCssReady = new Promise(function (resolve) {
+    const el = document.getElementById('gfLink');
+    if (!el || el.sheet) return resolve();
+    let done = false;
+    const fin = function () { if (!done) { done = true; resolve(); } };
+    el.addEventListener('load', fin);
+    el.addEventListener('error', fin);
+    setTimeout(fin, 9000);
+  });
+
+  function fontOf(tx) { return (tx && TEXT_FONTS[tx.font]) || TEXT_FONTS.gothic; }
+
+  function fontCss(fs, tx) {
+    const f = fontOf(tx);
+    const weight = (tx && tx.bold === false) ? f.wn : f.w;
+    return weight + ' ' + fs.toFixed(1) + 'px "' + f.fam + '","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+  }
+
+  /* 고른 글씨체를 실제로 내려받아 캔버스에 쓸 수 있게 만듭니다 (한글 글리프 샘플을 넘겨 한글 서브셋까지). */
+  function ensureFont(key) {
+    const f = TEXT_FONTS[key] || TEXT_FONTS.gothic;
+    if (fontPromises[f.fam]) return fontPromises[f.fam];
+    const p = gfCssReady.then(function () {
+      if (!document.fonts || !document.fonts.load) return null;
+      const specs = [f.w + ' 48px "' + f.fam + '"'];
+      if (f.wn !== f.w) specs.push(f.wn + ' 48px "' + f.fam + '"');
+      return Promise.all(specs.map(function (s) {
+        try { return document.fonts.load(s, FONT_SAMPLE); } catch (e) { return null; }
+      })).then(function () { return document.fonts.ready; });
+    }).catch(function () { return null; });
+    fontPromises[f.fam] = p;
+    return p;
+  }
+
+  /* 화면에 쓰인 글씨체가 아직 안 받아졌으면 한 번만 불러오고, 도착하면 다시 그립니다 */
+  function wantFont(key) {
+    const f = TEXT_FONTS[key] || TEXT_FONTS.gothic;
+    if (f.want) return;
+    f.want = true;
+    ensureFont(key).then(function () { draw(time); });
+  }
   const POS_Y = { top: 14, mid: 50, bottom: 84 };
   const measureCanvas = document.createElement('canvas');
   const mctx = measureCanvas.getContext('2d');
@@ -606,7 +682,7 @@
   function textLayout(tx, W, H) {
     const base = Math.min(W, H) / 720;
     const fs = Math.max(8, (tx.size || 44) * base);
-    mctx.font = TEXT_FONT(fs, tx.bold);
+    mctx.font = fontCss(fs, tx);
     const lines = wrapLines(mctx, tx.text || '', W * 0.86);
     const lh = fs * 1.3;
     const blockH = Math.max(lh, lines.length * lh);
@@ -614,10 +690,12 @@
     const cx = (p.x / 100) * W;
     const cy = (p.y / 100) * H;
     const top = cy - blockH / 2;
+    const widths = lines.map(function (l) { return mctx.measureText(l).width; });
     let maxw = 0;
-    if (tx.text) lines.forEach(function (l) { maxw = Math.max(maxw, mctx.measureText(l).width); });
-    const padX = Math.max(10, W * 0.034), padY = fs * 0.46;
-    return { base: base, fs: fs, lh: lh, blockH: blockH, cx: cx, cy: cy, top: top, lines: lines, maxw: maxw, padX: padX, padY: padY };
+    widths.forEach(function (w) { maxw = Math.max(maxw, w); });
+    const padMul = tx.box ? (tx.boxPad || 1) : 1;
+    const padX = Math.max(10, W * 0.034) * padMul, padY = fs * 0.46 * padMul;
+    return { base: base, fs: fs, lh: lh, blockH: blockH, cx: cx, cy: cy, top: top, lines: lines, widths: widths, maxw: maxw, padX: padX, padY: padY };
   }
 
   /* 자막이 화면 밖으로 잘려 나가지 않도록 중심 좌표를 제한합니다 */
@@ -635,10 +713,129 @@
     };
   }
 
+  /* 자막 한 덩어리 그리기 — 미리보기·저장 영상·디자인 칩 미리보기가 모두 이 함수 하나를 씁니다 */
+  function paintText(g, tx, L, W, H, alpha) {
+    const fs = L.fs, lh = L.lh, top = L.top, cx = L.cx;
+    const lines = L.lines, widths = L.widths || [];
+    g.save();
+    if (alpha != null) g.globalAlpha = alpha;
+    g.font = fontCss(fs, tx);
+
+    /* 1) 배경 박스 (+ 말풍선 꼬리) */
+    if (tx.box && tx.boxOpacity > 0) {
+      const bx = cx - L.maxw / 2 - L.padX;
+      const by = top - L.padY;
+      const bw = L.maxw + L.padX * 2;
+      const bh = L.blockH + L.padY * 2;
+      const rad = Math.max(4, Math.min(W * 0.035, L.blockH * 0.42) * (tx.boxRound || 1));
+      g.fillStyle = hexToRgba(tx.boxColor || '#000000', (tx.boxOpacity / 100).toFixed(2));
+      roundRect(g, bx, by, bw, bh, rad);
+      g.fill();
+      if (tx.tail) {
+        const tw = Math.min(bw * 0.42, fs * 1.1), th = fs * 0.62;
+        g.beginPath();
+        g.moveTo(cx - tw / 2, by + bh - rad * 0.5);
+        g.lineTo(cx + tw * 0.04, by + bh + th);
+        g.lineTo(cx + tw / 2, by + bh - rad * 0.5);
+        g.closePath();
+        g.fill();
+      }
+      if (tx.border) {
+        g.lineWidth = Math.max(1, (tx.border.w || 2) * L.base);
+        g.strokeStyle = tx.border.color || 'rgba(255,255,255,.28)';
+        roundRect(g, bx, by, bw, bh, rad);
+        g.stroke();
+      }
+    }
+
+    /* 2) 형광펜 밑줄 */
+    if (tx.highlight) {
+      const hl = tx.highlight;
+      g.fillStyle = hexToRgba(hl.color || '#ffe94a', hl.alpha == null ? 0.92 : hl.alpha);
+      for (let i = 0; i < lines.length; i++) {
+        const w = widths[i] || 0;
+        if (!lines[i] || !w) continue;
+        const ly = top + lh * (i + 0.5);
+        roundRect(g, cx - w / 2 - fs * 0.13, ly + fs * 0.06, w + fs * 0.26, fs * 0.46, Math.max(2, fs * 0.08));
+        g.fill();
+      }
+    }
+
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.lineJoin = 'round';
+    g.miterLimit = 2;
+
+    /* 3) 입체 그림자 (뒤에 한 겹 더) */
+    if (tx.depth) {
+      g.fillStyle = tx.depth.color || '#ff4d8d';
+      const dx = (tx.depth.dx == null ? 0.055 : tx.depth.dx) * fs;
+      const dy = (tx.depth.dy == null ? 0.07 : tx.depth.dy) * fs;
+      lines.forEach(function (l, i) { if (l) g.fillText(l, cx + dx, top + lh * (i + 0.5) + dy); });
+    }
+
+    /* 4) 네온 글로우 — 색 두 겹을 뒤에 깔아 빛이 번지게 */
+    const glows = [];
+    if (tx.glow2) glows.push(tx.glow2);
+    if (tx.glow) glows.push(tx.glow);
+    glows.forEach(function (gl) {
+      g.save();
+      g.shadowColor = gl.color || 'rgba(34,211,238,.95)';
+      g.shadowBlur = Math.max(2, (gl.blur || 26) * L.base);
+      g.fillStyle = gl.color || '#22d3ee';
+      g.strokeStyle = gl.color || '#22d3ee';
+      g.lineWidth = Math.max(1, (tx.strokeW || 6) * L.base);
+      lines.forEach(function (l, i) {
+        if (!l) return;
+        const ly = top + lh * (i + 0.5);
+        g.strokeText(l, cx, ly);
+        g.fillText(l, cx, ly);
+      });
+      g.restore();
+    });
+
+    /* 5) 글자 그림자 */
+    if (tx.shadow && !tx.box) {
+      g.shadowColor = 'rgba(0,0,0,.62)';
+      g.shadowBlur = fs * 0.32;
+      g.shadowOffsetY = fs * 0.06;
+    }
+
+    /* 6) 외곽선 — 겹 테두리 → 본 테두리(단색 또는 무지개) */
+    const strokeW = Math.max(1, (tx.strokeW || 6) * L.base);
+    if (tx.stroke2) {
+      g.lineWidth = strokeW + Math.max(2, 6 * L.base);
+      g.strokeStyle = tx.stroke2.color || '#ffffff';
+      lines.forEach(function (l, i) { if (l) g.strokeText(l, cx, top + lh * (i + 0.5)); });
+    }
+    if (tx.stroke) {
+      g.lineWidth = strokeW;
+      g.strokeStyle = tx.strokeGrad ? textGradient(g, tx.strokeGrad, L, true) : (tx.strokeColor || '#000000');
+      lines.forEach(function (l, i) { if (l) g.strokeText(l, cx, top + lh * (i + 0.5)); });
+    }
+
+    /* 7) 글자 채우기 (단색 / 세로 그라데이션) */
+    g.fillStyle = (tx.grad && tx.grad.length > 1) ? textGradient(g, tx.grad, L, false) : (tx.color || '#ffffff');
+    lines.forEach(function (l, i) { if (l) g.fillText(l, cx, top + lh * (i + 0.5)); });
+
+    g.restore();
+  }
+
+  /* 무지개·금빛처럼 여러 색이 섞인 테두리/글자색 */
+  function textGradient(g, colors, L, horizontal) {
+    const w = Math.max(4, L.maxw);
+    const gr = horizontal
+      ? g.createLinearGradient(L.cx - w / 2, 0, L.cx + w / 2, 0)
+      : g.createLinearGradient(0, L.top, 0, L.top + L.blockH);
+    colors.forEach(function (c, i) { gr.addColorStop(colors.length === 1 ? 0 : i / (colors.length - 1), c); });
+    return gr;
+  }
+
   function drawTextItem(g, tx, t, W, H) {
-    if (!tx.text || t < tx.start - 0.001 || t > tx.end + 0.001) return;
+    if (!tx.text) return;
+    wantFont(tx.font);
+    if (t < tx.start - 0.001 || t > tx.end + 0.001) return;
     const L = textLayout(tx, W, H);
-    const fs = L.fs, lh = L.lh, blockH = L.blockH, top = L.top, cx = L.cx, cy = L.cy;
 
     // 등장 효과 (멈춰서 편집할 때는 자막이 보이도록 효과를 건너뜁니다)
     let animA = 1, animS = 1;
@@ -653,37 +850,12 @@
     }
 
     g.save();
-    g.globalAlpha = animA;
-    g.font = TEXT_FONT(fs, tx.bold);
-    g.textAlign = 'center';
-    g.textBaseline = 'middle';
-
     if (animS !== 1) {
-      g.translate(cx, cy);
+      g.translate(L.cx, L.cy);
       g.scale(animS, animS);
-      g.translate(-cx, -cy);
+      g.translate(-L.cx, -L.cy);
     }
-
-    if (tx.box && tx.boxOpacity > 0) {
-      g.fillStyle = hexToRgba(tx.boxColor || '#000000', (tx.boxOpacity / 100).toFixed(2));
-      roundRect(g, cx - L.maxw / 2 - L.padX, top - L.padY, L.maxw + L.padX * 2, blockH + L.padY * 2,
-        Math.max(8, Math.min(W * 0.035, blockH * 0.42)));
-      g.fill();
-    }
-    if (tx.shadow && !tx.box) {
-      g.shadowColor = 'rgba(0,0,0,.62)';
-      g.shadowBlur = fs * 0.32;
-      g.shadowOffsetY = fs * 0.06;
-    }
-    if (tx.stroke) {
-      g.lineJoin = 'round';
-      g.miterLimit = 2;
-      g.lineWidth = Math.max(1, (tx.strokeW || 6) * L.base);
-      g.strokeStyle = tx.strokeColor || '#000000';
-      L.lines.forEach(function (l, i) { g.strokeText(l, cx, top + lh * (i + 0.5)); });
-    }
-    g.fillStyle = tx.color;
-    L.lines.forEach(function (l, i) { g.fillText(l, cx, top + lh * (i + 0.5)); });
+    paintText(g, tx, L, W, H, animA);
     g.restore();
   }
 
@@ -1326,7 +1498,21 @@
     $('#txColorPick').value = /^#[0-9a-f]{6}$/i.test(tx.color) ? tx.color : '#ffffff';
     $$('#txColors .sw').forEach(function (sw) { sw.classList.toggle('act', sw.dataset.color.toLowerCase() === String(tx.color).toLowerCase()); });
     syncTextPosUI(tx);
-    $$('#styleChips .chip').forEach(function (b) { b.classList.remove('act'); });
+    /* 글씨체·디자인 칩 상태 */
+    const fInfo = fontOf(tx);
+    const fName = $('#fontVal');
+    if (fName) fName.textContent = fInfo.name;
+    $$('#fontChips .fchip').forEach(function (b) {
+      b.classList.toggle('act', b.dataset.font === (TEXT_FONTS[tx.font] ? tx.font : 'gothic'));
+    });
+    const sInfo = tx.style && TEXT_STYLES[tx.style];
+    const sName = $('#styleVal');
+    if (sName) sName.textContent = sInfo ? sInfo.label : '직접 꾸밈';
+    $$('#styleChips .schip').forEach(function (b) { b.classList.toggle('act', b.dataset.style === tx.style); });
+    if (fill) {
+      flashChip($('#fontChips'), $('#fontChips .fchip.act'));
+      flashChip($('#styleChips'), $('#styleChips .schip.act'));
+    }
   }
 
   function selectText(id) {
@@ -1360,14 +1546,170 @@
     draw(time);
   }
 
+  /* 자막 디자인 19종 — 미리보기·저장 영상 모두 paintText 하나로 그립니다 */
   const TEXT_STYLES = {
-    basic: { size: 44, color: '#ffffff', box: false, boxOpacity: 60, boxColor: '#000000', pos: 'bottom', bold: true, stroke: false, strokeColor: '#000000', strokeW: 6, shadow: true, anim: 'fade' },
-    youtube: { size: 50, color: '#ffe600', box: false, boxOpacity: 0, boxColor: '#000000', pos: 'bottom', bold: true, stroke: true, strokeColor: '#000000', strokeW: 8, shadow: false, anim: 'pop' },
-    outline: { size: 46, color: '#ffffff', box: false, boxOpacity: 0, boxColor: '#000000', pos: 'bottom', bold: true, stroke: true, strokeColor: '#000000', strokeW: 9, shadow: false, anim: 'fade' },
-    box: { size: 42, color: '#ffffff', box: true, boxOpacity: 70, boxColor: '#000000', pos: 'bottom', bold: true, stroke: false, shadow: false, anim: 'none' },
-    pastel: { size: 40, color: '#3b2b5a', box: true, boxOpacity: 92, boxColor: '#ffd9e8', pos: 'bottom', bold: true, stroke: false, shadow: false, anim: 'pop' },
-    title: { size: 72, color: '#ffffff', box: false, boxOpacity: 0, boxColor: '#000000', pos: 'mid', bold: true, stroke: false, shadow: true, anim: 'pop' }
+    basic: {
+      label: '기본 흰색',
+      fields: { size: 44, color: '#ffffff', bold: true, box: false, boxOpacity: 0, boxColor: '#000000', stroke: false, strokeW: 6, strokeColor: '#000000', shadow: true, anim: 'fade', pos: 'bottom' }
+    },
+    youtube: {
+      label: '유튜브 노랑',
+      fields: { size: 50, color: '#ffe600', bold: true, box: false, boxOpacity: 0, boxColor: '#000000', stroke: true, strokeW: 8, strokeColor: '#000000', shadow: false, anim: 'pop', pos: 'bottom' }
+    },
+    variety: {
+      label: '예능 노랑',
+      fields: { size: 52, color: '#ffec00', bold: true, box: false, boxOpacity: 0, boxColor: '#000000', stroke: true, strokeW: 14, strokeColor: '#000000', shadow: false, anim: 'pop', pos: 'bottom' }
+    },
+    outline: {
+      label: '흰색 외곽선',
+      fields: { size: 46, color: '#ffffff', bold: true, box: false, boxOpacity: 0, boxColor: '#000000', stroke: true, strokeW: 9, strokeColor: '#000000', shadow: false, anim: 'fade', pos: 'bottom' }
+    },
+    box: {
+      label: '검정 박스',
+      fields: { size: 42, color: '#ffffff', bold: true, box: true, boxOpacity: 70, boxColor: '#000000', stroke: false, shadow: false, anim: 'none', pos: 'bottom' }
+    },
+    darkcard: {
+      label: '다크 카드',
+      fields: { size: 44, color: '#ffffff', bold: true, box: true, boxOpacity: 62, boxColor: '#0a1220', boxRound: 1, border: { color: 'rgba(255,255,255,.22)', w: 2 }, stroke: false, shadow: false, anim: 'fade', pos: 'bottom' }
+    },
+    glass: {
+      label: '유리 카드',
+      fields: { size: 44, color: '#ffffff', bold: true, box: true, boxOpacity: 24, boxColor: '#ffffff', boxRound: 1.3, border: { color: 'rgba(255,255,255,.62)', w: 2.5 }, stroke: false, shadow: true, anim: 'fade', pos: 'bottom' }
+    },
+    pastel: {
+      label: '파스텔',
+      fields: { size: 40, color: '#3b2b5a', bold: true, box: true, boxOpacity: 92, boxColor: '#ffd9e8', boxRound: 1, stroke: false, shadow: false, anim: 'pop', pos: 'bottom' }
+    },
+    mint: {
+      label: '민트 배지',
+      fields: { size: 40, color: '#04463a', bold: true, box: true, boxOpacity: 96, boxColor: '#8ef5d6', boxRound: 0.5, stroke: false, shadow: false, anim: 'pop', pos: 'bottom' }
+    },
+    coral: {
+      label: '코랄 배지',
+      fields: { size: 40, color: '#ffffff', bold: true, box: true, boxOpacity: 96, boxColor: '#ff6f61', boxRound: 0.5, stroke: false, shadow: false, anim: 'pop', pos: 'bottom' }
+    },
+    neon: {
+      label: '네온 글로우',
+      fields: { size: 50, color: '#f2ffff', bold: true, box: false, stroke: false, glow: { color: 'rgba(0,232,255,.95)', blur: 30 }, glow2: { color: 'rgba(255,60,175,.9)', blur: 16 }, shadow: false, anim: 'pop', pos: 'bottom' }
+    },
+    marker: {
+      label: '형광펜',
+      fields: { size: 46, color: '#141414', bold: true, box: false, stroke: false, highlight: { color: '#ffe94a', alpha: 0.95 }, shadow: false, anim: 'fade', pos: 'bottom' }
+    },
+    rededge: {
+      label: '빨강 테두리',
+      fields: { size: 54, color: '#ffffff', bold: true, box: false, stroke: true, strokeW: 16, strokeColor: '#ff2d55', stroke2: { color: '#ffffff', w: 2 }, shadow: false, anim: 'pop', pos: 'bottom' }
+    },
+    purpleedge: {
+      label: '보라 테두리',
+      fields: { size: 54, color: '#ffffff', bold: true, box: false, stroke: true, strokeW: 16, strokeColor: '#8b5cf6', shadow: false, anim: 'pop', pos: 'bottom' }
+    },
+    rainbow: {
+      label: '무지개 테두리',
+      fields: { size: 50, color: '#ffffff', bold: true, box: false, stroke: true, strokeW: 14, strokeGrad: ['#ff3b30', '#ff9500', '#ffcc00', '#34c759', '#00c7be', '#007aff', '#af52de'], shadow: false, anim: 'pop', pos: 'bottom' }
+    },
+    gold: {
+      label: '금빛',
+      fields: { size: 54, color: '#ffffff', bold: true, grad: ['#fff7cc', '#ffd24a', '#e08c00'], stroke: true, strokeW: 8, strokeColor: '#3d2200', shadow: false, anim: 'pop', pos: 'bottom' }
+    },
+    bubble: {
+      label: '말풍선',
+      fields: { size: 40, color: '#3b2b5a', bold: true, box: true, boxOpacity: 97, boxColor: '#ffffff', boxRound: 1.6, tail: true, stroke: false, shadow: false, anim: 'pop', pos: 'bottom' }
+    },
+    depth: {
+      label: '입체 그림자',
+      fields: { size: 54, color: '#ffffff', bold: true, box: false, depth: { color: '#ff4d8d', dx: 0.06, dy: 0.075 }, stroke: false, shadow: false, anim: 'pop', pos: 'bottom' }
+    },
+    title: {
+      label: '큰 제목',
+      fields: { size: 72, color: '#ffffff', bold: true, box: false, stroke: false, shadow: true, anim: 'pop', pos: 'mid' }
+    }
   };
+  const STYLE_KEYS = ['basic', 'youtube', 'variety', 'outline', 'box', 'darkcard', 'glass',
+    'pastel', 'mint', 'coral', 'neon', 'marker', 'rededge', 'purpleedge', 'rainbow', 'gold',
+    'bubble', 'depth', 'title'];
+
+  /* 디자인을 바꿀 때 지워야 하는 꾸밈 필드 (이전 디자인의 효과가 남지 않도록) */
+  const PRESET_CLEAR = ['glow', 'glow2', 'highlight', 'grad', 'depth', 'border', 'tail', 'strokeGrad',
+    'stroke2', 'boxRound', 'boxPad', 'box', 'boxOpacity', 'boxColor', 'stroke', 'strokeW',
+    'strokeColor', 'shadow', 'color', 'size', 'bold', 'anim'];
+
+  function applyTextStyle(tx, key) {
+    const st = TEXT_STYLES[key];
+    if (!st) return;
+    PRESET_CLEAR.forEach(function (k) { delete tx[k]; });
+    Object.assign(tx, st.fields);
+    tx.style = key;
+    const pos = st.fields.pos || 'bottom';
+    tx.pos = pos;
+    const c = clampTextPos(tx, 50, POS_Y[pos]);
+    tx.x = c.x; tx.y = c.y;
+  }
+
+  /* 글씨체·디자인 칩 한 줄 만들기 (모바일에서는 두 줄 가로 스크롤) */
+  function buildPickChips() {
+    const fh = $('#fontChips');
+    if (fh && !fh.childElementCount) {
+      fh.innerHTML = FONT_KEYS.map(function (k) {
+        const f = TEXT_FONTS[k];
+        return '<button type="button" class="fchip" data-font="' + k + '" aria-label="' + f.name + ' 글씨체">' +
+          '<b style="font-family:\'' + f.fam + '\',sans-serif">가나다</b><span>' + f.name + '</span></button>';
+      }).join('');
+    }
+    const sh = $('#styleChips');
+    if (sh && !sh.childElementCount) {
+      sh.innerHTML = STYLE_KEYS.map(function (k) {
+        return '<button type="button" class="schip" data-style="' + k + '" aria-label="' + TEXT_STYLES[k].label + ' 디자인">' +
+          '<canvas width="168" height="56"></canvas><span>' + TEXT_STYLES[k].label + '</span></button>';
+      }).join('');
+    }
+    paintStyleChips();
+  }
+
+  /* 칩 미리보기도 실제 그리기 함수(paintText)로 그려서 본 화면과 똑같이 보이게 합니다 */
+  function previewLayout(tx, W, H, fs) {
+    const base = fs / 44;
+    mctx.font = fontCss(fs, tx);
+    const text = tx.text || '';
+    const w = Math.max(fs * 0.7, mctx.measureText(text).width);
+    const lh = fs * 1.3;
+    const padMul = tx.box ? (tx.boxPad || 1) : 1;
+    return {
+      base: base, fs: fs, lh: lh, blockH: lh, cx: W / 2, cy: H / 2, top: H / 2 - lh / 2,
+      lines: [text], widths: [w], maxw: w,
+      padX: Math.max(6, fs * 0.34) * padMul, padY: fs * 0.34 * padMul
+    };
+  }
+
+  function paintStyleChips() {
+    const host = $('#styleChips');
+    if (!host) return;
+    $$('#styleChips .schip').forEach(function (b) {
+      const cv = b.querySelector('canvas');
+      if (!cv) return;
+      const g = cv.getContext('2d');
+      const W = cv.width, H = cv.height;
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clearRect(0, 0, W, H);
+      const bg = g.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#465072');
+      bg.addColorStop(1, '#242c3d');
+      g.fillStyle = bg;
+      g.fillRect(0, 0, W, H);
+      const st = TEXT_STYLES[b.dataset.style];
+      if (!st) return;
+      const tx = Object.assign({ font: 'gothic', bold: true, anim: 'none' }, st.fields);
+      tx.text = '가나';
+      paintText(g, tx, previewLayout(tx, W, H, 30), W, H);
+    });
+  }
+
+  function flashChip(row, chip) {
+    if (!row || !chip) return;
+    const left = chip.offsetLeft, right = left + chip.offsetWidth;
+    if (left < row.scrollLeft) row.scrollLeft = Math.max(0, left - 8);
+    else if (right > row.scrollLeft + row.clientWidth) row.scrollLeft = right - row.clientWidth + 8;
+  }
 
   function addTextAt(t) {
     const T = totalDur();
@@ -1379,7 +1721,8 @@
       id: uid++, text: '자막을 입력하세요', start: start, end: end,
       size: 44, color: '#ffffff', box: false, boxOpacity: 60, boxColor: '#000000', pos: 'bottom', bold: true,
       x: 50, y: POS_Y.bottom,
-      stroke: false, strokeColor: '#000000', strokeW: 6, shadow: true, anim: 'fade'
+      stroke: false, strokeColor: '#000000', strokeW: 6, shadow: true, anim: 'fade',
+      font: 'gothic', style: 'basic'
     };
     S.texts.push(tx);
     S.selText = tx.id;
@@ -1791,6 +2134,11 @@
     const pick = pickMime();
     if (!pick) { toast('이 브라우저에서는 영상 저장을 지원하지 않아요'); return; }
     exportPick = pick;
+    /* 저장 영상에도 미리보기와 똑같은 글씨체가 나오도록, 쓰인 폰트를 모두 불러온 뒤 녹화를 시작합니다 */
+    try {
+      await Promise.all(S.texts.map(function (tx) { return ensureFont(tx.font); }));
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    } catch (e) {}
     S.selBox = null;
     S.selSticker = null;
     stopPlayback();
@@ -2203,13 +2551,15 @@
       id: uid++, text: '우리 이안이와 함께한 오늘 🌊', start: 0.4, end: 3.4,
       size: 46, color: '#ffffff', box: false, boxOpacity: 60, boxColor: '#000000', pos: 'bottom', bold: true,
       x: 50, y: POS_Y.bottom,
-      stroke: false, strokeColor: '#000000', strokeW: 6, shadow: true, anim: 'pop'
+      stroke: false, strokeColor: '#000000', strokeW: 6, shadow: true, anim: 'pop',
+      font: 'bagel', style: 'neon'
     });
     S.texts.push({
       id: uid++, text: '샘플이에요 — 자막을 눌러 고쳐 보세요', start: 3.6, end: 6.4,
       size: 34, color: '#3b2b5a', box: true, boxOpacity: 92, boxColor: '#ffd9e8', pos: 'bottom', bold: true,
       x: 50, y: POS_Y.bottom,
-      stroke: false, strokeColor: '#000000', strokeW: 6, shadow: false, anim: 'fade'
+      stroke: false, strokeColor: '#000000', strokeW: 6, shadow: false, anim: 'fade',
+      font: 'jua', style: 'pastel'
     });
 
     // 클립 사이 전환 효과도 미리 넣어 둡니다
@@ -2283,7 +2633,7 @@
         '<ol class="help-list">' +
         '<li><b>영상·사진 올리기</b> — 첫 화면의 큰 버튼을 누르거나, 미디어 탭에서 올려요.</li>' +
         '<li><b>클립 탭</b> — 타임라인에서 클립을 탭하면 앞뒤 자르기·나누기·확대가 나와요. 클립 사이 <b>전환 효과 12종</b>·<b>돌리기</b>·<b>흐린 배경</b>도 여기 있어요. 기본은 <b>전체 보이게(안 잘림)</b>예요.</li>' +
-        '<li><b>자막 탭</b> — 재생 위치에 자막을 넣고, 스타일 칩과 <b>외곽선·등장 효과</b>로 꾸며요. 미리보기의 자막을 <b>손가락으로 끌어서</b> 원하는 곳에 놓을 수 있어요.</li>' +
+        '<li><b>자막 탭</b> — 재생 위치에 자막을 넣고, <b>글씨체 24종</b>과 <b>디자인 19종</b>(예능 노랑·네온·형광펜·말풍선·무지개 테두리…) 칩을 한 번 누르면 바로 바뀌어요. <b>외곽선·등장 효과</b>도 여기 있어요. 미리보기의 자막을 <b>손가락으로 끌어서</b> 원하는 곳에 놓을 수 있어요.</li>' +
         '<li><b>요소 탭</b> — 이모지 스티커와 <b>가리기(모자이크·블러)</b> 박스를 넣어요. 미리보기에서 <b>끌어서 옮길 수 있어요.</b></li>' +
         '<li><b>🔍 크게</b> — 미리보기 아래 오른쪽 버튼을 누르면 타임라인·패널을 접고 미리보기만 크게 봐요. 위치 맞추기 편해요.</li>' +
         '<li><b>소리 탭</b> — 배속(0.5·1·1.5·2배), 원본 음량, 배경음악, <b>효과음 12종</b>(띠링·찰칵·짠!·두둥·땡·딩동댕·반짝… )을 넣어요.</li>' +
@@ -2521,19 +2871,29 @@
       draw(time);
       refreshTextList();
     });
-    $('#styleChips').addEventListener('click', function (e) {
-      const b = e.target.closest('.chip'); if (!b) return;
+    $('#fontChips').addEventListener('click', function (e) {
+      const b = e.target.closest('.fchip'); if (!b) return;
       const tx = selText(); if (!tx) return;
       pushUndo();
-      const st = TEXT_STYLES[b.dataset.style];
-      Object.assign(tx, st);
-      if (st.pos) {
-        const c = clampTextPos(tx, 50, POS_Y[st.pos]);
-        tx.x = c.x; tx.y = c.y;
-      }
-      refreshTextForm(true);
+      tx.font = b.dataset.font;
+      refreshTextForm(false);
+      flashChip($('#fontChips'), b);
       draw(time);
-      toast('자막 스타일을 바꿨어요');
+      ensureFont(tx.font).then(function () {
+        draw(time);
+        if (selText() === tx) refreshTextForm(false);
+      });
+      toast(fontOf(tx).name + ' 글씨체');
+    });
+    $('#styleChips').addEventListener('click', function (e) {
+      const b = e.target.closest('.schip'); if (!b) return;
+      const tx = selText(); if (!tx) return;
+      pushUndo();
+      applyTextStyle(tx, b.dataset.style);
+      refreshTextForm(true);
+      flashChip($('#styleChips'), b);
+      draw(time);
+      toast(TEXT_STYLES[b.dataset.style].label + ' 디자인');
     });
     bindRange($('#txStart'), function (v) {
       const tx = selText(); if (!tx) return;
@@ -3138,6 +3498,7 @@
   /* ── 시작 ───────────────────────────────────────────────── */
   function init() {
     bindUI();
+    buildPickChips();
     applyCanvasSize();
     fitCanvas();
     refreshAll();
@@ -3149,6 +3510,12 @@
     updateProjInfo();
     requestAnimationFrame(function () { renderTimeline(); draw(time); });
     $('#emptyState').hidden = S.clips.length > 0;
+
+    /* 자막 글씨체: 기본 폰트를 먼저 받아 두고, 준비되면 칩 미리보기·캔버스를 다시 그림 */
+    ensureFont('gothic').then(function () { paintStyleChips(); draw(time); });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { paintStyleChips(); draw(time); });
+    }
   }
 
   init();
