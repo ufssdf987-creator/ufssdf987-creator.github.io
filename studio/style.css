@@ -527,7 +527,7 @@ textarea{resize:none; line-height:1.45;}
   .app.big-preview .transport{padding:7px 0 8px;}
   .transport .big-toggle{display:inline-flex; margin-left:auto; padding:0 9px;}
   .transport #btnQuickText{margin-left:6px;}
-  .toast{bottom:calc(var(--tab-h) + var(--tl-h) + 12px); max-width:78vw;}
+  .toast{bottom:calc(var(--tab-h) + var(--tl-h) + 62px); max-width:78vw;}
   .app.big-preview .toast{bottom:74px;}
   /* 키보드가 올라와 화면이 낮아지면 미리보기·군살을 줄이고 입력칸을 지킴 */
   .app.kb-open .topbar,
