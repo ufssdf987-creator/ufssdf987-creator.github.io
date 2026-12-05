@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /studio/
 
 User-agent: Mediapartners-Google
 Allow: /

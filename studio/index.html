@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0c11">
+<meta name="description" content="민석·아내 전용 영상 편집 스튜디오. 영상·사진을 올려 자르고, 자막과 배경음악을 넣어 저장하세요. 파일은 기기 안에서만 처리됩니다.">
+<title>영상 편집 스튜디오 · 우리 둘만의 편집실</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%237b6cff'/><path d='M24 19l19 13-19 13z' fill='white'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- 상단 -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🎬</span>
+      <div>
+        <b>영상 편집 스튜디오</b>
+        <small id="projInfo">9:16 쇼츠 · 720p · 0.0초</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnHelp" aria-label="사용법 보기">?</button>
+      <button class="btn-ghost" id="btnUndo" disabled>↩ <span class="undo-txt">실행 취소</span></button>
+      <button class="btn-primary" id="btnExport">저장</button>
+    </div>
+  </header>
+
+  <!-- 비율·화질 -->
+  <div class="ratios">
+    <div class="chips" id="ratioChips">
+      <button class="chip ratio-chip act" data-ratio="9:16"><b>9:16</b><small>쇼츠</small></button>
+      <button class="chip ratio-chip" data-ratio="16:9"><b>16:9</b><small>유튜브</small></button>
+      <button class="chip ratio-chip" data-ratio="1:1"><b>1:1</b><small>정사각</small></button>
+      <button class="chip ratio-chip" data-ratio="4:5"><b>4:5</b><small>인스타</small></button>
+    </div>
+    <div class="spacer"></div>
+    <div class="chips" id="qualityChips">
+      <button class="chip q-chip act" data-q="720">720p</button>
+      <button class="chip q-chip" data-q="1080">1080p</button>
+    </div>
+  </div>
+
+  <main class="main">
+    <!-- 미리보기 -->
+    <section class="stage-col">
+      <div class="stage" id="stage">
+        <div class="canvas-wrap" id="canvasWrap"><canvas id="canvas"></canvas></div>
+        <div class="empty" id="emptyState">
+          <div class="empty-card">
+            <div class="empty-emoji">🎬</div>
+            <h2>영상 편집, 여기서 바로</h2>
+            <p>휴대폰에 있는 영상·사진을 올리면<br>자르고, 자막 넣고, 바로 저장할 수 있어요.</p>
+            <button class="btn-primary big" id="btnEmptyAdd">＋ 영상·사진 올리기</button>
+            <button class="btn-ghost big" id="btnEmptySample">🎁 샘플로 체험하기</button>
+            <p class="tiny">파일은 기기 안에서만 처리돼요. 서버로 올라가지 않아요.</p>
+          </div>
+        </div>
+      </div>
+      <div class="transport">
+        <button class="play-btn" id="btnPlay" aria-label="재생">▶</button>
+        <button class="icon-btn" id="btnStart" aria-label="처음으로">⏮</button>
+        <div class="timecode"><span id="tCur">00:00.0</span><i>/</i><span id="tTotal">00:00.0</span></div>
+        <button class="btn-ghost" id="btnQuickText">＋ 자막</button>
+      </div>
+    </section>
+
+    <!-- 타임라인 -->
+    <section class="timeline" id="timeline">
+      <div class="tl" id="tl">
+        <div class="ruler" id="ruler"></div>
+        <div class="tracks" id="tracks">
+          <div class="track"><span class="tlabel">영상</span><div class="lane" id="clipLane"></div></div>
+          <div class="track"><span class="tlabel">자막</span><div class="lane" id="textLane"></div></div>
+          <div class="track"><span class="tlabel">음악</span><div class="lane" id="audioLane"></div></div>
+        </div>
+        <div class="phl"><div class="playhead" id="playhead" style="left:0%"></div></div>
+      </div>
+    </section>
+
+    <!-- 하단 패널 -->
+    <aside class="panel">
+      <nav class="tabs" id="tabs">
+        <button class="tab act" data-tab="media"><i>🎞️</i>미디어</button>
+        <button class="tab" data-tab="clip"><i>✂️</i>클립</button>
+        <button class="tab" data-tab="text"><i>💬</i>자막</button>
+        <button class="tab" data-tab="fx"><i>🧩</i>요소</button>
+        <button class="tab" data-tab="audio"><i>🔊</i>소리</button>
+        <button class="tab" data-tab="filter"><i>🎨</i>필터</button>
+      </nav>
+      <div class="panes" id="panes">
+
+        <!-- 미디어 -->
+        <div class="pane" data-pane="media">
+          <div class="pane-title"><b>미디어 추가</b><span class="val" id="mediaCount">0개</span></div>
+          <button class="btn-primary big" id="btnAddVideo">＋ 영상 올리기</button>
+          <div class="btn-row" style="margin-top:8px">
+            <button class="btn-ghost" id="btnAddPhoto">🖼 사진 올리기</button>
+            <button class="btn-ghost" id="btnAddBgm">🎵 배경음악</button>
+          </div>
+          <p class="hint">영상은 <b>여러 개 한 번에</b> 골라도 돼요. 사진은 기본 3초로 들어가요.</p>
+          <div class="media-list" id="mediaList"></div>
+          <div id="bgmInfo"></div>
+          <button class="btn-link" id="btnSample">🎁 샘플로 체험하기</button>
+        </div>
+
+        <!-- 클립 -->
+        <div class="pane" data-pane="clip" hidden>
+          <div class="pane-empty" id="clipNone">타임라인에서 <b>클립을 탭</b>하면<br>여기서 자르고 옮길 수 있어요.</div>
+          <div id="clipBody" hidden>
+            <div class="pane-title">
+              <b id="clipName">클립</b><span class="val" id="clipType">영상</span>
+            </div>
+
+            <div class="group">
+              <div class="group-head">앞뒤 자르기 <span class="val" id="trimVal">0.0초 ~ 0.0초</span></div>
+              <label class="srow"><span>시작</span><input type="range" id="trimStart" min="0" max="10" step="0.05"><em id="trimStartV">0.0초</em></label>
+              <label class="srow"><span>끝</span><input type="range" id="trimEnd" min="0" max="10" step="0.05"><em id="trimEndV">0.0초</em></label>
+              <div class="btn-row">
+                <button class="btn-ghost" id="btnTrimHead">✂ 재생 위치까지 앞 자르기</button>
+                <button class="btn-ghost" id="btnTrimTail">✂ 재생 위치까지 뒤 자르기</button>
+              </div>
+            </div>
+
+            <div class="group">
+              <div class="group-head">나누기 · 순서</div>
+              <div class="btn-row three">
+                <button class="btn-ghost" id="btnSplit">✂ 나누기</button>
+                <button class="btn-ghost" id="btnLeft">◀ 앞으로</button>
+                <button class="btn-ghost" id="btnRight">뒤로 ▶</button>
+              </div>
+              <div class="btn-row">
+                <button class="btn-ghost" id="btnDup">⧉ 복제</button>
+                <button class="btn-danger" id="btnDel">🗑 삭제</button>
+              </div>
+              <p class="hint" id="splitHint">나누기는 <b>재생 위치(빨간 선)</b>에서 클립을 둘로 나눠요.</p>
+            </div>
+
+            <div class="group">
+              <div class="group-head">다음 클립으로 전환 <span class="val" id="transVal">없음</span></div>
+              <div class="chip-row" id="transChips">
+                <button class="chip act" data-trans="none">없음</button>
+                <button class="chip" data-trans="fade">페이드</button>
+                <button class="chip" data-trans="dissolve">크로스 디졸브</button>
+                <button class="chip" data-trans="slide">왼쪽 슬라이드</button>
+                <button class="chip" data-trans="zoom">줌 인</button>
+                <button class="chip" data-trans="flash">화이트 플래시</button>
+              </div>
+              <div class="chip-row" id="transDurChips" style="margin-top:7px">
+                <button class="chip" data-tdur="0.3">0.3초</button>
+                <button class="chip act" data-tdur="0.5">0.5초</button>
+                <button class="chip" data-tdur="0.7">0.7초</button>
+                <button class="chip" data-tdur="1">1초</button>
+              </div>
+              <label class="srow" style="margin-top:4px"><span>길이</span><input type="range" id="transDur" min="0.3" max="1" step="0.05"><em id="transDurV">0.5초</em></label>
+              <p class="hint" id="transHint">클립과 클립이 바뀌는 순간에 효과가 들어가요. 타임라인의 <b>보라색 동그라미</b>를 눌러도 열려요.</p>
+            </div>
+
+            <div class="group">
+              <div class="group-head">화면 채우기 · 배경</div>
+              <div class="chip-row">
+                <button class="chip" id="fitCover">화면 꽉 채우기</button>
+                <button class="chip" id="fitContain">전체 보이게</button>
+              </div>
+              <div class="chip-row" style="margin-top:7px">
+                <button class="chip" id="bgBlack">검은 여백</button>
+                <button class="chip" id="bgBlur">흐린 원본 배경</button>
+              </div>
+              <p class="hint">세로 영상을 가로로 만들 때 <b>흐린 원본 배경</b>을 쓰면 여백이 사라져요.</p>
+            </div>
+
+            <div class="group">
+              <div class="group-head">돌리기 · 뒤집기</div>
+              <div class="btn-row three">
+                <button class="btn-ghost" id="btnRotL">↺ 왼쪽 90°</button>
+                <button class="btn-ghost" id="btnRotR">↻ 오른쪽 90°</button>
+                <button class="btn-ghost" id="btnFlip">⇄ 좌우 반전</button>
+              </div>
+              <div class="btn-row"><button class="btn-ghost" id="btnRotReset">원래대로</button></div>
+            </div>
+
+            <div class="group">
+              <div class="group-head">확대 · 위치 <span class="val" id="zoomVal">100%</span></div>
+              <label class="srow"><span>확대</span><input type="range" id="zoom" min="100" max="300" step="5"><em id="zoomV">100%</em></label>
+              <label class="srow"><span>좌우</span><input type="range" id="posX" min="-50" max="50" step="1"><em id="posXV">0</em></label>
+              <label class="srow"><span>위아래</span><input type="range" id="posY" min="-50" max="50" step="1"><em id="posYV">0</em></label>
+              <div class="btn-row"><button class="btn-ghost" id="btnResetPos">가운데로 되돌리기</button></div>
+            </div>
+
+            <div class="group">
+              <div class="group-head">클립 끝 페이드 <span class="val" id="fadeVal">0초</span></div>
+              <label class="srow"><span>페이드</span><input type="range" id="fade" min="0" max="1" step="0.1"><em id="fadeV">0초</em></label>
+              <p class="hint">클립 마지막 부분이 <b>부드럽게 어두워져요.</b></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 자막 -->
+        <div class="pane" data-pane="text" hidden>
+          <div class="pane-title">
+            <b>자막 넣기</b>
+            <button class="btn-primary small" id="btnAddText">＋ 자막 넣기</button>
+          </div>
+          <div class="text-list" id="textList"></div>
+          <p class="hint" id="textHint">재생 위치에 자막이 들어가요. 자막을 탭하면 아래에서 꾸밀 수 있어요.</p>
+
+          <div id="textForm" hidden>
+            <div class="group" style="border-top:1px solid #1e2534; margin-top:11px;">
+              <div class="group-head">내용</div>
+              <textarea id="txContent" rows="2" placeholder="자막을 입력하세요 (예: 우리 이안이 첫 바다 🌊)"></textarea>
+              <div class="chip-row" id="styleChips" style="margin-top:9px">
+                <button class="chip" data-style="basic">기본 흰색</button>
+                <button class="chip" data-style="youtube">유튜브 노랑</button>
+                <button class="chip" data-style="outline">흰색 외곽선</button>
+                <button class="chip" data-style="box">검정 박스</button>
+                <button class="chip" data-style="pastel">파스텔 라운드</button>
+                <button class="chip" data-style="title">큰 제목</button>
+              </div>
+            </div>
+            <div class="group">
+              <div class="group-head">나오는 시간 <span class="val" id="txTimeVal">0.0초 ~ 0.0초</span></div>
+              <label class="srow"><span>시작</span><input type="range" id="txStart" min="0" max="10" step="0.1"><em id="txStartV">0.0초</em></label>
+              <label class="srow"><span>끝</span><input type="range" id="txEnd" min="0" max="10" step="0.1"><em id="txEndV">0.0초</em></label>
+              <div class="btn-row"><button class="btn-ghost" id="btnTxNow">재생 위치부터 3초</button></div>
+            </div>
+            <div class="group">
+              <div class="group-head">크기 <span class="val" id="txSizeVal">44</span></div>
+              <input type="range" id="txSize" min="16" max="96" step="2">
+            </div>
+            <div class="group">
+              <div class="group-head">글자색</div>
+              <div class="swatches" id="txColors">
+                <button class="sw act" data-color="#ffffff" style="background:#ffffff" aria-label="흰색"></button>
+                <button class="sw" data-color="#ffe066" style="background:#ffe066" aria-label="노란색"></button>
+                <button class="sw" data-color="#ff8fc7" style="background:#ff8fc7" aria-label="분홍색"></button>
+                <button class="sw" data-color="#7bf1d9" style="background:#7bf1d9" aria-label="민트색"></button>
+                <button class="sw" data-color="#9fc4ff" style="background:#9fc4ff" aria-label="하늘색"></button>
+                <button class="sw" data-color="#111111" style="background:#111111" aria-label="검정색"></button>
+              </div>
+              <label class="sw-custom">직접 고르기 <input type="color" id="txColorPick" value="#ffffff"></label>
+            </div>
+            <div class="group">
+              <div class="group-head">위치</div>
+              <div class="chip-row" id="txPos">
+                <button class="chip" data-pos="top">상단</button>
+                <button class="chip act" data-pos="mid">중앙</button>
+                <button class="chip" data-pos="bottom">하단</button>
+              </div>
+            </div>
+            <div class="group">
+              <div class="group-head">글자 꾸미기</div>
+              <div class="switch-row"><span>외곽선 (테두리)</span>
+                <label class="switch"><input type="checkbox" id="txStroke"><i></i></label>
+              </div>
+              <label class="srow"><span>두께</span><input type="range" id="txStrokeW" min="1" max="14" step="1"><em id="txStrokeWV">6</em></label>
+              <label class="sw-custom">외곽선 색 <input type="color" id="txStrokeColor" value="#000000"></label>
+              <div class="switch-row"><span>그림자</span>
+                <label class="switch"><input type="checkbox" id="txShadow" checked><i></i></label>
+              </div>
+              <div class="group-head" style="margin-top:9px">등장 효과</div>
+              <div class="chip-row" id="txAnim">
+                <button class="chip act" data-anim="none">없음</button>
+                <button class="chip" data-anim="fade">페이드</button>
+                <button class="chip" data-anim="pop">팝업</button>
+              </div>
+            </div>
+
+            <div class="group">
+              <div class="switch-row"><span>배경 박스 (글자 잘 보이게)</span>
+                <label class="switch"><input type="checkbox" id="txBox"><i></i></label>
+              </div>
+              <div class="swatches" id="txBoxColors" style="margin-top:4px">
+                <button class="sw act" data-bcolor="#000000" style="background:#000000" aria-label="검정"></button>
+                <button class="sw" data-bcolor="#ffffff" style="background:#ffffff" aria-label="흰색"></button>
+                <button class="sw" data-bcolor="#ffe600" style="background:#ffe600" aria-label="노랑"></button>
+                <button class="sw" data-bcolor="#ffd9e8" style="background:#ffd9e8" aria-label="파스텔 핑크"></button>
+                <button class="sw" data-bcolor="#c8f5e4" style="background:#c8f5e4" aria-label="파스텔 민트"></button>
+              </div>
+              <label class="srow"><span>진하기</span><input type="range" id="txBoxOp" min="0" max="100" step="5"><em id="txBoxOpV">60%</em></label>
+              <div class="switch-row"><span>굵은 글씨</span>
+                <label class="switch"><input type="checkbox" id="txBold" checked><i></i></label>
+              </div>
+              <div class="btn-row"><button class="btn-danger" id="btnTxDelete">🗑 이 자막 삭제</button></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 요소: 스티커 · 가리기 -->
+        <div class="pane" data-pane="fx" hidden>
+          <div class="seg" id="fxSeg">
+            <button class="seg-btn act" data-fx="sticker">😀 스티커</button>
+            <button class="seg-btn" data-fx="box">🔒 가리기</button>
+          </div>
+
+          <div id="fxSticker">
+            <div class="pane-title"><b>스티커 · 이모지</b><span class="val" id="stickerCount">0개</span></div>
+            <div class="emoji-grid" id="emojiGrid">
+              <button class="emoji-btn" data-emoji="😀">😀</button>
+              <button class="emoji-btn" data-emoji="😍">😍</button>
+              <button class="emoji-btn" data-emoji="😂">😂</button>
+              <button class="emoji-btn" data-emoji="👍">👍</button>
+              <button class="emoji-btn" data-emoji="🎉">🎉</button>
+              <button class="emoji-btn" data-emoji="❤️">❤️</button>
+              <button class="emoji-btn" data-emoji="⭐">⭐</button>
+              <button class="emoji-btn" data-emoji="🔥">🔥</button>
+              <button class="emoji-btn" data-emoji="✨">✨</button>
+              <button class="emoji-btn" data-emoji="💯">💯</button>
+              <button class="emoji-btn" data-emoji="👉">👉</button>
+              <button class="emoji-btn" data-emoji="⬆️">⬆️</button>
+              <button class="emoji-btn" data-emoji="❗">❗</button>
+              <button class="emoji-btn" data-emoji="❓">❓</button>
+              <button class="emoji-btn" data-emoji="🌸">🌸</button>
+              <button class="emoji-btn" data-emoji="🍀">🍀</button>
+            </div>
+            <p class="hint" id="stickerHint">이모지를 누르면 <b>지금 위치</b>에 3초동안 나타나요. 미리보기에서 끌어서 옮겨요.</p>
+            <div id="stickerList" class="text-list" style="margin-top:8px"></div>
+            <div id="stickerBody" hidden>
+              <div class="group">
+                <div class="group-head">위치 · 크기 <span class="val" id="stickerTime">0.0 ~ 3.0초</span></div>
+                <label class="srow"><span>좌우</span><input type="range" id="stX" min="0" max="100" step="1"><em id="stXV">50</em></label>
+                <label class="srow"><span>위아래</span><input type="range" id="stY" min="0" max="100" step="1"><em id="stYV">50</em></label>
+                <label class="srow"><span>크기</span><input type="range" id="stSize" min="40" max="400" step="5"><em id="stSizeV">120</em></label>
+                <div class="btn-row">
+                  <button class="btn-ghost" id="btnSticker5">지금부터 3초</button>
+                  <button class="btn-danger" id="btnStickerDel">삭제</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="fxBox" hidden>
+            <div class="pane-title"><b>가리기 (얼굴 · 번호판)</b><span class="val" id="boxCount">0개</span></div>
+            <div class="btn-row">
+              <button class="btn-ghost" id="btnAddBlur">💧 블러 박스</button>
+              <button class="btn-ghost" id="btnAddMosaic">▦ 모자이크 박스</button>
+            </div>
+            <p class="hint" id="boxHint">재생 위치에 박스가 생겨요. 미리보기에서 끌어서 옮기고, 아래에서 크기를 맞추세요.</p>
+            <div id="boxList" class="text-list" style="margin-top:8px"></div>
+            <div id="boxBody" hidden>
+              <div class="group">
+                <div class="group-head">박스 위치 · 크기 <span class="val" id="boxTime">0.0 ~ 3.0초</span></div>
+                <label class="srow"><span>좌우</span><input type="range" id="bxX" min="0" max="94" step="1"><em id="bxXV">35</em></label>
+                <label class="srow"><span>위아래</span><input type="range" id="bxY" min="0" max="94" step="1"><em id="bxYV">35</em></label>
+                <label class="srow"><span>가로</span><input type="range" id="bxW" min="6" max="100" step="1"><em id="bxWV">30%</em></label>
+                <label class="srow"><span>세로</span><input type="range" id="bxH" min="6" max="100" step="1"><em id="bxHV">30%</em></label>
+                <label class="srow"><span>강도</span><input type="range" id="bxS" min="4" max="40" step="1"><em id="bxSV">12</em></label>
+                <div class="btn-row">
+                  <button class="btn-ghost" id="btnBoxNow">지금부터 5초</button>
+                  <button class="btn-danger" id="btnBoxDel">삭제</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 소리 -->
+        <div class="pane" data-pane="audio" hidden>
+          <div class="pane-title"><b>속도 · 소리</b><span class="val" id="audioClipName">클립을 고르세요</span></div>
+          <div class="group" style="border-top:0; padding-top:0">
+            <div class="group-head">배속 <span class="val" id="speedVal">1.0배</span></div>
+            <div class="chip-row" id="speedChips">
+              <button class="chip" data-speed="0.5">0.5배 느리게</button>
+              <button class="chip act" data-speed="1">1배</button>
+              <button class="chip" data-speed="1.5">1.5배</button>
+              <button class="chip" data-speed="2">2배 빠르게</button>
+            </div>
+            <label class="srow" style="margin-top:6px"><span>직접</span><input type="range" id="speed" min="0.25" max="4" step="0.05"><em id="speedV">1.00배</em></label>
+          </div>
+          <div class="group">
+            <div class="switch-row"><span>원본 소리 끄기</span>
+              <label class="switch"><input type="checkbox" id="muteChk"><i></i></label>
+            </div>
+            <label class="srow"><span>원본 볼륨</span><input type="range" id="vol" min="0" max="100" step="1"><em id="volV">100%</em></label>
+          </div>
+          <div class="group">
+            <div class="group-head">배경음악 <span class="val" id="bgmName">없음</span></div>
+            <label class="srow"><span>음악 볼륨</span><input type="range" id="bgmVol" min="0" max="100" step="1"><em id="bgmVolV">40%</em></label>
+            <div class="btn-row">
+              <button class="btn-ghost" id="btnBgmAdd">🎵 배경음악 넣기</button>
+              <button class="btn-danger" id="btnBgmRemove">빼기</button>
+            </div>
+          </div>
+          <div class="group">
+            <div class="group-head">효과음 <span class="val" id="sfxCount">0개</span></div>
+            <div class="chip-row" id="sfxChips">
+              <button class="chip" data-sfx="ding">🔔 띠링</button>
+              <button class="chip" data-sfx="click">📸 찰칵</button>
+              <button class="chip" data-sfx="pop">💥 뽕</button>
+              <button class="chip" data-sfx="whoosh">💨 쉭</button>
+            </div>
+            <p class="hint">효과음을 누르면 <b>재생 위치</b>에 소리가 들어가요.</p>
+            <div id="sfxList" class="text-list" style="margin-top:8px"></div>
+          </div>
+          <p class="hint" id="audioNote">배속을 바꾸면 클립 길이도 함께 바뀌어요.</p>
+        </div>
+
+        <!-- 필터 -->
+        <div class="pane" data-pane="filter" hidden>
+          <div class="pane-title"><b>필터 · 색감</b><span class="val" id="filterClipName">클립을 고르세요</span></div>
+          <div class="group" style="border-top:0; padding-top:0">
+            <div class="group-head">분위기 프리셋</div>
+            <div class="chip-row" id="presetChips">
+              <button class="chip act" data-preset="none">원본</button>
+              <button class="chip" data-preset="clear">선명</button>
+              <button class="chip" data-preset="warm">따뜻</button>
+              <button class="chip" data-preset="cinema">시네마</button>
+              <button class="chip" data-preset="mono">흑백</button>
+            </div>
+          </div>
+          <div class="group">
+            <div class="group-head">밝기 <span class="val" id="brightV">100%</span></div>
+            <input type="range" id="bright" min="50" max="150" step="1">
+            <div class="group-head" style="margin-top:8px">대비 <span class="val" id="contrastV">100%</span></div>
+            <input type="range" id="contrast" min="50" max="150" step="1">
+            <div class="group-head" style="margin-top:8px">채도 <span class="val" id="saturateV">100%</span></div>
+            <input type="range" id="saturate" min="0" max="200" step="1">
+            <div class="btn-row"><button class="btn-ghost" id="btnFilterReset">색감 초기화</button></div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+  </main>
+</div>
+
+<!-- 숨은 파일 선택 -->
+<input type="file" id="fileVideo" accept="video/*" multiple hidden>
+<input type="file" id="filePhoto" accept="image/*" multiple hidden>
+<input type="file" id="fileBgm" accept="audio/*" hidden>
+<input type="file" id="fileAll" accept="video/*,image/*" multiple hidden>
+
+<div id="modalHost"></div>
+<div id="toast" class="toast" role="status"></div>
+<div id="progress" class="progress" hidden>
+  <div class="progress-card">
+    <div class="pct" id="pctNum">0%</div>
+    <div class="plabel">영상을 저장하고 있어요</div>
+    <div class="pbar"><i id="pbarFill"></i></div>
+    <p class="ptip">화면을 끄거나 다른 앱으로 나가지 마세요.<br>남은 시간은 영상 길이만큼 걸려요.</p>
+    <button class="btn-ghost cancel" id="btnCancelExport">저장 취소</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
