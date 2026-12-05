@@ -2793,12 +2793,16 @@
     });
 
     /* 키보드가 올라오면 실제 보이는 높이에 맞춰 앱을 줄임 (입력칸이 가려지지 않게) */
+    let baseH = window.innerHeight || 0, baseW = window.innerWidth || 0;
     function syncAppHeight() {
       const vv = window.visualViewport;
-      const h = vv ? vv.height : window.innerHeight;
+      const ih = window.innerHeight;
+      if (window.innerWidth !== baseW) { baseW = window.innerWidth; baseH = ih; }
+      if (ih > baseH + 40) baseH = ih;
+      const h = vv && vv.scale <= 1.05 ? Math.min(vv.height, ih) : ih;
       document.documentElement.style.setProperty('--app-h', Math.round(h) + 'px');
-      // 키보드가 올라와 화면이 아주 낮아지면 편집칸이 가려지지 않게 군살을 뺍니다
-      $('#app').classList.toggle('kb-open', h < 480);
+      // 키보드로 화면이 크게 줄어든 경우에만 군살을 뺍니다 (가로 모드 오작동 방지)
+      $('#app').classList.toggle('kb-open', h < 480 && baseH - h > 140);
       requestAnimationFrame(fitCanvas);
     }
     if (window.visualViewport) {
