@@ -387,8 +387,8 @@ textarea{resize:none; line-height:1.45;}
 .help-list b{color:#fff;}
 
 .toast{
-  position:fixed; left:50%; transform:translateX(-50%) translateY(10px); bottom:calc(var(--panel-h) + 18px);
-  z-index:80; background:#242b3d; color:#fff; font-size:12.8px; font-weight:800; padding:11px 16px;
+  position:absolute; left:50%; transform:translateX(-50%) translateY(10px); bottom:14px;
+  z-index:30; background:rgba(36,43,61,.96); color:#fff; font-size:12.8px; font-weight:800; padding:11px 16px;
   border-radius:99px; border:1px solid #38425c; box-shadow:0 10px 26px rgba(0,0,0,.45);
   opacity:0; pointer-events:none; transition:.2s; max-width:86vw; text-align:center;
 }
@@ -424,7 +424,7 @@ textarea{resize:none; line-height:1.45;}
   .panel{grid-area:panel; height:auto; min-height:0; border-radius:18px; border:1px solid var(--line);
     box-shadow:none; margin-bottom:18px; overflow:hidden;}
   .timeline{grid-area:tl; margin:0 0 18px; border-radius:16px; border:1px solid #1c222f; height:var(--tl-h);}
-  .toast{bottom:calc(var(--tl-h) + 34px);}
+  .toast{bottom:16px;}
   .modal{align-items:center;}
   .modal-card{border-radius:20px; max-width:480px; padding:22px;}
   .tabs{padding:0 8px;}
@@ -527,8 +527,8 @@ textarea{resize:none; line-height:1.45;}
   .app.big-preview .transport{padding:7px 0 8px;}
   .transport .big-toggle{display:inline-flex; margin-left:auto; padding:0 9px;}
   .transport #btnQuickText{margin-left:6px;}
-  .toast{bottom:calc(var(--tab-h) + var(--tl-h) + 62px); max-width:78vw;}
-  .app.big-preview .toast{bottom:74px;}
+  .toast{max-width:78vw; bottom:12px;}
+  .app.big-preview .toast{bottom:16px;}
   /* 키보드가 올라와 화면이 낮아지면 미리보기·군살을 줄이고 입력칸을 지킴 */
   .app.kb-open .topbar,
   .app.kb-open .ratios,
@@ -573,5 +573,5 @@ textarea{resize:none; line-height:1.45;}
   .tab{font-size:9px;}
   .tab i{font-size:14px;}
   .app.panel-open .timeline{display:none;}
-  .toast{bottom:60px;}
+
 }

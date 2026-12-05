@@ -49,7 +49,8 @@
     <section class="stage-col">
       <div class="stage" id="stage">
         <div class="canvas-wrap" id="canvasWrap"><canvas id="canvas"></canvas></div>
-        <div class="empty" id="emptyState">          <div class="empty-card">
+        <div class="empty" id="emptyState">
+          <div class="empty-card">
             <div class="empty-emoji">🎬</div>
             <h2>영상 편집, 여기서 바로</h2>
             <p>휴대폰에 있는 영상·사진을 올리면<br>자르고, 자막 넣고, 바로 저장할 수 있어요.</p>
@@ -58,6 +59,7 @@
             <p class="tiny">파일은 기기 안에서만 처리돼요. 서버로 올라가지 않아요.</p>
           </div>
         </div>
+        <div id="toast" class="toast" role="status"></div>
       </div>
       <div class="transport">
         <button class="play-btn" id="btnPlay" aria-label="재생">▶</button>
@@ -469,7 +471,6 @@
 <input type="file" id="fileAll" accept="video/*,image/*" multiple hidden>
 
 <div id="modalHost"></div>
-<div id="toast" class="toast" role="status"></div>
 <div id="progress" class="progress" hidden>
   <div class="progress-card">
     <div class="pct" id="pctNum">0%</div>
