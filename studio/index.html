@@ -70,14 +70,30 @@
 
     <!-- 타임라인 -->
     <section class="timeline" id="timeline">
-      <div class="tl" id="tl">
-        <div class="ruler" id="ruler"></div>
-        <div class="tracks" id="tracks">
-          <div class="track"><span class="tlabel">영상</span><div class="lane" id="clipLane"></div></div>
-          <div class="track"><span class="tlabel">자막</span><div class="lane" id="textLane"></div></div>
-          <div class="track"><span class="tlabel">음악</span><div class="lane" id="audioLane"></div></div>
+      <div class="tl-tools">
+        <button class="tl-btn" id="btnStepBack" aria-label="0.1초 뒤로">◀ 0.1</button>
+        <button class="tl-btn" id="btnStepFwd" aria-label="0.1초 앞으로">0.1 ▶</button>
+        <button class="tl-btn sm" id="btnStepBack1" aria-label="1초 뒤로">◀ 1</button>
+        <button class="tl-btn sm" id="btnStepFwd1" aria-label="1초 앞으로">1 ▶</button>
+        <div class="tl-zoom">
+          <button class="tl-btn icon" id="btnZoomOut" aria-label="타임라인 축소">🔍−</button>
+          <button class="tl-zlv" id="zoomLevel" aria-label="전체 보기">전체</button>
+          <button class="tl-btn icon" id="btnZoomIn" aria-label="타임라인 확대">🔍＋</button>
         </div>
-        <div class="phl"><div class="playhead" id="playhead" style="left:0%"></div></div>
+      </div>
+      <div class="tl-body">
+        <div class="tl-labels"><span>영상</span><span>자막</span><span>음악</span></div>
+        <div class="tl-scroll" id="tlScroll">
+          <div class="tl" id="tl">
+            <div class="ruler" id="ruler"></div>
+            <div class="tracks" id="tracks">
+              <div class="track"><div class="lane" id="clipLane"></div></div>
+              <div class="track"><div class="lane" id="textLane"></div></div>
+              <div class="track"><div class="lane" id="audioLane"></div></div>
+            </div>
+            <div class="playhead" id="playhead"><i class="ph-knob"></i></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -146,9 +162,16 @@
                 <button class="chip act" data-trans="none">없음</button>
                 <button class="chip" data-trans="fade">페이드</button>
                 <button class="chip" data-trans="dissolve">크로스 디졸브</button>
-                <button class="chip" data-trans="slide">왼쪽 슬라이드</button>
-                <button class="chip" data-trans="zoom">줌 인</button>
                 <button class="chip" data-trans="flash">화이트 플래시</button>
+                <button class="chip" data-trans="slide">왼쪽 슬라이드</button>
+                <button class="chip" data-trans="slideRight">오른쪽 슬라이드</button>
+                <button class="chip" data-trans="up">위로 밀기</button>
+                <button class="chip" data-trans="down">아래로 밀기</button>
+                <button class="chip" data-trans="zoom">줌 인</button>
+                <button class="chip" data-trans="zoomOut">줌 아웃</button>
+                <button class="chip" data-trans="spin">회전 줌</button>
+                <button class="chip" data-trans="blur">흐림 전환</button>
+                <button class="chip" data-trans="wipe">가로 와이프</button>
               </div>
               <div class="chip-row" id="transDurChips" style="margin-top:7px">
                 <button class="chip" data-tdur="0.3">0.3초</button>
@@ -163,14 +186,14 @@
             <div class="group">
               <div class="group-head">화면 채우기 · 배경</div>
               <div class="chip-row">
-                <button class="chip" id="fitCover">화면 꽉 채우기</button>
-                <button class="chip" id="fitContain">전체 보이게</button>
+                <button class="chip" id="fitCover">화면 꽉 채우기 (잘림)</button>
+                <button class="chip" id="fitContain">전체 보이게 (안 잘림)</button>
               </div>
               <div class="chip-row" style="margin-top:7px">
                 <button class="chip" id="bgBlack">검은 여백</button>
                 <button class="chip" id="bgBlur">흐린 원본 배경</button>
               </div>
-              <p class="hint">세로 영상을 가로로 만들 때 <b>흐린 원본 배경</b>을 쓰면 여백이 사라져요.</p>
+              <p class="hint">기본은 <b>전체 보이게(안 잘림)</b>라서 비율을 바꿔도 원본이 잘리지 않아요. 여백을 채우려면 <b>화면 꽉 채우기</b>나 <b>흐린 원본 배경</b>을 쓰세요.</p>
             </div>
 
             <div class="group">
@@ -390,11 +413,19 @@
           </div>
           <div class="group">
             <div class="group-head">효과음 <span class="val" id="sfxCount">0개</span></div>
-            <div class="chip-row" id="sfxChips">
-              <button class="chip" data-sfx="ding">🔔 띠링</button>
-              <button class="chip" data-sfx="click">📸 찰칵</button>
-              <button class="chip" data-sfx="pop">💥 뽕</button>
-              <button class="chip" data-sfx="whoosh">💨 쉭</button>
+            <div class="sfx-grid" id="sfxChips">
+              <button class="sfx-chip" data-sfx="ding"><i>🔔</i><span>띠링</span></button>
+              <button class="sfx-chip" data-sfx="click"><i>📸</i><span>찰칵</span></button>
+              <button class="sfx-chip" data-sfx="pop"><i>💥</i><span>뽕</span></button>
+              <button class="sfx-chip" data-sfx="whoosh"><i>💨</i><span>쉭</span></button>
+              <button class="sfx-chip" data-sfx="fanfare"><i>🎺</i><span>짠!</span></button>
+              <button class="sfx-chip" data-sfx="dun"><i>🥁</i><span>두둥</span></button>
+              <button class="sfx-chip" data-sfx="wrong"><i>❌</i><span>땡</span></button>
+              <button class="sfx-chip" data-sfx="dingdong"><i>🛎️</i><span>딩동댕</span></button>
+              <button class="sfx-chip" data-sfx="sparkle"><i>✨</i><span>반짝</span></button>
+              <button class="sfx-chip" data-sfx="swoosh"><i>🌀</i><span>휘익</span></button>
+              <button class="sfx-chip" data-sfx="tok"><i>💬</i><span>톡</span></button>
+              <button class="sfx-chip" data-sfx="type"><i>⌨️</i><span>타닥</span></button>
             </div>
             <p class="hint">효과음을 누르면 <b>재생 위치</b>에 소리가 들어가요.</p>
             <div id="sfxList" class="text-list" style="margin-top:8px"></div>
