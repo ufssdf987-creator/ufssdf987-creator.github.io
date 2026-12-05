@@ -1373,7 +1373,7 @@
     refreshMediaList();
     refreshClipUI();
     refreshTextList();
-    refreshTextForm(false);
+    refreshTextForm(true);
     refreshAudioUI();
     refreshFilterUI();
     refreshFxUI();
@@ -2011,7 +2011,7 @@
     $$('.tab').forEach(function (b) { b.classList.toggle('act', b.dataset.tab === name); });
     $$('.pane').forEach(function (p) { p.hidden = p.dataset.pane !== name; });
     if (name === 'clip') refreshClipUI();
-    if (name === 'text') { refreshTextList(); refreshTextForm(false); }
+    if (name === 'text') { refreshTextList(); refreshTextForm(true); }
     if (name === 'audio') refreshAudioUI();
     if (name === 'filter') refreshFilterUI();
     if (name === 'fx') refreshFxUI();
