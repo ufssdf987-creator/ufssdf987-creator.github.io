@@ -2683,11 +2683,10 @@
       else if (hit.kind === 'sticker') { S.selSticker = hit.id; S.selBox = null; }
       else { S.selText = hit.id; S.selBox = null; S.selSticker = null; }
       const pxy = hit.kind === 'text' ? textXY(item) : { x: item.x * 100, y: item.y * 100 };
-      pushUndo();
       dragItem = {
         kind: hit.kind, id: hit.id,
         dx: p.nx - pxy.x / 100, dy: p.ny - pxy.y / 100,
-        moved: false, x0: e.clientX, y0: e.clientY
+        moved: false, undoPushed: false, x0: e.clientX, y0: e.clientY
       };
       try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
       canvas.classList.add('dragging');
@@ -2698,6 +2697,8 @@
       if (!dragItem) return;
       e.preventDefault();
       if (!dragItem.moved && (Math.abs(e.clientX - dragItem.x0) > 2 || Math.abs(e.clientY - dragItem.y0) > 2)) dragItem.moved = true;
+      // 실제로 움직이기 시작한 순간 Undo 를 한 번만 쌓습니다 (톡 누르기는 기록 안 함)
+      if (dragItem.moved && !dragItem.undoPushed) { pushUndo(); dragItem.undoPushed = true; }
       const p = canvasPos(e);
       const it = dragTarget(dragItem.kind, dragItem.id);
       if (!it) return;
