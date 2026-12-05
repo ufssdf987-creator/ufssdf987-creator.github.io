@@ -439,8 +439,9 @@
   }
 
   /* 편집 중에만 보이는 선택 테두리 (저장 영상에는 안 들어감) */
-  function drawGuides() {
+  function drawGuides(t) {
     if (exporting) return;
+    if (t == null) t = time;
     const { W, H } = dims();
     const lw = Math.max(2, W / 360);
     ctx.save();
@@ -450,7 +451,7 @@
     ctx.shadowColor = 'rgba(0,0,0,.6)';
     ctx.shadowBlur = lw * 3;
     const b = boxById(S.selBox);
-    if (b && time >= b.start - 0.001 && time <= b.end + 0.001) {
+    if (b && t >= b.start - 0.001 && t <= b.end + 0.001) {
       ctx.strokeRect(b.x * W, b.y * H, b.w * W, b.h * H);
       ctx.setLineDash([]);
       ctx.fillStyle = 'rgba(123,108,255,.95)';
@@ -461,23 +462,90 @@
       });
     }
     const s = stickerById(S.selSticker);
-    if (s && time >= s.start - 0.001 && time <= s.end + 0.001) {
+    if (s && t >= s.start - 0.001 && t <= s.end + 0.001) {
       const half = (s.size * (Math.min(W, H) / 720)) / 2;
       ctx.setLineDash([lw * 4, lw * 3]);
       ctx.strokeRect(s.x * W - half, s.y * H - half, half * 2, half * 2);
+    }
+    // 선택된 자막: 잡기 쉬운 점선 테두리 (미리보기 전용)
+    const tx = textById(S.selText);
+    if (tx && tx.text && t >= tx.start - 0.001 && t <= tx.end + 0.001) {
+      const L = textLayout(tx, W, H);
+      const padX = tx.box ? L.padX : 0;
+      const padY = tx.box ? L.padY : 0;
+      const bx = L.cx - L.maxw / 2 - padX - lw * 5;
+      const by = L.top - padY - lw * 5;
+      const bw = L.maxw + padX * 2 + lw * 10;
+      const bh = L.blockH + padY * 2 + lw * 10;
+      ctx.setLineDash([lw * 4, lw * 3]);
+      ctx.strokeStyle = 'rgba(123,108,255,.98)';
+      ctx.lineWidth = lw * 1.6;
+      ctx.shadowColor = 'rgba(0,0,0,.7)';
+      ctx.shadowBlur = lw * 4;
+      ctx.strokeRect(bx, by, bw, bh);
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#b7adff';
+      ctx.beginPath();
+      ctx.arc(L.cx, L.cy, lw * 4, 0, Math.PI * 2);
+      ctx.fill();
     }
     ctx.restore();
   }
 
   /* ── 자막 ────────────────────────────────────────────────── */
+  const TEXT_FONT = (fs, bold) => (bold ? '800 ' : '600 ') + fs.toFixed(1) + 'px "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif';
+  const POS_Y = { top: 14, mid: 50, bottom: 84 };
+  const measureCanvas = document.createElement('canvas');
+  const mctx = measureCanvas.getContext('2d');
+
+  /* 자막의 중심 좌표(%) — 예전 자막(pos)은 기본 y 로 자동 변환 */
+  function textXY(tx) {
+    const x = tx.x == null ? 50 : tx.x;
+    const y = tx.y == null ? (POS_Y[tx.pos] == null ? 84 : POS_Y[tx.pos]) : tx.y;
+    return { x: x, y: y };
+  }
+
+  /* 미리보기·저장 양쪽이 똑같이 쓰는 자막 배치 계산 */
+  function textLayout(tx, W, H) {
+    const base = Math.min(W, H) / 720;
+    const fs = Math.max(8, (tx.size || 44) * base);
+    mctx.font = TEXT_FONT(fs, tx.bold);
+    const lines = wrapLines(mctx, tx.text || '', W * 0.86);
+    const lh = fs * 1.3;
+    const blockH = Math.max(lh, lines.length * lh);
+    const p = textXY(tx);
+    const cx = (p.x / 100) * W;
+    const cy = (p.y / 100) * H;
+    const top = cy - blockH / 2;
+    let maxw = 0;
+    if (tx.text) lines.forEach(function (l) { maxw = Math.max(maxw, mctx.measureText(l).width); });
+    const padX = Math.max(10, W * 0.034), padY = fs * 0.46;
+    return { base: base, fs: fs, lh: lh, blockH: blockH, cx: cx, cy: cy, top: top, lines: lines, maxw: maxw, padX: padX, padY: padY };
+  }
+
+  /* 자막이 화면 밖으로 잘려 나가지 않도록 중심 좌표를 제한합니다 */
+  function clampTextPos(tx, x, y) {
+    const { W, H } = dims();
+    const L = textLayout(tx, W, H);
+    const padX = tx.box ? L.padX : 0, padY = tx.box ? L.padY : 0;
+    const lw = Math.max(2, W / 360) * 5;
+    const hw = Math.min(50, ((L.maxw / 2 + padX + lw) / W) * 100);
+    const hh = Math.min(50, ((L.blockH / 2 + padY + lw) / H) * 100);
+    const limX = Math.max(5, hw), limY = Math.max(5, hh);
+    return {
+      x: clamp(x, limX, 100 - limX),
+      y: clamp(y, limY, 100 - limY)
+    };
+  }
+
   function drawTextItem(g, tx, t, W, H) {
     if (!tx.text || t < tx.start - 0.001 || t > tx.end + 0.001) return;
-    const base = Math.min(W, H) / 720;
-    const fs = Math.max(8, tx.size * base);
+    const L = textLayout(tx, W, H);
+    const fs = L.fs, lh = L.lh, blockH = L.blockH, top = L.top, cx = L.cx, cy = L.cy;
 
-    // 등장 효과
+    // 등장 효과 (멈춰서 편집할 때는 자막이 보이도록 효과를 건너뜁니다)
     let animA = 1, animS = 1;
-    if (tx.anim && tx.anim !== 'none') {
+    if (tx.anim && tx.anim !== 'none' && (playing || exporting)) {
       const dur = tx.anim === 'pop' ? 0.34 : 0.3;
       const el = t - tx.start;
       if (el < dur) {
@@ -489,30 +557,19 @@
 
     g.save();
     g.globalAlpha = animA;
-    g.font = (tx.bold ? '800 ' : '600 ') + fs.toFixed(1) + 'px "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif';
+    g.font = TEXT_FONT(fs, tx.bold);
     g.textAlign = 'center';
     g.textBaseline = 'middle';
-    const lines = wrapLines(g, tx.text, W * 0.86);
-    const lh = fs * 1.3;
-    const blockH = Math.max(lh, lines.length * lh);
-    let top;
-    if (tx.pos === 'top') top = H * 0.09;
-    else if (tx.pos === 'mid') top = (H - blockH) / 2;
-    else top = H * 0.91 - blockH;
 
     if (animS !== 1) {
-      const cy = top + blockH / 2;
-      g.translate(W / 2, cy);
+      g.translate(cx, cy);
       g.scale(animS, animS);
-      g.translate(-W / 2, -cy);
+      g.translate(-cx, -cy);
     }
 
     if (tx.box && tx.boxOpacity > 0) {
-      let maxw = 0;
-      lines.forEach(function (l) { maxw = Math.max(maxw, g.measureText(l).width); });
-      const padX = Math.max(10, W * 0.034), padY = fs * 0.46;
       g.fillStyle = hexToRgba(tx.boxColor || '#000000', (tx.boxOpacity / 100).toFixed(2));
-      roundRect(g, W / 2 - maxw / 2 - padX, top - padY, maxw + padX * 2, blockH + padY * 2,
+      roundRect(g, cx - L.maxw / 2 - L.padX, top - L.padY, L.maxw + L.padX * 2, blockH + L.padY * 2,
         Math.max(8, Math.min(W * 0.035, blockH * 0.42)));
       g.fill();
     }
@@ -524,12 +581,12 @@
     if (tx.stroke) {
       g.lineJoin = 'round';
       g.miterLimit = 2;
-      g.lineWidth = Math.max(1, (tx.strokeW || 6) * base);
+      g.lineWidth = Math.max(1, (tx.strokeW || 6) * L.base);
       g.strokeStyle = tx.strokeColor || '#000000';
-      lines.forEach(function (l, i) { g.strokeText(l, W / 2, top + lh * (i + 0.5)); });
+      L.lines.forEach(function (l, i) { g.strokeText(l, cx, top + lh * (i + 0.5)); });
     }
     g.fillStyle = tx.color;
-    lines.forEach(function (l, i) { g.fillText(l, W / 2, top + lh * (i + 0.5)); });
+    L.lines.forEach(function (l, i) { g.fillText(l, cx, top + lh * (i + 0.5)); });
     g.restore();
   }
 
@@ -588,7 +645,7 @@
     drawBoxes(t);
     drawStickers(t);
     for (const tx of S.texts) drawTextItem(ctx, tx, t, W, H);
-    drawGuides();
+    drawGuides(t);
   }
 
   /* ── 시간 표시 ───────────────────────────────────────────── */
@@ -842,7 +899,12 @@
 
   function updateProjInfo() {
     const T = totalDur();
-    $('#projInfo').textContent = RATIO_LABEL[S.ratio] + ' · ' + S.quality + 'p · ' + T.toFixed(1) + '초';
+    const info = $('#projInfo');
+    if (!info) return;
+    const compact = window.innerWidth < 430;
+    info.textContent = compact
+      ? S.ratio + ' · ' + S.quality + 'p · ' + T.toFixed(1) + '초'
+      : RATIO_LABEL[S.ratio] + ' · ' + S.quality + 'p · ' + T.toFixed(1) + '초';
   }
 
   /* ── 패널: 미디어 ────────────────────────────────────────── */
@@ -976,10 +1038,29 @@
       });
   }
 
+  /* 자막 위치(가로·세로 %) 표시와 상/중/하 칩 상태를 맞춥니다 */
+  function syncTextPosUI(tx) {
+    tx = tx || selText();
+    if (!tx) return;
+    const p = textXY(tx);
+    const xs = $('#txX'), ys = $('#txY');
+    if (!xs || !ys) return;
+    xs.value = Math.round(p.x);
+    ys.value = Math.round(p.y);
+    $('#txXV').textContent = (Math.round(p.x * 10) / 10) + '%';
+    $('#txYV').textContent = (Math.round(p.y * 10) / 10) + '%';
+    $$('#txPos .chip').forEach(function (b) {
+      const py = POS_Y[b.dataset.pos];
+      b.classList.toggle('act', Math.abs(p.x - 50) < 0.6 && Math.abs(p.y - py) < 0.6);
+    });
+  }
+
   function refreshTextForm(fill) {
     const tx = selText();
     $('#textForm').hidden = !tx;
     $('#textHint').hidden = !!tx;
+    const paneEl = $('.pane[data-pane="text"]');
+    if (paneEl) paneEl.classList.toggle('has-sel', !!tx);
     if (!tx) return;
     const T = Math.max(totalDur(), 1);
     const st = $('#txStart'), en = $('#txEnd');
@@ -1006,7 +1087,7 @@
     });
     $('#txColorPick').value = /^#[0-9a-f]{6}$/i.test(tx.color) ? tx.color : '#ffffff';
     $$('#txColors .sw').forEach(function (sw) { sw.classList.toggle('act', sw.dataset.color.toLowerCase() === String(tx.color).toLowerCase()); });
-    $$('#txPos .chip').forEach(function (b) { b.classList.toggle('act', b.dataset.pos === tx.pos); });
+    syncTextPosUI(tx);
     $$('#styleChips .chip').forEach(function (b) { b.classList.remove('act'); });
   }
 
@@ -1023,6 +1104,22 @@
     draw(time);
     const ta = $('#txContent');
     try { ta.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  /* 미리보기에서 자막을 톡 눌렀을 때: 키보드 안 띄우고 편집 패널만 엽니다 */
+  function editText(id) {
+    const tx = textById(id);
+    if (!tx) return;
+    S.selText = id;
+    showPane('text');
+    refreshTextList();
+    refreshTextForm(true);
+    renderTimeline();
+    if (time < tx.start - 0.001 || time > tx.end + 0.001) {
+      stopPlayback();
+      setTime(clamp(tx.start + 0.02, 0, Math.max(totalDur(), 0)));
+    }
+    draw(time);
   }
 
   const TEXT_STYLES = {
@@ -1043,6 +1140,7 @@
     const tx = {
       id: uid++, text: '자막을 입력하세요', start: start, end: end,
       size: 44, color: '#ffffff', box: false, boxOpacity: 60, boxColor: '#000000', pos: 'bottom', bold: true,
+      x: 50, y: POS_Y.bottom,
       stroke: false, strokeColor: '#000000', strokeW: 6, shadow: true, anim: 'fade'
     };
     S.texts.push(tx);
@@ -1200,12 +1298,24 @@
   }
 
   function hitTest(nx, ny) {
+    const { W, H } = dims();
+    // 자막이 가장 위에 그려지므로 먼저 확인합니다 (손가락 여유 10px)
+    const slack = Math.max(10, W * 0.02);
+    for (let i = S.texts.length - 1; i >= 0; i--) {
+      const tx = S.texts[i];
+      if (!tx.text) continue;
+      if (time < tx.start - 0.001 || time > tx.end + 0.001) continue;
+      const L = textLayout(tx, W, H);
+      const padX = tx.box ? L.padX : 0, padY = tx.box ? L.padY : 0;
+      const halfW = L.maxw / 2 + padX + slack;
+      const halfH = L.blockH / 2 + padY + slack;
+      if (Math.abs(nx * W - L.cx) <= halfW && Math.abs(ny * H - L.cy) <= halfH) return { kind: 'text', id: tx.id };
+    }
     for (let i = S.boxes.length - 1; i >= 0; i--) {
       const b = S.boxes[i];
       if (time < b.start - 0.001 || time > b.end + 0.001) continue;
       if (nx >= b.x && nx <= b.x + b.w && ny >= b.y && ny <= b.y + b.h) return { kind: 'box', id: b.id };
     }
-    const { W, H } = dims();
     const base = Math.min(W, H) / 720;
     for (let i = S.stickers.length - 1; i >= 0; i--) {
       const s = S.stickers[i];
@@ -1297,7 +1407,9 @@
     const b = $('#btnUndo');
     b.disabled = undos.length === 0;
     b.style.opacity = undos.length === 0 ? .45 : 1;
-    b.querySelector('.undo-txt').textContent = undos.length ? '실행 취소(' + undos.length + ')' : '실행 취소';
+    const compact = window.innerWidth < 430;
+    const base = compact ? '취소' : '실행 취소';
+    b.querySelector('.undo-txt').textContent = undos.length ? base + '(' + undos.length + ')' : base;
   }
 
   function undo() {
@@ -1648,6 +1760,7 @@
     }
     if (added) {
       afterMediaChange();
+      if (isMobileUI()) setPanelOpen(false);
       toast(added + '개 영상을 넣었어요. ▶ 를 눌러 확인해 보세요');
     }
   }
@@ -1674,6 +1787,7 @@
     }
     if (added) {
       afterMediaChange();
+      if (isMobileUI()) setPanelOpen(false);
       toast(added + '개 사진을 넣었어요 (사진은 기본 3초)');
     }
   }
@@ -1841,11 +1955,13 @@
     S.texts.push({
       id: uid++, text: '우리 이안이와 함께한 오늘 🌊', start: 0.4, end: 3.4,
       size: 46, color: '#ffffff', box: false, boxOpacity: 60, boxColor: '#000000', pos: 'bottom', bold: true,
+      x: 50, y: POS_Y.bottom,
       stroke: false, strokeColor: '#000000', strokeW: 6, shadow: true, anim: 'pop'
     });
     S.texts.push({
       id: uid++, text: '샘플이에요 — 자막을 눌러 고쳐 보세요', start: 3.6, end: 6.4,
       size: 34, color: '#3b2b5a', box: true, boxOpacity: 92, boxColor: '#ffd9e8', pos: 'bottom', bold: true,
+      x: 50, y: POS_Y.bottom,
       stroke: false, strokeColor: '#000000', strokeW: 6, shadow: false, anim: 'fade'
     });
 
@@ -1860,12 +1976,38 @@
     draw(time);
     toast('샘플을 불러왔어요. ▶ 를 눌러 보세요!');
     showPane('clip');
+    if (isMobileUI()) setPanelOpen(false);
   }
 
   /* ── 탭 ─────────────────────────────────────────────────── */
+  function isMobileUI() { return window.innerWidth < 900; }
+
+  function setPanelOpen(open) {
+    const panel = $('.panel');
+    panel.classList.toggle('collapsed', !open);
+    $('#app').classList.toggle('panel-open', !!open && isMobileUI());
+    const grip = $('#btnPanelGrip');
+    if (grip) grip.setAttribute('aria-expanded', open ? 'true' : 'false');
+    requestAnimationFrame(fitCanvas);
+  }
+
+  function setBigView(on) {
+    const app = $('#app');
+    app.classList.toggle('big-preview', !!on);
+    app.classList.toggle('panel-open', !on && isMobileUI() && !$('.panel').classList.contains('collapsed'));
+    const b = $('#btnBigView');
+    if (b) {
+      b.textContent = on ? '↩ 원래대로' : '🔍 크게';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    requestAnimationFrame(fitCanvas);
+    setTimeout(fitCanvas, 180);
+  }
+
   function showPane(name) {
     S.tab = name;
-    $('.panel').classList.remove('collapsed');
+    setPanelOpen(true);
+    $('.panel').dataset.pane = name;
     $$('.tab').forEach(function (b) { b.classList.toggle('act', b.dataset.tab === name); });
     $$('.pane').forEach(function (p) { p.hidden = p.dataset.pane !== name; });
     if (name === 'clip') refreshClipUI();
@@ -1894,8 +2036,9 @@
         '<ol class="help-list">' +
         '<li><b>영상·사진 올리기</b> — 첫 화면의 큰 버튼을 누르거나, 미디어 탭에서 올려요.</li>' +
         '<li><b>클립 탭</b> — 타임라인에서 클립을 탭하면 앞뒤 자르기·나누기·확대가 나와요. 클립 사이 <b>전환 효과</b>·<b>돌리기</b>·<b>흐린 배경</b>도 여기 있어요.</li>' +
-        '<li><b>자막 탭</b> — 재생 위치에 자막을 넣고, 스타일 칩과 <b>외곽선·등장 효과</b>로 꾸며요.</li>' +
+        '<li><b>자막 탭</b> — 재생 위치에 자막을 넣고, 스타일 칩과 <b>외곽선·등장 효과</b>로 꾸며요. 미리보기의 자막을 <b>손가락으로 끌어서</b> 원하는 곳에 놓을 수 있어요.</li>' +
         '<li><b>요소 탭</b> — 이모지 스티커와 <b>가리기(모자이크·블러)</b> 박스를 넣어요. 미리보기에서 <b>끌어서 옮길 수 있어요.</b></li>' +
+        '<li><b>🔍 크게</b> — 미리보기 아래 오른쪽 버튼을 누르면 타임라인·패널을 접고 미리보기만 크게 봐요. 위치 맞추기 편해요.</li>' +
         '<li><b>소리 탭</b> — 배속(0.5·1·1.5·2배), 원본 음량, 배경음악, <b>효과음(띠링·찰칵·뽕·쉭)</b>을 넣어요.</li>' +
         '<li><b>필터 탭</b> — 원본·선명·따뜻·시네마·흑백 프리셋으로 분위기를 바꿔요.</li>' +
         '<li><b>저장</b> — 오른쪽 위 저장을 누르면 영상 파일로 내려받아요.</li>' +
@@ -1951,12 +2094,17 @@
     $('#tabs').addEventListener('click', function (e) {
       const b = e.target.closest('.tab');
       if (!b) return;
-      if (b.dataset.tab === S.tab) {
-        // 같은 탭을 한 번 더 누르면 패널을 접었다 편다 (휴대폰에서 미리보기 크게)
-        if (window.innerWidth < 900) $('.panel').classList.toggle('collapsed');
+      const panel = $('.panel');
+      if (b.dataset.tab === S.tab && isMobileUI()) {
+        // 같은 탭을 한 번 더 누르면 패널을 접었다 편다 (미리보기 크게)
+        setPanelOpen(panel.classList.contains('collapsed'));
         return;
       }
       showPane(b.dataset.tab);
+    });
+    $('#btnPanelGrip').addEventListener('click', function () { setPanelOpen(false); });
+    $('#btnBigView').addEventListener('click', function () {
+      setBigView(!$('#app').classList.contains('big-preview'));
     });
 
     /* 미디어 */
@@ -2132,6 +2280,10 @@
       pushUndo();
       const st = TEXT_STYLES[b.dataset.style];
       Object.assign(tx, st);
+      if (st.pos) {
+        const c = clampTextPos(tx, 50, POS_Y[st.pos]);
+        tx.x = c.x; tx.y = c.y;
+      }
       refreshTextForm(true);
       draw(time);
       toast('자막 스타일을 바꿨어요');
@@ -2181,7 +2333,23 @@
       const tx = selText(); if (!tx) return;
       pushUndo();
       tx.pos = b.dataset.pos;
-      $$('#txPos .chip').forEach(function (x) { x.classList.toggle('act', x === b); });
+      const c = clampTextPos(tx, 50, POS_Y[b.dataset.pos]);
+      tx.x = c.x; tx.y = c.y;
+      syncTextPosUI(tx);
+      draw(time);
+    });
+    bindRange($('#txX'), function (v) {
+      const tx = selText(); if (!tx) return;
+      const c = clampTextPos(tx, v, textXY(tx).y);
+      tx.x = c.x; tx.y = c.y;
+      syncTextPosUI(tx);
+      draw(time);
+    });
+    bindRange($('#txY'), function (v) {
+      const tx = selText(); if (!tx) return;
+      const c = clampTextPos(tx, textXY(tx).x, v);
+      tx.x = c.x; tx.y = c.y;
+      syncTextPosUI(tx);
       draw(time);
     });
     $('#txBox').addEventListener('change', function () {
@@ -2475,8 +2643,9 @@
       refreshTextForm(false); draw(time);
     });
 
-    /* 미리보기에서 스티커·가리기 박스 끌어 옮기기 */
+    /* 미리보기에서 자막·스티커·가리기 박스 끌어 옮기기 (손가락 60fps) */
     let dragItem = null;
+    let dragRaf = 0;
     function canvasPos(e) {
       const r = canvas.getBoundingClientRect();
       return {
@@ -2484,38 +2653,88 @@
         ny: clamp((e.clientY - r.top) / Math.max(1, r.height), 0, 1)
       };
     }
+    function dragTarget(kind, id) {
+      if (kind === 'box') return boxById(id);
+      if (kind === 'sticker') return stickerById(id);
+      return textById(id);
+    }
+    /* 드래그 중에는 캔버스만 다시 그립니다 (DOM 재렌더·Undo 저장 없음) */
+    function scheduleDragDraw() {
+      if (dragRaf) return;
+      dragRaf = requestAnimationFrame(function () {
+        dragRaf = 0;
+        if (dragItem) draw(time);
+      });
+    }
     canvas.addEventListener('pointerdown', function (e) {
-      if (!S.boxes.length && !S.stickers.length) return;
+      if (!S.boxes.length && !S.stickers.length && !S.texts.length) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
       const p = canvasPos(e);
       const hit = hitTest(p.nx, p.ny);
       if (!hit) return;
-      if (hit.kind === 'box') { S.selBox = hit.id; S.selSticker = null; }
-      else { S.selSticker = hit.id; S.selBox = null; }
-      showPane('fx');
-      setFxSub(hit.kind === 'box' ? 'box' : 'sticker');
-      refreshFxUI();
-      const item = hit.kind === 'box' ? boxById(hit.id) : stickerById(hit.id);
+      const item = dragTarget(hit.kind, hit.id);
       if (!item) return;
+      if (hit.kind === 'box') { S.selBox = hit.id; S.selSticker = null; }
+      else if (hit.kind === 'sticker') { S.selSticker = hit.id; S.selBox = null; }
+      else { S.selText = hit.id; S.selBox = null; S.selSticker = null; }
+      const pxy = hit.kind === 'text' ? textXY(item) : { x: item.x * 100, y: item.y * 100 };
       pushUndo();
-      dragItem = { kind: hit.kind, id: hit.id, dx: p.nx - item.x, dy: p.ny - item.y };
+      dragItem = {
+        kind: hit.kind, id: hit.id,
+        dx: p.nx - pxy.x / 100, dy: p.ny - pxy.y / 100,
+        moved: false, x0: e.clientX, y0: e.clientY
+      };
       try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      canvas.classList.add('dragging');
       e.preventDefault();
+      draw(time);
     });
     canvas.addEventListener('pointermove', function (e) {
       if (!dragItem) return;
+      e.preventDefault();
+      if (!dragItem.moved && (Math.abs(e.clientX - dragItem.x0) > 2 || Math.abs(e.clientY - dragItem.y0) > 2)) dragItem.moved = true;
       const p = canvasPos(e);
+      const it = dragTarget(dragItem.kind, dragItem.id);
+      if (!it) return;
       if (dragItem.kind === 'box') {
-        const b = boxById(dragItem.id);
-        if (b) { b.x = clamp(p.nx - dragItem.dx, 0, 1 - b.w); b.y = clamp(p.ny - dragItem.dy, 0, 1 - b.h); }
+        it.x = clamp(p.nx - dragItem.dx, 0, 1 - it.w);
+        it.y = clamp(p.ny - dragItem.dy, 0, 1 - it.h);
+      } else if (dragItem.kind === 'sticker') {
+        it.x = clamp(p.nx - dragItem.dx, 0.02, 0.98);
+        it.y = clamp(p.ny - dragItem.dy, 0.02, 0.98);
       } else {
-        const s = stickerById(dragItem.id);
-        if (s) { s.x = clamp(p.nx - dragItem.dx, 0.02, 0.98); s.y = clamp(p.ny - dragItem.dy, 0.02, 0.98); }
+        const c = clampTextPos(it, (p.nx - dragItem.dx) * 100, (p.ny - dragItem.dy) * 100);
+        it.x = c.x;
+        it.y = c.y;
       }
-      refreshFxUI();
+      scheduleDragDraw();
+    });
+    function endDrag() {
+      if (!dragItem) return;
+      const d = dragItem;
+      dragItem = null;
+      if (dragRaf) { cancelAnimationFrame(dragRaf); dragRaf = 0; }
+      canvas.classList.remove('dragging');
+      if (d.kind === 'text') {
+        if (!d.moved) editText(d.id);
+        else { syncTextPosUI(textById(d.id)); renderTimeline(); draw(time); }
+      } else {
+        if (!d.moved) {
+          showPane('fx');
+          setFxSub(d.kind === 'box' ? 'box' : 'sticker');
+        }
+        refreshFxUI();
+        draw(time);
+      }
+    }
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', function () {
+      if (!dragItem) return;
+      dragItem = null;
+      if (dragRaf) { cancelAnimationFrame(dragRaf); dragRaf = 0; }
+      canvas.classList.remove('dragging');
       draw(time);
     });
-    canvas.addEventListener('pointerup', function () { dragItem = null; });
-    canvas.addEventListener('pointercancel', function () { dragItem = null; });
 
     /* 타임라인 조작 */
     const trackArea = $('#tl');
@@ -2567,7 +2786,34 @@
       if (exporting) { e.preventDefault(); e.returnValue = ''; }
     });
 
-    window.addEventListener('resize', function () { fitCanvas(); draw(time); });
+    /* 키보드가 올라오면 실제 보이는 높이에 맞춰 앱을 줄임 (입력칸이 가려지지 않게) */
+    function syncAppHeight() {
+      const vv = window.visualViewport;
+      const h = vv ? vv.height : window.innerHeight;
+      document.documentElement.style.setProperty('--app-h', Math.round(h) + 'px');
+      // 키보드가 올라와 화면이 아주 낮아지면 편집칸이 가려지지 않게 군살을 뺍니다
+      $('#app').classList.toggle('kb-open', h < 480);
+      requestAnimationFrame(fitCanvas);
+    }
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncAppHeight);
+      window.visualViewport.addEventListener('scroll', syncAppHeight);
+    }
+    syncAppHeight();
+    $('#txContent').addEventListener('focus', function () {
+      setTimeout(function () {
+        try { $('#txContent').scrollIntoView({ block: 'center' }); } catch (e) {}
+        syncAppHeight();
+      }, 280);
+    });
+
+    window.addEventListener('resize', function () {
+      fitCanvas();
+      draw(time);
+      updateProjInfo();
+      updateUndoBtn();
+      if (isMobileUI()) $('#app').classList.toggle('panel-open', !$('.panel').classList.contains('collapsed'));
+    });
     if (window.ResizeObserver) {
       new ResizeObserver(function () { fitCanvas(); draw(time); }).observe(stageEl);
     }
@@ -2585,6 +2831,9 @@
     setTime(0);
     draw(0);
     showPane('media');
+    // 휴대폰은 처음에 패널을 접어 미리보기를 크게 보여 줌
+    if (isMobileUI()) setPanelOpen(false);
+    updateProjInfo();
     $('#emptyState').hidden = S.clips.length > 0;
   }
 

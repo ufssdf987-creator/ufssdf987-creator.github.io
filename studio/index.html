@@ -17,9 +17,9 @@
   <header class="topbar">
     <div class="brand">
       <span class="logo">🎬</span>
-      <div>
-        <b>영상 편집 스튜디오</b>
-        <small id="projInfo">9:16 쇼츠 · 720p · 0.0초</small>
+      <div class="brand-txt">
+        <b><span class="t-full">영상 편집 </span>스튜디오</b>
+        <small id="projInfo">9:16 · 720p · 0.0초</small>
       </div>
     </div>
     <div class="top-actions">
@@ -49,8 +49,7 @@
     <section class="stage-col">
       <div class="stage" id="stage">
         <div class="canvas-wrap" id="canvasWrap"><canvas id="canvas"></canvas></div>
-        <div class="empty" id="emptyState">
-          <div class="empty-card">
+        <div class="empty" id="emptyState">          <div class="empty-card">
             <div class="empty-emoji">🎬</div>
             <h2>영상 편집, 여기서 바로</h2>
             <p>휴대폰에 있는 영상·사진을 올리면<br>자르고, 자막 넣고, 바로 저장할 수 있어요.</p>
@@ -64,6 +63,7 @@
         <button class="play-btn" id="btnPlay" aria-label="재생">▶</button>
         <button class="icon-btn" id="btnStart" aria-label="처음으로">⏮</button>
         <div class="timecode"><span id="tCur">00:00.0</span><i>/</i><span id="tTotal">00:00.0</span></div>
+        <button class="btn-ghost big-toggle" id="btnBigView" aria-pressed="false" aria-label="미리보기 크게 보기">🔍 크게</button>
         <button class="btn-ghost" id="btnQuickText">＋ 자막</button>
       </div>
     </section>
@@ -83,6 +83,7 @@
 
     <!-- 하단 패널 -->
     <aside class="panel">
+      <button class="panel-grip" id="btnPanelGrip" aria-label="편집 패널 접기"><i></i><span>접기</span></button>
       <nav class="tabs" id="tabs">
         <button class="tab act" data-tab="media"><i>🎞️</i>미디어</button>
         <button class="tab" data-tab="clip"><i>✂️</i>클립</button>
@@ -205,7 +206,7 @@
             <button class="btn-primary small" id="btnAddText">＋ 자막 넣기</button>
           </div>
           <div class="text-list" id="textList"></div>
-          <p class="hint" id="textHint">재생 위치에 자막이 들어가요. 자막을 탭하면 아래에서 꾸밀 수 있어요.</p>
+          <p class="hint" id="textHint">재생 위치에 자막이 들어가요. 자막을 탭하면 아래에서 꾸밀 수 있고, <b>미리보기에서 끌어서 위치를 옮길 수 있어요.</b></p>
 
           <div id="textForm" hidden>
             <div class="group" style="border-top:1px solid #1e2534; margin-top:11px;">
@@ -249,6 +250,9 @@
                 <button class="chip act" data-pos="mid">중앙</button>
                 <button class="chip" data-pos="bottom">하단</button>
               </div>
+              <label class="srow mini"><span class="srow-lbl">가로</span><input type="range" id="txX" min="0" max="100" step="1"><em id="txXV">50%</em></label>
+              <label class="srow mini"><span class="srow-lbl">세로</span><input type="range" id="txY" min="0" max="100" step="1"><em id="txYV">84%</em></label>
+              <p class="hint mini-hint" id="txDragHint">미리보기의 자막을 <b>손가락으로 끌어서</b> 원하는 곳에 놓으세요.</p>
             </div>
             <div class="group">
               <div class="group-head">글자 꾸미기</div>

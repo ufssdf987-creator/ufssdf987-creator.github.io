@@ -64,7 +64,7 @@ input,textarea,select{font-family:inherit; color:inherit;}
 }
 
 /* ── 레이아웃 ───────────────────────────────────────────────── */
-.app{display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden;}
+.app{display:flex; flex-direction:column; height:100vh; height:100dvh; height:var(--app-h,100dvh); overflow:hidden;}
 
 .topbar{
   display:flex; align-items:center; justify-content:space-between; gap:8px;
@@ -109,7 +109,23 @@ input,textarea,select{font-family:inherit; color:inherit;}
   border:1px solid var(--line);
 }
 .canvas-wrap{max-width:100%; max-height:100%; display:flex; align-items:center; justify-content:center;}
-#canvas{max-width:100%; max-height:100%; display:block; background:#000; border-radius:6px; box-shadow:0 10px 30px rgba(0,0,0,.5);}
+#canvas{max-width:100%; max-height:100%; display:block; background:#000; border-radius:6px; box-shadow:0 10px 30px rgba(0,0,0,.5);
+  touch-action:none; -webkit-user-select:none; user-select:none; cursor:grab;}
+#canvas.dragging{cursor:grabbing;}
+.brand-txt{min-width:0;}
+
+/* 미리보기 크게 보기 토글 (휴대폰 전용 · 재생 바에 붙음) */
+.big-toggle{display:none; align-items:center; height:38px; padding:0 10px; font-size:12px; white-space:nowrap;}
+.big-toggle[aria-pressed="true"]{border-color:var(--accent); color:#ded9ff; background:rgba(51,42,90,.86);}
+
+/* 하단 패널 접기 그립 */
+.panel{position:relative;}
+.panel-grip{
+  display:none; align-items:center; justify-content:center; gap:6px;
+  height:22px; flex:0 0 22px; color:#8f9ab8; font-size:10.5px; font-weight:800; letter-spacing:.02em;
+}
+.panel-grip i{width:42px; height:4px; border-radius:99px; background:#3b465f;}
+.panel-grip span{position:absolute; right:12px;}
 
 .empty{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:16px;
   background:linear-gradient(180deg,rgba(10,12,17,.86),rgba(10,12,17,.94)); backdrop-filter:blur(3px);}
@@ -200,6 +216,7 @@ input,textarea,select{font-family:inherit; color:inherit;}
   .panel.collapsed{height:var(--tab-h);}
   .panel.collapsed .panes{display:none;}
   .panel.collapsed .tabs{border-bottom:0;}
+  .app.panel-open .panel-grip{display:flex;}
 }
 .tabs{display:flex; height:var(--tab-h); flex:0 0 auto; padding:0 4px; border-bottom:1px solid #1e2534;}
 .tab{
@@ -389,10 +406,106 @@ textarea{resize:none; line-height:1.45;}
 @media (min-width:1200px){
   .main{grid-template-columns:minmax(0,1fr) 430px;}
 }
-/* 아주 낮은 화면(가로 모드 휴대폰) */
-@media (max-height:640px) and (max-width:899px){
-  :root{--panel-h:200px; --tl-h:112px; --tab-h:50px;}
-  .brand small{display:none;}
-  .transport{padding:6px 2px;}
-  .play-btn{width:46px;height:46px;}
+/* 자막 위치 미세 조정 (가로·세로) */
+.srow.mini{min-height:30px;}
+.srow.mini > .srow-lbl{width:30px; font-size:10.5px;}
+.srow.mini > em{width:46px; font-size:10.5px; color:#c9d2ea;}
+.mini-hint{font-size:10.5px; margin-top:5px; line-height:1.45;}
+
+/* ── 휴대폰: 화면 세로를 미리보기에 최대한 (주소창 뺀 650~844px) ── */
+@media (max-width:899px){
+  :root{--tab-h:52px; --tl-h:92px;}
+  .topbar{height:48px; padding:0 10px; gap:6px;}
+  .brand{gap:7px;}
+  .brand .logo{width:32px;height:32px;border-radius:10px;font-size:15px;}
+  .brand b{font-size:13.5px; letter-spacing:-.03em;}
+  .brand small{font-size:10px; letter-spacing:-.02em;}
+  .brand .t-full{display:none;}
+  .top-actions{gap:5px;}
+  .top-actions .icon-btn{width:36px;height:36px;font-size:14px;border-radius:10px;}
+  .top-actions .btn-ghost{height:36px;padding:0 9px;font-size:11.5px;border-radius:10px;gap:3px;}
+  .top-actions .btn-primary{height:36px;padding:0 14px;font-size:13px;border-radius:10px;}
+  .ratios{padding:0 10px 5px;gap:5px;}
+  .ratios .chip{height:34px;padding:0 9px;font-size:11.5px;}
+  .ratio-chip b{font-size:11.5px;}
+  .ratio-chip small{font-size:8px;}
+  .q-chip{font-size:11.5px;padding:0 10px;}
+  .stage-col{padding:0 8px;}
+  .stage{border-radius:14px;}
+  .transport{padding:6px 0;gap:6px;}
+  .play-btn{width:46px;height:46px;font-size:17px;}
+  .transport .icon-btn{width:38px;height:38px;}
+  .timecode{font-size:12.5px;}
+  .transport .btn-ghost{height:38px;font-size:12.5px;padding:0 12px;}
+  .timeline{height:var(--tl-h);padding:4px 8px 6px;}
+  .ruler{height:14px;margin-left:38px;font-size:9px;}
+  .tracks{height:calc(100% - 14px);gap:3px;}
+  .track{grid-template-columns:34px 1fr;gap:4px;}
+  .tlabel{font-size:9px;}
+  .phl{left:38px;}
+  .panel{height:clamp(200px,32dvh,300px); transition:height .18s ease;}
+  .panel.collapsed{height:var(--tab-h);}
+  .tabs{height:var(--tab-h);}
+  /* 자막을 고르면 제목줄을 접어 '내용' 입력칸이 바로 보이게 */
+  .panel[data-pane="text"] .pane.has-sel .pane-title{display:none;}
+  .tab{font-size:10px;}
+  .tab i{font-size:15px;}
+  .panes{padding:6px 12px calc(8px + env(safe-area-inset-bottom));}
+  .pane-title{margin:0 0 4px;}
+  .pane-title b{font-size:13px;}
+  .btn-primary.small{height:30px; padding:0 12px; font-size:12px;}
+  .group{padding:6px 0;}
+  .group-head{margin-bottom:4px;font-size:11.5px;}
+  .srow{min-height:34px;gap:8px;}
+  .srow > span{width:38px;font-size:11px;}
+  input[type=range]{height:32px;}
+  .switch-row{min-height:34px;font-size:12px;}
+  .hint{margin:5px 0 0;font-size:11px;}
+  textarea{padding:6px 10px;font-size:13.5px;border-radius:10px;}
+  .btn-row{margin-top:6px;}
+  /* 목록은 한 줄 가로 스크롤로 → '내용' 입력칸이 스크롤 없이 바로 보이게 */
+  #textList,#stickerList,#boxList,#sfxList{flex-direction:row; overflow-x:auto; gap:5px; padding-bottom:0; scrollbar-width:none;}
+  #textList::-webkit-scrollbar,#stickerList::-webkit-scrollbar,#boxList::-webkit-scrollbar,#sfxList::-webkit-scrollbar{display:none;}
+  #textList .titem,#stickerList .titem,#boxList .titem,#sfxList .titem{flex:0 0 auto; width:auto; max-width:54vw; min-height:30px; padding:5px 9px; font-size:12px;}
+  .text-list .titem .tx{max-width:34vw;}
+  .pane-empty{padding:12px 10px;font-size:12px;}
+  /* 패널이 열려 있으면 타임라인은 얇은 한 줄로 (미리보기 높이 확보) */
+  .app.panel-open .ratios{display:none;}
+  .app.panel-open .timeline{height:56px; padding-top:3px;}
+  .app.panel-open .timeline .track:nth-child(n+2){display:none;}
+  .app.panel-open .ruler{height:14px;}
+  .app.panel-open .tracks{height:calc(100% - 14px);}
+  /* 원터치 크게 보기: 비율줄·타임라인·패널을 접음 */
+  .app.big-preview .ratios,
+  .app.big-preview .timeline,
+  .app.big-preview .panel{display:none;}
+  .app.big-preview .stage-col{padding:0 5px;}
+  .app.big-preview .stage{border-radius:10px;}
+  .app.big-preview .transport{padding:7px 0 8px;}
+  .transport .big-toggle{display:inline-flex; margin-left:auto; padding:0 9px;}
+  .transport #btnQuickText{margin-left:6px;}
+  .toast{bottom:calc(var(--tab-h) + 14px); max-width:78vw;}
+  .app.big-preview .toast{bottom:74px;}
+  /* 키보드가 올라와 화면이 낮아지면 미리보기·군살을 줄이고 입력칸을 지킴 */
+  .app.kb-open .topbar,
+  .app.kb-open .ratios,
+  .app.kb-open .timeline,
+  .app.kb-open .transport{display:none;}
+  .app.kb-open .stage{min-height:80px; border-radius:0;}
+  .app.kb-open .panel{border-radius:16px 16px 0 0;}
 }
+
+/* 주소창·툴바를 뺀 실제 높이가 650px 안팎인 휴대폰은 한 단계 더 알차게 */
+@media (max-width:899px) and (max-height:700px){
+  :root{--tl-h:84px;}
+  .topbar{height:46px;}
+  .ratios .chip{height:32px;}
+  .panel{height:clamp(196px, 33dvh, 258px);}
+  .transport{padding:5px 0 6px;}
+  .empty-card h2{font-size:17px;}
+  .empty-card p{font-size:12px; margin-bottom:10px;}
+  .empty-card .btn-primary.big{height:48px;}
+  .empty-card .btn-ghost.big{height:44px;}
+  .empty-emoji{font-size:28px; margin-bottom:2px;}
+}
+
