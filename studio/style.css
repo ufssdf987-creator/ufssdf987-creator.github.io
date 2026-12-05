@@ -408,6 +408,10 @@ textarea{resize:none; line-height:1.45;}
 }
 /* 자막 위치 미세 조정 (가로·세로) */
 .tx-first{border-top:1px solid #1e2534; margin-top:11px;}
+.tx-posline{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin:0 0 2px; font-size:11px;
+  font-weight:800; color:#9fa9c4; font-variant-numeric:tabular-nums;}
+.tx-posline b{color:#cfc9ff; font-size:11px;}
+.tx-posline span{color:#c3cce4;}
 .srow.mini{min-height:30px;}
 .srow.mini > .srow-lbl{width:30px; font-size:10.5px;}
 .srow.mini > em{width:46px; font-size:10.5px; color:#c9d2ea;}

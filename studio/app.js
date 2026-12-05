@@ -1049,6 +1049,11 @@
     ys.value = Math.round(p.y);
     $('#txXV').textContent = (Math.round(p.x * 10) / 10) + '%';
     $('#txYV').textContent = (Math.round(p.y * 10) / 10) + '%';
+    const line = $('#txPosLine');
+    if (line) {
+      const v = line.querySelector('span');
+      if (v) v.textContent = '가로 ' + (Math.round(p.x * 10) / 10) + '% · 세로 ' + (Math.round(p.y * 10) / 10) + '%';
+    }
     $$('#txPos .chip').forEach(function (b) {
       const py = POS_Y[b.dataset.pos];
       b.classList.toggle('act', Math.abs(p.x - 50) < 0.6 && Math.abs(p.y - py) < 0.6);
