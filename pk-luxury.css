@@ -362,7 +362,13 @@ img.brand-mark,
 .brand-mark svg,
 .brand__mark svg,
 .brand-logo svg {
-  filter: grayscale(1) sepia(.35) brightness(.95);
+  filter: grayscale(1) sepia(.5) saturate(1.8) brightness(1.5);
+}
+
+:root[data-theme="light"] .brand-mark svg,
+:root[data-theme="light"] .brand__mark svg,
+:root[data-theme="light"] .brand-logo svg {
+  filter: grayscale(1) sepia(.5) saturate(1.6) brightness(.9);
 }
 
 /* 형광펜 강조 — 초록·분홍 마커 대신 브라스 마커 */
