@@ -293,6 +293,83 @@ h1 {
 .hero-cta__note + .hero-cta__note { margin-top: 2px; }
 .hero-cta__note b { color: var(--rose-deep); }
 
+/* ── 상단 후킹 배너(매일 적립 인증) ───────────────────── */
+.hook-banner {
+  display: block;
+  margin: 4px 0 18px;
+  padding: 12px 15px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(216, 180, 140, .42);
+  background:
+    radial-gradient(120% 150% at 88% -20%, rgba(228, 205, 160, .24), transparent 58%),
+    linear-gradient(135deg, #2b1622 0%, #4a2233 62%, #6c3145 100%);
+  color: #fbeee6;
+  text-decoration: none;
+  box-shadow: 0 16px 30px -22px rgba(58, 31, 43, .9);
+  transition: transform .16s, box-shadow .16s, border-color .16s;
+}
+.hook-banner:hover,
+.hook-banner:focus-visible {
+  transform: translateY(-1px);
+  border-color: rgba(244, 209, 154, .8);
+  box-shadow: 0 20px 34px -22px rgba(58, 31, 43, 1);
+}
+.hook-banner__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+.hook-banner__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  color: #f3d9a8;
+}
+.hook-banner__live i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7ee0a8;
+  box-shadow: 0 0 0 3px rgba(126, 224, 168, .22);
+}
+.hook-banner__zero {
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #f8e0d5;
+  border: 1px solid rgba(248, 224, 213, .34);
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+.hook-banner__zero b { color: #ffe9d7; font-weight: 800; }
+.hook-banner__main { display: flex; align-items: center; gap: 10px; }
+.hook-banner__copy {
+  flex: 1;
+  min-width: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -.02em;
+}
+.hook-banner__copy b { color: #f6d7a4; font-weight: 800; }
+.hook-banner__go {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 209, 154, .48);
+  background: rgba(244, 209, 154, .1);
+  color: #f4d19a;
+}
+
 /* ── 핵심 매력 3 ───────────────────────────────────────── */
 .wins { margin-bottom: 20px; }
 .wins__grid {
@@ -1887,6 +1964,8 @@ body.lb-open { overflow: hidden; }
   .tab { font-size: 12.5px; gap: 5px; padding: 10px 4px; }
   .tab__num { display: none; }
   .hero { padding-top: 6px; }
+  .hook-banner { margin-bottom: 14px; padding: 11px 13px 12px; }
+  .hook-banner__copy { font-size: 14px; }
   .hero-cta { flex-direction: column; margin-top: 16px; }
   .hero-cta__primary, .hero-cta__ghost { width: 100%; padding: 15px 16px; }
   .hero-cta__note { font-size: 11.5px; }
