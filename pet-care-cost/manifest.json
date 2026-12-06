@@ -9,9 +9,13 @@
   "orientation": "portrait",
   "lang": "ko",
   "dir": "ltr",
-  "theme_color": "#0e1726",
-  "background_color": "#eef2f8",
-  "categories": ["finance", "lifestyle", "utilities"],
+  "theme_color": "#141311",
+  "background_color": "#141311",
+  "categories": [
+    "finance",
+    "lifestyle",
+    "utilities"
+  ],
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -37,13 +41,23 @@
       "name": "월 양육비 계산",
       "short_name": "양육비",
       "url": "./index.html#inputCard",
-      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "펫보험 손익분기",
       "short_name": "펫보험",
       "url": "./index.html#hospitalCard",
-      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

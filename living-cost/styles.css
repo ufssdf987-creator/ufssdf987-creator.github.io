@@ -135,7 +135,7 @@ a:hover { text-decoration: underline; }
   top: -60px;
   z-index: 100;
   background: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
   padding: 10px 16px;
   border-radius: 10px;
   font-weight: 700;

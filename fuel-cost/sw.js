@@ -4,7 +4,7 @@
  */
 'use strict';
 
-var VERSION = '1.1.0';
+var VERSION = '1.1.1';
 var CACHE_NAME = 'fcx-v' + VERSION;
 var CORE_ASSETS = [
   './',

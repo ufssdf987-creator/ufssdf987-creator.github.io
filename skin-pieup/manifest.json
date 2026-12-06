@@ -8,11 +8,19 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui", "browser"],
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
   "orientation": "portrait-primary",
-  "background_color": "#fdf8f5",
-  "theme_color": "#2b1622",
-  "categories": ["health", "shopping", "lifestyle"],
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "categories": [
+    "health",
+    "shopping",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -38,19 +46,34 @@
       "name": "피부 루틴",
       "short_name": "루틴",
       "url": "./index.html#routine",
-      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "파이업 구조·시뮬레이터",
       "short_name": "파이업",
       "url": "./index.html#system",
-      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "크리에이터 시작 가이드",
       "short_name": "시작 가이드",
       "url": "./index.html#start",
-      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ],
   "prefer_related_applications": false

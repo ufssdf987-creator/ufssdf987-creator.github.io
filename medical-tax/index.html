@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light">
+<html data-pk-app="medical-tax" lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <!-- Google tag (gtag.js) -->
@@ -10,6 +10,7 @@
   gtag('js', new Date());
   gtag('config', 'G-VT5ZN84FWQ');
 </script>
+<script>/*pk-theme-boot*/try{var t=localStorage.getItem("pickle-theme")||localStorage.getItem("hub-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>의료비 세액공제·실손 차감 계산기 2026 | 3% 문턱·난임 30%·부부 몰아주기</title>
 <meta name="description" content="2026년 의료비 세액공제를 계산합니다. 총급여 3% 문턱, 700만원 한도, 난임 30%·미숙아 20%, 실손보험금 차감, 안경 50만·산후조리원 200만원까지. 실손 청구 유불리와 부부 몰아주기까지.">
@@ -78,24 +79,30 @@
 </script>
 <!-- Google AdSense — 사이트 확인·광고 로딩용 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+<!-- pk-luxury/v1 — 공통 럭셔리 테마(웜 옵시디언 · 샴페인 브라스) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="../pk-luxury.css">
 <style id="pkNextStyle">
-.pk-next{max-width:960px;margin:28px auto 0;padding:18px;border:1px solid rgba(148,163,184,.28);border-radius:18px}
-.pk-next-kicker{margin:0 0 4px;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#2563eb}
+.pk-next{max-width:960px;margin:28px auto 0;padding:18px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:12px}
+.pk-next-kicker{margin:0 0 4px;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand, #C5A46D)}
 .pk-next h2{margin:0 0 6px;font-size:18.5px;line-height:1.35;letter-spacing:-.02em}
 .pk-next-sub{margin:0 0 14px;font-size:13.5px;line-height:1.6;opacity:.72}
 .pk-next-grid{display:grid;grid-template-columns:1fr;gap:10px}
 @media (min-width:520px){.pk-next-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
-.pk-next-card{display:block;padding:14px 16px;border:1px solid rgba(148,163,184,.35);border-radius:14px;background:rgba(148,163,184,.10);text-decoration:none;color:inherit}
+.pk-next-card{display:block;padding:14px 16px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:10px;background:var(--brand-soft, rgba(197,164,109,.08));text-decoration:none;color:inherit}
+.pk-next-card:hover,.pk-next-card:focus-visible{border-color:var(--brand, #C5A46D)}
 .pk-next-card strong{display:block;font-size:14.5px;line-height:1.4}
 .pk-next-card span{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;opacity:.72}
 </style>
 <style id="pkProfitStyle">
 .pk-profit{width:100%;max-width:960px;margin:20px auto 0;padding:0 16px;box-sizing:border-box}
-.pk-profit-inner{display:flex;flex-direction:column;gap:9px;padding:14px 16px;border:1px solid rgba(37,99,235,.22);border-radius:16px;background:linear-gradient(135deg,rgba(37,99,235,.07),rgba(251,146,60,.10))}
+.pk-profit-inner{display:flex;flex-direction:column;gap:9px;padding:14px 16px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:12px;background:linear-gradient(135deg, rgba(197,164,109,.07), rgba(217,119,87,.06))}
 .pk-profit-row{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.55;font-weight:700;color:inherit;text-decoration:none}
 .pk-profit-row:hover .pk-profit-text,.pk-profit-row:focus-visible .pk-profit-text{text-decoration:underline}
-.pk-profit-tag{flex:0 0 auto;margin-top:2px;padding:2px 7px;border-radius:999px;background:#2563eb;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.02em}
-.pk-profit-pieup .pk-profit-tag{background:#f59e0b}
+.pk-profit-tag{flex:0 0 auto;margin-top:2px;padding:2px 7px;border-radius:4px;background:var(--brand, #C5A46D);color:var(--on-brand, #141311);font-size:10.5px;font-weight:800;letter-spacing:.02em}
+.pk-profit-pieup .pk-profit-tag{background:var(--coral, #D97757);color:#fff}
 .pk-profit-note{margin:0;font-size:11px;line-height:1.5;opacity:.62}
 </style>
 </head>
@@ -1183,6 +1190,7 @@
 <script src="config.js"></script>
 <script src="calc.js"></script>
 <script src="app.js"></script>
+<script src="../pk-theme.js" defer></script>
 <script>
 /* pk-enhance/v2 — 결과 공유 · 제휴 카드 배치 */
 (function () {
@@ -1190,7 +1198,7 @@
   function toast(msg) {
     var t = document.createElement('div');
     t.textContent = msg;
-    t.style.cssText = 'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;line-height:1.4;z-index:9999;box-shadow:0 8px 24px rgba(15,23,42,.25);opacity:0;transition:opacity .18s;max-width:88vw;text-align:center';
+    t.style.cssText = 'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#23201B;color:#F2EDE4;border:1px solid #3A352E;padding:10px 16px;border-radius:8px;font-size:13px;line-height:1.4;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .18s;max-width:88vw;text-align:center';
     document.body.appendChild(t);
     requestAnimationFrame(function () { t.style.opacity = '1'; });
     setTimeout(function () { t.style.opacity = '0'; setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 220); }, 1800);
@@ -1234,14 +1242,14 @@
     }
     copy(text);
   }
-  var BTN = 'margin:6px 8px 0 0;padding:11px 16px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer';
+  var BTN = 'margin:6px 8px 0 0;padding:11px 16px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer';
   function makeBtn(text, primary, handler) {
     var b = document.createElement('button');
     b.type = 'button';
     b.className = primary ? 'btn btn-primary' : 'btn btn-secondary';
     b.setAttribute(primary ? 'data-pk-share' : 'data-pk-copy', '1');
     b.textContent = text;
-    b.style.cssText = primary ? BTN + ';border:0;background:#2563eb;color:#fff' : BTN + ';border:1px solid #cbd5e1;background:#fff;color:#0f172a';
+    b.style.cssText = primary ? BTN + ';border:0;background:var(--brand,#C5A46D);color:var(--on-brand,#141311)' : BTN + ';border:1px solid var(--line-strong,#3A352E);background:transparent;color:var(--ink,#F2EDE4)';
     b.addEventListener('click', function (e) { e.preventDefault(); handler(e.currentTarget); });
     return b;
   }

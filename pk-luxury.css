@@ -1,0 +1,704 @@
+/*!
+ * pk-luxury/v1 — 생활 계산기 공통 럭셔리 테마
+ * 허브 시그니처(모던 다크 프라이빗뱅킹 · 샴페인 브라스)를 59종 앱에 입히는 공통 레이어.
+ * 기본 = 웜 옵시디언(#141311) + 샴페인 브라스(#C5A46D), 라이트 = 웜 파치먼트(#F6F3EC).
+ * 앱 원본 styles.css 는 건드리지 않고, 빌드 산출물 <head> 끝에서 이 파일이 토큰을 덮어씁니다.
+ * 저장 키: pickle-theme (허브는 hub-theme 도 함께 읽고 씁니다)
+ */
+
+/* ══════════════════════════════════════════════════════════════
+   1. 토큰 — 다크(기본)
+   앱마다 변수 이름이 조금씩 달라서, 실제로 쓰이는 이름을 전부 덮습니다.
+   쓰지 않는 이름이 섞여 있어도 무해합니다.
+   ══════════════════════════════════════════════════════════════ */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --pk-bg: #141311;
+  --pk-card: #1C1A17;
+  --pk-line: #2E2A25;
+  --pk-ink: #F2EDE4;
+  --pk-muted: #A39A8E;
+  --pk-brass: #C5A46D;
+  --pk-brass-hi: #E4CDA0;
+  --pk-coral: #D97757;
+  --coral: #D97757;
+
+  --bg: #141311;
+  --bg-1: #121110;
+  --bg-2: #161411;
+  --bg-soft: #191713;
+  --card: #1C1A17;
+  --card-2: #211E1A;
+  --card-3: #25221E;
+  --card-solid: #1C1A17;
+  --surface: #1C1A17;
+  --surface-2: #25221E;
+  --field: #201D19;
+  --panel: #1C1A17;
+  --panel-soft: #191713;
+
+  --ink: #F2EDE4;
+  --ink-2: #D6CFC2;
+  --ink-3: #A39A8E;
+  --text: #F2EDE4;
+  --text-2: #C9C1B4;
+  --text-soft: #D6CFC2;
+  --muted: #A39A8E;
+  --muted-2: #8B8175;
+
+  --line: #2E2A25;
+  --line-soft: #232019;
+  --line-strong: #3A352E;
+  --line-2: #3A352E;
+
+  --brand: #C5A46D;
+  --brand-strong: #D9BC87;
+  --brand-deep: #E4CDA0;
+  --brand-soft: rgba(197, 164, 109, .12);
+  --brand-ink: #E4CDA0;
+  --brand-ring: rgba(197, 164, 109, .26);
+  --on-brand: #141311;
+
+  --accent: #C5A46D;
+  --accent-ink: #141311;
+  --navy: #100F0D;
+
+  --gold: #C5A46D;
+  --gold-soft: rgba(197, 164, 109, .14);
+  --mint: #8FBF9F;
+  --mint-soft: rgba(143, 191, 159, .12);
+  --mint-ink: #A8D4B6;
+  --sage: #8FBF9F;
+  --sage-soft: rgba(143, 191, 159, .12);
+  --hot: #D97757;
+  --hot-soft: rgba(217, 119, 87, .13);
+  --hot-ink: #E89B84;
+  --violet: #BBA8D6;
+  --violet-soft: rgba(187, 168, 214, .12);
+  --rose: #C5A46D;
+  --rose-deep: #D9BC87;
+  --rose-soft: rgba(197, 164, 109, .12);
+  --plum: #F2EDE4;
+  --amber: #D3A15F;
+  --amber-soft: rgba(211, 161, 95, .13);
+  --wine: #C5A46D;
+
+  --due: #D97757;
+  --due-soft: rgba(217, 119, 87, .13);
+  --bad: #E0877A;
+  --bad-bg: rgba(217, 119, 87, .13);
+  --danger: #E0877A;
+  --danger-soft: rgba(217, 119, 87, .13);
+  --ok: #8FBF9F;
+  --ok-bg: rgba(143, 191, 159, .12);
+  --warn: #D3A15F;
+  --warn-soft: rgba(211, 161, 95, .13);
+  --warn-bg: rgba(211, 161, 95, .13);
+  --warn-ink: #E7C590;
+  --refund: #8FBF9F;
+  --refund-soft: rgba(143, 191, 159, .12);
+  --credit: #C5A46D;
+  --check: #8FBF9F;
+  --market: #C5A46D;
+  --info: #B4BECC;
+  --info-soft: rgba(180, 190, 204, .12);
+  --blue: #B4BECC;
+  --blue-soft: rgba(180, 190, 204, .12);
+  --ice: #A9C3CF;
+
+  --tier1: #8FBF9F;
+  --tier2: #D3A15F;
+  --tier3: #D97757;
+  --tier4: #BBA8D6;
+
+  --shadow: none;
+  --shadow-sm: none;
+  --shadow-s: none;
+  --shadow-m: none;
+  --shadow-md: none;
+  --shadow-brand: none;
+  --ring: 0 0 0 3px rgba(197, 164, 109, .26);
+
+  --radius: 12px;
+  --radius-xl: 14px;
+  --radius-lg: 12px;
+  --radius-md: 10px;
+  --radius-sm: 8px;
+  --radius-s: 8px;
+  --radius-xs: 6px;
+
+  --font: "Noto Sans KR", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+          "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --num: "Noto Sans KR", "Pretendard Variable", Pretendard, "SF Pro Display", -apple-system,
+         BlinkMacSystemFont, system-ui, sans-serif;
+  --serif: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif;
+
+  --btn-bg: linear-gradient(135deg, #E4CDA0 0%, #C5A46D 100%);
+  --btn-fg: #141311;
+  --btn-glow: rgba(197, 164, 109, .26);
+  --btn-glow-hi: rgba(197, 164, 109, .36);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   2. 토큰 — 라이트(토글)
+   ══════════════════════════════════════════════════════════════ */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --pk-bg: #F6F3EC;
+  --pk-card: #FFFDFA;
+  --pk-line: #DFD7CA;
+  --pk-ink: #1C1A17;
+  --pk-muted: #6A6258;
+  --pk-brass: #9A7448;
+  --pk-brass-hi: #7A5836;
+  --pk-coral: #B4492C;
+  --coral: #B4492C;
+
+  --bg: #F6F3EC;
+  --bg-1: #F1EDE4;
+  --bg-2: #FAF6EF;
+  --bg-soft: #EFEAE0;
+  --card: #FFFDFA;
+  --card-2: #FAF6EF;
+  --card-3: #F3EDE2;
+  --card-solid: #FFFDFA;
+  --surface: #FFFDFA;
+  --surface-2: #EDE7DC;
+  --field: #F7F2E8;
+  --panel: #FFFDFA;
+  --panel-soft: #F7F2E8;
+
+  --ink: #1C1A17;
+  --ink-2: #3B372F;
+  --ink-3: #6A6258;
+  --text: #1C1A17;
+  --text-2: #4A443A;
+  --text-soft: #3B372F;
+  --muted: #6A6258;
+  --muted-2: #7C7466;
+
+  --line: #DFD7CA;
+  --line-soft: #ECE5D8;
+  --line-strong: #CFC4B2;
+  --line-2: #CFC4B2;
+
+  --brand: #9A7448;
+  --brand-strong: #7A5836;
+  --brand-deep: #5E4227;
+  --brand-soft: rgba(154, 116, 72, .12);
+  --brand-ink: #7A5836;
+  --brand-ring: rgba(154, 116, 72, .22);
+  --on-brand: #FFFDFA;
+
+  --accent: #9A7448;
+  --accent-ink: #FFFDFA;
+  --navy: #EDE7DC;
+
+  --gold: #9A7448;
+  --gold-soft: rgba(154, 116, 72, .14);
+  --mint: #4F7A5E;
+  --mint-soft: rgba(79, 122, 94, .10);
+  --mint-ink: #3E6349;
+  --sage: #4F7A5E;
+  --sage-soft: rgba(79, 122, 94, .10);
+  --hot: #B4492C;
+  --hot-soft: rgba(180, 73, 44, .10);
+  --hot-ink: #93351C;
+  --violet: #6B5A86;
+  --violet-soft: rgba(107, 90, 134, .10);
+  --rose: #9A7448;
+  --rose-deep: #7A5836;
+  --rose-soft: rgba(154, 116, 72, .12);
+  --plum: #3B372F;
+  --amber: #8A6430;
+  --amber-soft: rgba(138, 100, 48, .12);
+  --wine: #9A7448;
+
+  --due: #B4492C;
+  --due-soft: rgba(180, 73, 44, .08);
+  --bad: #9E3B2A;
+  --bad-bg: rgba(158, 59, 42, .08);
+  --danger: #9E3B2A;
+  --danger-soft: rgba(158, 59, 42, .08);
+  --ok: #4F7A5E;
+  --ok-bg: rgba(79, 122, 94, .08);
+  --warn: #8A6430;
+  --warn-soft: #F6EDDC;
+  --warn-bg: #F6EDDC;
+  --warn-ink: #7A5628;
+  --refund: #4F7A5E;
+  --refund-soft: rgba(79, 122, 94, .09);
+  --credit: #9A7448;
+  --check: #4F7A5E;
+  --market: #9A7448;
+  --info: #4A5B70;
+  --info-soft: rgba(74, 91, 112, .08);
+  --blue: #4A5B70;
+  --blue-soft: rgba(74, 91, 112, .08);
+  --ice: #4E6B78;
+
+  --tier1: #4F7A5E;
+  --tier2: #8A6430;
+  --tier3: #B4492C;
+  --tier4: #6B5A86;
+
+  --shadow: none;
+  --shadow-sm: none;
+  --shadow-s: none;
+  --shadow-m: none;
+  --shadow-md: none;
+  --shadow-brand: none;
+  --ring: 0 0 0 3px rgba(154, 116, 72, .22);
+
+  --btn-bg: linear-gradient(135deg, #A9814F 0%, #7A5836 100%);
+  --btn-fg: #FFFDFA;
+  --btn-glow: rgba(154, 116, 72, .22);
+  --btn-glow-hi: rgba(154, 116, 72, .30);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   3. 베이스 — 웜 옵시디언 바탕 + 아주 옅은 브라스·코랄 글로우
+   ══════════════════════════════════════════════════════════════ */
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg) !important;
+  background-image:
+    radial-gradient(1200px 620px at 78% -18%, rgba(197, 164, 109, .10), transparent 62%),
+    radial-gradient(760px 440px at 4% 2%, rgba(217, 119, 87, .05), transparent 62%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%) !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:root[data-theme="light"] body {
+  background-image:
+    radial-gradient(1100px 560px at 80% -20%, rgba(154, 116, 72, .10), transparent 62%),
+    radial-gradient(700px 420px at 0% 4%, rgba(180, 73, 44, .04), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%) !important;
+}
+
+::selection {
+  background: rgba(197, 164, 109, .30);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+/* 스크롤바 — 데스크톱에서도 톤을 맞춥니다 */
+* {
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   4. 타이포그래피 — 제목은 세리프, 숫자는 산세리프 + 표정렬
+   ══════════════════════════════════════════════════════════════ */
+.brand b,
+.brand .brand__name,
+.brand-text h1,
+.app-header .brand-text h1,
+h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.card > h2,
+.card h2,
+.card__head h3,
+.card-head h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+
+.result-amount,
+.result-amount--range,
+.result-title,
+.stat-cell b,
+.bd-value,
+.rate-readout,
+.num,
+[data-num] {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   5. 브랜드 씰 — 남색 그라데이션 타일 대신 헤어라인 프레임 씰
+   ══════════════════════════════════════════════════════════════ */
+.brand-mark,
+.brand__mark:not(img),
+.brand__logo,
+.brand-badge {
+  background: linear-gradient(160deg, #2B2620 0%, #1A1714 100%) !important;
+  color: var(--brand) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: inset 0 1px 0 rgba(242, 237, 228, .06) !important;
+}
+
+/* 이모지·앱 아이콘 씰은 채도를 낮춰 브라스 톤에 자연스럽게 섞습니다 */
+img.brand__mark,
+img.brand-mark,
+.pk-mark-img {
+  filter: grayscale(1) sepia(.32) brightness(.92) !important;
+}
+.pk-mark-emoji {
+  filter: grayscale(1) !important;
+}
+
+.brand-mark svg,
+.brand__mark svg,
+.brand-logo svg {
+  filter: grayscale(1) sepia(.35) brightness(.95);
+}
+
+/* 형광펜 강조 — 초록·분홍 마커 대신 브라스 마커 */
+.hl {
+  background: linear-gradient(transparent 62%, rgba(197, 164, 109, .22) 62%) !important;
+  color: var(--brand) !important;
+}
+
+:root[data-theme="light"] .hl {
+  background: linear-gradient(transparent 62%, rgba(154, 116, 72, .18) 62%) !important;
+}
+
+:root[data-theme="light"] .brand-mark,
+:root[data-theme="light"] .brand__mark:not(img),
+:root[data-theme="light"] .brand__logo,
+:root[data-theme="light"] .brand-badge {
+  background: linear-gradient(160deg, #FFFDFA 0%, #F1EBDF 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9) !important;
+}
+
+/* 카드 — 그림자 대신 1px 헤어라인 + 상단 인셋 하이라이트 */
+.card,
+.mini-box,
+.compare-card,
+.breakdown-box,
+.related-app,
+.insight,
+.tips,
+.faq {
+  box-shadow: inset 0 1px 0 rgba(242, 237, 228, .035);
+}
+
+:root[data-theme="light"] .card,
+:root[data-theme="light"] .mini-box,
+:root[data-theme="light"] .compare-card,
+:root[data-theme="light"] .breakdown-box,
+:root[data-theme="light"] .related-app,
+:root[data-theme="light"] .insight,
+:root[data-theme="light"] .tips,
+:root[data-theme="light"] .faq {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   6. 버튼 — 브라스 필, 라벨은 잉크색(다크) / 아이보리(라이트)
+   ══════════════════════════════════════════════════════════════ */
+.btn-primary,
+.btn--primary,
+.btn-solid,
+.btn-soft.is-on,
+.promo-cta,
+.install-btn,
+.step__cta-btn,
+.sticky-cta__btn,
+.footcta__btn,
+.cta__btn,
+.hero-cta__primary {
+  background: var(--btn-bg) !important;
+  color: var(--btn-fg) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  font-weight: 700 !important;
+}
+
+.btn-primary:hover,
+.btn--primary:hover,
+.btn-solid:hover,
+.promo-cta:hover,
+.install-btn:hover,
+.sticky-cta__btn:hover,
+.footcta__btn:hover,
+.cta__btn:hover,
+.hero-cta__primary:hover {
+  filter: brightness(1.06);
+  box-shadow: none !important;
+}
+
+.btn-secondary,
+.btn-ghost,
+.btn-line,
+.hero-cta__ghost {
+  background: transparent !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line-strong) !important;
+  box-shadow: none !important;
+}
+
+.btn-secondary:hover,
+.btn-ghost:hover,
+.btn-line:hover,
+.hero-cta__ghost:hover {
+  border-color: var(--brand) !important;
+  color: var(--brand) !important;
+}
+
+/* 인라인 기본 버튼(파란 배경 하드코딩) — 토큰을 안 쓰는 앱 보정 */
+button[style*="#2563eb"],
+button[style*="#1d4ed8"],
+a[style*="#2563eb"] {
+  background: var(--brand) !important;
+  color: var(--on-brand) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   7. 입력·선택 — 필드 면을 한 톤 어둡게, 포커스는 브라스 링
+   ══════════════════════════════════════════════════════════════ */
+input,
+select,
+textarea,
+.input-wrap,
+.select-wrap select,
+.stepper {
+  color: var(--ink);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted-2);
+}
+
+.input-wrap:focus-within,
+.select-wrap:focus-within,
+.field:focus-within .input-wrap {
+  border-color: var(--brand) !important;
+  box-shadow: var(--ring) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   8. 칩·탭·세그먼트 — 알약 대신 각진 헤어라인, 활성만 브라스
+   ══════════════════════════════════════════════════════════════ */
+.chips button,
+.chip,
+.seg button,
+.segmented button,
+.segmented .seg,
+.tab,
+.tabs button,
+.tabs__btn,
+.tabs2__btn,
+.rule-chip,
+.view-tab {
+  border-radius: 6px;
+}
+
+.chips button.is-active,
+.chips button[aria-pressed="true"],
+.chip.is-active,
+.seg button.is-active,
+.segmented button.is-active,
+.segmented .seg.is-active {
+  background: var(--brand-soft) !important;
+  color: var(--brand) !important;
+  border-color: color-mix(in srgb, var(--brand) 45%, var(--line)) !important;
+  box-shadow: none !important;
+}
+
+/* 상단 탭은 브라스로 꽉 채우고 라벨은 잉크색 — 뒤에 슬라이딩 인디케이터가 있는 앱도
+   글씨가 묻히지 않습니다 */
+.tab.is-active,
+.tab.is-on,
+.tabs button.is-active,
+.tabs__btn.is-on,
+.tabs2__btn.is-on,
+.view-tab.is-active {
+  background: var(--brand) !important;
+  color: var(--on-brand) !important;
+  border-color: var(--brand) !important;
+  box-shadow: none !important;
+}
+
+.tab.is-active .tab__num,
+.tab.is-on .tab__num {
+  background: rgba(20, 19, 17, .16) !important;
+  color: var(--on-brand) !important;
+}
+
+:root[data-theme="light"] .tab.is-active .tab__num,
+:root[data-theme="light"] .tab.is-on .tab__num {
+  background: rgba(255, 253, 250, .22) !important;
+  color: var(--on-brand) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   9. 결과 패널 — 큰 금색 판 대신 차콜 판 + 브라스 숫자
+   (앱마다 결과 카드 클래스가 달라 대표 이름을 함께 덮습니다)
+   ══════════════════════════════════════════════════════════════ */
+.result-card,
+.result-hero,
+.result-box,
+.sticky-result,
+.sim-result,
+.hero__box--main,
+.plan-block {
+  background: linear-gradient(165deg, #23201B 0%, #191714 100%) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink) !important;
+  box-shadow: inset 0 1px 0 rgba(242, 237, 228, .05) !important;
+}
+
+:root[data-theme="light"] .result-card,
+:root[data-theme="light"] .result-hero,
+:root[data-theme="light"] .result-box,
+:root[data-theme="light"] .sticky-result,
+:root[data-theme="light"] .sim-result,
+:root[data-theme="light"] .hero__box--main,
+:root[data-theme="light"] .plan-block {
+  background: linear-gradient(165deg, #FFFDFA 0%, #F6F0E4 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9) !important;
+}
+
+.result-card .result-amount,
+.result-hero .result-amount,
+.result-box .result-amount,
+.sticky-result .result-amount,
+.result-amount {
+  color: var(--brass-hi, var(--brand)) !important;
+}
+
+.result-card .result-label,
+.result-label {
+  color: var(--muted);
+  letter-spacing: .06em;
+}
+
+.result-card .result-sub,
+.result-sub {
+  color: var(--text-soft);
+}
+
+/* 결과 패널 안의 흰 글씨 보조 요소 — 차콜 판 위에서 그대로 읽히도록 */
+.result-card .fine,
+.result-card .result-note,
+.result-card .result-foot {
+  color: var(--muted) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   10. 표 — 헤어라인만, 머리글은 작은 대문자 라벨처럼
+   ══════════════════════════════════════════════════════════════ */
+.data-table th,
+table th {
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.data-table td,
+.data-table th,
+table td,
+table th {
+  border-color: var(--line);
+}
+
+.data-table tbody tr.is-now,
+.data-table tbody tr.is-base,
+.data-table tr.is-best {
+  background: var(--brand-soft) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   11. 푸터·고지 — 조용하게
+   ══════════════════════════════════════════════════════════════ */
+.app-footer {
+  border-top: 1px solid var(--line);
+}
+
+.disclaimer,
+.footer-note {
+  color: var(--muted-2);
+}
+
+.author-blog a {
+  color: var(--brand) !important;
+  text-decoration-color: color-mix(in srgb, var(--brand) 50%, transparent) !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   12. 테마 토글 (토글이 없던 6종에 붙이는 플로팅 버튼)
+   ══════════════════════════════════════════════════════════════ */
+.pk-theme-fab {
+  position: fixed;
+  right: 14px;
+  bottom: calc(var(--pk-fab-offset, 14px) + env(safe-area-inset-bottom));
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  color: var(--brand);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px -14px rgba(0, 0, 0, .7);
+}
+
+.pk-theme-fab:hover {
+  border-color: var(--brand);
+}
+
+/* 헤더 브랜드 줄에 들어가는 작은 토글 — 고정 바를 가리지 않습니다 */
+.pk-theme-fab--inline {
+  position: static;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  margin-left: auto;
+  border-radius: 8px;
+  font-size: 14px;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   13. 앱별 미세 보정 — 화면을 직접 보고 확인한 것만 여기에
+   ══════════════════════════════════════════════════════════════ */
+
+/* KEC 현장 계산기 — 헤더만 남색 그라데이션이 하드코딩돼 있어 차콜로 */
+[data-pk-app="kec-field-pro"] .head {
+  background: linear-gradient(180deg, #1A1815 0%, #141311 100%) !important;
+  border-bottom: 1px solid var(--line) !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+}
+
+/* 인쇄는 종이 그대로 — 화면 테마가 잉크를 먹지 않게 */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+}

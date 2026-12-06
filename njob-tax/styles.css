@@ -118,7 +118,7 @@ a { color: var(--brand); }
 
 .skip-link {
   position: absolute; left: -999px; top: 0; z-index: 100;
-  background: var(--brand); color: #fff; padding: 10px 16px; border-radius: 0 0 12px 0;
+  background: var(--brand); color: var(--on-brand); padding: 10px 16px; border-radius: 0 0 12px 0;
 }
 .skip-link:focus { left: 0; }
 

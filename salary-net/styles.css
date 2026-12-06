@@ -114,7 +114,7 @@ button { font-family: inherit; }
   width: 42px; height: 42px; flex: 0 0 42px;
   border-radius: 13px;
   background: linear-gradient(150deg, var(--brand), var(--brand-deep));
-  color: #fff; font-size: 19px; font-weight: 800;
+  color: var(--on-brand); font-size: 19px; font-weight: 800;
 }
 :root[data-theme="dark"] .brand-mark { color: var(--on-brand); }
 .brand-text h1 { font-size: 18px; font-weight: 800; }
@@ -295,7 +295,7 @@ button { font-family: inherit; }
 /* ── 결과 ───────────────────────────────────────────── */
 .result-card {
   background: linear-gradient(160deg, var(--brand) 0%, var(--brand-deep) 100%);
-  color: #fff;
+  color: var(--on-brand);
   border-radius: var(--radius);
   padding: 18px 16px;
   margin-bottom: 12px;

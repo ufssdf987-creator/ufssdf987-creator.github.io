@@ -12,8 +12,8 @@
     "minimal-ui"
   ],
   "orientation": "portrait",
-  "background_color": "#f6f3ec",
-  "theme_color": "#0f5c4e",
+  "background_color": "#141311",
+  "theme_color": "#141311",
   "categories": [
     "finance",
     "productivity",

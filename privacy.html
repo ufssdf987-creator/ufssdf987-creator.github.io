@@ -6,33 +6,35 @@
 <title>개인정보처리방침 · 이안이아빠 생활 계산기</title>
 <meta name="description" content="이안이아빠 생활 계산기(생활비·세금·지원금 계산기와 가이드)의 개인정보처리방침입니다. 입력값은 기기 안에서만 계산되며 서버로 보내지 않습니다.">
 <meta name="robots" content="index, follow">
-<meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a1220" media="(prefers-color-scheme: dark)">
-<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#141311">
+<meta name="color-scheme" content="dark light">
+<script>/*pk-theme-boot*/try{var t=localStorage.getItem("pickle-theme")||localStorage.getItem("hub-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
 <link rel="canonical" href="https://ufssdf987-creator.github.io/privacy.html">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
   :root {
-    --bg: #f4f7fb; --surface: #ffffff; --ink: #0f172a; --ink-2: #34445c;
-    --muted: #5b6b82; --line: #dfe6ef; --brand: #2563eb;
+    color-scheme: dark;
+    --bg: #141311; --surface: #1C1A17; --ink: #F2EDE4; --ink-2: #D6CFC2;
+    --muted: #A39A8E; --line: #2E2A25; --brand: #C5A46D;
   }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #0a1220; --surface: #111c2d; --ink: #eaf1f9; --ink-2: #c3d0e2;
-            --muted: #94a6bd; --line: #22304a; --brand: #7aa7ff; }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #F6F3EC; --surface: #FFFDFA; --ink: #1C1A17; --ink-2: #3B372F;
+    --muted: #6A6258; --line: #DFD7CA; --brand: #9A7448;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; padding: 28px 18px 48px; background: var(--bg); color: var(--ink);
-    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-family: "Noto Sans KR", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     -webkit-text-size-adjust: 100%; line-height: 1.75;
   }
   main { max-width: 680px; margin: 0 auto; padding: 28px 22px; background: var(--surface);
-         border: 1px solid var(--line); border-radius: 18px; }
+         border: 1px solid var(--line); border-radius: 12px; }
   .back { margin: 0 0 18px; font-size: 13px; }
   .back a { color: var(--muted); text-decoration: none; }
   .back a:hover { color: var(--brand); }
-  h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: -.02em; }
+  h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: -.02em; font-family: "Noto Serif KR", serif; font-weight: 600; }
   .meta { margin: 0 0 22px; font-size: 13px; color: var(--muted); }
   h2 { margin: 28px 0 8px; font-size: 16px; letter-spacing: -.01em; }
   p, li { font-size: 14.5px; color: var(--ink-2); }
