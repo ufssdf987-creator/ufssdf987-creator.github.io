@@ -102,7 +102,6 @@
 |---|---|
 | [부가가치세 계산기](https://ufssdf987-creator.github.io/vat-biz/) | 일반·간이과세 세액, 납부면제 4,800만원, 노란우산 |
 | [마진율 계산기](https://ufssdf987-creator.github.io/seller-margin/) | 스마트스토어·쿠팡 수수료·부가세 빼고 개당 순수익 |
-| [파이업 매일 장려금 대시보드](https://ufssdf987-creator.github.io/pieup-daily/) | 등급·기여 장려금 구조와 실제 적립 기록 |
 | [파이업 적립·입금 인증](https://ufssdf987-creator.github.io/skin-pieup/) | 가입 절차와 적립·입금 캡처, 주의사항 |
 
 ## English calculators
