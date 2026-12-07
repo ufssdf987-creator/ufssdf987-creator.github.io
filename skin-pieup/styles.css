@@ -805,7 +805,6 @@ body.has-sticky .toast { bottom: 86px; }
   font-variant-numeric: tabular-nums;
   line-height: 1.25;
 }
-.result__save { display: block; font-size: 11.5px; color: var(--ink-2); }
 
 .timeline { list-style: none; margin: 0; padding: 0; }
 
@@ -890,16 +889,6 @@ body.has-sticky .toast { bottom: 86px; }
   flex-wrap: wrap;
 }
 .pcard__price b { font-size: 15.5px; font-weight: 800; color: var(--ink); }
-.pcard__price s { font-size: 11.5px; }
-.pcard__price i {
-  font-style: normal;
-  font-size: 10.5px;
-  font-weight: 800;
-  color: var(--rose-deep);
-  background: var(--rose-soft);
-  border-radius: 5px;
-  padding: 1px 6px;
-}
 
 .pcard__link {
   display: inline-flex;
@@ -2180,7 +2169,6 @@ body.lb-open { overflow: hidden; }
 .setlist .table-wrap { margin: 0; }
 .setlist .table td, .setlist .table th { font-size: 12.5px; }
 .setlist .table tbody th { white-space: nowrap; }
-.setlist__off { font-size: 10.5px; font-weight: 700; color: var(--rose); }
 .setlist__note { margin: 10px 0 0; font-size: 12px; line-height: 1.65; color: var(--ink-2); }
 .setlist__note b { color: var(--ink); }
 .setlist__note a { color: var(--rose-deep); font-weight: 800; }

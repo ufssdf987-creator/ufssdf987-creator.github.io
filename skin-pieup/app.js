@@ -32,85 +32,85 @@
   var PRODUCTS = [
     {
       key: 'cleanser', slug: 'deep-cleanser', name: '엔케이 액티브 딥 클렌저', size: '',
-      price: 52000, list: 104000, step: '세안',
+      price: 52000, step: '세안',
       line: '개운하게 씻고도 당기지 않는 마무리',
       feats: ['세안·노폐물 세정', '딥 클렌저'], caution: ''
     },
     {
       key: 'toner', slug: 'infugen-bangah-toner', name: '인퓨젠 방아 티 퀵 카밍 토너', size: '150ml',
-      price: 32000, list: 64000, step: '토너',
+      price: 32000, step: '토너',
       line: '방아잎 추출물, 쫀쫀한 제형에 쿨링감',
       feats: ['방아풀잎·줄기 추출물', '끈적임 적음', '은은한 풀향'], caution: '향에 예민하면 소량부터'
     },
     {
       key: 'booster', slug: 'nkcell-booster', name: '엔케이셀 엑티브 부스터', size: '100ml',
-      price: 52000, list: 104000, step: '부스터',
+      price: 52000, step: '부스터',
       line: '세안 직후 수분을 먼저 채우는 1단계',
       feats: ['수분 부스터', '산뜻한 흡수', '구매평 4.58'], caution: ''
     },
     {
       key: 'serum', slug: 'nkcell-serum', name: '엔케이셀 스킨 트렌스포밍 세럼', size: '50ml',
-      price: 68000, list: 136000, step: '세럼',
+      price: 68000, step: '세럼',
       line: '부드럽게 밀착되는 탄력 세럼',
       feats: ['끈적임 적은 발림', '보습·탄력 라인', '구매평 4.77'], caution: ''
     },
     {
       key: 'cream', slug: 'nkcell-reborn-cream', name: '엔케이셀 리본 크림', size: '50ml',
-      price: 100000, list: 200000, step: '크림',
+      price: 100000, step: '크림',
       line: '시어버터·식물성 오일의 고영양 크림',
       feats: ['미백·주름개선 2중 기능성', '구매평 214개·4.83', '효능 표시는 제품 고시 기준'], caution: '지성은 소량'
     },
     {
       key: 'melaAmpoule', slug: 'mela-ampoule', name: '엔케이셀 멜라클리닉 앰플', size: '15ml',
-      price: 58000, list: 116000, step: '앰플',
+      price: 58000, step: '앰플',
       line: '잡티 고민 부위에 얹는 미백 기능성 앰플',
       feats: ['미백 기능성', '트라넥사믹애씨드·글루타티온·비사보롤'], caution: '고민 부위에만 소량'
     },
     {
       key: 'melaCream', slug: 'mela-cream', name: '엔케이셀 멜라클리닉 크림', size: '',
-      price: 53000, list: 106000, step: '크림',
+      price: 53000, step: '크림',
       line: '촉촉하게 마무리하는 미백 보습 크림',
       feats: ['미백 기능성', '보습 마무리'], caution: ''
     },
     {
       key: 'mist', slug: 'triple-active-mist', name: '엔케이셀 트리플 액티브 미스트', size: '',
-      price: 50000, list: 100000, step: '미스트',
+      price: 50000, step: '미스트',
       line: '콜라겐 오일이 보습막을 만드는 미스트',
       feats: ['보습막', '오후 덧뿌리기', '구매평 4.9'], caution: ''
     },
     {
       key: 'bubble', slug: 'bubble-shot-ampoule', name: '룰루뷰 딥포어 버블샷 스피큘 앰플', size: '',
-      price: 42000, list: 84000, step: '모공 앰플',
+      price: 42000, step: '모공 앰플',
       line: '미세 버블이 올라오는 스피큘 앰플',
       feats: ['스피큘·미세 버블', '아줄렌·판테놀 등 진정 성분 병행'], caution: '처음엔 따끔할 수 있어 주 2회부터'
     },
     {
       key: 'sun', slug: 'uv-tone-up-sun', name: '엔케이 유브이 엑티브 톤업 선크림', size: '',
-      price: 52000, list: 104000, step: '선케어',
+      price: 52000, step: '선케어',
       line: '미백·주름개선·자외선차단 3중 기능성',
       feats: ['가벼운 로션 타입', '톤업', '백탁 적다는 후기 다수'], caution: ''
     },
     {
       key: 'peeling', slug: 'peeling-gel', name: '엔케이셀 엑티브 케어 필링젤', size: '120ml',
-      price: 48000, list: 96000, step: '각질',
+      price: 48000, step: '각질',
       line: '고마쥬 타입 필링 젤',
       feats: ['120ml', '출시 예정 표시'], caution: '판매 페이지에서 재확인', soon: true
     },
     {
       key: 'mask', slug: 'bio-3step-mask-pack', name: '룰루뷰 바이오 3스텝 마스크팩', size: '8매입',
-      price: 30000, list: 0, step: '마스크팩',
+      price: 30000, step: '마스크팩',
       line: '클렌징·마스크팩·앰플 3단계를 한 장에',
       feats: ['8매입', 'STEP 1·2·3 구성', '출시 예정 표시'], caution: '판매 페이지에서 재확인', soon: true
     },
     {
       key: 'kit', slug: 'nkcell-kit', name: '룰루뷰 엑티브 엔케이셀 키트', size: '부스터+세럼+리본 크림',
-      price: 220000, list: 440000, step: '세트',
+      price: 220000, step: '세트',
       line: '부스터·세럼·리본 크림 3종 구성',
       feats: ['3종 세트', '구매평 63개·4.92', '낱개 합계와 같은 가격'], caution: ''
     },
     {
       key: 'cooldown', slug: 'infugen-cooldown-5', name: '인퓨젠 쿨다운 케어 5종', size: '5종 6점',
-      price: 184000, list: 214000, step: '세트',
+      price: 184000, step: '세트',
       line: '필링젤·마스크팩·토너·크림·바디 미스트 구성',
       feats: ['출시기념 마스크팩 1세트 추가', '100세트 한정', '11/27 일괄 발송'], caution: ''
     }
@@ -206,12 +206,7 @@
   function sumPrice(list) {
     return list.reduce(function (s, i) { return s + (BY_KEY[i.key] ? BY_KEY[i.key].price : 0); }, 0);
   }
-  function sumList(list) {
-    return list.reduce(function (s, i) { return s + (BY_KEY[i.key] ? (BY_KEY[i.key].list || BY_KEY[i.key].price) : 0); }, 0);
-  }
-
   function productCard(p, why, place) {
-    var save = p.list ? p.list - p.price : 0;
     var badge = p.soon ? '<span class="badge badge--soon">출시 예정</span>' : '';
     return '' +
       '<li class="pcard">' +
@@ -223,10 +218,7 @@
         (why ? '<p class="pcard__why">' + why + '</p>' : '') +
         '<p class="pcard__line">' + p.line + '</p>' +
         '<div class="pcard__foot">' +
-          '<span class="pcard__price"><b>' + won(p.price) + '</b>' +
-            (p.list ? '<s>' + won(p.list) + '</s>' : '') +
-            (save ? '<i>' + Math.round(save / p.list * 100) + '% 할인</i>' : '') +
-          '</span>' +
+          '<span class="pcard__price"><b>' + won(p.price) + '</b></span>' +
           '<a class="pcard__link" href="' + link(p.slug) + '" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-kind="product" data-ga-pos="' + (place || 'catalog') + '" data-ga-name="' + p.key + '">제품 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="13" height="13"><path d="M7 17 17 7M9 7h8v8"/></svg></a>' +
         '</div>' +
       '</li>';
@@ -235,17 +227,12 @@
   function renderRoutine() {
     var r = buildRoutine();
     var mainTotal = sumPrice(r.items);
-    var mainList = sumList(r.items);
-    var save = Math.max(0, mainList - mainTotal);
 
     var labels = [TYPE_LABEL[state.type]];
     var picked = Object.keys(state.concerns).filter(function (k) { return state.concerns[k]; });
     picked.forEach(function (k) { if (k !== 'dry' || state.type !== 'dry') labels.push(CONCERN_LABEL[k]); });
     $('#resultTitle').textContent = labels.join(' · ') + ' 기준';
     $('#mainTotal').textContent = won(mainTotal);
-    $('#mainSave').textContent = save
-      ? '정가 ' + won(mainList) + ' · ' + won(save) + ' 절약'
-      : '정가 기준';
 
     var html = '';
     r.items.forEach(function (it, idx) {
@@ -460,9 +447,9 @@
     ['파이업은 다단계인가요?',
       '보상이 계산되는 방식이 다릅니다. 직접 소개한 분까지만 계산하며, 내가 소개한 분이 다시 다른 분을 소개해도 그 실적은 나에게 반영되지 않습니다(전산에 집계 기능 자체가 없습니다). 내가 소개한 분의 구매는 첫 결제 후 180일 안의 금액만 등급 세트로 환산됩니다. 크리에이터 사이에 상하 관계나 소속은 없고, 교육과 안내는 회사가 직접 합니다.'],
     ['돈을 넣으면 돌려받는 구조인가요?',
-      '아닙니다. 성과 보상 구조이고, 베이직 장려금은 1인당 누적 35만 원 한도가 있어 한도에 이르면 자동으로 지급이 멈춥니다. 이 한도는 상한일 뿐 보장 금액이 아니고, 장려금은 매일 플랫폼 전체 매출과 인원에 따라 달라지며, 그날 회사 전체 매출이 없으면 지급되지 않습니다. 파이업의 어떤 상품도 투자·금융상품이 아닙니다.'],
+      '아닙니다. 성과 보상 구조이고, 베이직 등급 장려금은 1인당 누적 35만 원 한도가 있어 한도에 이르면 자동으로 지급이 멈춥니다. 시작 등급은 신청 시점의 조건과 활동에 따라 베이직·스타터·아마추어 등으로 달라지고, 등급과 그날 매출에 따라 장려금과 한도 조건도 다릅니다. 한도는 상한일 뿐 보장 금액이 아니고, 장려금은 매일 플랫폼 전체 매출과 인원에 따라 달라지며, 그날 회사 전체 매출이 없으면 지급되지 않습니다. 파이업의 어떤 상품도 투자·금융상품이 아닙니다.'],
     ['베이직 장려금 35만 원 한도는 무슨 뜻인가요?',
-      '크리에이터 신청 직후 등급인 10등급 베이직은 1인당 누적 35만 원에서 지급이 자동으로 멈춥니다. 세트 가격(36만 5천 원)보다 적은 상한입니다. 누적 3세트를 채워 9등급 스타터가 되면 이 한도가 없어집니다. 링크 적립 6%와 세트 소개 30,000원은 이 한도와 별개이고, 장려금은 매일 달라지며 금액을 보장하지 않습니다.'],
+      '베이직 등급의 장려금은 1인당 누적 35만 원에서 지급이 자동으로 멈춥니다. 세트 가격(36만 5천 원)보다 적은 상한입니다. 다만 시작 등급은 신청 시점의 조건과 활동에 따라 베이직·스타터·아마추어 등으로 달라지고, 등급과 그날 매출에 따라 장려금과 한도 조건도 다릅니다. 누적 세트를 채워 상위 등급이 되면 한도 조건이 달라집니다. 링크 적립 6%와 세트 소개 30,000원은 이 한도와 별개이고, 장려금은 매일 달라지며 금액을 보장하지 않습니다.'],
     ['계속 사야 등급이 유지되나요?',
       '아닙니다. 등급 유지 조건이나 의무 구매가 없고, 한 번 오른 등급은 내려가지 않습니다. 다만 재구매로 등급 실적을 올리려면 산 제품을 모두 콘텐츠로 만들어 회사의 인증을 받아야 합니다. 제품을 사기만 해서는 실적이 오르지 않습니다.'],
     ['적립은 언제 확정되나요?',
@@ -610,7 +597,7 @@
       if (!p) return;
       lines.push((i + 1) + '. ' + p.name + (p.size ? ' ' + p.size : '') + ' — ' + won(p.price));
     });
-    lines.push('낱개 합계 ' + won(sumPrice(r.items)) + ' (정가 ' + won(sumList(r.items)) + ')');
+    lines.push('낱개 합계 ' + won(sumPrice(r.items)));
     if (r.plus.length) {
       lines.push('플러스: ' + r.plus.map(function (it) { return BY_KEY[it.key].name; }).join(', '));
     }
