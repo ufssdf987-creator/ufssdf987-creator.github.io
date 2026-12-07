@@ -9,7 +9,7 @@
  * 4) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.1.3',
+  version: '1.1.4',
   siteName: '2026 연말정산 환급액 10초 진단기',
   siteUrl: 'https://ufssdf987-creator.github.io/year-end-quick/',
 

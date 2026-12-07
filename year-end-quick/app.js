@@ -76,6 +76,10 @@
       var v = parseFloat(raw[k]);
       if (isFinite(v) && v >= 0) state[k] = Math.round(clamp(v, 0, 10));
     });
+    /* 1.1.3 이전 저장값은 children 이 곧 '9세 이상' 수였습니다 — 세액공제 대상을 그대로 이어받습니다. */
+    if (raw.creditChildren === undefined || raw.creditChildren === null) {
+      state.creditChildren = state.children;
+    }
     if (typeof raw.useAutoInsurance === 'boolean') state.useAutoInsurance = raw.useAutoInsurance;
     if (TABS.indexOf(raw.tab) >= 0) state.tab = raw.tab;
   }
