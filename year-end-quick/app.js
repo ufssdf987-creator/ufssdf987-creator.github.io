@@ -273,13 +273,13 @@
       return '세액공제(' + wonShort(r.credits.total) + ')가 산출세액(' + wonShort(r.calculatedTax) + ')을 넘어 결정세액이 0원입니다. 이 경우 더 넣어도 환급은 늘지 않고, 13월의 월급은 원천징수한 만큼만 돌아옵니다.';
     }
     if (r.hasWithheld && r.refund > 0) {
-      return '회사가 ' + wonShort(r.withheld) + '원을 미리 뗐고 실제 낼 세금은 ' + wonShort(r.totalTax) + '원이라 ' + wonShort(r.refund) + '원을 돌려받습니다. 2월 급여명세서의 ‘소득세’ 차감액이 이 금액입니다.';
+      return '회사가 ' + wonShort(r.withheld) + '을 미리 뗐고 실제 낼 세금은 ' + wonShort(r.totalTax) + '이라 ' + wonShort(r.refund) + '을 돌려받습니다. 2월 급여명세서의 ‘소득세’ 차감액이 이 금액입니다.';
     }
     if (r.hasWithheld && r.refund < 0) {
-      return '미리 뗀 세금보다 실제 세금이 ' + wonShort(-r.refund) + '원 많습니다. 2월 급여에서 추가로 차감되니 미리 준비하세요.';
+      return '미리 뗀 세금보다 실제 세금이 ' + wonShort(-r.refund) + ' 많습니다. 2월 급여에서 추가로 차감되니 미리 준비하세요.';
     }
     if (!r.hasWithheld) {
-      return '결정세액은 ' + wonShort(r.totalTax) + '원입니다. 급여명세서의 소득세·지방소득세를 12개월 합해 기납부세액에 넣으면 환급액이 정확해집니다.';
+      return '결정세액은 ' + wonShort(r.totalTax) + '입니다. 급여명세서의 소득세·지방소득세를 12개월 합해 기납부세액에 넣으면 환급액이 정확해집니다.';
     }
     return '환급도 추납도 거의 없는 상태입니다. 소득공제·세액공제를 거의 다 채운 경우입니다.';
   }
@@ -298,7 +298,7 @@
       var gain = C.withExtra(input(), { pension: r.input.pension + add });
       items.push({
         icon: '💰', title: '연금저축·IRP ' + wonShort(add) + ' 더 넣기',
-        body: '한도 ' + wonShort(pensionLeft) + '원이 남았습니다. ' + pct(r.credits.pension.rate, 1) + ' 세액공제로 환급이 ' + wonShort(Math.max(0, gain.totalTax <= r.totalTax ? r.totalTax - gain.totalTax : 0)) + ' 늘어납니다.',
+        body: '한도 ' + wonShort(pensionLeft) + '이 남았습니다. ' + pct(r.credits.pension.rate, 1) + ' 세액공제로 환급이 ' + wonShort(Math.max(0, gain.totalTax <= r.totalTax ? r.totalTax - gain.totalTax : 0)) + ' 늘어납니다.',
         tag: '세액공제 ' + pct(r.credits.pension.rate, 1)
       });
     }
@@ -312,7 +312,7 @@
     if (r.input.donation < 100000) {
       items.push({
         icon: '🎁', title: '고향사랑기부 10만원 채우기',
-        body: '10만원까지는 낸 금액 전액이 세액공제되고 답례품 3만원이 붙습니다. 지금 ' + wonShort(r.input.donation) + '원을 넣었으니 ' + wonShort(100000 - r.input.donation) + '원이 남았습니다.',
+        body: '10만원까지는 낸 금액 전액이 세액공제되고 답례품 3만원이 붙습니다. 지금 ' + wonShort(r.input.donation) + '을 넣었으니 ' + wonShort(100000 - r.input.donation) + '이 남았습니다.',
         tag: '전액 공제'
       });
     }
