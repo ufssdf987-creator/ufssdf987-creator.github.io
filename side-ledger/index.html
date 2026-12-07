@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html data-pk-app="side-ledger" lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VT5ZN84FWQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VT5ZN84FWQ');
+</script>
+<script>/*pk-theme-boot*/try{var t=localStorage.getItem("pickle-theme")||localStorage.getItem("hub-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>부업·N잡 수입 가계부 — 월 목표·3.3% 실수령 계산</title>
+<meta name="description" content="블로그·제휴·전자책·외주 등 부업 수입을 월별로 기록하고 목표 달성률·3.3% 실수령·채널 비중·전월 대비를 한 화면에서 확인하세요. 설치 없이 무료, 입력값은 기기에만 저장됩니다.">
+<meta name="keywords" content="부업 수입 가계부, N잡 수입 관리, 부업 목표, 3.3% 원천징수, 실수령 계산, 부업 수입 기록, 채널별 수익, 전월 대비, 수입 장부, 앱테크 기록, 전자책 수익, 제휴마케팅 수익">
+<meta name="author" content="이안이아빠의 공간">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ufssdf987-creator.github.io/side-ledger/">
+<meta name="theme-color" content="#141311">
+<meta name="color-scheme" content="dark light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="부업 수입가계부">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="부업·N잡 수입 가계부">
+<meta property="og:title" content="부업·N잡 수입 가계부 — 월 목표와 실수령을 한 화면에">
+<meta property="og:description" content="채널별 부업 수입을 기록하면 월 목표 달성률, 3.3% 실수령, 채널 비중, 전월 대비가 바로 나옵니다. 설치 없이 무료.">
+<meta property="og:url" content="https://ufssdf987-creator.github.io/side-ledger/">
+<meta property="og:image" content="https://ufssdf987-creator.github.io/side-ledger/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="부업·N잡 수입 가계부 — 월 목표 달성률과 3.3% 실수령">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="부업·N잡 수입 가계부">
+<meta name="twitter:description" content="월별 목표를 정하고 부업 수입을 채널별로 기록하세요. 3.3% 실수령·전월 대비·채널 비중까지 한 화면에.">
+<meta name="twitter:image" content="https://ufssdf987-creator.github.io/side-ledger/icons/og-image.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('pickle-theme') || localStorage.getItem('hub-theme');
+      document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+    } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "부업·N잡 수입 가계부",
+  "url": "https://ufssdf987-creator.github.io/side-ledger/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "블로그·제휴·전자책·외주·숏폼·앱테크 등 부업 수입을 월별로 기록하고, 월 목표 달성률과 3.3% 원천징수 실수령액, 채널별 비중, 전월 대비 증감을 계산하는 무료 수입 가계부입니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "월마다 따로 저장되는 부업 목표 금액과 달성률 진행 바",
+    "남은 일수 기준 하루 필요 수익(일평균 필요액) 계산",
+    "3.3% 원천징수 세전·세후 실수령 자동 계산",
+    "예정·확정·입금완료 정산 상태별 합계",
+    "채널별 수입 도넛·막대 비중과 전월 대비 증감",
+    "검색·정렬·인라인 수정·복제와 CSV·JSON 내보내기·불러오기"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "부업 수입은 세전으로 적어야 하나요, 실수령으로 적어야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "둘 다 됩니다. 기록할 때 금액 기준을 세전 또는 세후(3.3% 공제)로 고르면, 앱이 반대쪽 금액과 원천징수액을 자동으로 계산합니다. 화면 위의 세전·실수령 토글로 전체 합계도 바꿔 볼 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "3.3%는 어떤 세금인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "사업소득에 대한 원천징수로 소득세 3%와 지방소득세 0.3%를 합한 비율입니다. 프리랜서·외주·제휴 수익처럼 사업소득으로 잡히는 돈에서 주로 떼며, 플랫폼이나 소득 유형에 따라 다를 수 있습니다. 다음 해 5월 종합소득세 신고 때 정산됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "예정·확정·입금완료는 어떻게 나누나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "예정은 정산 전 예상 금액, 확정은 정산 금액이 확정됐지만 아직 통장에 들어오지 않은 금액, 입금완료는 실제로 입금된 금액입니다. 요약 화면에서 입금완료와 정산 대기를 나눠 보여 주므로 통장 잔고와 장부를 맞추기 쉽습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "월 목표를 달마다 다르게 정할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 목표는 월(YYYY-MM)마다 따로 저장됩니다. 11월 목표를 50만 원, 12월 목표를 100만 원으로 각각 둘 수 있고, 새 달로 넘어가면 직전 달 목표를 초기 제안값으로 보여 줍니다. 저장하면 그 달의 목표만 바뀝니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "기록한 내용이 서버로 전송되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 기록은 브라우저 localStorage에만 저장되고 어디로도 전송되지 않습니다. 기기나 브라우저를 바꾸면 사라지므로, 중요한 기록은 JSON 백업으로 내려받아 두세요." }
+    }
+  ]
+}
+</script>
+<!-- pk-luxury/v1 — 공통 럭셔리 테마(웜 옵시디언 · 샴페인 브라스) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="../pk-luxury.css">
+<style id="pkNextStyle">
+.pk-next{max-width:960px;margin:28px auto 0;padding:18px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:12px}
+.pk-next-kicker{margin:0 0 4px;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand, #C5A46D)}
+.pk-next h2{margin:0 0 6px;font-size:18.5px;line-height:1.35;letter-spacing:-.02em}
+.pk-next-sub{margin:0 0 14px;font-size:13.5px;line-height:1.6;opacity:.72}
+.pk-next-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:520px){.pk-next-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.pk-next-card{display:block;padding:14px 16px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:10px;background:var(--brand-soft, rgba(197,164,109,.08));text-decoration:none;color:inherit}
+.pk-next-card:hover,.pk-next-card:focus-visible{border-color:var(--brand, #C5A46D)}
+.pk-next-card strong{display:block;font-size:14.5px;line-height:1.4}
+.pk-next-card span{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;opacity:.72}
+</style>
+<style id="pkProfitStyle">
+.pk-profit{width:100%;max-width:960px;margin:20px auto 0;padding:0 16px;box-sizing:border-box}
+.pk-profit-inner{display:flex;flex-direction:column;gap:9px;padding:14px 16px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:12px;background:linear-gradient(135deg, rgba(197,164,109,.07), rgba(217,119,87,.06))}
+.pk-profit-row{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.55;font-weight:700;color:inherit;text-decoration:none}
+.pk-profit-row:hover .pk-profit-text,.pk-profit-row:focus-visible .pk-profit-text{text-decoration:underline}
+.pk-profit-tag{flex:0 0 auto;margin-top:2px;padding:2px 7px;border-radius:4px;background:var(--brand, #C5A46D);color:var(--on-brand, #141311);font-size:10.5px;font-weight:800;letter-spacing:.02em}
+.pk-profit-pieup .pk-profit-tag{background:var(--coral, #D97757);color:#fff}
+.pk-profit-note{margin:0;font-size:11px;line-height:1.5;opacity:.62}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img" focusable="false">
+          <rect x="1" y="1" width="46" height="46" rx="12" fill="none" stroke="currentColor" stroke-opacity=".28"/>
+          <path d="M13 33V23M20 33V17M27 33V26M34 33V13" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M11 36.5h26" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".55"/>
+        </svg>
+      </span>
+      <div class="brand-text">
+        <h1>부업·N잡 수입 가계부</h1>
+        <p>월 목표 · 채널별 수입 · 3.3% 실수령</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="installBtn" hidden>앱 설치</button>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="화면 테마 바꾸기" title="라이트/다크 전환">
+        <span id="themeIcon" aria-hidden="true">☀</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="card month-card" aria-label="기록할 달 선택">
+      <div class="month-nav">
+        <button type="button" id="prevMonth" aria-label="이전 달">‹</button>
+        <span id="monthLabel" class="mono" aria-live="polite">2026-12</span>
+        <button type="button" id="nextMonth" aria-label="다음 달">›</button>
+      </div>
+      <button type="button" class="ghost-btn" id="thisMonth">이번 달</button>
+      <p class="month-note" id="monthNote">이번 달 기록 중</p>
+    </section>
+
+    <section class="card hero" id="summaryCard">
+      <div class="hero-head">
+        <div>
+          <p class="hero-label">이번 달 부업 수입 <span class="basis-tag" id="basisTag">세전</span></p>
+          <p class="hero-amount mono"><span id="sumAmount">0</span><span class="won">원</span></p>
+          <p class="hero-sub" id="sumSub">아직 기록이 없습니다. 아래에서 첫 수입을 기록해 보세요.</p>
+        </div>
+        <div class="basis-toggle" role="group" aria-label="금액 기준 선택">
+          <button type="button" data-basis="gross" class="is-active" aria-pressed="true">세전</button>
+          <button type="button" data-basis="net" aria-pressed="false">실수령 3.3%</button>
+        </div>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat-cell">
+          <span>입금완료</span>
+          <strong id="statPaid" class="mono">0원</strong>
+        </div>
+        <div class="stat-cell">
+          <span>정산 대기</span>
+          <strong id="statPending" class="mono">0원</strong>
+        </div>
+        <div class="stat-cell">
+          <span>예정 / 확정</span>
+          <strong id="statSplit" class="mono">0원 / 0원</strong>
+        </div>
+      </div>
+
+      <div class="goal">
+        <div class="goal-head">
+          <span class="goal-title">🎯 <b id="goalMonthLabel" class="mono">2026-12</b> 목표 <strong id="goalValue" class="mono">1,000,000원</strong></span>
+          <span class="goal-pct mono" id="goalPct">0%</span>
+        </div>
+        <div class="bar-track" role="progressbar" aria-labelledby="goalValue" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goalBarTrack">
+          <div class="bar-fill" id="goalBar"></div>
+        </div>
+        <div class="goal-foot">
+          <span id="goalRemain">남은 금액 1,000,000원</span>
+          <span id="goalDaily">남은 23일 · 하루 43,479원</span>
+        </div>
+        <div class="goal-actions">
+          <span class="goal-actions-label">목표 바꾸기</span>
+          <button type="button" data-goal="500000">50만</button>
+          <button type="button" data-goal="1000000">100만</button>
+          <button type="button" data-goal="2000000">200만</button>
+          <button type="button" data-goal="5000000">500만</button>
+          <button type="button" id="goalEditToggle">직접 입력</button>
+        </div>
+        <div class="inline-panel" id="goalPanel" hidden>
+          <label class="sr-only" for="goalInput">이 달 목표 금액</label>
+          <input type="number" id="goalInput" inputmode="numeric" min="1" step="10000" placeholder="예: 1500000">
+          <button type="button" id="goalSave">저장</button>
+          <p class="inline-hint" id="goalHint">저장하면 <b>2026-12</b> 목표만 바뀝니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad-slot="top" aria-hidden="true" hidden></div>
+
+    <div class="layout">
+      <section class="card" id="addCard">
+        <div class="card-head">
+          <h2>➕ 수입 기록하기</h2>
+          <span class="badge">자동 저장</span>
+        </div>
+        <form id="addForm" class="add-form" novalidate>
+          <label class="field">
+            <span>날짜</span>
+            <input type="date" id="inDate" required>
+          </label>
+          <label class="field">
+            <span>수입원</span>
+            <select id="inChannel"></select>
+          </label>
+          <label class="field full">
+            <span>금액 (원)</span>
+            <input type="number" id="inAmount" inputmode="numeric" min="0" step="1" placeholder="예: 150000" required>
+          </label>
+          <div class="full basis-mini" role="group" aria-label="입력 금액 기준">
+            <span class="basis-mini-label">금액 기준</span>
+            <button type="button" data-inbasis="gross" class="is-active" aria-pressed="true">세전</button>
+            <button type="button" data-inbasis="net" aria-pressed="false">세후(3.3% 공제)</button>
+            <span class="amount-preview mono" id="amountPreview"></span>
+          </div>
+          <div class="full quick-amts" role="group" aria-label="빠른 금액 더하기">
+            <button type="button" data-add="10000">+1만</button>
+            <button type="button" data-add="50000">+5만</button>
+            <button type="button" data-add="100000">+10만</button>
+            <button type="button" data-add="500000">+50만</button>
+            <button type="button" data-add="1000000">+100만</button>
+            <button type="button" class="quick-clear" id="quickClear">지우기</button>
+          </div>
+          <div class="full status-pick" role="group" aria-label="정산 상태">
+            <span class="status-pick-label">정산 상태</span>
+            <button type="button" data-inst="planned" aria-pressed="false">예정</button>
+            <button type="button" data-inst="confirmed" class="is-active" aria-pressed="true">확정</button>
+            <button type="button" data-inst="paid" aria-pressed="false">입금완료</button>
+          </div>
+          <label class="field full">
+            <span>메모 (선택)</span>
+            <input type="text" id="inMemo" maxlength="80" placeholder="예: 12월 1주 제휴 정산">
+          </label>
+          <button type="submit" class="btn-primary full">수입 추가하기</button>
+        </form>
+      </section>
+
+      <section class="card" id="channelCard">
+        <div class="card-head">
+          <h2>📊 채널별 비중</h2>
+          <span class="badge" id="channelCount">0개 채널</span>
+        </div>
+        <div class="donut-wrap">
+          <div class="donut" id="donut" role="img" aria-label="채널별 비중 도넛 차트">
+            <div class="donut-hole">
+              <span class="donut-label">이번 달</span>
+              <strong class="mono" id="donutTotal">0원</strong>
+            </div>
+          </div>
+        </div>
+        <ul class="channel-list" id="channelList"></ul>
+        <p class="empty" id="channelEmpty" hidden>이 달에 기록된 수입이 없어 채널 비중이 비어 있습니다.</p>
+      </section>
+
+      <section class="card analysis-card" id="analysisCard">
+        <div class="card-head">
+          <h2>📈 전월 대비 · 최근 6개월</h2>
+          <span class="badge" id="deltaBadge">비교 전</span>
+        </div>
+        <div class="delta-row">
+          <div class="delta-cell">
+            <span>이번 달</span>
+            <strong class="mono" id="deltaNow">0원</strong>
+          </div>
+          <div class="delta-cell">
+            <span>지난달</span>
+            <strong class="mono" id="deltaPrev">0원</strong>
+          </div>
+          <div class="delta-cell">
+            <span>증감</span>
+            <strong class="mono" id="deltaDiff">—</strong>
+          </div>
+        </div>
+        <div class="trend" id="trend" role="img" aria-label="최근 6개월 수입 막대 차트"></div>
+        <p class="fine" id="trendNote">막대는 선택한 기준(세전/실수령)의 월 합계입니다.</p>
+      </section>
+
+      <section class="card entries-card" id="entriesCard">
+        <div class="card-head">
+          <h2>🧾 상세 내역</h2>
+          <span class="badge" id="entryCount">0건</span>
+        </div>
+
+        <div class="example-banner" id="exampleBanner" hidden>
+          <p><b>예시 데이터</b>를 보고 있습니다. 금액은 체험용으로 만든 것이며 실제 기록이 아닙니다.</p>
+          <button type="button" class="ghost-btn" id="clearExample">예시 지우기</button>
+        </div>
+
+        <div class="list-tools">
+          <label class="sr-only" for="searchInput">내역 검색</label>
+          <input type="search" id="searchInput" placeholder="메모·수입원 검색" autocomplete="off">
+          <label class="sr-only" for="sortSelect">정렬</label>
+          <select id="sortSelect">
+            <option value="date-desc">최신순</option>
+            <option value="amount-desc">금액 큰순</option>
+            <option value="date-asc">오래된순</option>
+          </select>
+        </div>
+
+        <div class="filter-row" id="statusFilter" role="group" aria-label="정산 상태 필터">
+          <button type="button" data-status="all" class="is-active">전체</button>
+          <button type="button" data-status="planned">예정</button>
+          <button type="button" data-status="confirmed">확정</button>
+          <button type="button" data-status="paid">입금완료</button>
+        </div>
+        <div class="filter-row ch-filter" id="channelFilter" role="group" aria-label="수입원 필터"></div>
+
+        <div class="list-actions">
+          <button type="button" class="ghost-btn" id="dupRecent">최근 항목 복제</button>
+          <button type="button" class="ghost-btn" id="csvExport">CSV 내보내기</button>
+          <button type="button" class="ghost-btn" id="jsonExport">JSON 백업</button>
+          <label class="ghost-btn file-btn" for="importFile">불러오기
+            <input type="file" id="importFile" accept=".csv,.json,application/json,text/csv" hidden>
+          </label>
+        </div>
+
+        <ul class="entry-list" id="entryList"></ul>
+        <div class="empty-state" id="entryEmpty" hidden>
+          <p class="empty-title" id="emptyTitle">이 달에 기록된 수입이 없어요.</p>
+          <p class="empty-sub">3초면 첫 기록이 끝납니다. 금액만 넣고 추가해 보세요.</p>
+          <div class="empty-actions">
+            <button type="button" class="btn-primary" id="emptyAdd">첫 수입 기록하기</button>
+            <button type="button" class="ghost-btn" id="fillExample">예시로 둘러보기</button>
+          </div>
+        </div>
+
+        <div class="danger-zone">
+          <button type="button" class="ghost-btn danger" id="resetAll">저장된 기록 전체 초기화</button>
+          <span>이 기기에 저장된 목표·내역을 모두 지웁니다.</span>
+        </div>
+      </section>
+
+      <section class="card tax-card" id="taxCard">
+        <div class="card-head">
+          <h2>3.3% 원천징수, 얼마 떼이나</h2>
+          <span class="badge">참고 계산</span>
+        </div>
+        <p class="tax-line">
+          세전 <b class="mono" id="taxGross">0원</b>
+          <span aria-hidden="true">→</span>
+          원천징수 3.3% <b class="mono" id="taxWithheld">0원</b>
+          <span aria-hidden="true">→</span>
+          실수령 <b class="mono" id="taxNet">0원</b>
+        </p>
+        <p class="fine">소득세 3% + 지방소득세 0.3%입니다. 실제 원천징수는 플랫폼·소득 유형에 따라 다를 수 있고, 다음 해 5월 종합소득세 신고에서 정산됩니다.</p>
+        <div class="tax-links">
+          <a href="../njob-tax/">5월 종합소득세·건강보험료까지 계산하기 →</a>
+          <a href="../alba-twojob/">알바·투잡 3.3% 실수령 비교 →</a>
+        </div>
+      </section>
+
+      <section class="card guide-card" id="guideCard">
+        <div class="card-head">
+          <h2>이렇게 쓰면 장부가 맞습니다</h2>
+        </div>
+        <ol class="step-list">
+          <li><strong>월 목표를 먼저 정하세요.</strong><span>목표는 월마다 따로 저장됩니다. 12월에 100만 원을 넣어도 11월 목표는 그대로 남습니다.</span></li>
+          <li><strong>들어온 날이 아니라 정산이 끝난 날로 적으세요.</strong><span>같은 달에 두 번 잡히거나 빠지는 일을 막습니다. 정산 전이면 상태를 ‘예정’으로 두세요.</span></li>
+          <li><strong>세전으로 적고 실수령은 토글로 확인하세요.</strong><span>금액 기준을 세후로 적어도 앱이 세전·원천징수액을 역산해 보여 줍니다.</span></li>
+          <li><strong>월말에 JSON 백업을 받아 두세요.</strong><span>기록은 이 브라우저에만 있어서, 기기를 바꾸면 백업 파일로 옮겨야 합니다.</span></li>
+        </ol>
+      </section>
+
+      
+    <!-- pk-profit/v1 — 오늘의 1등 특가 + 파이업 1줄 수익 배관 -->
+    <aside class="pk-profit" aria-label="오늘의 특가와 부업 정보">
+      <div class="pk-profit-inner">
+        <a class="pk-profit-row pk-profit-deal" href="https://ufssdf987-creator.github.io/deals/">
+          <span class="pk-profit-tag">오늘 1등</span>
+          <span class="pk-profit-text">🔥 오늘의 쿠팡 특가 8종 보러 가기 →</span>
+        </a>
+        <a class="pk-profit-row pk-profit-pieup" href="https://ufssdf987-creator.github.io/pieup-daily/">
+          <span class="pk-profit-tag">부업</span>
+          <span class="pk-profit-text">💡 모집 0명도 매일 장려금? 내 실제 적립금 구조 보기 →</span>
+        </a>
+        <p class="pk-profit-note">쿠팡 파트너스 링크로 구매하면 일정액의 수수료를 받습니다. 가격·재고는 쿠팡에서 확인하세요.</p>
+      </div>
+    </aside>
+    <!-- pk-next/v1 — 내부 순환: 다음에 볼 계산기 -->
+    <section class="pk-next" aria-labelledby="pkNextTitle">
+      <p class="pk-next-kicker">Next step</p>
+      <h2 id="pkNextTitle">이거 확인하셨다면 같이 챙기세요</h2>
+      <p class="pk-next-sub">지금 계산한 것과 이어지는 계산기입니다. 숫자만 바꾸면 30초면 끝납니다.</p>
+      <div class="pk-next-grid">
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/njob-tax/">
+          <strong>N잡 세금 계산기</strong>
+          <span>3.3% 떼고 5월 종소세·건보료</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/alba-twojob/">
+          <strong>알바·투잡 실수령액</strong>
+          <span>3.3%와 4대보험 비교</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/pieup-daily/">
+          <strong>파이업 매일 장려금 대시보드</strong>
+          <span>매일 쌓이는 적립 구조</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/">
+          <strong>전체 계산기</strong>
+          <span>생활 계산기 모아 보기</span>
+        </a>
+      </div>
+    </section>
+<section class="card faq-card" id="faqCard">
+        <h2>자주 묻는 것</h2>
+        <details class="faq" open>
+          <summary>부업 수입은 세전으로 적어야 하나요, 실수령으로 적어야 하나요?</summary>
+          <p>둘 다 됩니다. 기록할 때 금액 기준을 세전 또는 세후(3.3% 공제)로 고르면, 앱이 반대쪽 금액과 원천징수액을 자동으로 계산합니다. 화면 위의 세전·실수령 토글로 전체 합계도 바꿔 볼 수 있습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>3.3%는 어떤 세금인가요?</summary>
+          <p>사업소득에 대한 원천징수로 소득세 3%와 지방소득세 0.3%를 합한 비율입니다. 프리랜서·외주·제휴 수익처럼 사업소득으로 잡히는 돈에서 주로 떼며, 플랫폼이나 소득 유형에 따라 다를 수 있습니다. 다음 해 5월 종합소득세 신고 때 정산됩니다.</p>
+        </details>
+        <details class="faq">
+          <summary>예정·확정·입금완료는 어떻게 나누나요?</summary>
+          <p>예정은 정산 전 예상 금액, 확정은 정산 금액이 확정됐지만 아직 통장에 들어오지 않은 금액, 입금완료는 실제로 입금된 금액입니다. 요약 화면에서 입금완료와 정산 대기를 나눠 보여 주므로 통장 잔고와 장부를 맞추기 쉽습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>월 목표를 달마다 다르게 정할 수 있나요?</summary>
+          <p>네. 목표는 월(YYYY-MM)마다 따로 저장됩니다. 11월 목표를 50만 원, 12월 목표를 100만 원으로 각각 둘 수 있고, 새 달로 넘어가면 직전 달 목표를 초기 제안값으로 보여 줍니다. 저장하면 그 달의 목표만 바뀝니다.</p>
+        </details>
+        <details class="faq">
+          <summary>기록한 내용이 서버로 전송되나요?</summary>
+          <p>아니요. 모든 기록은 브라우저 localStorage에만 저장되고 어디로도 전송되지 않습니다. 기기나 브라우저를 바꾸면 사라지므로, 중요한 기록은 JSON 백업으로 내려받아 두세요.</p>
+        </details>
+      </section>
+
+      <footer class="app-footer">
+        <p class="disclaimer">
+          <strong>기록·계산 참고용 장부입니다.</strong> 원천징수율과 정산 시점은 플랫폼·소득 유형·계약 조건에 따라 달라질 수 있습니다. 세금 신고는 N잡 세금 계산기와 홈택스 안내를 함께 확인하세요.
+          입력한 목표·내역은 이 기기의 브라우저에만 저장되며 서버로 전송되지 않습니다.
+        </p>
+        <p class="footer-links">
+          <a href="../njob-tax/">N잡 세금 계산기</a>
+          <span aria-hidden="true">·</span>
+          <a href="../alba-twojob/">알바·투잡 실수령</a>
+          <span aria-hidden="true">·</span>
+          <a href="../">전체 계산기</a>
+          <span aria-hidden="true">·</span>
+          <a href="../privacy.html">개인정보처리방침</a>
+        </p>
+        <p class="footer-meta">
+          <span>v<span id="appVersion">1.0.0</span></span>
+          <span aria-hidden="true">·</span>
+          <span>입력값은 기기에만 저장</span>
+        </p>
+      
+      <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
+    </footer>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript">이 수입 가계부는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</div>
+</noscript>
+
+<script src="app.js"></script>
+<script src="../pk-theme.js" defer></script>
+<script>
+/* pk-enhance/v2 — 결과 공유 · 제휴 카드 배치 */
+(function () {
+  'use strict';
+  function toast(msg) {
+    var t = document.createElement('div');
+    t.textContent = msg;
+    t.style.cssText = 'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#23201B;color:#F2EDE4;border:1px solid #3A352E;padding:10px 16px;border-radius:8px;font-size:13px;line-height:1.4;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .18s;max-width:88vw;text-align:center';
+    document.body.appendChild(t);
+    requestAnimationFrame(function () { t.style.opacity = '1'; });
+    setTimeout(function () { t.style.opacity = '0'; setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 220); }, 1800);
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      document.execCommand('copy'); ta.parentNode.removeChild(ta);
+      toast('결과를 복사했어요. 카톡에 붙여넣기 하세요.');
+    } catch (e) { toast('복사가 안 되면 결과를 길게 눌러 복사하세요.'); }
+  }
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('결과를 복사했어요. 카톡에 붙여넣기 하세요.'); }, function () { legacyCopy(text); });
+      return;
+    }
+    legacyCopy(text);
+  }
+  function clean(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
+  function summary(scope) {
+    var parts = [], label = scope.querySelector('.result-label'), amount = scope.querySelector('.result-amount'), sub = scope.querySelector('.result-sub');
+    if (label) parts.push(clean(label.textContent));
+    if (amount) parts.push(clean(amount.textContent));
+    if (sub) parts.push(clean(sub.textContent));
+    var title = clean((document.title || '').split('·')[0].split('|')[0]);
+    if (!parts.length) {
+      var t = clean(scope.textContent).slice(0, 140);
+      if (t) parts.push(t);
+    }
+    if (!parts.length) parts.push(title);
+    return parts.join(' · ') + '\n' + title + ' — ' + location.origin + location.pathname;
+  }
+  function doShare(scope) {
+    var text = summary(scope);
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: text, url: location.href }).catch(function () {});
+      return;
+    }
+    copy(text);
+  }
+  var BTN = 'margin:6px 8px 0 0;padding:11px 16px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer';
+  function makeBtn(text, primary, handler) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = primary ? 'btn btn-primary' : 'btn btn-secondary';
+    b.setAttribute(primary ? 'data-pk-share' : 'data-pk-copy', '1');
+    b.textContent = text;
+    b.style.cssText = primary ? BTN + ';border:0;background:var(--brand,#C5A46D);color:var(--on-brand,#141311)' : BTN + ';border:1px solid var(--line-strong,#3A352E);background:transparent;color:var(--ink,#F2EDE4)';
+    b.addEventListener('click', function (e) { e.preventDefault(); handler(e.currentTarget); });
+    return b;
+  }
+  function scopeOf(node) { return (node && node.closest('section, article, .card')) || document.body; }
+  function fill(host, scopeGetter) {
+    if (host.getAttribute('data-pk')) return;
+    host.setAttribute('data-pk', '1');
+    var hasCopy = /복사/.test(host.textContent) || host.getAttribute('data-pk-copy-near');
+    if (!hasCopy) {
+      host.appendChild(makeBtn('📋 결과 복사', false, function (b) { copy(summary(scopeGetter(b))); }));
+    }
+    if (!/공유/.test(host.textContent)) {
+      host.appendChild(makeBtn('💬 친구에게 공유', true, function (b) { doShare(scopeGetter(b)); }));
+    }
+  }
+  function addButtons() {
+    var acts = document.querySelectorAll('.result-actions');
+    for (var i = 0; i < acts.length; i++) {
+      fill(acts[i], function (b) { return scopeOf(b); });
+    }
+    if (!acts.length) {
+      if (document.querySelector('[data-pk-row]')) return;
+      var anchor = pickResult();
+      if (!anchor) return;
+      var host = anchor.parentNode;
+      var row = document.createElement('div');
+      row.setAttribute('data-pk-row', '1');
+      row.style.cssText = 'margin-top:10px;display:flex;flex-wrap:wrap';
+      if (/복사/.test((host && host.textContent) || '')) row.setAttribute('data-pk-copy-near', '1');
+      host.insertBefore(row, anchor.nextSibling);
+      fill(row, function () { return scopeOf(anchor); });
+    }
+  }
+  function pickResult() {
+    var sels = ['.result-amount', '.card--result', '[class*="--result"]', '[id$="-result"]', '[id$="Result"]', '[id$="-total"]', '.result'];
+    for (var i = 0; i < sels.length; i++) {
+      var els = document.querySelectorAll(sels[i]);
+      for (var j = 0; j < els.length; j++) {
+        if (els[j].offsetParent !== null) return els[j];
+      }
+    }
+    return null;
+  }
+  function placePromo() {
+    var promo = document.getElementById('promoSection') || document.querySelector('.promo-card');
+    if (!promo || promo.getAttribute('data-pk-placed')) return;
+    var target = pickResult();
+    if (!target) return;
+    var scope = target.closest('section, article, .card');
+    if (!scope || scope === promo || scope.contains(promo) || promo.contains(scope)) return;
+    var after = scope;
+    if (scope.nextElementSibling && scope.nextElementSibling.getAttribute('data-pk-row')) after = scope.nextElementSibling;
+    if (after.nextElementSibling === promo) { promo.setAttribute('data-pk-placed', '1'); return; }
+    if (!scope.parentNode) return;
+    scope.parentNode.insertBefore(promo, after.nextSibling);
+    promo.setAttribute('data-pk-placed', '1');
+  }
+  function boot() { try { addButtons(); placePromo(); } catch (e) {} }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 200); });
+  else setTimeout(boot, 200);
+  function reposition() {
+    var promo = document.getElementById('promoSection') || document.querySelector('.promo-card');
+    if (promo) promo.removeAttribute('data-pk-placed');
+    placePromo();
+  }
+  window.addEventListener('load', function () { setTimeout(boot, 400); });
+  document.addEventListener('click', function () { setTimeout(reposition, 350); }, true);
+  window.addEventListener('hashchange', function () { setTimeout(reposition, 350); });
+})();
+</script>
+</body>
+</html>

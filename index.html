@@ -110,6 +110,7 @@
     { "@type": "WebApplication", "name": "2026 주택청약 가점·분양자금 계산기", "url": "https://ufssdf987-creator.github.io/housing-score/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any" },
     { "@type": "WebApplication", "name": "12월 숨은 돈 4곳 조회·예상 환급 체크리스트", "url": "https://ufssdf987-creator.github.io/hidden-money/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "2026 달라지는 내 돈 10초 체크", "url": "https://ufssdf987-creator.github.io/2026-money-check/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
+    { "@type": "WebApplication", "name": "부업·N잡 수입 가계부(월 목표·3.3% 실수령·채널 비중)", "url": "https://ufssdf987-creator.github.io/side-ledger/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "Compound Interest & FIRE Calculator", "url": "https://ufssdf987-creator.github.io/en/compound/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en" },
     { "@type": "WebApplication", "name": "Korea Travel Budget & Tax Refund Calculator", "url": "https://ufssdf987-creator.github.io/en/korea-trip/", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "inLanguage": "en" },
     { "@type": "WebApplication", "name": "Korea Tax Refund Calculator", "url": "https://ufssdf987-creator.github.io/en/korea-tax-refund/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en" },
@@ -1019,11 +1020,11 @@
       </button>
     </div>
     <div class="chips" role="group" aria-label="카테고리 필터">
-      <button class="chip" type="button" data-cat="all" aria-pressed="true">전체<span class="chip__n">55</span></button>
+      <button class="chip" type="button" data-cat="all" aria-pressed="true">전체<span class="chip__n">56</span></button>
       <button class="chip" type="button" data-cat="electric" aria-pressed="false">전기·현장<span class="chip__n">1</span></button>
       <button class="chip" type="button" data-cat="tax" aria-pressed="false">세금·연말정산<span class="chip__n">9</span></button>
       <button class="chip" type="button" data-cat="home" aria-pressed="false">부동산·이사<span class="chip__n">9</span></button>
-      <button class="chip" type="button" data-cat="pay" aria-pressed="false">급여·N잡·부업<span class="chip__n">8</span></button>
+      <button class="chip" type="button" data-cat="pay" aria-pressed="false">급여·N잡·부업<span class="chip__n">9</span></button>
       <button class="chip" type="button" data-cat="money" aria-pressed="false">금융·투자·은퇴<span class="chip__n">13</span></button>
       <button class="chip" type="button" data-cat="family" aria-pressed="false">육아·가족·반려동물<span class="chip__n">5</span></button>
       <button class="chip" type="button" data-cat="life" aria-pressed="false">생활·여행·건강<span class="chip__n">9</span></button>
@@ -1061,7 +1062,7 @@
   </section>
 
   <div class="result-row">
-    <p class="result-count" id="resultCount" aria-live="polite">계산기 <b>55</b>개 · 검색어를 넣으면 바로 걸러집니다</p>
+    <p class="result-count" id="resultCount" aria-live="polite">계산기 <b>56</b>개 · 검색어를 넣으면 바로 걸러집니다</p>
     <span class="result-index" aria-hidden="true">02 — All</span>
   </div>
 
@@ -1231,6 +1232,18 @@
       <p class="card__desc">3.3% 떼인 부업 수입이 5월 종합소득세와 건강보험료를 얼마나 올리는지, 피부양자 탈락 여부까지 계산합니다.</p>
       <span class="card__tags"><span>3.3% 원천징수</span><span>종합소득세</span><span>피부양자</span></span>
       <span class="card__go">세금 확인하기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+    <a class="card" href="./side-ledger/" data-cat="pay" data-slug="side-ledger" data-keywords="부업 수입 가계부 N잡 수입 관리 월 목표 3.3% 원천징수 실수령 채널별 수익 비중 전월 대비 수입 장부 앱테크 체험단 전자책 제휴 쿠팡파트너스 외주 숏폼 CSV JSON 백업" style="--accent: var(--brass)">
+      <span class="card__top">
+        <img class="card__icon" src="./side-ledger/icons/icon-192.png" alt="" width="36" height="36" loading="lazy" decoding="async">
+        <span class="card__kicker">부업 · 월 목표 장부</span>
+      </span>
+      <h2 class="card__title">부업·N잡 수입 가계부</h2>
+      <p class="card__desc">블로그·제휴·전자책·외주·숏폼·앱테크 수입을 달마다 기록하면 월 목표 달성률과 하루 필요 수익, 3.3% 원천징수 실수령, 채널별 비중, 전월 대비가 한 화면에 나옵니다. 예정·확정·입금완료로 정산 상태를 나눠 통장과 장부를 맞추고, 목표는 달마다 따로 저장하며 CSV·JSON으로 백업합니다.</p>
+      <span class="card__tags"><span>월별 목표</span><span>3.3% 실수령</span><span>전월 대비</span></span>
+      <span class="card__go">수입 기록하기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
       </span>
     </a>
@@ -1807,6 +1820,7 @@
       <a href="./utility-bill/">전기요금·도시가스 계산기</a>
       <a href="./living-cost/">고정비 체크기</a>
       <a href="./njob-tax/">N잡 세금 계산기</a>
+      <a href="./side-ledger/">부업·N잡 수입 가계부</a>
       <a href="./year-end-tax/">연말정산 환급 계산기</a>
       <a href="./card-tax/">카드 황금비율·소득공제 계산기</a>
       <a href="./medical-tax/">의료비 세액공제·실손 계산기</a>
