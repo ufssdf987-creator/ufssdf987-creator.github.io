@@ -5,12 +5,15 @@
  * 3.3% 프리랜서와 4대보험 근로자의 실수령액을 비교합니다.
  * 부업 소득을 더했을 때 5월 종합소득세 추가납부액과 건강보험료도 계산합니다.
  *
- * 기준 확인일: 2026-12-01
+ * 기준 확인일: 2026-12-07
  *  - 2026년 최저임금 시급 10,320원(월 209시간 2,156,880원) — 최저임금위원회 고시
  *  - 근로기준법 제55조(주휴수당: 주 15시간 이상, 1주 소정근로일 개근),
  *    제56조(연장·야간·휴일 가산수당), 제60조(연차)
  *  - 근로자퇴직급여 보장법 제8조(퇴직금: 1년 이상, 1개월분 이상)
  *  - 소득세법 제47조·제50조·제55조·제59조·제59조의2, 지방소득세 10%
+ *    자녀세액공제(2026년 귀속): 1명 25만·2명 55만·3명 이상 55만+2명 초과 1명당 40만
+ *      대상은 기본공제대상 자녀·손자녀 중 9세 이상(2006~2016년생, 2017년생은 부칙으로 제외)
+ *    2026.12.2. 통과한 세법개정안은 2027.1.1. 이후분부터 적용되므로 반영하지 않음
  *  - 2026년 4대보험료율: 국민연금 9.5%(근로자 4.75%), 건강보험 7.19%(3.595%),
  *    장기요양 0.9448%(0.4724%), 고용보험 1.8%(0.9%)
  *
@@ -26,7 +29,7 @@
 
   var RULES = {
     year: 2026,
-    verifiedAt: "2026-12-01",
+    verifiedAt: "2026-12-07",
     minWage: 10320,
     monthWeeks: 365 / 7 / 12,      // 4.3452주
     holidayMinWeeklyHours: 15,
@@ -62,7 +65,8 @@
     basicDeduction: 1500000,
     standardCredit: 130000,
     laborCredit: { threshold: 1300000, rateLow: 0.55, baseHigh: 715000, rateHigh: 0.30 },
-    childTaxCredit: { first: 150000, second: 300000, extra: 300000 },
+    /* 소득세법 제59조의2 — 2026년 귀속 (9세 이상, 2017년생 제외) */
+    childTaxCredit: { first: 250000, second: 550000, extra: 400000, minAge: 9, fromBirthYear: 2006, toBirthYear: 2016 },
 
     social: {
       npsRate: 0.0475,
@@ -142,7 +146,7 @@
 
   /* ── 1. 알바 급여 ───────────────────────────────────────── */
   /**
-   * input = { hourly, weeklyHours, workDays, overtime, night, holiday, dependents, children }
+   * input = { hourly, weeklyHours, workDays, overtime, night, holiday, dependents, children(9세 이상 자녀 수) }
    *  - overtime/night/holiday: 월 시간
    */
   function albaPay(input) {

@@ -4,9 +4,12 @@
  * DOM에 의존하지 않는 순수 계산 모듈입니다. 브라우저(app.js)와
  * 테스트(tests/test_calc.py, QuickJS)에서 같은 코드를 그대로 씁니다.
  *
- * 기준 확인일: 2026-11-25
+ * 기준 확인일: 2026-12-07
  *  - 소득세법 제55조 기본세율 8구간 / 제47조 근로소득공제(한도 2,000만원)
  *  - 소득세법 제59조 근로소득세액공제, 제59조의4 제9항 표준세액공제(13만원)
+ *  - 소득세법 제59조의2(자녀세액공제, 2026년 귀속): 1명 25만·2명 55만·3명 이상 55만+2명 초과 1명당 40만
+ *      대상은 기본공제대상 자녀·손자녀 중 9세 이상(2006~2016년생, 2017년생은 부칙으로 제외)
+ *  - 2026.12.2. 국회 본회의를 통과한 세법개정안은 2027.1.1. 이후분부터 적용되므로 이 계산에는 반영하지 않음
  *  - 소득세법 제129조 원천징수세율(사업소득 3%, 기타소득 20%)
  *  - 2026년 건강보험료율 7.19%, 장기요양보험료율 0.9448%(건강보험료의 13.14%)
  *  - 2026년 국민연금 보험료율 9.5%(근로자 4.75%), 기준소득월액 상한 659만원
@@ -27,7 +30,7 @@
    * ──────────────────────────────────────────────────────────── */
   var RULES = {
     year: 2026,
-    verifiedAt: "2026-11-25",
+    verifiedAt: "2026-12-07",
 
     /* 종합소득세 기본세율 8구간 — 소득세법 제55조 */
     taxBrackets: [
@@ -58,7 +61,8 @@
     basicDeductionPerPerson: 1500000,
     standardTaxCredit: 130000,        // 근로소득자 표준세액공제
     standardTaxCreditNoLabor: 70000,  // 종합소득자(근로소득 없음) 표준세액공제
-    childTaxCredit: { first: 150000, second: 300000, extra: 300000 },
+    /* 소득세법 제59조의2 — 2026년 귀속 (9세 이상, 2017년생 제외) */
+    childTaxCredit: { first: 250000, second: 550000, extra: 400000, minAge: 9, fromBirthYear: 2006, toBirthYear: 2016 },
     laborCredit: { threshold: 1300000, rateLow: 0.55, baseHigh: 715000, rateHigh: 0.30 },
 
     /* 4대보험 (근로자 부담분) */
@@ -279,8 +283,8 @@
   function childTaxCredit(children) {
     var n = Math.max(0, Math.floor(num(children)));
     if (n <= 0) return 0;
-    if (n === 1) return RULES.childTaxCredit.first;         // 15만원
-    if (n === 2) return RULES.childTaxCredit.second;        // 30만원
+    if (n === 1) return RULES.childTaxCredit.first;         // 25만원
+    if (n === 2) return RULES.childTaxCredit.second;        // 55만원
     return RULES.childTaxCredit.second + (n - 2) * RULES.childTaxCredit.extra;
   }
 

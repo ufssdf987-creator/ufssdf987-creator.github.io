@@ -669,7 +669,7 @@
     var ver = $('#appVersion');
     if (ver) ver.textContent = CFG.version || '1.0.0';
     var date = $('#dataDate');
-    if (date) date.textContent = '2026-12-01';
+    if (date) date.textContent = (window.AlbaTwoJobCalc && AlbaTwoJobCalc.RULES.verifiedAt) || '2026-12-07';
 
     var hint = el.dayWithheldHint;
     if (hint) hint.textContent = state.dayWithheld > 0 ? '직접 입력' : '자동 추정';
