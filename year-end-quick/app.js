@@ -250,7 +250,7 @@
       { label: '과세표준', note: '세율 ' + r.bracket.ratePercent + '% 구간', value: won(r.bracket.taxBase) + '원', strong: true },
       { label: '산출세액', value: won(r.calculatedTax) + '원', strong: true },
       { label: '근로소득세액공제', value: '-' + won(r.credits.labor) + '원', negative: true },
-      { label: '자녀세액공제', note: r.input.children + '명', value: '-' + won(r.credits.child) + '원', negative: true },
+      { label: '자녀세액공제', note: r.input.children + '명 (9세 이상)', value: '-' + won(r.credits.child) + '원', negative: true },
       { label: '연금계좌 세액공제', note: pct(r.credits.pension.rate, 1) + ' · 납입 ' + won(r.credits.pension.used) + '원', value: '-' + won(r.credits.pension.credit) + '원', negative: true },
       { label: r.credits.standardApplied ? '표준세액공제' : '월세·기부금 세액공제', note: r.credits.standardApplied ? '특별세액공제 대신' : '월세 ' + won(r.credits.rent.credit) + '원 · 기부 ' + won(r.credits.donation.credit) + '원', value: '-' + won(r.credits.standardApplied ? r.credits.standard : r.credits.special) + '원', negative: true },
       { label: '결정세액 (소득세)', value: won(r.determined) + '원', strong: true },
@@ -899,7 +899,7 @@
     var ver = $('#appVersion');
     if (ver) ver.textContent = CFG.version || '1.0.0';
     var date = $('#dataDate');
-    if (date) date.textContent = '2026-12-01';
+    if (date) date.textContent = (C && C.RULES && C.RULES.verifiedAt) || '2026-12-07';
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
