@@ -12,17 +12,30 @@
   var DEFAULT_GOAL = 1000000;
 
   var CHANNELS = [
-    { id: 'blog', label: '블로그·애드포스트', color: '#C5A46D' },
-    { id: 'affiliate', label: '제휴·쿠팡파트너스', color: '#8FBF9F' },
-    { id: 'ebook', label: '전자책·디지털상품', color: '#BBA8D6' },
-    { id: 'outsource', label: '외주·제작대행', color: '#D3A15F' },
-    { id: 'video', label: '유튜브·숏폼', color: '#D97757' },
-    { id: 'apptech', label: '앱테크·체험단', color: '#A9C3CF' },
-    { id: 'delivery', label: '배달·알바', color: '#B4BECC' },
-    { id: 'etc', label: '기타', color: '#A39A8E' }
+    { id: 'adpost', label: '애드포스트', color: '#C5A46D' },
+    { id: 'connect', label: '네이버커넥트', color: '#8FBF9F' },
+    { id: 'campaign', label: '네이버캠페인', color: '#BBA8D6' },
+    { id: 'coupang', label: '쿠팡파트너스', color: '#D97757' },
+    { id: 'ctest', label: '쿠팡체험단', color: '#A9C3CF' },
+    { id: 'kmong', label: '크몽', color: '#D3A15F' },
+    { id: 'etc', label: '기타(직접 입력)', color: '#A39A8E' }
   ];
   var CH_BY_ID = {};
   CHANNELS.forEach(function (c) { CH_BY_ID[c.id] = c; });
+
+  // 예전 저장값(공개 전 초안)을 새 채널로 옮깁니다.
+  var LEGACY_CH = {
+    blog: 'adpost', affiliate: 'coupang', ebook: 'kmong', outsource: 'kmong',
+    video: 'etc', apptech: 'ctest', delivery: 'etc', other: 'etc'
+  };
+  var CUSTOM_COLORS = ['#A9C3CF', '#B4BECC', '#BBA8D6', '#8FBF9F', '#D3A15F', '#D97757'];
+
+  function colorForName(name) {
+    var h = 0;
+    var s = String(name || '');
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 997;
+    return CUSTOM_COLORS[h % CUSTOM_COLORS.length];
+  }
 
   var STATUS = {
     planned: { label: '예정', cls: 'planned' },
@@ -34,7 +47,7 @@
     v: 1,
     goals: {},
     entries: [],
-    ui: { month: '', basis: 'gross', status: 'all', channel: 'all', sort: 'date-desc', q: '' }
+    ui: { month: '', basis: 'gross', status: 'all', channel: 'all', sort: 'date-desc', q: '', refundScope: 'month', year: 0 }
   };
 
   var editingId = null;
@@ -104,11 +117,26 @@
     return CH_BY_ID[id] ? CH_BY_ID[id].color : '#A39A8E';
   }
 
+  function chKeyOf(e) {
+    return e.ch === 'etc' ? 'etc:' + (e.chName || '기타') : e.ch;
+  }
+
+  function chLabelOf(e) {
+    return e.ch === 'etc' ? (e.chName || '기타') : chLabel(e.ch);
+  }
+
+  function keyLabel(key) {
+    return key.indexOf('etc:') === 0 ? key.slice(4) : chLabel(key);
+  }
+
+  function keyColor(key) {
+    return key.indexOf('etc:') === 0 ? colorForName(key.slice(4)) : chColor(key);
+  }
+
   function grossOf(e) {
     var a = Number(e.amount) || 0;
     return e.tax === 'net' ? Math.round(a / (1 - TAX_RATE)) : a;
   }
-
   function netOf(e) {
     var a = Number(e.amount) || 0;
     return e.tax === 'net' ? a : Math.round(a * (1 - TAX_RATE));
@@ -132,7 +160,7 @@
       v: 1,
       goals: {},
       entries: [],
-      ui: { month: mk, basis: 'gross', status: 'all', channel: 'all', sort: 'date-desc', q: '' }
+      ui: { month: mk, basis: 'gross', status: 'all', channel: 'all', sort: 'date-desc', q: '', refundScope: 'month', year: today().getFullYear() }
     };
   }
 
@@ -157,16 +185,24 @@
               if (!e || !validDate(e.date)) return;
               var amount = Number(e.amount);
               if (!isFinite(amount) || amount < 0) return;
+              var ch = e.ch;
+              var chName = String(e.chName || '').slice(0, 20);
+              if (!CH_BY_ID[ch]) {
+                if (LEGACY_CH[ch]) ch = LEGACY_CH[ch];
+                else { if (!chName && ch) chName = String(ch).slice(0, 20); ch = 'etc'; }
+              }
               entries.push({
                 id: String(e.id || ('e_' + Math.random().toString(36).slice(2, 10))),
                 date: e.date,
-                ch: CH_BY_ID[e.ch] ? e.ch : 'etc',
+                ch: ch,
+                chName: ch === 'etc' ? chName : '',
                 amount: Math.round(amount),
                 tax: e.tax === 'net' ? 'net' : 'gross',
                 status: STATUS[e.status] ? e.status : 'confirmed',
                 memo: String(e.memo || '').slice(0, 80),
                 created: Number(e.created) || 0,
-                ex: !!e.ex
+                ex: !!e.ex,
+                refunded: !!e.refunded
               });
             });
           }
@@ -176,6 +212,9 @@
           if (['all', 'planned', 'confirmed', 'paid'].indexOf(ui.status) < 0) ui.status = 'all';
           if (['date-desc', 'date-asc', 'amount-desc'].indexOf(ui.sort) < 0) ui.sort = 'date-desc';
           if (!CH_BY_ID[ui.channel]) ui.channel = 'all';
+          if (['month', 'all'].indexOf(ui.refundScope) < 0) ui.refundScope = 'month';
+          ui.year = Number(ui.year) || today().getFullYear();
+          if (ui.year < 2000 || ui.year > 2100) ui.year = today().getFullYear();
           state = { v: 1, goals: goals, entries: entries, ui: ui };
           return;
         }
@@ -202,8 +241,32 @@
     return state.entries.filter(function (e) { return e.date.slice(0, 7) === mk; });
   }
 
+  function yearEntries(y) {
+    return state.entries.filter(function (e) { return e.date.slice(0, 4) === String(y); });
+  }
+
+  function activeOnly(list) {
+    return list.filter(function (e) { return !e.refunded; });
+  }
+
+  function refundedOnly(list) {
+    return list.filter(function (e) { return !!e.refunded; });
+  }
+
   function sumBasis(list) {
-    return list.reduce(function (a, e) { return a + amountOf(e); }, 0);
+    return activeOnly(list).reduce(function (a, e) { return a + amountOf(e); }, 0);
+  }
+
+  function sumGross(list) {
+    return activeOnly(list).reduce(function (a, e) { return a + grossOf(e); }, 0);
+  }
+
+  function sumNet(list) {
+    return activeOnly(list).reduce(function (a, e) { return a + netOf(e); }, 0);
+  }
+
+  function sumRefunded(list) {
+    return refundedOnly(list).reduce(function (a, e) { return a + amountOf(e); }, 0);
   }
 
   /* ── 예시 데이터 ──────────────────────────────────── */
@@ -213,38 +276,41 @@
     var dim = function (mk) { return daysInMonth(mk); };
     var day = function (mk, d) { return mk + '-' + pad2(Math.min(d, dim(mk))); };
     var plan = [
-      // [수입원, 금액(세전), 상태, 메모], 앞에서부터 2개월 전 → 이번 달
+      // [수입원, 금액(세전), 상태, 메모, 환불여부] — 2개월 전 → 이번 달
       [
-        ['blog', 96500, 'paid', '10월 블로그 광고 정산'],
-        ['affiliate', 41200, 'paid', '10월 제휴 수익 정산'],
-        ['ebook', 19800, 'paid', '전자책 2권 판매'],
-        ['outsource', 220000, 'paid', '숏폼 편집 외주 2건'],
-        ['video', 21400, 'paid', '숏폼 조회수 수익'],
-        ['apptech', 8000, 'paid', '앱테크·체험단 리워드']
+        ['adpost', 96500, 'paid', '10월 애드포스트 정산'],
+        ['connect', 41200, 'paid', '10월 커넥트 정산'],
+        ['kmong', 19800, 'paid', '전자책 2권 판매'],
+        ['campaign', 220000, 'paid', '네이버캠페인 원고 2건'],
+        ['ctest', 21400, 'paid', '쿠팡체험단 제품'],
+        ['coupang', 8000, 'paid', '쿠팡파트너스 10월 정산']
       ],
       [
-        ['blog', 132000, 'paid', '11월 블로그 광고 정산'],
-        ['affiliate', 64300, 'paid', '11월 제휴 수익 정산'],
-        ['ebook', 29700, 'paid', '전자책 3권 판매'],
-        ['outsource', 300000, 'paid', '영상 편집 외주 3건'],
-        ['video', 38900, 'paid', '숏폼 조회수 수익'],
-        ['apptech', 12000, 'paid', '앱테크·체험단 리워드']
+        ['adpost', 132000, 'paid', '11월 애드포스트 정산'],
+        ['connect', 64300, 'paid', '11월 커넥트 정산'],
+        ['coupang', 21000, 'paid', '블루투스 스피커 (쿠팡파트너스)', true],
+        ['kmong', 29700, 'paid', '전자책 3권 판매'],
+        ['campaign', 300000, 'paid', '네이버캠페인 원고 3건'],
+        ['ctest', 38900, 'paid', '쿠팡체험단 제품'],
+        ['coupang', 12000, 'paid', '쿠팡파트너스 11월 정산']
       ],
       [
-        ['blog', 48000, 'paid', '이번 달 1주 광고 정산'],
-        ['affiliate', 26500, 'confirmed', '쿠팡 파트너스 1주 정산 확정'],
-        ['ebook', 9900, 'confirmed', '전자책 1권 판매'],
-        ['outsource', 180000, 'planned', '영상 편집 외주 (월말 입금 예정)'],
-        ['video', 15200, 'paid', '숏폼 조회수 수익'],
-        ['apptech', 5000, 'confirmed', '체험단 리워드']
+        ['adpost', 48000, 'paid', '12월 애드포스트 정산'],
+        ['coupang', 26500, 'confirmed', '무선 이어폰 A (쿠팡파트너스)', true],
+        ['coupang', 39800, 'confirmed', '무선 이어폰 A (쿠팡파트너스)'],
+        ['kmong', 9900, 'confirmed', '전자책 1권 판매'],
+        ['campaign', 180000, 'planned', '네이버캠페인 원고 (월말 입금 예정)'],
+        ['ctest', 12900, 'confirmed', '주방 정리함 (쿠팡체험단)', true],
+        ['ctest', 15200, 'paid', '쿠팡체험단 제품'],
+        ['coupang', 5000, 'confirmed', '쿠팡파트너스 12월 정산']
       ]
     ];
-    var days = [[3, 8, 12, 18, 24, 27], [2, 6, 11, 16, 22, 26], [2, 4, 5, 6, 7, 8]];
+    var days = [[3, 8, 12, 18, 24, 27], [2, 6, 9, 11, 16, 22, 26], [2, 3, 4, 5, 6, 6, 7, 8]];
     var out = [];
     months.forEach(function (mk, mi) {
       plan[mi].forEach(function (row, ri) {
         out.push({
-          id: 'ex-' + mk + '-' + row[0],
+          id: 'ex-' + mk + '-' + row[0] + '-' + ri,
           date: day(mk, days[mi][ri]),
           ch: row[0],
           amount: row[1],
@@ -252,7 +318,8 @@
           status: row[2],
           memo: row[3],
           created: 1,
-          ex: true
+          ex: true,
+          refunded: !!row[4]
         });
       });
     });
@@ -302,23 +369,27 @@
 
   function renderSummary(mk) {
     var list = monthEntries(mk);
+    var active = activeOnly(list);
+    var refunds = refundedOnly(list);
     var basisLabel = state.ui.basis === 'net' ? '실수령' : '세전';
     $('basisTag').textContent = state.ui.basis === 'net' ? '실수령 3.3%' : '세전';
     $('sumAmount').textContent = sumBasis(list).toLocaleString('ko-KR');
 
-    var grossSum = list.reduce(function (a, e) { return a + grossOf(e); }, 0);
-    var netSum = list.reduce(function (a, e) { return a + netOf(e); }, 0);
+    var grossSum = sumGross(list);
+    var netSum = sumNet(list);
     var sub = $('sumSub');
-    if (!list.length) {
-      sub.textContent = '아직 기록이 없습니다. 아래에서 첫 수입을 기록해 보세요.';
+    if (!active.length) {
+      sub.textContent = refunds.length
+        ? '유효한 수입이 없습니다(환불 ' + refunds.length + '건은 합계에서 제외).'
+        : '아직 기록이 없습니다. 아래에서 첫 수입을 기록해 보세요.';
     } else if (state.ui.basis === 'net') {
-      sub.textContent = list.length + '건 · 세전 ' + won(grossSum) + '에서 3.3% ' + won(grossSum - netSum) + '을 뺀 금액입니다.';
+      sub.textContent = active.length + '건 · 세전 ' + won(grossSum) + '에서 3.3% ' + won(grossSum - netSum) + '을 뺀 금액입니다.';
     } else {
-      sub.textContent = list.length + '건 · 3.3% 원천징수 후 실수령 ' + won(netSum) + '입니다.';
+      sub.textContent = active.length + '건 · 3.3% 원천징수 후 실수령 ' + won(netSum) + '입니다.';
     }
 
     var paid = 0, planned = 0, confirmed = 0;
-    list.forEach(function (e) {
+    active.forEach(function (e) {
       var a = amountOf(e);
       if (e.status === 'paid') paid += a;
       else if (e.status === 'planned') planned += a;
@@ -326,8 +397,18 @@
     });
     $('statPaid').textContent = won(paid);
     $('statPending').textContent = won(planned + confirmed);
-    $('statSplit').textContent = won(planned) + ' / ' + won(confirmed);
-    $('statPaid').setAttribute('title', '통장에 들어온 금액 (' + basisLabel + ')');
+    $('statPlanned').textContent = won(planned);
+    $('statConfirmed').textContent = won(confirmed);
+    $('statPaid').setAttribute('title', '통장에 들어온 금액 (' + basisLabel + ', 환불 제외)');
+
+    var note = $('refundNote');
+    if (refunds.length) {
+      note.hidden = false;
+      note.innerHTML = '↩ 환불 <b>' + refunds.length + '건 · ' + won(sumRefunded(list)) + '</b>은 위 합계와 목표 달성률에서 빠졌습니다.';
+    } else {
+      note.hidden = true;
+      note.textContent = '';
+    }
   }
 
   function renderGoal(mk) {
@@ -369,11 +450,11 @@
 
   /* ── 렌더: 채널 ───────────────────────────────────── */
   function renderChannels(mk) {
-    var list = monthEntries(mk);
+    var list = activeOnly(monthEntries(mk));
     var total = sumBasis(list);
     var map = {};
     list.forEach(function (e) {
-      var key = e.ch;
+      var key = chKeyOf(e);
       if (!map[key]) map[key] = { id: key, sum: 0, count: 0 };
       map[key].sum += amountOf(e);
       map[key].count += 1;
@@ -385,7 +466,7 @@
     $('channelEmpty').hidden = rows.length > 0;
     $('donutTotal').textContent = won(total);
     $('donut').setAttribute('aria-label', rows.length
-      ? '이번 달 ' + won(total) + ' 중 ' + rows.map(function (r) { return chLabel(r.id) + ' ' + Math.round(r.sum / total * 100) + '%'; }).join(', ')
+      ? '이번 달 ' + won(total) + ' 중 ' + rows.map(function (r) { return keyLabel(r.id) + ' ' + Math.round(r.sum / total * 100) + '%'; }).join(', ')
       : '이번 달 채널 비중 데이터 없음');
 
     var donut = $('donut');
@@ -396,7 +477,7 @@
       var stops = [];
       rows.forEach(function (r) {
         var deg = (r.sum / total) * 360;
-        stops.push(chColor(r.id) + ' ' + acc.toFixed(2) + 'deg ' + (acc + deg).toFixed(2) + 'deg');
+        stops.push(keyColor(r.id) + ' ' + acc.toFixed(2) + 'deg ' + (acc + deg).toFixed(2) + 'deg');
         acc += deg;
       });
       donut.style.background = 'conic-gradient(' + stops.join(', ') + ')';
@@ -407,10 +488,10 @@
       var pct = total ? (r.sum / total) * 100 : 0;
       return '<li class="ch-row">'
         + '<div class="ch-top">'
-        + '<span class="ch-name"><i class="ch-dot" style="background:' + chColor(r.id) + '"></i>' + escapeHtml(chLabel(r.id)) + '</span>'
+        + '<span class="ch-name"><i class="ch-dot" style="background:' + keyColor(r.id) + '"></i>' + escapeHtml(keyLabel(r.id)) + '</span>'
         + '<span class="ch-amt">' + won(r.sum) + '<small>' + pct.toFixed(1) + '% · ' + r.count + '건</small></span>'
         + '</div>'
-        + '<div class="ch-bar"><i style="width:' + Math.max(2, pct).toFixed(1) + '%;background:' + chColor(r.id) + '"></i></div>'
+        + '<div class="ch-bar"><i style="width:' + Math.max(2, pct).toFixed(1) + '%;background:' + keyColor(r.id) + '"></i></div>'
         + '</li>';
     }).join('');
   }
@@ -465,11 +546,16 @@
   /* ── 렌더: 내역 ───────────────────────────────────── */
   function filteredEntries(mk) {
     var q = state.ui.q.trim().toLowerCase();
+    var st = state.ui.status;
     var list = monthEntries(mk).filter(function (e) {
-      if (state.ui.status !== 'all' && e.status !== state.ui.status) return false;
-      if (state.ui.channel !== 'all' && e.ch !== state.ui.channel) return false;
+      if (st === 'refunded') {
+        if (!e.refunded) return false;
+      } else if (st !== 'all') {
+        if (e.refunded || e.status !== st) return false;
+      }
+      if (state.ui.channel !== 'all' && chKeyOf(e) !== state.ui.channel) return false;
       if (q) {
-        var hay = (e.memo + ' ' + chLabel(e.ch) + ' ' + e.amount).toLowerCase();
+        var hay = (e.memo + ' ' + chLabelOf(e) + ' ' + e.amount).toLowerCase();
         if (hay.indexOf(q) < 0) return false;
       }
       return true;
@@ -483,14 +569,17 @@
   }
 
   function renderChannelFilter(mk) {
-    var present = {};
-    monthEntries(mk).forEach(function (e) { present[e.ch] = true; });
-    var ids = CHANNELS.filter(function (c) { return present[c.id]; }).map(function (c) { return c.id; });
-    if (state.ui.channel !== 'all' && ids.indexOf(state.ui.channel) < 0) state.ui.channel = 'all';
+    var keys = [];
+    var seen = {};
+    monthEntries(mk).forEach(function (e) {
+      var k = chKeyOf(e);
+      if (!seen[k]) { seen[k] = true; keys.push(k); }
+    });
+    if (state.ui.channel !== 'all' && keys.indexOf(state.ui.channel) < 0) state.ui.channel = 'all';
     var host = $('channelFilter');
     var html = '<button type="button" data-ch="all" class="' + (state.ui.channel === 'all' ? 'is-active' : '') + '">수입원 전체</button>';
-    ids.forEach(function (id) {
-      html += '<button type="button" data-ch="' + id + '" class="' + (state.ui.channel === id ? 'is-active' : '') + '">' + escapeHtml(chLabel(id)) + '</button>';
+    keys.forEach(function (key) {
+      html += '<button type="button" data-ch="' + escapeHtml(key) + '" class="' + (state.ui.channel === key ? 'is-active' : '') + '">' + escapeHtml(keyLabel(key)) + '</button>';
     });
     host.innerHTML = html;
   }
@@ -501,23 +590,26 @@
     var basisNote = state.ui.basis === 'net' ? '실수령' : '세전';
     var inputNote = (state.ui.basis === 'gross' && e.tax === 'net') || (state.ui.basis === 'net' && e.tax === 'gross')
       ? ' · 입력 ' + (e.tax === 'net' ? '세후' : '세전') : '';
-    return '<li class="entry-item" data-id="' + escapeHtml(e.id) + '">'
+    return '<li class="entry-item' + (e.refunded ? ' is-refunded' : '') + '" data-id="' + escapeHtml(e.id) + '">'
       + '<div class="entry-main">'
       + '<div class="entry-left">'
       + '<div class="entry-top">'
       + '<span class="entry-date">' + e.date + '</span>'
-      + '<span class="pill ' + st.cls + '">' + st.label + '</span>'
+      + (e.refunded
+        ? '<span class="pill refunded">환불</span>'
+        : '<span class="pill ' + st.cls + '">' + st.label + '</span>')
       + (e.ex ? '<span class="pill" style="background:var(--card-3);color:var(--muted)">예시</span>' : '')
       + '</div>'
-      + '<div class="entry-ch">' + escapeHtml(chLabel(e.ch)) + '</div>'
+      + '<div class="entry-ch">' + escapeHtml(chLabelOf(e)) + '</div>'
       + (e.memo ? '<p class="entry-memo">' + escapeHtml(e.memo) + '</p>' : '')
       + '</div>'
       + '<div class="entry-right">'
       + '<div class="entry-amt mono">' + won(amt) + '</div>'
-      + '<span class="entry-basis">' + basisNote + inputNote + '</span>'
+      + '<span class="entry-basis">' + basisNote + inputNote + (e.refunded ? ' · 합계 제외' : '') + '</span>'
       + '<div class="entry-actions">'
       + '<button type="button" class="mini-btn" data-edit="' + escapeHtml(e.id) + '">수정</button>'
       + '<button type="button" class="mini-btn" data-dup="' + escapeHtml(e.id) + '">복제</button>'
+      + '<button type="button" class="mini-btn ' + (e.refunded ? 'undo' : 'refund') + '" data-refund="' + escapeHtml(e.id) + '">' + (e.refunded ? '환불 취소' : '환불') + '</button>'
       + '<button type="button" class="mini-btn del" data-del="' + escapeHtml(e.id) + '">' + (deleteArmId === e.id ? '정말 삭제' : '삭제') + '</button>'
       + '</div>'
       + '</div>'
@@ -536,6 +628,7 @@
       + '<form class="edit-form" data-edit-form="' + escapeHtml(e.id) + '">'
       + '<label class="field"><span>날짜</span><input type="date" name="date" value="' + e.date + '" required></label>'
       + '<label class="field"><span>수입원</span><select name="ch">' + chOptions + '</select></label>'
+      + '<label class="field full" data-ch-name-wrap' + (e.ch === 'etc' ? '' : ' hidden') + '><span>수입원 이름 (기타)</span><input type="text" name="chName" maxlength="20" value="' + escapeHtml(e.chName || '') + '" placeholder="예: 리틀리, 작가와"></label>'
       + '<label class="field"><span>금액 (원)</span><input type="number" name="amount" min="0" step="1" value="' + e.amount + '" required></label>'
       + '<label class="field"><span>금액 기준</span><select name="tax">'
       + '<option value="gross"' + (e.tax === 'gross' ? ' selected' : '') + '>세전</option>'
@@ -552,8 +645,9 @@
 
   function renderEntries(mk) {
     var all = monthEntries(mk);
+    var refundCount = refundedOnly(all).length;
     var list = filteredEntries(mk);
-    $('entryCount').textContent = all.length + '건';
+    $('entryCount').textContent = all.length + '건' + (refundCount ? ' · 환불 ' + refundCount : '');
     $('exampleBanner').hidden = !hasExamples(mk);
     $('entryEmpty').hidden = all.length > 0;
 
@@ -571,12 +665,156 @@
 
   /* ── 렌더: 세금 ───────────────────────────────────── */
   function renderTax(mk) {
-    var list = monthEntries(mk);
+    var list = activeOnly(monthEntries(mk));
     var gross = list.reduce(function (a, e) { return a + grossOf(e); }, 0);
     var net = list.reduce(function (a, e) { return a + netOf(e); }, 0);
     $('taxGross').textContent = won(gross);
     $('taxWithheld').textContent = won(gross - net);
     $('taxNet').textContent = won(net);
+  }
+
+  /* ── 렌더: 환불 분석 ──────────────────────────────── */
+  function memoKey(e) {
+    var m = String(e.memo || '').trim();
+    return m || '메모 없음';
+  }
+
+  function rankBadge(i) {
+    return '<span class="rank-badge' + (i < 3 ? ' top' : '') + '">' + (i + 1) + '</span>';
+  }
+
+  function rankEmpty(cols, msg) {
+    return '<tr class="rank-none"><td colspan="' + cols + '">' + msg + '</td></tr>';
+  }
+
+  function scopeEntries() {
+    return state.ui.refundScope === 'all' ? state.entries : monthEntries(state.ui.month);
+  }
+
+  function renderRefundAnalysis() {
+    var scope = scopeEntries();
+    var refunds = refundedOnly(scope);
+    var total = scope.length;
+    $('refundCount').textContent = refunds.length + '건';
+    $('refundAmount').textContent = won(sumRefunded(scope));
+    $('refundRate').textContent = total ? ((refunds.length / total) * 100).toFixed(1) + '%' : '0%';
+    $('refundEmpty').hidden = refunds.length > 0;
+    $('refundBody').hidden = refunds.length === 0;
+    document.querySelectorAll('#refundScope button').forEach(function (b) {
+      var on = b.getAttribute('data-scope') === state.ui.refundScope;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    if (!refunds.length) {
+      $('refundProductRows').innerHTML = '';
+      $('refundChannelRows').innerHTML = '';
+      $('topProductRows').innerHTML = '';
+      return;
+    }
+
+    // 1) 많이 환불된 품목 (메모 기준) — 건수 → 금액 순
+    var prodMap = {};
+    refunds.forEach(function (e) {
+      var k = memoKey(e);
+      if (!prodMap[k]) prodMap[k] = { memo: k, count: 0, sum: 0, ch: {} };
+      prodMap[k].count += 1;
+      prodMap[k].sum += amountOf(e);
+      var ck = chKeyOf(e);
+      prodMap[k].ch[ck] = (prodMap[k].ch[ck] || 0) + 1;
+    });
+    var prodRows = Object.keys(prodMap).map(function (k) { return prodMap[k]; })
+      .sort(function (a, b) { return b.count - a.count || b.sum - a.sum; })
+      .slice(0, 5);
+    $('refundProductRows').innerHTML = prodRows.map(function (r, i) {
+      var chs = Object.keys(r.ch).sort(function (a, b) { return r.ch[b] - r.ch[a]; });
+      var chText = keyLabel(chs[0]) + (chs.length > 1 ? ' 외 ' + (chs.length - 1) : '');
+      return '<tr>'
+        + '<td>' + rankBadge(i) + '</td>'
+        + '<td><span class="rank-memo" title="' + escapeHtml(r.memo) + '">' + escapeHtml(r.memo) + '</span></td>'
+        + '<td class="num">' + r.count + '건</td>'
+        + '<td class="num">' + won(r.sum) + '</td>'
+        + '<td>' + escapeHtml(chText) + '</td>'
+        + '</tr>';
+    }).join('');
+
+    // 2) 채널별 환불률
+    var chMap = {};
+    scope.forEach(function (e) {
+      var k = chKeyOf(e);
+      if (!chMap[k]) chMap[k] = { id: k, total: 0, ref: 0 };
+      chMap[k].total += 1;
+      if (e.refunded) chMap[k].ref += 1;
+    });
+    var chRows = Object.keys(chMap).map(function (k) { return chMap[k]; })
+      .filter(function (r) { return r.total > 0; })
+      .sort(function (a, b) { return (b.ref / b.total) - (a.ref / a.total) || b.ref - a.ref; })
+      .slice(0, 6);
+    $('refundChannelRows').innerHTML = chRows.map(function (r) {
+      var rate = (r.ref / r.total) * 100;
+      return '<tr>'
+        + '<td><span class="ch-name"><i class="ch-dot" style="background:' + keyColor(r.id) + '"></i>' + escapeHtml(keyLabel(r.id)) + '</span></td>'
+        + '<td class="num">' + r.ref + '건</td>'
+        + '<td class="num">' + r.total + '건</td>'
+        + '<td class="num"><b class="' + (rate >= 50 ? 'rate-high' : '') + '">' + rate.toFixed(0) + '%</b></td>'
+        + '</tr>';
+    }).join('');
+
+    // 3) 가장 많이 팔린 효자 품목 (환불 제외)
+    var act = activeOnly(scope);
+    var actTotal = sumBasis(act);
+    var sellMap = {};
+    act.forEach(function (e) {
+      var k = memoKey(e);
+      if (!sellMap[k]) sellMap[k] = { memo: k, count: 0, sum: 0 };
+      sellMap[k].count += 1;
+      sellMap[k].sum += amountOf(e);
+    });
+    var sellRows = Object.keys(sellMap).map(function (k) { return sellMap[k]; })
+      .sort(function (a, b) { return b.count - a.count || b.sum - a.sum; })
+      .slice(0, 5);
+    $('topProductRows').innerHTML = sellRows.length ? sellRows.map(function (r, i) {
+      var share = actTotal ? (r.sum / actTotal) * 100 : 0;
+      return '<tr>'
+        + '<td>' + rankBadge(i) + '</td>'
+        + '<td><span class="rank-memo" title="' + escapeHtml(r.memo) + '">' + escapeHtml(r.memo) + '</span></td>'
+        + '<td class="num">' + r.count + '건</td>'
+        + '<td class="num">' + won(r.sum) + '</td>'
+        + '<td class="num">' + share.toFixed(1) + '%</td>'
+        + '</tr>';
+    }).join('') : rankEmpty(5, '환불을 제외한 유효한 내역이 없습니다.');
+  }
+
+  /* ── 렌더: 연간 누적·세금 기준선 ─────────────────── */
+  var TAX_LINES = [
+    { label: '기타소득 300만원', limit: 3000000, note: '분리과세·종합과세 판단 참고선' },
+    { label: '보수외 소득 2,000만원', limit: 20000000, note: '직장가입자 건강보험료 추가 부과 참고선' }
+  ];
+
+  function renderAnnual() {
+    var y = state.ui.year;
+    var list = yearEntries(y);
+    var active = activeOnly(list);
+    var refunds = refundedOnly(list);
+    var gross = sumGross(list);
+    $('annualYear').textContent = y + '년';
+    $('annualTotal').textContent = won(sumNet(list));
+    $('annualSub').textContent = '세전 ' + won(gross) + ' · 기록 ' + active.length + '건'
+      + (refunds.length ? ' · 환불 ' + refunds.length + '건 제외' : '');
+
+    $('annualGauges').innerHTML = TAX_LINES.map(function (line) {
+      var pct = (gross / line.limit) * 100;
+      var over = gross > line.limit;
+      var remain = Math.abs(line.limit - gross);
+      return '<div class="gauge">'
+        + '<div class="gauge-head"><span><b>' + line.label + '</b> <em>' + line.note + '</em></span>'
+        + '<span class="mono' + (over ? ' over' : '') + '">' + pct.toFixed(1) + '%</span></div>'
+        + '<div class="gauge-track"><div class="gauge-fill' + (over ? ' over' : '') + '" style="width:' + Math.min(100, pct).toFixed(1) + '%"></div></div>'
+        + '<p class="gauge-foot">' + (over
+          ? '기준을 ' + won(remain) + ' 넘었습니다 · 세금·건보료 계산으로 확인하세요'
+          : '기준까지 ' + won(remain) + ' 남았습니다') + '</p>'
+        + '</div>';
+    }).join('');
   }
 
   function render() {
@@ -600,6 +838,8 @@
     renderAnalysis(mk);
     renderChannelFilter(mk);
     renderEntries(mk);
+    renderRefundAnalysis();
+    renderAnnual();
     renderTax(mk);
     save();
   }
@@ -668,9 +908,9 @@
 
   function exportCsv() {
     var mk = state.ui.month;
-    var rows = [['날짜', '수입원', '금액', '금액기준', '정산상태', '메모']];
+    var rows = [['날짜', '수입원', '금액', '금액기준', '정산상태', '메모', '환불']];
     monthEntries(mk).slice().sort(function (a, b) { return a.date.localeCompare(b.date); }).forEach(function (e) {
-      rows.push([e.date, chLabel(e.ch), e.amount, e.tax === 'net' ? '세후' : '세전', STATUS[e.status].label, e.memo || '']);
+      rows.push([e.date, chLabelOf(e), e.amount, e.tax === 'net' ? '세후' : '세전', STATUS[e.status].label, e.memo || '', e.refunded ? '환불' : '']);
     });
     if (rows.length === 1) { toast('내보낼 내역이 없습니다.'); return; }
     var csv = '\uFEFF' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
@@ -685,7 +925,7 @@
       exportedAt: new Date().toISOString(),
       goals: state.goals,
       entries: state.entries.map(function (e) {
-        return { id: e.id, date: e.date, ch: e.ch, amount: e.amount, tax: e.tax, status: e.status, memo: e.memo, created: e.created, ex: e.ex };
+        return { id: e.id, date: e.date, ch: e.ch, chName: e.chName || '', amount: e.amount, tax: e.tax, status: e.status, memo: e.memo, created: e.created, ex: e.ex, refunded: !!e.refunded };
       })
     };
     if (!payload.entries.length) { toast('백업할 기록이 없습니다.'); return; }
@@ -725,11 +965,11 @@
 
   function channelFromLabel(s) {
     s = String(s || '').trim();
-    if (CH_BY_ID[s]) return s;
+    if (CH_BY_ID[s]) return { ch: s, chName: '' };
     for (var i = 0; i < CHANNELS.length; i++) {
-      if (CHANNELS[i].label === s) return CHANNELS[i].id;
+      if (CHANNELS[i].label === s) return { ch: CHANNELS[i].id, chName: '' };
     }
-    return 'etc';
+    return { ch: 'etc', chName: s.slice(0, 20) };
   }
 
   function importCsv(text) {
@@ -742,7 +982,8 @@
       amount: head.indexOf('금액'),
       tax: head.indexOf('금액기준'),
       status: head.indexOf('정산상태'),
-      memo: head.indexOf('메모')
+      memo: head.indexOf('메모'),
+      refund: head.indexOf('환불')
     };
     if (idx.date < 0 || idx.amount < 0) {
       // 헤더가 없는 파일도 받아 준다: 날짜, 수입원, 금액, 메모 순
@@ -760,16 +1001,19 @@
       var id = 'e_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       if (have[id]) return;
       have[id] = true;
+      var parsedCh = idx.ch >= 0 ? channelFromLabel(r[idx.ch]) : { ch: 'etc', chName: '' };
       state.entries.push({
         id: id,
         date: date,
-        ch: idx.ch >= 0 ? channelFromLabel(r[idx.ch]) : 'etc',
+        ch: parsedCh.ch,
+        chName: parsedCh.chName,
         amount: Math.round(amount),
         tax: idx.tax >= 0 && String(r[idx.tax]).trim() === '세후' ? 'net' : 'gross',
         status: idx.status >= 0 ? statusFromLabel(r[idx.status]) : 'confirmed',
         memo: idx.memo >= 0 ? String(r[idx.memo] || '').slice(0, 80) : '',
         created: Date.now(),
-        ex: false
+        ex: false,
+        refunded: idx.refund >= 0 && String(r[idx.refund]).trim() === '환불'
       });
       added++;
     });
@@ -795,16 +1039,19 @@
       var id = String(e.id || ('e_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)));
       if (have[id]) return;
       have[id] = true;
+      var parsed = CH_BY_ID[e.ch] ? { ch: e.ch, chName: String(e.chName || '').slice(0, 20) } : channelFromLabel(e.ch || '');
       state.entries.push({
         id: id,
         date: e.date,
-        ch: CH_BY_ID[e.ch] ? e.ch : channelFromLabel(e.ch),
+        ch: parsed.ch,
+        chName: parsed.ch === 'etc' ? (String(e.chName || '').slice(0, 20) || parsed.chName) : '',
         amount: Math.round(amount),
         tax: e.tax === 'net' ? 'net' : 'gross',
         status: STATUS[e.status] ? e.status : 'confirmed',
         memo: String(e.memo || '').slice(0, 80),
         created: Number(e.created) || Date.now(),
-        ex: !!e.ex
+        ex: !!e.ex,
+        refunded: !!e.refunded
       });
       added++;
     });
@@ -840,6 +1087,7 @@
   function bind() {
     $('prevMonth').addEventListener('click', function () {
       state.ui.month = addMonths(state.ui.month, -1);
+      state.ui.year = Number(state.ui.month.slice(0, 4));
       state.ui.channel = 'all';
       editingId = null; deleteArmId = null;
       syncInputDate();
@@ -847,6 +1095,7 @@
     });
     $('nextMonth').addEventListener('click', function () {
       state.ui.month = addMonths(state.ui.month, 1);
+      state.ui.year = Number(state.ui.month.slice(0, 4));
       state.ui.channel = 'all';
       editingId = null; deleteArmId = null;
       syncInputDate();
@@ -854,6 +1103,7 @@
     });
     $('thisMonth').addEventListener('click', function () {
       state.ui.month = monthKey(today());
+      state.ui.year = Number(state.ui.month.slice(0, 4));
       state.ui.channel = 'all';
       editingId = null; deleteArmId = null;
       syncInputDate();
@@ -919,6 +1169,11 @@
       previewAmount();
       $('inAmount').focus();
     });
+    $('inChannel').addEventListener('change', function () {
+      var isEtc = $('inChannel').value === 'etc';
+      $('inChannelCustomWrap').hidden = !isEtc;
+      if (isEtc) $('inChannelCustom').focus();
+    });
     $('inAmount').addEventListener('input', previewAmount);
 
     $('addForm').addEventListener('submit', function (ev) {
@@ -929,23 +1184,31 @@
       if (!isFinite(amount) || amount <= 0) { toast('금액을 1원 이상 입력해 주세요.'); $('inAmount').focus(); return; }
       if (amount > 1000000000) { toast('금액은 10억원 이하로 입력해 주세요.'); return; }
       var memo = $('inMemo').value.trim().slice(0, 80);
+      var ch = $('inChannel').value;
+      var chName = ch === 'etc' ? ($('inChannelCustom').value.trim().slice(0, 20) || '기타') : '';
       state.entries.push({
         id: 'e_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
         date: date,
-        ch: $('inChannel').value,
+        ch: ch,
+        chName: chName,
         amount: Math.round(amount),
         tax: inputTax,
         status: inputStatus,
         memo: memo,
         created: Date.now(),
-        ex: false
+        ex: false,
+        refunded: false
       });
       state.ui.month = date.slice(0, 7);
+      state.ui.year = Number(date.slice(0, 4));
       state.ui.status = 'all';
       state.ui.channel = 'all';
       state.ui.q = '';
       $('inAmount').value = '';
       $('inMemo').value = '';
+      $('inChannelCustom').value = '';
+      $('inChannelCustomWrap').hidden = true;
+      $('inChannel').value = 'adpost';
       $('amountPreview').textContent = '';
       editingId = null; deleteArmId = null;
       syncInputDate();
@@ -980,6 +1243,7 @@
       var t = ev.target;
       var edit = t.closest('[data-edit]');
       var dup = t.closest('[data-dup]');
+      var refundBtn = t.closest('[data-refund]');
       var del = t.closest('[data-del]');
       var cancel = t.closest('[data-cancel-edit]');
       if (edit) {
@@ -994,6 +1258,18 @@
       if (dup) {
         var src = state.entries.filter(function (e) { return e.id === dup.getAttribute('data-dup'); })[0];
         if (src) duplicate(src);
+        return;
+      }
+      if (refundBtn) {
+        var rid = refundBtn.getAttribute('data-refund');
+        var target = state.entries.filter(function (e) { return e.id === rid; })[0];
+        if (!target) return;
+        target.refunded = !target.refunded;
+        deleteArmId = null;
+        render();
+        toast(target.refunded
+          ? '환불 처리했습니다. 합계·목표 달성률에서 빠지고 환불 분석에 쌓입니다.'
+          : '환불을 취소했습니다. 다시 합계에 포함됩니다.');
         return;
       }
       if (del) {
@@ -1011,6 +1287,14 @@
       }
     });
 
+    $('entryList').addEventListener('change', function (ev) {
+      var sel = ev.target.closest('.edit-form select[name="ch"]');
+      if (!sel) return;
+      var form = sel.closest('.edit-form');
+      var wrap = form.querySelector('[data-ch-name-wrap]');
+      if (wrap) wrap.hidden = sel.value !== 'etc';
+    });
+
     $('entryList').addEventListener('submit', function (ev) {
       var form = ev.target.closest('[data-edit-form]');
       if (!form) return;
@@ -1024,11 +1308,13 @@
       if (!isFinite(amount) || amount <= 0) { toast('금액을 1원 이상 입력해 주세요.'); return; }
       e.date = date;
       e.ch = form.elements.ch.value;
+      e.chName = e.ch === 'etc' ? String((form.elements.chName && form.elements.chName.value) || '').trim().slice(0, 20) || '기타' : '';
       e.amount = Math.round(amount);
       e.tax = form.elements.tax.value === 'net' ? 'net' : 'gross';
       e.status = STATUS[form.elements.status.value] ? form.elements.status.value : 'confirmed';
       e.memo = String(form.elements.memo.value || '').trim().slice(0, 80);
       if (date.slice(0, 7) !== state.ui.month) state.ui.month = date.slice(0, 7);
+      state.ui.year = Number(date.slice(0, 4));
       editingId = null;
       syncInputDate();
       render();
@@ -1049,12 +1335,14 @@
         id: 'e_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
         date: d,
         ch: src.ch,
+        chName: src.chName || '',
         amount: src.amount,
         tax: src.tax,
         status: 'planned',
         memo: src.memo,
         created: Date.now(),
-        ex: false
+        ex: false,
+        refunded: false
       });
       state.ui.month = d.slice(0, 7);
       state.ui.q = ''; state.ui.channel = 'all'; state.ui.status = 'all';
@@ -1062,6 +1350,21 @@
       render();
       toast('오늘 날짜로 복제했습니다. 상태는 예정으로 두었습니다.');
     }
+
+    $('refundScope').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-scope]');
+      if (!b) return;
+      state.ui.refundScope = b.getAttribute('data-scope') === 'all' ? 'all' : 'month';
+      render();
+    });
+    $('prevYear').addEventListener('click', function () {
+      state.ui.year = Math.max(2000, state.ui.year - 1);
+      render();
+    });
+    $('nextYear').addEventListener('click', function () {
+      state.ui.year = Math.min(2100, state.ui.year + 1);
+      render();
+    });
 
     $('csvExport').addEventListener('click', exportCsv);
     $('jsonExport').addEventListener('click', exportJson);
@@ -1104,15 +1407,33 @@
     window.addEventListener('beforeinstallprompt', function (ev) {
       ev.preventDefault();
       installPrompt = ev;
-      $('installBtn').hidden = false;
+      refreshInstall();
     });
-    $('installBtn').addEventListener('click', function () {
-      if (!installPrompt) return;
-      installPrompt.prompt();
+    window.addEventListener('appinstalled', function () {
       installPrompt = null;
-      $('installBtn').hidden = true;
+      setInstallDismissed();
+      refreshInstall();
+      toast('홈 화면에 추가했습니다. 이제 앱처럼 열립니다.');
     });
-    window.addEventListener('appinstalled', function () { $('installBtn').hidden = true; });
+    $('installBtn').addEventListener('click', function () { startInstall(); });
+    $('installCta').addEventListener('click', function () { startInstall(); });
+    $('installDismiss').addEventListener('click', function () {
+      setInstallDismissed();
+      refreshInstall();
+      toast('나중에 브라우저 메뉴에서도 설치할 수 있습니다.');
+    });
+    $('installSheetClose').addEventListener('click', closeInstallSheet);
+    $('installSheet').addEventListener('click', function (ev) {
+      if (ev.target === $('installSheet')) closeInstallSheet();
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !$('installSheet').hidden) closeInstallSheet();
+    });
+    if (window.matchMedia) {
+      try {
+        window.matchMedia('(display-mode: standalone)').addEventListener('change', refreshInstall);
+      } catch (e) { /* 구형 브라우저 */ }
+    }
 
     // 다른 탭에서 기록을 바꾼 경우
     window.addEventListener('storage', function (ev) {
@@ -1122,6 +1443,127 @@
 
   function paintThemeIcon() {
     $('themeIcon').textContent = document.documentElement.getAttribute('data-theme') === 'light' ? '☾' : '☀';
+  }
+
+  /* ── 홈 화면 설치 안내 ───────────────────────────── */
+  function installKey() { return 'sideLedger.installDismissed.v1'; }
+
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+      || window.navigator.standalone === true;
+  }
+
+  function isInstallDismissed() {
+    try { return localStorage.getItem(installKey()) === '1'; } catch (e) { return false; }
+  }
+
+  function setInstallDismissed() {
+    try { localStorage.setItem(installKey(), '1'); } catch (e) { /* 무시 */ }
+  }
+
+  function refreshInstall() {
+    var hide = isStandalone() || isInstallDismissed();
+    $('installBanner').hidden = hide;
+    $('installBtn').hidden = hide || !installPrompt;
+  }
+
+  function isIOS() {
+    var ua = navigator.userAgent || '';
+    return /iPhone|iPad|iPod/i.test(ua)
+      || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+
+  function startInstall() {
+    if (installPrompt) {
+      var prompt = installPrompt;
+      installPrompt = null;
+      try {
+        prompt.prompt();
+        if (prompt.userChoice && prompt.userChoice.then) {
+          prompt.userChoice.then(function (choice) {
+            if (choice && choice.outcome === 'accepted') {
+              setInstallDismissed();
+              refreshInstall();
+            } else {
+              refreshInstall();
+            }
+          });
+        } else {
+          refreshInstall();
+        }
+      } catch (e) {
+        openInstallSheet();
+      }
+      return;
+    }
+    openInstallSheet();
+  }
+
+  function openInstallSheet() {
+    var steps;
+    var sub;
+    if (isIOS()) {
+      sub = '아이폰·아이패드는 Safari에서만 홈 화면에 추가할 수 있습니다. Chrome 등 다른 브라우저는 공유 메뉴에 항목이 없습니다.';
+      steps = [
+        'Safari 하단의 <b>공유 버튼(□↑)</b>을 누르세요.',
+        '목록을 내려 <b>‘홈 화면에 추가’</b>를 선택하세요.',
+        '오른쪽 위 <b>‘추가’</b>를 누르면 홈 화면에 아이콘이 생깁니다.'
+      ];
+    } else if (/Android/i.test(navigator.userAgent || '')) {
+      sub = 'Chrome은 주소창 오른쪽 메뉴에서 바로 설치할 수 있습니다.';
+      steps = [
+        '오른쪽 위 <b>⋮ 메뉴</b>를 누르세요.',
+        '<b>‘앱 설치’</b> 또는 <b>‘홈 화면에 추가’</b>를 선택하세요.',
+        '<b>‘설치’</b>를 누르면 주소창 없이 앱처럼 열립니다.'
+      ];
+    } else {
+      sub = '브라우저 메뉴에서 홈 화면에 추가를 선택하면 앱처럼 열립니다.';
+      steps = [
+        '브라우저 오른쪽 위 <b>메뉴</b>를 여세요.',
+        '<b>‘앱 설치’</b> 또는 <b>‘홈 화면에 추가’</b>를 선택하세요.',
+        '이름을 확인하고 <b>‘추가’</b>를 누르세요.'
+      ];
+    }
+    $('installSheetSub').textContent = sub;
+    $('installSteps').innerHTML = steps.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+    $('installSheet').hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('installSheetClose').focus();
+  }
+
+  function closeInstallSheet() {
+    $('installSheet').hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  /* ── 쿠팡 파트너스 배너 (deals.json 갱신) ───────────── */
+  function withPartnerTag(url) {
+    return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'lptag=AF2135897';
+  }
+
+  function loadCoupangDeal() {
+    if (typeof fetch !== 'function') return;
+    fetch('../deals/deals.json', { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(function (data) {
+      var items = (data && data.items) || [];
+      var best = null;
+      items.forEach(function (it) {
+        if (!it || !it.url || String(it.url).indexOf('link.coupang.com') < 0) return;
+        var d = Number(it.discount);
+        if (!isFinite(d)) return;
+        if (!best || d > best.discount) {
+          best = { discount: d, name: it.short || it.name || '오늘의 특가', url: String(it.url) };
+        }
+      });
+      if (!best) return;
+      var link = $('coupangDealLink');
+      if (!link) return;
+      link.href = withPartnerTag(best.url);
+      $('coupangDealText').textContent = '오늘 쿠팡 최대 ' + Math.round(best.discount) + '% 특가: ' + best.name + ' →';
+      if (data.endsLabel) $('coupangDealMeta').textContent = data.endsLabel;
+    }).catch(function () { /* 오프라인·파일 없음 → 기본 링크 유지 */ });
   }
 
   /* ── 시작 ─────────────────────────────────────────── */
@@ -1134,6 +1576,8 @@
     paintThemeIcon();
     bind();
     render();
+    refreshInstall();
+    loadCoupangDeal();
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
