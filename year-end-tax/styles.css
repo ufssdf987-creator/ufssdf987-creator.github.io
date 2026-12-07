@@ -367,6 +367,9 @@ a { color: var(--brand); }
   gap: 12px;
   margin-top: 14px;
 }
+.stepper-row.single {
+  grid-template-columns: 1fr;
+}
 .stepper {
   display: flex;
   align-items: center;

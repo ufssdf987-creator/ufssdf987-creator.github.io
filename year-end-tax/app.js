@@ -27,6 +27,7 @@
     salary: 50000000,
     dependents: 2,
     children: 1,
+    creditChildren: 1,
     credit: 15000000,
     check: 3000000,
     market: 0,
@@ -85,6 +86,7 @@
     state.salary = Math.min(10000000000, Math.max(0, Math.round(Number(state.salary) || 0)));
     state.dependents = Math.min(8, Math.max(0, Math.round(Number(state.dependents) || 0)));
     state.children = Math.min(8, Math.max(0, Math.round(Number(state.children) || 0)));
+    state.creditChildren = Math.min(state.children, Math.max(0, Math.round(Number(state.creditChildren) || 0)));
     state.schoolChildren = Math.min(8, Math.max(0, Math.round(Number(state.schoolChildren) || 0)));
     state.collegeChildren = Math.min(8, Math.max(0, Math.round(Number(state.collegeChildren) || 0)));
     ["credit", "check", "market", "transit", "culture", "budget", "pension", "irp", "insurance",
@@ -178,6 +180,7 @@
       salary: state.salary,
       dependents: state.dependents,
       children: state.children,
+      creditChildren: state.creditChildren,
       card: cardInput(),
       pensionSavings: state.pension,
       irp: state.irp,
@@ -528,7 +531,7 @@
       { name: "월세액", note: c.rent.credit > 0 ? short(c.rent.eligible) + " × " + C.percent(c.rent.rate, 0) : (state.rentOn ? "요건 확인" : "해당 없음"), credit: c.rent.credit },
       { name: "일반 기부금", note: c.donation.eligible > 0 ? short(c.donation.eligible) + " × 15%" : "입력 없음", credit: c.donation.credit },
       { name: "고향사랑기부금", note: short(c.hometown.amount) + " 기부", credit: c.hometown.credit },
-      { name: "자녀세액공제", note: state.children + "명", credit: c.child }
+      { name: "자녀세액공제", note: state.creditChildren + "명 (9세 이상)", credit: c.child }
     ];
     if (!res.chosen.useSpecial) {
       items.push({ name: "표준세액공제", note: "특별세액공제 미적용", credit: C.RULES.standardTaxCredit });
@@ -622,7 +625,8 @@
       box.querySelectorAll(".step-btn").forEach(function (b) {
         var dir = Number(b.getAttribute("data-dir"));
         var next = (state[key] || 0) + dir;
-        b.disabled = next < 0 || next > 8;
+        var max = key === "creditChildren" ? state.children : 8;
+        b.disabled = next < 0 || next > max;
         b.style.opacity = b.disabled ? "0.4" : "";
       });
     });
@@ -696,7 +700,15 @@
         if (!b) return;
         var key = box.getAttribute("data-target");
         var dir = Number(b.getAttribute("data-dir"));
-        state[key] = Math.max(0, Math.min(8, (state[key] || 0) + dir));
+        var prev = state[key] || 0;
+        var max = key === "creditChildren" ? state.children : 8;
+        var next = Math.max(0, Math.min(max, prev + dir));
+        state[key] = next;
+        /* 자녀 수를 바꾸면, 세액공제 대상도 같이 맞춰 둔 상태면 함께 따라갑니다. */
+        if (key === "children") {
+          if (state.creditChildren === prev) state.creditChildren = next;
+          else if (state.creditChildren > next) state.creditChildren = next;
+        }
         update();
       });
     });
@@ -744,7 +756,8 @@
     var d = last.card || C.cardDeduction(cardInput());
     var lines = [];
     lines.push("[연말정산 환급 계산기 · 2026년 귀속]");
-    lines.push("총급여 " + short(state.salary) + " · 부양가족 " + state.dependents + "명 · 자녀 " + state.children + "명");
+    lines.push("총급여 " + short(state.salary) + " · 부양가족 " + state.dependents + "명 · 자녀 " + state.children + "명" +
+      (state.creditChildren !== state.children ? "(세액공제 대상 " + state.creditChildren + "명)" : ""));
     lines.push("· 카드 사용 " + short(d.total) + " → 예상 소득공제 " + short(d.final));
     lines.push("· 세액공제 " + short(s.chosen.totalCredit) + " (국세 기준)");
     lines.push("· 결정세액 " + short(s.chosen.total) + " (국세+지방)");

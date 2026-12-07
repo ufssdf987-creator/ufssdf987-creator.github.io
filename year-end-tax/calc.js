@@ -4,14 +4,19 @@
  * 카드 소득공제(황금비율)와 세액공제·환급액을 계산하는 순수 모듈입니다.
  * DOM에 의존하지 않아 브라우저(app.js)와 테스트(QuickJS)에서 같은 코드를 씁니다.
  *
- * 기준 확인일: 2026-11-25 (2027년 1~2월 연말정산 = 2026년 귀속)
+ * 기준 확인일: 2026-12-07 (2027년 1~2월 연말정산 = 2026년 귀속)
  *  - 조세특례제한법 제126조의2(신용카드 등 소득공제, 2025.12.23 개정 → 2026.1.1 사용분)
  *      기본한도 300/350/400만원(총급여 7천만 이하), 250/275/300만원(초과)
  *      추가한도 300만원(이하, 전통시장·대중교통·문화체육) / 200만원(초과)
  *      공제율 신용 15% · 체크·현금 30% · 문화체육 30% · 전통시장·대중교통 40%
  *  - 소득세법 제47조(근로소득공제), 제50조(기본공제), 제52조(특별소득공제),
- *    제55조(세율), 제59조(근로소득세액공제), 제59조의2(자녀세액공제),
- *    제59조의3(연금계좌), 제59조의4(보험료·의료비·교육비·기부금, 표준세액공제 13만원)
+ *    제55조(세율), 제59조(근로소득세액공제), 제59조의3(연금계좌),
+ *    제59조의4(보험료·의료비·교육비·기부금, 표준세액공제 13만원)
+ *  - 소득세법 제59조의2(자녀세액공제): 1명 25만 · 2명 55만 · 3명 이상 55만 + 2명 초과 1명당 40만
+ *      대상은 기본공제대상 자녀·손자녀 중 2026년 귀속 기준 9세 이상
+ *      (2006~2016년생, 2017년생은 부칙으로 제외 — 법률 제21548호, 2026.4.21. 부칙 제2조②③)
+ *  - 2026.12.2. 국회 본회의를 통과한 세법개정안(월세 한도 1,400만원·출산입양 공제 종료 등)은
+ *    2027.1.1. 이후분부터 적용되므로 이 계산(2026년 귀속)에는 반영하지 않습니다.
  *  - 조세특례제한법 제95조의2(월세액 세액공제, 2026년 개정 반영: 연 1,000만원 한도)
  *  - 조세특례제한법 제58조(고향사랑기부금, 2025.12.23 개정 → 10만~20만원 40%)
  *  - 2026년 4대보험료율: 국민연금 9.5%(근로자 4.75%), 건강보험 7.19%(3.595%),
@@ -31,7 +36,7 @@
    * ──────────────────────────────────────────────────────────── */
   var RULES = {
     year: 2026,
-    verifiedAt: "2026-11-25",
+    verifiedAt: "2026-12-07",
 
     /* 종합소득세 기본세율 8구간 — 소득세법 제55조 */
     taxBrackets: [
@@ -60,7 +65,16 @@
 
     basicDeductionPerPerson: 1500000,
     standardTaxCredit: 130000,
-    childTaxCredit: { first: 150000, second: 300000, extra: 300000 },
+    /* 자녀세액공제 — 소득세법 제59조의2 제1항 (2026년 귀속 9세 이상, 2017년생 제외) */
+    childTaxCredit: {
+      first: 250000,
+      second: 550000,
+      extra: 400000,
+      minAge: 9,
+      maxAge: 20,
+      fromBirthYear: 2006,
+      toBirthYear: 2016
+    },
     laborCredit: { threshold: 1300000, rateLow: 0.55, baseHigh: 715000, rateHigh: 0.30 },
 
     /* 4대보험 근로자 부담 (2026년) */
@@ -670,6 +684,7 @@
   /**
    * input = {
    *   salary, dependents, children,
+   *   creditChildren (선택: 자녀세액공제 대상 자녀 수, 기본값 children),
    *   card: { credit, check, market, transit, culture },
    *   pensionSavings, irp, monthlyRent, insurance,
    *   medicalGeneral, medicalSpecial, medicalFertility, medicalPremature,
@@ -686,6 +701,10 @@
     var labor = laborIncomeOf(salary);
     var basic = RULES.basicDeductionPerPerson * (1 + dependents);
     var social = employeeSocial(salary);
+    /* 자녀세액공제는 9세 이상 자녀만 대상이라 카드 한도용 자녀 수와 따로 받습니다. */
+    var creditChildren = input.creditChildren == null
+      ? children
+      : Math.max(0, Math.floor(num(input.creditChildren)));
 
     var cardInput = {
       salary: salary,
@@ -706,7 +725,7 @@
     var rent = rentCredit(salary, input.monthlyRent);
     var hometown = hometownCredit(input.hometown);
     var donation = donationCredit(labor.income, input.donation);
-    var child = childTaxCredit(children);
+    var child = childTaxCredit(creditChildren);
 
     function scenario(useSpecial) {
       var specialDeduction = useSpecial ? social.special : 0;
@@ -733,7 +752,7 @@
         add("standard", "표준세액공제", RULES.standardTaxCredit, 1, RULES.standardTaxCredit, "특별세액공제를 받지 않을 때");
       }
       add("hometown", "고향사랑기부금", hometown.amount, null, hometown.credit, "10만원까지 전액, 20만원까지 40%");
-      add("child", "자녀세액공제", children, null, child, "1명 15만 · 2명 30만 · 3명 이상 30만원씩 추가");
+      add("child", "자녀세액공제", creditChildren, null, child, "1명 25만 · 2명 55만 · 3명 이상 55만+1명당 40만 (9세 이상)");
 
       var creditItemsTotal = floorTo(items.reduce(function (a, b) { return a + b.credit; }, 0), 10);
       var totalCredit = laborCredit + creditItemsTotal;
@@ -795,6 +814,7 @@
       salary: salary,
       dependents: dependents,
       children: children,
+      creditChildren: creditChildren,
       labor: labor,
       basic: basic,
       social: social,
