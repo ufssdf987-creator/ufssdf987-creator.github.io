@@ -6,19 +6,23 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var KEY = 'sideLedger.v1';
-  var TAX_RATE = 0.033;
+  // 원천징수 세율 세 가지 — 0%(비공제) · 3.3%(사업소득) · 8.8%(기타소득)
+  var RATES = [0, 3.3, 8.8];
+  var KINDS = { cash: '현금', gift: '제품협찬' };
+  var DEFAULT_RATE = 3.3;      // 예전 기록(taxRate 없음)은 3.3%로 계산해 왔으므로 그대로 이어 갑니다.
+  var ADPOST_LIMIT = 125000;   // 애드포스트 연 지급 합계 12.5만 원
   var DEFAULT_GOAL = 1000000;
 
   var CHANNELS = [
-    { id: 'adpost', label: '애드포스트', color: '#C5A46D' },
-    { id: 'connect', label: '네이버커넥트', color: '#8FBF9F' },
-    { id: 'campaign', label: '네이버캠페인', color: '#BBA8D6' },
-    { id: 'coupang', label: '쿠팡파트너스', color: '#D97757' },
-    { id: 'ctest', label: '쿠팡체험단', color: '#A9C3CF' },
-    { id: 'kmong', label: '크몽', color: '#D3A15F' },
-    { id: 'etc', label: '기타(직접 입력)', color: '#A39A8E' }
+    { id: 'adpost', label: '애드포스트', color: '#C5A46D', rate: 0 },
+    { id: 'connect', label: '네이버커넥트', color: '#8FBF9F', rate: 3.3 },
+    { id: 'campaign', label: '네이버캠페인', color: '#BBA8D6', rate: 0 },
+    { id: 'coupang', label: '쿠팡파트너스', color: '#D97757', rate: 3.3 },
+    { id: 'ctest', label: '쿠팡체험단', color: '#A9C3CF', rate: 0 },
+    { id: 'kmong', label: '크몽', color: '#D3A15F', rate: 0 },
+    { id: 'etc', label: '기타(직접 입력)', color: '#A39A8E', rate: 3.3 }
   ];
   var CH_BY_ID = {};
   CHANNELS.forEach(function (c) { CH_BY_ID[c.id] = c; });
@@ -37,6 +41,64 @@
     return CUSTOM_COLORS[h % CUSTOM_COLORS.length];
   }
 
+  /* ── 세율 (0 · 3.3 · 8.8%) ───────────────────────── */
+  function normRate(v) {
+    var n = Number(v);
+    if (!isFinite(n)) return DEFAULT_RATE;
+    for (var i = 0; i < RATES.length; i++) {
+      if (Math.abs(n - RATES[i]) < 1e-9) return RATES[i];
+    }
+    return DEFAULT_RATE;
+  }
+
+  function rateOf(e) { return normRate(e && e.taxRate); }
+
+  function rateText(e) {
+    var r = rateOf(e);
+    return r ? String(r) + '%' : '비공제';
+  }
+
+  function rateChipLabel(r) {
+    if (r === 0) return '0% 비공제';
+    if (r === 8.8) return '8.8% 기타';
+    return '3.3% 사업';
+  }
+
+  function rateChipsHtml(attr, selected, disabled) {
+    return RATES.map(function (r) {
+      var on = r === normRate(selected);
+      return '<button type="button" ' + attr + '="' + r + '" class="' + (on ? 'is-active' : '') + '"' + (disabled ? ' disabled' : '') + ' aria-pressed="' + (on ? 'true' : 'false') + '">' + rateChipLabel(r) + '</button>';
+    }).join('');
+  }
+
+  function channelRate(id) {
+    var c = CH_BY_ID[id];
+    return c && typeof c.rate === 'number' ? c.rate : DEFAULT_RATE;
+  }
+
+  function kindOf(e) { return e && e.kind === 'gift' ? 'gift' : 'cash'; }
+  function isGift(e) { return kindOf(e) === 'gift'; }
+  function channelKind(id) { return id === 'ctest' ? 'gift' : 'cash'; }
+
+  function kindChipLabel(k) {
+    return k === 'gift' ? '제품협찬(현물)' : '현금';
+  }
+
+  function kindChipsHtml(attr, selected) {
+    return ['cash', 'gift'].map(function (k) {
+      var on = k === (selected === 'gift' ? 'gift' : 'cash');
+      return '<button type="button" ' + attr + '="' + k + '" class="' + (on ? 'is-active' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + kindChipLabel(k) + '</button>';
+    }).join('');
+  }
+
+  function rateMixText(list) {
+    var map = {};
+    list.forEach(function (e) { var r = rateOf(e); map[r] = (map[r] || 0) + 1; });
+    return RATES.filter(function (r) { return map[r]; }).map(function (r) {
+      return (r ? String(r) + '%' : '비공제') + ' ' + map[r] + '건';
+    }).join(' · ');
+  }
+
   var STATUS = {
     planned: { label: '예정', cls: 'planned' },
     confirmed: { label: '확정', cls: 'confirmed' },
@@ -53,6 +115,8 @@
   var editingId = null;
   var deleteArmId = null;
   var inputTax = 'gross';
+  var inputRate = DEFAULT_RATE;
+  var inputKind = 'cash';
   var inputStatus = 'confirmed';
   var installPrompt = null;
 
@@ -61,6 +125,42 @@
 
   function won(n) {
     return Number(n || 0).toLocaleString('ko-KR') + '원';
+  }
+
+  /* 금액 입력 — 천 단위 콤마 표시·파싱 */
+  function digitsOf(v) { return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
+
+  function parseAmount(v) {
+    var d = digitsOf(v).slice(0, 12);
+    return d ? Number(d) : 0;
+  }
+
+  function formatAmount(v) {
+    var d = digitsOf(v).slice(0, 12);
+    return d ? Number(d).toLocaleString('ko-KR') : '';
+  }
+
+  function attachMoneyFormat(input, onChange) {
+    if (!input || input._moneyBound) return;
+    input._moneyBound = true;
+    input.setAttribute('inputmode', 'numeric');
+    input.addEventListener('input', function () {
+      var caret = input.selectionStart == null ? input.value.length : input.selectionStart;
+      var digitsBefore = digitsOf(input.value.slice(0, caret)).length;
+      var formatted = formatAmount(input.value);
+      if (input.value !== formatted) {
+        input.value = formatted;
+        var pos = 0;
+        var seen = 0;
+        while (pos < formatted.length && seen < digitsBefore) {
+          var c = formatted.charAt(pos);
+          if (c >= '0' && c <= '9') seen++;
+          pos++;
+        }
+        try { input.setSelectionRange(pos, pos); } catch (e) { /* 구형 브라우저 */ }
+      }
+      if (onChange) onChange();
+    });
   }
 
   function compact(n) {
@@ -135,11 +235,13 @@
 
   function grossOf(e) {
     var a = Number(e.amount) || 0;
-    return e.tax === 'net' ? Math.round(a / (1 - TAX_RATE)) : a;
+    var r = rateOf(e) / 100;
+    return e.tax === 'net' ? Math.round(a / (1 - r)) : a;
   }
   function netOf(e) {
     var a = Number(e.amount) || 0;
-    return e.tax === 'net' ? a : Math.round(a * (1 - TAX_RATE));
+    var r = rateOf(e) / 100;
+    return e.tax === 'net' ? a : Math.round(a * (1 - r));
   }
 
   function amountOf(e) { return state.ui.basis === 'net' ? netOf(e) : grossOf(e); }
@@ -198,6 +300,8 @@
                 chName: ch === 'etc' ? chName : '',
                 amount: Math.round(amount),
                 tax: e.tax === 'net' ? 'net' : 'gross',
+                taxRate: normRate(e.taxRate),
+                kind: e.kind === 'gift' ? 'gift' : 'cash',
                 status: STATUS[e.status] ? e.status : 'confirmed',
                 memo: String(e.memo || '').slice(0, 80),
                 created: Number(e.created) || 0,
@@ -249,20 +353,28 @@
     return list.filter(function (e) { return !e.refunded; });
   }
 
+  function cashActive(list) {
+    return activeOnly(list).filter(function (e) { return !isGift(e); });
+  }
+
+  function giftActive(list) {
+    return activeOnly(list).filter(function (e) { return isGift(e); });
+  }
+
   function refundedOnly(list) {
     return list.filter(function (e) { return !!e.refunded; });
   }
 
   function sumBasis(list) {
-    return activeOnly(list).reduce(function (a, e) { return a + amountOf(e); }, 0);
+    return cashActive(list).reduce(function (a, e) { return a + amountOf(e); }, 0);
   }
 
   function sumGross(list) {
-    return activeOnly(list).reduce(function (a, e) { return a + grossOf(e); }, 0);
+    return cashActive(list).reduce(function (a, e) { return a + grossOf(e); }, 0);
   }
 
   function sumNet(list) {
-    return activeOnly(list).reduce(function (a, e) { return a + netOf(e); }, 0);
+    return cashActive(list).reduce(function (a, e) { return a + netOf(e); }, 0);
   }
 
   function sumRefunded(list) {
@@ -276,33 +388,33 @@
     var dim = function (mk) { return daysInMonth(mk); };
     var day = function (mk, d) { return mk + '-' + pad2(Math.min(d, dim(mk))); };
     var plan = [
-      // [수입원, 금액(세전), 상태, 메모, 환불여부] — 2개월 전 → 이번 달
+      // [수입원, 금액(세전), 상태, 메모, 환불여부, 세율%] — 2개월 전 → 이번 달
       [
-        ['adpost', 96500, 'paid', '10월 애드포스트 정산'],
-        ['connect', 41200, 'paid', '10월 커넥트 정산'],
-        ['kmong', 19800, 'paid', '전자책 2권 판매'],
-        ['campaign', 220000, 'paid', '네이버캠페인 원고 2건'],
-        ['ctest', 21400, 'paid', '쿠팡체험단 제품'],
-        ['coupang', 8000, 'paid', '쿠팡파트너스 10월 정산']
+        ['adpost', 96500, 'paid', '10월 애드포스트 정산', false, 0],
+        ['connect', 41200, 'paid', '10월 커넥트 정산', false, 3.3],
+        ['kmong', 19800, 'paid', '전자책 2권 판매', false, 0],
+        ['campaign', 220000, 'paid', '네이버캠페인 원고 2건', false, 0],
+        ['ctest', 21400, 'paid', '쿠팡체험단 제품', false, 0],
+        ['coupang', 8000, 'paid', '쿠팡파트너스 10월 정산', false, 3.3]
       ],
       [
-        ['adpost', 132000, 'paid', '11월 애드포스트 정산'],
-        ['connect', 64300, 'paid', '11월 커넥트 정산'],
-        ['coupang', 21000, 'paid', '블루투스 스피커 (쿠팡파트너스)', true],
-        ['kmong', 29700, 'paid', '전자책 3권 판매'],
-        ['campaign', 300000, 'paid', '네이버캠페인 원고 3건'],
-        ['ctest', 38900, 'paid', '쿠팡체험단 제품'],
-        ['coupang', 12000, 'paid', '쿠팡파트너스 11월 정산']
+        ['adpost', 132000, 'paid', '11월 애드포스트 정산 (연 12.5만 원 초과)', false, 8.8],
+        ['connect', 64300, 'paid', '11월 커넥트 정산', false, 3.3],
+        ['coupang', 21000, 'paid', '블루투스 스피커 (쿠팡파트너스)', true, 3.3],
+        ['kmong', 29700, 'paid', '전자책 3권 판매', false, 0],
+        ['campaign', 300000, 'paid', '네이버캠페인 원고 3건', false, 0],
+        ['ctest', 38900, 'paid', '쿠팡체험단 제품', false, 0],
+        ['coupang', 12000, 'paid', '쿠팡파트너스 11월 정산', false, 3.3]
       ],
       [
-        ['adpost', 48000, 'paid', '12월 애드포스트 정산'],
-        ['coupang', 26500, 'confirmed', '무선 이어폰 A (쿠팡파트너스)', true],
-        ['coupang', 39800, 'confirmed', '무선 이어폰 A (쿠팡파트너스)'],
-        ['kmong', 9900, 'confirmed', '전자책 1권 판매'],
-        ['campaign', 180000, 'planned', '네이버캠페인 원고 (월말 입금 예정)'],
-        ['ctest', 12900, 'confirmed', '주방 정리함 (쿠팡체험단)', true],
-        ['ctest', 15200, 'paid', '쿠팡체험단 제품'],
-        ['coupang', 5000, 'confirmed', '쿠팡파트너스 12월 정산']
+        ['adpost', 48000, 'paid', '12월 애드포스트 정산 (기타소득)', false, 8.8],
+        ['coupang', 26500, 'confirmed', '무선 이어폰 A (쿠팡파트너스)', true, 3.3],
+        ['coupang', 39800, 'confirmed', '무선 이어폰 A (쿠팡파트너스)', false, 3.3],
+        ['kmong', 9900, 'confirmed', '전자책 1권 판매', false, 0],
+        ['campaign', 180000, 'planned', '네이버캠페인 원고 (월말 입금 예정)', false, 0],
+        ['ctest', 12900, 'confirmed', '주방 정리함 (쿠팡체험단)', true, 0],
+        ['ctest', 15200, 'paid', '쿠팡체험단 제품', false, 0],
+        ['coupang', 5000, 'confirmed', '쿠팡파트너스 12월 정산', false, 3.3]
       ]
     ];
     var days = [[3, 8, 12, 18, 24, 27], [2, 6, 9, 11, 16, 22, 26], [2, 3, 4, 5, 6, 6, 7, 8]];
@@ -315,6 +427,8 @@
           ch: row[0],
           amount: row[1],
           tax: 'gross',
+          taxRate: row[5],
+          kind: row[0] === 'ctest' ? 'gift' : 'cash',
           status: row[2],
           memo: row[3],
           created: 1,
@@ -369,10 +483,11 @@
 
   function renderSummary(mk) {
     var list = monthEntries(mk);
-    var active = activeOnly(list);
+    var active = cashActive(list);
+    var gifts = giftActive(list);
     var refunds = refundedOnly(list);
     var basisLabel = state.ui.basis === 'net' ? '실수령' : '세전';
-    $('basisTag').textContent = state.ui.basis === 'net' ? '실수령 3.3%' : '세전';
+    $('basisTag').textContent = state.ui.basis === 'net' ? '실수령' : '세전';
     $('sumAmount').textContent = sumBasis(list).toLocaleString('ko-KR');
 
     var grossSum = sumGross(list);
@@ -383,9 +498,9 @@
         ? '유효한 수입이 없습니다(환불 ' + refunds.length + '건은 합계에서 제외).'
         : '아직 기록이 없습니다. 아래에서 첫 수입을 기록해 보세요.';
     } else if (state.ui.basis === 'net') {
-      sub.textContent = active.length + '건 · 세전 ' + won(grossSum) + '에서 3.3% ' + won(grossSum - netSum) + '을 뺀 금액입니다.';
+      sub.textContent = active.length + '건 · 세전 ' + won(grossSum) + '에서 원천징수 ' + won(grossSum - netSum) + '을 뺀 금액입니다. 세율 ' + rateMixText(active);
     } else {
-      sub.textContent = active.length + '건 · 3.3% 원천징수 후 실수령 ' + won(netSum) + '입니다.';
+      sub.textContent = active.length + '건 · 원천징수 후 실수령 ' + won(netSum) + '입니다. 세율 ' + rateMixText(active);
     }
 
     var paid = 0, planned = 0, confirmed = 0;
@@ -408,6 +523,15 @@
     } else {
       note.hidden = true;
       note.textContent = '';
+    }
+
+    var giftNote = $('giftNote');
+    if (giftNote) {
+      var giftSum = gifts.reduce(function (a, e) { return a + amountOf(e); }, 0);
+      giftNote.hidden = !gifts.length;
+      giftNote.innerHTML = gifts.length
+        ? '🎁 제품협찬(현물) 가치 <b>' + won(giftSum) + '</b>은 수입 합계·목표 달성률에서 빼고 따로 표시합니다.'
+        : '';
     }
   }
 
@@ -450,7 +574,7 @@
 
   /* ── 렌더: 채널 ───────────────────────────────────── */
   function renderChannels(mk) {
-    var list = activeOnly(monthEntries(mk));
+    var list = cashActive(monthEntries(mk));
     var total = sumBasis(list);
     var map = {};
     list.forEach(function (e) {
@@ -494,6 +618,13 @@
         + '<div class="ch-bar"><i style="width:' + Math.max(2, pct).toFixed(1) + '%;background:' + keyColor(r.id) + '"></i></div>'
         + '</li>';
     }).join('');
+
+    var giftSum = giftActive(monthEntries(mk)).reduce(function (a, e) { return a + amountOf(e); }, 0);
+    var cg = $('channelGiftNote');
+    if (cg) {
+      cg.hidden = giftSum <= 0;
+      cg.textContent = giftSum > 0 ? '제품협찬(현물) ' + won(giftSum) + '은 수입 비중 계산에서 제외했습니다.' : '';
+    }
   }
 
   /* ── 렌더: 분석 ───────────────────────────────────── */
@@ -587,9 +718,14 @@
   function entryRow(e) {
     var st = STATUS[e.status];
     var amt = amountOf(e);
-    var basisNote = state.ui.basis === 'net' ? '실수령' : '세전';
-    var inputNote = (state.ui.basis === 'gross' && e.tax === 'net') || (state.ui.basis === 'net' && e.tax === 'gross')
-      ? ' · 입력 ' + (e.tax === 'net' ? '세후' : '세전') : '';
+    var basisNote, inputNote = '';
+    if (isGift(e)) {
+      basisNote = '제품 가치';
+    } else {
+      basisNote = state.ui.basis === 'net' ? '실수령' : '세전';
+      if (state.ui.basis === 'gross' && e.tax === 'net') inputNote = ' · 실수령 ' + won(e.amount) + ' 입력';
+      else if (state.ui.basis === 'net' && e.tax === 'gross') inputNote = ' · 세전 ' + won(e.amount) + ' 입력';
+    }
     return '<li class="entry-item' + (e.refunded ? ' is-refunded' : '') + '" data-id="' + escapeHtml(e.id) + '">'
       + '<div class="entry-main">'
       + '<div class="entry-left">'
@@ -599,12 +735,14 @@
         ? '<span class="pill refunded">환불</span>'
         : '<span class="pill ' + st.cls + '">' + st.label + '</span>')
       + (e.ex ? '<span class="pill" style="background:var(--card-3);color:var(--muted)">예시</span>' : '')
+      + (isGift(e) ? '<span class="pill gift">현물</span>' : '')
       + '</div>'
       + '<div class="entry-ch">' + escapeHtml(chLabelOf(e)) + '</div>'
       + (e.memo ? '<p class="entry-memo">' + escapeHtml(e.memo) + '</p>' : '')
       + '</div>'
       + '<div class="entry-right">'
       + '<div class="entry-amt mono">' + won(amt) + '</div>'
+      + '<span class="rate-badge' + (rateOf(e) ? '' : ' is-zero') + '">' + rateText(e) + '</span>'
       + '<span class="entry-basis">' + basisNote + inputNote + (e.refunded ? ' · 합계 제외' : '') + '</span>'
       + '<div class="entry-actions">'
       + '<button type="button" class="mini-btn" data-edit="' + escapeHtml(e.id) + '">수정</button>'
@@ -629,10 +767,21 @@
       + '<label class="field"><span>날짜</span><input type="date" name="date" value="' + e.date + '" required></label>'
       + '<label class="field"><span>수입원</span><select name="ch">' + chOptions + '</select></label>'
       + '<label class="field full" data-ch-name-wrap' + (e.ch === 'etc' ? '' : ' hidden') + '><span>수입원 이름 (기타)</span><input type="text" name="chName" maxlength="20" value="' + escapeHtml(e.chName || '') + '" placeholder="예: 리틀리, 작가와"></label>'
-      + '<label class="field"><span>금액 (원)</span><input type="number" name="amount" min="0" step="1" value="' + e.amount + '" required></label>'
+      + '<div class="full basis-mini kind-mini" role="group" aria-label="수익 형태">'
+      + '<span class="basis-mini-label">수익 형태</span>'
+      + kindChipsHtml('data-ekind', kindOf(e))
+      + '<input type="hidden" name="kind" value="' + kindOf(e) + '">'
+      + '</div>'
+      + '<label class="field"><span>금액</span><span class="money-field"><input type="text" name="amount" inputmode="numeric" autocomplete="off" value="' + formatAmount(e.amount) + '" required><span class="money-unit" aria-hidden="true">원</span></span></label>'
       + '<label class="field"><span>금액 기준</span><select name="tax">'
       + '<option value="gross"' + (e.tax === 'gross' ? ' selected' : '') + '>세전</option>'
-      + '<option value="net"' + (e.tax === 'net' ? ' selected' : '') + '>세후(3.3%)</option></select></label>'
+      + '<option value="net"' + (e.tax === 'net' ? ' selected' : '') + '>실수령(세후)</option></select></label>'
+      + '<div class="full basis-mini rate-mini" role="group" aria-label="원천징수 세율">'
+      + '<span class="basis-mini-label">세율</span>'
+      + rateChipsHtml('data-er-rate', kindOf(e) === 'gift' ? 0 : rateOf(e), kindOf(e) === 'gift')
+      + '<input type="hidden" name="rate" value="' + (kindOf(e) === 'gift' ? 0 : rateOf(e)) + '">'
+      + '</div>'
+      + '<p class="full rate-guide">예) 쿠팡파트너스·네이버커넥트 3.3% · 애드포스트(연 12.5만 원 초과 시) 8.8% · 크몽·체험단 0%</p>'
       + '<label class="field"><span>정산 상태</span><select name="status">' + stOptions + '</select></label>'
       + '<label class="field"><span>메모</span><input type="text" name="memo" maxlength="80" value="' + escapeHtml(e.memo) + '"></label>'
       + '<div class="full edit-actions">'
@@ -649,6 +798,8 @@
     var list = filteredEntries(mk);
     $('entryCount').textContent = all.length + '건' + (refundCount ? ' · 환불 ' + refundCount : '');
     $('exampleBanner').hidden = !hasExamples(mk);
+    var strip = $('startOwnStrip');
+    if (strip) strip.hidden = !hasExamples(mk);
     $('entryEmpty').hidden = all.length > 0;
 
     var host = $('entryList');
@@ -665,12 +816,24 @@
 
   /* ── 렌더: 세금 ───────────────────────────────────── */
   function renderTax(mk) {
-    var list = activeOnly(monthEntries(mk));
+    var list = cashActive(monthEntries(mk));
     var gross = list.reduce(function (a, e) { return a + grossOf(e); }, 0);
     var net = list.reduce(function (a, e) { return a + netOf(e); }, 0);
     $('taxGross').textContent = won(gross);
     $('taxWithheld').textContent = won(gross - net);
     $('taxNet').textContent = won(net);
+    var rows = RATES.map(function (r) {
+      var sub = list.filter(function (e) { return rateOf(e) === r; });
+      if (!sub.length) return '';
+      var g = sub.reduce(function (a, e) { return a + grossOf(e); }, 0);
+      var n = sub.reduce(function (a, e) { return a + netOf(e); }, 0);
+      return '<div class="tax-break-row">'
+        + '<span class="tax-break-rate' + (r ? '' : ' is-zero') + '">' + (r ? String(r) + '%' : '비공제') + '</span>'
+        + '<span class="tax-break-body">' + sub.length + '건 · 세전 ' + won(g) + '</span>'
+        + '<span class="tax-break-cut mono">' + (g - n ? '−' + won(g - n) : '0원') + '</span>'
+        + '</div>';
+    }).join('');
+    $('taxBreakdown').innerHTML = rows;
   }
 
   /* ── 렌더: 환불 분석 ──────────────────────────────── */
@@ -762,7 +925,7 @@
 
     // 3) 가장 많이 팔린 효자 품목 (환불 제외)
     var act = activeOnly(scope);
-    var actTotal = sumBasis(act);
+    var actTotal = act.reduce(function (a, e) { return a + amountOf(e); }, 0);
     var sellMap = {};
     act.forEach(function (e) {
       var k = memoKey(e);
@@ -794,12 +957,14 @@
   function renderAnnual() {
     var y = state.ui.year;
     var list = yearEntries(y);
-    var active = activeOnly(list);
+    var active = cashActive(list);
     var refunds = refundedOnly(list);
     var gross = sumGross(list);
+    var giftSum = giftActive(list).reduce(function (a, e) { return a + amountOf(e); }, 0);
     $('annualYear').textContent = y + '년';
     $('annualTotal').textContent = won(sumNet(list));
     $('annualSub').textContent = '세전 ' + won(gross) + ' · 기록 ' + active.length + '건'
+      + (giftSum ? ' · 제품협찬 ' + won(giftSum) + ' 별도' : '')
       + (refunds.length ? ' · 환불 ' + refunds.length + '건 제외' : '');
 
     $('annualGauges').innerHTML = TAX_LINES.map(function (line) {
@@ -815,6 +980,25 @@
           : '기준까지 ' + won(remain) + ' 남았습니다') + '</p>'
         + '</div>';
     }).join('');
+
+    var adpostGross = active.filter(function (e) { return e.ch === 'adpost'; })
+      .reduce(function (a, e) { return a + grossOf(e); }, 0);
+    var adEl = $('adpostAnnual');
+    if (adEl) {
+      adEl.hidden = adpostGross <= 0;
+      adEl.innerHTML = '애드포스트 연 지급 합계 <b class="mono">' + won(adpostGross) + '</b> · '
+        + (adpostGross > ADPOST_LIMIT
+          ? '기준 125,000원을 ' + won(adpostGross - ADPOST_LIMIT) + ' 넘었습니다. 넘는 금액은 보통 8.8% 기타소득으로 원천징수됩니다.'
+          : '기준 125,000원까지 ' + won(ADPOST_LIMIT - adpostGross) + ' 남았습니다. 넘으면 초과분부터 보통 8.8%가 적용됩니다.');
+    }
+
+    var agEl = $('annualGift');
+    if (agEl) {
+      agEl.hidden = giftSum <= 0;
+      agEl.textContent = giftSum > 0
+        ? '제품협찬(현물) 가치 ' + won(giftSum) + '은 세금 기준선 계산에서 뺐습니다. 받은 제품은 소득으로 잡히지 않습니다.'
+        : '';
+    }
   }
 
   function render() {
@@ -838,6 +1022,8 @@
     renderAnalysis(mk);
     renderChannelFilter(mk);
     renderEntries(mk);
+    var editAmount = document.querySelector('.edit-form input[name="amount"]');
+    if (editAmount) attachMoneyFormat(editAmount);
     renderRefundAnalysis();
     renderAnnual();
     renderTax(mk);
@@ -860,13 +1046,20 @@
   }
 
   function previewAmount() {
-    var v = Number($('inAmount').value);
+    var v = parseAmount($('inAmount').value);
     var el = $('amountPreview');
     if (!v || v < 0) { el.textContent = ''; return; }
+    var r = inputRate / 100;
     if (inputTax === 'gross') {
-      el.textContent = '실수령 ' + won(Math.round(v * (1 - TAX_RATE))) + ' (3.3% ' + won(Math.round(v * TAX_RATE)) + ')';
+      var net = Math.round(v * (1 - r));
+      el.textContent = r
+        ? '세전 ' + won(v) + ' · 실수령 ' + won(net) + ' (' + inputRate + '% ' + won(v - net) + ' 공제)'
+        : '세전 ' + won(v) + ' · 실수령 동일 (비공제)';
     } else {
-      el.textContent = '세전 ' + won(Math.round(v / (1 - TAX_RATE))) + ' (3.3% ' + won(Math.round(v / (1 - TAX_RATE) * TAX_RATE)) + ')';
+      var gross = r ? Math.round(v / (1 - r)) : v;
+      el.textContent = r
+        ? '실수령 ' + won(v) + ' · 세전 환산 ' + won(gross) + ' (' + inputRate + '% 역산)'
+        : '실수령 ' + won(v) + ' · 세전 동일 (비공제)';
     }
   }
 
@@ -878,6 +1071,50 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     previewAmount();
+  }
+
+  function renderRateHint() {
+    var hint = $('rateHint');
+    if (!hint) return;
+    var ch = $('inChannel').value;
+    var msgs = [];
+    if (inputKind === 'gift') {
+      msgs.push('제품협찬(현물)은 현금 지급이 없어 세율 0%(비공제)로 기록합니다. 받은 제품 가치를 금액에 적으세요.');
+    } else if (ch === 'adpost') {
+      msgs.push('애드포스트는 연 지급 합계 125,000원까지 0%, 넘으면 초과분부터 8.8%(기타소득)로 원천징수됩니다.');
+    } else if (ch === 'kmong') {
+      msgs.push('크몽은 원천징수 없이 수수료·부가세만 떼고 지급되어 기본 0%입니다. 소득세는 5월 종합소득세 때 신고합니다.');
+    } else if (ch === 'ctest' || ch === 'campaign') {
+      msgs.push('체험단·물품협찬 캠페인은 현금 원천징수가 없는 경우가 많아 0%(비공제)로 두고, 받은 제품가·원고료를 그대로 기록합니다.');
+    }
+    if (inputKind !== 'gift' && inputRate === 8.8 && ch !== 'adpost') {
+      msgs.push('8.8%는 기타소득(소득세 8% + 지방소득세 0.8%) 원천징수입니다.');
+    }
+    hint.hidden = msgs.length === 0;
+    hint.textContent = msgs.join(' ');
+  }
+
+  function setInputRate(rate) {
+    inputRate = normRate(rate);
+    document.querySelectorAll('[data-inrate]').forEach(function (b) {
+      var on = normRate(b.getAttribute('data-inrate')) === inputRate;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.disabled = inputKind === 'gift';
+    });
+    renderRateHint();
+    previewAmount();
+  }
+
+  function setInputKind(kind) {
+    inputKind = kind === 'gift' ? 'gift' : 'cash';
+    document.querySelectorAll('[data-inkind]').forEach(function (b) {
+      var on = b.getAttribute('data-inkind') === inputKind;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    setInputRate(inputKind === 'gift' ? 0 : channelRate($('inChannel').value));
+    renderRateHint();
   }
 
   function setInputStatus(st) {
@@ -908,9 +1145,9 @@
 
   function exportCsv() {
     var mk = state.ui.month;
-    var rows = [['날짜', '수입원', '금액', '금액기준', '정산상태', '메모', '환불']];
+    var rows = [['날짜', '수입원', '금액', '금액기준', '세율', '수익형태', '정산상태', '메모', '환불']];
     monthEntries(mk).slice().sort(function (a, b) { return a.date.localeCompare(b.date); }).forEach(function (e) {
-      rows.push([e.date, chLabelOf(e), e.amount, e.tax === 'net' ? '세후' : '세전', STATUS[e.status].label, e.memo || '', e.refunded ? '환불' : '']);
+      rows.push([e.date, chLabelOf(e), e.amount, e.tax === 'net' ? '세후' : '세전', rateOf(e) + '%', isGift(e) ? '제품협찬' : '현금', STATUS[e.status].label, e.memo || '', e.refunded ? '환불' : '']);
     });
     if (rows.length === 1) { toast('내보낼 내역이 없습니다.'); return; }
     var csv = '\uFEFF' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
@@ -925,7 +1162,7 @@
       exportedAt: new Date().toISOString(),
       goals: state.goals,
       entries: state.entries.map(function (e) {
-        return { id: e.id, date: e.date, ch: e.ch, chName: e.chName || '', amount: e.amount, tax: e.tax, status: e.status, memo: e.memo, created: e.created, ex: e.ex, refunded: !!e.refunded };
+        return { id: e.id, date: e.date, ch: e.ch, chName: e.chName || '', amount: e.amount, tax: e.tax, taxRate: rateOf(e), kind: kindOf(e), status: e.status, memo: e.memo, created: e.created, ex: e.ex, refunded: !!e.refunded };
       })
     };
     if (!payload.entries.length) { toast('백업할 기록이 없습니다.'); return; }
@@ -981,13 +1218,15 @@
       ch: head.indexOf('수입원'),
       amount: head.indexOf('금액'),
       tax: head.indexOf('금액기준'),
+      rate: head.indexOf('세율'),
+      kind: head.indexOf('수익형태'),
       status: head.indexOf('정산상태'),
       memo: head.indexOf('메모'),
       refund: head.indexOf('환불')
     };
     if (idx.date < 0 || idx.amount < 0) {
       // 헤더가 없는 파일도 받아 준다: 날짜, 수입원, 금액, 메모 순
-      idx = { date: 0, ch: 1, amount: 2, tax: -1, status: -1, memo: 3 };
+      idx = { date: 0, ch: 1, amount: 2, tax: -1, rate: -1, kind: -1, status: -1, memo: 3 };
       rows = [null].concat(rows);
     }
     var have = {};
@@ -1002,6 +1241,13 @@
       if (have[id]) return;
       have[id] = true;
       var parsedCh = idx.ch >= 0 ? channelFromLabel(r[idx.ch]) : { ch: 'etc', chName: '' };
+      var rate = DEFAULT_RATE;
+      if (idx.rate >= 0) {
+        var rateCell = String(r[idx.rate] == null ? '' : r[idx.rate]).replace(/[^0-9.]/g, '');
+        if (rateCell !== '') rate = normRate(rateCell);
+      }
+      var kind = idx.kind >= 0 && String(r[idx.kind] || '').trim() === '제품협찬' ? 'gift' : 'cash';
+      if (kind === 'gift') rate = 0;
       state.entries.push({
         id: id,
         date: date,
@@ -1009,6 +1255,8 @@
         chName: parsedCh.chName,
         amount: Math.round(amount),
         tax: idx.tax >= 0 && String(r[idx.tax]).trim() === '세후' ? 'net' : 'gross',
+        taxRate: rate,
+        kind: kind,
         status: idx.status >= 0 ? statusFromLabel(r[idx.status]) : 'confirmed',
         memo: idx.memo >= 0 ? String(r[idx.memo] || '').slice(0, 80) : '',
         created: Date.now(),
@@ -1047,6 +1295,8 @@
         chName: parsed.ch === 'etc' ? (String(e.chName || '').slice(0, 20) || parsed.chName) : '',
         amount: Math.round(amount),
         tax: e.tax === 'net' ? 'net' : 'gross',
+        taxRate: normRate(e.taxRate),
+        kind: e.kind === 'gift' ? 'gift' : 'cash',
         status: STATUS[e.status] ? e.status : 'confirmed',
         memo: String(e.memo || '').slice(0, 80),
         created: Number(e.created) || Date.now(),
@@ -1132,7 +1382,7 @@
       var panel = $('goalPanel');
       panel.hidden = !panel.hidden;
       if (!panel.hidden) {
-        $('goalInput').value = state.goals[state.ui.month] || goalFor(state.ui.month).value;
+        $('goalInput').value = formatAmount(state.goals[state.ui.month] || goalFor(state.ui.month).value);
         $('goalInput').focus();
       }
     });
@@ -1142,7 +1392,7 @@
     });
 
     function saveGoal() {
-      var v = Math.round(Number($('goalInput').value));
+      var v = Math.round(parseAmount($('goalInput').value));
       if (!isFinite(v) || v <= 0) { toast('목표 금액을 1원 이상으로 입력해 주세요.'); return; }
       if (v > 1000000000) { toast('목표는 10억원 이하로 입력해 주세요.'); return; }
       state.goals[state.ui.month] = v;
@@ -1154,13 +1404,19 @@
     document.querySelectorAll('[data-inbasis]').forEach(function (b) {
       b.addEventListener('click', function () { setInputTax(b.getAttribute('data-inbasis')); });
     });
+    document.querySelectorAll('[data-inrate]').forEach(function (b) {
+      b.addEventListener('click', function () { setInputRate(b.getAttribute('data-inrate')); });
+    });
+    document.querySelectorAll('[data-inkind]').forEach(function (b) {
+      b.addEventListener('click', function () { setInputKind(b.getAttribute('data-inkind')); });
+    });
     document.querySelectorAll('[data-inst]').forEach(function (b) {
       b.addEventListener('click', function () { setInputStatus(b.getAttribute('data-inst')); });
     });
     document.querySelectorAll('.quick-amts [data-add]').forEach(function (b) {
       b.addEventListener('click', function () {
         var inp = $('inAmount');
-        inp.value = String((Number(inp.value) || 0) + Number(b.getAttribute('data-add')));
+        inp.value = formatAmount(parseAmount(inp.value) + Number(b.getAttribute('data-add')));
         previewAmount();
       });
     });
@@ -1170,16 +1426,18 @@
       $('inAmount').focus();
     });
     $('inChannel').addEventListener('change', function () {
-      var isEtc = $('inChannel').value === 'etc';
+      var ch = $('inChannel').value;
+      var isEtc = ch === 'etc';
       $('inChannelCustomWrap').hidden = !isEtc;
       if (isEtc) $('inChannelCustom').focus();
+      setInputKind(channelKind(ch));
     });
     $('inAmount').addEventListener('input', previewAmount);
 
     $('addForm').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var date = $('inDate').value;
-      var amount = Number($('inAmount').value);
+      var amount = parseAmount($('inAmount').value);
       if (!validDate(date)) { toast('날짜를 확인해 주세요.'); $('inDate').focus(); return; }
       if (!isFinite(amount) || amount <= 0) { toast('금액을 1원 이상 입력해 주세요.'); $('inAmount').focus(); return; }
       if (amount > 1000000000) { toast('금액은 10억원 이하로 입력해 주세요.'); return; }
@@ -1193,6 +1451,8 @@
         chName: chName,
         amount: Math.round(amount),
         tax: inputTax,
+        taxRate: inputKind === 'gift' ? 0 : inputRate,
+        kind: inputKind,
         status: inputStatus,
         memo: memo,
         created: Date.now(),
@@ -1209,6 +1469,7 @@
       $('inChannelCustom').value = '';
       $('inChannelCustomWrap').hidden = true;
       $('inChannel').value = 'adpost';
+      setInputKind(channelKind('adpost'));
       $('amountPreview').textContent = '';
       editingId = null; deleteArmId = null;
       syncInputDate();
@@ -1246,6 +1507,42 @@
       var refundBtn = t.closest('[data-refund]');
       var del = t.closest('[data-del]');
       var cancel = t.closest('[data-cancel-edit]');
+      var erRate = t.closest('[data-er-rate]');
+      var eKind = t.closest('[data-ekind]');
+      if (eKind) {
+        var kform = eKind.closest('.edit-form');
+        if (kform) {
+          var kv = eKind.getAttribute('data-ekind') === 'gift' ? 'gift' : 'cash';
+          if (kform.elements.kind) kform.elements.kind.value = kv;
+          kform.querySelectorAll('[data-ekind]').forEach(function (b) {
+            var on = b.getAttribute('data-ekind') === kv;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          var kr = kv === 'gift' ? 0 : channelRate(kform.elements.ch.value);
+          if (kform.elements.rate) kform.elements.rate.value = String(kr);
+          kform.querySelectorAll('[data-er-rate]').forEach(function (b) {
+            var on = normRate(b.getAttribute('data-er-rate')) === kr;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            b.disabled = kv === 'gift';
+          });
+        }
+        return;
+      }
+      if (erRate) {
+        var rform = erRate.closest('.edit-form');
+        if (rform) {
+          var rv = normRate(erRate.getAttribute('data-er-rate'));
+          if (rform.elements.rate) rform.elements.rate.value = String(rv);
+          rform.querySelectorAll('[data-er-rate]').forEach(function (b) {
+            var on = normRate(b.getAttribute('data-er-rate')) === rv;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+        }
+        return;
+      }
       if (edit) {
         editingId = edit.getAttribute('data-edit');
         deleteArmId = null;
@@ -1293,6 +1590,21 @@
       var form = sel.closest('.edit-form');
       var wrap = form.querySelector('[data-ch-name-wrap]');
       if (wrap) wrap.hidden = sel.value !== 'etc';
+      var def = channelRate(sel.value);
+      var deft = channelKind(sel.value);
+      if (form.elements.kind) form.elements.kind.value = deft;
+      form.querySelectorAll('[data-ekind]').forEach(function (b) {
+        var on = b.getAttribute('data-ekind') === deft;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (form.elements.rate) form.elements.rate.value = String(deft === 'gift' ? 0 : def);
+      form.querySelectorAll('[data-er-rate]').forEach(function (b) {
+        var on = normRate(b.getAttribute('data-er-rate')) === (deft === 'gift' ? 0 : def);
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.disabled = deft === 'gift';
+      });
     });
 
     $('entryList').addEventListener('submit', function (ev) {
@@ -1303,7 +1615,7 @@
       var e = state.entries.filter(function (x) { return x.id === id; })[0];
       if (!e) return;
       var date = form.elements.date.value;
-      var amount = Number(form.elements.amount.value);
+      var amount = parseAmount(form.elements.amount.value);
       if (!validDate(date)) { toast('날짜를 확인해 주세요.'); return; }
       if (!isFinite(amount) || amount <= 0) { toast('금액을 1원 이상 입력해 주세요.'); return; }
       e.date = date;
@@ -1311,6 +1623,8 @@
       e.chName = e.ch === 'etc' ? String((form.elements.chName && form.elements.chName.value) || '').trim().slice(0, 20) || '기타' : '';
       e.amount = Math.round(amount);
       e.tax = form.elements.tax.value === 'net' ? 'net' : 'gross';
+      e.kind = form.elements.kind && form.elements.kind.value === 'gift' ? 'gift' : 'cash';
+      e.taxRate = e.kind === 'gift' ? 0 : normRate(form.elements.rate ? form.elements.rate.value : rateOf(e));
       e.status = STATUS[form.elements.status.value] ? form.elements.status.value : 'confirmed';
       e.memo = String(form.elements.memo.value || '').trim().slice(0, 80);
       if (date.slice(0, 7) !== state.ui.month) state.ui.month = date.slice(0, 7);
@@ -1338,6 +1652,8 @@
         chName: src.chName || '',
         amount: src.amount,
         tax: src.tax,
+        taxRate: isGift(src) ? 0 : rateOf(src),
+        kind: kindOf(src),
         status: 'planned',
         memo: src.memo,
         created: Date.now(),
@@ -1374,8 +1690,21 @@
     });
 
     $('emptyAdd').addEventListener('click', focusAdd);
+    document.querySelectorAll('[data-start-own]').forEach(function (b) {
+      b.addEventListener('click', startOwn);
+    });
     $('fillExample').addEventListener('click', fillExample);
     $('clearExample').addEventListener('click', clearExamples);
+
+    function startOwn() {
+      var before = state.entries.length;
+      state.entries = state.entries.filter(function (e) { return !e.ex; });
+      if (before !== state.entries.length) save();
+      editingId = null; deleteArmId = null;
+      render();
+      toast('예시를 비웠습니다. 이제 내 기록을 넣어 보세요.');
+      focusAdd();
+    }
 
     function focusAdd() {
       var card = $('addCard');
@@ -1572,6 +1901,9 @@
     fillChannelSelect();
     setInputStatus(inputStatus);
     setInputTax(inputTax);
+    setInputKind(channelKind($('inChannel').value));
+    attachMoneyFormat($('inAmount'), previewAmount);
+    attachMoneyFormat($('goalInput'));
     syncInputDate();
     paintThemeIcon();
     bind();

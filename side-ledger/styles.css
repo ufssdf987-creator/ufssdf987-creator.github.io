@@ -797,6 +797,31 @@ input:focus, select:focus {
 }
 input::placeholder { color: var(--muted-2); }
 
+/* 금액 입력 — 우측 고정 원 단위 */
+.money-field {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.money-field input {
+  padding-right: 28px;
+  font-variant-numeric: tabular-nums;
+}
+.money-unit {
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted-2);
+  pointer-events: none;
+}
+.inline-panel .money-field { flex: 1 1 140px; }
+.inline-panel .money-field input { width: 100%; }
+.edit-form .money-unit { right: 9px; font-size: 10.5px; }
+.edit-form .money-field input { padding-right: 22px; }
+
 .basis-mini,
 .status-pick {
   display: flex;
@@ -833,12 +858,43 @@ input::placeholder { color: var(--muted-2); }
   border-color: color-mix(in srgb, var(--brand) 45%, var(--line));
   color: var(--brand);
 }
+.basis-mini button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+.basis-mini button.is-active:disabled {
+  opacity: .75;
+}
 .amount-preview {
   margin-left: auto;
   font-size: 11.5px;
   font-weight: 700;
   color: var(--ink-2);
   white-space: nowrap;
+}
+.rate-mini button { font-variant-numeric: tabular-nums; }
+.basis-help {
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: var(--muted-2);
+}
+.rate-guide {
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.65;
+  color: var(--muted-2);
+  word-break: keep-all;
+}
+.rate-hint {
+  margin: 0;
+  padding: 7px 9px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+  background: var(--card-2);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
 }
 
 .quick-amts { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -1130,6 +1186,25 @@ input::placeholder { color: var(--muted-2); }
   white-space: nowrap;
 }
 .entry-basis { display: block; font-size: 10px; color: var(--muted-2); font-weight: 700; margin-top: 1px; }
+.rate-badge {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 1px 5px;
+  border: 1px solid color-mix(in srgb, var(--brand) 34%, var(--line));
+  border-radius: 4px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .01em;
+  line-height: 1.5;
+}
+.rate-badge.is-zero {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--muted-2);
+  font-weight: 700;
+}
 .entry-actions {
   display: flex;
   gap: 4px;
@@ -1209,6 +1284,27 @@ input::placeholder { color: var(--muted-2); }
 }
 .tax-line b { font-size: 14.5px; color: var(--ink); font-weight: 800; }
 .tax-line b:last-child { color: var(--mint); }
+.tax-break { display: grid; gap: 4px; margin-top: 10px; }
+.tax-break:empty { display: none; }
+.tax-break-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.tax-break-rate {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 10px;
+  font-weight: 800;
+}
+.tax-break-rate.is-zero { background: var(--card-3); color: var(--muted-2); }
+.tax-break-body { min-width: 0; }
+.tax-break-cut { margin-left: auto; font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
 .tax-links {
   display: flex;
   gap: 8px 16px;
@@ -1324,7 +1420,38 @@ input::placeholder { color: var(--muted-2); }
 .refund-note[hidden] { display: none; }
 .refund-note b { color: var(--coral); }
 
+.gift-note {
+  margin: 10px 0 0;
+  padding: 2px 0 2px 10px;
+  border-left: 2px solid var(--brand);
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.gift-note[hidden] { display: none; }
+.gift-note b { color: var(--ink-2); }
+
+/* 예시 → 내 기록 전환 */
+.start-own {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--brand) 38%, var(--line));
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--brand-soft), var(--card-2));
+}
+.start-own[hidden] { display: none; }
+.start-own-text { min-width: 0; }
+.start-own-text b { display: block; font-size: 13px; color: var(--ink); }
+.start-own-text span { display: block; margin-top: 2px; font-size: 11px; line-height: 1.5; color: var(--muted); }
+.start-own .btn-primary { padding: 9px 14px; font-size: 12px; border-radius: 9px; }
+
 .pill.refunded { background: var(--coral-soft); color: var(--coral); }
+.pill.gift { background: var(--violet-soft); color: var(--violet); }
 
 .entry-item.is-refunded {
   opacity: .58;
@@ -1522,6 +1649,17 @@ input::placeholder { color: var(--muted-2); }
 }
 .gauge-fill.over { background: linear-gradient(90deg, var(--coral) 0%, #E8A48C 100%); }
 .gauge-foot { margin: 5px 0 0; font-size: 10.5px; color: var(--muted-2); }
+.annual-note {
+  margin: 11px 0 0;
+  padding: 8px 10px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 9px;
+  background: var(--card-2);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.annual-note b { color: var(--ink-2); }
 
 /* ── 쿠팡 파트너스 참고 카드 ──────────────────── */
 .coupang-card {

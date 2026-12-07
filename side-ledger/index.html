@@ -12,9 +12,9 @@
 </script>
 <script>/*pk-theme-boot*/try{var t=localStorage.getItem("pickle-theme")||localStorage.getItem("hub-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>부업·N잡 수입 가계부 — 월 목표·3.3% 실수령 계산</title>
-<meta name="description" content="블로그·제휴·전자책·외주 등 부업 수입을 월별로 기록하고 목표 달성률·3.3% 실수령·채널 비중·전월 대비를 한 화면에서 확인하세요. 설치 없이 무료, 입력값은 기기에만 저장됩니다.">
-<meta name="keywords" content="부업 수입 가계부, N잡 수입 관리, 부업 목표, 3.3% 원천징수, 실수령 계산, 부업 수입 기록, 채널별 수익, 전월 대비, 수입 장부, 앱테크 기록, 전자책 수익, 제휴마케팅 수익">
+<title>부업·N잡 수입 가계부 — 월 목표·세율별(0·3.3·8.8%) 실수령 계산</title>
+<meta name="description" content="블로그·제휴·전자책·외주 등 부업 수입을 월별로 기록하고 목표 달성률·세율별(0%·3.3%·8.8%) 실수령·채널 비중·전월 대비를 한 화면에서 확인하세요. 애드포스트 12.5만 원 기준도 표시합니다. 설치 없이 무료, 입력값은 기기에만 저장됩니다.">
+<meta name="keywords" content="부업 수입 가계부, N잡 수입 관리, 부업 목표, 3.3% 원천징수, 8.8% 기타소득, 애드포스트 원천징수, 실수령 계산, 부업 수입 기록, 채널별 수익, 전월 대비, 수입 장부, 앱테크 기록, 전자책 수익, 제휴마케팅 수익">
 <meta name="author" content="이안이아빠의 공간">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://ufssdf987-creator.github.io/side-ledger/">
@@ -27,16 +27,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="부업·N잡 수입 가계부">
 <meta property="og:title" content="부업·N잡 수입 가계부 — 월 목표와 실수령을 한 화면에">
-<meta property="og:description" content="채널별 부업 수입을 기록하면 월 목표 달성률, 3.3% 실수령, 채널 비중, 전월 대비가 바로 나옵니다. 설치 없이 무료.">
+<meta property="og:description" content="채널별 부업 수입을 기록하면 월 목표 달성률, 세율별(0·3.3·8.8%) 실수령, 채널 비중, 전월 대비가 바로 나옵니다. 설치 없이 무료.">
 <meta property="og:url" content="https://ufssdf987-creator.github.io/side-ledger/">
 <meta property="og:image" content="https://ufssdf987-creator.github.io/side-ledger/icons/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="부업·N잡 수입 가계부 — 월 목표 달성률과 3.3% 실수령">
+<meta property="og:image:alt" content="부업·N잡 수입 가계부 — 월 목표 달성률과 세율별 실수령">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="부업·N잡 수입 가계부">
-<meta name="twitter:description" content="월별 목표를 정하고 부업 수입을 채널별로 기록하세요. 3.3% 실수령·전월 대비·채널 비중까지 한 화면에.">
+<meta name="twitter:description" content="월별 목표를 정하고 부업 수입을 채널별로 기록하세요. 세율(0·3.3·8.8%)별 실수령·전월 대비·채널 비중까지 한 화면에.">
 <meta name="twitter:image" content="https://ufssdf987-creator.github.io/side-ledger/icons/og-image.png">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -60,12 +60,13 @@
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any",
   "inLanguage": "ko",
-  "description": "블로그·제휴·전자책·외주·숏폼·앱테크 등 부업 수입을 월별로 기록하고, 월 목표 달성률과 3.3% 원천징수 실수령액, 채널별 비중, 전월 대비 증감을 계산하는 무료 수입 가계부입니다.",
+  "description": "블로그·제휴·전자책·외주·숏폼·앱테크 등 부업 수입을 월별로 기록하고, 월 목표 달성률과 세율별(0%·3.3%·8.8%) 원천징수 실수령액, 채널별 비중, 전월 대비 증감을 계산하는 무료 수입 가계부입니다.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "featureList": [
     "월마다 따로 저장되는 부업 목표 금액과 달성률 진행 바",
     "남은 일수 기준 하루 필요 수익(일평균 필요액) 계산",
-    "3.3% 원천징수 세전·세후 실수령 자동 계산",
+    "건별 세율(0%·3.3%·8.8%) 선택과 세전·세후 실수령 자동 계산",
+    "현금 수익과 제품협찬(현물) 구분·별도 합계",
     "예정·확정·입금완료 정산 상태별 합계",
     "채널별 수입 도넛·막대 비중과 전월 대비 증감",
     "검색·정렬·인라인 수정·복제와 CSV·JSON 내보내기·불러오기"
@@ -80,12 +81,17 @@
     {
       "@type": "Question",
       "name": "부업 수입은 세전으로 적어야 하나요, 실수령으로 적어야 하나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "둘 다 됩니다. 기록할 때 금액 기준을 세전 또는 세후(3.3% 공제)로 고르면, 앱이 반대쪽 금액과 원천징수액을 자동으로 계산합니다. 화면 위의 세전·실수령 토글로 전체 합계도 바꿔 볼 수 있습니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "둘 다 됩니다. 기록할 때 금액 기준을 세전 또는 세후로 고르면, 앱이 고른 세율(0%·3.3%·8.8%)로 반대쪽 금액과 원천징수액을 자동으로 계산합니다. 화면 위의 세전·실수령 토글로 전체 합계도 바꿔 볼 수 있습니다." }
     },
     {
       "@type": "Question",
-      "name": "3.3%는 어떤 세금인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "사업소득에 대한 원천징수로 소득세 3%와 지방소득세 0.3%를 합한 비율입니다. 프리랜서·외주·제휴 수익처럼 사업소득으로 잡히는 돈에서 주로 떼며, 플랫폼이나 소득 유형에 따라 다를 수 있습니다. 다음 해 5월 종합소득세 신고 때 정산됩니다." }
+      "name": "3.3%는 어떤 세금이고, 8.8%는 언제 떼나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "3.3%는 사업소득 원천징수로 소득세 3%와 지방소득세 0.3%를 합한 비율입니다. 8.8%는 기타소득 원천징수로 소득세 8%와 지방소득세 0.8%를 합한 비율입니다. 쿠팡파트너스·네이버커넥트는 보통 3.3%, 크몽처럼 중개 수수료·부가세만 떼고 지급하는 플랫폼은 0%입니다. 네이버 애드포스트는 연 지급 합계 125,000원까지 0%이고, 넘으면 초과분부터 보통 8.8%가 적용됩니다. 쿠팡체험단·물품협찬 캠페인처럼 현금 지급이 없는 건은 0%로 두고 받은 제품가를 기록합니다. 실제 세율은 플랫폼과 소득 유형에 따라 다를 수 있고, 다음 해 5월 종합소득세 신고에서 정산됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "쿠팡체험단처럼 제품만 받은 건 어떻게 기록하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "수익 형태를 ‘제품협찬(현물)’로 고르면 세율이 자동으로 0%(비공제)가 되고, 받은 제품 가치를 금액에 적습니다. 현물은 현금 수입 합계·목표 달성률·세금 기준선에서 빠지고, 화면에 ‘제품협찬 가치 OOO원 별도’로 따로 표시됩니다." }
     },
     {
       "@type": "Question",
@@ -147,7 +153,7 @@
       </span>
       <div class="brand-text">
         <h1>부업·N잡 수입 가계부</h1>
-        <p>월 목표 · 채널별 수입 · 3.3% 실수령</p>
+        <p>월 목표 · 채널별 수입 · 세율별 실수령</p>
       </div>
     </div>
     <div class="header-actions">
@@ -190,7 +196,7 @@
         </div>
         <div class="basis-toggle" role="group" aria-label="금액 기준 선택">
           <button type="button" data-basis="gross" class="is-active" aria-pressed="true">세전</button>
-          <button type="button" data-basis="net" aria-pressed="false">실수령 3.3%</button>
+          <button type="button" data-basis="net" aria-pressed="false">실수령</button>
         </div>
       </div>
 
@@ -213,6 +219,7 @@
         </div>
       </div>
       <p class="refund-note" id="refundNote" hidden></p>
+      <p class="gift-note" id="giftNote" hidden></p>
 
       <div class="goal">
         <div class="goal-head">
@@ -236,11 +243,22 @@
         </div>
         <div class="inline-panel" id="goalPanel" hidden>
           <label class="sr-only" for="goalInput">이 달 목표 금액</label>
-          <input type="number" id="goalInput" inputmode="numeric" min="1" step="10000" placeholder="예: 1500000">
+          <span class="money-field">
+            <input type="text" id="goalInput" inputmode="numeric" autocomplete="off" placeholder="예: 1,500,000">
+            <span class="money-unit" aria-hidden="true">원</span>
+          </span>
           <button type="button" id="goalSave">저장</button>
           <p class="inline-hint" id="goalHint">저장하면 <b>2026-12</b> 목표만 바뀝니다.</p>
         </div>
       </div>
+    </section>
+
+    <section class="start-own" id="startOwnStrip" hidden aria-label="예시 데이터 비우기">
+      <div class="start-own-text">
+        <b>예시로 둘러보는 중입니다</b>
+        <span>예시 금액은 체험용입니다. 한 번에 지우고 내 기록을 시작하세요.</span>
+      </div>
+      <button type="button" class="btn-primary" data-start-own>예시 비우고 내 기록 시작하기</button>
     </section>
 
     <div class="ad-slot" data-ad-slot="top" aria-hidden="true" hidden></div>
@@ -263,6 +281,8 @@
         <a class="ghost-btn annual-link" href="../njob-tax/">세금·건보료 자세히 계산 →</a>
       </div>
       <div class="annual-gauges" id="annualGauges"></div>
+      <p class="annual-note" id="adpostAnnual" hidden></p>
+      <p class="annual-note" id="annualGift" hidden></p>
       <p class="fine">기준선은 참고용입니다. 실제 과세와 건강보험료는 소득 종류(사업·기타·금융)와 다른 소득, 부양가족에 따라 달라집니다.</p>
     </section>
 
@@ -286,15 +306,32 @@
             <input type="text" id="inChannelCustom" maxlength="20" placeholder="예: 리틀리, 작가와, 티스토리">
           </label>
           <label class="field full">
-            <span>금액 (원)</span>
-            <input type="number" id="inAmount" inputmode="numeric" min="0" step="1" placeholder="예: 150000" required>
+            <span>금액</span>
+            <span class="money-field">
+              <input type="text" id="inAmount" inputmode="numeric" autocomplete="off" placeholder="예: 150,000" required>
+              <span class="money-unit" aria-hidden="true">원</span>
+            </span>
           </label>
-          <div class="full basis-mini" role="group" aria-label="입력 금액 기준">
+          <div class="full basis-mini kind-mini" role="group" aria-label="수익 형태">
+          <span class="basis-mini-label">수익 형태</span>
+          <button type="button" data-inkind="cash" class="is-active" aria-pressed="true">현금</button>
+          <button type="button" data-inkind="gift" aria-pressed="false">제품협찬(현물)</button>
+        </div>
+        <div class="full basis-mini" role="group" aria-label="입력 금액 기준">
             <span class="basis-mini-label">금액 기준</span>
             <button type="button" data-inbasis="gross" class="is-active" aria-pressed="true">세전</button>
-            <button type="button" data-inbasis="net" aria-pressed="false">세후(3.3% 공제)</button>
+            <button type="button" data-inbasis="net" aria-pressed="false">실수령(세후)</button>
             <span class="amount-preview mono" id="amountPreview"></span>
           </div>
+          <p class="basis-help full">‘세전’은 원천징수 전 금액, ‘실수령(세후)’은 통장에 들어온 금액을 적는 기준입니다. 세후로 적으면 세전 금액을 앱이 역산해 함께 보여 줍니다.</p>
+          <div class="full basis-mini rate-mini" role="group" aria-label="원천징수 세율">
+            <span class="basis-mini-label">세율</span>
+            <button type="button" data-inrate="0" aria-pressed="false">0% 비공제</button>
+            <button type="button" data-inrate="3.3" class="is-active" aria-pressed="true">3.3% 사업</button>
+            <button type="button" data-inrate="8.8" aria-pressed="false">8.8% 기타</button>
+          </div>
+          <p class="rate-guide full">예) 쿠팡파트너스·네이버커넥트 3.3% · 애드포스트(연 12.5만 원 초과 시) 8.8% · 크몽(수수료 차감 후 원천징수 없음)·체험단 0%</p>
+          <p class="rate-hint full" id="rateHint" hidden></p>
           <div class="full quick-amts" role="group" aria-label="빠른 금액 더하기">
             <button type="button" data-add="10000">+1만</button>
             <button type="button" data-add="50000">+5만</button>
@@ -331,6 +368,7 @@
           </div>
         </div>
         <ul class="channel-list" id="channelList"></ul>
+        <p class="fine" id="channelGiftNote" hidden></p>
         <p class="empty" id="channelEmpty" hidden>이 달에 기록된 수입이 없어 채널 비중이 비어 있습니다.</p>
       </section>
 
@@ -365,7 +403,7 @@
 
         <div class="example-banner" id="exampleBanner" hidden>
           <p><b>예시 데이터</b>를 보고 있습니다. 금액은 체험용으로 만든 것이며 실제 기록이 아닙니다.</p>
-          <button type="button" class="ghost-btn" id="clearExample">예시 지우기</button>
+          <button type="button" class="ghost-btn" id="clearExample">예시 비우기</button>
         </div>
 
         <div class="list-tools">
@@ -457,17 +495,18 @@
 
       <section class="card tax-card" id="taxCard">
         <div class="card-head">
-          <h2>3.3% 원천징수, 얼마 떼이나</h2>
-          <span class="badge">참고 계산</span>
+          <h2>원천징수, 얼마 떼이나</h2>
+          <span class="badge">세율별 계산</span>
         </div>
         <p class="tax-line">
           세전 <b class="mono" id="taxGross">0원</b>
           <span aria-hidden="true">→</span>
-          원천징수 3.3% <b class="mono" id="taxWithheld">0원</b>
+          원천징수 <b class="mono" id="taxWithheld">0원</b>
           <span aria-hidden="true">→</span>
           실수령 <b class="mono" id="taxNet">0원</b>
         </p>
-        <p class="fine">소득세 3% + 지방소득세 0.3%입니다. 실제 원천징수는 플랫폼·소득 유형에 따라 다를 수 있고, 다음 해 5월 종합소득세 신고에서 정산됩니다.</p>
+        <div class="tax-break" id="taxBreakdown"></div>
+        <p class="fine">3.3%는 사업소득(소득세 3% + 지방소득세 0.3%), 8.8%는 기타소득(소득세 8% + 지방소득세 0.8%)입니다. 실제 원천징수는 플랫폼·소득 유형에 따라 다를 수 있고, 다음 해 5월 종합소득세 신고에서 정산됩니다.</p>
         <div class="tax-links">
           <a href="../njob-tax/">5월 종합소득세·건강보험료까지 계산하기 →</a>
           <a href="../alba-twojob/">알바·투잡 3.3% 실수령 비교 →</a>
@@ -504,7 +543,7 @@
         <ol class="step-list">
           <li><strong>월 목표를 먼저 정하세요.</strong><span>목표는 월마다 따로 저장됩니다. 12월에 100만 원을 넣어도 11월 목표는 그대로 남습니다.</span></li>
           <li><strong>들어온 날이 아니라 정산이 끝난 날로 적으세요.</strong><span>같은 달에 두 번 잡히거나 빠지는 일을 막습니다. 정산 전이면 상태를 ‘예정’으로 두세요.</span></li>
-          <li><strong>세전으로 적고 실수령은 토글로 확인하세요.</strong><span>금액 기준을 세후로 적어도 앱이 세전·원천징수액을 역산해 보여 줍니다.</span></li>
+          <li><strong>세전으로 적고 세율을 고르세요.</strong><span>수입원을 고르면 알맞은 세율(0%·3.3%·8.8%)이 자동 선택됩니다. 다르면 칩을 눌러 바꾸고, 실수령은 위 토글로 확인하세요.</span></li>
           <li><strong>월말에 JSON 백업을 받아 두세요.</strong><span>기록은 이 브라우저에만 있어서, 기기를 바꾸면 백업 파일로 옮겨야 합니다.</span></li>
         </ol>
       </section>
@@ -552,11 +591,15 @@
         <h2>자주 묻는 것</h2>
         <details class="faq" open>
           <summary>부업 수입은 세전으로 적어야 하나요, 실수령으로 적어야 하나요?</summary>
-          <p>둘 다 됩니다. 기록할 때 금액 기준을 세전 또는 세후(3.3% 공제)로 고르면, 앱이 반대쪽 금액과 원천징수액을 자동으로 계산합니다. 화면 위의 세전·실수령 토글로 전체 합계도 바꿔 볼 수 있습니다.</p>
+          <p>둘 다 됩니다. 기록할 때 금액 기준을 세전 또는 세후로 고르면, 앱이 고른 세율(0%·3.3%·8.8%)로 반대쪽 금액과 원천징수액을 자동으로 계산합니다. 화면 위의 세전·실수령 토글로 전체 합계도 바꿔 볼 수 있습니다.</p>
         </details>
         <details class="faq">
-          <summary>3.3%는 어떤 세금인가요?</summary>
-          <p>사업소득에 대한 원천징수로 소득세 3%와 지방소득세 0.3%를 합한 비율입니다. 프리랜서·외주·제휴 수익처럼 사업소득으로 잡히는 돈에서 주로 떼며, 플랫폼이나 소득 유형에 따라 다를 수 있습니다. 다음 해 5월 종합소득세 신고 때 정산됩니다.</p>
+          <summary>3.3%는 어떤 세금이고, 8.8%는 언제 떼나요?</summary>
+          <p>3.3%는 사업소득 원천징수로 소득세 3%와 지방소득세 0.3%를 합한 비율입니다. 8.8%는 기타소득 원천징수(소득세 8% + 지방소득세 0.8%)입니다. 쿠팡파트너스·네이버커넥트는 보통 3.3%, 크몽처럼 중개 수수료·부가세만 떼고 지급하는 플랫폼은 0%입니다. 네이버 애드포스트는 연 지급 합계 125,000원까지 0%이고, 넘으면 초과분부터 보통 8.8%가 적용됩니다. 쿠팡체험단·물품협찬 캠페인처럼 현금 지급이 없는 건은 0%로 두고 받은 제품가를 기록합니다.</p>
+        </details>
+        <details class="faq">
+          <summary>쿠팡체험단처럼 제품만 받은 건 어떻게 기록하나요?</summary>
+          <p>수익 형태를 ‘제품협찬(현물)’로 고르면 세율이 자동으로 0%(비공제)가 되고, 받은 제품 가치를 금액에 적습니다. 현물은 현금 수입 합계·목표 달성률·세금 기준선에서 빠지고, 화면에 ‘제품협찬 가치 OOO원 별도’로 따로 표시됩니다.</p>
         </details>
         <details class="faq">
           <summary>예정·확정·입금완료는 어떻게 나누나요?</summary>
@@ -587,7 +630,7 @@
           <a href="../privacy.html">개인정보처리방침</a>
         </p>
         <p class="footer-meta">
-          <span>v<span id="appVersion">1.0.0</span></span>
+          <span>v<span id="appVersion">1.1.0</span></span>
           <span aria-hidden="true">·</span>
           <span>입력값은 기기에만 저장</span>
         </p>
