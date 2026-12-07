@@ -50,6 +50,7 @@
     withheld: 0,
     dependents: 0,
     children: 0,
+    creditChildren: 0,
     cardCredit: 0,
     cardCheck: 0,
     rent: 0,
@@ -71,7 +72,7 @@
       var v = parseFloat(raw[k]);
       if (isFinite(v) && v >= 0) state[k] = clamp(v, 0, MAX[k]);
     });
-    ['dependents', 'children'].forEach(function (k) {
+    ['dependents', 'children', 'creditChildren'].forEach(function (k) {
       var v = parseFloat(raw[k]);
       if (isFinite(v) && v >= 0) state[k] = Math.round(clamp(v, 0, 10));
     });
@@ -94,6 +95,7 @@
       withheld: state.withheld,
       dependents: state.dependents,
       children: state.children,
+      creditChildren: state.creditChildren,
       cardCredit: state.cardCredit,
       cardCheck: state.cardCheck,
       rent: state.rent,
@@ -119,6 +121,7 @@
     el.withheld = $('#inWithheld');
     el.dependentsValue = $('#dependentsValue');
     el.childrenValue = $('#childrenValue');
+    el.creditChildrenValue = $('#creditChildrenValue');
     el.cardCredit = $('#inCardCredit');
     el.cardCheck = $('#inCardCheck');
     el.rent = $('#inRent');
@@ -184,6 +187,7 @@
     el.insurance.value = state.insurance || '';
     el.dependentsValue.textContent = state.dependents;
     el.childrenValue.textContent = state.children;
+    el.creditChildrenValue.textContent = state.creditChildren;
     el.autoInsurance.checked = state.useAutoInsurance;
     el.insuranceWrap.hidden = state.useAutoInsurance;
     el.simPension.value = state.simPension || '';
@@ -246,11 +250,11 @@
       { label: '근로소득공제', note: '총급여 기준 자동', value: '-' + won(r.earned) + '원', negative: true },
       { label: '기본공제', note: '본인 + 부양가족 ' + r.input.dependents + '명', value: '-' + won(r.basic) + '원', negative: true },
       { label: '4대보험료 소득공제', note: r.input.useAutoInsurance ? '총급여로 자동 추정' : '직접 입력', value: '-' + won(r.insurance) + '원', negative: true },
-      { label: '신용카드 소득공제', note: '총급여 25% 초과분 15%', value: '-' + won(r.card.deduction) + '원', negative: true },
+      { label: '신용카드 소득공제', note: '총급여 25% 초과분 15% · 한도 ' + wonShort(r.card.limit) + (r.card.childAdd > 0 ? ' (자녀 가산 +' + wonShort(r.card.childAdd) + ')' : ''), value: '-' + won(r.card.deduction) + '원', negative: true },
       { label: '과세표준', note: '세율 ' + r.bracket.ratePercent + '% 구간', value: won(r.bracket.taxBase) + '원', strong: true },
       { label: '산출세액', value: won(r.calculatedTax) + '원', strong: true },
       { label: '근로소득세액공제', value: '-' + won(r.credits.labor) + '원', negative: true },
-      { label: '자녀세액공제', note: r.input.children + '명 (9세 이상)', value: '-' + won(r.credits.child) + '원', negative: true },
+      { label: '자녀세액공제', note: r.input.creditChildren + '명 (9세 이상)', value: '-' + won(r.credits.child) + '원', negative: true },
       { label: '연금계좌 세액공제', note: pct(r.credits.pension.rate, 1) + ' · 납입 ' + won(r.credits.pension.used) + '원', value: '-' + won(r.credits.pension.credit) + '원', negative: true },
       { label: r.credits.standardApplied ? '표준세액공제' : '월세·기부금 세액공제', note: r.credits.standardApplied ? '특별세액공제 대신' : '월세 ' + won(r.credits.rent.credit) + '원 · 기부 ' + won(r.credits.donation.credit) + '원', value: '-' + won(r.credits.standardApplied ? r.credits.standard : r.credits.special) + '원', negative: true },
       { label: '결정세액 (소득세)', value: won(r.determined) + '원', strong: true },
@@ -326,7 +330,7 @@
     if (r.card.capped) {
       items.push({
         icon: '📉', title: '카드 공제 한도 초과',
-        body: '총급여 구간 한도(' + wonShort(r.card.limit) + ')를 넘어 더 써도 공제가 늘지 않습니다. 남은 지출은 부양가족 카드로 돌리는 편이 낫습니다.',
+        body: '총급여·자녀 수 기준 한도(' + wonShort(r.card.limit) + ')를 넘어 더 써도 공제가 늘지 않습니다. 남은 지출은 부양가족 카드로 돌리는 편이 낫습니다.',
         tag: '한도 초과'
       });
     }
@@ -461,7 +465,8 @@
     var r = result;
     if (!r) return '';
     var lines = ['[2026 연말정산 10초 진단]'];
-    lines.push('총급여 ' + won(r.input.gross) + '원 · 부양가족 ' + r.input.dependents + '명 · 자녀 ' + r.input.children + '명');
+    lines.push('총급여 ' + won(r.input.gross) + '원 · 부양가족 ' + r.input.dependents + '명 · 자녀 ' + r.input.children + '명' +
+      (r.input.creditChildren !== r.input.children ? ' (자녀세액공제 대상 ' + r.input.creditChildren + '명)' : ''));
     lines.push('산출세액 ' + won(r.calculatedTax) + '원 → 결정세액 ' + won(r.totalTax) + '원');
     if (r.hasWithheld) lines.push((r.refund >= 0 ? '예상 환급 ' : '추가 납부 ') + won(Math.abs(r.refund)) + '원');
     lines.push('카드공제 ' + won(r.card.deduction) + '원 · 세액공제 ' + won(r.credits.total) + '원');
@@ -630,7 +635,8 @@
     ctx.fillText('2026 연말정산 10초 진단', pad, 100);
     f('600', 25);
     ctx.fillStyle = 'rgba(255,255,255,.78)';
-    ctx.fillText('총급여 ' + wonShort(r.input.gross) + ' · 부양가족 ' + r.input.dependents + '명 · 자녀 ' + r.input.children + '명', pad, 146);
+    ctx.fillText('총급여 ' + wonShort(r.input.gross) + ' · 부양가족 ' + r.input.dependents + '명 · 자녀 ' + r.input.children + '명' +
+      (r.input.creditChildren !== r.input.children ? ' (세액공제 ' + r.input.creditChildren + '명)' : ''), pad, 146);
 
     var boxY = 196, boxH = 300;
     ctx.fillStyle = 'rgba(255,255,255,.07)';
@@ -776,13 +782,19 @@
   function initSteppers() {
     var pairs = [
       ['dependents', 'dependentsMinus', 'dependentsPlus', 0, 10],
-      ['children', 'childrenMinus', 'childrenPlus', 0, 10]
+      ['children', 'childrenMinus', 'childrenPlus', 0, 10],
+      ['creditChildren', 'creditChildrenMinus', 'creditChildrenPlus', 0, function () { return state.children; }]
     ];
     pairs.forEach(function (p) {
       var key = p[0], minus = $('#' + p[1]), plus = $('#' + p[2]);
+      function upper() { return typeof p[4] === 'function' ? p[4]() : p[4]; }
       function set(v) {
-        state[key] = clamp(v, p[3], p[4]);
+        state[key] = clamp(v, p[3], upper());
         $( '#' + key + 'Value').textContent = state[key];
+        if (key === 'children' && state.creditChildren > state.children) {
+          state.creditChildren = state.children;
+          $('#creditChildrenValue').textContent = state.creditChildren;
+        }
         update();
       }
       if (minus) minus.addEventListener('click', function () { set(state[key] - 1); });
@@ -819,6 +831,7 @@
       state.gross = 50000000;
       state.dependents = 1;
       state.children = 1;
+      state.creditChildren = 1;
       state.cardCredit = 12000000;
       state.cardCheck = 3000000;
       state.rent = 6000000;

@@ -4,7 +4,7 @@
  */
 'use strict';
 
-var VERSION = '1.1.3';
+var VERSION = '1.1.4';
 var CACHE_NAME = 'yeq-v' + VERSION;
 var CORE_ASSETS = [
   './',

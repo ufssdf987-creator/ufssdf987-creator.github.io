@@ -13,10 +13,16 @@
  *      대상은 기본공제대상 자녀·손자녀 중 2026년 귀속 기준 9세 이상
  *      (2006~2016년생, 2017년생은 부칙으로 제외 — 법률 제21548호, 2026.4.21. 부칙 제2조②③)
  *      2027년 귀속부터는 10세 이상으로 한 살 올라갑니다.
+ *  - 조세특례제한법 제126조의2 제10항(2025.12.23 개정, 2026년 사용분부터):
+ *      신용카드 등 소득공제 기본한도는 총급여 7천만원 이하 300만원·초과 250만원이고,
+ *      자녀등(20세 이하·소득 100만원 이하·다른 사람 기본공제 대상이 아닌 직계비속)이 있으면
+ *      7천만원 이하 350만원(1명)·400만원(2명 이상), 초과 275만원(1명)·300만원(2명 이상)입니다.
+ *      제11항의 전통시장·대중교통·문화체육 추가한도는 이 계산기에서 다루지 않습니다.
  *  - 2026.12.2. 국회 본회의를 통과한 세법개정안(월세 한도 1,400만원 등)은
  *    2027.1.1. 이후분부터 적용되므로 이 계산(2026년 귀속)에는 반영하지 않습니다.
  *    · 제59조의3(연금계좌 세액공제 900만원 한도) · 제95조의2(월세액 세액공제)
- *    · 조세특례제한법 제126조의2(신용카드 등 소득공제) · 제95조의2(고향사랑기부금)
+ *    · 조세특례제한법 제126조의2(신용카드 등 소득공제)의 2026.12.2. 통과분 · 제95조의2(고향사랑기부금)
+ *      (카드 한도 자녀 가산은 위 2025.12.23 개정분으로 2026년 사용분부터 이미 적용)
  *  - 2026년 4대보험료율: 국민연금 9.5%(근로자 4.75%), 건강보험 7.19%(3.595%),
  *    장기요양 0.9448%(0.4724%), 고용보험 1.8%(0.9%)
  *
@@ -60,16 +66,17 @@
     basicDeduction: 1500000,
     standardCredit: 130000,
 
-    /* 신용카드 등 소득공제 — 총급여의 25% 초과분, 사용 수단별 공제율 */
+    /* 신용카드 등 소득공제 — 총급여의 25% 초과분, 사용 수단별 공제율
+       기본한도는 총급여 7천만원 이하 300만·초과 250만, 자녀 수에 따라 가산 */
     card: {
       thresholdRate: 0.25,
       credit: 0.15,
       check: 0.30,
-      limits: [
-        { upTo: 70000000, limit: 3000000 },
-        { upTo: 120000000, limit: 2500000 },
-        { upTo: Infinity, limit: 2000000 }
-      ]
+      salaryBreak: 70000000,
+      baseLimit: {
+        under: { none: 3000000, one: 3500000, many: 4000000 },
+        over: { none: 2500000, one: 2750000, many: 3000000 }
+      }
     },
 
     /* 연금계좌 세액공제 — 900만원(연금저축 단독 600만원) 한도 */
@@ -141,23 +148,42 @@
   }
 
   /* ── 3. 신용카드 등 소득공제 ────────────────────────────── */
-  function cardDeduction(gross, creditSpend, checkSpend) {
+  function childBucket(children) {
+    var n = Math.max(0, Math.floor(num(children)));
+    return n <= 0 ? "none" : (n === 1 ? "one" : "many");
+  }
+
+  /** 총급여·자녀 수로 정해지는 신용카드 등 소득공제 기본한도 */
+  function cardLimit(gross, children) {
+    var s = Math.max(0, num(gross));
+    var over70 = s > RULES.card.salaryBreak;
+    var key = childBucket(children);
+    var table = over70 ? RULES.card.baseLimit.over : RULES.card.baseLimit.under;
+    var limit = table[key];
+    return {
+      limit: limit,
+      baseLimit: table.none,
+      childAdd: limit - table.none,
+      over70: over70,
+      children: Math.max(0, Math.floor(num(children)))
+    };
+  }
+
+  function cardDeduction(gross, creditSpend, checkSpend, children) {
     var g = Math.max(0, num(gross));
     var credit = Math.max(0, num(creditSpend));
     var check = Math.max(0, num(checkSpend));
     var spend = credit + check;
+    var lim = cardLimit(g, children);
     if (g <= 0 || spend <= 0) {
-      return { spend: spend, threshold: g * RULES.card.thresholdRate, eligible: 0, creditPart: 0, checkPart: 0, deduction: 0, limit: 0, capped: false };
+      return { spend: spend, threshold: g * RULES.card.thresholdRate, eligible: 0, creditPart: 0, checkPart: 0, deduction: 0, limit: lim.limit, baseLimit: lim.baseLimit, childAdd: lim.childAdd, over70: lim.over70, children: lim.children, capped: false };
     }
     var threshold = g * RULES.card.thresholdRate;
     var left = Math.max(0, threshold - credit);      // 문턱은 신용카드부터 차감
     var creditEligible = Math.max(0, credit - threshold);
     var checkEligible = Math.max(0, check - left);
     var raw = creditEligible * RULES.card.credit + checkEligible * RULES.card.check;
-    var limit = RULES.card.limits[RULES.card.limits.length - 1].limit;
-    for (var i = 0; i < RULES.card.limits.length; i++) {
-      if (g <= RULES.card.limits[i].upTo) { limit = RULES.card.limits[i].limit; break; }
-    }
+    var limit = lim.limit;
     var deduction = Math.min(raw, limit);
     return {
       spend: spend,
@@ -167,6 +193,10 @@
       checkPart: checkEligible * RULES.card.check,
       deduction: deduction,
       limit: limit,
+      baseLimit: lim.baseLimit,
+      childAdd: lim.childAdd,
+      over70: lim.over70,
+      children: lim.children,
       capped: raw > limit
     };
   }
@@ -247,16 +277,22 @@
   /* ── 6. 본 계산 ─────────────────────────────────────────── */
   /**
    * input = {
-   *   gross, withheld, dependents, children,
+   *   gross, withheld, dependents, children, creditChildren,
    *   cardCredit, cardCheck, rent, pension, donation,
    *   insurance, useAutoInsurance, useStandardCredit
    * }
+   *  - children       : 20세 이하 자녀등 수 — 신용카드 등 소득공제 한도 가산
+   *  - creditChildren : 그중 9세 이상 — 자녀세액공제 대상 (생략하면 children)
    */
   function calc(input) {
     input = input || {};
     var gross = Math.max(0, num(input.gross));
     var dependents = clamp(Math.floor(num(input.dependents)), 0, 20);
     var children = clamp(Math.floor(num(input.children)), 0, 20);
+    var creditChildren = Math.min(
+      children,
+      clamp(Math.floor(num(input.creditChildren == null ? children : input.creditChildren)), 0, 20)
+    );
 
     var earned = earnedDeduction(gross);
     var laborIncome = Math.max(0, gross - earned);
@@ -265,7 +301,7 @@
     var useAuto = input.useAutoInsurance !== false;
     var insurance = useAuto ? social.total : Math.max(0, num(input.insurance));
 
-    var card = cardDeduction(gross, input.cardCredit, input.cardCheck);
+    var card = cardDeduction(gross, input.cardCredit, input.cardCheck, children);
     var basic = (1 + dependents) * RULES.basicDeduction;
     var incomeDeduction = basic + insurance + card.deduction;
     var taxBaseRaw = Math.max(0, laborIncome - incomeDeduction);
@@ -273,7 +309,7 @@
     var calculatedTax = bracket.tax;
 
     var laborCredit = laborTaxCredit(calculatedTax, gross);
-    var childCredit = childTaxCredit(children);
+    var childCredit = childTaxCredit(creditChildren);
 
     var pension = pensionCredit(gross, input.pension);
     var rent = rentCredit(gross, input.rent);
@@ -299,6 +335,7 @@
       year: RULES.year,
       input: {
         gross: gross, withheld: withheld, dependents: dependents, children: children,
+        creditChildren: creditChildren,
         cardCredit: Math.max(0, num(input.cardCredit)), cardCheck: Math.max(0, num(input.cardCheck)),
         rent: Math.max(0, num(input.rent)), pension: Math.max(0, num(input.pension)),
         donation: Math.max(0, num(input.donation)), useAutoInsurance: useAuto
@@ -342,6 +379,7 @@
       gross: input.gross,
       dependents: input.dependents,
       children: input.children,
+      creditChildren: input.creditChildren,
       useAutoInsurance: input.useAutoInsurance !== false,
       insurance: input.insurance,
       useStandardCredit: true
@@ -369,6 +407,7 @@
     RULES: RULES,
     earnedDeduction: earnedDeduction,
     employeeSocialAnnual: employeeSocialAnnual,
+    cardLimit: cardLimit,
     cardDeduction: cardDeduction,
     applyBrackets: applyBrackets,
     laborTaxCredit: laborTaxCredit,
