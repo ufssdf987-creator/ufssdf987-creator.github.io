@@ -3048,3 +3048,14 @@ html:root[data-theme="light"] {
   --brand-hi: #5E4225;
   --on-brand: #FFFDFA;
 }
+
+/* 데스크톱 월 헤더 정렬 */
+@media (min-width: 720px) {
+  .month-card { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .month-card .month-nav { order: 1; }
+  .month-card #thisMonth { order: 2; }
+  .month-card #periodNote { order: 3; flex: 1 1 auto; margin: 0; }
+  .month-actions { order: 4; margin: 0 0 0 auto; }
+  .month-actions .btn-primary { flex: 0 0 auto; padding: 10px 18px; }
+  .month-actions .ghost-btn { flex: 0 0 auto; }
+}
