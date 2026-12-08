@@ -308,9 +308,16 @@
           <button type="button" class="ghost-btn" id="dupRecent">최근 지출 복제</button>
           <button type="button" class="ghost-btn" id="csvExport">CSV 내보내기</button>
           <button type="button" class="ghost-btn" id="jsonExport">JSON 백업</button>
-          <label class="ghost-btn file-btn" for="importFile">불러오기
-            <input type="file" id="importFile" accept=".csv,.json,application/json,text/csv" hidden>
-          </label>
+          <button type="button" class="ghost-btn" id="importBtn">불러오기</button>
+          <input type="file" id="importFile" class="sr-only" tabindex="-1" aria-hidden="true">
+        </div>
+
+        <div class="import-confirm" id="importConfirm" role="alertdialog" aria-live="assertive" hidden>
+          <p id="importConfirmText"></p>
+          <div class="import-confirm__actions">
+            <button type="button" class="ghost-btn" id="importCancel">취소</button>
+            <button type="button" class="btn-primary" id="importReplace">덮어쓰기</button>
+          </div>
         </div>
 
         <ul class="entry-list" id="entryList"></ul>
@@ -713,12 +720,12 @@
         <label class="field">
           <span>부업 수입 포함 범위</span>
           <select id="setSideStatus">
-            <option value="paid">입금완료만</option>
-            <option value="confirmed_paid">확정 + 입금완료 (기본)</option>
+            <option value="paid">입금완료만 (통장 잔고 일치 · 권장)</option>
+            <option value="confirmed_paid">확정 + 입금완료</option>
             <option value="all">예정 포함 전체</option>
           </select>
         </label>
-        <p class="fine">세율 0%·3.3%·8.8%를 뺀 현금 실수령만 더하고, 환불·제품협찬(현물)은 뺍니다.</p>
+        <p class="fine">세율 0%·3.3%·8.8%를 뺀 현금 실수령만 더하고, 환불·제품협찬(현물)은 뺍니다. <b>입금완료만</b>을 고르면 부업 가계부에 적은 <b>실제 입금일</b>(없으면 발생일) 기준으로 그날 통장에 들어온 돈만 잡아, 애드포스트·파이업처럼 늦게 입금되는 건은 입금된 달에 정확히 더해집니다.</p>
       </section>
 
       <section class="card">

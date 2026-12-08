@@ -307,6 +307,30 @@
             <span>수입원</span>
             <select id="inChannel"></select>
           </label>
+          <div class="full my-ch-wrap">
+            <div class="my-ch-head">
+              <span class="basis-mini-label">내 부업 (수입원 목록)</span>
+              <button type="button" class="mini-btn" id="addChannelBtn">+ 부업 추가</button>
+            </div>
+            <div class="my-ch-list" id="myChannelList"></div>
+            <div class="my-ch-form" id="myChannelForm" hidden>
+              <label class="field">
+                <span>부업 이름</span>
+                <input type="text" id="newChannelName" maxlength="16" placeholder="예: 파이업, 애드센스, 티스토리">
+              </label>
+              <div class="basis-mini rate-mini" role="group" aria-label="기본 세율">
+                <span class="basis-mini-label">기본 세율</span>
+                <button type="button" data-chrate="0" class="is-active" aria-pressed="true">0% 비공제</button>
+                <button type="button" data-chrate="3.3" aria-pressed="false">3.3% 사업</button>
+                <button type="button" data-chrate="8.8" aria-pressed="false">8.8% 기타</button>
+              </div>
+              <p class="basis-help">한 번 추가하면 수입원 선택과 수입원 필터에 계속 남습니다. 기본 세율은 기록할 때 미리 골라 둡니다.</p>
+              <div class="my-ch-actions">
+                <button type="button" class="ghost-btn" id="newChannelCancel">취소</button>
+                <button type="button" class="btn-primary" id="newChannelSave">추가</button>
+              </div>
+            </div>
+          </div>
           <label class="field full" id="inChannelCustomWrap" hidden>
             <span>수입원 이름 (기타 직접 입력)</span>
             <input type="text" id="inChannelCustom" maxlength="20" placeholder="예: 리틀리, 작가와, 티스토리">
@@ -352,6 +376,21 @@
             <button type="button" data-inst="confirmed" class="is-active" aria-pressed="true">확정</button>
             <button type="button" data-inst="paid" aria-pressed="false">입금완료</button>
           </div>
+          <div class="full carry-wrap" id="inCarryWrap" hidden>
+            <label class="carry-check"><input type="checkbox" id="inCarry" checked> <span id="inCarryText"></span></label>
+          </div>
+          <label class="field">
+            <span>실제 입금일 (선택)</span>
+            <input type="date" id="inPaidDate">
+          </label>
+          <label class="field">
+            <span>실제 입금액 (선택)</span>
+            <span class="money-field">
+              <input type="text" id="inPaidAmount" inputmode="numeric" autocomplete="off" placeholder="비우면 세후 계산액">
+              <span class="money-unit" aria-hidden="true">원</span>
+            </span>
+          </label>
+          <p class="basis-help full">비워두면 발생일 기준입니다. 애드포스트 출금 신청·파이업·커넥트·쿠팡(익월 15일)처럼 <b>발생일과 통장 입금일이 다르면 실제 입금일을 적어 주세요.</b> 생활 가계부 통장 잔고가 이 날짜에 맞춰집니다.</p>
           <label class="field full">
             <span>메모 (선택)</span>
             <input type="text" id="inMemo" maxlength="80" placeholder="예: 12월 1주 제휴 정산">
@@ -436,9 +475,8 @@
           <button type="button" class="ghost-btn" id="dupRecent">최근 항목 복제</button>
           <button type="button" class="ghost-btn" id="csvExport">CSV 내보내기</button>
           <button type="button" class="ghost-btn" id="jsonExport">JSON 백업</button>
-          <label class="ghost-btn file-btn" for="importFile">불러오기
-            <input type="file" id="importFile" accept=".csv,.json,application/json,text/csv" hidden>
-          </label>
+          <button type="button" class="ghost-btn" id="importBtn">불러오기</button>
+          <input type="file" id="importFile" class="sr-only" tabindex="-1" aria-hidden="true">
         </div>
 
         <ul class="entry-list" id="entryList"></ul>

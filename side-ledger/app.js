@@ -27,6 +27,16 @@
   var CH_BY_ID = {};
   CHANNELS.forEach(function (c) { CH_BY_ID[c.id] = c; });
 
+  /* 내가 추가한 부업(state.customChannels)까지 포함한 조회용 목록 */
+  function customChannels() { return (state && Array.isArray(state.customChannels)) ? state.customChannels : []; }
+  function allChannels() { return CHANNELS.concat(customChannels()); }
+  function rebuildChannelMap() {
+    var map = {};
+    CHANNELS.forEach(function (c) { map[c.id] = c; });
+    customChannels().forEach(function (c) { map[c.id] = c; });
+    CH_BY_ID = map;
+  }
+
   // 예전 저장값(공개 전 초안)을 새 채널로 옮깁니다.
   var LEGACY_CH = {
     blog: 'adpost', affiliate: 'coupang', ebook: 'kmong', outsource: 'kmong',
@@ -246,6 +256,22 @@
 
   function amountOf(e) { return state.ui.basis === 'net' ? netOf(e) : grossOf(e); }
 
+  /* 세후 기준 예상 입금액 (폼 값으로도 계산) */
+  function netExpected(amount, tax, rate, kind) {
+    var a = Math.round(Number(amount) || 0);
+    if (kind === 'gift') return 0;
+    var r = normRate(rate) / 100;
+    return tax === 'net' ? a : Math.round(a * (1 - r));
+  }
+
+  /* 다음 달 1일 — 이월 항목이 들어갈 날짜 */
+  function nextMonthFirst(dateStr) {
+    var src = validDate(dateStr) ? dateStr : isoDate(today());
+    var p = src.split('-').map(Number);
+    var d = new Date(p[0], p[1], 1);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-01';
+  }
+
   function toast(msg) {
     var el = $('toast');
     if (!el) return;
@@ -262,6 +288,7 @@
       v: 1,
       goals: {},
       entries: [],
+      customChannels: [],
       ui: { month: mk, basis: 'gross', status: 'all', channel: 'all', sort: 'date-desc', q: '', refundScope: 'month', year: today().getFullYear() }
     };
   }
@@ -281,6 +308,28 @@
               if (validMonth(k) && v > 0) goals[k] = Math.round(v);
             });
           }
+          var custom = [];
+          if (Array.isArray(data.customChannels)) {
+            var seenCh = {};
+            data.customChannels.forEach(function (c) {
+              if (!c) return;
+              var id = String(c.id || ('c_' + Math.random().toString(36).slice(2, 8)));
+              if (seenCh[id] || CHANNELS.some(function (b) { return b.id === id; })) return;
+              var label = String(c.label || c.name || '').trim().slice(0, 16);
+              if (!label) return;
+              seenCh[id] = true;
+              custom.push({
+                id: id,
+                label: label,
+                rate: normRate(c.rate),
+                color: String(c.color || colorForName(label)),
+                custom: true
+              });
+            });
+          }
+          state = { v: 1, goals: goals || {}, entries: [], customChannels: custom, ui: base.ui };
+          rebuildChannelMap();
+
           var entries = [];
           if (Array.isArray(data.entries)) {
             data.entries.forEach(function (e) {
@@ -303,6 +352,9 @@
                 taxRate: normRate(e.taxRate),
                 kind: e.kind === 'gift' ? 'gift' : 'cash',
                 status: STATUS[e.status] ? e.status : 'confirmed',
+                paidDate: validDate(e.paidDate) ? e.paidDate : '',
+                paidAmount: Math.max(0, Math.round(Number(e.paidAmount) || 0)),
+                carryDone: !!e.carryDone,
                 memo: String(e.memo || '').slice(0, 80),
                 created: Number(e.created) || 0,
                 ex: !!e.ex,
@@ -319,7 +371,8 @@
           if (['month', 'all'].indexOf(ui.refundScope) < 0) ui.refundScope = 'month';
           ui.year = Number(ui.year) || today().getFullYear();
           if (ui.year < 2000 || ui.year > 2100) ui.year = today().getFullYear();
-          state = { v: 1, goals: goals, entries: entries, ui: ui };
+          state = { v: 1, goals: goals, entries: entries, customChannels: custom, ui: ui };
+          rebuildChannelMap();
           return;
         }
       } catch (e) { /* 깨진 저장값은 무시하고 새로 시작 */ }
@@ -715,6 +768,20 @@
     host.innerHTML = html;
   }
 
+  /* 입금완료 건의 실제 입금액 — 세후 계산액과 다르면 차액까지 보여 줍니다. */
+  function paidLineHtml(e) {
+    if (e.status !== 'paid') return '';
+    var paid = Math.round(Number(e.paidAmount) || 0);
+    if (paid <= 0) return '';
+    var expect = netOf(e);
+    var diff = paid - expect;
+    var diffHtml = '';
+    if (diff !== 0) {
+      diffHtml = ' <span class="' + (diff < 0 ? 'is-down' : 'is-up') + '">(차액 ' + (diff > 0 ? '+' : '-') + won(Math.abs(diff)) + ')</span>';
+    }
+    return '<p class="entry-paid-amt">실입금 ' + won(paid) + diffHtml + '</p>';
+  }
+
   function entryRow(e) {
     var st = STATUS[e.status];
     var amt = amountOf(e);
@@ -736,8 +803,11 @@
         : '<span class="pill ' + st.cls + '">' + st.label + '</span>')
       + (e.ex ? '<span class="pill" style="background:var(--card-3);color:var(--muted)">예시</span>' : '')
       + (isGift(e) ? '<span class="pill gift">현물</span>' : '')
+      + (e.paidDate ? '<span class="pill paid-date" title="실제 통장 입금일 ' + e.paidDate + '">입금 ' + e.paidDate.slice(5).replace('-', '/') + '</span>' : '')
       + '</div>'
       + '<div class="entry-ch">' + escapeHtml(chLabelOf(e)) + '</div>'
+      + (e.status === 'paid' && !e.paidDate ? '<p class="entry-paid">입금일 미입력 · 발생일 기준</p>' : '')
+      + paidLineHtml(e)
       + (e.memo ? '<p class="entry-memo">' + escapeHtml(e.memo) + '</p>' : '')
       + '</div>'
       + '<div class="entry-right">'
@@ -783,6 +853,10 @@
       + '</div>'
       + '<p class="full rate-guide">예) 쿠팡파트너스·네이버커넥트 3.3% · 애드포스트(연 12.5만 원 초과 시) 8.8% · 크몽·체험단 0%</p>'
       + '<label class="field"><span>정산 상태</span><select name="status">' + stOptions + '</select></label>'
+      + '<label class="field"><span>실제 입금일 (선택)</span><input type="date" name="paidDate" value="' + (e.paidDate || '') + '"></label>'
+      + '<label class="field"><span>실제 입금액 (선택)</span><span class="money-field"><input type="text" name="paidAmount" inputmode="numeric" autocomplete="off" value="' + (Number(e.paidAmount) > 0 ? formatAmount(e.paidAmount) : '') + '" placeholder="비우면 세후 계산액"><span class="money-unit" aria-hidden="true">원</span></span></label>'
+      + '<div class="full carry-wrap" data-carry-wrap hidden><label class="carry-check"><input type="checkbox" name="carry" checked> <span data-carry-text></span></label></div>'
+      + '<p class="full rate-guide">비워두면 발생일 기준입니다. 출금 신청·익월 15일 입금 건은 실제 통장 입금일을 적으면 생활 가계부 통장 잔고가 그날 기준으로 맞춰집니다.</p>'
       + '<label class="field"><span>메모</span><input type="text" name="memo" maxlength="80" value="' + escapeHtml(e.memo) + '"></label>'
       + '<div class="full edit-actions">'
       + '<button type="button" class="ghost-btn" data-cancel-edit="1">취소</button>'
@@ -1025,9 +1099,23 @@
     renderChannels(mk);
     renderAnalysis(mk);
     renderChannelFilter(mk);
+    renderMyChannels();
     renderEntries(mk);
     var editAmount = document.querySelector('.edit-form input[name="amount"]');
     if (editAmount) attachMoneyFormat(editAmount);
+    var editPaid = document.querySelector('.edit-form input[name="paidAmount"]');
+    if (editPaid) attachMoneyFormat(editPaid);
+    var editForm = document.querySelector('.edit-form');
+    if (editForm) {
+      if (!editForm._carryBound) {
+        editForm._carryBound = true;
+        editForm.addEventListener('input', function () { syncEditCarry(editForm); });
+        editForm.addEventListener('change', function () { syncEditCarry(editForm); });
+        /* 세율·수익형태 칩은 문서 위임 핸들러가 처리하므로 한 박자 뒤에 계산합니다. */
+        editForm.addEventListener('click', function () { setTimeout(function () { syncEditCarry(editForm); }, 0); });
+      }
+      syncEditCarry(editForm);
+    }
     renderRefundAnalysis();
     renderAnnual();
     renderTax(mk);
@@ -1036,9 +1124,66 @@
 
   /* ── 폼 ───────────────────────────────────────────── */
   function fillChannelSelect() {
-    $('inChannel').innerHTML = CHANNELS.map(function (c) {
+    var html = CHANNELS.map(function (c) {
       return '<option value="' + c.id + '">' + escapeHtml(c.label) + '</option>';
     }).join('');
+    var mine = customChannels();
+    if (mine.length) {
+      html += '<optgroup label="내 부업">' + mine.map(function (c) {
+        return '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(c.label) + '</option>';
+      }).join('') + '</optgroup>';
+    }
+    $('inChannel').innerHTML = html;
+  }
+
+  function renderMyChannels() {
+    var host = $('myChannelList');
+    if (!host) return;
+    var mine = customChannels();
+    host.innerHTML = mine.length ? mine.map(function (c) {
+      return '<span class="my-ch-chip"><b>' + escapeHtml(c.label) + '</b><small>' + (c.rate ? String(c.rate) + '%' : '0%') + '</small>'
+        + '<button type="button" class="my-ch-del" data-del-ch="' + escapeHtml(c.id) + '" aria-label="' + escapeHtml(c.label) + ' 삭제">×</button></span>';
+    }).join('') : '<span class="my-ch-empty">아직 추가한 부업이 없습니다. ‘+ 부업 추가’로 파이업·애드센스·티스토리 등을 등록해 두세요.</span>';
+  }
+
+  function addCustomChannel(label, rate) {
+    var name = String(label || '').trim().slice(0, 16);
+    if (!name) { toast('부업 이름을 입력해 주세요.'); return null; }
+    if (allChannels().some(function (c) { return c.label === name; })) {
+      toast('이미 같은 이름의 수입원이 있습니다.');
+      return null;
+    }
+    var ch = {
+      id: 'c_' + Date.now().toString(36).slice(-6) + Math.random().toString(36).slice(2, 5),
+      label: name,
+      rate: normRate(rate),
+      color: colorForName(name),
+      custom: true
+    };
+    state.customChannels.push(ch);
+    rebuildChannelMap();
+    /* 예전에 ‘기타(직접 입력)’으로 적어 둔 같은 이름의 내역은 새 부업으로 옮겨 줍니다. */
+    var moved = 0;
+    state.entries.forEach(function (e) {
+      if (e.ch === 'etc' && String(e.chName || '').trim() === name) {
+        e.ch = ch.id;
+        e.chName = '';
+        moved++;
+      }
+    });
+    return { ch: ch, moved: moved };
+  }
+
+  /* 기타(직접 입력)에 새 이름을 적어 저장한 순간에도 그 부업을 영구 목록에 등록합니다. */
+  function ensureChannelForName(name, rate) {
+    var label = String(name || '').trim().slice(0, 16);
+    if (!label || label === '기타') return { ch: null, created: false, moved: 0 };
+    var exist = allChannels().filter(function (c) { return c.label === label; })[0];
+    if (exist) return { ch: exist, created: false, moved: 0 };
+    var res = addCustomChannel(label, rate);
+    if (!res) return { ch: null, created: false, moved: 0 };
+    fillChannelSelect();
+    return { ch: res.ch, created: true, moved: res.moved };
   }
 
   function syncInputDate() {
@@ -1130,6 +1275,81 @@
     });
   }
 
+  /* ── 남은 차액 다음 달 이월 ─────────────────────────
+   * 예: 확정 40,000원인데 실제 35,000원만 입금 → 이번 달은 실입금 35,000원만,
+   * 남은 5,000원은 다음 달 1일 '[이월]' 확정 항목으로 자동 생성합니다. */
+  function carryDateFor(dateStr, paidDate) {
+    return nextMonthFirst(validDate(paidDate) ? paidDate : dateStr);
+  }
+
+  function carryLineText(diff, dateStr) {
+    return '남은 차액 ' + won(diff) + '을 다음 달(' + dateStr + ')로 이월 · 확정 항목으로 자동 기록';
+  }
+
+  function syncAddCarry() {
+    var wrap = $('inCarryWrap');
+    if (!wrap) return;
+    var amount = parseAmount($('inAmount').value);
+    var paid = parseAmount($('inPaidAmount') ? $('inPaidAmount').value : '');
+    var diff = netExpected(amount, inputTax, inputRate, inputKind) - paid;
+    var on = inputStatus === 'paid' && paid > 0 && diff > 0;
+    if (!on) {
+      if (!wrap.hidden) { wrap.hidden = true; $('inCarry').checked = false; }
+      return;
+    }
+    var dateStr = carryDateFor($('inDate').value, $('inPaidDate') ? $('inPaidDate').value : '');
+    $('inCarryText').textContent = carryLineText(diff, dateStr);
+    if (wrap.hidden) { wrap.hidden = false; $('inCarry').checked = true; }
+  }
+
+  function syncEditCarry(form) {
+    if (!form) return;
+    var wrap = form.querySelector('[data-carry-wrap]');
+    if (!wrap) return;
+    var box = wrap.querySelector('[name="carry"]');
+    var label = wrap.querySelector('[data-carry-text]');
+    var amount = parseAmount(form.elements.amount.value);
+    var paid = parseAmount(form.elements.paidAmount ? form.elements.paidAmount.value : '');
+    var kind = form.elements.kind && form.elements.kind.value === 'gift' ? 'gift' : 'cash';
+    var rate = normRate(form.elements.rate ? form.elements.rate.value : 0);
+    var tax = form.elements.tax.value === 'net' ? 'net' : 'gross';
+    var diff = netExpected(amount, tax, rate, kind) - paid;
+    var st = form.elements.status ? form.elements.status.value : 'confirmed';
+    var on = st === 'paid' && paid > 0 && diff > 0;
+    if (!on) {
+      if (!wrap.hidden) { wrap.hidden = true; box.checked = false; }
+      return;
+    }
+    label.textContent = carryLineText(diff, carryDateFor(form.elements.date.value, form.elements.paidDate ? form.elements.paidDate.value : ''));
+    if (wrap.hidden) { wrap.hidden = false; box.checked = true; }
+  }
+
+  function pushCarryEntry(src, diff) {
+    var date = carryDateFor(src.date, src.paidDate);
+    var memo = '[이월]' + (src.memo ? ' ' + src.memo : '');
+    var carry = {
+      id: 'e_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      date: date,
+      ch: src.ch,
+      chName: src.chName || '',
+      amount: Math.round(diff),
+      tax: 'net',
+      taxRate: isGift(src) ? 0 : rateOf(src),
+      kind: kindOf(src),
+      status: 'confirmed',
+      paidDate: '',
+      paidAmount: 0,
+      carryDone: false,
+      carryFrom: src.id,
+      memo: memo.slice(0, 80),
+      created: Date.now(),
+      ex: false,
+      refunded: false
+    };
+    state.entries.push(carry);
+    return carry;
+  }
+
   /* ── 다운로드·불러오기 ────────────────────────────── */
   function download(filename, text, type) {
     var blob = new Blob([text], { type: type || 'text/plain;charset=utf-8' });
@@ -1149,9 +1369,9 @@
 
   function exportCsv() {
     var mk = state.ui.month;
-    var rows = [['날짜', '수입원', '금액', '금액기준', '세율', '수익형태', '정산상태', '메모', '환불']];
+    var rows = [['날짜', '실제입금일', '실입금액', '수입원', '금액', '금액기준', '세율', '수익형태', '정산상태', '메모', '환불']];
     monthEntries(mk).slice().sort(function (a, b) { return a.date.localeCompare(b.date); }).forEach(function (e) {
-      rows.push([e.date, chLabelOf(e), e.amount, e.tax === 'net' ? '세후' : '세전', rateOf(e) + '%', isGift(e) ? '제품협찬' : '현금', STATUS[e.status].label, e.memo || '', e.refunded ? '환불' : '']);
+      rows.push([e.date, e.paidDate || '', Number(e.paidAmount) > 0 ? e.paidAmount : '', chLabelOf(e), e.amount, e.tax === 'net' ? '세후' : '세전', rateOf(e) + '%', isGift(e) ? '제품협찬' : '현금', STATUS[e.status].label, e.memo || '', e.refunded ? '환불' : '']);
     });
     if (rows.length === 1) { toast('내보낼 내역이 없습니다.'); return; }
     var csv = '\uFEFF' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
@@ -1165,8 +1385,9 @@
       version: 1,
       exportedAt: new Date().toISOString(),
       goals: state.goals,
+      customChannels: customChannels().map(function (c) { return { id: c.id, label: c.label, rate: c.rate, color: c.color }; }),
       entries: state.entries.map(function (e) {
-        return { id: e.id, date: e.date, ch: e.ch, chName: e.chName || '', amount: e.amount, tax: e.tax, taxRate: rateOf(e), kind: kindOf(e), status: e.status, memo: e.memo, created: e.created, ex: e.ex, refunded: !!e.refunded };
+        return { id: e.id, date: e.date, paidDate: e.paidDate || '', paidAmount: Number(e.paidAmount) || 0, carryDone: !!e.carryDone, ch: e.ch, chName: e.chName || '', amount: e.amount, tax: e.tax, taxRate: rateOf(e), kind: kindOf(e), status: e.status, memo: e.memo, created: e.created, ex: e.ex, refunded: !!e.refunded };
       })
     };
     if (!payload.entries.length) { toast('백업할 기록이 없습니다.'); return; }
@@ -1207,8 +1428,9 @@
   function channelFromLabel(s) {
     s = String(s || '').trim();
     if (CH_BY_ID[s]) return { ch: s, chName: '' };
-    for (var i = 0; i < CHANNELS.length; i++) {
-      if (CHANNELS[i].label === s) return { ch: CHANNELS[i].id, chName: '' };
+    var list = allChannels();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].label === s) return { ch: list[i].id, chName: '' };
     }
     return { ch: 'etc', chName: s.slice(0, 20) };
   }
@@ -1219,6 +1441,8 @@
     var head = rows[0].map(function (h) { return String(h).trim(); });
     var idx = {
       date: head.indexOf('날짜'),
+      paidDate: head.indexOf('실제입금일'),
+      paidAmount: head.indexOf('실입금액'),
       ch: head.indexOf('수입원'),
       amount: head.indexOf('금액'),
       tax: head.indexOf('금액기준'),
@@ -1230,7 +1454,7 @@
     };
     if (idx.date < 0 || idx.amount < 0) {
       // 헤더가 없는 파일도 받아 준다: 날짜, 수입원, 금액, 메모 순
-      idx = { date: 0, ch: 1, amount: 2, tax: -1, rate: -1, kind: -1, status: -1, memo: 3 };
+      idx = { date: 0, paidDate: -1, paidAmount: -1, ch: 1, amount: 2, tax: -1, rate: -1, kind: -1, status: -1, memo: 3 };
       rows = [null].concat(rows);
     }
     var have = {};
@@ -1262,6 +1486,8 @@
         taxRate: rate,
         kind: kind,
         status: idx.status >= 0 ? statusFromLabel(r[idx.status]) : 'confirmed',
+        paidDate: idx.paidDate >= 0 && validDate(String(r[idx.paidDate] || '').trim()) ? String(r[idx.paidDate]).trim() : '',
+        paidAmount: idx.paidAmount >= 0 ? Math.max(0, Math.round(Number(String(r[idx.paidAmount] || '').replace(/[^0-9]/g, '')) || 0)) : 0,
         memo: idx.memo >= 0 ? String(r[idx.memo] || '').slice(0, 80) : '',
         created: Date.now(),
         ex: false,
@@ -1273,13 +1499,33 @@
   }
 
   function importJson(text) {
-    var data = JSON.parse(text);
+    var data = JSON.parse(String(text || '').replace(/^\uFEFF+/, ''));
     var added = 0, goalsAdded = 0;
     if (data && data.goals && typeof data.goals === 'object') {
       Object.keys(data.goals).forEach(function (k) {
         var v = Number(data.goals[k]);
         if (validMonth(k) && v > 0) { state.goals[k] = Math.round(v); goalsAdded++; }
       });
+    }
+    var customAdded = 0;
+    if (data && Array.isArray(data.customChannels)) {
+      data.customChannels.forEach(function (c) {
+        if (!c) return;
+        var label = String(c.label || '').trim().slice(0, 16);
+        if (!label) return;
+        var dup = allChannels().some(function (x) { return x.label === label; });
+        if (dup) return;
+        state.customChannels.push({
+          id: String(c.id || ('c_' + Math.random().toString(36).slice(2, 8))),
+          label: label,
+          rate: normRate(c.rate),
+          color: String(c.color || colorForName(label)),
+          custom: true
+        });
+        customAdded++;
+      });
+      rebuildChannelMap();
+      fillChannelSelect();
     }
     var list = Array.isArray(data) ? data : (data && Array.isArray(data.entries) ? data.entries : []);
     var have = {};
@@ -1302,6 +1548,9 @@
         taxRate: normRate(e.taxRate),
         kind: e.kind === 'gift' ? 'gift' : 'cash',
         status: STATUS[e.status] ? e.status : 'confirmed',
+        paidDate: validDate(e.paidDate) ? e.paidDate : '',
+        paidAmount: Math.max(0, Math.round(Number(e.paidAmount) || 0)),
+        carryDone: !!e.carryDone,
         memo: String(e.memo || '').slice(0, 80),
         created: Number(e.created) || Date.now(),
         ex: !!e.ex,
@@ -1319,7 +1568,7 @@
       var text = String(reader.result || '');
       try {
         var result;
-        if (/\.json$/i.test(file.name) || /^\s*[{[]/.test(text)) {
+        if (/\.json$/i.test(file.name || '') || /^\s*[{[]/.test(text.replace(/^\uFEFF+/, ''))) {
           result = importJson(text);
           save();
           render();
@@ -1429,14 +1678,80 @@
       previewAmount();
       $('inAmount').focus();
     });
+    var newChannelRate = 0;
+    var delChArm = null;
+    if ($('addChannelBtn')) {
+      $('addChannelBtn').addEventListener('click', function () {
+        $('myChannelForm').hidden = false;
+        $('newChannelName').value = '';
+        $('newChannelName').focus();
+      });
+      $('newChannelCancel').addEventListener('click', function () {
+        $('myChannelForm').hidden = true;
+        $('newChannelName').value = '';
+      });
+      $('myChannelForm').addEventListener('click', function (ev) {
+        var b = ev.target.closest('[data-chrate]');
+        if (!b) return;
+        newChannelRate = normRate(b.getAttribute('data-chrate'));
+        $('myChannelForm').querySelectorAll('[data-chrate]').forEach(function (x) {
+          var on = normRate(x.getAttribute('data-chrate')) === newChannelRate;
+          x.classList.toggle('is-active', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      });
+      $('newChannelSave').addEventListener('click', function () {
+        var res = addCustomChannel($('newChannelName').value, newChannelRate);
+        if (!res) return;
+        fillChannelSelect();
+        $('inChannel').value = res.ch.id;
+        setInputKind('cash');
+        setInputRate(res.ch.rate);
+        $('myChannelForm').hidden = true;
+        $('newChannelName').value = '';
+        render();
+        toast('‘' + res.ch.label + '’ 부업을 내 목록에 추가했습니다.' + (res.moved ? ' 기타로 적어 둔 ' + res.moved + '건도 옮겼습니다.' : ''));
+      });
+      $('myChannelList').addEventListener('click', function (ev) {
+        var b = ev.target.closest('[data-del-ch]');
+        if (!b) return;
+        var id = b.getAttribute('data-del-ch');
+        var ch = CH_BY_ID[id];
+        if (!ch) return;
+        if (delChArm !== id) {
+          delChArm = id;
+          b.textContent = '삭제?';
+          b.classList.add('is-arm');
+          return;
+        }
+        delChArm = null;
+        state.customChannels = customChannels().filter(function (c) { return c.id !== id; });
+        var movedCount = 0;
+        state.entries.forEach(function (e) {
+          if (e.ch === id) { e.ch = 'etc'; e.chName = ch.label; movedCount++; }
+        });
+        if (state.ui.channel === id) state.ui.channel = 'all';
+        rebuildChannelMap();
+        fillChannelSelect();
+        render();
+        toast('‘' + ch.label + '’ 부업을 목록에서 지웠습니다.' + (movedCount ? ' 그 부업으로 적은 ' + movedCount + '건은 기타(직접 입력)로 남겨 두었습니다.' : ''));
+      });
+    }
+
     $('inChannel').addEventListener('change', function () {
       var ch = $('inChannel').value;
       var isEtc = ch === 'etc';
       $('inChannelCustomWrap').hidden = !isEtc;
       if (isEtc) $('inChannelCustom').focus();
       setInputKind(channelKind(ch));
+      var meta = CH_BY_ID[ch];
+      if (meta && meta.custom && typeof meta.rate === 'number') setInputRate(meta.rate);
     });
     $('inAmount').addEventListener('input', previewAmount);
+    ['input', 'change'].forEach(function (t) {
+      $('addForm').addEventListener(t, function () { syncAddCarry(); });
+    });
+    $('addForm').addEventListener('click', function () { setTimeout(syncAddCarry, 0); });
 
     $('addForm').addEventListener('submit', function (ev) {
       ev.preventDefault();
@@ -1448,7 +1763,12 @@
       var memo = $('inMemo').value.trim().slice(0, 80);
       var ch = $('inChannel').value;
       var chName = ch === 'etc' ? ($('inChannelCustom').value.trim().slice(0, 20) || '기타') : '';
-      state.entries.push({
+      var autoChannel = null;
+      if (ch === 'etc' && chName && chName !== '기타') {
+        autoChannel = ensureChannelForName(chName, inputRate);
+        if (autoChannel.ch) { ch = autoChannel.ch.id; chName = ''; }
+      }
+      var entry = {
         id: 'e_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
         date: date,
         ch: ch,
@@ -1458,11 +1778,24 @@
         taxRate: inputKind === 'gift' ? 0 : inputRate,
         kind: inputKind,
         status: inputStatus,
+        paidDate: ($('inPaidDate') && validDate($('inPaidDate').value)) ? $('inPaidDate').value : '',
+        paidAmount: Math.max(0, Math.round(parseAmount($('inPaidAmount') ? $('inPaidAmount').value : ''))),
+        carryDone: false,
         memo: memo,
         created: Date.now(),
         ex: false,
         refunded: false
-      });
+      };
+      state.entries.push(entry);
+      var carried = null;
+      var carryBox = $('inCarryWrap');
+      if (carryBox && !carryBox.hidden && $('inCarry').checked) {
+        var carryDiff = netExpected(amount, inputTax, inputRate, inputKind) - entry.paidAmount;
+        if (carryDiff > 0) {
+          carried = pushCarryEntry(entry, carryDiff);
+          entry.carryDone = true;
+        }
+      }
       state.ui.month = date.slice(0, 7);
       state.ui.year = Number(date.slice(0, 4));
       state.ui.status = 'all';
@@ -1470,6 +1803,9 @@
       state.ui.q = '';
       $('inAmount').value = '';
       $('inMemo').value = '';
+      if ($('inPaidDate')) $('inPaidDate').value = '';
+      if ($('inPaidAmount')) $('inPaidAmount').value = '';
+      if ($('inCarryWrap')) { $('inCarryWrap').hidden = true; $('inCarry').checked = false; }
       $('inChannelCustom').value = '';
       $('inChannelCustomWrap').hidden = true;
       $('inChannel').value = 'adpost';
@@ -1478,7 +1814,12 @@
       editingId = null; deleteArmId = null;
       syncInputDate();
       render();
-      toast('기록했습니다. ' + date.slice(0, 7) + ' 장부에 반영했습니다.');
+      var autoNote = autoChannel && autoChannel.ch
+        ? ' ‘' + autoChannel.ch.label + '’ 부업을 내 목록에 추가해 두었습니다.'
+        : '';
+      toast(carried
+        ? '입금완료 ' + won(entry.paidAmount) + '으로 기록하고, 남은 ' + won(carried.amount) + '은 ' + carried.date + ' [이월] 항목으로 만들었습니다.' + autoNote
+        : '기록했습니다. ' + date.slice(0, 7) + ' 장부에 반영했습니다.' + autoNote);
     });
 
     $('searchInput').addEventListener('input', function () {
@@ -1625,18 +1966,34 @@
       e.date = date;
       e.ch = form.elements.ch.value;
       e.chName = e.ch === 'etc' ? String((form.elements.chName && form.elements.chName.value) || '').trim().slice(0, 20) || '기타' : '';
+      if (e.ch === 'etc' && e.chName && e.chName !== '기타') {
+        var autoCh = ensureChannelForName(e.chName, form.elements.rate ? form.elements.rate.value : e.taxRate);
+        if (autoCh.ch) { e.ch = autoCh.ch.id; e.chName = ''; }
+      }
       e.amount = Math.round(amount);
       e.tax = form.elements.tax.value === 'net' ? 'net' : 'gross';
       e.kind = form.elements.kind && form.elements.kind.value === 'gift' ? 'gift' : 'cash';
       e.taxRate = e.kind === 'gift' ? 0 : normRate(form.elements.rate ? form.elements.rate.value : rateOf(e));
       e.status = STATUS[form.elements.status.value] ? form.elements.status.value : 'confirmed';
+      e.paidDate = validDate(form.elements.paidDate && form.elements.paidDate.value) ? form.elements.paidDate.value : '';
+      e.paidAmount = Math.max(0, Math.round(parseAmount(form.elements.paidAmount ? form.elements.paidAmount.value : '')));
       e.memo = String(form.elements.memo.value || '').trim().slice(0, 80);
+      var carryWrap = form.querySelector('[data-carry-wrap]');
+      var carryOn = carryWrap && !carryWrap.hidden && carryWrap.querySelector('[name="carry"]').checked;
+      var carryDiff = netExpected(e.amount, e.tax, e.taxRate, e.kind) - (Number(e.paidAmount) || 0);
+      var carried = null;
+      if (carryOn && carryDiff > 0 && !e.carryDone) {
+        carried = pushCarryEntry(e, carryDiff);
+        e.carryDone = true;
+      }
       if (date.slice(0, 7) !== state.ui.month) state.ui.month = date.slice(0, 7);
       state.ui.year = Number(date.slice(0, 4));
       editingId = null;
       syncInputDate();
       render();
-      toast('수정했습니다.');
+      toast(carried
+        ? '수정했습니다. 남은 ' + won(carried.amount) + '은 ' + carried.date + ' [이월] 항목으로 만들었습니다.'
+        : '수정했습니다.');
     });
 
     $('dupRecent').addEventListener('click', function () {
@@ -1659,6 +2016,8 @@
         taxRate: isGift(src) ? 0 : rateOf(src),
         kind: kindOf(src),
         status: 'planned',
+        paidDate: '',
+        paidAmount: 0,
         memo: src.memo,
         created: Date.now(),
         ex: false,
@@ -1688,6 +2047,7 @@
 
     $('csvExport').addEventListener('click', exportCsv);
     $('jsonExport').addEventListener('click', exportJson);
+    $('importBtn').addEventListener('click', function () { try { $('importFile').click(); } catch (e) { toast('파일 선택기를 열 수 없습니다.'); } });
     $('importFile').addEventListener('change', function (ev) {
       handleImport(ev.target.files && ev.target.files[0]);
       ev.target.value = '';
@@ -1907,6 +2267,7 @@
     setInputTax(inputTax);
     setInputKind(channelKind($('inChannel').value));
     attachMoneyFormat($('inAmount'), previewAmount);
+    attachMoneyFormat($('inPaidAmount'));
     attachMoneyFormat($('goalInput'));
     syncInputDate();
     paintThemeIcon();

@@ -1153,6 +1153,27 @@ input::placeholder { color: var(--muted-2); }
 .list-actions .ghost-btn { font-size: 11.5px; padding: 7px 10px; }
 .file-btn { position: relative; }
 
+/* 불러오기 2단계 확인 — 인앱 웹뷰에서 window.confirm 이 막혀도 화면 안에서 확인 */
+.import-confirm {
+  display: grid;
+  gap: 9px;
+  margin: 0 0 12px;
+  padding: 12px 13px;
+  border: 1px solid var(--accent, #c5a46d);
+  border-radius: 12px;
+  background: var(--surface-2, #1c1a17);
+}
+.import-confirm[hidden] { display: none; }
+.import-confirm p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--text, #f2ede4);
+}
+.import-confirm__actions { display: flex; gap: 7px; justify-content: flex-end; }
+.import-confirm__actions .ghost-btn { font-size: 11.5px; padding: 7px 12px; }
+.import-confirm__actions .btn-primary { font-size: 11.5px; padding: 7px 14px; }
+
 .entry-list {
   list-style: none;
   margin: 0;
@@ -2076,15 +2097,19 @@ input::placeholder { color: var(--muted-2); }
   line-height: 1.1;
 }
 .cal-cell .cal-amt {
-  font-size: 9px;
+  font-size: 8.8px;
   font-weight: 700;
   color: var(--coral);
   font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
   line-height: 1.2;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* 1원 단위 전체 금액(266,510)이 7열 달력 칸 안에 한 줄로 들어가도록 길이별로 조금씩 줄입니다. */
+.cal-cell .cal-amt.is-long { font-size: 8.0px; letter-spacing: -.03em; }
+.cal-cell .cal-amt.is-xlong { font-size: 7.2px; letter-spacing: -.05em; }
 .cal-cell .cal-mark {
   margin-top: auto;
   font-size: 8.5px;
@@ -2309,7 +2334,7 @@ input::placeholder { color: var(--muted-2); }
 }
 .net-summary div { min-width: 0; }
 .net-summary span { display: block; font-size: 10px; font-weight: 700; color: var(--muted); }
-.net-summary strong { display: block; margin-top: 2px; font-size: 13px; font-weight: 800; color: var(--ink); word-break: break-all; }
+.net-summary strong { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.02em; word-break: normal; overflow-wrap: anywhere; }
 .net-summary .net-total strong { color: var(--brand-hi); }
 .asset-item .rec-amt { font-size: 12.5px; }
 .asset-item.is-debt .rec-amt { color: var(--coral); }
@@ -2620,8 +2645,10 @@ input::placeholder { color: var(--muted-2); }
 .card-bill .paid-line input { width: 15px; height: 15px; accent-color: var(--brand); }
 .card-bill .paid-line.is-paid { color: var(--mint); font-weight: 800; }
 
-.annual-table { min-width: 460px; }
-.annual-table th:first-child, .annual-table td:first-child { width: 48px; }
+.annual-table { min-width: 320px; table-layout: auto; font-size: 10.5px; letter-spacing: -.01em; }
+.annual-table th, .annual-table td { padding-left: 4px; padding-right: 4px; }
+.annual-table td.num, .annual-table th.num { padding-left: 3px; padding-right: 3px; }
+.annual-table th:first-child, .annual-table td:first-child { width: 34px; padding-left: 0; }
 .annual-table td.cf-cell { color: var(--brand-hi); }
 .annual-table td.cf-cell.is-zero { color: var(--muted-2); }
 

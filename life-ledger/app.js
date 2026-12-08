@@ -60,7 +60,7 @@
     var t = todayDate();
     return {
       v: 1,
-      settings: { startDay: 1, salary: 0, sideAuto: true, sideStatus: 'confirmed_paid', lastType: 'expense', lastMethod: 'cash' },
+      settings: { startDay: 1, salary: 0, sideAuto: true, sideStatus: 'paid', lastType: 'expense', lastMethod: 'cash' },
       methods: clone(DEFAULT_METHODS),
       cards: clone(DEFAULT_CARDS),
       tags: clone(DEFAULT_TAGS),
@@ -101,7 +101,7 @@
     s.sideAuto = s.sideAuto !== false;
     if (!TYPES[s.lastType]) s.lastType = 'expense';
     s.lastMethod = String(s.lastMethod || 'cash');
-    if (['paid', 'confirmed_paid', 'all'].indexOf(s.sideStatus) < 0) s.sideStatus = 'confirmed_paid';
+    if (['paid', 'confirmed_paid', 'all'].indexOf(s.sideStatus) < 0) s.sideStatus = 'paid';
 
     var methods = [];
     if (Array.isArray(data.methods)) {
@@ -388,6 +388,12 @@
     if (n >= 10000) return (n / 10000).toFixed(n % 10000 ? 1 : 0) + '만';
     return n.toLocaleString('ko-KR');
   }
+  /* 1원 단위까지 그대로 쓰는 표기 — 달력 칸·표에서 축약(26.7만) 대신 266,510 처럼 표시합니다. */
+  function numText(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR'); }
+  function amtSizeClass(n) {
+    var len = numText(n).length;
+    return len >= 9 ? ' is-xlong' : len >= 7 ? ' is-long' : '';
+  }
   function digitsOf(v) { return String(v == null ? '' : v).replace(/[^0-9]/g, ''); }
   function parseAmount(v) { var d = digitsOf(v).slice(0, 12); return d ? Number(d) : 0; }
   function formatAmount(v) { var d = digitsOf(v).slice(0, 12); return d ? Number(d).toLocaleString('ko-KR') : ''; }
@@ -658,7 +664,11 @@
     if (!data) return { amount: 0, count: 0, state: 'empty' };
     var mode = state.settings.sideStatus;
     var list = data.entries.filter(function (e) {
-      if (!e || !validDate(e.date) || !dateInPeriod(e.date, mk)) return false;
+      if (!e || !validDate(e.date)) return false;
+      /* 실제 통장 입금일(paidDate)이 있으면 그 날짜로 그달에 잡습니다.
+         출금 신청·익월 15일 입금처럼 발생일과 입금일이 다를 때 통장 잔고와 맞추기 위함입니다. */
+      var effDate = (e.paidDate && validDate(e.paidDate)) ? e.paidDate : e.date;
+      if (!dateInPeriod(effDate, mk)) return false;
       if (e.kind === 'gift' || e.refunded) return false;
       if (mode === 'paid' && e.status !== 'paid') return false;
       if (mode === 'confirmed_paid' && e.status === 'planned') return false;
@@ -667,6 +677,9 @@
     var sum = list.reduce(function (a, e) {
       var amt = Number(e.amount) || 0;
       var r = normRate(e.taxRate) / 100;
+      /* 실제 입금액(paidAmount)을 적었으면 통장에 들어온 그 금액을 그대로 더합니다. */
+      var paidAmt = Number(e.paidAmount) || 0;
+      if (paidAmt > 0) return a + Math.round(paidAmt);
       return a + (e.tax === 'net' ? amt : Math.round(amt * (1 - r)));
     }, 0);
     return { amount: sum, count: list.length, state: list.length ? 'ok' : 'none' };
@@ -943,7 +956,8 @@
   }
 
   function sideStatusLabel() {
-    return state.settings.sideStatus === 'paid' ? '입금완료만' : state.settings.sideStatus === 'all' ? '예정 포함' : '확정+입금완료';
+    return state.settings.sideStatus === 'paid' ? '입금완료만 · 실제 입금일 기준'
+      : state.settings.sideStatus === 'all' ? '예정 포함' : '확정+입금완료';
   }
 
   /* ── 달력 ─────────────────────────────────────────── */
@@ -1017,7 +1031,7 @@
       var label = (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
       html += '<button type="button" class="' + cls + '" data-day="' + iso + '" aria-label="' + label + (v ? ' · 지출 ' + won(v) : ' · 무지출') + '">'
         + '<span class="cal-d">' + d.getDate() + '</span>'
-        + (v > 0 ? '<span class="cal-amt">' + compact(v) + '</span>' : '')
+        + (v > 0 ? '<span class="cal-amt' + amtSizeClass(v) + '">' + numText(v) + '</span>' : '')
         + (f > 0 ? '<span class="cal-fixed" aria-hidden="true"></span>' : '')
         + (none ? '<span class="cal-mark">무지출</span>' : '')
         + '</button>';
@@ -1154,7 +1168,7 @@
     var buckets = [['all', '전체 수단', bsum.cash + bsum.check + bsum.credit], ['cash', '현금·이체', bsum.cash], ['check', '체크카드', bsum.check], ['credit', '신용카드', bsum.credit]];
     $('methodFilter').innerHTML = buckets.map(function (b) {
       return '<button type="button" data-fbucket="' + b[0] + '" class="' + (ui.fbucket === b[0] ? 'is-active' : '') + '">'
-        + escapeHtml(b[1]) + ' <b>' + compact(b[2]) + '</b></button>';
+        + escapeHtml(b[1]) + ' <b>' + numText(b[2]) + '</b></button>';
     }).join('');
 
     var q = ui.q.trim().toLowerCase();
@@ -1456,10 +1470,10 @@
       var rate = T.income > 0 ? (T.saving / T.income) * 100 : 0;
       rowsHtml += '<tr class="is-goto' + (mk === ui.month ? ' is-current' : '') + '" data-goto-mk="' + mk + '">'
         + '<td>' + m + '월</td>'
-        + '<td class="num">' + compact(T.income) + '</td>'
-        + '<td class="num">' + compact(T.expense) + '</td>'
-        + '<td class="num cf-cell' + (T.cashOut ? '' : ' is-zero') + '">' + compact(T.cashOut) + '</td>'
-        + '<td class="num">' + compact(T.saving) + '</td>'
+        + '<td class="num">' + numText(T.income) + '</td>'
+        + '<td class="num">' + numText(T.expense) + '</td>'
+        + '<td class="num cf-cell' + (T.cashOut ? '' : ' is-zero') + '">' + numText(T.cashOut) + '</td>'
+        + '<td class="num">' + numText(T.saving) + '</td>'
         + '<td class="num rate-cell' + (rate > 0 ? '' : ' is-zero') + '">' + Math.round(rate) + '%</td>'
         + '</tr>';
     }
@@ -1498,13 +1512,13 @@
       var prev = months.length > 1 ? months[months.length - 2] : null;
       var net = last.asset - last.debt;
       var delta = prev ? net - (prev.asset - prev.debt) : 0;
-      $('netBadge').textContent = last.month + (prev ? (delta >= 0 ? ' · +' + compact(delta) : ' · -' + compact(-delta)) : '');
-      $('netSummary').innerHTML = '<div><span>자산</span><strong>' + compact(last.asset) + '</strong></div>'
-        + '<div><span>부채</span><strong>' + compact(last.debt) + '</strong></div>'
-        + '<div class="net-total"><span>순자산</span><strong>' + compact(net) + '</strong></div>';
+      $('netBadge').textContent = last.month + (prev ? (delta >= 0 ? ' · +' + numText(delta) + '원' : ' · -' + numText(-delta) + '원') : '');
+      $('netSummary').innerHTML = '<div><span>자산</span><strong>' + numText(last.asset) + '</strong></div>'
+        + '<div><span>부채</span><strong>' + numText(last.debt) + '</strong></div>'
+        + '<div class="net-total"><span>순자산</span><strong>' + numText(net) + '</strong></div>';
       $('netRows').innerHTML = months.map(function (m) {
         var n = m.asset - m.debt;
-        return '<tr><td>' + m.month.slice(2) + '</td><td class="num">' + compact(m.asset) + '</td><td class="num">' + compact(m.debt) + '</td><td class="num">' + compact(n) + '</td></tr>';
+        return '<tr><td>' + m.month.slice(2) + '</td><td class="num">' + numText(m.asset) + '</td><td class="num">' + numText(m.debt) + '</td><td class="num">' + numText(n) + '</td></tr>';
       }).join('');
     }
 
@@ -2184,39 +2198,107 @@
     return added;
   }
 
-  function importJson(text) {
-    var data = JSON.parse(text);
-    if (!data || data.app !== 'life-ledger') {
-      if (Array.isArray(data)) data = { app: 'life-ledger', tx: data };
+  /* ── 불러오기(백업 복원) ─────────────────────────────
+   * 안드로이드·인앱 웹뷰에서는 window.confirm 이 막히거나, 파일 선택기의 accept 필터가
+   * .json 을 비활성화하는 경우가 있습니다. 그래서 accept 없이 모든 파일을 받고,
+   * 덮어쓰기 확인은 window.confirm 대신 화면 안 2단계 확인(#importConfirm)으로 처리합니다. */
+  var pendingImport = null;
+  var IMPORT_KEYS = ['settings', 'methods', 'cards', 'tags', 'categories', 'tx', 'fixedMaster',
+    'fixedOverrides', 'fixedPaid', 'budgets', 'reserve', 'assets', 'cardPaid'];
+
+  function importErrorText(code) {
+    if (code === 'json-broken') return 'JSON 형식이 깨져 있습니다. 백업 파일이 온전한지 다시 확인해 주세요.';
+    if (code === 'not-life-ledger') return '이 앱에서 내보낸 백업 파일이 아닙니다. 「JSON 백업」으로 저장한 파일인지 확인해 주세요.';
+    if (code === 'no-tx') return '백업 파일에 거래 내역(tx)이 없습니다.';
+    if (code === 'storage') return '브라우저 저장 공간이 부족하거나 저장이 막혔습니다. 시크릿 모드를 끄고 다시 시도해 주세요.';
+    return '파일을 읽지 못했습니다. 이 앱에서 내보낸 CSV·JSON인지 확인하세요.';
+  }
+
+  function parseImportJson(text) {
+    var data;
+    try { data = JSON.parse(String(text == null ? '' : text).replace(/^\uFEFF+/, '')); }
+    catch (e) { throw new Error('json-broken'); }
+    if (!data || typeof data !== 'object') throw new Error('json-broken');
+    if (data.app !== 'life-ledger') {
+      if (Array.isArray(data)) data = { app: 'life-ledger', version: 1, tx: data };
+      else if (Array.isArray(data.tx)) data = Object.assign({ app: 'life-ledger', version: 1 }, data);
       else throw new Error('not-life-ledger');
     }
-    if (!window.confirm('백업 파일로 지금 기록을 덮어쓸까요? 지금 기기의 기록은 사라집니다.')) return { canceled: true, added: 0 };
-    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* 무시 */ }
+    if (!Array.isArray(data.tx)) throw new Error('no-tx');
+    return data;
+  }
+
+  function realTxCount() {
+    return state.tx.filter(function (t) { return t && !t.ex; }).length;
+  }
+
+  function hideImportConfirm() {
+    pendingImport = null;
+    var box = $('importConfirm');
+    if (box) box.hidden = true;
+  }
+
+  function applyBackup(data) {
+    var payload = { v: 1 };
+    IMPORT_KEYS.forEach(function (k) { if (data[k] !== undefined) payload[k] = data[k]; });
+    try { localStorage.setItem(KEY, JSON.stringify(payload)); }
+    catch (e) { throw new Error('storage'); }
     load();
     ui = state.ui;
+    normalizeUi();
+    deleteArmId = null;
     refreshAll();
-    return { canceled: false, added: state.tx.length };
+    try { syncAddForm(); } catch (e) { /* 무시 */ }
+    return state.tx.length;
+  }
+
+  function finishImport(data) {
+    try {
+      var n = applyBackup(data);
+      hideImportConfirm();
+      toast('백업에서 기록 ' + n + '건을 불러왔습니다.');
+    } catch (e) {
+      toast(importErrorText(e && e.message));
+    }
+  }
+
+  function requestImport(data, fileName) {
+    var n = data.tx.length;
+    if (!n) { toast('백업 파일에 거래 내역이 없습니다.'); return; }
+    /* 예시 데이터만 있거나 기록이 없으면 확인 없이 바로 복원합니다(인앱 웹뷰 confirm 차단 회피). */
+    if (realTxCount() === 0) { finishImport(data); return; }
+    pendingImport = data;
+    var box = $('importConfirm');
+    var label = $('importConfirmText');
+    if (!box || !label) { finishImport(data); return; }
+    label.textContent = '이 기기에 이미 기록 ' + realTxCount() + '건이 있습니다. 「' + fileName + '」의 ' + n + '건으로 덮어쓸까요? 지금 기록은 사라집니다.';
+    box.hidden = false;
+    /* 토스트가 확인 칸을 가리지 않도록, 안내는 확인 칸 안 문구로만 합니다. */
+    try { box.scrollIntoView({ block: 'center' }); } catch (e) { /* 무시 */ }
   }
 
   function handleImport(file) {
     if (!file) return;
     var reader = new FileReader();
+    reader.onerror = function () {
+      toast('파일을 열 수 없습니다. 파일 관리자(내 파일)에서 다시 골라 주세요.');
+    };
     reader.onload = function () {
       var text = String(reader.result || '');
       try {
-        if (/\.json$/i.test(file.name) || /^\s*\{/.test(text)) {
-          var res = importJson(text);
-          if (!res.canceled) toast('백업에서 기록 ' + res.added + '건을 불러왔습니다.');
+        if (/\.json$/i.test(file.name || '') || /^\s*\{/.test(text.replace(/^\uFEFF+/, ''))) {
+          requestImport(parseImportJson(text), file.name || '백업 파일');
         } else {
           var n = importCsv(text);
           render();
           toast(n ? 'CSV에서 ' + n + '건을 불러왔습니다.' : '불러올 수 있는 행이 없습니다. 날짜·금액 열을 확인하세요.');
         }
       } catch (e) {
-        toast('파일을 읽지 못했습니다. 이 앱에서 내보낸 CSV·JSON인지 확인하세요.');
+        toast(importErrorText(e && e.message));
       }
     };
-    reader.readAsText(file, 'utf-8');
+    try { reader.readAsText(file, 'utf-8'); }
+    catch (e) { toast('이 파일은 읽을 수 없습니다. 다른 파일을 골라 주세요.'); }
   }
 
   /* ── 이벤트 ───────────────────────────────────────── */
@@ -2534,9 +2616,24 @@
     $('clearExamples2').addEventListener('click', clearExamples);
     $('csvExport').addEventListener('click', exportCsv);
     $('jsonExport').addEventListener('click', exportJson);
-    $('importFile').addEventListener('change', function (ev) {
+    var importFile = $('importFile');
+    var importBtn = $('importBtn');
+    // label 대신 버튼 + input.click() 으로 열어, 안드로이드·인앱 웹뷰에서도 파일 선택기가 뜨게 합니다.
+    if (importBtn) importBtn.addEventListener('click', function () {
+      if (!importFile) return;
+      try { importFile.click(); }
+      catch (e) { toast('파일 선택기를 열 수 없습니다. 브라우저에서 다시 열어 주세요.'); }
+    });
+    if (importFile) importFile.addEventListener('change', function (ev) {
       handleImport(ev.target.files && ev.target.files[0]);
       ev.target.value = '';
+    });
+    var importCancel = $('importCancel');
+    if (importCancel) importCancel.addEventListener('click', hideImportConfirm);
+    var importReplace = $('importReplace');
+    if (importReplace) importReplace.addEventListener('click', function () {
+      if (pendingImport) finishImport(pendingImport);
+      else hideImportConfirm();
     });
     $('resetAll').addEventListener('click', function () {
       if (!window.confirm('이 기기에 저장된 설정·기록·예시를 모두 지울까요? 되돌릴 수 없습니다.')) return;
