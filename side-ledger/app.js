@@ -587,7 +587,9 @@
       else if (e.status === 'planned') planned += a;
       else confirmed += a;
     });
-    $('statPaid').textContent = won(paid);
+    /* 채널별 '입금 처리'(payouts)도 이번 달 통장에 들어온 돈이라 입금완료에 함께 표시합니다. */
+    var paidOut = monthPayouts(mk).reduce(function (a, p2) { return a + (Number(p2.amount) || 0); }, 0);
+    $('statPaid').textContent = won(paid + paidOut);
     $('statPending').textContent = won(planned + confirmed);
     $('statPlanned').textContent = won(planned);
     $('statConfirmed').textContent = won(confirmed);
