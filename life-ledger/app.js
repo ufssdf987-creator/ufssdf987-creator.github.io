@@ -976,8 +976,11 @@
       d.setDate(d.getDate() + i);
       var iso = isoOf(d);
       var v = variableOn(iso);
-      varSum += v;
-      if (v > 0) spendDays++;
+      // 지난 날짜만 집계합니다. 앞으로의 날짜에 미리 적어 둔 기록은 ‘지출한 날’·합계·하루 평균에서 뺍니다.
+      if (!limit || iso <= limit) {
+        varSum += v;
+        if (v > 0) spendDays++;
+      }
       if (limit && iso <= limit) {
         elapsed++;
         if (v === 0) count++;
@@ -1924,6 +1927,7 @@
   /* ── 예시 데이터 ──────────────────────────────────── */
   function exampleData() {
     var now = ui.month;
+    var todayIso = isoOf(todayDate());
     var months = [addMonths(now, -2), addMonths(now, -1), now];
     var tx = [];
     var fixedMaster = [
@@ -1956,15 +1960,20 @@
       var scale = mi === 0 ? 1 : mi === 1 ? 0.94 : 1.06;
       varBase.forEach(function (t, i) {
         if (mi === 2 && i > 8) return;
+        var d = mk + '-' + pad2(Math.min(t.day, dimOf(parseMK(mk).y, parseMK(mk).m)));
+        if (mi === 2 && d > todayIso) return;   // 이번 달 예시는 오늘까지만
         tx.push({
           id: 'ex-t-' + mk + '-' + i,
-          date: mk + '-' + pad2(Math.min(t.day, dimOf(parseMK(mk).y, parseMK(mk).m))),
+          date: d,
           type: 'expense', catId: t.catId, sub: t.sub, methodId: t.methodId,
           amount: Math.round(t.amount * scale / 100) * 100,
           tag: t.tag, memo: t.memo, ex: true
         });
       });
-      tx.push({ id: 'ex-s-' + mk + '-2', date: mk + '-' + pad2(Math.min(26, dimOf(parseMK(mk).y, parseMK(mk).m))), type: 'saving', catId: 's_save', sub: '청약', methodId: 'bank', amount: 100000, tag: '', memo: '', ex: true });
+      var saveDate = mk + '-' + pad2(Math.min(26, dimOf(parseMK(mk).y, parseMK(mk).m)));
+      if (!(mi === 2 && saveDate > todayIso)) {
+        tx.push({ id: 'ex-s-' + mk + '-2', date: saveDate, type: 'saving', catId: 's_save', sub: '청약', methodId: 'bank', amount: 100000, tag: '', memo: '', ex: true });
+      }
       if (mi === 1) {
         tx.push({ id: 'ex-i-' + mk + '-1', date: mk + '-20', type: 'income', catId: 'i_etc', sub: '중고판매', methodId: 'cash', amount: 45000, tag: '', memo: '안 쓰는 유아용품', ex: true });
       }
