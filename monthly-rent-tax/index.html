@@ -12,8 +12,8 @@
 </script>
 <script>/*pk-theme-boot*/try{var t=localStorage.getItem("pickle-theme")||localStorage.getItem("hub-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>월세 세액공제 계산기 2026 | 17%·15% 연 1,000만원 · 전세대출 공제</title>
-<meta name="description" content="2026년 월세 세액공제를 계산합니다. 총급여 5,500만원 이하 17%·8,000만원 이하 15%, 연 1,000만원 한도, 주말부부 배우자 추가공제까지. 전세대출 원리금 40% 공제와 비교해 유리한 쪽을 알려드립니다.">
+<title>월세 세액공제 계산기 2026·2027 | 17%·15% · 2027년 1,400만원 · 전세대출 공제</title>
+<meta name="description" content="2026년과 2027년 월세 세액공제를 계산합니다. 2026년 한도 1,000만원, 2027년 1월분부터 1,400만원·청년 17%. 총급여 5,500만원 이하 17%·8,000만원 이하 15%, 주말부부 배우자 추가공제, 전세대출 40% 공제 비교까지.">
 <meta name="keywords" content="월세 세액공제, 월세 세액공제 계산기, 2026 월세 세액공제, 월세 17% 15%, 월세 1000만원 한도, 전세대출 소득공제, 주택임차차입금 원리금상환액, 전세대출 400만원, 청약저축 400만원 합산, 주말부부 월세 공제, 배우자 추가공제, 현금영수증 30% 소득공제, 근로자 표준세액공제 13만원, 경정청구 5년, 연말정산 월세, 무주택 세대주, 국민주택규모 85제곱미터, 기준시가 4억">
 <meta name="author" content="이안이 아빠의 공간">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -34,7 +34,7 @@
 <meta property="og:image" content="https://ufssdf987-creator.github.io/monthly-rent-tax/icons/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="2026 월세 세액공제·전세대출 공제 계산기 — 17%·15%, 연 1,000만원 한도">
+<meta property="og:image:alt" content="2026·2027 월세 세액공제·전세대출 공제 계산기 — 2027년 한도 1,400만원, 청년 17%">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="월세 세액공제 계산기 2026 — 17%·15%, 연 1,000만원">
@@ -214,12 +214,22 @@
 
     <!-- ══════════ 탭 1: 월세 세액공제 ══════════ -->
     <section class="panel is-active" id="panelRent" role="tabpanel" aria-labelledby="tabRent" tabindex="0">
-      <p class="lead">무주택 세대주가 낸 월세는 <strong>세금에서 바로 빼 주는 세액공제</strong>입니다. 총급여 <strong>5,500만원 이하(종합소득금액 4,500만원 이하)는 17%</strong>, <strong>8,000만원 이하(7,000만원 이하)는 15%</strong>이고, 공제 대상 월세는 <strong>연 1,000만원</strong>까지입니다. 월세 50만원이면 17% 구간 <strong>102만원</strong>, 15% 구간 <strong>90만원</strong>이 돌아옵니다.</p>
+      <p class="lead">무주택 세대주가 낸 월세는 <strong>세금에서 바로 빼 주는 세액공제</strong>입니다. 총급여 <strong>5,500만원 이하(종합소득금액 4,500만원 이하)는 17%</strong>, <strong>8,000만원 이하(7,000만원 이하)는 15%</strong>이고, 공제 대상 월세는 2026년에 낸 월세가 <strong>연 1,000만원</strong>, 2027년 1월 1일 이후 낸 월세가 <strong>연 1,400만원</strong>까지입니다. 2027년에는 만 15~34세 청년이면 소득구간과 관계없이 <strong>17%</strong>를 적용받습니다(2029년까지). 월세 50만원이면 2026년 17% 구간 <strong>102만원</strong>, 2027년 청년은 <strong>102만원</strong>(한도 전액이면 <strong>238만원</strong>)까지 돌아옵니다.</p>
 
       <section class="card">
         <div class="card-head">
           <h2>내 소득과 월세</h2>
           <p class="card-sub">원천징수영수증의 <strong>총급여</strong>와 월세 이체 내역을 보고 넣으세요. 개월 수는 그해 실제로 산 월세 개월입니다.</p>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="rtYearLabel">기준 연도</span>
+          <div class="segmented segmented-sm" role="radiogroup" aria-labelledby="rtYearLabel" id="rtYearGroup">
+            <button type="button" role="radio" aria-checked="true" class="is-active" data-rt-year="2026">2026년 낸 월세</button>
+            <button type="button" role="radio" aria-checked="false" data-rt-year="2027">2027년 낸 월세</button>
+          </div>
+          <p class="field-help" id="rtYearNote">2026년에 낸 월세는 <strong>연 1,000만원</strong> 한도입니다. 2027년 1월분부터는 한도 1,400만원·청년 17%가 적용되어, 위 기준을 2027로 바꾸면 바로 비교할 수 있습니다.</p>
+          <label class="check-item" style="margin-top:8px"><input type="checkbox" id="rtYouth"><span>만 <strong>15~34세 청년</strong>이다 <small>(2027년 낸 월세부터 소득구간과 관계없이 17%)</small></span></label>
         </div>
 
         <div class="field">
@@ -354,7 +364,7 @@
             <button type="button" role="radio" aria-checked="true" class="is-active" data-rt-spouse="0">해당 없음</button>
             <button type="button" role="radio" aria-checked="false" data-rt-spouse="1">주말부부</button>
           </div>
-          <p class="field-help">2026년 1월 1일 이후 낸 월세부터, 세대주가 공제를 받아도 <strong>주소지의 시·군·구가 다른 배우자</strong>가 요건을 갖추면 따로 공제받습니다. 부부 합산 월세 1,000만원이 한도입니다.</p>
+          <p class="field-help">2026년 1월 1일 이후 낸 월세부터, 세대주가 공제를 받아도 <strong>주소지의 시·군·구가 다른 배우자</strong>가 요건을 갖추면 따로 공제받습니다. 부부 합산 월세 한도는 2026년 1,000만원, 2027년 낸 월세부터 1,400만원입니다.</p>
         </div>
 
         <div id="rtSpouseFields" hidden>
@@ -458,7 +468,7 @@
               <tbody></tbody>
             </table>
           </div>
-          <p class="field-help">연간 월세는 월세 × 12개월입니다. 한도 1,000만원을 넘으면 더 내도 공제는 늘지 않습니다(월 약 83만원). 17% 구간은 최대 170만원, 15% 구간은 최대 150만원입니다.</p>
+          <p class="field-help">연간 월세는 월세 × 12개월입니다. 2026년은 한도 1,000만원(월 약 83만원)을 넘으면 공제가 늘지 않습니다. 17% 구간 최대 170만원, 15% 구간 최대 150만원입니다. 2027년 낸 월세는 한도가 1,400만원(월 약 117만원)으로 올라 최대 238만원(청년·17%)·210만원(15%)까지 공제됩니다.</p>
         </details>
 
         <details class="breakdown-box">

@@ -986,9 +986,37 @@
   }
 
   /* ── 시작 ─────────────────────────────────────────────── */
+  function bindYear() {
+    var btns = $$('[data-ui-year]');
+    if (!btns.length) return;
+    var paint = function () {
+      var y = H.getYear();
+      btns.forEach(function (b) {
+        var on = Number(b.getAttribute('data-ui-year')) === y;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      var note = $('#yearNote');
+      if (note) {
+        note.innerHTML = y === 2027
+          ? '2027년 기준입니다. 건강보험료율은 7.19%로 동결, <strong>장기요양보험료율만 0.9448% → 0.9994%(건강보험료의 13.90%)</strong>로 오릅니다(2027년 1월분부터).'
+          : '2026년은 건강보험료율 7.19%, 장기요양보험료율 0.9448%(건보료의 13.14%)입니다. 2027년에도 건강보험료율은 7.19%로 같고, <strong>장기요양만 0.9994%(건보료의 13.90%)</strong>로 오릅니다.';
+      }
+    };
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        H.setYear(Number(b.getAttribute('data-ui-year')));
+        paint();
+        refresh();
+      });
+    });
+    paint();
+  }
+
   function init() {
     cacheEls();
     loadState();
+    bindYear();
     el.appVersion.textContent = CFG.version || '1.0.0';
     el.dataDate.textContent = H.DATA_DATE;
     el.dataDate.setAttribute('datetime', H.DATA_DATE);

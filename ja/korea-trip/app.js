@@ -53,6 +53,7 @@
     nights: 2,
     people: 2,
     currency: 'JPY',
+    fxAuto: true,
     rate: C.RATES.JPY,
     hotel: 14000,
     food: 5000,
@@ -544,7 +545,7 @@
       var code = el.currency.value;
       if (!C.RATES[code]) return;
       var oldRate = state.rate;
-      var newRate = C.RATES[code];
+      var newRate = (state.fxAuto && liveRate(code)) || C.RATES[code];
       if (oldRate > 0 && newRate > 0) {
         ['hotel', 'food', 'activities', 'shopping'].forEach(function (k) {
           var v = state[k] * oldRate / newRate;
@@ -563,6 +564,7 @@
       var v = parseFloat(el.rate.value);
       if (!isFinite(v) || v <= 0) return;
       state.rate = state.currency === 'JPY' ? v / 100 : v;
+      state.fxAuto = false;
       update();
       saveState();
     });
@@ -775,6 +777,79 @@
     }
   }
 
+
+  /* ── リアルタイム為替 (fx.js) ───────────────────────── */
+  function liveRate(code) {
+    try { var r = window.FX && FX.rate(code); return (r && r > 0) ? r : null; } catch (e) { return null; }
+  }
+  var FX_TXT = {
+    loading: 'リアルタイム為替を読み込み中…',
+    live: 'リアルタイム為替を自動反映',
+    manual: '入力したレート',
+    offline: 'リアルタイム為替を取得できないため、2026年12月2日時点の参考レートで計算します',
+    spread: '両替所・カード会社の手数料(1〜2%)は別です。',
+    useLive: 'リアルタイム値を使う'
+  };
+  function fxAge() {
+    try {
+      var d = FX.status().data;
+      if (!d || !d.ts) return '';
+      var m = Math.round((Date.now() - d.ts) / 60000);
+      if (m < 2) return 'たった今';
+      if (m < 60) return m + '分前';
+      var h = Math.round(m / 60);
+      if (h < 24) return h + '時間前';
+      return Math.round(h / 24) + '日前';
+    } catch (e) { return ''; }
+  }
+  function paintFx(mode) {
+    var node = document.getElementById('fxStatus');
+    if (!node) return;
+    var badge = document.getElementById('rateBadge');
+    var shown = badge ? badge.textContent : '';
+    if (mode === 'loading') { node.textContent = FX_TXT.loading; return; }
+    var live = liveRate(state.currency);
+    if (live && state.fxAuto) {
+      node.innerHTML = '● <strong>' + FX_TXT.live + '</strong> · ' + shown + ' · ' +
+        fxAge() + ' · ' + (FX.status().data ? FX.status().data.source : '') +
+        '<br><span class="fx-sub">' + FX_TXT.spread + '</span>';
+    } else if (live) {
+      node.innerHTML = FX_TXT.manual + ' <strong>' + shown + '</strong> · <button type="button" class="fx-inline" id="fxInlineApply">' + FX_TXT.useLive + '</button>';
+    } else {
+      node.innerHTML = FX_TXT.offline + ' · ' + shown;
+    }
+    var b = document.getElementById('fxInlineApply');
+    if (b) b.addEventListener('click', applyLiveRate);
+  }
+  function applyLiveRate() {
+    var live = liveRate(state.currency);
+    if (!live) return;
+    state.fxAuto = true;
+    state.rate = live;
+    syncInputs();
+    updateUnits();
+    update();
+    saveState();
+  }
+  function initFx() {
+    if (!window.FX || !document.getElementById('fxRefresh')) return;
+    var btn = document.getElementById('fxRefresh');
+    paintFx('loading');
+    FX.refresh().then(function () {
+      if (state.fxAuto) { applyLiveRate(); }
+      paintFx('done');
+    }).catch(function () { paintFx('done'); });
+    btn.addEventListener('click', function () {
+      btn.disabled = true;
+      paintFx('loading');
+      FX.refresh().then(function () {
+        btn.disabled = false;
+        applyLiveRate();
+        paintFx('done');
+      }).catch(function () { btn.disabled = false; paintFx('done'); });
+    });
+  }
+
   function boot() {
     cacheEls();
     loadState();
@@ -791,6 +866,7 @@
     bindNumber(el.used, 'used', 0, 5000000, false);
     initCity();
     initCurrency();
+    initFx();
     initControls();
     buildPaidFields();
     initTabs();

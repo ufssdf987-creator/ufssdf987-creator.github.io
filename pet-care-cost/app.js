@@ -112,13 +112,13 @@
     inflation: 3,
     medicalAnnual: 300000,
     scenarioId: 'checkup',
-    insured: false,
+    insured: true,
     premiumMonthly: 37000,
     coverage: 70,
     deductible: 30000,
     visits: 4,
     annualLimit: 3000000,
-    routineSelected: []
+    routineSelected: null
   };
 
   function validKind(id) { return C.KINDS.some(function (k) { return k.id === id; }); }
@@ -138,7 +138,7 @@
       if (isFinite(v) && v >= 0) state[k] = v;
     });
 
-    state.insured = raw.insured === true;
+    state.insured = raw.insured !== false;
     if (typeof raw.scenarioId === 'string') state.scenarioId = raw.scenarioId;
     if (Array.isArray(raw.routineSelected)) state.routineSelected = raw.routineSelected.slice();
 
@@ -289,7 +289,7 @@
     state.groom = p.groom;
     state.supply = p.supply;
     state.premiumMonthly = C.kindOf(state.kindId).premium;
-    state.routineSelected = [];
+    state.routineSelected = null;
     if (includeAge) state.ageYears = C.ageOf(state.ageId).years;
   }
 
@@ -593,7 +593,7 @@
 
   /* ── 체크리스트 ───────────────────────────────────────── */
   function selectedIds() {
-    return state.routineSelected || [];
+    return state.routineSelected || C.defaultSelection(state.kindId, state.ageId);
   }
 
   function renderChecklist() {

@@ -90,6 +90,7 @@
     buffer: 0,
     fxUnit: 100,
     fxKrw: 940,
+    fxAuto: true,
     dutyUsd: 600,
     usdKrw: 1450,
     cashShare: 70,
@@ -223,6 +224,8 @@
     el.inFx = $('#inFx');
     el.fxUnitLabel = $('#fxUnitLabel');
     el.fxBadge = $('#fxBadge');
+    el.fxStatus = $('#fxStatus');
+    el.fxRefresh = $('#fxRefresh');
     el.currencyChips = $('#currencyChips');
 
     el.inFood = $('#inFood');
@@ -397,6 +400,7 @@
     var cur = C.currency(state.currency);
     el.fxUnitLabel.textContent = nf.format(state.fxUnit) + (cur.suffix || '') + ' =';
     el.fxBadge.textContent = nf.format(state.fxUnit) + (cur.suffix || '') + ' = ' + won(state.fxKrw) + '원';
+    if (window.FX && FX.status().data) paintFxStatus('done');
 
     if (C.parseDate(state.departure)) setInputValue(el.inDeparture, state.departure);
 
@@ -615,7 +619,8 @@
     var cur = C.currency(code);
     state.currency = cur.code;
     state.fxUnit = cur.unit;
-    state.fxKrw = cur.krw;
+    var live = window.FX ? FX.rate(cur.code) : null;
+    state.fxKrw = (state.fxAuto && live) ? roundFx(live * cur.unit, cur) : cur.krw;
     refresh();
     if (!silent) toast(cur.name + ' 환율 ' + nf.format(cur.unit) + (cur.suffix || '') + ' = ' + nf.format(cur.krw) + '원을 넣었어요.');
   }
@@ -899,7 +904,7 @@
 
     el.inFx.addEventListener('input', function () {
       var v = parseFloat(el.inFx.value);
-      if (isFinite(v) && v > 0) state.fxKrw = clamp(v, 0.0001, 100000);
+      if (isFinite(v) && v > 0) { state.fxKrw = clamp(v, 0.0001, 100000); state.fxAuto = false; }
       refresh();
     });
 
@@ -981,6 +986,67 @@
   }
 
   /* ── 시작 ─────────────────────────────────────────────── */
+  function roundFx(v, cur) {
+    if (!isFinite(v) || v <= 0) return 0;
+    if (cur.unit >= 100) return Math.round(v);          // 100엔·1,000동 단위
+    if (v >= 100) return Math.round(v * 10) / 10;        // 100원 이상은 0.1원
+    return Math.round(v * 100) / 100;
+  }
+
+  function paintFxStatus(mode) {
+    if (!el.fxStatus) return;
+    var cur = C.currency(state.currency);
+    var live = window.FX ? FX.rate(cur.code) : null;
+    var shown = nf.format(state.fxUnit) + (cur.suffix || '') + ' = ' + won(state.fxKrw) + '원';
+    var html;
+    if (mode === 'loading') {
+      html = '<span class="fx-dot is-loading" aria-hidden="true"></span>실시간 환율을 불러오는 중…';
+    } else if (live && state.fxAuto) {
+      html = '<span class="fx-dot is-live" aria-hidden="true"></span><strong>실시간 환율 자동 반영</strong> · ' +
+        shown + ' · 기준 ' + FX.ageText() + ' · 출처 ' + (FX.status().data ? FX.status().data.source : '실시간 API') +
+        '<br><span class="fx-sub">은행·카드사 환전 수수료(1~2%)는 별도입니다.</span>';
+    } else if (live) {
+      html = '<span class="fx-dot" aria-hidden="true"></span>직접 입력한 환율 <strong>' + shown + '</strong> · 실시간 값은 ' +
+        nf.format(roundFx(live * cur.unit, cur)) + '원 · <button type="button" class="fx-inline" id="fxInlineApply">실시간 값 적용</button>';
+    } else {
+      html = '<span class="fx-dot is-off" aria-hidden="true"></span>실시간 환율을 불러오지 못해 <strong>기본 참고 환율(2026-12-08 기준)</strong>로 계산합니다. ' + shown;
+    }
+    el.fxStatus.innerHTML = html;
+    var inline = document.getElementById('fxInlineApply');
+    if (inline) inline.addEventListener('click', applyLiveRate);
+  }
+
+  function applyLiveRate() {
+    var cur = C.currency(state.currency);
+    var live = window.FX ? FX.rate(cur.code) : null;
+    if (!live) return;
+    state.fxAuto = true;
+    state.fxKrw = roundFx(live * cur.unit, cur);
+    refresh();
+  }
+
+  function initFx() {
+    if (!window.FX || !el.fxRefresh) return;
+    paintFxStatus('loading');
+    FX.refresh().then(function (data) {
+      if (data && state.fxAuto) applyLiveRate();
+      else paintFxStatus('done');
+    }).catch(function () { paintFxStatus('done'); });
+    el.fxRefresh.addEventListener('click', function () {
+      el.fxRefresh.disabled = true;
+      paintFxStatus('loading');
+      FX.refresh().then(function () {
+        el.fxRefresh.disabled = false;
+        applyLiveRate();
+        paintFxStatus('done');
+        toast('실시간 환율로 새로고침했어요.');
+      }).catch(function () {
+        el.fxRefresh.disabled = false;
+        paintFxStatus('done');
+      });
+    });
+  }
+
   function init() {
     cacheEls();
     loadState();
@@ -1001,6 +1067,7 @@
     initSW();
     renderPresetTable();
     refresh();
+    initFx();
   }
 
   if (document.readyState === 'loading') {

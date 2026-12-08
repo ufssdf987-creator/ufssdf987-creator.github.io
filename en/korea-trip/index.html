@@ -222,7 +222,11 @@
             </div>
           </div>
         </div>
-        <p class="field-help" id="rateNote">Reference rate for 2 December 2026. Card and ATM conversions add a bank spread of roughly 1–2%, so budget a little above this.</p>
+        <p class="field-help" id="rateNote">Live rate is fetched when the page opens (fallback: reference rate for 2 December 2026). Card and ATM conversions add a bank spread of roughly 1–2%, so budget a little above this.</p>
+        <div class="fx-live">
+          <span class="fx-status" id="fxStatus">Loading live exchange rates…</span>
+          <button type="button" class="fx-refresh" id="fxRefresh">🔄 Refresh live rate</button>
+        </div>
 
         <div class="field-row">
           <div class="field">
@@ -513,7 +517,7 @@
         </details>
         <details class="faq">
           <summary>How accurate are the exchange rates?</summary>
-          <p>The page ships with a reference rate for 2 December 2026 (₩1,327 per USD). Rates move daily; edit the rate field to match your card statement or a bank counter. The calculator keeps whatever you enter in your browser.</p>
+          <p>The page fetches a live rate when it opens and shows when it was updated; if the rate service is unreachable it falls back to the reference rate for 2 December 2026 (₩1,327 per USD). You can always edit the rate field to match your card statement or a bank counter — your edit is kept until you press “Refresh live rate”.</p>
         </details>
       </section>
 
@@ -614,6 +618,7 @@
 
 <script src="config.js"></script>
 <script src="calc.js"></script>
+<script src="fx.js"></script>
 <script src="app.js"></script>
 <script src="../../pk-theme.js" defer></script>
 </body>

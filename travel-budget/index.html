@@ -13,7 +13,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>해외여행 경비 계산기 2026 | 환율·트래블카드·면세 800달러</title>
-<meta name="description" content="일본·동남아·유럽·미주 여행지를 고르면 항공권·숙박·식비·교통·쇼핑을 넣어 총 경비와 1인당·1일 경비를 계산합니다. 트래블카드 환전 수수료 절약과 면세 800달러 관세까지.">
+<meta name="description" content="일본·동남아·유럽·미주 여행지를 고르면 항공권·숙박·식비·교통·쇼핑을 넣어 총 여행 경비와 1인당·1일 경비를 계산합니다. 트래블카드 환전 수수료 절약과 면세 800달러 관세까지.">
 <meta name="keywords" content="해외여행 경비 계산기, 여행 경비 계산, 여행 예산 계산기, 환전 계산기, 환율 계산, 트래블카드 비교, 트래블월렛 트래블로그, 공항 환전 수수료, 은행 환전 우대율, 면세 한도 800달러, 면세점 관세 계산, 자진신고 감면 30%, 일본 여행 경비, 도쿄 오사카 여행 경비, 후쿠오카 2박3일 경비, 베트남 다낭 경비, 태국 방콕 경비, 대만 타이베이 경비, 유럽 여행 경비, 미주 여행 경비, 1인당 여행 경비, 1일 여행 경비, 출국 준비 체크리스트">
 <meta name="author" content="이안이 아빠의 공간">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -354,7 +354,11 @@
             <button type="button" data-currency="EUR">유로</button>
             <button type="button" data-currency="USD">미국 달러</button>
           </div>
-          <p class="field-help">고정 참고 환율입니다. 실시간 시세가 아니니 출국 전 <strong>은행·카드사 고시 환율</strong>로 바꿔 주세요.</p>
+          <div class="fx-live" id="fxLive">
+            <span class="fx-status" id="fxStatus">실시간 환율을 불러오는 중…</span>
+            <button type="button" class="fx-refresh" id="fxRefresh">🔄 실시간 환율 새로고침</button>
+          </div>
+          <p class="field-help">실시간 환율은 참고용이고, 은행·카드사의 환전 수수료(스프레드 1~2%)는 별도입니다. 직접 고친 환율은 <strong>새로고침</strong> 전까지 유지됩니다.</p>
         </div>
 
         <div class="field">
@@ -878,8 +882,7 @@
 
     <footer class="app-footer">
       <p class="disclaimer">
-        <strong>참고용 모의 계산입니다.</strong> 환율은 2026년 11월 29일 기준 참고값으로 고정되어 있고 실시간 시세가 아니며,
-        화면에서 직접 바꿀 수 있습니다. 실제 결제 금액은 결제일의 카드·은행 고시 환율로 정해집니다.
+        <strong>참고용 모의 계산입니다.</strong> 환율은 페이지를 열 때 실시간 시세(open.er-api.com → currency-api 순서, 실패 시 2026-12-08 기준 참고값)를 자동으로 불러오고, 화면에서 직접 바꿀 수도 있습니다. 실제 결제 금액은 결제일의 카드·은행 고시 환율로 정해집니다.
         환전 수수료는 매매기준율 대비 현찰 스프레드(달러·엔·유로 1.75%, 동남아·대만 통화 2.5%)에서 우대율만큼을 뺀 값으로 계산했고,
         현지 ATM 운영사 수수료와 원화결제(DCC) 수수료는 반영하지 않았습니다.
         면세는 「여행자 및 승무원 휴대품 통관에 관한 고시」의 1인당 기본면세 미화 800달러, 술 2ℓ·400달러 이하, 담배 200개비, 향수 100㎖를 기준으로 했으며,
@@ -991,6 +994,7 @@
 
 <script src="config.js"></script>
 <script src="calc.js"></script>
+<script src="fx.js"></script>
 <script src="app.js"></script>
 <script src="../pk-theme.js" defer></script>
 <script>

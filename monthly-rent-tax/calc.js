@@ -45,6 +45,9 @@
  * 4) 지방소득세: 소득세 감소액의 10% (지방세법 제103조의13)
  * 5) 경정청구: 법정신고기한이 지난 후 5년 이내 (국세기본법 제45조의2 제1항)
  * 6) 2026년 8월 세제개편안의 2027년 시행 예정분(월세 한도 1,200만원, 청년 17%)은
+ *    → 2026.12.2 국회 본회의 통과로 확정: 2027.1.1 이후 지급분부터 공제대상 월세 한도 연 1,400만원,
+ *       청년(15~34세)은 소득구간과 관계없이 17%(2029.12.31까지). 이 계산기는 기준 연도를
+ *       2026/2027로 골라 쓸 수 있고, 2027년에는 청년 여부를 따로 반영합니다.
  *    국회 심의 중이라 반영하지 않았습니다.
  *
  * 모든 결과는 참고용 모의 계산입니다.
@@ -63,7 +66,10 @@
     standardCredit: 130000,
 
     rent: {
-      cap: 10000000,          // 월세액 연 1,000만원
+      cap: 10000000,          // 월세액 연 1,000만원 (2026년 지급분)
+      capByYear: { 2026: 10000000, 2027: 14000000 },  // 2027.1.1 지급분부터 1,400만원
+      youthMinAge: 15,
+      youthMaxAge: 34,
       salaryLow: 55000000,    // 17% 구간 총급여
       salaryCap: 80000000,    // 대상 총급여 상한
       incomeLow: 45000000,    // 17% 구간 종합소득금액
@@ -239,14 +245,20 @@
   /* ────────────────────────────────────────────────────────────
    * 2. 월세 세액공제 (조세특례제한법 제95조의2)
    * ──────────────────────────────────────────────────────────── */
-  /** 공제율 — 총급여·종합소득금액 두 요건을 모두 봅니다. */
-  function rentRate(salary, income) {
+  /** 공제율 — 총급여·종합소득금액 두 요건을 모두 봅니다.
+   *  opts.year(2026/2027), opts.youth(만 15~34세) — 2027년 청년은 소득구간과 관계없이 17%.
+   */
+  function rentRate(salary, income, opts) {
+    opts = opts || {};
+    var year = Number(opts.year) === 2027 ? 2027 : 2026;
+    var youth = !!opts.youth && year === 2027;
     var s = money(salary);
     var i = income == null ? earnedIncome(s) : money(income);
     var salaryOk = s <= RULES.rent.salaryCap;
     var incomeOk = i <= RULES.rent.incomeCap;
     var eligible = salaryOk && incomeOk;
     var low = s <= RULES.rent.salaryLow && i <= RULES.rent.incomeLow;
+    var rate = eligible ? ((low || youth) ? RULES.rent.rateLow : RULES.rent.rateHigh) : 0;
     return {
       salary: s,
       income: i,
@@ -254,8 +266,10 @@
       incomeOk: incomeOk,
       eligible: eligible,
       low: low,
-      rate: eligible ? (low ? RULES.rent.rateLow : RULES.rent.rateHigh) : 0,
-      label: !eligible ? "대상 아님" : (low ? "17%" : "15%")
+      youth: youth,
+      year: year,
+      rate: rate,
+      label: !eligible ? "대상 아님" : ((low || youth) ? "17%" : "15%")
     };
   }
 
@@ -296,9 +310,11 @@
    */
   function rentCredit(o) {
     o = o || {};
+    var year = Number(o.year) === 2027 ? 2027 : 2026;
+    var cap = RULES.rent.capByYear[year] || RULES.rent.cap;
     var salary = money(o.salary);
     var income = o.income == null || o.income === "" ? earnedIncome(salary) : money(o.income);
-    var rate = rentRate(salary, income);
+    var rate = rentRate(salary, income, { year: year, youth: !!o.youth });
     var house = housingCheck(o.area, o.price, { multiChild: !!o.multiChild, wideArea: !!o.wideArea });
     var head = o.head == null ? true : !!o.head;
     var addressOk = o.addressOk == null ? true : !!o.addressOk;
@@ -308,7 +324,7 @@
     var annual = monthlyRent * months;
 
     var eligible = rate.eligible && house.ok && head && addressOk;
-    var base = Math.min(annual, RULES.rent.cap);
+    var base = Math.min(annual, cap);
     var credit = eligible ? floor(base * rate.rate) : 0;
 
     /* 배우자 추가 공제 (2026년 지급분부터) */
@@ -316,7 +332,7 @@
     var spouse = {
       enabled: !!sp.enabled,
       otherRegion: sp.otherRegion == null ? true : !!sp.otherRegion,
-      rate: rentRate(sp.salary, sp.income == null || sp.income === "" ? earnedIncome(sp.salary) : sp.income),
+      rate: rentRate(sp.salary, sp.income == null || sp.income === "" ? earnedIncome(sp.salary) : sp.income, { year: year, youth: !!sp.youth }),
       monthlyRent: money(sp.monthlyRent),
       months: Math.min(RULES.rent.monthsInYear, Math.max(0, Math.floor(num(sp.months)))),
       annualRent: 0,
@@ -328,7 +344,7 @@
     spouse.annualRent = spouse.monthlyRent * spouse.months;
     if (spouse.enabled) {
       var combined = annual + spouse.annualRent;
-      spouse.excess = Math.max(0, combined - RULES.rent.cap);
+      spouse.excess = Math.max(0, combined - cap);
       spouse.base = Math.max(0, spouse.annualRent - spouse.excess);
       spouse.eligible = eligible && spouse.rate.eligible && spouse.otherRegion && spouse.base > 0;
       spouse.credit = spouse.eligible ? floor(spouse.base * spouse.rate.rate) : 0;
@@ -381,16 +397,19 @@
         ok: spouse.eligible,
         note: !spouse.otherRegion ? "세대주와 같은 시·군·구 — 추가 공제 불가"
           : (!spouse.rate.eligible ? "배우자 소득 요건 초과"
-            : (spouse.base <= 0 ? "부부 합산 1,000만원 한도에 걸림" : "배우자 월세 " + Math.round(spouse.base / 10000) + "만원 반영"))
+            : (spouse.base <= 0 ? "부부 합산 " + Math.round(cap / 10000) + "만원 한도에 걸림" : "배우자 월세 " + Math.round(spouse.base / 10000) + "만원 반영"))
       });
     }
 
     return {
+      year: year,
+      cap: cap,
       salary: salary,
       income: income,
       rate: rate.rate,
       rateLabel: rate.label,
       low: rate.low,
+      youth: rate.youth,
       eligible: eligible,
       house: house,
       head: head,
@@ -399,8 +418,8 @@
       months: months,
       annualRent: annual,
       base: base,
-      capLeft: Math.max(0, RULES.rent.cap - base),
-      capUsedRate: Math.min(1, base / RULES.rent.cap),
+      capLeft: Math.max(0, cap - base),
+      capUsedRate: Math.min(1, base / cap),
       credit: credit,
       spouse: spouse,
       totalCredit: totalCredit,
@@ -413,7 +432,7 @@
       lost: lost,
       capped: capped,
       effective: base > 0 ? totalCredit / base : 0,
-      maxCredit: floor(RULES.rent.cap * rate.rate),
+      maxCredit: floor(cap * rate.rate),
       reasons: reasons,
       missing: reasons.filter(function (r) { return !r.ok; }).length,
       scale: MONTHLY_SCALE

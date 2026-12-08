@@ -258,7 +258,11 @@
             </div>
           </div>
         </div>
-        <p class="field-help">2026年12月2日時点の参考レートです。両替所やカード会社は1〜2％の手数料を上乗せするので、少し多めに見ておくと安心です。</p>
+        <p class="field-help">ページを開くとリアルタイム為替を自動で読み込みます（取得できない場合は2026年12月2日時点の参考レート）。両替所やカード会社は1〜2％の手数料を上乗せするので、少し多めに見ておくと安心です。</p>
+        <div class="fx-live">
+          <span class="fx-status" id="fxStatus">リアルタイム為替を読み込み中…</span>
+          <button type="button" class="fx-refresh" id="fxRefresh">🔄 リアルタイム為替を更新</button>
+        </div>
       </section>
 
       <section class="card">
@@ -746,6 +750,7 @@
 
 <script src="config.js"></script>
 <script src="calc.js"></script>
+<script src="fx.js"></script>
 <script src="app.js"></script>
 <script src="../../pk-theme.js" defer></script>
 </body>

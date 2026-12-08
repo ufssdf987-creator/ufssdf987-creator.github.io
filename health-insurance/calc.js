@@ -33,8 +33,16 @@
   var DATA_DATE = '2026-11-26';
 
   /* ── 기준값 ───────────────────────────────────────────────── */
+  /* 연도별 장기요양보험료율 — 2026년 0.9448%(건보료의 13.14%),
+     2027년 0.9994%(건보료의 13.90%, 장기요양위원회 2026.10.30). 건강보험료율 7.19%는 2027년 동결. */
+  var LTC_BY_YEAR = {
+    2026: { ltc: 0.9448, ratio: 13.14 },
+    2027: { ltc: 0.9994, ratio: 13.90 }
+  };
+  var YEAR = 2026;
+
   var RATE = {
-    health: 7.19,             // 2026년 건강보험료율 (%)
+    health: 7.19,             // 2026·2027년 건강보험료율 7.19% (2027년 동결)
     ltc: 0.9448,              // 2026년 장기요양보험료율 (소득 대비 %)
     ltcRatio: 13.14,          // 건강보험료 대비 장기요양보험료 (%)
     propertyPoint: 211.5,     // 재산보험료부과점수당 금액 (원)
@@ -442,6 +450,15 @@
     retire: retire,
     propertyTable: propertyTable
   };
+
+  api.setYear = function (y) {
+    YEAR = Number(y) === 2027 ? 2027 : 2026;
+    RATE.ltc = LTC_BY_YEAR[YEAR].ltc;
+    RATE.ltcRatio = LTC_BY_YEAR[YEAR].ratio;
+    return YEAR;
+  };
+  api.getYear = function () { return YEAR; };
+  api.LTC_BY_YEAR = LTC_BY_YEAR;
 
   root.HealthCalc = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

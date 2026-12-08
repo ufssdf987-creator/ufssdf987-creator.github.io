@@ -45,6 +45,7 @@
   var state = {
     tab: 'calc',
     currency: 'USD',
+    fxAuto: true,
     rate: C.RATES.USD,
     amount: 120000,
     receipts: 3,
@@ -295,7 +296,7 @@
       var code = el.currency.value;
       if (!C.RATES[code]) return;
       state.currency = code;
-      state.rate = C.RATES[code];
+      state.rate = (state.fxAuto && liveRate(code)) || C.RATES[code];
       syncInputs();
       update();
       saveState();
@@ -305,6 +306,7 @@
       var v = parseFloat(el.rate.value);
       if (!isFinite(v) || v <= 0) return;
       state.rate = v / per();
+      state.fxAuto = false;
       update();
       saveState();
     });
@@ -485,6 +487,78 @@
     }
   }
 
+
+  /* ── 실시간 환율 (fx.js) ─────────────────────────────── */
+  function liveRate(code) {
+    try { var r = window.FX && FX.rate(code); return (r && r > 0) ? r : null; } catch (e) { return null; }
+  }
+  var FX_TXT = {
+    loading: 'Loading live exchange rates…',
+    live: 'Live rate applied (auto)',
+    manual: 'Your rate',
+    offline: 'Live rate unavailable — using the 2 Dec 2026 reference rate',
+    spread: 'Bank and card spreads of 1–2% are extra.',
+    useLive: 'Use live rate'
+  };
+  function fxAge() {
+    try {
+      var d = FX.status().data;
+      if (!d || !d.ts) return '';
+      var m = Math.round((Date.now() - d.ts) / 60000);
+      if (m < 2) return 'just now';
+      if (m < 60) return m + ' min ago';
+      var h = Math.round(m / 60);
+      if (h < 24) return h + ' h ago';
+      return Math.round(h / 24) + ' d ago';
+    } catch (e) { return ''; }
+  }
+  function paintFx(mode) {
+    var node = document.getElementById('fxStatus');
+    if (!node) return;
+    var badge = document.getElementById('rateBadge');
+    var shown = badge ? badge.textContent : '';
+    if (mode === 'loading') { node.textContent = FX_TXT.loading; return; }
+    var live = liveRate(state.currency);
+    if (live && state.fxAuto) {
+      node.innerHTML = '● <strong>' + FX_TXT.live + '</strong> · ' + shown + ' · ' +
+        fxAge() + ' · ' + (FX.status().data ? FX.status().data.source : '') +
+        '<br><span class="fx-sub">' + FX_TXT.spread + '</span>';
+    } else if (live) {
+      node.innerHTML = FX_TXT.manual + ' <strong>' + shown + '</strong> · <button type="button" class="fx-inline" id="fxInlineApply">' + FX_TXT.useLive + '</button>';
+    } else {
+      node.innerHTML = FX_TXT.offline + ' · ' + shown;
+    }
+    var b = document.getElementById('fxInlineApply');
+    if (b) b.addEventListener('click', applyLiveRate);
+  }
+  function applyLiveRate() {
+    var live = liveRate(state.currency);
+    if (!live) return;
+    state.fxAuto = true;
+    state.rate = live;
+    syncInputs();
+    update();
+    saveState();
+  }
+  function initFx() {
+    if (!window.FX || !document.getElementById('fxRefresh')) return;
+    var btn = document.getElementById('fxRefresh');
+    paintFx('loading');
+    FX.refresh().then(function () {
+      if (state.fxAuto) { applyLiveRate(); }
+      paintFx('done');
+    }).catch(function () { paintFx('done'); });
+    btn.addEventListener('click', function () {
+      btn.disabled = true;
+      paintFx('loading');
+      FX.refresh().then(function () {
+        btn.disabled = false;
+        applyLiveRate();
+        paintFx('done');
+      }).catch(function () { btn.disabled = false; paintFx('done'); });
+    });
+  }
+
   function boot() {
     cacheEls();
     loadState();
@@ -495,6 +569,7 @@
     bindNumber(el.nights, 'nights', 1, 60, true);
     bindNumber(el.nightly, 'nightly', 0, 5000000, false);
     initCurrency();
+    initFx();
     initExamples();
     initTabs();
     initTheme();

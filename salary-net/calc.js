@@ -18,6 +18,12 @@
  *  - 2026년 4대보험료율: 국민연금 9.5%(근로자 4.75%), 건강보험 7.19%(3.595%),
  *    장기요양 0.9448%(0.4724%), 고용보험 1.8%(0.9%)
  *    국민연금 기준소득월액 상한 659만원 / 하한 41만원
+ *  - 2027년 1월분부터(국민연금법 부칙, 건정심 2026.9.8, 장기요양위원회 2026.10.30):
+ *    국민연금 10%(근로자 5%), 건강보험 7.19%(3.595%) 동결,
+ *    장기요양 0.9994%(건강보험료의 13.90% → 0.4997%), 고용보험 0.9%
+ *    ※ 고용보험 1.0% 인상안은 시행령 입법예고(2026.9.22) 단계로, 공포 전이라 0.9%로 계산합니다.
+ *    ※ 국민연금 기준소득월액 상·하한 41만~659만원은 2027년 6월분까지 적용되고,
+ *      2027년 7월분부터의 상·하한은 2027년 3월 말 고시 예정이라 같은 값을 이어 씁니다.
  *  - 비과세: 식대 월 20만원, 자가운전보조금 월 20만원, 육아수당 월 10만원(소득세법 시행령 제12조)
  *
  * 회사가 매달 떼는 소득세는 국세청 근로소득 간이세액표를 쓰므로, 이 계산의
@@ -72,6 +78,26 @@
       employmentRate: 0.009
     },
 
+    /* 연도별 4대보험 근로자 부담률 — 2026년 12월 기준 확정치만 넣습니다 */
+    socialByYear: {
+      2026: {
+        npsRate: 0.0475,
+        npsMonthlyCap: 6590000,
+        npsMonthlyFloor: 410000,
+        healthRate: 0.03595,
+        ltcRate: 0.004724,      // 건강보험료의 13.14%
+        employmentRate: 0.009
+      },
+      2027: {
+        npsRate: 0.05,          // 국민연금 10%, 근로자 5%
+        npsMonthlyCap: 6590000, // 2027년 6월분까지 · 7월분부터는 2027.3 말 고시
+        npsMonthlyFloor: 410000,
+        healthRate: 0.03595,    // 7.19% 동결
+        ltcRate: 0.004997,      // 건강보험료의 13.90% (0.9994%)
+        employmentRate: 0.009   // 1.0% 인상안은 시행령 공포 전
+      }
+    },
+
     /* 소득세법 시행령 제12조 — 월 비과세 한도 */
     nonTaxable: { meal: 200000, car: 200000, childcare: 100000 }
   };
@@ -101,16 +127,22 @@
   }
 
   /* ── 4대보험 (근로자 부담, 월) ───────────────────────────── */
-  function employeeSocial(monthlyTaxable) {
+  function ratesFor(year) {
+    var y = Number(year) === 2027 ? 2027 : 2026;
+    return RULES.socialByYear[y] || RULES.social;
+  }
+
+  function employeeSocial(monthlyTaxable, year) {
+    var R = ratesFor(year);
     var m = Math.max(0, num(monthlyTaxable));
     if (m <= 0) {
       return { nps: 0, health: 0, ltc: 0, employment: 0, total: 0, npsBase: 0 };
     }
-    var npsBase = clamp(m, RULES.social.npsMonthlyFloor, RULES.social.npsMonthlyCap);
-    var nps = floorTo(npsBase * RULES.social.npsRate, 10);
-    var health = floorTo(m * RULES.social.healthRate, 10);
-    var ltc = floorTo(m * RULES.social.ltcRate, 1);
-    var employment = floorTo(m * RULES.social.employmentRate, 10);
+    var npsBase = clamp(m, R.npsMonthlyFloor, R.npsMonthlyCap);
+    var nps = floorTo(npsBase * R.npsRate, 10);
+    var health = floorTo(m * R.healthRate, 10);
+    var ltc = floorTo(m * R.ltcRate, 1);
+    var employment = floorTo(m * R.employmentRate, 10);
     return {
       nps: nps,
       health: health,
@@ -177,6 +209,7 @@
    */
   function calc(input) {
     input = input || {};
+    var year = Number(input.year) === 2027 ? 2027 : 2026;
     var annualSalary = Math.max(0, num(input.annualSalary));
     var dependents = clamp(Math.floor(num(input.dependents)), 0, 20);
     var children = clamp(Math.floor(num(input.children)), 0, 20);
@@ -186,7 +219,7 @@
     var taxableAnnual = Math.max(0, annualSalary - nonTaxAnnual);
     var monthlyTaxable = taxableAnnual / 12;
 
-    var socialM = employeeSocial(monthlyTaxable);
+    var socialM = employeeSocial(monthlyTaxable, year);
     var social = {
       monthly: socialM,
       annual: {
@@ -219,8 +252,10 @@
     var annualNet = annualSalary - social.annual.total - taxAnnual;
 
     return {
-      year: RULES.year,
+      year: year,
+      socialRates: ratesFor(year),
       input: {
+        year: year,
         annualSalary: annualSalary,
         dependents: dependents,
         children: children,
@@ -273,6 +308,7 @@
     for (var i = 0; i < 60; i++) {
       var mid = (lo + hi) / 2;
       var r = calc({
+        year: opts.year,
         annualSalary: mid,
         dependents: opts.dependents,
         children: opts.children,
@@ -284,6 +320,7 @@
     }
     var annual = Math.ceil(hi / 10000) * 10000; // 1만원 단위 올림
     var result = calc({
+      year: opts.year,
       annualSalary: annual,
       dependents: opts.dependents,
       children: opts.children,
@@ -299,8 +336,10 @@
     input = input || {};
     steps = steps || [1000000, 3000000, 5000000, 10000000];
     var base = calc(input);
+    if (!base) return [];
     return steps.map(function (step) {
       var r = calc({
+        year: input.year,
         annualSalary: base.input.annualSalary + step,
         dependents: input.dependents,
         children: input.children,
@@ -319,6 +358,7 @@
 
   return {
     RULES: RULES,
+    ratesFor: ratesFor,
     calc: calc,
     salaryForMonthlyNet: salaryForMonthlyNet,
     raiseTable: raiseTable,

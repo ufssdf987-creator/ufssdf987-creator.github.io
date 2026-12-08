@@ -48,8 +48,13 @@
     minWageMonthlyHours: 209,
     minWageMonthly: 2156880,
     minWageDaily8: 82560,
-    probationRate: 0.9,          // 1년 이상 계약 + 수습 3개월 이내 10% 감액
     probationMinWage: 9288,
+
+    /* 연도별 최저임금·수습 감액액 — 확정 고시만 넣습니다 */
+    byYear: {
+      2026: { minWage: 10320, monthly: 2156880, daily8: 82560, probation: 9288 },
+      2027: { minWage: 10700, monthly: 2236300, daily8: 85600, probation: 9630 }
+    },
 
     weekly: {
       thresholdHours: 15,        // 4주 평균 1주 소정근로시간
@@ -79,6 +84,12 @@
       ltcRate: 0.004724,
       employmentRate: 0.009,
       minMonthlyHours: 60        // 월 60시간 미만(초단시간)은 가입 대상 아님
+    },
+
+    /* 연도별 4대보험 근로자 부담률 (2027년 1월분부터 국민연금 10%·장기요양 0.9994%) */
+    socialByYear: {
+      2026: { npsRate: 0.0475, healthRate: 0.03595, ltcRate: 0.004724, employmentRate: 0.009 },
+      2027: { npsRate: 0.05, healthRate: 0.03595, ltcRate: 0.004997, employmentRate: 0.009 }
     },
 
     taxBrackets: [
@@ -205,16 +216,21 @@
   /* ────────────────────────────────────────────────────────────
    * 3. 4대보험·소득세
    * ──────────────────────────────────────────────────────────── */
-  function employeeSocial(monthlyTaxable) {
+  function wageCfg(year) {
+    return RULES.byYear[Number(year) === 2027 ? 2027 : 2026];
+  }
+
+  function employeeSocial(monthlyTaxable, year) {
+    var S = RULES.socialByYear[Number(year) === 2027 ? 2027 : 2026] || RULES.social;
     var m = Math.max(0, num(monthlyTaxable));
     if (m <= 0) {
       return { nps: 0, health: 0, ltc: 0, employment: 0, total: 0, npsBase: 0, base: 0 };
     }
     var npsBase = clamp(m, RULES.social.npsMonthlyFloor, RULES.social.npsMonthlyCap);
-    var nps = floorTo(npsBase * RULES.social.npsRate, 10);
-    var health = floorTo(m * RULES.social.healthRate, 10);
-    var ltc = floorTo(m * RULES.social.ltcRate, 1);
-    var employment = floorTo(m * RULES.social.employmentRate, 10);
+    var nps = floorTo(npsBase * S.npsRate, 10);
+    var health = floorTo(m * S.healthRate, 10);
+    var ltc = floorTo(m * S.ltcRate, 1);
+    var employment = floorTo(m * S.employmentRate, 10);
     return {
       nps: nps,
       health: health,
@@ -328,6 +344,8 @@
    */
   function calc(input) {
     input = input || {};
+    var year = Number(input.year) === 2027 ? 2027 : 2026;
+    var W = wageCfg(year);
 
     var wage = clamp(num(input.hourlyWage), LIMITS.wage.min, LIMITS.wage.max);
     var hoursPerDay = clamp(num(input.hoursPerDay), LIMITS.hoursPerDay.min, LIMITS.hoursPerDay.max);
@@ -384,7 +402,7 @@
         { key: "withholding", label: "소득세 3% + 지방소득세 0.3%", amount: deductionResult.total }
       ];
     } else if (deduction === "social") {
-      var social = employeeSocial(monthlyGross);
+      var social = employeeSocial(monthlyGross, year);
       var tax = incomeTaxOf(monthlyGross, dependents, children, social.total);
       deductionResult.social = social;
       deductionResult.tax = tax;
@@ -404,10 +422,10 @@
     var effectiveHourly = monthlyHours > 0 ? round0(netMonthly / monthlyHours) : 0;
 
     /* 최저임금 */
-    var minWageGap = wage - RULES.minWage;
+    var minWageGap = wage - W.minWage;
 
     return {
-      year: RULES.year,
+      year: year,
       input: {
         hourlyWage: wage,
         hoursPerDay: hoursPerDay,
@@ -474,11 +492,11 @@
       },
 
       minWage: {
-        base: RULES.minWage,
+        base: W.minWage,
         gap: minWageGap,
         ok: minWageGap >= 0,
-        probation: RULES.probationMinWage,
-        monthlyStandard: RULES.minWageMonthly
+        probation: W.probation,
+        monthlyStandard: W.monthly
       },
 
       /* 화면 안내용 플래그 */
@@ -495,6 +513,7 @@
 
   return {
     RULES: RULES,
+    wageCfg: wageCfg,
     LIMITS: LIMITS,
     DEDUCTION_LABEL: DEDUCTION_LABEL,
     SIZE_LABEL: SIZE_LABEL,

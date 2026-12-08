@@ -1447,3 +1447,11 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 }
 #presetTable th, #presetTable td { padding-left: 8px; padding-right: 8px; }
 #presetTable th:first-child { min-width: 92px; }
+
+.fx-live { display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; margin:8px 0 2px; }
+.fx-status { flex:1 1 100%; font-size:11.5px; line-height:1.6; color:var(--muted,#6b7891); }
+.fx-status strong { color: var(--ink,#17233a); }
+.fx-sub { color: var(--muted,#6b7891); }
+.fx-refresh { padding:7px 12px; border:1px solid var(--line,#dfe6f0); border-radius:999px; background:var(--card-2,#f8fafc); color:var(--ink-2,#3a4760); font-size:11.5px; font-weight:800; cursor:pointer; }
+.fx-refresh:disabled { opacity:.55; cursor:wait; }
+.fx-inline { padding:0; border:0; background:none; color:var(--brand,#1d3f74); font:inherit; font-weight:800; text-decoration:underline; cursor:pointer; }

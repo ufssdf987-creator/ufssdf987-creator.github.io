@@ -4,13 +4,14 @@
  */
 'use strict';
 
-var VERSION = '1.0.4';
+var VERSION = '1.0.6';
 var CACHE_NAME = 'trv-v' + VERSION;
 var CORE_ASSETS = [
   './',
   './index.html',
   './styles.css',
   './calc.js',
+  './fx.js',
   './app.js',
   './config.js',
   './manifest.json',

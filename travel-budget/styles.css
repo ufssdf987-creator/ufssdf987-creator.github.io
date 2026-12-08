@@ -1447,3 +1447,18 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 }
 #presetTable th, #presetTable td { padding-left: 8px; padding-right: 8px; }
 #presetTable th:first-child { min-width: 92px; }
+
+/* ── 실시간 환율 안내 ─────────────────────────────────── */
+.fx-live { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 8px 0 2px; }
+.fx-status { flex: 1 1 100%; font-size: 11.5px; line-height: 1.55; color: var(--ink-3); }
+.fx-status strong { color: var(--ink-2); }
+.fx-sub { color: var(--ink-3); }
+.fx-dot { display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: var(--ink-3); vertical-align: 1px; }
+.fx-dot.is-live { background: var(--mint, #0f7a55); box-shadow: 0 0 0 3px rgba(15,122,85,.14); }
+.fx-dot.is-off { background: var(--due, #b23a2e); }
+.fx-dot.is-loading { background: var(--brand); animation: fxPulse 1s infinite; }
+@keyframes fxPulse { 50% { opacity: .25; } }
+.fx-refresh { padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card-2); color: var(--ink-2); font-size: 11.5px; font-weight: 800; cursor: pointer; }
+.fx-refresh:hover { border-color: var(--brand); color: var(--brand); }
+.fx-refresh:disabled { opacity: .55; cursor: wait; }
+.fx-inline { padding: 0; border: 0; background: none; color: var(--brand); font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }

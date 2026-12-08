@@ -3,13 +3,14 @@
  */
 'use strict';
 
-var VERSION = '1.0.1';
+var VERSION = '1.0.2';
 var CACHE_NAME = 'jatrip-v' + VERSION;
 var CORE_ASSETS = [
   './',
   './index.html',
   './styles.css',
   './calc.js',
+  './fx.js',
   './app.js',
   './config.js',
   './manifest.json',

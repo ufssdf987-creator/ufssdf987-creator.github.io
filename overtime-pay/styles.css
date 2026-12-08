@@ -1292,3 +1292,8 @@ body.has-sticky::after {
   overflow-wrap: anywhere;
 }
 .data-table td small { display: block; margin-top: 2px; }
+
+/* ── 최저임금 기준 연도 (2026 / 2027) ─────────────────── */
+.year-switch { display: inline-flex; gap: 4px; padding: 3px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--field); }
+.year-switch button { padding: 6px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-3); font-size: 12px; font-weight: 800; cursor: pointer; }
+.year-switch button.is-active { background: var(--brand); color: var(--on-brand); }

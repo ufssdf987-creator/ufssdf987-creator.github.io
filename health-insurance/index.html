@@ -160,8 +160,16 @@
       <section class="card">
         <div class="card-head">
           <h2>직장가입자 vs 지역가입자</h2>
-          <p class="card-sub">같은 소득·재산이라도 어느 쪽 가입자인지에 따라 매달 나가는 건강보험료가 달라집니다. 2026년 기준으로 나란히 계산합니다.</p>
+          <p class="card-sub">같은 소득·재산이라도 어느 쪽 가입자인지에 따라 매달 나가는 건강보험료가 달라집니다. 기준 연도를 골라 나란히 계산합니다.</p>
         </div>
+        <div class="year-row">
+          <span class="year-label">기준 연도</span>
+          <div class="year-toggle" role="group" aria-label="기준 연도">
+            <button type="button" data-ui-year="2026" class="is-active">2026년</button>
+            <button type="button" data-ui-year="2027">2027년</button>
+          </div>
+        </div>
+        <p class="field-help" id="yearNote">2026년은 건강보험료율 7.19%, 장기요양보험료율 0.9448%(건보료의 13.14%)입니다. 2027년에도 건강보험료율은 7.19%로 같고, <strong>장기요양만 0.9994%(건보료의 13.90%)</strong>로 오릅니다.</p>
 
         <div class="field">
           <div class="field-label-row">

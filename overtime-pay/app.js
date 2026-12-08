@@ -63,6 +63,7 @@
 
   /* ── 상태 ─────────────────────────────────────────────── */
   var state = {
+    year: 2026,
     wage: D.RULES.minWage,
     hoursPerDay: 8,
     daysPerWeek: 5,
@@ -169,6 +170,7 @@
 
   function inputs() {
     return {
+      year: state.year,
       hourlyWage: state.wage,
       hoursPerDay: state.hoursPerDay,
       daysPerWeek: state.daysPerWeek,
@@ -256,10 +258,11 @@
       b.classList.toggle('is-active', Number(b.getAttribute('data-wage')) === state.wage);
     });
 
-    var belowMin = state.wage < D.RULES.minWage;
+    var belowMin = state.wage < D.wageCfg(state.year).minWage;
+    var W = D.wageCfg(state.year);
     el.minWageBadge.textContent = belowMin
-      ? '최저임금보다 ' + wonUnit(D.RULES.minWage - state.wage) + ' 낮음'
-      : '2026 최저임금 ' + won(D.RULES.minWage) + '원';
+      ? '최저임금보다 ' + wonUnit(W.minWage - state.wage) + ' 낮음'
+      : state.year + ' 최저임금 ' + won(W.minWage) + '원';
     el.minWageBadge.classList.toggle('is-warn', belowMin);
   }
 
@@ -357,8 +360,8 @@
     var f = dt.flags;
 
     if (f.belowMinimumWage) {
-      out.push({ cls: 'is-warn', html: '시급이 2026년 최저임금 <strong>' + won(D.RULES.minWage) + '원</strong>보다 <strong>' +
-        won(D.RULES.minWage - dt.input.hourlyWage) + '원</strong> 낮습니다. 수습 3개월 이내(9,288원)가 아니라면 최저임금법 위반입니다.' });
+      out.push({ cls: 'is-warn', html: '시급이 ' + dt.year + '년 최저임금 <strong>' + won(dt.minWage.base) + '원</strong>보다 <strong>' +
+        won(dt.minWage.base - dt.input.hourlyWage) + '원</strong> 낮습니다. 수습 3개월 이내(' + won(dt.minWage.probation) + '원)가 아니라면 최저임금법 위반입니다.' });
     }
     if (f.noHolidayShortHours) {
       out.push({ cls: 'is-warn', html: '주 소정근로 <strong>' + hoursText(dt.weeklyScheduled) + '</strong>은 15시간 미만이라 주휴수당이 없습니다. 주휴 포함 시급이 ' +
@@ -394,8 +397,24 @@
     return out[0];
   }
 
+  function syncYearUi() {
+    $$('[data-year-btn]').forEach(function (btn) {
+      var on = Number(btn.getAttribute('data-year-btn')) === state.year;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var note = $('#yearNote');
+    if (note) {
+      var W = D.wageCfg(state.year);
+      note.innerHTML = state.year === 2027
+        ? '2027년 적용 최저임금 <strong>' + nf.format(W.minWage) + '원</strong>(월 209시간 ' + nf.format(W.monthly) + '원) · 수습 감액 ' + nf.format(W.probation) + '원. 1월분부터 국민연금 10%·장기요양 0.9994%도 함께 반영됩니다.'
+        : '2026년 적용 최저임금 <strong>' + nf.format(W.minWage) + '원</strong>(월 209시간 ' + nf.format(W.monthly) + '원) 기준입니다. 2027년은 <strong>10,700원</strong>으로, 위 연도를 2027로 바꾸면 바로 계산됩니다.';
+    }
+  }
+
   function renderResult() {
     var dt = D.calc(inputs());
+    syncYearUi();
 
     var parts = amountParts(dt.monthlyGross);
     el.payMain.textContent = parts.main;
@@ -454,7 +473,7 @@
   function shareText() {
     var dt = D.calc(inputs());
     var lines = [
-      '⏰ 주휴·연장수당 정리 (2026 최저시급 10,320원)',
+      '⏰ 주휴·연장수당 정리 (' + dt.year + ' 최저시급 ' + nf.format(dt.minWage.base) + '원)',
       '· 시급 ' + won(dt.input.hourlyWage) + '원 · 주 ' + hoursText(dt.weeklyScheduled) + ' (' + dt.input.daysPerWeek + '일 × ' + dt.input.hoursPerDay + '시간)' +
         ' · ' + dt.input.businessSizeLabel,
       '· 주휴수당 ' + won(dt.weekly.holidayPay) + '원 (주휴 ' + hoursText(dt.holidayHours) + ')',
@@ -658,6 +677,18 @@
 
   /* ── 이벤트 ───────────────────────────────────────────── */
   function bindEvents() {
+    (function () {
+      var btns = $$('[data-year-btn]');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.year = Number(btn.getAttribute('data-year-btn')) === 2027 ? 2027 : 2026;
+          syncYearUi();
+          renderResult();
+          saveState();
+        });
+      });
+    })();
+
     $$('.segmented').forEach(function (seg) {
       seg.addEventListener('click', function (e) {
         var btn = e.target.closest ? e.target.closest('button') : null;

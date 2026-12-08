@@ -21,6 +21,7 @@
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
   function won(n) { return nf.format(Math.round(n || 0)); }
+  function manCap(n) { return nf.format(Math.round((n || 0) / 10000)) + '만원'; }
   function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
 
   /** 5,000만원 · 172만 5,000원처럼 읽기 쉽게 */
@@ -57,6 +58,7 @@
   var state = {
     tab: 'rent',
     rent: {
+      year: 2026, youth: false,
       salary: 45000000, income: 33000000, incomeAuto: true,
       monthly: 550000, months: 12, area: 59, price: 300000000, tax: 1200000,
       region: 0, head: true, address: true, multi: false,
@@ -164,6 +166,9 @@
     el.rtPrice = $('#rtPrice');
     el.rtPriceBadge = $('#rtPriceBadge');
     el.rtRegionGroup = $('#rtRegionGroup');
+    el.rtYearGroup = $('#rtYearGroup');
+    el.rtYouth = $('#rtYouth');
+    el.rtYearNote = $('#rtYearNote');
     el.rtSpouseGroup = $('#rtSpouseGroup');
     el.rtSpouseFields = $('#rtSpouseFields');
     el.rtSpouseSalary = $('#rtSpouseSalary');
@@ -386,6 +391,8 @@
   /* ── 탭 1: 월세 세액공제 ──────────────────────────────── */
   function rentInput() {
     return {
+      year: state.rent.year,
+      youth: state.rent.youth,
       salary: state.rent.salary,
       income: state.rent.income,
       monthlyRent: state.rent.monthly,
@@ -428,6 +435,13 @@
     el.rtSpouseMonthlyBadge.textContent = wonShort(state.rent.spouseMonthly);
     el.rtSpouseFields.hidden = !state.rent.spouse;
     syncGroup(el.rtRegionGroup, 'rt-region', state.rent.region);
+    syncGroup(el.rtYearGroup, 'rt-year', state.rent.year);
+    if (el.rtYouth) el.rtYouth.checked = !!state.rent.youth;
+    if (el.rtYearNote) {
+      el.rtYearNote.innerHTML = state.rent.year === 2027
+        ? '2027년 1월 1일 이후 낸 월세부터 <strong>연 1,400만원</strong>까지 공제 대상이고, 만 15~34세 청년은 소득구간과 관계없이 <strong>17%</strong>(2029년까지)입니다.'
+        : '2026년에 낸 월세는 <strong>연 1,000만원</strong> 한도입니다. 2027년 1월분부터는 한도 1,400만원·청년 17%가 적용되어, 위 기준을 2027로 바꾸면 바로 비교할 수 있습니다.';
+    }
     syncGroup(el.rtSpouseGroup, 'rt-spouse', state.rent.spouse ? 1 : 0);
     syncGroup(el.rtSpouseRegionGroup, 'rt-spouse-region', state.rent.spouseRegion);
     syncChips('rt-salary', state.rent.salary);
@@ -456,9 +470,9 @@
     html += row('연간 월세', won(r.annualRent) + '원', r.months + '개월 납부', 'is-dim');
     if (r.spouse.enabled) {
       html += row('배우자 월세', won(r.spouse.annualRent) + '원',
-        r.spouse.excess > 0 ? '합산 한도 초과 ' + wonShort(r.spouse.excess) + ' 차감' : '부부 합산 1,000만원 이내');
+        r.spouse.excess > 0 ? '합산 한도 초과 ' + wonShort(r.spouse.excess) + ' 차감' : '부부 합산 ' + manCap(r.cap) + ' 이내');
     }
-    html += row('공제 대상 월세', won(totalBase) + '원', '연 1,000만원 한도');
+    html += row('공제 대상 월세', won(totalBase) + '원', '연 ' + manCap(r.cap) + ' 한도');
     html += row('공제율', r.rateLabel, '총급여 ' + wonShort(r.salary) + ' · 종합소득 ' + wonShort(r.income));
     html += row('세액공제', won(r.totalCredit) + '원',
       r.spouse.enabled ? '세대주 ' + won(r.credit) + ' + 배우자 ' + won(r.spouse.credit) : '공제 대상 × 공제율');
@@ -475,8 +489,8 @@
 
     el.rtMeterFill.style.width = (r.capUsedRate * 100).toFixed(2) + '%';
     el.rtMeterFill.setAttribute('data-tone', r.capUsedRate > 0.999 ? 'warn' : '');
-    el.rtMeterLeft.textContent = '연 1,000만원 한도 ' + Math.round(r.capUsedRate * 100) + '%';
-    el.rtMeterRight.textContent = '한도 1,000만원';
+    el.rtMeterLeft.textContent = '연 ' + manCap(r.cap) + ' 한도 ' + Math.round(r.capUsedRate * 100) + '%';
+    el.rtMeterRight.textContent = '한도 ' + manCap(r.cap);
 
     renderElig(el.rtElig, r.reasons);
 
@@ -493,7 +507,7 @@
         '원</strong>만 반영되고 ' + won(r.lost) + '원은 사라집니다(이월 없음). 낼 세금이 이것뿐이라면 공제가 커도 환급은 늘지 않습니다.';
     } else if (r.annualRent > S.RULES.rent.cap) {
       nextTitle = '한도 초과분은 공제되지 않습니다';
-      next = '연간 월세 <strong>' + won(r.annualRent) + '원</strong> 중 1,000만원까지만 공제됩니다. 넘는 ' +
+      next = '연간 월세 <strong>' + won(r.annualRent) + '원</strong> 중 ' + manCap(r.cap) + '까지만 공제됩니다. 넘는 ' +
         wonShort(r.annualRent - S.RULES.rent.cap) + '은 공제 대상이 아니니, 탭 3에서 <strong>현금영수증 30% 소득공제</strong>로 돌리는 편이 나은지 비교해 보세요.';
     } else if (r.rate === S.RULES.rent.rateLow) {
       nextTitle = '17% 구간입니다';
@@ -547,7 +561,7 @@
       '공제율 ' + r.rateLabel + ' · 공제 대상 ' + won(r.base + (r.spouse.enabled ? r.spouse.base : 0)) + '원\n' +
       '세액공제 ' + won(r.totalCredit) + '원 + 지방소득세 ' + won(r.local) + '원 = ' + won(r.total) + '원\n' +
       (r.capped ? '산출세액 한도로 ' + won(r.lost) + '원 소멸(이월 없음)\n' : '') +
-      (r.spouse.enabled ? '배우자 추가 공제 ' + won(r.spouse.credit) + '원 포함(부부 합산 1,000만원)\n' : '') +
+      (r.spouse.enabled ? '배우자 추가 공제 ' + won(r.spouse.credit) + '원 포함(부부 합산 ' + manCap(r.cap) + ')\n' : '') +
       '계산: ' + (CFG.siteUrl || 'https://ufssdf987-creator.github.io/monthly-rent-tax/');
   }
 
@@ -1159,6 +1173,19 @@
       renderRent();
       saveState();
     });
+    bindGroup(el.rtYearGroup, 'rt-year', function (v) {
+      state.rent.year = Number(v) === 2027 ? 2027 : 2026;
+      syncRentForm();
+      renderRent();
+      saveState();
+    });
+    if (el.rtYouth) {
+      el.rtYouth.addEventListener('change', function () {
+        state.rent.youth = !!el.rtYouth.checked;
+        renderRent();
+        saveState();
+      });
+    }
     bindGroup(el.rtRegionGroup, 'rt-region', function (v) {
       state.rent.region = Number(v);
       syncRentForm();

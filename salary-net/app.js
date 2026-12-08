@@ -29,6 +29,7 @@
   /* ── 상태 ─────────────────────────────────────────────── */
   var STORE = 'sn.state.v1';
   var state = {
+    year: 2026,            // 계산 기준 연도 (2027년 1월분부터 요율이 바뀝니다)
     salary: 5000,          // 만원
     target: 300,           // 만원
     dependents: 0,
@@ -77,6 +78,8 @@
     el.appVersion = $('#appVersion');
     el.tabs = [$('#tabSalary'), $('#tabReverse')];
     el.panels = [$('#panelSalary'), $('#panelReverse')];
+    el.yearBtns = $$('[data-year]');
+    el.yearNote = $('#year-note');
   }
 
   /* ── 입력 도우미 ───────────────────────────────────────── */
@@ -92,6 +95,7 @@
   /* ── 조건 묶음 ─────────────────────────────────────────── */
   function options() {
     return {
+      year: state.year,
       dependents: state.dependents,
       children: state.children,
       meal: state.mealOn ? 200000 : 0,
@@ -104,6 +108,7 @@
   function render() {
     var opt = options();
     var r = C.calc({
+      year: opt.year,
       annualSalary: Math.max(0, state.salary) * 10000,
       dependents: opt.dependents,
       children: opt.children,
@@ -125,13 +130,15 @@
     el.statRateNote.textContent = '실효세율 ' + pct(r.net.effectiveTaxRate) + ' · 4대보험 ' + pct(r.net.socialRate);
 
     /* 급여명세서 */
+    var sr = r.socialRates || C.ratesFor(r.year);
+    var pct1 = function (v) { return (v * 100).toFixed(4).replace(/0+$/, '').replace(/\.$/, '') + '%'; };
     var incomeTaxMonthly = floorTo(r.income.determinedTax / 12, 10);
     var localMonthly = Math.max(0, r.income.taxMonthly - incomeTaxMonthly);
     var rows = [
       ['세전 월급여', r.monthlyGross, ''],
-      ['－ 국민연금 (4.75%)', -r.social.monthly.nps, '기준소득월액 ' + man(r.social.monthly.npsBase)],
-      ['－ 건강보험 (3.595%)', -r.social.monthly.health, ''],
-      ['－ 장기요양 (0.4724%)', -r.social.monthly.ltc, '건강보험료의 13.14%'],
+      ['－ 국민연금 (' + pct1(sr.npsRate) + ')', -r.social.monthly.nps, '기준소득월액 ' + man(r.social.monthly.npsBase)],
+      ['－ 건강보험 (' + pct1(sr.healthRate) + ')', -r.social.monthly.health, ''],
+      ['－ 장기요양 (' + pct1(sr.ltcRate) + ')', -r.social.monthly.ltc, r.year === 2027 ? '건강보험료의 13.90%' : '건강보험료의 13.14%'],
       ['－ 고용보험 (0.9%)', -r.social.monthly.employment, '실업급여·고용안정'],
       ['－ 소득세', -incomeTaxMonthly, '결정세액의 1/12'],
       ['－ 지방소득세', -localMonthly, '소득세의 10%']
@@ -146,6 +153,7 @@
 
     /* 연봉 인상 시뮬 */
     var raises = C.raiseTable({
+      year: opt.year,
       annualSalary: Math.max(0, state.salary) * 10000,
       dependents: opt.dependents,
       children: opt.children,
@@ -186,7 +194,22 @@
 
     /* 역산 탭 */
     renderReverse();
+    paintYear();
     save();
+  }
+
+  /* ── 기준 연도 표시 ───────────────────────────────────── */
+  function paintYear() {
+    (el.yearBtns || []).forEach(function (btn) {
+      var on = Number(btn.getAttribute('data-year')) === state.year;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (el.yearNote) {
+      el.yearNote.innerHTML = state.year === 2027
+        ? '<strong>2027년 1월분부터</strong> 국민연금이 9.5% → <strong>10%</strong>(근로자 5%), 장기요양이 0.9448% → <strong>0.9994%</strong>(건강보험료의 13.90%)로 오릅니다. 건강보험료율 7.19%와 고용보험 0.9%는 그대로입니다(고용보험 1.0% 인상안은 시행령 공포 전).'
+        : '<strong>2026년 귀속</strong> 기준입니다. 2027년 1월분부터는 위 연도를 <strong>2027</strong>로 바꿔 보세요 — 국민연금 10%, 장기요양 0.9994%가 적용됩니다.';
+    }
   }
 
   function renderReverse() {
@@ -229,6 +252,7 @@
       ['salary', 'target', 'dependents', 'children', 'car', 'childcare'].forEach(function (k) {
         if (typeof s[k] === 'number' && isFinite(s[k])) state[k] = s[k];
       });
+      if (s.year === 2027 || s.year === 2026) state.year = s.year;
       if (typeof s.mealOn === 'boolean') state.mealOn = s.mealOn;
       if (s.tab === 'reverse') state.tab = 'reverse';
     } catch (e) { /* 무시 */ }
@@ -259,6 +283,13 @@
 
   /* ── 이벤트 ───────────────────────────────────────────── */
   function bind() {
+    (el.yearBtns || []).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.year = Number(btn.getAttribute('data-year')) === 2027 ? 2027 : 2026;
+        render();
+      });
+    });
+
     el.salary.addEventListener('input', function () {
       state.salary = Math.max(0, Math.min(readMan(el.salary), 100000));
       el.salaryWon.textContent = '= ' + won(state.salary * 10000) + ' · 월 ' + won(state.salary * 10000 / 12) + ' (세전)';
