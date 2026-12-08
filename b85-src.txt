@@ -1,0 +1,92 @@
+<style>.pb-img{max-width:100%;height:auto;border-radius:12px;margin:10px 0 6px;display:block;}.pb-cap{font-size:12px;color:#9ca3af;margin:0 0 20px;line-height:1.6;}.pb-h2{font-size:20px;color:#ffffff;margin:34px 0 10px;line-height:1.5;}.pb-h3{font-size:17px;color:#ffffff;margin:26px 0 8px;}.pb-note{background:#242424;border-left:4px solid #ff7357;border-radius:8px;padding:14px 16px;margin:22px 0;font-size:14px;line-height:1.9;color:#f2f2f2;}.pb-note strong{color:#ff9a82;}.pb-quote{background:#1f1f1f;border:1px solid #3a3a3a;border-radius:12px;padding:16px 18px;margin:22px 0;font-size:15px;line-height:1.9;color:#e8e3da;}.pb-more{border-top:1px solid #3d3d3d;margin-top:34px;padding-top:18px;}.pb-more-t{font-size:13px;color:#9ca3af;margin:0 0 8px;}.pb-more a{color:#ffb4a3;text-decoration:underline;font-size:14px;line-height:1.9;}.pb-hl{color:#ff9a82;font-weight:700;}.pb-t{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0;}.pb-t th,.pb-t td{border:1px solid #555;padding:8px;text-align:left;vertical-align:top;}.pb-t th{background:#ff7357;color:#111111;font-weight:700;}.pb-t td{background:#222;color:#f2f2f2;}.pb-cta{background:#242424;border:1px solid #3d3d3d;border-radius:14px;padding:20px;margin:26px 0 12px;}.pb-cta-k{font-size:12px;color:#9ca3af;margin:0 0 6px;}.pb-cta-t{font-size:17px;font-weight:700;color:#fff;margin:0 0 8px;line-height:1.5;}.pb-cta-d{font-size:14px;line-height:1.75;color:#d4d4d4;margin:0 0 14px;}.pb-cta-btn{display:inline-block;background:#ff7357;color:#111111;font-size:14px;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:8px;}</style>
+<img class="pb-img" src="https://ufssdf987-creator.github.io/img/blogger/life-ledger85/blogger-life-ledger85-1-summary.png" alt="생활 가계부 요약 화면 — 이번 기간 실제 남은 현금 2,931,098원, 예정 출금까지 내면 1,856,898원, 현금·계좌이체 697,900원·체크카드 0원·신용카드 335,800원">
+<p class="pb-cap">화면의 금액은 전부 체험용 예시입니다. 실제로 적은 값은 방문자 기기 안에만 저장됩니다.</p>
+<p>카드를 긁은 날과 통장에서 돈이 빠지는 날은 다릅니다.</p>
+<p>그래서 월말에 장부를 열면 '이번 달에 얼마 썼나'와 '통장에 얼마 남았나'가 따로 놉니다. 신용카드 값을 이번 달 지출에 한 번 넣고, 결제일에 또 한 번 빼는 순간 숫자가 어긋나기 시작합니다.</p>
+<p>현금·체크·신용카드를 처음부터 나눠 세고, 맨 위에 <span class="pb-hl">실제로 쓸 수 있는 남은 현금 하나만 크게</span> 보여 주는 생활 가계부를 만들었습니다.</p>
+
+<h2 class="pb-h2">1. 장부가 안 맞는 이유는 계산이 아니라 '시점'입니다</h2>
+<p>가계부가 틀어지는 건 덧셈을 못 해서가 아닙니다. 같은 돈이 두 번 잡히거나, 아직 안 나간 돈을 이미 나간 것으로 세기 때문입니다.</p>
+<table class="pb-t">
+<tr><th>결제수단</th><th>돈이 빠지는 때</th><th>장부에서 필요한 처리</th></tr>
+<tr><td>현금·계좌이체</td><td>그날 바로</td><td>그날 소비로 기록</td></tr>
+<tr><td>체크카드</td><td>그날 바로(통장)</td><td>그날 소비로 기록 + 즉시 출금</td></tr>
+<tr><td>신용카드</td><td>다음 달 카드사 결제일</td><td>이번 달엔 '쓴 돈'으로만, 통장 출금은 다음 달</td></tr>
+<tr><td>고정지출(계좌이체)</td><td>매달 정해진 날</td><td>한 번 등록하면 자동 적용 + 출금 완료 체크</td></tr>
+<tr><td>고정지출(카드)</td><td>다음 달 카드 대금</td><td>카드 실적에도 함께 잡고 대금은 다음 달로</td></tr>
+<tr><td>저축</td><td>이체한 날</td><td>소비가 아니라 따로 빼서 계산</td></tr>
+</table>
+<p>이 여섯 줄을 손으로 맞추면 한 달에 한 번은 반드시 틀립니다. 카드값을 두 번 빼거나, 아예 빼먹거나, 고정비를 잊는 식입니다. 앱은 이 여섯 줄을 각각 다른 칸에 담아 두고 합계에서 섞이지 않게 계산합니다.</p>
+
+<h2 class="pb-h2">2. 맨 위에 '실제 남은 현금' 하나만 크게</h2>
+<p>요약 화면에서 제일 먼저 보이는 건 총지출도, 저축률도 아닙니다. 이번 기간에 <span class="pb-hl">지금 쓸 수 있는 현금</span>입니다.</p>
+<p>예시 화면에서는 2,931,098원입니다. 수입 3,296,998원에서 현금·체크로 나간 5,900원과 이미 출금 완료된 360,000원을 빼고, 저축 0원을 뺀 값입니다. 계산식이 숫자 바로 아래에 같이 적혀서, 왜 이 금액인지 매번 확인할 수 있습니다.</p>
+<p>그 아래에 결제수단을 세 칸으로 나눠 붙였습니다. 현금·계좌이체 697,900원, 체크카드 0원, 신용카드 335,800원입니다. <span class="pb-hl">현금과 체크는 '즉시 출금', 신용카드는 '다음 달 청구'</span>라고 표시가 다릅니다.</p>
+<p>한 줄 더 있습니다. 예정 출금까지 내면 남는 금액입니다. 고정지출 630,000원, 카드 대금 144,200원, 고정저축 300,000원까지 계산하면 1,856,898원이 남습니다. 통장에 찍힌 숫자와 실제로 쓸 수 있는 돈은 다르기 때문에, 두 숫자를 같이 보여 줍니다.</p>
+<div class="pb-note"><strong>신용카드를 '다음 달'로 두는 이유</strong><br>카드로 쓴 335,800원은 이번 달에 이미 나간 돈이 아닙니다. 장부에서는 이번 달 소비로만 세고, 통장 출금은 다음 달 카드사 결제일에 잡습니다. 이렇게 하면 같은 돈이 두 달에 걸쳐 두 번 빠지는 일이 없습니다.</div>
+
+<h2 class="pb-h2">3. 통장에서 나간 돈과 아직 안 나간 돈</h2>
+<img class="pb-img" src="https://ufssdf987-creator.github.io/img/blogger/life-ledger85/blogger-life-ledger85-2-cashout.png" alt="이번 달 통장 출금 화면 — 통장에서 나가는 돈 365,900원, 전월 신용카드 대금 국민카드 298,000원 출금 완료, 삼성카드 144,200원 예정">
+<p class="pb-cap">카드 대금은 카드사별로 나뉘고, 결제일이 지나 체크한 카드만 출금 완료로 바뀝니다.</p>
+<p>두 번째 카드는 '통장 출금'만 모아 봅니다. 이번 기간에 나간 돈 365,900원, 아직 안 나간 예정 출금 1,074,200원입니다.</p>
+<p>전월 신용카드 대금은 카드사별로 갈라서 보여 줍니다. 예시에서 국민카드 298,000원은 12월 14일 결제분으로 출금 완료 체크가 되어 있고, 삼성카드 144,200원은 12월 25일 결제 예정입니다. 카드를 두 장 쓰면 결제일이 달라서, 한 덩어리로 뭉치면 통장 잔고와 절대 맞지 않습니다.</p>
+<p>체크를 누르면 남은 현금에서 그 금액이 바로 빠집니다. 반대로 체크를 풀면 '예정 출금'으로 돌아갑니다. 실제로 결제가 됐는지 확인하는 순서와 화면의 순서가 같습니다.</p>
+
+<h2 class="pb-h2">4. 고정지출은 한 번만 등록하면 달마다 알아서</h2>
+<img class="pb-img" src="https://ufssdf987-creator.github.io/img/blogger/life-ledger85/blogger-life-ledger85-3-fixed-check.png" alt="고정지출 확인 화면 — 이번 기간 1,179,000원, 출금 완료 1건 62,000원, 남은 출금 예정 930,000원, 자동차 보험 출금 완료 체크">
+<p class="pb-cap">항목마다 출금일이 적혀 있고, 실제로 빠진 것만 체크합니다.</p>
+<p>관리비·통신비·보험·대출·적금처럼 매달 나가는 돈은 한 번만 등록합니다. 그러면 어느 달을 열어도 그 달 출금일에 맞춰 자동으로 들어와 있습니다.</p>
+<p>예시에서는 6건 1,179,000원입니다. 이 중 카드로 나가는 187,000원을 빼면 통장에서 실제로 빠지는 돈은 992,000원이고, 62,000원은 출금 완료, 930,000원은 아직 예정입니다.</p>
+<p>출금일을 29~31일로 정한 항목도 걱정하지 않아도 됩니다. 2월에는 28일, 윤년인 2028년 2월에는 29일로 그달 마지막 날에 자동으로 맞춰집니다. 달마다 달력이 달라지는 걸 사람이 외우고 있을 필요가 없습니다.</p>
+<p>이번 달만 금액이 올랐거나 한 번 건너뛰어야 할 때는 그 달에서만 바꿀 수 있습니다. 다른 달 기록은 그대로 남습니다.</p>
+
+<h2 class="pb-h2">5. 무지출 Day는 '안 쓴 날'을 세는 방식으로</h2>
+<img class="pb-img" src="https://ufssdf987-creator.github.io/img/blogger/life-ledger85/blogger-life-ledger85-4-calendar.png" alt="무지출 달력 — 이번 달 무지출 5일, 지출한 날 4일, 변동 지출 합계 154,700원, 지난 하루 평균 17,189원">
+<p class="pb-cap">지난 9일 가운데 무지출 5일, 지출한 날 4일입니다. 앞으로 올 날짜는 아직 세지 않습니다.</p>
+<p>무지출 Day는 고정비·저축·수입을 뺀 <span class="pb-hl">변동 지출이 0원인 날</span>입니다. 관리비가 빠진 날, 적금이 나간 날은 지출이 있어도 무지출로 칩니다. 그래야 '내가 오늘 돈을 썼나'만 남습니다.</p>
+<p>예시 화면은 무지출 5일, 지출한 날 4일입니다. 변동 지출 합계는 154,700원이고, 지난 9일로 나누면 하루 평균 17,189원입니다.</p>
+<p>고정비가 잡히는 날은 점으로 따로 표시됩니다. 고정비까지 더한 '이번 달 총지출'과 무지출 Day는 다른 숫자라는 걸 달력에서 바로 구분할 수 있습니다.</p>
+<div class="pb-note"><strong>아직 오지 않은 날은 세지 않습니다</strong><br>9일까지 열었는데 30일치 무지출을 세면 0원이 됩니다. 그래서 무지출도, 하루 평균도 지난 날짜만 셉니다. 앞날짜에 미리 적어 둔 기록도 합계에서는 빠집니다.</div>
+
+<h2 class="pb-h2">6. 한 달을 주 단위로 쪼개 보면 남는 날이 보입니다</h2>
+<img class="pb-img" src="https://ufssdf987-creator.github.io/img/blogger/life-ledger85/blogger-life-ledger85-5-weekly.png" alt="주간 예산 추적 — 이번 기간 5주, 비고정비 목표 1,480,000원을 5주로 나눈 주당 296,000원, 1주 89,600원 2주 65,100원 사용">
+<p class="pb-cap">월 예산만 보면 월말에 몰아서 후회합니다. 주 단위로 끊으면 이번 주에 얼마 남았는지가 바로 보입니다.</p>
+<p>비고정비 목표 1,480,000원을 이번 기간의 주 수로 나눕니다. 예시는 5주라서 주당 296,000원입니다.</p>
+<p>1주에 89,600원, 2주에 65,100원을 썼습니다. 남은 금액이 206,400원, 230,900원처럼 같이 나오니까 '이번 주는 아직 괜찮다'를 숫자로 판단할 수 있습니다.</p>
+<p>주는 일요일 시작으로 끊고, 기간 밖 날짜는 빼고 계산합니다. 가계부 시작일을 급여일인 25일로 바꾸면 기간도 주 수도 자동으로 다시 잡힙니다.</p>
+
+<h2 class="pb-h2">7. 부업 수입은 적지 않아도 자동으로 더해집니다</h2>
+<img class="pb-img" src="https://ufssdf987-creator.github.io/img/blogger/life-ledger85/blogger-life-ledger85-6-side-ledger.png" alt="수입 화면 — 본업 급여 3,200,000원, 부업 자동 연동 4건 96,998원, 합계 3,296,998원, 부업 가계부 수입 자동 합산 설정">
+<p class="pb-cap">같은 사이트의 부업 수입 가계부에 적은 금액을 세후 순수익만 골라 더합니다.</p>
+<p>생활비는 생활 가계부에, 부업 수입은 부업 가계부에 따로 적으면 두 장부가 계속 어긋납니다.</p>
+<p>그래서 부업 가계부에 적은 이번 기간 수입을 자동으로 읽어와 '부업(자동 연동)' 한 줄로 더합니다. 예시에서는 4건 96,998원입니다.</p>
+<p>여기서 더하는 건 <span class="pb-hl">세율 0%·3.3%·8.8%를 뺀 현금 실수령</span>뿐입니다. 환불된 건과 제품으로 받은 현물은 빠집니다. 통장에 실제로 들어온 돈만 생활비 계산에 섞여야 하기 때문입니다.</p>
+<p>필요 없으면 스위치를 끄면 됩니다. 그러면 부업 수입은 생활 가계부에서 빠지고, 직접 적은 기타 수입만 더해집니다.</p>
+
+<h2 class="pb-h2">8. 입력은 '바로 입력' 버튼 하나로 끝냅니다</h2>
+<img class="pb-img" src="https://ufssdf987-creator.github.io/img/blogger/life-ledger85/blogger-life-ledger85-7-quick-add.png" alt="지출 기록 입력 화면 — 날짜 2026.12.09, 결제수단 원터치 칩, 구분 지출, 금액 입력란, 하단에 드래그로 옮길 수 있는 바로 입력 버튼">
+<p class="pb-cap">오른쪽 아래 '바로 입력' 버튼은 길게 끌어서 원하는 위치로 옮길 수 있습니다.</p>
+<p>기록이 귀찮으면 장부는 반드시 끊깁니다. 그래서 입력 동선을 짧게 만들었습니다.</p>
+<p>화면 어디서든 '바로 입력' 버튼을 짧게 누르면 입력 칸으로 이동해서 금액 칸에 커서가 갑니다. 길게 끌면 버튼 위치가 바뀌고, 그 위치는 다음에 열어도 그대로입니다. 한 손으로 쓰는 자리로 옮겨 두면 됩니다.</p>
+<p>날짜는 오늘로 자동 입력되고, 결제수단은 현금·체크·카드사별 칩으로 한 번에 고릅니다. 직전에 쓴 결제수단을 기억하니까 장보기처럼 같은 수단으로 여러 번 적을 때는 손이 덜 갑니다.</p>
+<p>저장하면 <span class="pb-hl">'식비 12,000원 기록 · 남은 현금 얼마'</span>가 바로 뜹니다. 저장할 때마다 남은 현금이 어떻게 줄었는지 보이는 게, 장부를 계속 쓰게 만드는 힘입니다.</p>
+
+<h2 class="pb-h2">9. 월말엔 결산 카드 한 장으로 보냅니다</h2>
+<img class="pb-img" src="https://ufssdf987-creator.github.io/img/blogger/life-ledger85/blogger-life-ledger85-8-report-card.png" alt="1080x1350 월간 결산 카드 — 2026년 12월 결산, 실제 남은 현금 2,931,098원, 수입 3,296,998원, 지출 1,033,700원, 무지출 Day 5일, 많이 쓴 분류">
+<p class="pb-cap">이미지 저장 버튼을 누르면 1080×1350 카드가 만들어집니다. 금액은 모두 예시입니다.</p>
+<p>장부를 혼자만 보고 끝내면 금방 잊습니다. 그래서 이달 결산을 세 가지로 뽑을 수 있게 했습니다.</p>
+<p>카톡·문자에 붙여넣을 <span class="pb-hl">요약 텍스트</span>, 저장해서 보낼 <span class="pb-hl">1080×1350 카드 이미지</span>, 휴대폰 공유 시트로 바로 보내는 기능입니다. 핵심 요약은 실제 남은 현금·수입·지출·결제수단별 금액·저축률·무지출 Day·많이 쓴 곳 세 줄입니다.</p>
+<p>상세 내역까지 넣는 건 기본으로 꺼 두었습니다. 가족에게 보내는 결산에 항목 하나하나가 다 들어가면 아무도 안 읽습니다.</p>
+
+<h2 class="pb-h2">10. 기록은 기기에만 남습니다</h2>
+<p>입력한 값은 서버로 보내지 않습니다. 로그인도, 회원가입도, 설치도 필요 없습니다. 브라우저 저장소에만 남습니다.</p>
+<p>대신 기기나 브라우저를 바꾸면 사라집니다. 그래서 JSON 백업과 CSV 내보내기를 넣었습니다. CSV는 엑셀이나 스프레드시트에서 바로 열립니다.</p>
+<p>휴대폰 브라우저 메뉴에서 홈 화면에 추가하면 주소창 없이 앱처럼 열립니다. 안드로이드는 설치 안내가 자동으로 뜨고, 아이폰은 공유 버튼에서 '홈 화면에 추가'를 고르면 됩니다.</p>
+
+<h3 class="pb-h3">한 달에 한 번, 이 두 줄만 확인하면 됩니다</h3>
+<p>① 맨 위의 남은 현금이 통장 잔고와 비슷한지 본다. ② 다음 달로 넘어간 카드 대금이 얼마인지 본다.</p>
+<p>이 두 줄이 맞으면 장부는 다시 믿을 수 있는 숫자가 됩니다. 반대로 이 두 줄이 틀리면, 열심히 적은 기록이 오히려 판단을 흐립니다.</p>
+<div class="pb-cta"><p class="pb-cta-k">생활 가계부</p><p class="pb-cta-t">남은 현금·카드 대금·무지출 Day까지 한 화면에</p><p class="pb-cta-d">현금·체크·신용카드 분리 계산, 카드사별 익월 대금, 고정지출 자동 반복과 출금 완료 체크, 무지출 달력과 주간 예산, 부업 수입 자동 연동. 설치와 로그인 없이 무료입니다.</p><p style="margin:0"><a class="pb-cta-btn" href="https://ufssdf987-creator.github.io/life-ledger/" target="_blank" rel="noopener">생활 가계부 열어보기 →</a></p></div>
+<p style="font-size:11px;color:#9ca3af;line-height:1.7">이 앱에는 쿠팡 파트너스 링크가 포함되어 있습니다. 앱 안의 특가 링크를 거쳐 구매가 이루어지면 일정액의 수수료를 받습니다. 본문과 화면의 금액은 모두 체험용 예시입니다.</p>
+<div class="pb-quote">같은 방식으로 정리해 둔 글입니다.<br>→ 부업 장부가 3개월 만에 못 믿을 게 된 이유｜3.3%·8.8%·현물·환불<br>→ 부업 8개를 동시에 돌려봤습니다｜12월 냉정한 중간결산</div>
+<div class="pb-more"><p class="pb-more-t">이어서 읽으면 좋은 글</p><p><a href="https://ufssdf987.blogspot.com/2026/12/3-3388.html">부업 장부가 3개월 만에 못 믿을 게 된 이유｜3.3%·8.8%·현물·환불을 한 화면에 넣어봤습니다</a><br><a href="https://ufssdf987.blogspot.com/2026/12/8-12-1.html">부업 8개를 동시에 돌려봤습니다｜12월 냉정한 중간결산, 매일 통장에 찍히는 건 1개였습니다</a><br><a href="https://ufssdf987.blogspot.com/2026/12/33-5-47-9600-2027-1.html">3.3% 뗀 부업, 5월에 47만 9,600원 돌아오는 조건｜2027년 1월 부가세·종합소득세 준비 순서</a></p></div>
