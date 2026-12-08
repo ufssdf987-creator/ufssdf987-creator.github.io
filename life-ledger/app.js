@@ -466,7 +466,7 @@
   function fixedDate(mk, day) {
     var r = periodRange(mk);
     var p = parseMK(mk);
-    var cands = [new Date(p.y, p.m - 1, Math.min(day, dimOf(p.y, p.m - 1)))];
+    var cands = [new Date(p.y, p.m - 1, Math.min(day, dimOf(p.y, p.m)))];
     var nextM = new Date(p.y, p.m, 1);
     cands.push(new Date(nextM.getFullYear(), nextM.getMonth(), Math.min(day, dimOf(nextM.getFullYear(), nextM.getMonth() + 1))));
     for (var i = 0; i < cands.length; i++) {
