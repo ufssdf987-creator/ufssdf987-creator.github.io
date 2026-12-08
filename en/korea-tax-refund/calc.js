@@ -12,19 +12,19 @@
  *  · Global Tax Free published refund rate table (version of 24 Aug 2026): fixed
  *    refund per band up to ₩5,999,999, then 90% of the VAT, floored to ₩100.
  *
- * Reference rates: KRW per 1 unit of currency, 2026-12-02 (USD base 1,327.18).
+ * Reference rates: KRW per 1 unit of currency, 2026-12-08 (USD base 1,327.18).
  */
 (function (global) {
   'use strict';
 
-  var RATE_DATE = '2026-12-02';
+  var RATE_DATE = '2026-12-08';
 
   // KRW per 1 unit. JPY is shown per 100 yen in the UI (rate × 100).
   var RATES = {
-    USD: 1327.18,
-    JPY: 8.2762,
-    EUR: 1443.60,
-    CNY: 198.76,
+    USD: 1312.34,
+    JPY: 8.1859,
+    EUR: 1426.53,
+    CNY: 197.51,
     KRW: 1
   };
 

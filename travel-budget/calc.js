@@ -47,17 +47,17 @@
     airportRate: 50,            // 공항 환전 기본 우대율
     bankRate: 70,               // 은행·모바일 환전 기본 우대율
     privateRate: 85,            // 사설 환전소 기본 우대율
-    usdKrw: 1450                // 면세 계산용 달러 환율 기본값
+    usdKrw: 1312.34             // 면세 계산용 달러 환율 기본값 (2026-12-08 기준)
   };
 
   /* 현지 통화 — unit 개당 krw 원. spread 는 매매기준율 대비 현찰 스프레드(%). */
   var CURRENCIES = [
-    { code: 'JPY', name: '일본 엔', symbol: '¥', suffix: '엔', unit: 100, krw: 940, decimals: 0, spread: 1.75 },
-    { code: 'VND', name: '베트남 동', symbol: '₫', suffix: '동', unit: 1000, krw: 55.5, decimals: 0, spread: 2.5 },
-    { code: 'THB', name: '태국 바트', symbol: '฿', suffix: '바트', unit: 1, krw: 44.5, decimals: 0, spread: 2.5 },
-    { code: 'TWD', name: '대만 달러', symbol: 'NT$', suffix: '대만달러', unit: 1, krw: 45.8, decimals: 0, spread: 2.5 },
-    { code: 'EUR', name: '유로', symbol: '€', suffix: '유로', unit: 1, krw: 1690, decimals: 0, spread: 1.75 },
-    { code: 'USD', name: '미국 달러', symbol: '$', suffix: '달러', unit: 1, krw: 1450, decimals: 0, spread: 1.75 }
+    { code: 'JPY', name: '일본 엔', symbol: '¥', suffix: '엔', unit: 100, krw: 818.6, decimals: 0, spread: 1.75 },
+    { code: 'VND', name: '베트남 동', symbol: '₫', suffix: '동', unit: 1000, krw: 50.6, decimals: 0, spread: 2.5 },
+    { code: 'THB', name: '태국 바트', symbol: '฿', suffix: '바트', unit: 1, krw: 38.77, decimals: 0, spread: 2.5 },
+    { code: 'TWD', name: '대만 달러', symbol: 'NT$', suffix: '대만달러', unit: 1, krw: 39.79, decimals: 0, spread: 2.5 },
+    { code: 'EUR', name: '유로', symbol: '€', suffix: '유로', unit: 1, krw: 1426.53, decimals: 0, spread: 1.75 },
+    { code: 'USD', name: '미국 달러', symbol: '$', suffix: '달러', unit: 1, krw: 1312.34, decimals: 0, spread: 1.75 }
   ];
 
   /* 여행지 프리셋 — 기본 환율·1일 평균 식비/교통/입장료·항공권·숙박 가이드 */

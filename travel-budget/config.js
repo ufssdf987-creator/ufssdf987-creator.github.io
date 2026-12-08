@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.5',
+  version: '1.0.6',
   siteName: '해외여행 경비 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/travel-budget/',
 

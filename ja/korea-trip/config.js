@@ -4,7 +4,7 @@
  * 承認まで空（非表示）のままです。
  */
 window.APP_CONFIG = {
-  version: '1.0.1',
+  version: '1.0.2',
   siteName: '韓国旅行 予算・割り勘・タックスリファンド計算機',
   siteUrl: 'https://ufssdf987-creator.github.io/ja/korea-trip/',
 

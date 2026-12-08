@@ -2,21 +2,21 @@
  * calc.js — Korea trip budget & VAT tax refund estimate
  * Pure functions shared by the page and the tests (QuickJS).
  *
- * Reference rates: KRW per 1 unit of currency, 2026-12-02 (USD base 1,327.18).
+ * Reference rates: KRW per 1 unit of currency, 2026-12-08 (USD base 1,327.18).
  * Refund model: linear interpolation between published refund-operator bands,
  * capped at 90% of the VAT inside the price (10/110).
  */
 (function (global) {
   'use strict';
 
-  var RATE_DATE = '2026-12-02';
+  var RATE_DATE = '2026-12-08';
 
   // KRW per 1 unit. JPY is shown per 100 yen in the UI (rate × 100).
   var RATES = {
-    USD: 1327.18,
-    JPY: 8.2762,
-    EUR: 1443.60,
-    CNY: 198.76,
+    USD: 1312.34,
+    JPY: 8.1859,
+    EUR: 1426.53,
+    CNY: 197.51,
     KRW: 1
   };
 

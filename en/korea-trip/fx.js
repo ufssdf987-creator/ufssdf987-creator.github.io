@@ -94,8 +94,13 @@
   }
 
   var state = { data: readCache(), loading: false, error: false };
+  function disabled() {
+    try { return /(?:^|[?&])fx=off(?:&|$)/.test((root.location && root.location.search) || ''); }
+    catch (e) { return false; }
+  }
 
   function refresh() {
+    if (disabled()) return Promise.resolve(null);
     if (state.loading) return Promise.resolve(state.data);
     state.loading = true;
     state.error = false;
@@ -150,6 +155,7 @@
     isFresh: isFresh,
     ageText: ageText,
     status: function () { return state; },
-    cached: readCache
+    cached: readCache,
+    disabled: disabled
   };
 })(typeof window !== 'undefined' ? window : globalThis);

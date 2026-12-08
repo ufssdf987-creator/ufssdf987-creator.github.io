@@ -4,7 +4,7 @@
  * empty (hidden) until the site is approved.
  */
 window.APP_CONFIG = {
-  version: '1.0.1',
+  version: '1.0.2',
   siteName: 'Korea Travel Budget & Tax Refund Calculator',
   siteUrl: 'https://ufssdf987-creator.github.io/en/korea-trip/',
 
