@@ -91,6 +91,7 @@
 | [ETF 적립식 복리 계산기](https://ufssdf987-creator.github.io/compound-etf/) | 월 적립·배당 재투자로 10~40년 뒤 세후 자산 |
 | [청년도약계좌 계산기](https://ufssdf987-creator.github.io/youth-savings/) | 정부기여금, 5년 만기와 3년 중도해지 손익 |
 | [배당소득세 계산기](https://ufssdf987-creator.github.io/dividend-tax/) | 15.4% 원천징수, 금융소득 2,000만원 종합과세, 건보료 |
+| [월배당 목표 계산기](https://ufssdf987-creator.github.io/dividend-goal/) | 목표 세후 월배당까지 필요 투자금, ISA·연금 절세, 건보료 2,000만원 |
 | [해외주식 양도소득세 계산기](https://ufssdf987-creator.github.io/stock-tax/) | 22%, 250만원 공제, 손익통산 |
 | [연금저축·IRP 계산기](https://ufssdf987-creator.github.io/pension-tax/) | 세액공제 900만원, 연금수령한도·연금소득세 |
 | [은퇴자금 계산기](https://ufssdf987-creator.github.io/retire-simulation/) | 은퇴 시점 총자산, 자산 고갈 나이 시뮬레이션 |

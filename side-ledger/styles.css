@@ -1585,6 +1585,50 @@ input::placeholder { color: var(--muted-2); }
   font-weight: 700;
   color: var(--ink);
 }
+/* 이름 아래 접어 보여 주는 둘째 줄(좁은 화면 전용) */
+.rank-sub { display: none; }
+/* 채널명이 한 글자씩 세로로 쪼개지지 않도록 단어 단위로만 줄바꿈 */
+.rank-table .rk-chan { white-space: normal; word-break: keep-all; line-height: 1.4; }
+
+/* ── 470px 이하: 환불 분석 표를 가로 스크롤 없이 한눈에 ────────────
+   좁은 화면에서는 건수·채널(비중) 열을 이름 아래 둘째 줄로 접고,
+   남은 열(순위 · 품목 · 금액)의 폭을 넓혀 잘림 없이 보여 줍니다. */
+@media (max-width: 470px) {
+  .table-wrap { overflow-x: visible; }
+  .rank-table { min-width: 0; font-size: 11.5px; }
+  .rank-table th { padding: 6px 4px; font-size: 9.5px; }
+  .rank-table td { padding: 8px 4px; vertical-align: baseline; }
+  .rank-table .rk-fold { display: none; }
+  .rank-table .rk-rank { width: 24px; padding-right: 0; }
+  .rank-table .rk-name { min-width: 0; padding-left: 6px; }
+  .rank-table .rank-badge { min-width: 18px; height: 18px; font-size: 9.5px; }
+  .rank-table .num { padding-left: 2px; }
+  .rank-memo {
+    display: block;
+    max-width: none;
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+    vertical-align: baseline;
+  }
+  .rank-sub {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 3px;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .rank-sub .ch-dot { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 2px; }
+  .rank-table .ch-name { white-space: normal; word-break: keep-all; line-height: 1.4; }
+  .rank-table .rk-money, .rank-table .rk-share, .rank-table .rk-rate { white-space: nowrap; }
+  .rank-table .rank-none td { padding: 14px 6px; }
+}
 
 /* ── 연간 누적·세금 기준선 ──────────────────────── */
 .annual-headline {

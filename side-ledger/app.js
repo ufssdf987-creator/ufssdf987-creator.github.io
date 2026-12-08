@@ -892,12 +892,14 @@
     $('refundProductRows').innerHTML = prodRows.map(function (r, i) {
       var chs = Object.keys(r.ch).sort(function (a, b) { return r.ch[b] - r.ch[a]; });
       var chText = keyLabel(chs[0]) + (chs.length > 1 ? ' 외 ' + (chs.length - 1) : '');
+      // 좁은 화면에서는 '환불 건수·채널' 열을 숨기고 이름 아래 한 줄로 접어 보여 줍니다(rk-fold).
       return '<tr>'
-        + '<td>' + rankBadge(i) + '</td>'
-        + '<td><span class="rank-memo" title="' + escapeHtml(r.memo) + '">' + escapeHtml(r.memo) + '</span></td>'
-        + '<td class="num">' + r.count + '건</td>'
-        + '<td class="num">' + won(r.sum) + '</td>'
-        + '<td>' + escapeHtml(chText) + '</td>'
+        + '<td class="rk-rank">' + rankBadge(i) + '</td>'
+        + '<td class="rk-name"><span class="rank-memo" title="' + escapeHtml(r.memo) + '">' + escapeHtml(r.memo) + '</span>'
+        + '<span class="rank-sub"><i class="ch-dot" style="background:' + keyColor(chs[0]) + '"></i>환불 ' + r.count + '건 · ' + escapeHtml(chText) + '</span></td>'
+        + '<td class="num rk-count rk-fold">' + r.count + '건</td>'
+        + '<td class="num rk-money">' + won(r.sum) + '</td>'
+        + '<td class="rk-chan rk-fold">' + escapeHtml(chText) + '</td>'
         + '</tr>';
     }).join('');
 
@@ -916,10 +918,11 @@
     $('refundChannelRows').innerHTML = chRows.map(function (r) {
       var rate = (r.ref / r.total) * 100;
       return '<tr>'
-        + '<td><span class="ch-name"><i class="ch-dot" style="background:' + keyColor(r.id) + '"></i>' + escapeHtml(keyLabel(r.id)) + '</span></td>'
-        + '<td class="num">' + r.ref + '건</td>'
-        + '<td class="num">' + r.total + '건</td>'
-        + '<td class="num"><b class="' + (rate >= 50 ? 'rate-high' : '') + '">' + rate.toFixed(0) + '%</b></td>'
+        + '<td class="rk-name"><span class="ch-name"><i class="ch-dot" style="background:' + keyColor(r.id) + '"></i>' + escapeHtml(keyLabel(r.id)) + '</span>'
+        + '<span class="rank-sub">전체 ' + r.total + '건</span></td>'
+        + '<td class="num rk-count">' + r.ref + '건</td>'
+        + '<td class="num rk-total rk-fold">' + r.total + '건</td>'
+        + '<td class="num rk-rate"><b class="' + (rate >= 50 ? 'rate-high' : '') + '">' + rate.toFixed(0) + '%</b></td>'
         + '</tr>';
     }).join('');
 
@@ -939,11 +942,12 @@
     $('topProductRows').innerHTML = sellRows.length ? sellRows.map(function (r, i) {
       var share = actTotal ? (r.sum / actTotal) * 100 : 0;
       return '<tr>'
-        + '<td>' + rankBadge(i) + '</td>'
-        + '<td><span class="rank-memo" title="' + escapeHtml(r.memo) + '">' + escapeHtml(r.memo) + '</span></td>'
-        + '<td class="num">' + r.count + '건</td>'
-        + '<td class="num">' + won(r.sum) + '</td>'
-        + '<td class="num">' + share.toFixed(1) + '%</td>'
+        + '<td class="rk-rank">' + rankBadge(i) + '</td>'
+        + '<td class="rk-name"><span class="rank-memo" title="' + escapeHtml(r.memo) + '">' + escapeHtml(r.memo) + '</span>'
+        + '<span class="rank-sub">판매 ' + r.count + '건</span></td>'
+        + '<td class="num rk-count rk-fold">' + r.count + '건</td>'
+        + '<td class="num rk-money">' + won(r.sum) + '</td>'
+        + '<td class="num rk-share">' + share.toFixed(1) + '%</td>'
         + '</tr>';
     }).join('') : rankEmpty(5, '환불을 제외한 유효한 내역이 없습니다.');
   }
