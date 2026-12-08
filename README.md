@@ -85,6 +85,7 @@
 
 | 계산기 | 무엇을 계산하나 |
 |---|---|
+| [생활 가계부](https://ufssdf987-creator.github.io/life-ledger/) | 무지출 달력·고정지출 자동 적용·결제수단별 출금·카드사별 다음 달 대금·월간 결산 공유 |
 | [고정비 체크기](https://ufssdf987-creator.github.io/living-cost/) | 구독·통신·보험 새는 고정비 진단과 숨은 지원금 |
 | [본인부담상한제 환급·실손 계산기](https://ufssdf987-creator.github.io/medical-refund/) | 1분위 90만~10분위 843만원 상한액, 공단 환급액, 실손 자기부담 |
 | [예적금 이자 계산기](https://ufssdf987-creator.github.io/savings-tax/) | 15.4% 세후 만기 수령액, 비과세·세금우대 비교 |
@@ -104,6 +105,7 @@
 | [부가가치세 계산기](https://ufssdf987-creator.github.io/vat-biz/) | 일반·간이과세 세액, 납부면제 4,800만원, 노란우산 |
 | [마진율 계산기](https://ufssdf987-creator.github.io/seller-margin/) | 스마트스토어·쿠팡 수수료·부가세 빼고 개당 순수익 |
 | [파이업 적립·입금 인증](https://ufssdf987-creator.github.io/skin-pieup/) | 가입 절차와 적립·입금 캡처, 주의사항 |
+| [부업·N잡 수입 가계부](https://ufssdf987-creator.github.io/side-ledger/) | 채널별 세후 순수익·월 목표·원천징수·환불 분석 |
 
 ## English calculators
 
