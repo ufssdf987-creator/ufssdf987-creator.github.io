@@ -795,6 +795,21 @@ input:focus, select:focus {
   border-color: var(--brand);
   box-shadow: 0 0 0 3px var(--brand-soft);
 }
+/* 체크박스: 공통 input 규칙의 appearance:none 이 네이티브 표시를 지우므로 따로 되돌립니다.
+   (출금 완료·결제 완료 체크가 화면에 보여야 함) */
+input[type="checkbox"] {
+  -webkit-appearance: auto;
+  appearance: auto;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--card-2);
+  accent-color: var(--brand);
+  cursor: pointer;
+}
 input::placeholder { color: var(--muted-2); }
 
 /* 금액 입력 — 우측 고정 원 단위 */
