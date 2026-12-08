@@ -401,9 +401,10 @@
 
       <section class="card" id="channelCard">
         <div class="card-head">
-          <h2>채널별 비중</h2>
+          <h2>채널별 비중 · 누적 정산</h2>
           <span class="badge" id="channelCount">0개 채널</span>
         </div>
+        <p class="fine">막대·도넛은 이번 달 수익, 괄호(입금·남음)는 <b>그달까지 전체 누적</b> 기준입니다. 애드포스트·파이업처럼 익월 누적되는 수익은 지난달 미수령 잔액도 함께 보여 줍니다.</p>
         <div class="donut-wrap">
           <div class="donut" id="donut" role="img" aria-label="채널별 비중 도넛 차트">
             <div class="donut-hole">
@@ -703,6 +704,22 @@
 <noscript>
   <div class="noscript">이 수입 가계부는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</div>
 </noscript>
+
+<div class="update-note" id="updateNote" role="dialog" aria-modal="true" aria-labelledby="updateNoteTitle" hidden>
+  <div class="update-note__panel">
+    <span class="update-note__badge">업데이트 안내</span>
+    <h2 id="updateNoteTitle">부업 가계부, 이렇게 좋아졌어요</h2>
+    <ul class="update-note__list">
+      <li><b>내 부업 추가·자동 저장</b><span>파이업·애드센스·티스토리를 한 번 적으면 계속 목록에 남고, 중단한 부업은 과거 기록을 그대로 두고 목록에서만 뺍니다.</span></li>
+      <li><b>채널별 + 입금 처리</b><span>파이업·애드포스트처럼 늦게 들어오는 수익을 그 자리에서 입금 처리하고, 누적 미수령 잔액을 괄호로 확인합니다.</span></li>
+      <li><b>생활 가계부와 실제 입금일 연동</b><span>발생일이 아니라 통장에 들어온 날·금액이 생활 가계부 잔고에 반영됩니다.</span></li>
+    </ul>
+    <div class="update-note__actions">
+      <button type="button" class="ghost-btn" id="updateNoteNever">다시는 안 보기</button>
+      <button type="button" class="btn-primary" id="updateNoteClose">닫기</button>
+    </div>
+  </div>
+</div>
 
 <script src="app.js"></script>
 <script src="../pk-theme.js" defer></script>

@@ -957,6 +957,22 @@
   <div class="noscript">이 가계부는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</div>
 </noscript>
 
+<div class="update-note" id="updateNote" role="dialog" aria-modal="true" aria-labelledby="updateNoteTitle" hidden>
+  <div class="update-note__panel">
+    <span class="update-note__badge">업데이트 안내</span>
+    <h2 id="updateNoteTitle">생활 가계부, 이렇게 좋아졌어요</h2>
+    <ul class="update-note__list">
+      <li><b>달력 금액을 1원까지</b><span>26.7만 → 266,510처럼 정확한 숫자로 표시합니다.</span></li>
+      <li><b>모바일 파일 불러오기 개선</b><span>안드로이드·인앱 브라우저에서도 JSON 백업을 바로 불러옵니다.</span></li>
+      <li><b>부업 실제 입금일 연동</b><span>발생일이 아니라 통장에 들어온 날·금액으로 합산해 잔고와 맞춥니다.</span></li>
+    </ul>
+    <div class="update-note__actions">
+      <button type="button" class="ghost-btn" id="updateNoteNever">다시는 안 보기</button>
+      <button type="button" class="btn-primary" id="updateNoteClose">닫기</button>
+    </div>
+  </div>
+</div>
+
 <script src="app.js"></script>
 <script src="../pk-theme.js" defer></script>
 <script>

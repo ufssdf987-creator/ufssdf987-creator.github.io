@@ -102,6 +102,9 @@
     if (!TYPES[s.lastType]) s.lastType = 'expense';
     s.lastMethod = String(s.lastMethod || 'cash');
     if (['paid', 'confirmed_paid', 'all'].indexOf(s.sideStatus) < 0) s.sideStatus = 'paid';
+    /* 2026-12-09: 기본을 '입금완료만(실제 입금일 기준)'으로 바꾸면서, 예전에 저장된 값도 한 번만 옮깁니다.
+       (이후 사용자가 설정에서 고른 값은 sideStatusV2 표시가 남아 그대로 유지됩니다.) */
+    if (!s.sideStatusV2) { s.sideStatus = 'paid'; s.sideStatusV2 = 1; }
 
     var methods = [];
     if (Array.isArray(data.methods)) {
@@ -682,7 +685,22 @@
       if (paidAmt > 0) return a + Math.round(paidAmt);
       return a + (e.tax === 'net' ? amt : Math.round(amt * (1 - r)));
     }, 0);
-    return { amount: sum, count: list.length, state: list.length ? 'ok' : 'none' };
+
+    /* 부업 가계부의 채널별 '입금 처리'(payouts)도 그 입금일이 속한 기간의 통장 현금으로 더합니다.
+       (입금완료만 모드에서만 — 다른 모드는 발생일 기준 금액을 이미 포함하므로 두 번 더하지 않습니다.) */
+    var payoutSum = 0, payoutCount = 0;
+    if (mode === 'paid' && Array.isArray(data.payouts)) {
+      data.payouts.forEach(function (p) {
+        if (!p || !validDate(p.date) || !dateInPeriod(p.date, mk)) return;
+        var a = Math.round(Number(p.amount) || 0);
+        if (a > 0) { payoutSum += a; payoutCount++; }
+      });
+    }
+    return {
+      amount: sum + payoutSum,
+      count: list.length + payoutCount,
+      state: (list.length + payoutCount) ? 'ok' : 'none'
+    };
   }
 
   function totals(mk) {
@@ -3476,6 +3494,28 @@
   }
 
   /* ── 시작 ─────────────────────────────────────────── */
+  /* ── 업데이트 안내 (다시는 안 보기 = localStorage 저장) ── */
+  var UPDATE_KEY = 'lifeLedger.updateNote.2026-12-09';
+  function hideUpdate(never) {
+    if (never) { try { localStorage.setItem(UPDATE_KEY, '1'); } catch (e) { /* 무시 */ } }
+    var el = $('updateNote');
+    if (el) el.hidden = true;
+    document.body.style.overflow = '';
+  }
+  function maybeShowUpdate() {
+    var el = $('updateNote');
+    if (!el) return;
+    var seen = null;
+    try { seen = localStorage.getItem(UPDATE_KEY); } catch (e) { seen = null; }
+    if (seen === '1') return;
+    el.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var never = $('updateNoteNever');
+    if (never) never.addEventListener('click', function () { hideUpdate(true); });
+    var close = $('updateNoteClose');
+    if (close) close.addEventListener('click', function () { hideUpdate(false); });
+  }
+
   function boot() {
     load();
     ui = state.ui;
@@ -3499,6 +3539,7 @@
     refreshInstall();
     initFab();
     loadCoupangDeal();
+    maybeShowUpdate();
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('./sw.js').catch(function () { /* 오프라인 캐시 실패는 무시 */ });
