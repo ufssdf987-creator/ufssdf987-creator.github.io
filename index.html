@@ -42,6 +42,7 @@
 
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -391,7 +392,9 @@
     color: var(--brass-hi);
     letter-spacing: 0;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
+  .plate__row b span { font: inherit; letter-spacing: 0; color: inherit; text-transform: none; }
   .plate__row b small { font-family: var(--sans); font-size: 10px; font-weight: 500; color: var(--muted); margin-left: 2px; letter-spacing: .06em; }
   @media (min-width: 900px) {
     .plate {
@@ -447,7 +450,7 @@
     position: sticky;
     top: 0;
     z-index: 30;
-    margin: 0 -18px;
+    margin: 12px -18px 0;
     padding: 12px 18px 10px;
     background: color-mix(in srgb, var(--bg) 97%, transparent);
     border-bottom: 1px solid var(--line);
@@ -959,6 +962,346 @@
   footer .hub-author p { color: var(--muted); }
   footer .hub-author a { color: var(--brass-hi) !important; text-decoration-color: color-mix(in srgb, var(--brass) 50%, transparent) !important; }
 
+  /* ── 포털 상단: 오늘의 환율 · 지금 주목할 4 · 내 도구 ── */
+  .fxline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0 0;
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--brass) 4%, var(--surface));
+    text-decoration: none;
+    transition: border-color .18s ease, background .18s ease;
+  }
+  .fxline:hover, .fxline:focus-visible {
+    border-color: color-mix(in srgb, var(--brass) 52%, var(--line));
+    background: color-mix(in srgb, var(--brass) 7%, var(--surface));
+  }
+  .fxline__tag {
+    flex: 0 0 auto;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--brass);
+    white-space: nowrap;
+  }
+  .fxline__rates {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .fxline__rates::-webkit-scrollbar { display: none; }
+  .fx-rate {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    padding: 3px 8px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--bg) 55%, transparent);
+    white-space: nowrap;
+  }
+  .fx-rate b {
+    font-size: 8.6px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    color: var(--brass);
+  }
+  .fx-rate span {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .01em;
+  }
+  .fxline__age {
+    flex: 0 0 auto;
+    margin-left: auto;
+    font-size: 9.5px;
+    letter-spacing: .05em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .fxline__go {
+    flex: 0 0 auto;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: var(--brass);
+    white-space: nowrap;
+  }
+  @media (max-width: 639px) {
+    .fxline { flex-wrap: wrap; gap: 6px 8px; padding: 8px 10px; }
+    .fxline__age { display: none; }
+    .fxline__rates { flex: 1 1 100%; order: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; overflow: visible; }
+    .fx-rate { justify-content: space-between; padding: 4px 8px; }
+    .fxline__go { margin-left: auto; font-size: 12px; }
+  }
+
+  .spot { margin: 24px 0 0; }
+  .spot__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .spot__head h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    color: var(--ink);
+  }
+  .spot__note {
+    font-size: 10.5px;
+    color: var(--muted);
+    letter-spacing: .01em;
+    white-space: nowrap;
+  }
+  .spot__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+  @media (min-width: 760px) {
+    .spot__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  }
+  .spot-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 12px 12px 11px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: linear-gradient(180deg, var(--card-top) 0%, var(--card-bottom) 100%);
+    text-decoration: none;
+    transition: border-color .18s ease, background .18s ease;
+  }
+  .spot-card:hover, .spot-card:focus-visible {
+    border-color: color-mix(in srgb, var(--brass) 52%, var(--line));
+    background: linear-gradient(180deg, color-mix(in srgb, var(--brass) 6%, var(--card-top)) 0%, var(--card-bottom) 100%);
+  }
+  .spot-card__label {
+    font-size: 8.4px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+  .spot-card__title {
+    font-family: var(--serif);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.42;
+    letter-spacing: -.01em;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .spot-card__meta {
+    margin-top: auto;
+    padding-top: 4px;
+    font-size: 10px;
+    letter-spacing: .01em;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+  .spot-card--hot { border-color: color-mix(in srgb, var(--coral) 40%, var(--line)); }
+  .spot-card--hot .spot-card__label { color: var(--coral); }
+
+  .mine { display: grid; gap: 7px; margin: 14px 0 0; }
+  .mine[hidden] { display: none; }
+  .mine__row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .mine__row[hidden] { display: none; }
+  .mine__label {
+    flex: 0 0 auto;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--brass);
+    white-space: nowrap;
+  }
+  .mine__chips {
+    display: flex;
+    gap: 6px;
+    min-width: 0;
+    padding: 1px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .mine__chips::-webkit-scrollbar { display: none; }
+  .mchip {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 240px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--surface);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: border-color .16s ease, color .16s ease;
+  }
+  .mchip:hover, .mchip:focus-visible {
+    border-color: color-mix(in srgb, var(--brass) 55%, var(--line));
+    color: var(--ink);
+  }
+  .mchip__ic { flex: 0 0 auto; font-size: 10px; line-height: 1; opacity: .9; }
+  .mchip__lbl { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* 카드 즐겨찾기(핀) — 카드 오른쪽 아래 구석(CTA 줄 반대편). 카드 자체는 링크라 기본 동작을 막습니다 */
+  .card__pin {
+    position: absolute;
+    right: 2px;
+    bottom: 8px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: .5;
+    transition: opacity .16s ease, color .16s ease, border-color .16s ease, background .16s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (min-width: 640px) { .card__pin { right: 6px; bottom: 10px; } }
+  .card:hover .card__pin, .card__pin:hover, .card__pin:focus-visible { opacity: 1; }
+  .card__pin[aria-pressed="true"] { color: var(--brass-hi); opacity: 1; }
+  .card__pin:hover {
+    border-color: color-mix(in srgb, var(--brass) 45%, transparent);
+    background: color-mix(in srgb, var(--brass) 10%, transparent);
+  }
+
+  /* 홈 화면 추가 안내 */
+  .install-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 11px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .05em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .18s ease, border-color .18s ease;
+  }
+  .install-btn:hover, .install-btn:focus-visible { color: var(--brass); border-color: color-mix(in srgb, var(--brass) 55%, var(--line)); }
+  .install-btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
+  @media (max-width: 719px) {
+    .install-btn { width: 36px; padding: 0; justify-content: center; }
+    .install-btn span { display: none; }
+  }
+
+  .pwa-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: rgba(10, 9, 8, .72);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .pwa-modal[hidden] { display: none; }
+  .pwa-modal__card {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    max-height: 88vh;
+    overflow: auto;
+    padding: 22px 20px 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  .pwa-modal__card h2 {
+    margin: 0 0 4px;
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    color: var(--ink);
+  }
+  .pwa-modal__card > p { margin: 0 0 14px; font-size: 11.8px; line-height: 1.75; color: var(--muted); word-break: keep-all; }
+  .pwa-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .pwa-close:hover { color: var(--brass); border-color: var(--brass); }
+  .pwa-step {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+  .pwa-step__os {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+  .pwa-step ol { margin: 0; padding-left: 18px; font-size: 12.2px; line-height: 1.8; color: var(--ink-soft); }
+  .pwa-step li::marker { color: var(--brass); }
+  .pwa-primary {
+    width: 100%;
+    margin: 6px 0 12px;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--brass);
+    color: #17140F;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    cursor: pointer;
+  }
+  .pwa-primary[hidden] { display: none; }
+
   @media (max-width: 359px) {
     .hero h1 { font-size: 24px; }
     .hero p { font-size: 13.5px; }
@@ -987,6 +1330,10 @@
       </span>
     </a>
     <div class="topbar__right">
+      <button class="install-btn" id="pwaInstall" type="button" aria-haspopup="dialog" aria-controls="pwaModal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.6h3"/><path d="M12 6.4v7.2M9.2 11l2.8 2.8 2.8-2.8"/></svg>
+        <span>홈 화면에 추가</span>
+      </button>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="라이트·다크 테마 전환" aria-pressed="false">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.2 8.2 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
@@ -1003,12 +1350,53 @@
     </div>
     <aside class="plate" aria-label="사이트 요약">
       <span class="plate__no">N° 01 — Index</span>
-      <div class="plate__row"><span>계산기</span><b><span data-total>59</span><small>종</small></b></div>
+      <div class="plate__row"><span>계산기</span><b><span data-total>—</span><small>종</small></b></div>
       <div class="plate__row"><span>설치</span><b>0</b></div>
       <div class="plate__row"><span>검색</span><b>3<small>초</small></b></div>
       <span class="plate__foot">Free · No install — 2026</span>
     </aside>
   </section>
+
+  <section class="spot" aria-labelledby="spotTitle">
+    <div class="spot__head">
+      <h2 id="spotTitle"><span class="sec-no">01</span>🔥 지금 주목할 4</h2>
+      <span class="spot__note">12월에 먼저 볼 것</span>
+    </div>
+    <div class="spot__grid">
+      <a class="spot-card spot-card--hot" href="./salary-net/" style="--accent: #2563a8">
+        <span class="spot-card__label">1순위 · 급여</span>
+        <span class="spot-card__title">연봉 → 월 실수령액</span>
+        <span class="spot-card__meta">2027년 요율 토글 · 4대보험·소득세</span>
+      </a>
+      <a class="spot-card" href="./2026-money-check/" style="--accent: #0d9488">
+        <span class="spot-card__label">2026 · 2027</span>
+        <span class="spot-card__title">내 돈 10초 체크</span>
+        <span class="spot-card__meta">최저임금·건보료·지원금 변화</span>
+      </a>
+      <a class="spot-card" href="./side-ledger/" style="--accent: var(--brass)">
+        <span class="spot-card__label">부업 · N잡</span>
+        <span class="spot-card__title">수입 가계부</span>
+        <span class="spot-card__meta">월 목표 · 3.3% 세후 실수령</span>
+      </a>
+      <a class="spot-card" href="./travel-budget/" style="--accent: #0e7490">
+        <span class="spot-card__label">환율</span>
+        <span class="spot-card__title">해외여행 경비</span>
+        <span class="spot-card__meta">실시간 환율 · 면세 800달러</span>
+      </a>
+    </div>
+  </section>
+
+  <a class="fxline" id="fxLine" href="./travel-budget/" aria-label="오늘의 실시간 환율 — 해외여행 경비·환전 계산기로 이동">
+    <span class="fxline__tag">💱 오늘의 환율</span>
+    <span class="fxline__rates" id="fxRates">
+      <span class="fx-rate"><b>USD</b><span data-fx="USD">—</span></span>
+      <span class="fx-rate"><b>JPY 100</b><span data-fx="JPY">—</span></span>
+      <span class="fx-rate"><b>EUR</b><span data-fx="EUR">—</span></span>
+      <span class="fx-rate"><b>CNY</b><span data-fx="CNY">—</span></span>
+    </span>
+    <span class="fxline__age" id="fxAge">환율 불러오는 중</span>
+    <span class="fxline__go" aria-hidden="true">여행 경비 →</span>
+  </a>
 
   <div class="hub-tools" role="search" aria-label="계산기 검색과 카테고리">
     <div class="search">
@@ -1032,9 +1420,20 @@
     </div>
   </div>
 
+  <section class="mine" id="mineBar" hidden aria-label="즐겨찾기와 최근 사용한 계산기">
+    <div class="mine__row" id="mineFavRow" hidden>
+      <span class="mine__label">즐겨찾기</span>
+      <div class="mine__chips" id="mineFavList"></div>
+    </div>
+    <div class="mine__row" id="mineRecentRow" hidden>
+      <span class="mine__label">🕒 최근 사용</span>
+      <div class="mine__chips" id="mineRecentList"></div>
+    </div>
+  </section>
+
   <section class="recs" aria-labelledby="recsTitle">
     <div class="recs__head">
-      <h2 id="recsTitle"><span class="sec-no">01</span>많이 찾는 추천 도구</h2>
+      <h2 id="recsTitle"><span class="sec-no">02</span>많이 찾는 추천 도구</h2>
       <span class="recs__note">12월에 먼저 챙기는 3개</span>
     </div>
     <div class="recs__list">
@@ -1063,8 +1462,8 @@
   </section>
 
   <div class="result-row">
-    <p class="result-count" id="resultCount" aria-live="polite">계산기 <b>60</b>개 · 검색어를 넣으면 바로 걸러집니다</p>
-    <span class="result-index" aria-hidden="true">02 — All</span>
+    <p class="result-count" id="resultCount" aria-live="polite">계산기 목록 · 검색어를 넣으면 바로 걸러집니다</p>
+    <span class="result-index" aria-hidden="true">03 — All</span>
   </div>
 
   <div class="apps" id="appGrid" data-filter="all">
@@ -1716,7 +2115,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
       </span>
     </a>
-    <a class="card" href="./travel-budget/" data-cat="life" data-slug="travel-budget" data-keywords="여행 경비 해외여행 환전 면세 항공권 숙박 여행 예산 해외여행" style="--accent: #0ea5e9">
+    <a class="card" href="./travel-budget/" data-cat="life" data-slug="travel-budget" data-keywords="여행 경비 해외여행 환전 환율 달러 엔화 유로 위안 원화 환산 트래블카드 면세 항공권 숙박 여행 예산 해외여행 실시간 환율" style="--accent: #0ea5e9">
       <span class="card__top">
         <img class="card__icon" src="./travel-budget/icons/icon-192.png" alt="" width="36" height="36" loading="lazy" decoding="async">
         <span class="card__kicker">해외여행 · 환율 · 면세 800달러</span>
@@ -1802,7 +2201,7 @@
   </details>
 
   <section class="links" aria-labelledby="linksTitle">
-    <h2 id="linksTitle"><span class="sec-no">03</span>요금표·제도 해설은 블로그에</h2>
+    <h2 id="linksTitle"><span class="sec-no">04</span>요금표·제도 해설은 블로그에</h2>
     <p>계산기 뒤에 있는 한전 요금표, 지원금 조건, 부업 세금 규칙, 연말정산 세법, 자동차세 연납 규정, 육아휴직·부모급여 기준, 퇴직금·실업급여 계산법, 청약 가점과 신생아 특례대출 조건, 이자소득세와 비과세 한도, 취득세 중과와 양도세 12억 안분, 증여공제, 부가세 신고와 간이과세 부가가치율, 노란우산 절세, 연금저축·IRP 세액공제와 연금수령 세금, 부동산 중개보수 상한과 월세 환산, 이사·입주 비용, K-패스 환급률과 카드 선택, 의료비 3% 문턱과 실손보험금 차감·난임시술비 30%까지, 보육료·유아학비 단가와 4~5세 무상교육·늘봄 이용권·교육비 세액공제까지 글로 풀어 두었습니다. 계산 결과와 함께 보면 이해가 빨라요.</p>
     <div class="links__grid">
       <a class="link" href="https://ufssdf987.blogspot.com" target="_blank" rel="noopener">
@@ -1877,6 +2276,31 @@
   <div class="hub-author" style="max-width:960px;margin:28px auto 0;padding:20px;border:1px solid var(--line, rgba(148,163,184,.28));border-radius:12px"><h2 style="margin:0 0 6px;font-size:17px">만든 사람</h2><p style="margin:0;font-size:14px;line-height:1.75">전기 현장에서 일하는 아빠(이안이아빠)가 직접 쓰려고 만든 생활 계산기 모음입니다. 수익·세금·육아 계산기는 바뀐 제도가 반영됐는지 계속 확인하고 고칩니다. <a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline">네이버 블로그 ‘이안이아빠의 공간’</a>에 생활 정보와 계산기 업데이트 소식을 쓰고, 문의·오류 제보도 블로그 댓글로 받습니다.</p></div>
 </footer>
 
+</div>
+
+<div class="pwa-modal" id="pwaModal" hidden role="dialog" aria-modal="true" aria-labelledby="pwaTitle">
+  <div class="pwa-modal__card">
+    <button class="pwa-close" id="pwaClose" type="button" aria-label="닫기">✕</button>
+    <h2 id="pwaTitle">홈 화면에 추가</h2>
+    <p id="pwaHint">한 번 추가하면 주소창 없이 앱처럼 바로 열립니다. 즐겨찾기·최근 사용 기록도 이 기기에만 저장됩니다.</p>
+    <button class="pwa-primary" id="pwaPromptBtn" type="button" hidden>지금 바로 설치</button>
+    <div class="pwa-step" id="pwaStepAndroid">
+      <span class="pwa-step__os">안드로이드 · 크롬</span>
+      <ol>
+        <li>오른쪽 위 <b>⋮</b> 메뉴를 누릅니다.</li>
+        <li><b>홈 화면에 추가</b>(또는 앱 설치)를 고릅니다.</li>
+        <li><b>추가</b>를 누르면 홈 화면에 아이콘이 생깁니다.</li>
+      </ol>
+    </div>
+    <div class="pwa-step" id="pwaStepIOS">
+      <span class="pwa-step__os">아이폰 · 사파리</span>
+      <ol>
+        <li>아래쪽 <b>공유</b> 버튼(□↑)을 누릅니다.</li>
+        <li>목록에서 <b>홈 화면에 추가</b>를 고릅니다.</li>
+        <li>오른쪽 위 <b>추가</b>를 누릅니다.</li>
+      </ol>
+    </div>
+  </div>
 </div>
 <script>
 (function () {
@@ -1971,6 +2395,334 @@
   });
 
   render();
+})();
+</script>
+<script>
+/* pk-hub-portal/v1 — ⭐ 즐겨찾기 · 🕒 최근 사용 · 💱 오늘의 환율 · 📱 홈 화면 추가
+   모든 기록은 localStorage(이 기기)에만 저장하고 서버로 보내지 않습니다. */
+(function () {
+  'use strict';
+  var FAV_KEY = 'pk.fav.v1';
+  var REC_KEY = 'pk.recent.v1';
+  var FX_KEY = 'fx.krw.v1';
+  var FX_TTL = 6 * 60 * 60 * 1000;
+  /* 네트워크가 없을 때 쓰는 참고값 (1단위 외화 = ?원). 앱 travel-budget 과 같은 기준일. */
+  var FX_REF = { USD: 1312.34, JPY: 8.19, EUR: 1426.53, CNY: 197.51 };
+  var FX_UNIT = { USD: 1, JPY: 100, EUR: 1, CNY: 1 };
+  var FX_REF_DATE = '2026-12-08';
+
+  function safe(fn, fallback) {
+    try { var v = fn(); return v === undefined ? fallback : v; } catch (e) { return fallback; }
+  }
+  function readJson(key) {
+    return safe(function () {
+      var raw = localStorage.getItem(key);
+      if (!raw) return null;
+      var v = JSON.parse(raw);
+      return v;
+    }, null);
+  }
+  function writeJson(key, val) {
+    safe(function () { localStorage.setItem(key, JSON.stringify(val)); });
+  }
+
+  /* ── 카드 인덱스 (슬러그 → 제목·경로) ───────────────── */
+  var grid = document.getElementById('appGrid');
+  var cards = grid ? Array.prototype.slice.call(grid.querySelectorAll('.card[data-slug]')) : [];
+  var bySlug = {};
+  cards.forEach(function (card) {
+    var slug = card.getAttribute('data-slug');
+    if (!slug) return;
+    var t = card.querySelector('.card__title');
+    bySlug[slug] = {
+      slug: slug,
+      href: card.getAttribute('href') || ('./' + slug + '/'),
+      title: t ? t.textContent.replace(/\s+/g, ' ').trim() : slug
+    };
+  });
+
+  /* ── ⭐ 즐겨찾기 ────────────────────────────────── */
+  function readFav() {
+    var list = readJson(FAV_KEY);
+    if (!Array.isArray(list)) return [];
+    var out = [];
+    list.forEach(function (s) {
+      if (typeof s === 'string' && bySlug[s] && out.indexOf(s) === -1) out.push(s);
+    });
+    return out;
+  }
+  function toggleFav(slug) {
+    var list = readFav();
+    var i = list.indexOf(slug);
+    if (i >= 0) list.splice(i, 1); else list.unshift(slug);
+    writeJson(FAV_KEY, list);
+    syncPins();
+    renderMine();
+  }
+  function syncPins() {
+    var favs = readFav();
+    cards.forEach(function (card) {
+      var pin = card.querySelector('.card__pin');
+      if (!pin) return;
+      var on = favs.indexOf(card.getAttribute('data-slug')) !== -1;
+      pin.setAttribute('aria-pressed', on ? 'true' : 'false');
+      pin.textContent = on ? '★' : '☆';
+      pin.title = on ? '즐겨찾기에서 빼기' : '즐겨찾기에 추가';
+    });
+  }
+  cards.forEach(function (card) {
+    if (card.querySelector('.card__pin')) return;
+    var slug = card.getAttribute('data-slug');
+    var titleEl = card.querySelector('.card__title');
+    var name = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : slug;
+    var pin = document.createElement('span');
+    pin.className = 'card__pin';
+    pin.setAttribute('role', 'button');
+    pin.setAttribute('tabindex', '0');
+    pin.setAttribute('aria-pressed', 'false');
+    pin.setAttribute('aria-label', name + ' 즐겨찾기');
+    pin.textContent = '☆';
+    pin.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleFav(slug);
+    });
+    pin.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleFav(slug);
+      } else if (e.key === 'Escape') {
+        pin.blur();
+      }
+    });
+    card.appendChild(pin);
+  });
+
+  /* ── 🕒 최근 사용한 계산기 (최대 6개, 앱이 기록한 것과 같은 키) ── */
+  function readRecent() {
+    var list = readJson(REC_KEY);
+    if (!Array.isArray(list)) return [];
+    var out = [];
+    list.forEach(function (e) {
+      if (!e || typeof e.s !== 'string') return;
+      if (out.some(function (x) { return x.slug === e.s; })) return;
+      var c = bySlug[e.s];
+      out.push({
+        slug: e.s,
+        href: c ? c.href : (typeof e.h === 'string' && e.h ? e.h : './' + e.s + '/'),
+        title: c ? c.title : (typeof e.t === 'string' && e.t ? e.t : e.s),
+        ts: Number(e.ts) || 0
+      });
+    });
+    return out.slice(0, 6);
+  }
+  function pushRecent(slug) {
+    var c = bySlug[slug];
+    if (!c) return;
+    var list = readRecent().filter(function (e) { return e.slug !== slug; });
+    list.unshift({ slug: slug, href: c.href, title: c.title, ts: Date.now() });
+    writeJson(REC_KEY, list.slice(0, 6).map(function (e) {
+      return { s: e.slug, t: e.title, h: e.href, ts: e.ts };
+    }));
+  }
+  if (grid) {
+    grid.addEventListener('click', function (e) {
+      var pin = e.target && e.target.closest ? e.target.closest('.card__pin') : null;
+      if (pin) return;
+      var card = e.target && e.target.closest ? e.target.closest('.card[data-slug]') : null;
+      if (card) pushRecent(card.getAttribute('data-slug'));
+    }, true);
+  }
+
+  /* ── 즐겨찾기·최근 사용 퀵 바 ─────────────────────── */
+  var mineBar = document.getElementById('mineBar');
+  var favRow = document.getElementById('mineFavRow');
+  var favList = document.getElementById('mineFavList');
+  var recRow = document.getElementById('mineRecentRow');
+  var recList = document.getElementById('mineRecentList');
+  function makeChip(item, icon) {
+    var a = document.createElement('a');
+    a.className = 'mchip';
+    a.href = item.href;
+    if (icon) {
+      var ic = document.createElement('span');
+      ic.className = 'mchip__ic';
+      ic.setAttribute('aria-hidden', 'true');
+      ic.textContent = icon;
+      a.appendChild(ic);
+    }
+    var lbl = document.createElement('span');
+    lbl.className = 'mchip__lbl';
+    lbl.textContent = item.title;
+    a.appendChild(lbl);
+    return a;
+  }
+  function renderMine() {
+    if (!mineBar || !favList || !recList) return;
+    var favs = readFav().map(function (s) { return bySlug[s]; });
+    favList.textContent = '';
+    favs.forEach(function (it) { favList.appendChild(makeChip(it, '★')); });
+    favRow.hidden = favs.length === 0;
+    var recs = readRecent();
+    recList.textContent = '';
+    recs.forEach(function (it) { recList.appendChild(makeChip(it, '')); });
+    recRow.hidden = recs.length === 0;
+    mineBar.hidden = favs.length === 0 && recs.length === 0;
+  }
+  syncPins();
+  renderMine();
+
+  /* ── 💱 오늘의 환율 (open.er-api → jsdelivr → 6시간 캐시 → 참고값) ── */
+  var fxNodes = {};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-fx]'), function (el) {
+    fxNodes[el.getAttribute('data-fx')] = el;
+  });
+  var fxAgeEl = document.getElementById('fxAge');
+  function comma(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function paintFx(rates, note) {
+    Object.keys(fxNodes).forEach(function (code) {
+      var r = rates && Number(rates[code]);
+      if (!isFinite(r) || r <= 0) { fxNodes[code].textContent = '—'; return; }
+      fxNodes[code].textContent = comma(Math.round(r * (FX_UNIT[code] || 1))) + '원';
+    });
+    if (fxAgeEl && note) fxAgeEl.textContent = note;
+  }
+  function fxAgeText(ts) {
+    if (!ts) return '';
+    var mins = Math.round((Date.now() - ts) / 60000);
+    if (mins < 2) return '방금 갱신';
+    if (mins < 60) return mins + '분 전';
+    var h = Math.round(mins / 60);
+    if (h < 24) return h + '시간 전';
+    return Math.round(h / 24) + '일 전';
+  }
+  function fxFetch(url) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var timer = setTimeout(function () { if (!done) { done = true; reject(new Error('timeout')); } }, 6000);
+      try {
+        fetch(url, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' })
+          .then(function (res) { if (!res.ok) throw new Error('http ' + res.status); return res.json(); })
+          .then(function (json) { if (done) return; done = true; clearTimeout(timer); resolve(json); })
+          .catch(function (err) { if (done) return; done = true; clearTimeout(timer); reject(err); });
+      } catch (e) {
+        done = true; clearTimeout(timer); reject(e);
+      }
+    });
+  }
+  function fxInvert(rates) {
+    var out = {};
+    Object.keys(rates || {}).forEach(function (code) {
+      var v = Number(rates[code]);
+      if (isFinite(v) && v > 0 && code !== 'KRW') out[code] = 1 / v;
+    });
+    return out;
+  }
+  function fxRefresh() {
+    var urls = [
+      'https://open.er-api.com/v6/latest/KRW',
+      'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/krw.json'
+    ];
+    function attempt(i) {
+      if (i >= urls.length) return Promise.reject(new Error('all failed'));
+      return fxFetch(urls[i]).then(function (json) {
+        var rates = i === 0 ? (json && json.result === 'success' ? fxInvert(json.rates) : null)
+                            : (json && json.krw ? fxInvert(json.krw) : null);
+        if (!rates || !Object.keys(rates).length) throw new Error('bad payload');
+        return { rates: rates, ts: Date.now() };
+      }).catch(function () { return attempt(i + 1); });
+    }
+    return attempt(0);
+  }
+  function fxBoot() {
+    var off = safe(function () { return /(?:^|[?&])fx=off(?:&|$)/.test(location.search); }, false);
+    if (off) { paintFx(FX_REF, '참고값 ' + FX_REF_DATE); return; }
+    var cached = readJson(FX_KEY);
+    var hasCache = !!(cached && cached.rates && Object.keys(cached.rates).length);
+    if (hasCache) {
+      var fresh = cached.ts && (Date.now() - cached.ts) < FX_TTL;
+      paintFx(cached.rates, fresh ? '실시간 · ' + fxAgeText(cached.ts) : '저장된 값 · ' + fxAgeText(cached.ts));
+      if (fresh) return;
+    }
+    fxRefresh().then(function (data) {
+      writeJson(FX_KEY, data);
+      paintFx(data.rates, '실시간 · 방금 갱신');
+    }).catch(function () {
+      if (hasCache) paintFx(cached.rates, '저장된 값 · ' + fxAgeText(cached.ts));
+      else paintFx(FX_REF, '참고값 ' + FX_REF_DATE);
+    });
+  }
+  fxBoot();
+
+  /* ── 📱 홈 화면에 추가 안내 ──────────────────────────── */
+  var modal = document.getElementById('pwaModal');
+  var installBtn = document.getElementById('pwaInstall');
+  var closeBtn = document.getElementById('pwaClose');
+  var promptBtn = document.getElementById('pwaPromptBtn');
+  var hintEl = document.getElementById('pwaHint');
+  var stepAndroid = document.getElementById('pwaStepAndroid');
+  var stepIOS = document.getElementById('pwaStepIOS');
+  var deferredPrompt = null;
+  var lastFocus = null;
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isStandalone = safe(function () {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  }, false);
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (promptBtn) promptBtn.hidden = false;
+  });
+  window.addEventListener('appinstalled', function () { deferredPrompt = null; });
+
+  function openModal() {
+    if (!modal) return;
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    if (hintEl) {
+      hintEl.textContent = isStandalone
+        ? '이미 홈 화면에서 앱처럼 열고 계세요. 새 계산기는 허브에서 별표(★)로 즐겨찾기에 모아 두면 바로 열 수 있습니다.'
+        : (isIOS ? '아이폰은 아래 2번(사파리 공유) 순서로 추가합니다. 추가하면 주소창 없이 열립니다.'
+                 : '안드로이드는 아래 1번(크롬 메뉴) 순서로 추가합니다. 추가하면 주소창 없이 열립니다.');
+    }
+    if (stepAndroid && stepIOS) {
+      /* 지금 쓰는 기기의 안내를 먼저 보여 줍니다(appendChild 는 맨 뒤로 옮깁니다). */
+      var other = isIOS ? stepAndroid : stepIOS;
+      var box = modal.querySelector('.pwa-modal__card');
+      if (box && other.parentNode === box) box.appendChild(other);
+    }
+    if (promptBtn && deferredPrompt) promptBtn.hidden = false;
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeModal() {
+    if (!modal) return;
+    modal.hidden = true;
+    document.documentElement.style.overflow = '';
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) { } }
+  }
+  if (installBtn) installBtn.addEventListener('click', openModal);
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal && !modal.hidden) closeModal();
+  });
+  if (promptBtn) {
+    promptBtn.addEventListener('click', function () {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      var p = deferredPrompt.userChoice;
+      if (p && p.then) p.then(function () { deferredPrompt = null; }).catch(function () { });
+      closeModal();
+    });
+  }
 })();
 </script>
 <script>

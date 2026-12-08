@@ -540,17 +540,25 @@
 <script src="app.js"></script>
 <script src="../pk-theme.js" defer></script>
 <script>
-/* pk-enhance/v2 — 결과 공유 · 제휴 카드 배치 */
+/* pk-enhance/v3 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치
+   · 결과 영역(.result / [id*="result"] / 결과 카드)이 화면에 보일 때만 버튼을 붙입니다.
+     결과 영역이 없으면 아무것도 그리지 않습니다.
+   · 버튼은 결과 영역 바로 아래 '흐름 안'에 놓여 기존 버튼·입력을 가리지 않습니다.
+   · 결과가 나중에 나타나는 계산기에서도, 입력·클릭 뒤 다시 찾아 붙입니다. */
 (function () {
   'use strict';
+
+  var TOAST_COPY = '복사 완료 — 붙여넣기 하세요';
+
   function toast(msg) {
     var t = document.createElement('div');
     t.textContent = msg;
-    t.style.cssText = 'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#23201B;color:#F2EDE4;border:1px solid #3A352E;padding:10px 16px;border-radius:8px;font-size:13px;line-height:1.4;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .18s;max-width:88vw;text-align:center';
+    t.style.cssText = 'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#23201B;color:#F2EDE4;border:1px solid #3A352E;padding:10px 16px;border-radius:8px;font-size:13px;line-height:1.4;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .18s;max-width:88vw;text-align:center;pointer-events:none';
     document.body.appendChild(t);
     requestAnimationFrame(function () { t.style.opacity = '1'; });
     setTimeout(function () { t.style.opacity = '0'; setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 220); }, 1800);
   }
+
   function legacyCopy(text) {
     try {
       var ta = document.createElement('textarea');
@@ -558,30 +566,89 @@
       ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
       document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
       document.execCommand('copy'); ta.parentNode.removeChild(ta);
-      toast('결과를 복사했어요. 카톡에 붙여넣기 하세요.');
+      toast(TOAST_COPY);
     } catch (e) { toast('복사가 안 되면 결과를 길게 눌러 복사하세요.'); }
   }
+
   function copy(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast('결과를 복사했어요. 카톡에 붙여넣기 하세요.'); }, function () { legacyCopy(text); });
+      navigator.clipboard.writeText(text).then(function () { toast(TOAST_COPY); }, function () { legacyCopy(text); });
       return;
     }
     legacyCopy(text);
   }
-  function clean(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
-  function summary(scope) {
-    var parts = [], label = scope.querySelector('.result-label'), amount = scope.querySelector('.result-amount'), sub = scope.querySelector('.result-sub');
-    if (label) parts.push(clean(label.textContent));
-    if (amount) parts.push(clean(amount.textContent));
-    if (sub) parts.push(clean(sub.textContent));
-    var title = clean((document.title || '').split('·')[0].split('|')[0]);
-    if (!parts.length) {
-      var t = clean(scope.textContent).slice(0, 140);
-      if (t) parts.push(t);
+
+  function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function short(s, n) { s = clean(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+
+  var AMOUNT_SEL = ['.result-amount', '.result-title', '.result-value', '.result__value', '.result-big',
+    '.result-number', '.result-total', '.result-main', '.big-amount', '[data-result-amount]',
+    '.annual-sum strong', '.kpi strong', '.total-amount'];
+  var LABEL_SEL = ['.result-label', '.result-head .eyebrow', '.result-kicker', '.kpi-label', '.annual-sum > span'];
+  var SUB_SEL = ['.result-sub', '.result-foot', '.result-note', '.result-desc', '.annual-sum small', '.kpi-sub'];
+
+  function pick(scope, sels, needDigit) {
+    for (var i = 0; i < sels.length; i++) {
+      var els;
+      try { els = scope.querySelectorAll(sels[i]); } catch (e) { continue; }
+      for (var j = 0; j < els.length; j++) {
+        var el = els[j];
+        if (el.offsetParent === null) continue;
+        var t = clean(el.textContent);
+        if (!t || t.length > 120) continue;
+        if (needDigit && !/[0-9]/.test(t)) continue;
+        return t;
+      }
     }
-    if (!parts.length) parts.push(title);
-    return parts.join(' · ') + '\n' + title + ' — ' + location.origin + location.pathname;
+    return '';
   }
+
+  function pairLines(scope, max) {
+    var out = [];
+    var dls = scope.querySelectorAll('dl');
+    for (var i = 0; i < dls.length && out.length < max; i++) {
+      var dts = dls[i].querySelectorAll('dt');
+      var dds = dls[i].querySelectorAll('dd');
+      for (var j = 0; j < dts.length && j < dds.length && out.length < max; j++) {
+        var k = short(dts[j].textContent, 22);
+        var v = short(dds[j].textContent, 30);
+        if (k && v && /[0-9]/.test(v)) out.push(k + ' ' + v);
+      }
+    }
+    return out;
+  }
+
+  function pageTitle() {
+    var t = clean((document.title || '').split('|')[0].split(' · ')[0].split(' — ')[0]);
+    var h1 = document.querySelector('h1');
+    if (h1) {
+      var h = short(h1.textContent, 40);
+      if (h && h.length > 3 && t.indexOf(h) === -1 && h.indexOf(t) === -1) t = h;
+    }
+    return short(t || '계산 결과', 46);
+  }
+
+  function summary(scope) {
+    var label = pick(scope, LABEL_SEL, false);
+    var amount = pick(scope, AMOUNT_SEL, true);
+    var sub = pick(scope, SUB_SEL, false);
+    var lines = [];
+    var head = clean([label, amount].filter(Boolean).join(' '));
+    if (head) lines.push(head);
+    if (sub && lines.indexOf(sub) === -1) lines.push(sub);
+    if (lines.length < 2) {
+      pairLines(scope, 3).forEach(function (p) { if (lines.indexOf(p) === -1) lines.push(p); });
+    }
+    if (!lines.length) {
+      var t = short(scope.textContent, 150);
+      if (t) lines.push(t);
+    }
+    var out = ['📋 ' + pageTitle()];
+    lines.slice(0, 5).forEach(function (l) { out.push('· ' + l); });
+    out.push(location.origin + location.pathname);
+    return out.join('\n');
+  }
+
   function doShare(scope) {
     var text = summary(scope);
     if (navigator.share) {
@@ -590,6 +657,7 @@
     }
     copy(text);
   }
+
   var BTN = 'margin:6px 8px 0 0;padding:11px 16px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer';
   function makeBtn(text, primary, handler) {
     var b = document.createElement('button');
@@ -601,46 +669,79 @@
     b.addEventListener('click', function (e) { e.preventDefault(); handler(e.currentTarget); });
     return b;
   }
+
   function scopeOf(node) { return (node && node.closest('section, article, .card')) || document.body; }
+
+  /* 앱이 이미 자기 복사·공유 버튼을 두었는지 — 본문 안의 '복사'라는 글자가 아니라
+     버튼·링크만 보고 판단합니다. */
+  function hasBtn(host, word) {
+    if (!host || !host.querySelectorAll) return false;
+    var els = host.querySelectorAll('button, a, [role="button"]');
+    for (var i = 0; i < els.length; i++) {
+      if (word.test(els[i].textContent || '')) return true;
+    }
+    return false;
+  }
+
   function fill(host, scopeGetter) {
     if (host.getAttribute('data-pk')) return;
     host.setAttribute('data-pk', '1');
-    var hasCopy = /복사/.test(host.textContent) || host.getAttribute('data-pk-copy-near');
-    if (!hasCopy) {
-      host.appendChild(makeBtn('📋 결과 복사', false, function (b) { copy(summary(scopeGetter(b))); }));
+    if (!hasBtn(host, /복사/) && !host.getAttribute('data-pk-copy-near')) {
+      host.appendChild(makeBtn('📋 결과 요약 복사', false, function (b) { copy(summary(scopeGetter(b))); }));
     }
-    if (!/공유/.test(host.textContent)) {
+    if (!hasBtn(host, /공유/)) {
       host.appendChild(makeBtn('💬 친구에게 공유', true, function (b) { doShare(scopeGetter(b)); }));
     }
   }
+
   function addButtons() {
     var acts = document.querySelectorAll('.result-actions');
+    var filled = 0;
     for (var i = 0; i < acts.length; i++) {
+      if (acts[i].offsetParent === null) continue;
       fill(acts[i], function (b) { return scopeOf(b); });
+      filled++;
     }
-    if (!acts.length) {
-      if (document.querySelector('[data-pk-row]')) return;
-      var anchor = pickResult();
-      if (!anchor) return;
-      var host = anchor.parentNode;
-      var row = document.createElement('div');
-      row.setAttribute('data-pk-row', '1');
-      row.style.cssText = 'margin-top:10px;display:flex;flex-wrap:wrap';
-      if (/복사/.test((host && host.textContent) || '')) row.setAttribute('data-pk-copy-near', '1');
-      host.insertBefore(row, anchor.nextSibling);
-      fill(row, function () { return scopeOf(anchor); });
-    }
+    if (filled) return;
+    if (document.querySelector('[data-pk-row]')) return;
+    var anchor = anchorFor(pickResult());
+    if (!anchor) return;
+    if (hasBtn(scopeOf(anchor), /복사/)) return;   // 결과 카드에 이미 복사 버튼이 있음
+    var host = anchor.parentNode;
+    if (!host) return;
+    var row = document.createElement('div');
+    row.setAttribute('data-pk-row', '1');
+    row.style.cssText = 'margin-top:10px;display:flex;flex-wrap:wrap';
+    host.insertBefore(row, anchor.nextSibling);
+    fill(row, function () { return scopeOf(anchor); });
   }
+
+  /* 숫자만 감싸는 작은 묶음(요약 헤더·금액 줄)이면 버튼이 그 묶음을 갈라놓지 않도록
+     결과 카드 전체 아래로 내립니다. */
+  function anchorFor(anchor) {
+    if (!anchor) return null;
+    var host = anchor.closest('section, article, .card');
+    if (!host || host === anchor || host.offsetParent === null) return anchor;
+    var parent = anchor.parentNode;
+    if (parent && parent !== host && parent.nodeType === 1 && /sum|head|kpi|amount|figure|big|value/i.test(parent.className || '')) {
+      return host;
+    }
+    return anchor;
+  }
+
   function pickResult() {
-    var sels = ['.result-amount', '.card--result', '[class*="--result"]', '[id$="-result"]', '[id$="Result"]', '[id$="-total"]', '.result'];
+    var sels = ['.result-amount', '.card--result', '[class*="--result"]', '[id$="-result"]', '[id$="Result"]',
+      '[id*="result" i]', '[id$="-total"]', '[id$="Total"]', '.result', '.result-card'];
     for (var i = 0; i < sels.length; i++) {
-      var els = document.querySelectorAll(sels[i]);
+      var els;
+      try { els = document.querySelectorAll(sels[i]); } catch (e) { continue; }
       for (var j = 0; j < els.length; j++) {
         if (els[j].offsetParent !== null) return els[j];
       }
     }
     return null;
   }
+
   function placePromo() {
     var promo = document.getElementById('promoSection') || document.querySelector('.promo-card');
     if (!promo || promo.getAttribute('data-pk-placed')) return;
@@ -655,18 +756,28 @@
     scope.parentNode.insertBefore(promo, after.nextSibling);
     promo.setAttribute('data-pk-placed', '1');
   }
-  function boot() { try { addButtons(); placePromo(); } catch (e) {} }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 200); });
-  else setTimeout(boot, 200);
+
+  function boot() { try { addButtons(); placePromo(); } catch (e) { /* 앱 구조가 달라도 조용히 넘어갑니다 */ } }
   function reposition() {
     var promo = document.getElementById('promoSection') || document.querySelector('.promo-card');
     if (promo) promo.removeAttribute('data-pk-placed');
-    placePromo();
+    try { placePromo(); } catch (e) { }
   }
-  window.addEventListener('load', function () { setTimeout(boot, 400); });
-  document.addEventListener('click', function () { setTimeout(reposition, 350); }, true);
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 200); });
+  else setTimeout(boot, 200);
+  window.addEventListener('load', function () { setTimeout(boot, 500); });
+
+  var timer = null;
+  function later() {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(boot, 380);
+  }
+  ['input', 'change'].forEach(function (ev) { document.addEventListener(ev, later, true); });
+  document.addEventListener('click', function () { later(); setTimeout(reposition, 350); }, true);
   window.addEventListener('hashchange', function () { setTimeout(reposition, 350); });
 })();
 </script>
 </body>
+
 </html>

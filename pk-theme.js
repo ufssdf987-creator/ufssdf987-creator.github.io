@@ -55,10 +55,47 @@
     assert();
     tagBrandMarks();
     installFab();
+    recordRecent();
     setTimeout(assert, 0);
     setTimeout(assert, 120);
     setTimeout(assert, 420);
   });
+
+  // 5) 🕒 최근 사용한 계산기 — 허브와 같은 키(pk.recent.v1)에 기록합니다(서버 전송 없음)
+  //    허브의 "최근 사용" 퀵 바가 이 기록을 그대로 읽어 보여 줍니다.
+  function recordRecent() {
+    try {
+      var slug = document.documentElement.getAttribute('data-pk-app');
+      if (!slug) return;
+      var path = location.pathname || '';
+      if (!path || path === '/') return;
+      var title = cleanTitle(document.title);
+      if (!title) return;
+      var KEY = 'pk.recent.v1';
+      var list = [];
+      try {
+        var raw = localStorage.getItem(KEY);
+        var parsed = raw ? JSON.parse(raw) : null;
+        if (Array.isArray(parsed)) list = parsed;
+      } catch (e) { list = []; }
+      var href = path.replace(/index\.html$/, '');
+      list = list.filter(function (e) {
+        if (!e || typeof e.s !== 'string') return false;
+        if (e.s === slug) return false;
+        if (e.h && e.h === href) return false;
+        return true;
+      });
+      list.unshift({ s: slug, t: title, h: href, ts: Date.now() });
+      localStorage.setItem(KEY, JSON.stringify(list.slice(0, 6)));
+    } catch (e) { /* 저장 불가·구형 브라우저 */ }
+  }
+
+  function cleanTitle(t) {
+    t = String(t || '').replace(/\s+/g, ' ').trim();
+    if (!t) return '';
+    t = t.split(/\s[|｜]\s|\s·\s|\s—\s|\s-\s/)[0].trim();
+    return t.slice(0, 46);
+  }
   window.addEventListener('load', function () {
     setTimeout(assert, 60);
   });
