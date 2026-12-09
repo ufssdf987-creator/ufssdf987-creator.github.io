@@ -85,7 +85,7 @@
 
 | 계산기 | 무엇을 계산하나 |
 |---|---|
-| [생활 가계부](https://ufssdf987-creator.github.io/life-ledger/) | 무지출 달력·고정지출 자동 적용·결제수단별 출금·카드사별 다음 달 대금·월간 결산 공유 |
+| [생활 가계부](https://ufssdf987-creator.github.io/life-ledger/) | 무지출 달력·고정지출 자동 적용·결제수단별 출금·카드사별 다음 달 대금·신용카드 할부 자동 분할·내역 복사/붙여넣기·월간 결산 공유 |
 | [고정비 체크기](https://ufssdf987-creator.github.io/living-cost/) | 구독·통신·보험 새는 고정비 진단과 숨은 지원금 |
 | [본인부담상한제 환급·실손 계산기](https://ufssdf987-creator.github.io/medical-refund/) | 1분위 90만~10분위 843만원 상한액, 공단 환급액, 실손 자기부담 |
 | [예적금 이자 계산기](https://ufssdf987-creator.github.io/savings-tax/) | 15.4% 세후 만기 수령액, 비과세·세금우대 비교 |
