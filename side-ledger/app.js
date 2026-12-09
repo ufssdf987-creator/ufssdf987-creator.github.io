@@ -738,7 +738,7 @@
 
     $('channelCount').textContent = rows.length + '개 채널';
     $('channelEmpty').hidden = rows.length > 0;
-    $('donutTotal').textContent = won(total);
+    $('donutSum').textContent = won(total);
     $('donut').setAttribute('aria-label', rows.length
       ? '이번 달 ' + won(total) + ' 중 ' + rows.filter(function (r) { return r.sum > 0; }).map(function (r) { return keyLabel(r.id) + ' ' + Math.round(r.sum / total * 100) + '%'; }).join(', ')
       + ' · 괄호 입금·남음은 전체 누적 기준'
