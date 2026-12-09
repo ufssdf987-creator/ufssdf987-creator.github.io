@@ -2214,7 +2214,7 @@
       return '<option value="' + escapeHtml(g) + '"' + (t.tag === g ? ' selected' : '') + '>' + escapeHtml(g) + '</option>';
     }).join('');
     var insHint = isInstallment(t)
-      ? '<p class="sheet-hint">' + won(t.installment.totalAmount) + '원 ' + t.installment.total + '개월 할부 중 <b>'
+      ? '<p class="sheet-hint">' + won(t.installment.totalAmount) + ' ' + t.installment.total + '개월 할부 중 <b>'
         + t.installment.index + '회차</b>입니다. 여기서 고치는 날짜·금액은 이 회차에만 적용되고, 나머지 회차는 그대로 남습니다. 할부 전체를 지우려면 목록의 <b>할부 전체 삭제</b>를 누르세요.</p>'
       : '';
     openSheet('기록 수정',
