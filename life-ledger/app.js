@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var KEY = 'lifeLedger.v1';
   var SIDE_KEY = 'sideLedger.v1';   // 같은 사이트의 /side-ledger/ 저장 키 (읽기 전용)
   var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
@@ -177,7 +177,7 @@
         var type = TYPES[t.type] ? t.type : 'expense';
         var cat = findIn(cats, t.catId) || cats.filter(function (c) { return c.type === type; })[0] || cats[0];
         var mid = String(t.methodId || 'cash');
-        tx.push({
+        var row = {
           id: String(t.id || ('t_' + Math.random().toString(36).slice(2, 10))),
           date: t.date,
           type: type,
@@ -188,7 +188,23 @@
           tag: String(t.tag || '').slice(0, 10),
           memo: String(t.memo || '').slice(0, 60),
           ex: !!t.ex
-        });
+        };
+        /* 신용카드 할부 회차 정보(예전 백업·불러오기 포함). 2개월 이상일 때만 살립니다. */
+        var ins = t.installment;
+        if (ins && typeof ins === 'object') {
+          var insTotal = Math.round(Number(ins.total));
+          var insIndex = Math.round(Number(ins.index));
+          var insAmount = Math.round(Number(ins.totalAmount));
+          if (isFinite(insTotal) && insTotal >= 2 && insTotal <= 120 && isFinite(insIndex) && insIndex >= 1 && insIndex <= insTotal) {
+            row.installment = {
+              groupId: String(ins.groupId || ('ig_' + row.id)).slice(0, 24),
+              index: insIndex,
+              total: insTotal,
+              totalAmount: isFinite(insAmount) && insAmount > 0 ? insAmount : amount
+            };
+          }
+        }
+        tx.push(row);
       });
     }
 
@@ -511,6 +527,66 @@
   function isDeferred(id) { return instrument(id).timing === 'deferred'; }
   function instName(id) { return instrument(id).name; }
   function bucketOf(id) { return instrument(id).bucket; }
+
+  /* ── 신용카드 할부 ───────────────────────────────────
+     할부는 ‘회차별 거래’로 나눠 저장합니다(예: 300,000원 3개월 → 12월·1월·2월에 100,000원씩).
+     각 회차가 그 달의 지출이라 카드 월별 사용액·익월 카드사별 대금·달력·무지출 Day 에 저절로 정확히 잡히고,
+     같은 groupId 로 묶어 ‘할부 전체 삭제’도 할 수 있습니다. */
+  var INSTALLMENT_MAX = 120;
+  function isInstallment(t) { return !!(t && t.installment && Number(t.installment.total) >= 2); }
+  function insLabel(t) { return '할부 ' + t.installment.index + '/' + t.installment.total; }
+  /* 시작일에서 delta 개월 뒤 날짜 — 말일 보정(1/31 + 1개월 = 2/28, 윤년 2/29) */
+  function shiftMonths(iso, delta) {
+    var p = String(iso).split('-').map(Number);
+    var total = (p[1] - 1) + delta;
+    var y = p[0] + Math.floor(total / 12);
+    var m = ((total % 12) + 12) % 12 + 1;
+    return y + '-' + pad2(m) + '-' + pad2(Math.min(p[2], dimOf(y, m)));
+  }
+  /* 나머지는 1회차에 더해 총합이 1원도 틀리지 않게 */
+  function installmentSplit(amount, months) {
+    var monthly = Math.floor(amount / months);
+    return { monthly: monthly, rest: amount - monthly * months };
+  }
+  function txById(id) {
+    return state.tx.filter(function (t) { return t.id === id; })[0] || null;
+  }
+  function removeInstallmentGroup(groupId) {
+    var n = state.tx.filter(function (t) { return isInstallment(t) && t.installment.groupId === groupId; }).length;
+    state.tx = state.tx.filter(function (t) { return !(isInstallment(t) && t.installment.groupId === groupId); });
+    deleteArmId = null;
+    render();
+    toast('할부 ' + n + '건을 함께 삭제했습니다.');
+  }
+  /* 진행 중(이번 기간 이후 회차가 남은) 할부 요약 — 카드 탭·요약의 대금 안내 아래에 붙입니다. */
+  function installmentsHtml() {
+    var map = {}, order = [];
+    state.tx.forEach(function (t) {
+      if (!isInstallment(t)) return;
+      var g = t.installment.groupId;
+      if (!map[g]) {
+        map[g] = { total: t.installment.total, totalAmount: t.installment.totalAmount, methodId: t.methodId, name: t.memo || t.sub || catName(t.catId), rows: [] };
+        order.push(g);
+      }
+      map[g].rows.push(t);
+    });
+    var periodStart = isoOf(periodRange(ui.month).start);
+    var lines = [], left = 0;
+    order.forEach(function (g) {
+      var ins = map[g];
+      var future = ins.rows.filter(function (t) { return t.date >= periodStart; });
+      if (!future.length) return;
+      var rest = future.reduce(function (a, t) { return a + t.amount; }, 0);
+      left += rest;
+      var detail = '총 ' + won(ins.totalAmount) + ' ÷ ' + ins.total + '개월'
+        + (future.length < ins.total ? ' · 남은 ' + future.length + '회' : '')
+        + ' · ' + future[0].date.slice(0, 4) + '.' + future[0].date.slice(5, 7) + '~'
+        + future[future.length - 1].date.slice(0, 4) + '.' + future[future.length - 1].date.slice(5, 7);
+      lines.push('<span class="ins-line">' + escapeHtml(instName(ins.methodId)) + ' · ' + escapeHtml(ins.name) + ' — <em>' + won(rest) + '</em> ' + detail + '</span>');
+    });
+    if (!lines.length) return '';
+    return '<div class="bill-box is-ins"><b>진행 중 할부 ' + lines.length + '건 · 앞으로 카드 대금 ' + won(left) + '</b>' + lines.join('') + '</div>';
+  }
   function splitByBucket(mk) {
     var out = { cash: 0, check: 0, credit: 0 };
     expensesIn(mk).forEach(function (e) { out[bucketOf(e.methodId)] += e.amount; });
@@ -1182,22 +1258,42 @@
     var inst = instrument(t.methodId);
     var tag = t.tag ? '<span class="pill tag">' + escapeHtml(t.tag) + '</span>' : '';
     var ex = t.ex ? '<span class="pill" style="background:var(--card-3);color:var(--muted)">예시</span>' : '';
-    return '<li class="entry-item is-' + t.type + '" data-tx="' + escapeHtml(t.id) + '">'
+    var ins = isInstallment(t);
+    var insPill = ins ? '<span class="pill ins">' + insLabel(t) + '</span>' : '';
+    var gid = ins ? t.installment.groupId : '';
+    var delBtn = '<button type="button" class="mini-btn del" data-del="' + escapeHtml(t.id) + '"'
+      + (ins ? ' title="이 회차만 삭제합니다. 할부 전체를 지우려면 ‘할부 전체 삭제’를 누르세요."' : '') + '>'
+      + (deleteArmId === t.id ? '정말 삭제' : (ins ? '이 회차' : '삭제')) + '</button>';
+    var actions = '<div class="entry-actions">'
+      + '<button type="button" class="mini-btn" data-edit="' + escapeHtml(t.id) + '">수정</button>'
+      + '<button type="button" class="mini-btn" data-dup="' + escapeHtml(t.id) + '">복제</button>'
+      + '<button type="button" class="mini-btn copy" data-copy="' + escapeHtml(t.id) + '">복사</button>'
+      + delBtn
+      + '<button type="button" class="mini-btn del" data-del-group="' + escapeHtml(gid) + '"' + (ins ? '' : ' hidden') + '>'
+      + (deleteArmId === 'g:' + gid ? '할부 전체 ' + (ins ? t.installment.total : 0) + '건 삭제' : '할부 전체 삭제') + '</button>'
+      + '</div>';
+    /* 할부 회차는 버튼이 다섯 개라 오른쪽 칸에 넣으면 390px 에서 분류·메모가 짜부됩니니다.
+       그래서 할부 줄만 아래 줄에 회차 안내와 함께 버튼을 둡니다. */
+    var insFoot = ins
+      ? '<div class="fixed-foot ins-foot"><span class="fixed-tag over">' + t.installment.total + '개월 · 총 '
+        + won(t.installment.totalAmount) + '</span><span class="ins-note">‘이 회차’는 1건만 삭제</span>'
+        + actions + '</div>'
+      : '';
+    return '<li class="entry-item is-' + t.type + (ins ? ' is-installment' : '') + '" data-tx="' + escapeHtml(t.id) + '">'
       + '<div class="entry-main"><div class="entry-left">'
       + '<div class="entry-top"><span class="entry-date">' + escapeHtml(t.date.slice(5).replace('-', '.')) + '</span>'
       + '<span class="pill ' + t.type + '">' + TYPES[t.type] + '</span>'
       + '<span class="pill timing ' + (inst.timing === 'deferred' ? 'next' : 'now') + '">' + (inst.timing === 'deferred' ? '익월 출금' : '즉시') + '</span>'
-      + tag + ex + '</div>'
+      + insPill + tag + ex + '</div>'
       + '<div class="entry-ch">' + escapeHtml(catName(t.catId)) + (t.sub ? ' · ' + escapeHtml(t.sub) : '') + '</div>'
       + (t.memo ? '<p class="entry-memo">' + escapeHtml(t.memo) + '</p>' : '')
       + '</div><div class="entry-right">'
       + '<div class="entry-amt ' + t.type + '">' + won(t.amount) + '</div>'
-      + '<span class="entry-basis">' + escapeHtml(inst.name) + (inst.timing === 'deferred' ? ' · 다음 달 청구' : '') + '</span>'
-      + '<div class="entry-actions">'
-      + '<button type="button" class="mini-btn" data-edit="' + escapeHtml(t.id) + '">수정</button>'
-      + '<button type="button" class="mini-btn" data-dup="' + escapeHtml(t.id) + '">복제</button>'
-      + '<button type="button" class="mini-btn del" data-del="' + escapeHtml(t.id) + '">' + (deleteArmId === t.id ? '정말 삭제' : '삭제') + '</button>'
-      + '</div></div></div></li>';
+      + '<span class="entry-basis">' + escapeHtml(inst.name)
+      + (ins ? ' · 할부' : (inst.timing === 'deferred' ? ' · 다음 달 청구' : ''))
+      + '</span>'
+      + (ins ? '' : actions)
+      + '</div></div>' + insFoot + '</li>';
   }
 
   function fixedRowHtml(f, mk) {
@@ -1366,6 +1462,64 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     renderQuickMethods();
+    syncInstallment();
+  }
+
+  /* 할부 칸 — 지출 + 신용카드일 때만 보입니다(현금·체크·계좌이체·수입·저축은 숨김).
+     개월 수를 고르면 회차별 금액과 마지막 회차 달을 미리 보여 줍니다. */
+  function installmentMonths() {
+    var sel = $('inInstallment');
+    if (!sel) return 1;
+    if (sel.value === 'custom') {
+      var n = Math.round(Number($('inInstallmentCustom').value));
+      return isFinite(n) && n >= 2 ? Math.min(INSTALLMENT_MAX, n) : 0;
+    }
+    return clampInt(sel.value, 1, INSTALLMENT_MAX, 1);
+  }
+
+  function syncInstallment() {
+    var field = $('installmentField');
+    if (!field) return;
+    var show = ui.addType === 'expense' && bucketOf($('inMethod').value || 'cash') === 'credit';
+    field.hidden = !show;
+    var sel = $('inInstallment');
+    var custom = $('inInstallmentCustom');
+    if (!show) {
+      if (sel) sel.value = '1';
+      if (custom) { custom.hidden = true; custom.value = ''; }
+      return;
+    }
+    if (custom) custom.hidden = sel.value !== 'custom';
+    var prev = $('installmentPreview');
+    if (!prev) return;
+    var months = installmentMonths();
+    prev.className = 'installment-preview';
+    if (months === 0) {
+      prev.className = 'installment-preview is-warn';
+      prev.innerHTML = '개월 수를 <b>2~120</b> 사이 숫자로 입력해 주세요.';
+      return;
+    }
+    if (months === 1) {
+      prev.innerHTML = '일시불 — 이번 달 카드 대금에 한 번에 잡힙니다.';
+      return;
+    }
+    var amount = parseAmount($('inAmount').value);
+    var start = validDate($('inDate').value) ? $('inDate').value : todayISO();
+    var last = shiftMonths(start, months - 1);
+    var ym = function (iso) { return iso.slice(0, 4) + '.' + iso.slice(5, 7); };
+    if (!amount) {
+      prev.innerHTML = '<b>' + months + '개월 할부</b> · ' + ym(start) + ' ~ ' + ym(last) + ' · 금액을 넣으면 매월 낼 돈을 계산해 드립니다.';
+      return;
+    }
+    if (amount < months) {
+      prev.className = 'installment-preview is-warn';
+      prev.innerHTML = '금액이 ' + months + '개월보다 적어 나눌 수 없습니다.';
+      return;
+    }
+    var sp = installmentSplit(amount, months);
+    prev.innerHTML = '<b>' + months + '개월 할부</b> · 매월 ' + won(sp.monthly)
+      + (sp.rest ? ' (1회차 ' + won(sp.monthly + sp.rest) + ')' : '')
+      + ' · ' + ym(start) + ' ~ ' + ym(last) + ' 카드 대금으로 나눠 잡힙니다.';
   }
 
   function renderQuickMethods() {
@@ -1540,12 +1694,13 @@
     $('cardBadge').textContent = state.cards.length + '장';
 
     var nextMk = addMonths(mk, 1);
-    $('billSummary').innerHTML = bills.total
+    $('billSummary').innerHTML = (bills.total
       ? '<div class="bill-box"><b>이번 기간 전월 카드대금 ' + won(bills.total) + '</b>'
         + '출금 완료 ' + bills.items.filter(function (b) { return b.paid; }).length + '건 · ' + won(bills.paidTotal)
         + ' · 남은 출금 예정 ' + won(bills.total - bills.paidTotal) + ' (카드사별 결제일 기준)'
         + '</div>'
-      : '<div class="bill-box is-empty"><b>이번 기간에 청구되는 전월 카드대금이 없습니다.</b>이번 기간에 카드로 쓴 금액은 다음 기간(' + nextMk + ') 결제일에 출금 예정으로 넘어갑니다.</div>';
+      : '<div class="bill-box is-empty"><b>이번 기간에 청구되는 전월 카드대금이 없습니다.</b>이번 기간에 카드로 쓴 금액은 다음 기간(' + nextMk + ') 결제일에 출금 예정으로 넘어갑니다.</div>')
+      + installmentsHtml();
 
     $('cardList').innerHTML = state.cards.map(function (c) {
       var spent = spendByInstrument(mk, c.id);
@@ -1746,6 +1901,7 @@
     renderNet();
     renderReport();
     renderSettings();
+    refreshPasteBtn();
     save();
   }
 
@@ -2057,6 +2213,10 @@
     var tagOpts = '<option value="">태그 없음</option>' + state.tags.map(function (g) {
       return '<option value="' + escapeHtml(g) + '"' + (t.tag === g ? ' selected' : '') + '>' + escapeHtml(g) + '</option>';
     }).join('');
+    var insHint = isInstallment(t)
+      ? '<p class="sheet-hint">' + won(t.installment.totalAmount) + '원 ' + t.installment.total + '개월 할부 중 <b>'
+        + t.installment.index + '회차</b>입니다. 여기서 고치는 날짜·금액은 이 회차에만 적용되고, 나머지 회차는 그대로 남습니다. 할부 전체를 지우려면 목록의 <b>할부 전체 삭제</b>를 누르세요.</p>'
+      : '';
     openSheet('기록 수정',
       field('날짜', 'date', 'date', t.date)
       + selectField('구분', 'type', typeOpts)
@@ -2065,7 +2225,8 @@
       + moneyField('금액', 'amount', t.amount)
       + selectField('결제수단', 'methodId', instrumentOptions(t.methodId))
       + selectField('태그', 'tag', tagOpts)
-      + field('메모', 'memo', 'text', t.memo, true, 'maxlength="60"'),
+      + field('메모', 'memo', 'text', t.memo, true, 'maxlength="60"')
+      + insHint,
       function (v) {
         if (!validDate(v.date)) { toast('날짜를 확인해 주세요.'); return; }
         var amount = parseAmount(v.amount);
@@ -2099,6 +2260,95 @@
     ui.ftype = 'all'; ui.fcat = 'all'; ui.q = '';
     render();
     toast('오늘 날짜로 복제했습니다.');
+  }
+
+  /* ── 복사 / 붙여넣기 ──────────────────────────────────
+     내역 카드의 ‘복사’는 결제수단·구분·대분류·소분류·금액·태그·메모를 이 브라우저의 임시 버퍼(localStorage)에 담고,
+     입력 폼 위 ‘붙여넣기’가 그 값을 폼에 그대로 채웁니다. 날짜는 이 폼에 있던 날짜를 그대로 두어
+     다른 달에서 복사해 와도 지금 보는 달 날짜로 바로 기록할 수 있습니다. */
+  var COPY_KEY = 'lifeLedger.copiedTx';
+  function readCopied() {
+    var raw = null;
+    try { raw = localStorage.getItem(COPY_KEY); } catch (e) { raw = null; }
+    if (!raw) return null;
+    var c;
+    try { c = JSON.parse(raw); } catch (e) { return null; }
+    if (!c || typeof c !== 'object') return null;
+    if (!c.type && !c.amount) return null;
+    return c;
+  }
+  function writeCopied(c) {
+    try { localStorage.setItem(COPY_KEY, JSON.stringify(c)); return true; } catch (e) { return false; }
+  }
+  function copiedSummary(c) {
+    if (!c) return '';
+    return catName(c.catId) + (c.sub ? ' · ' + c.sub : '') + ' ' + won(c.amount);
+  }
+  /* 입력 폼의 ‘붙여넣기’ 버튼 — 담아 둔 내역이 있으면 브랜드 색으로 강조합니다. */
+  function refreshPasteBtn() {
+    var btn = $('pasteTx');
+    if (!btn) return;
+    var c = readCopied();
+    btn.classList.toggle('is-ready', !!c);
+    btn.textContent = c ? '붙여넣기' : '붙여넣기';
+    btn.title = c
+      ? '복사해 둔 내역: ' + copiedSummary(c) + ' — 누르면 이 폼에 채웁니다(날짜는 그대로)'
+      : '내역 카드의 ‘복사’로 담아 둔 내용을 이 폼에 채웁니다';
+  }
+  function copyTx(id) {
+    var t = txById(id);
+    if (!t) return;
+    var okCopy = writeCopied({
+      type: t.type, methodId: t.methodId, catId: t.catId, sub: t.sub,
+      amount: t.amount, tag: t.tag, memo: t.memo, copiedAt: new Date().toISOString()
+    });
+    refreshPasteBtn();
+    toast(okCopy
+      ? '복사했습니다. 입력 폼에서 ‘붙여넣기’를 누르세요.'
+      : '복사하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.');
+  }
+  function pasteTx() {
+    var c = readCopied();
+    if (!c) {
+      toast('복사해 둔 내역이 없습니다. 내역 카드의 ‘복사’를 먼저 누르세요.');
+      return;
+    }
+    ui.addType = TYPES[c.type] ? c.type : 'expense';
+    syncAddForm();
+    var cat = findCat(c.catId) || (ui.addType === 'expense' ? catsByType('variable')[0] : catsByType(ui.addType)[0]) || state.categories[0];
+    if (cat) {
+      $('inCat').value = cat.id;
+      syncAddForm();
+    }
+    var mid = String(c.methodId || 'cash');
+    $('inMethod').value = (findMethod(mid) || findCard(mid)) ? mid : 'cash';
+    state.settings.lastMethod = $('inMethod').value;
+    renderQuickMethods();
+    if (c.amount > 0) $('inAmount').value = formatAmount(c.amount);
+    var catNow = findCat($('inCat').value);
+    var sub = String(c.sub || '');
+    $('inSub').value = '';
+    if ($('inSubNew')) { $('inSubNew').hidden = true; $('inSubNew').value = ''; }
+    if (sub) {
+      if (catNow && catNow.subs.indexOf(sub) >= 0) {
+        $('inSub').value = sub;
+      } else {
+        $('inSub').value = SUB_NEW;
+        if ($('inSubNew')) { $('inSubNew').hidden = false; $('inSubNew').value = sub; }
+      }
+    }
+    var tag = String(c.tag || '');
+    $('inTag').value = (tag && state.tags.indexOf(tag) >= 0) ? tag : '';
+    $('inMemo').value = String(c.memo || '').slice(0, 60);
+    syncAddForm();
+    /* syncAddForm 이 소분류를 다시 채우므로, 붙여넣은 값이 지워지지 않게 한 번 더 맞춥니다. */
+    if (sub) {
+      if ($('inSub').value !== sub && catNow && catNow.subs.indexOf(sub) >= 0) $('inSub').value = sub;
+      if ($('inSub').value !== sub && $('inSubNew')) { $('inSub').value = SUB_NEW; $('inSubNew').hidden = false; $('inSubNew').value = sub; }
+    }
+    toast('복사한 내역을 채웠습니다. 날짜·금액을 확인하고 ‘기록 추가하기’를 누르세요.');
+    var card = $('addCard');
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   /* ── 시트: 고정지출(마스터) ──────────────────────── */
@@ -2499,9 +2749,10 @@
 
   function exportCsv() {
     var mk = ui.month;
-    var rows = [['날짜', '구분', '대분류', '소분류', '결제수단', '금액', '태그', '메모']];
+    var rows = [['날짜', '구분', '대분류', '소분류', '결제수단', '금액', '태그', '메모', '할부']];
     txIn(mk).slice().sort(function (a, b) { return a.date.localeCompare(b.date); }).forEach(function (t) {
-      rows.push([t.date, TYPES[t.type], catName(t.catId), t.sub || '', instName(t.methodId), t.amount, t.tag || '', t.memo || '']);
+      rows.push([t.date, TYPES[t.type], catName(t.catId), t.sub || '', instName(t.methodId), t.amount, t.tag || '', t.memo || '',
+        isInstallment(t) ? t.installment.index + '/' + t.installment.total : '']);
     });
     if (rows.length === 1) { toast('내보낼 내역이 없습니다.'); return; }
     var csv = '\uFEFF' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
@@ -2855,6 +3106,7 @@
     $('inMethod').addEventListener('change', function () {
       state.settings.lastMethod = this.value;
       renderQuickMethods();
+      syncInstallment();
     });
     $('quickMethods').addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-quick-method]');
@@ -2862,7 +3114,24 @@
       $('inMethod').value = b.getAttribute('data-quick-method');
       state.settings.lastMethod = $('inMethod').value;
       renderQuickMethods();
+      syncInstallment();
     });
+    /* 할부 — 개월 수·금액·날짜가 바뀔 때마다 회차별 금액을 미리 계산합니다. */
+    if ($('inInstallment')) {
+      $('inInstallment').addEventListener('change', function () {
+        syncInstallment();
+        if (this.value === 'custom') {
+          var inp = $('inInstallmentCustom');
+          if (inp) { inp.hidden = false; try { inp.focus(); } catch (e) { /* 무시 */ } }
+        }
+      });
+    }
+    if ($('inInstallmentCustom')) {
+      $('inInstallmentCustom').addEventListener('input', syncInstallment);
+      $('inInstallmentCustom').addEventListener('change', syncInstallment);
+    }
+    $('inAmount').addEventListener('input', syncInstallment);
+    $('inDate').addEventListener('change', syncInstallment);
     $('addForm').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var date = $('inDate').value;
@@ -2875,18 +3144,29 @@
       var subPick = $('inSub').value;
       var subText = String(subPick === SUB_NEW ? $('inSubNew').value : subPick).trim().slice(0, 20);
       var methodId = $('inMethod').value;
-      state.tx.push({
-        id: 't_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-        date: date,
-        type: ui.addType,
-        catId: cat.id,
-        sub: subText,
-        methodId: methodId,
-        amount: amount,
-        tag: $('inTag').value || '',
-        memo: $('inMemo').value.trim().slice(0, 60),
-        ex: false
-      });
+      var months = (ui.addType === 'expense' && bucketOf(methodId) === 'credit') ? installmentMonths() : 1;
+      if (months === 0) { toast('할부 개월 수를 2~120 사이로 입력해 주세요.'); $('inInstallmentCustom').focus(); return; }
+      if (months > 1 && amount < months) { toast('금액이 할부 개월 수보다 적습니다. 금액이나 개월 수를 확인해 주세요.'); return; }
+      var tagPick = $('inTag').value || '';
+      var memoText = $('inMemo').value.trim().slice(0, 60);
+      var groupId = months > 1 ? 'ig_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) : '';
+      var sp = months > 1 ? installmentSplit(amount, months) : null;
+      for (var mi = 0; mi < months; mi++) {
+        var row = {
+          id: 't_' + Date.now().toString(36) + mi + Math.random().toString(36).slice(2, 6),
+          date: months > 1 ? shiftMonths(date, mi) : date,
+          type: ui.addType,
+          catId: cat.id,
+          sub: subText,
+          methodId: methodId,
+          amount: sp ? (mi === 0 ? sp.monthly + sp.rest : sp.monthly) : amount,
+          tag: tagPick,
+          memo: memoText,
+          ex: false
+        };
+        if (sp) row.installment = { groupId: groupId, index: mi + 1, total: months, totalAmount: amount };
+        state.tx.push(row);
+      }
       state.settings.lastType = ui.addType;
       state.settings.lastMethod = methodId;
       ui.month = periodMkOf(date);
@@ -2896,13 +3176,22 @@
       $('inSub').value = '';
       $('inMemo').value = '';
       $('inDate').value = date;
+      if ($('inInstallment')) $('inInstallment').value = '1';
+      if ($('inInstallmentCustom')) { $('inInstallmentCustom').value = ''; $('inInstallmentCustom').hidden = true; }
       refreshAll();
       syncAddForm();
       var T2 = totals(ui.month);
       var res = $('saveResult');
-      res.innerHTML = '✅ <b>' + escapeHtml(cat.name) + (subText ? ' · ' + escapeHtml(subText) : '') + ' ' + won(amount) + '</b> 기록 · 이번 기간 남은 현금 <b>' + won(T2.remaining) + '</b>';
+      res.innerHTML = '✅ <b>' + escapeHtml(cat.name) + (subText ? ' · ' + escapeHtml(subText) : '') + ' ' + won(amount) + '</b>'
+        + (months > 1
+          ? ' <b>' + months + '개월 할부</b> · 매월 ' + won(sp.monthly) + (sp.rest ? ' (1회차 ' + won(sp.monthly + sp.rest) + ')' : '')
+            + ' · ' + date.slice(0, 7) + ' ~ ' + shiftMonths(date, months - 1).slice(0, 7) + ' 카드 대금으로 나눠 기록했습니다.'
+          : ' 기록')
+        + ' · 이번 기간 남은 현금 <b>' + won(T2.remaining) + '</b>';
       res.hidden = false;
-      toast('기록했습니다. ' + ui.month + ' 장부에 반영했습니다.');
+      toast(months > 1
+        ? months + '개월 할부로 나눠 ' + months + '건을 기록했습니다. ' + date.slice(0, 7) + '부터 ' + shiftMonths(date, months - 1).slice(0, 7) + '까지 매달 1회차씩 잡힙니다.'
+        : '기록했습니다. ' + ui.month + ' 장부에 반영했습니다.');
     });
     $('searchInput').addEventListener('input', function () {
       ui.q = this.value;
@@ -2953,10 +3242,19 @@
       var t = ev.target;
       var edit = t.closest('[data-edit]');
       var dup = t.closest('[data-dup]');
+      var copy = t.closest('[data-copy]');
       var del = t.closest('[data-del]');
+      var delGrp = t.closest('[data-del-group]');
       var fEdit = t.closest('[data-fixed-edit]');
       var fDel = t.closest('[data-fixed-del]');
       var fMonth = t.closest('[data-fixed-month]');
+      if (copy) { copyTx(copy.getAttribute('data-copy')); return; }
+      if (delGrp) {
+        var gidE = delGrp.getAttribute('data-del-group');
+        if (deleteArmId !== 'g:' + gidE) { deleteArmId = 'g:' + gidE; renderEntries(); return; }
+        removeInstallmentGroup(gidE);
+        return;
+      }
       if (edit) { txSheet(edit.getAttribute('data-edit')); return; }
       if (dup) { duplicateTx(dup.getAttribute('data-dup')); return; }
       if (fEdit) { fixedSheet(fEdit.getAttribute('data-fixed-edit')); return; }
@@ -2970,20 +3268,30 @@
       if (del) {
         var id = del.getAttribute('data-del');
         if (deleteArmId !== id) { deleteArmId = id; renderEntries(); return; }
+        var wasIns = isInstallment(txById(id));
         state.tx = state.tx.filter(function (x) { return x.id !== id; });
         deleteArmId = null;
         render();
-        toast('삭제했습니다.');
+        toast(wasIns ? '이 회차만 삭제했습니다. 나머지 할부 회차는 그대로 유지됩니다.' : '삭제했습니다.');
       }
     });
     $('dayList').addEventListener('click', function (ev) {
       var t = ev.target;
       var edit = t.closest('[data-edit]');
       var dup = t.closest('[data-dup]');
+      var copy = t.closest('[data-copy]');
       var del = t.closest('[data-del]');
+      var delGrp = t.closest('[data-del-group]');
       var fEdit = t.closest('[data-fixed-edit]');
       var fDel = t.closest('[data-fixed-del]');
       var fMonth = t.closest('[data-fixed-month]');
+      if (copy) { copyTx(copy.getAttribute('data-copy')); return; }
+      if (delGrp) {
+        var gidD = delGrp.getAttribute('data-del-group');
+        if (deleteArmId !== 'g:' + gidD) { deleteArmId = 'g:' + gidD; render(); return; }
+        removeInstallmentGroup(gidD);
+        return;
+      }
       if (edit) { txSheet(edit.getAttribute('data-edit')); return; }
       if (dup) { duplicateTx(dup.getAttribute('data-dup')); return; }
       if (fEdit) { fixedSheet(fEdit.getAttribute('data-fixed-edit')); return; }
@@ -2997,12 +3305,37 @@
       if (del) {
         var id = del.getAttribute('data-del');
         if (deleteArmId !== id) { deleteArmId = id; render(); return; }
+        var wasIns2 = isInstallment(txById(id));
         state.tx = state.tx.filter(function (x) { return x.id !== id; });
         deleteArmId = null;
         render();
-        toast('삭제했습니다.');
+        toast(wasIns2 ? '이 회차만 삭제했습니다. 나머지 할부 회차는 그대로 유지됩니다.' : '삭제했습니다.');
       }
     });
+
+    /* 고정지출 목록(‘달력·고정 → 고정·주간’ 카드) — 수정·이번 달·삭제 버튼.
+       목록을 innerHTML 로 다시 그리므로 카드에 한 번만 위임해 두면 항목이 바뀌어도 계속 동작합니다. */
+    if ($('fixedList')) {
+      $('fixedList').addEventListener('click', function (ev) {
+        var t = ev.target;
+        var fEdit = t.closest('[data-fixed-edit]');
+        var fDel = t.closest('[data-fixed-del]');
+        var fMonth = t.closest('[data-fixed-month]');
+        if (fEdit) { fixedSheet(fEdit.getAttribute('data-fixed-edit')); return; }
+        if (fMonth) { monthOverrideSheet(fMonth.getAttribute('data-fixed-month')); return; }
+        if (fDel) {
+          var fid = fDel.getAttribute('data-fixed-del');
+          if (deleteArmId !== fid) { deleteArmId = fid; renderFixed(); return; }
+          removeFixed(fid);
+        }
+      });
+    }
+    if ($('fixedCheckList')) {
+      $('fixedCheckList').addEventListener('click', function (ev) {
+        var b = ev.target.closest('[data-fixed-edit]');
+        if (b) fixedSheet(b.getAttribute('data-fixed-edit'));
+      });
+    }
 
     $('dupRecent').addEventListener('click', function () {
       var list = txIn(ui.month).filter(function (t) { return t.type === 'expense'; })
@@ -3053,6 +3386,8 @@
     $('addFixed').addEventListener('click', function () { fixedSheet(''); });
     $('resetOverrides').addEventListener('click', resetOverrides);
     $('gotoFixed').addEventListener('click', function () { switchTab('plan', 'fixed'); });
+    // 복사해 둔 내역 → 입력 폼에 붙여넣기
+    if ($('pasteTx')) $('pasteTx').addEventListener('click', pasteTx);
 
     // 예비비
     $('addReserve').addEventListener('click', function () { reserveSheet(''); });

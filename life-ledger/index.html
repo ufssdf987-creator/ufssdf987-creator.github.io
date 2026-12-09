@@ -218,7 +218,10 @@
       <section class="card" id="addCard">
         <div class="card-head">
           <h2>수입·지출 기록하기</h2>
-          <span class="badge">자동 저장</span>
+          <span class="head-tools">
+            <span class="badge">자동 저장</span>
+            <button type="button" class="ghost-btn small paste-btn" id="pasteTx" title="내역 카드의 ‘복사’로 담아 둔 내용을 이 폼에 채웁니다">붙여넣기</button>
+          </span>
         </div>
         <form id="addForm" class="add-form" novalidate>
           <label class="field">
@@ -251,6 +254,26 @@
               <input type="text" id="inAmount" inputmode="numeric" autocomplete="off" placeholder="예: 32,000" required>
               <span class="money-unit" aria-hidden="true">원</span>
             </span>
+          </div>
+          <div class="field full installment-field" id="installmentField" hidden>
+            <span class="field-head"><label for="inInstallment">할부</label><span class="field-note">신용카드 지출만</span></span>
+            <div class="installment-row">
+              <select id="inInstallment">
+                <option value="1">일시불 (1개월)</option>
+                <option value="2">2개월</option>
+                <option value="3">3개월</option>
+                <option value="4">4개월</option>
+                <option value="5">5개월</option>
+                <option value="6">6개월</option>
+                <option value="10">10개월</option>
+                <option value="12">12개월</option>
+                <option value="24">24개월</option>
+                <option value="36">36개월</option>
+                <option value="custom">직접 입력 (개월)</option>
+              </select>
+              <input type="number" id="inInstallmentCustom" class="installment-custom" min="2" max="120" step="1" inputmode="numeric" autocomplete="off" placeholder="개월 수" hidden>
+            </div>
+            <p class="installment-preview" id="installmentPreview">일시불 — 이번 달 카드 대금에 한 번에 잡힙니다.</p>
           </div>
           <label class="field">
             <span>태그</span>
@@ -963,6 +986,8 @@
     <span class="update-note__badge">업데이트 안내</span>
     <h2 id="updateNoteTitle">생활 가계부, 이렇게 좋아졌어요</h2>
     <ul class="update-note__list">
+      <li><b>신용카드 할부</b><span>국민카드 300,000원을 <b>3개월 할부</b>로 기록하면 매달 1회차(100,000원)씩 나눠 잡혀 카드 대금·달력·무지출 Day까지 정확히 반영됩니다. 지출 + 신용카드일 때만 할부 칸이 나타납니다.</span></li>
+      <li><b>복사 · 붙여넣기</b><span>내역 카드의 <b>복사</b>를 누르고 입력 폼 위 <b>붙여넣기</b>를 누르면 결제수단·구분·대분류·소분류·금액·태그·메모가 그대로 채워집니다. 날짜는 지금 폼에 있는 날짜를 그대로 씁니다.</span></li>
       <li><b>달력 금액을 1원까지</b><span>26.7만 → 266,510처럼 정확한 숫자로 표시합니다.</span></li>
       <li><b>모바일 파일 불러오기 개선</b><span>안드로이드·인앱 브라우저에서도 JSON 백업을 바로 불러옵니다.</span></li>
       <li><b>부업 실제 입금일 연동</b><span>발생일이 아니라 통장에 들어온 날·금액으로 합산해 잔고와 맞춥니다.</span></li>
