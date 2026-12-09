@@ -1317,11 +1317,27 @@
   function syncAddForm() {
     if (!TYPES[ui.addType]) ui.addType = TYPES[state.settings.lastType] ? state.settings.lastType : 'expense';
     var type = ui.addType;
-    var cats = catsByType(type === 'expense' ? 'variable' : type);
+    /* 지출을 적을 때는 고정비 대분류도 함께 보여 줍니다.
+       (월세·관리비·통신비처럼 고정비로 등록해 둔 분류도 일반 지출로 낼 때가 있습니다.)
+       고정비·비고정비는 optgroup 으로 나눠 어느 쪽 분류인지 한눈에 보이게 합니다. */
+    var cats, catHtml;
+    if (type === 'expense') {
+      cats = catsByType('variable').concat(catsByType('fixed'));
+      catHtml = [['variable', '비고정비'], ['fixed', '고정비']].map(function (grp) {
+        var list = catsByType(grp[0]);
+        if (!list.length) return '';
+        return '<optgroup label="' + grp[1] + '">' + list.map(function (c) {
+          return '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(c.name) + '</option>';
+        }).join('') + '</optgroup>';
+      }).join('');
+    } else {
+      cats = catsByType(type);
+      catHtml = cats.map(function (c) {
+        return '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(c.name) + '</option>';
+      }).join('');
+    }
     var prevCat = $('inCat').value;
-    $('inCat').innerHTML = cats.map(function (c) {
-      return '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(c.name) + '</option>';
-    }).join('');
+    $('inCat').innerHTML = catHtml;
     if (findIn(cats, prevCat)) $('inCat').value = prevCat;
 
     var cat = findCat($('inCat').value);

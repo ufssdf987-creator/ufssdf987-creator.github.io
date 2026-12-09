@@ -165,449 +165,566 @@
   </header>
 
   <main id="main">
-    <section class="card month-card" aria-label="기록할 달 선택">
-      <div class="month-nav">
-        <button type="button" id="prevMonth" aria-label="이전 달">‹</button>
-        <span id="monthLabel" class="mono" aria-live="polite">2026-12</span>
-        <button type="button" id="nextMonth" aria-label="다음 달">›</button>
-      </div>
-      <button type="button" class="ghost-btn" id="thisMonth">이번 달</button>
-      <p class="month-note" id="monthNote">이번 달 기록 중</p>
-    </section>
+    <nav class="tabs main-tabs" id="tabBar" role="tablist" aria-label="부업 가계부 탭">
+      <button type="button" role="tab" data-tab="add" class="is-active" aria-selected="true" aria-controls="panel-add">입력·요약</button>
+      <button type="button" role="tab" data-tab="cal" aria-selected="false" aria-controls="panel-cal">달력·정산</button>
+      <button type="button" role="tab" data-tab="list" aria-selected="false" aria-controls="panel-list">내역·백업</button>
+      <button type="button" role="tab" data-tab="year" aria-selected="false" aria-controls="panel-year">연간·분석</button>
+    </nav>
 
-    <section class="quiet-card" aria-label="생활 가계부 안내">
-      <p class="quiet-title">생활비까지 같이 보려면</p>
-      <a class="quiet-link" href="../life-ledger/">생활 가계부 열기 →</a>
-      <p class="quiet-note">여기 적은 세후 순수익이 생활 가계부의 ‘부업(자동 연동)’ 수입으로 그대로 더해집니다.</p>
-    </section>
+    <section class="panel is-active" id="panel-add" role="tabpanel" aria-label="입력과 요약">
+      <section class="card month-card" aria-label="기록할 달 선택">
+        <div class="month-nav">
+          <button type="button" id="prevMonth" aria-label="이전 달">‹</button>
+          <span id="monthLabel" class="mono" aria-live="polite">2026-12</span>
+          <button type="button" id="nextMonth" aria-label="다음 달">›</button>
+        </div>
+        <button type="button" class="ghost-btn" id="thisMonth">이번 달</button>
+        <p class="month-note" id="monthNote">이번 달 기록 중</p>
+      </section>
 
-    <section class="install-banner" id="installBanner" aria-labelledby="installTitle" hidden>
-      <span class="install-icon" aria-hidden="true">📱</span>
-      <div class="install-text">
-        <strong id="installTitle">앱처럼 홈 화면에 두고 쓰기</strong>
-        <span>설치하면 주소창 없이 열리고, 한 번 연 뒤에는 오프라인에서도 열립니다.</span>
-      </div>
-      <div class="install-actions">
-        <button type="button" class="ghost-btn install-cta" id="installCta">설치</button>
-        <button type="button" class="install-close" id="installDismiss" aria-label="설치 안내 닫기">×</button>
-      </div>
-    </section>
+      <section class="install-banner" id="installBanner" aria-labelledby="installTitle" hidden>
+        <span class="install-icon" aria-hidden="true">📱</span>
+        <div class="install-text">
+          <strong id="installTitle">앱처럼 홈 화면에 두고 쓰기</strong>
+          <span>설치하면 주소창 없이 열리고, 한 번 연 뒤에는 오프라인에서도 열립니다.</span>
+        </div>
+        <div class="install-actions">
+          <button type="button" class="ghost-btn install-cta" id="installCta">설치</button>
+          <button type="button" class="install-close" id="installDismiss" aria-label="설치 안내 닫기">×</button>
+        </div>
+      </section>
 
-    <section class="card hero" id="summaryCard">
-      <div class="hero-head">
-        <div>
-          <p class="hero-label">이번 달 부업 수입 <span class="basis-tag" id="basisTag">세전</span></p>
-          <p class="hero-amount mono"><span id="sumAmount">0</span><span class="won">원</span></p>
-          <p class="hero-sub" id="sumSub">아직 기록이 없습니다. 아래에서 첫 수입을 기록해 보세요.</p>
-        </div>
-        <div class="basis-toggle" role="group" aria-label="금액 기준 선택">
-          <button type="button" data-basis="gross" class="is-active" aria-pressed="true">세전</button>
-          <button type="button" data-basis="net" aria-pressed="false">실수령</button>
-        </div>
-      </div>
-
-      <div class="stat-strip">
-        <div class="stat-cell">
-          <span>입금완료</span>
-          <strong id="statPaid" class="mono">0원</strong>
-        </div>
-        <div class="stat-cell">
-          <span>정산 대기</span>
-          <strong id="statPending" class="mono">0원</strong>
-        </div>
-        <div class="stat-cell">
-          <span>예정</span>
-          <strong id="statPlanned" class="mono">0원</strong>
-        </div>
-        <div class="stat-cell">
-          <span>확정 (입금 전)</span>
-          <strong id="statConfirmed" class="mono">0원</strong>
-        </div>
-      </div>
-      <p class="refund-note" id="refundNote" hidden></p>
-      <p class="gift-note" id="giftNote" hidden></p>
-
-      <div class="goal">
-        <div class="goal-head">
-          <span class="goal-title"><b id="goalMonthLabel" class="mono">2026-12</b> 목표 <strong id="goalValue" class="mono">1,000,000원</strong></span>
-          <span class="goal-pct mono" id="goalPct">0%</span>
-        </div>
-        <div class="bar-track" role="progressbar" aria-labelledby="goalValue" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goalBarTrack">
-          <div class="bar-fill" id="goalBar"></div>
-        </div>
-        <div class="goal-foot">
-          <span id="goalRemain">남은 금액 1,000,000원</span>
-          <span id="goalDaily">남은 23일 · 하루 43,479원</span>
-        </div>
-        <div class="goal-actions">
-          <span class="goal-actions-label">목표 바꾸기</span>
-          <button type="button" data-goal="500000">50만</button>
-          <button type="button" data-goal="1000000">100만</button>
-          <button type="button" data-goal="2000000">200만</button>
-          <button type="button" data-goal="5000000">500만</button>
-          <button type="button" id="goalEditToggle">직접 입력</button>
-        </div>
-        <div class="inline-panel" id="goalPanel" hidden>
-          <label class="sr-only" for="goalInput">이 달 목표 금액</label>
-          <span class="money-field">
-            <input type="text" id="goalInput" inputmode="numeric" autocomplete="off" placeholder="예: 1,500,000">
-            <span class="money-unit" aria-hidden="true">원</span>
-          </span>
-          <button type="button" id="goalSave">저장</button>
-          <p class="inline-hint" id="goalHint">저장하면 <b>2026-12</b> 목표만 바뀝니다.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="start-own" id="startOwnStrip" hidden aria-label="예시 데이터 비우기">
-      <div class="start-own-text">
-        <b>예시로 둘러보는 중입니다</b>
-        <span>예시 금액은 체험용입니다. 한 번에 지우고 내 기록을 시작하세요.</span>
-      </div>
-      <button type="button" class="btn-primary" data-start-own>예시 비우고 내 기록 시작하기</button>
-    </section>
-
-    <div class="ad-slot" data-ad-slot="top" aria-hidden="true" hidden></div>
-
-    <section class="card annual-card" id="annualCard">
-      <div class="card-head">
-        <h2>올해 누적 · 세금 기준선</h2>
-        <div class="scope-toggle year-nav" role="group" aria-label="연도 선택">
-          <button type="button" id="prevYear" aria-label="이전 연도">‹</button>
-          <span class="mono" id="annualYear">2026년</span>
-          <button type="button" id="nextYear" aria-label="다음 연도">›</button>
-        </div>
-      </div>
-      <div class="annual-headline">
-        <div class="annual-sum">
-          <span>연간 누적 순수익 <em>실수령 · 환불 제외</em></span>
-          <strong class="mono" id="annualTotal">0원</strong>
-          <small id="annualSub">세전 0원 · 기록 0건</small>
-        </div>
-        <a class="ghost-btn annual-link" href="../njob-tax/">세금·건보료 자세히 계산 →</a>
-      </div>
-      <div class="annual-gauges" id="annualGauges"></div>
-      <p class="annual-note" id="adpostAnnual" hidden></p>
-      <p class="annual-note" id="annualGift" hidden></p>
-      <p class="fine">기준선은 참고용입니다. 실제 과세와 건강보험료는 소득 종류(사업·기타·금융)와 다른 소득, 부양가족에 따라 달라집니다.</p>
-    </section>
-
-    <div class="layout">
-      <section class="card" id="addCard">
-        <div class="card-head">
-          <h2>수입 기록하기</h2>
-          <span class="badge">자동 저장</span>
-        </div>
-        <form id="addForm" class="add-form" novalidate>
-          <label class="field">
-            <span>날짜</span>
-            <input type="date" id="inDate" required>
-          </label>
-          <label class="field">
-            <span>수입원</span>
-            <select id="inChannel"></select>
-          </label>
-          <div class="full my-ch-wrap">
-            <div class="my-ch-head">
-              <span class="basis-mini-label">내 부업 (수입원 목록)</span>
-              <button type="button" class="mini-btn" id="addChannelBtn">+ 부업 추가</button>
-            </div>
-            <div class="my-ch-list" id="myChannelList"></div>
-            <div class="my-ch-form" id="myChannelForm" hidden>
-              <label class="field">
-                <span>부업 이름</span>
-                <input type="text" id="newChannelName" maxlength="16" placeholder="예: 파이업, 애드센스, 티스토리">
-              </label>
-              <div class="basis-mini rate-mini" role="group" aria-label="기본 세율">
-                <span class="basis-mini-label">기본 세율</span>
-                <button type="button" data-chrate="0" class="is-active" aria-pressed="true">0% 비공제</button>
-                <button type="button" data-chrate="3.3" aria-pressed="false">3.3% 사업</button>
-                <button type="button" data-chrate="8.8" aria-pressed="false">8.8% 기타</button>
-              </div>
-              <p class="basis-help">한 번 추가하면 수입원 선택과 수입원 필터에 계속 남습니다. 기본 세율은 기록할 때 미리 골라 둡니다.</p>
-              <div class="my-ch-actions">
-                <button type="button" class="ghost-btn" id="newChannelCancel">취소</button>
-                <button type="button" class="btn-primary" id="newChannelSave">추가</button>
-              </div>
-            </div>
+      <section class="card hero" id="summaryCard">
+        <div class="hero-head">
+          <div>
+            <p class="hero-label">이번 달 부업 수입 <span class="basis-tag" id="basisTag">세전</span></p>
+            <p class="hero-amount mono"><span id="sumAmount">0</span><span class="won">원</span></p>
+            <p class="hero-sub" id="sumSub">아직 기록이 없습니다. 아래에서 첫 수입을 기록해 보세요.</p>
           </div>
-          <label class="field full" id="inChannelCustomWrap" hidden>
-            <span>수입원 이름 (기타 직접 입력)</span>
-            <input type="text" id="inChannelCustom" maxlength="20" placeholder="예: 리틀리, 작가와, 티스토리">
-          </label>
-          <div class="field full">
-            <span class="field-head"><label for="inAmount">금액</label><button type="button" class="calc-btn" data-calc-btn aria-label="금액 계산기">계산</button></span>
+          <div class="basis-toggle" role="group" aria-label="금액 기준 선택">
+            <button type="button" data-basis="gross" class="is-active" aria-pressed="true">세전</button>
+            <button type="button" data-basis="net" aria-pressed="false">실수령</button>
+          </div>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat-cell">
+            <span>입금완료</span>
+            <strong id="statPaid" class="mono">0원</strong>
+          </div>
+          <div class="stat-cell">
+            <span>정산 대기</span>
+            <strong id="statPending" class="mono">0원</strong>
+          </div>
+          <div class="stat-cell">
+            <span>예정</span>
+            <strong id="statPlanned" class="mono">0원</strong>
+          </div>
+          <div class="stat-cell">
+            <span>확정 (입금 전)</span>
+            <strong id="statConfirmed" class="mono">0원</strong>
+          </div>
+        </div>
+        <p class="refund-note" id="refundNote" hidden></p>
+        <p class="gift-note" id="giftNote" hidden></p>
+
+        <div class="goal">
+          <div class="goal-head">
+            <span class="goal-title"><b id="goalMonthLabel" class="mono">2026-12</b> 목표 <strong id="goalValue" class="mono">1,000,000원</strong></span>
+            <span class="goal-pct mono" id="goalPct">0%</span>
+          </div>
+          <div class="bar-track" role="progressbar" aria-labelledby="goalValue" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goalBarTrack">
+            <div class="bar-fill" id="goalBar"></div>
+          </div>
+          <div class="goal-foot">
+            <span id="goalRemain">남은 금액 1,000,000원</span>
+            <span id="goalDaily">남은 23일 · 하루 43,479원</span>
+          </div>
+          <div class="goal-actions">
+            <span class="goal-actions-label">목표 바꾸기</span>
+            <button type="button" data-goal="500000">50만</button>
+            <button type="button" data-goal="1000000">100만</button>
+            <button type="button" data-goal="2000000">200만</button>
+            <button type="button" data-goal="5000000">500만</button>
+            <button type="button" id="goalEditToggle">직접 입력</button>
+          </div>
+          <div class="inline-panel" id="goalPanel" hidden>
+            <label class="sr-only" for="goalInput">이 달 목표 금액</label>
             <span class="money-field">
-              <input type="text" id="inAmount" inputmode="numeric" autocomplete="off" placeholder="예: 150,000" required>
+              <input type="text" id="goalInput" inputmode="numeric" autocomplete="off" placeholder="예: 1,500,000">
               <span class="money-unit" aria-hidden="true">원</span>
             </span>
+            <button type="button" id="goalSave">저장</button>
+            <p class="inline-hint" id="goalHint">저장하면 <b>2026-12</b> 목표만 바뀝니다.</p>
           </div>
-          <div class="full basis-mini kind-mini" role="group" aria-label="수익 형태">
-          <span class="basis-mini-label">수익 형태</span>
-          <button type="button" data-inkind="cash" class="is-active" aria-pressed="true">현금</button>
-          <button type="button" data-inkind="gift" aria-pressed="false">제품협찬(현물)</button>
         </div>
-        <div class="full basis-mini" role="group" aria-label="입력 금액 기준">
-            <span class="basis-mini-label">금액 기준</span>
-            <button type="button" data-inbasis="gross" class="is-active" aria-pressed="true">세전</button>
-            <button type="button" data-inbasis="net" aria-pressed="false">실수령(세후)</button>
-            <span class="amount-preview mono" id="amountPreview"></span>
-          </div>
-          <p class="basis-help full">‘세전’은 원천징수 전 금액, ‘실수령(세후)’은 통장에 들어온 금액을 적는 기준입니다. 세후로 적으면 세전 금액을 앱이 역산해 함께 보여 줍니다.</p>
-          <div class="full basis-mini rate-mini" role="group" aria-label="원천징수 세율">
-            <span class="basis-mini-label">세율</span>
-            <button type="button" data-inrate="0" aria-pressed="false">0% 비공제</button>
-            <button type="button" data-inrate="3.3" class="is-active" aria-pressed="true">3.3% 사업</button>
-            <button type="button" data-inrate="8.8" aria-pressed="false">8.8% 기타</button>
-          </div>
-          <p class="rate-guide full">예) 쿠팡파트너스·네이버커넥트 3.3% · 애드포스트(연 12.5만 원 초과 시) 8.8% · 크몽(수수료 차감 후 원천징수 없음)·체험단 0%</p>
-          <p class="rate-hint full" id="rateHint" hidden></p>
-          <div class="full quick-amts" role="group" aria-label="빠른 금액 더하기">
-            <button type="button" data-add="10000">+1만</button>
-            <button type="button" data-add="50000">+5만</button>
-            <button type="button" data-add="100000">+10만</button>
-            <button type="button" data-add="500000">+50만</button>
-            <button type="button" data-add="1000000">+100만</button>
-            <button type="button" class="quick-clear" id="quickClear">지우기</button>
-          </div>
-          <div class="full status-pick" role="group" aria-label="정산 상태">
-            <span class="status-pick-label">정산 상태</span>
-            <button type="button" data-inst="planned" aria-pressed="false">예정</button>
-            <button type="button" data-inst="confirmed" class="is-active" aria-pressed="true">확정</button>
-            <button type="button" data-inst="paid" aria-pressed="false">입금완료</button>
-          </div>
-          <div class="full carry-wrap" id="inCarryWrap" hidden>
-            <label class="carry-check"><input type="checkbox" id="inCarry" checked> <span id="inCarryText"></span></label>
-          </div>
-          <label class="field">
-            <span>실제 입금일 (선택)</span>
-            <input type="date" id="inPaidDate">
-          </label>
-          <div class="field">
-            <span class="field-head"><label for="inPaidAmount">실제 입금액 (선택)</label><button type="button" class="calc-btn" data-calc-btn aria-label="실제 입금액 계산기">계산</button></span>
-            <span class="money-field">
-              <input type="text" id="inPaidAmount" inputmode="numeric" autocomplete="off" placeholder="비우면 세후 계산액">
-              <span class="money-unit" aria-hidden="true">원</span>
-            </span>
-          </div>
-          <p class="basis-help full">비워두면 발생일 기준입니다. 애드포스트 출금 신청·파이업·커넥트·쿠팡(익월 15일)처럼 <b>발생일과 통장 입금일이 다르면 실제 입금일을 적어 주세요.</b> 생활 가계부 통장 잔고가 이 날짜에 맞춰집니다.</p>
-          <label class="field full">
-            <span>메모 (선택)</span>
-            <input type="text" id="inMemo" maxlength="80" placeholder="예: 12월 1주 제휴 정산">
-          </label>
-          <button type="submit" class="btn-primary full">수입 추가하기</button>
-        </form>
       </section>
 
-      <section class="card" id="channelCard">
-        <div class="card-head">
-          <h2>채널별 비중 · 누적 정산</h2>
-          <span class="badge" id="channelCount">0개 채널</span>
+      <section class="start-own" id="startOwnStrip" hidden aria-label="예시 데이터 비우기">
+        <div class="start-own-text">
+          <b>예시로 둘러보는 중입니다</b>
+          <span>예시 금액은 체험용입니다. 한 번에 지우고 내 기록을 시작하세요.</span>
         </div>
-        <p class="fine">막대·도넛은 이번 달 수익, 괄호(입금·남음)는 <b>그달까지 전체 누적</b> 기준입니다. 애드포스트·파이업처럼 익월 누적되는 수익은 지난달 미수령 잔액도 함께 보여 줍니다.</p>
-        <div class="donut-wrap">
-          <div class="donut" id="donut" role="img" aria-label="채널별 비중 도넛 차트">
-            <div class="donut-hole">
-              <span class="donut-label">이번 달</span>
-              <strong class="mono" id="donutTotal">0원</strong>
+        <button type="button" class="btn-primary" data-start-own>예시 비우고 내 기록 시작하기</button>
+      </section>
+
+      <div class="ad-slot" data-ad-slot="top" aria-hidden="true" hidden></div>
+
+        <section class="card" id="addCard">
+          <div class="card-head">
+            <h2>수입 기록하기</h2>
+            <span class="badge">자동 저장</span>
+          </div>
+          <form id="addForm" class="add-form" novalidate>
+            <label class="field">
+              <span>날짜</span>
+              <input type="date" id="inDate" required>
+            </label>
+            <label class="field">
+              <span>수입원</span>
+              <select id="inChannel"></select>
+            </label>
+            <div class="full my-ch-wrap">
+              <div class="my-ch-head">
+                <span class="basis-mini-label">내 부업 (수입원 목록)</span>
+                <button type="button" class="mini-btn" id="addChannelBtn">+ 부업 추가</button>
+              </div>
+              <div class="my-ch-list" id="myChannelList"></div>
+              <div class="my-ch-form" id="myChannelForm" hidden>
+                <label class="field">
+                  <span>부업 이름</span>
+                  <input type="text" id="newChannelName" maxlength="16" placeholder="예: 파이업, 애드센스, 티스토리">
+                </label>
+                <div class="basis-mini rate-mini" role="group" aria-label="기본 세율">
+                  <span class="basis-mini-label">기본 세율</span>
+                  <button type="button" data-chrate="0" class="is-active" aria-pressed="true">0% 비공제</button>
+                  <button type="button" data-chrate="3.3" aria-pressed="false">3.3% 사업</button>
+                  <button type="button" data-chrate="8.8" aria-pressed="false">8.8% 기타</button>
+                </div>
+                <p class="basis-help">한 번 추가하면 수입원 선택과 수입원 필터에 계속 남습니다. 기본 세율은 기록할 때 미리 골라 둡니다.</p>
+                <div class="my-ch-actions">
+                  <button type="button" class="ghost-btn" id="newChannelCancel">취소</button>
+                  <button type="button" class="btn-primary" id="newChannelSave">추가</button>
+                </div>
+              </div>
+            </div>
+            <label class="field full" id="inChannelCustomWrap" hidden>
+              <span>수입원 이름 (기타 직접 입력)</span>
+              <input type="text" id="inChannelCustom" maxlength="20" placeholder="예: 리틀리, 작가와, 티스토리">
+            </label>
+            <div class="field full">
+              <span class="field-head"><label for="inAmount">금액</label><button type="button" class="calc-btn" data-calc-btn aria-label="금액 계산기">계산</button></span>
+              <span class="money-field">
+                <input type="text" id="inAmount" inputmode="numeric" autocomplete="off" placeholder="예: 150,000" required>
+                <span class="money-unit" aria-hidden="true">원</span>
+              </span>
+            </div>
+            <div class="full basis-mini kind-mini" role="group" aria-label="수익 형태">
+            <span class="basis-mini-label">수익 형태</span>
+            <button type="button" data-inkind="cash" class="is-active" aria-pressed="true">현금</button>
+            <button type="button" data-inkind="gift" aria-pressed="false">제품협찬(현물)</button>
+          </div>
+          <div class="full basis-mini" role="group" aria-label="입력 금액 기준">
+              <span class="basis-mini-label">금액 기준</span>
+              <button type="button" data-inbasis="gross" class="is-active" aria-pressed="true">세전</button>
+              <button type="button" data-inbasis="net" aria-pressed="false">실수령(세후)</button>
+              <span class="amount-preview mono" id="amountPreview"></span>
+            </div>
+            <p class="basis-help full">‘세전’은 원천징수 전 금액, ‘실수령(세후)’은 통장에 들어온 금액을 적는 기준입니다. 세후로 적으면 세전 금액을 앱이 역산해 함께 보여 줍니다.</p>
+            <div class="full basis-mini rate-mini" role="group" aria-label="원천징수 세율">
+              <span class="basis-mini-label">세율</span>
+              <button type="button" data-inrate="0" aria-pressed="false">0% 비공제</button>
+              <button type="button" data-inrate="3.3" class="is-active" aria-pressed="true">3.3% 사업</button>
+              <button type="button" data-inrate="8.8" aria-pressed="false">8.8% 기타</button>
+            </div>
+            <p class="rate-guide full">예) 쿠팡파트너스·네이버커넥트 3.3% · 애드포스트(연 12.5만 원 초과 시) 8.8% · 크몽(수수료 차감 후 원천징수 없음)·체험단 0%</p>
+            <p class="rate-hint full" id="rateHint" hidden></p>
+            <div class="full quick-amts" role="group" aria-label="빠른 금액 더하기">
+              <button type="button" data-add="10000">+1만</button>
+              <button type="button" data-add="50000">+5만</button>
+              <button type="button" data-add="100000">+10만</button>
+              <button type="button" data-add="500000">+50만</button>
+              <button type="button" data-add="1000000">+100만</button>
+              <button type="button" class="quick-clear" id="quickClear">지우기</button>
+            </div>
+            <div class="full status-pick" role="group" aria-label="정산 상태">
+              <span class="status-pick-label">정산 상태</span>
+              <button type="button" data-inst="planned" aria-pressed="false">예정</button>
+              <button type="button" data-inst="confirmed" class="is-active" aria-pressed="true">확정</button>
+              <button type="button" data-inst="paid" aria-pressed="false">입금완료</button>
+            </div>
+            <div class="full carry-wrap" id="inCarryWrap" hidden>
+              <label class="carry-check"><input type="checkbox" id="inCarry" checked> <span id="inCarryText"></span></label>
+            </div>
+            <label class="field">
+              <span>실제 입금일 (선택)</span>
+              <input type="date" id="inPaidDate">
+            </label>
+            <div class="field">
+              <span class="field-head"><label for="inPaidAmount">실제 입금액 (선택)</label><button type="button" class="calc-btn" data-calc-btn aria-label="실제 입금액 계산기">계산</button></span>
+              <span class="money-field">
+                <input type="text" id="inPaidAmount" inputmode="numeric" autocomplete="off" placeholder="비우면 세후 계산액">
+                <span class="money-unit" aria-hidden="true">원</span>
+              </span>
+            </div>
+            <p class="basis-help full">비워두면 발생일 기준입니다. 애드포스트 출금 신청·파이업·커넥트·쿠팡(익월 15일)처럼 <b>발생일과 통장 입금일이 다르면 실제 입금일을 적어 주세요.</b> 생활 가계부 통장 잔고가 이 날짜에 맞춰집니다.</p>
+            <label class="field full">
+              <span>메모 (선택)</span>
+              <input type="text" id="inMemo" maxlength="80" placeholder="예: 12월 1주 제휴 정산">
+            </label>
+            <button type="submit" class="btn-primary full">수입 추가하기</button>
+          </form>
+        </section>
+
+      <section class="quiet-card" aria-label="생활 가계부 안내">
+        <p class="quiet-title">생활비까지 같이 보려면</p>
+        <a class="quiet-link" href="../life-ledger/">생활 가계부 열기 →</a>
+        <p class="quiet-note">여기 적은 세후 순수익이 생활 가계부의 ‘부업(자동 연동)’ 수입으로 그대로 더해집니다.</p>
+      </section>
+
+    </section>
+
+    <section class="panel" id="panel-cal" role="tabpanel" aria-label="달력과 정산" hidden>
+      <section class="card cal-card" id="calCard" aria-labelledby="calTitle">
+        <div class="card-head">
+          <h2 id="calTitle">부업 수익 달력</h2>
+          <div class="month-nav cal-nav">
+            <button type="button" id="calPrevMonth" aria-label="이전 달">‹</button>
+            <span id="calMonthLabel" class="mono" aria-live="polite">2026-12</span>
+            <button type="button" id="calNextMonth" aria-label="다음 달">›</button>
+          </div>
+        </div>
+        <p class="fine">날짜를 누르면 그날 기록과 <b>빠른 입력</b>이 바로 열립니다. 금액을 넣으면 이번 달 합계·미수령 잔액이 그 자리에서 다시 계산됩니다.</p>
+        <div class="cal-sumstrip">
+          <div class="cal-sumcell">
+            <span>이번 달 수익</span>
+            <strong class="mono" id="calMonthSum">0원</strong>
+          </div>
+          <div class="cal-sumcell">
+            <span>미수령 잔액</span>
+            <strong class="mono" id="calLeftSum">0원</strong>
+          </div>
+        </div>
+        <div class="cal-weekhead" aria-hidden="true">
+          <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+        </div>
+        <div class="cal-grid" id="calGrid" role="grid" aria-label="일별 부업 수익 달력"></div>
+        <p class="cal-legend"><i class="cal-pay"></i> 표시는 그날 통장에 실제로 들어온 입금 기록이 있는 날입니다.</p>
+
+        <div class="cal-quick" id="calQuick" hidden>
+          <div class="cal-quick-head">
+            <b id="calQuickDate">12월 9일 (수)</b>
+            <span class="mono" id="calQuickSum">0원</span>
+          </div>
+          <ul class="cal-day-list" id="calDayList"></ul>
+          <p class="cal-day-empty" id="calDayEmpty" hidden>이 날 기록이 없습니다. 아래에서 바로 적어 보세요.</p>
+          <form class="cal-quick-form" id="calQuickForm" novalidate>
+            <div class="cal-ch-chips" id="calChChips" role="group" aria-label="부업 선택"></div>
+            <div class="cal-quick-row">
+              <label class="sr-only" for="calAmount">그날 추가할 금액</label>
+              <span class="money-field">
+                <input type="text" id="calAmount" inputmode="numeric" autocomplete="off" placeholder="예: 12,300">
+                <span class="money-unit" aria-hidden="true">원</span>
+              </span>
+              <button type="submit" class="btn-primary">추가</button>
+            </div>
+            <label class="cal-merge"><input type="checkbox" id="calMerge"> <span>같은 부업 기록에 더하기</span></label>
+            <p class="cal-quick-note" id="calQuickNote">세전 기준으로 적으면 고른 부업의 세율(0·3.3·8.8%)로 실수령을 함께 계산하고, 정산 상태는 ‘확정’으로 넣습니다.</p>
+          </form>
+        </div>
+      </section>
+
+        <section class="card" id="channelCard">
+          <div class="card-head">
+            <h2>채널별 비중 · 누적 정산</h2>
+            <span class="badge" id="channelCount">0개 채널</span>
+          </div>
+          <p class="fine">막대·도넛은 이번 달 수익, 괄호(입금·남음)는 <b>그달까지 전체 누적</b> 기준입니다. 애드포스트·파이업처럼 익월 누적되는 수익은 지난달 미수령 잔액도 함께 보여 줍니다.</p>
+          <div class="donut-wrap">
+            <div class="donut" id="donut" role="img" aria-label="채널별 비중 도넛 차트">
+              <div class="donut-hole">
+                <span class="donut-label">이번 달</span>
+                <strong class="mono" id="donutTotal">0원</strong>
+              </div>
             </div>
           </div>
-        </div>
-        <ul class="channel-list" id="channelList"></ul>
-        <p class="fine" id="channelGiftNote" hidden></p>
-        <p class="empty" id="channelEmpty" hidden>이 달에 기록된 수입이 없어 채널 비중이 비어 있습니다.</p>
+          <ul class="channel-list" id="channelList"></ul>
+          <p class="fine" id="channelGiftNote" hidden></p>
+          <p class="empty" id="channelEmpty" hidden>이 달에 기록된 수입이 없어 채널 비중이 비어 있습니다.</p>
 
-        <!-- 실제 입금 내역: 입금 처리(payouts)·입금완료 기록을 한 줄씩 모아 봅니다. -->
-        <div class="payout-log" id="payoutLogCard">
-          <div class="payout-log-head">
-            <h3>실제 입금 내역 <span class="badge" id="payoutLogSum">0원</span></h3>
-            <div class="plog-tabs" id="payoutScopeTabs" role="group" aria-label="입금 내역 기간">
-              <button type="button" data-payout-scope="month" class="is-active" aria-pressed="true">이번 달</button>
-              <button type="button" data-payout-scope="all" aria-pressed="false">전체</button>
+          <!-- 실제 입금 내역: 입금 처리(payouts)·입금완료 기록을 한 줄씩 모아 봅니다. -->
+          <div class="payout-log" id="payoutLogCard">
+            <div class="payout-log-head">
+              <h3>실제 입금 내역 <span class="badge" id="payoutLogSum">0원</span></h3>
+              <div class="plog-tabs" id="payoutScopeTabs" role="group" aria-label="입금 내역 기간">
+                <button type="button" data-payout-scope="month" class="is-active" aria-pressed="true">이번 달</button>
+                <button type="button" data-payout-scope="all" aria-pressed="false">전체</button>
+              </div>
+            </div>
+            <p class="fine" id="payoutLogNote">통장에 실제로 들어온 날짜·금액만 모았습니다. ‘삭제’는 잘못 적은 입금 기록만 지우며, 생활 가계부 달력에서도 그 금액이 빠집니다.</p>
+            <ul class="payout-log-list" id="payoutLog"></ul>
+            <p class="empty" id="payoutLogEmpty" hidden>아직 입금 처리한 내역이 없습니다. 위 채널의 <b>+</b>를 눌러 입금일·입금액을 저장하면 여기에 쌓입니다.</p>
+          </div>
+        </section>
+    </section>
+
+    <section class="panel" id="panel-list" role="tabpanel" aria-label="내역과 백업" hidden>
+        <section class="card entries-card" id="entriesCard">
+          <div class="card-head">
+            <h2>상세 내역</h2>
+            <span class="badge" id="entryCount">0건</span>
+          </div>
+
+          <div class="example-banner" id="exampleBanner" hidden>
+            <p><b>예시 데이터</b>를 보고 있습니다. 금액은 체험용으로 만든 것이며 실제 기록이 아닙니다.</p>
+            <button type="button" class="ghost-btn" id="clearExample">예시 비우기</button>
+          </div>
+
+          <div class="list-tools">
+            <label class="sr-only" for="searchInput">내역 검색</label>
+            <input type="search" id="searchInput" placeholder="메모·수입원 검색" autocomplete="off">
+            <label class="sr-only" for="sortSelect">정렬</label>
+            <select id="sortSelect">
+              <option value="date-desc">최신순</option>
+              <option value="amount-desc">금액 큰순</option>
+              <option value="date-asc">오래된순</option>
+            </select>
+          </div>
+
+          <div class="filter-row" id="statusFilter" role="group" aria-label="정산 상태 필터">
+            <button type="button" data-status="all" class="is-active">전체</button>
+            <button type="button" data-status="planned">예정</button>
+            <button type="button" data-status="confirmed">확정</button>
+            <button type="button" data-status="paid">입금완료</button>
+            <button type="button" data-status="refunded">환불</button>
+          </div>
+          <div class="filter-row ch-filter" id="channelFilter" role="group" aria-label="수입원 필터"></div>
+
+          <div class="list-actions">
+            <button type="button" class="ghost-btn" id="dupRecent">최근 항목 복제</button>
+            <button type="button" class="ghost-btn" id="csvExport">CSV 내보내기</button>
+            <button type="button" class="ghost-btn" id="jsonExport">JSON 백업</button>
+            <button type="button" class="ghost-btn" id="importBtn">불러오기</button>
+            <input type="file" id="importFile" class="sr-only" tabindex="-1" aria-hidden="true">
+          </div>
+
+          <ul class="entry-list" id="entryList"></ul>
+          <div class="empty-state" id="entryEmpty" hidden>
+            <p class="empty-title" id="emptyTitle">이 달에 기록된 수입이 없어요.</p>
+            <p class="empty-sub">3초면 첫 기록이 끝납니다. 금액만 넣고 추가해 보세요.</p>
+            <div class="empty-actions">
+              <button type="button" class="btn-primary" id="emptyAdd">첫 수입 기록하기</button>
+              <button type="button" class="ghost-btn" id="fillExample">예시로 둘러보기</button>
             </div>
           </div>
-          <p class="fine" id="payoutLogNote">통장에 실제로 들어온 날짜·금액만 모았습니다. ‘삭제’는 잘못 적은 입금 기록만 지우며, 생활 가계부 달력에서도 그 금액이 빠집니다.</p>
-          <ul class="payout-log-list" id="payoutLog"></ul>
-          <p class="empty" id="payoutLogEmpty" hidden>아직 입금 처리한 내역이 없습니다. 위 채널의 <b>+</b>를 눌러 입금일·입금액을 저장하면 여기에 쌓입니다.</p>
-        </div>
-      </section>
 
-      <section class="card analysis-card" id="analysisCard">
+          <div class="danger-zone">
+            <button type="button" class="ghost-btn danger" id="resetAll">저장된 기록 전체 초기화</button>
+            <span>이 기기에 저장된 목표·내역을 모두 지웁니다.</span>
+          </div>
+        </section>
+    </section>
+
+    <section class="panel" id="panel-year" role="tabpanel" aria-label="연간과 분석" hidden>
+      <section class="card annual-card" id="annualCard">
         <div class="card-head">
-          <h2>전월 대비 · 최근 6개월</h2>
-          <span class="badge" id="deltaBadge">비교 전</span>
-        </div>
-        <div class="delta-row">
-          <div class="delta-cell">
-            <span>이번 달</span>
-            <strong class="mono" id="deltaNow">0원</strong>
-          </div>
-          <div class="delta-cell">
-            <span>지난달</span>
-            <strong class="mono" id="deltaPrev">0원</strong>
-          </div>
-          <div class="delta-cell">
-            <span>증감</span>
-            <strong class="mono" id="deltaDiff">—</strong>
+          <h2>올해 누적 · 세금 기준선</h2>
+          <div class="scope-toggle year-nav" role="group" aria-label="연도 선택">
+            <button type="button" id="prevYear" aria-label="이전 연도">‹</button>
+            <span class="mono" id="annualYear">2026년</span>
+            <button type="button" id="nextYear" aria-label="다음 연도">›</button>
           </div>
         </div>
-        <div class="trend" id="trend" role="img" aria-label="최근 6개월 수입 막대 차트"></div>
-        <p class="fine" id="trendNote">막대는 선택한 기준(세전/실수령)의 월 합계입니다.</p>
+        <div class="annual-headline">
+          <div class="annual-sum">
+            <span>연간 누적 순수익 <em>실수령 · 환불 제외</em></span>
+            <strong class="mono" id="annualTotal">0원</strong>
+            <small id="annualSub">세전 0원 · 기록 0건</small>
+          </div>
+          <a class="ghost-btn annual-link" href="../njob-tax/">세금·건보료 자세히 계산 →</a>
+        </div>
+        <div class="annual-gauges" id="annualGauges"></div>
+        <p class="annual-note" id="adpostAnnual" hidden></p>
+        <p class="annual-note" id="annualGift" hidden></p>
+        <p class="fine">기준선은 참고용입니다. 실제 과세와 건강보험료는 소득 종류(사업·기타·금융)와 다른 소득, 부양가족에 따라 달라집니다.</p>
       </section>
 
-      <section class="card entries-card" id="entriesCard">
-        <div class="card-head">
-          <h2>상세 내역</h2>
-          <span class="badge" id="entryCount">0건</span>
-        </div>
-
-        <div class="example-banner" id="exampleBanner" hidden>
-          <p><b>예시 데이터</b>를 보고 있습니다. 금액은 체험용으로 만든 것이며 실제 기록이 아닙니다.</p>
-          <button type="button" class="ghost-btn" id="clearExample">예시 비우기</button>
-        </div>
-
-        <div class="list-tools">
-          <label class="sr-only" for="searchInput">내역 검색</label>
-          <input type="search" id="searchInput" placeholder="메모·수입원 검색" autocomplete="off">
-          <label class="sr-only" for="sortSelect">정렬</label>
-          <select id="sortSelect">
-            <option value="date-desc">최신순</option>
-            <option value="amount-desc">금액 큰순</option>
-            <option value="date-asc">오래된순</option>
-          </select>
-        </div>
-
-        <div class="filter-row" id="statusFilter" role="group" aria-label="정산 상태 필터">
-          <button type="button" data-status="all" class="is-active">전체</button>
-          <button type="button" data-status="planned">예정</button>
-          <button type="button" data-status="confirmed">확정</button>
-          <button type="button" data-status="paid">입금완료</button>
-          <button type="button" data-status="refunded">환불</button>
-        </div>
-        <div class="filter-row ch-filter" id="channelFilter" role="group" aria-label="수입원 필터"></div>
-
-        <div class="list-actions">
-          <button type="button" class="ghost-btn" id="dupRecent">최근 항목 복제</button>
-          <button type="button" class="ghost-btn" id="csvExport">CSV 내보내기</button>
-          <button type="button" class="ghost-btn" id="jsonExport">JSON 백업</button>
-          <button type="button" class="ghost-btn" id="importBtn">불러오기</button>
-          <input type="file" id="importFile" class="sr-only" tabindex="-1" aria-hidden="true">
-        </div>
-
-        <ul class="entry-list" id="entryList"></ul>
-        <div class="empty-state" id="entryEmpty" hidden>
-          <p class="empty-title" id="emptyTitle">이 달에 기록된 수입이 없어요.</p>
-          <p class="empty-sub">3초면 첫 기록이 끝납니다. 금액만 넣고 추가해 보세요.</p>
-          <div class="empty-actions">
-            <button type="button" class="btn-primary" id="emptyAdd">첫 수입 기록하기</button>
-            <button type="button" class="ghost-btn" id="fillExample">예시로 둘러보기</button>
+        <section class="card analysis-card" id="analysisCard">
+          <div class="card-head">
+            <h2>전월 대비 · 최근 6개월</h2>
+            <span class="badge" id="deltaBadge">비교 전</span>
           </div>
-        </div>
-
-        <div class="danger-zone">
-          <button type="button" class="ghost-btn danger" id="resetAll">저장된 기록 전체 초기화</button>
-          <span>이 기기에 저장된 목표·내역을 모두 지웁니다.</span>
-        </div>
-      </section>
-
-      <section class="card refund-card" id="refundCard">
-        <div class="card-head">
-          <h2>환불 분석</h2>
-          <div class="scope-toggle" id="refundScope" role="group" aria-label="환불 분석 기간">
-            <button type="button" data-scope="month" class="is-active" aria-pressed="true">이번 달</button>
-            <button type="button" data-scope="all" aria-pressed="false">전체 기간</button>
+          <div class="delta-row">
+            <div class="delta-cell">
+              <span>이번 달</span>
+              <strong class="mono" id="deltaNow">0원</strong>
+            </div>
+            <div class="delta-cell">
+              <span>지난달</span>
+              <strong class="mono" id="deltaPrev">0원</strong>
+            </div>
+            <div class="delta-cell">
+              <span>증감</span>
+              <strong class="mono" id="deltaDiff">—</strong>
+            </div>
           </div>
-        </div>
-        <div class="refund-summary">
-          <div class="delta-cell"><span>환불 건수</span><strong class="mono" id="refundCount">0건</strong></div>
-          <div class="delta-cell"><span>환불 금액</span><strong class="mono" id="refundAmount">0원</strong></div>
-          <div class="delta-cell"><span>환불률 (건수)</span><strong class="mono" id="refundRate">0%</strong></div>
-        </div>
-        <p class="refund-empty" id="refundEmpty">아직 환불 처리한 내역이 없습니다. 내역에서 <b>환불</b>을 누르면 품목·채널 통계가 여기에 자동으로 쌓입니다.</p>
-        <div id="refundBody" hidden>
-          <h3 class="rank-title">많이 환불된 품목 <small>많이 환불된 순</small></h3>
-          <div class="table-wrap">
-            <table class="rank-table">
-              <thead><tr><th scope="col" class="rk-rank">순위</th><th scope="col" class="rk-name">품목 (메모)</th><th scope="col" class="num rk-count rk-fold">환불 건수</th><th scope="col" class="num rk-money">환불 금액</th><th scope="col" class="rk-chan rk-fold">채널</th></tr></thead>
-              <tbody id="refundProductRows"></tbody>
-            </table>
+          <div class="trend" id="trend" role="img" aria-label="최근 6개월 수입 막대 차트"></div>
+          <p class="fine" id="trendNote">막대는 선택한 기준(세전/실수령)의 월 합계입니다.</p>
+        </section>
+
+        <section class="card refund-card" id="refundCard">
+          <div class="card-head">
+            <h2>환불 분석</h2>
+            <div class="scope-toggle" id="refundScope" role="group" aria-label="환불 분석 기간">
+              <button type="button" data-scope="month" class="is-active" aria-pressed="true">이번 달</button>
+              <button type="button" data-scope="all" aria-pressed="false">전체 기간</button>
+            </div>
           </div>
-
-          <h3 class="rank-title">채널별 환불률 <small>환불 건수 ÷ 전체 건수</small></h3>
-          <div class="table-wrap">
-            <table class="rank-table">
-              <thead><tr><th scope="col" class="rk-name">수입원</th><th scope="col" class="num rk-count">환불 건수</th><th scope="col" class="num rk-total rk-fold">전체 건수</th><th scope="col" class="num rk-rate">환불률</th></tr></thead>
-              <tbody id="refundChannelRows"></tbody>
-            </table>
+          <div class="refund-summary">
+            <div class="delta-cell"><span>환불 건수</span><strong class="mono" id="refundCount">0건</strong></div>
+            <div class="delta-cell"><span>환불 금액</span><strong class="mono" id="refundAmount">0원</strong></div>
+            <div class="delta-cell"><span>환불률 (건수)</span><strong class="mono" id="refundRate">0%</strong></div>
           </div>
+          <p class="refund-empty" id="refundEmpty">아직 환불 처리한 내역이 없습니다. 내역에서 <b>환불</b>을 누르면 품목·채널 통계가 여기에 자동으로 쌓입니다.</p>
+          <div id="refundBody" hidden>
+            <h3 class="rank-title">많이 환불된 품목 <small>많이 환불된 순</small></h3>
+            <div class="table-wrap">
+              <table class="rank-table">
+                <thead><tr><th scope="col" class="rk-rank">순위</th><th scope="col" class="rk-name">품목 (메모)</th><th scope="col" class="num rk-count rk-fold">환불 건수</th><th scope="col" class="num rk-money">환불 금액</th><th scope="col" class="rk-chan rk-fold">채널</th></tr></thead>
+                <tbody id="refundProductRows"></tbody>
+              </table>
+            </div>
 
-          <h3 class="rank-title">가장 많이 팔린 효자 품목 <small>환불 제외 · 건수 순</small></h3>
-          <div class="table-wrap">
-            <table class="rank-table">
-              <thead><tr><th scope="col" class="rk-rank">순위</th><th scope="col" class="rk-name">품목 (메모)</th><th scope="col" class="num rk-count rk-fold">판매 건수</th><th scope="col" class="num rk-money">누적 순수익</th><th scope="col" class="num rk-share">비중</th></tr></thead>
-              <tbody id="topProductRows"></tbody>
-            </table>
+            <h3 class="rank-title">채널별 환불률 <small>환불 건수 ÷ 전체 건수</small></h3>
+            <div class="table-wrap">
+              <table class="rank-table">
+                <thead><tr><th scope="col" class="rk-name">수입원</th><th scope="col" class="num rk-count">환불 건수</th><th scope="col" class="num rk-total rk-fold">전체 건수</th><th scope="col" class="num rk-rate">환불률</th></tr></thead>
+                <tbody id="refundChannelRows"></tbody>
+              </table>
+            </div>
+
+            <h3 class="rank-title">가장 많이 팔린 효자 품목 <small>환불 제외 · 건수 순</small></h3>
+            <div class="table-wrap">
+              <table class="rank-table">
+                <thead><tr><th scope="col" class="rk-rank">순위</th><th scope="col" class="rk-name">품목 (메모)</th><th scope="col" class="num rk-count rk-fold">판매 건수</th><th scope="col" class="num rk-money">누적 순수익</th><th scope="col" class="num rk-share">비중</th></tr></thead>
+                <tbody id="topProductRows"></tbody>
+              </table>
+            </div>
+            <p class="fine">품목은 메모를 기준으로 묶습니다. 같은 제품은 메모를 똑같이 적어야 한 줄로 합쳐집니다.</p>
           </div>
-          <p class="fine">품목은 메모를 기준으로 묶습니다. 같은 제품은 메모를 똑같이 적어야 한 줄로 합쳐집니다.</p>
-        </div>
-      </section>
+        </section>
 
-      <section class="card tax-card" id="taxCard">
-        <div class="card-head">
-          <h2>원천징수, 얼마 떼이나</h2>
-          <span class="badge">세율별 계산</span>
-        </div>
-        <p class="tax-line">
-          세전 <b class="mono" id="taxGross">0원</b>
-          <span aria-hidden="true">→</span>
-          원천징수 <b class="mono" id="taxWithheld">0원</b>
-          <span aria-hidden="true">→</span>
-          실수령 <b class="mono" id="taxNet">0원</b>
-        </p>
-        <div class="tax-break" id="taxBreakdown"></div>
-        <p class="fine">3.3%는 사업소득(소득세 3% + 지방소득세 0.3%), 8.8%는 기타소득(소득세 8% + 지방소득세 0.8%)입니다. 실제 원천징수는 플랫폼·소득 유형에 따라 다를 수 있고, 다음 해 5월 종합소득세 신고에서 정산됩니다.</p>
-        <div class="tax-links">
-          <a href="../njob-tax/">5월 종합소득세·건강보험료까지 계산하기 →</a>
-          <a href="../alba-twojob/">알바·투잡 3.3% 실수령 비교 →</a>
-        </div>
-      </section>
+        <section class="card tax-card" id="taxCard">
+          <div class="card-head">
+            <h2>원천징수, 얼마 떼이나</h2>
+            <span class="badge">세율별 계산</span>
+          </div>
+          <p class="tax-line">
+            세전 <b class="mono" id="taxGross">0원</b>
+            <span aria-hidden="true">→</span>
+            원천징수 <b class="mono" id="taxWithheld">0원</b>
+            <span aria-hidden="true">→</span>
+            실수령 <b class="mono" id="taxNet">0원</b>
+          </p>
+          <div class="tax-break" id="taxBreakdown"></div>
+          <p class="fine">3.3%는 사업소득(소득세 3% + 지방소득세 0.3%), 8.8%는 기타소득(소득세 8% + 지방소득세 0.8%)입니다. 실제 원천징수는 플랫폼·소득 유형에 따라 다를 수 있고, 다음 해 5월 종합소득세 신고에서 정산됩니다.</p>
+          <div class="tax-links">
+            <a href="../njob-tax/">5월 종합소득세·건강보험료까지 계산하기 →</a>
+            <a href="../alba-twojob/">알바·투잡 3.3% 실수령 비교 →</a>
+          </div>
+        </section>
 
-      <section class="card coupang-card" id="coupangCard">
-        <div class="coupang-head">
-          <span class="coupang-tag">참고 · 쿠팡 파트너스</span>
-          <h2>쿠팡 특가 바로가기</h2>
-        </div>
-        <a class="coupang-deal" id="coupangDealLink" href="https://link.coupang.com/a/jgYDz4QubI?lptag=AF2135897" target="_blank" rel="sponsored noopener noreferrer">
-          <span class="coupang-deal-text" id="coupangDealText">오늘의 쿠팡 특가 보기 →</span>
-          <span class="coupang-deal-meta" id="coupangDealMeta">오늘의 핫딜 8종 · 매일 아침 갱신</span>
-        </a>
-        <div class="coupang-links">
-          <a href="https://www.coupang.com/?lptag=AF2135897" target="_blank" rel="sponsored noopener noreferrer">쿠팡 바로가기</a>
-          <a href="https://www.coupang.com/np/goldbox?lptag=AF2135897" target="_blank" rel="sponsored noopener noreferrer">골드박스 핫딜</a>
-          <a href="../deals/">오늘의 핫딜 모음</a>
-        </div>
-        <p class="coupang-disclosure">이 링크는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 받습니다. 가격·재고·마감은 쿠팡에서 확인하세요.</p>
-      </section>
+        <section class="card coupang-card" id="coupangCard">
+          <div class="coupang-head">
+            <span class="coupang-tag">참고 · 쿠팡 파트너스</span>
+            <h2>쿠팡 특가 바로가기</h2>
+          </div>
+          <a class="coupang-deal" id="coupangDealLink" href="https://link.coupang.com/a/jgYDz4QubI?lptag=AF2135897" target="_blank" rel="sponsored noopener noreferrer">
+            <span class="coupang-deal-text" id="coupangDealText">오늘의 쿠팡 특가 보기 →</span>
+            <span class="coupang-deal-meta" id="coupangDealMeta">오늘의 핫딜 8종 · 매일 아침 갱신</span>
+          </a>
+          <div class="coupang-links">
+            <a href="https://www.coupang.com/?lptag=AF2135897" target="_blank" rel="sponsored noopener noreferrer">쿠팡 바로가기</a>
+            <a href="https://www.coupang.com/np/goldbox?lptag=AF2135897" target="_blank" rel="sponsored noopener noreferrer">골드박스 핫딜</a>
+            <a href="../deals/">오늘의 핫딜 모음</a>
+          </div>
+          <p class="coupang-disclosure">이 링크는 쿠팡 파트너스 활동의 일환으로, 구매 시 일정액의 수수료를 받습니다. 가격·재고·마감은 쿠팡에서 확인하세요.</p>
+        </section>
 
-      <section class="quiet-card" id="pieupCard" aria-labelledby="pieupTitle">
-        <p class="quiet-title" id="pieupTitle">N잡 채널 하나 더 찾는다면</p>
-        <a class="quiet-link" href="../skin-pieup/">문의 없이 구조만 확인하기 →</a>
-        <p class="quiet-note">가입은 무료이고, 크리에이터 활동은 세트 365,000원 결제가 조건입니다. 자세한 내용은 안내 페이지에서 확인하세요.</p>
-      </section>
+        <section class="quiet-card" id="pieupCard" aria-labelledby="pieupTitle">
+          <p class="quiet-title" id="pieupTitle">N잡 채널 하나 더 찾는다면</p>
+          <a class="quiet-link" href="../skin-pieup/">문의 없이 구조만 확인하기 →</a>
+          <p class="quiet-note">가입은 무료이고, 크리에이터 활동은 세트 365,000원 결제가 조건입니다. 자세한 내용은 안내 페이지에서 확인하세요.</p>
+        </section>
 
-      <section class="card guide-card" id="guideCard">
-        <div class="card-head">
-          <h2>이렇게 쓰면 장부가 맞습니다</h2>
-        </div>
-        <ol class="step-list">
-          <li><strong>월 목표를 먼저 정하세요.</strong><span>목표는 월마다 따로 저장됩니다. 12월에 100만 원을 넣어도 11월 목표는 그대로 남습니다.</span></li>
-          <li><strong>들어온 날이 아니라 정산이 끝난 날로 적으세요.</strong><span>같은 달에 두 번 잡히거나 빠지는 일을 막습니다. 정산 전이면 상태를 ‘예정’으로 두세요.</span></li>
-          <li><strong>세전으로 적고 세율을 고르세요.</strong><span>수입원을 고르면 알맞은 세율(0%·3.3%·8.8%)이 자동 선택됩니다. 다르면 칩을 눌러 바꾸고, 실수령은 위 토글로 확인하세요.</span></li>
-          <li><strong>월말에 JSON 백업을 받아 두세요.</strong><span>기록은 이 브라우저에만 있어서, 기기를 바꾸면 백업 파일로 옮겨야 합니다.</span></li>
-        </ol>
-      </section>
+        <section class="card guide-card" id="guideCard">
+          <div class="card-head">
+            <h2>이렇게 쓰면 장부가 맞습니다</h2>
+          </div>
+          <ol class="step-list">
+            <li><strong>월 목표를 먼저 정하세요.</strong><span>목표는 월마다 따로 저장됩니다. 12월에 100만 원을 넣어도 11월 목표는 그대로 남습니다.</span></li>
+            <li><strong>들어온 날이 아니라 정산이 끝난 날로 적으세요.</strong><span>같은 달에 두 번 잡히거나 빠지는 일을 막습니다. 정산 전이면 상태를 ‘예정’으로 두세요.</span></li>
+            <li><strong>세전으로 적고 세율을 고르세요.</strong><span>수입원을 고르면 알맞은 세율(0%·3.3%·8.8%)이 자동 선택됩니다. 다르면 칩을 눌러 바꾸고, 실수령은 위 토글로 확인하세요.</span></li>
+            <li><strong>월말에 JSON 백업을 받아 두세요.</strong><span>기록은 이 브라우저에만 있어서, 기기를 바꾸면 백업 파일로 옮겨야 합니다.</span></li>
+          </ol>
+        </section>
 
-      
+        <section class="card faq-card" id="faqCard">
+          <h2>자주 묻는 것</h2>
+          <details class="faq" open>
+            <summary>부업 수입은 세전으로 적어야 하나요, 실수령으로 적어야 하나요?</summary>
+            <p>둘 다 됩니다. 기록할 때 금액 기준을 세전 또는 세후로 고르면, 앱이 고른 세율(0%·3.3%·8.8%)로 반대쪽 금액과 원천징수액을 자동으로 계산합니다. 화면 위의 세전·실수령 토글로 전체 합계도 바꿔 볼 수 있습니다.</p>
+          </details>
+          <details class="faq">
+            <summary>3.3%는 어떤 세금이고, 8.8%는 언제 떼나요?</summary>
+            <p>3.3%는 사업소득 원천징수로 소득세 3%와 지방소득세 0.3%를 합한 비율입니다. 8.8%는 기타소득 원천징수(소득세 8% + 지방소득세 0.8%)입니다. 쿠팡파트너스·네이버커넥트는 보통 3.3%, 크몽처럼 중개 수수료·부가세만 떼고 지급하는 플랫폼은 0%입니다. 네이버 애드포스트는 연 지급 합계 125,000원까지 0%이고, 넘으면 초과분부터 보통 8.8%가 적용됩니다. 쿠팡체험단·물품협찬 캠페인처럼 현금 지급이 없는 건은 0%로 두고 받은 제품가를 기록합니다.</p>
+          </details>
+          <details class="faq">
+            <summary>쿠팡체험단처럼 제품만 받은 건 어떻게 기록하나요?</summary>
+            <p>수익 형태를 ‘제품협찬(현물)’로 고르면 세율이 자동으로 0%(비공제)가 되고, 받은 제품 가치를 금액에 적습니다. 현물은 현금 수입 합계·목표 달성률·세금 기준선에서 빠지고, 화면에 ‘제품협찬 가치 OOO원 별도’로 따로 표시됩니다.</p>
+          </details>
+          <details class="faq">
+            <summary>예정·확정·입금완료는 어떻게 나누나요?</summary>
+            <p>예정은 정산 전 예상 금액, 확정은 정산 금액이 확정됐지만 아직 통장에 들어오지 않은 금액, 입금완료는 실제로 입금된 금액입니다. 요약 화면에서 입금완료와 정산 대기를 나눠 보여 주므로 통장 잔고와 장부를 맞추기 쉽습니다.</p>
+          </details>
+          <details class="faq">
+            <summary>월 목표를 달마다 다르게 정할 수 있나요?</summary>
+            <p>네. 목표는 월(YYYY-MM)마다 따로 저장됩니다. 11월 목표를 50만 원, 12월 목표를 100만 원으로 각각 둘 수 있고, 새 달로 넘어가면 직전 달 목표를 초기 제안값으로 보여 줍니다. 저장하면 그 달의 목표만 바뀝니다.</p>
+          </details>
+          <details class="faq">
+            <summary>기록한 내용이 서버로 전송되나요?</summary>
+            <p>아니요. 모든 기록은 브라우저 localStorage에만 저장되고 어디로도 전송되지 않습니다. 기기나 브라우저를 바꾸면 사라지므로, 중요한 기록은 JSON 백업으로 내려받아 두세요.</p>
+          </details>
+        </section>
+
+    </section>
+
+    <footer class="app-footer">
+      <p class="disclaimer">
+        <strong>기록·계산 참고용 장부입니다.</strong> 원천징수율과 정산 시점은 플랫폼·소득 유형·계약 조건에 따라 달라질 수 있습니다. 세금 신고는 N잡 세금 계산기와 홈택스 안내를 함께 확인하세요.
+        입력한 목표·내역은 이 기기의 브라우저에만 저장되며 서버로 전송되지 않습니다.
+      </p>
+      <p class="footer-links">
+        <a href="../njob-tax/">N잡 세금 계산기</a>
+        <span aria-hidden="true">·</span>
+        <a href="../alba-twojob/">알바·투잡 실수령</a>
+        <span aria-hidden="true">·</span>
+        <a href="../life-ledger/">생활 가계부</a>
+        <span aria-hidden="true">·</span>
+        <a href="../">전체 계산기</a>
+        <span aria-hidden="true">·</span>
+        <a href="../privacy.html">개인정보처리방침</a>
+      </p>
+      <p class="footer-meta">
+        <span>v<span id="appVersion">1.1.1</span></span>
+        <span aria-hidden="true">·</span>
+        <span>입력값은 기기에만 저장</span>
+      </p>
+    
+      <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
+    </footer>
+  
     <!-- pk-profit/v1 — 오늘의 1등 특가 + 파이업 1줄 수익 배관 -->
     <aside class="pk-profit" aria-label="오늘의 특가와 부업 정보">
       <div class="pk-profit-inner">
@@ -646,61 +763,12 @@
         </a>
       </div>
     </section>
-<section class="card faq-card" id="faqCard">
-        <h2>자주 묻는 것</h2>
-        <details class="faq" open>
-          <summary>부업 수입은 세전으로 적어야 하나요, 실수령으로 적어야 하나요?</summary>
-          <p>둘 다 됩니다. 기록할 때 금액 기준을 세전 또는 세후로 고르면, 앱이 고른 세율(0%·3.3%·8.8%)로 반대쪽 금액과 원천징수액을 자동으로 계산합니다. 화면 위의 세전·실수령 토글로 전체 합계도 바꿔 볼 수 있습니다.</p>
-        </details>
-        <details class="faq">
-          <summary>3.3%는 어떤 세금이고, 8.8%는 언제 떼나요?</summary>
-          <p>3.3%는 사업소득 원천징수로 소득세 3%와 지방소득세 0.3%를 합한 비율입니다. 8.8%는 기타소득 원천징수(소득세 8% + 지방소득세 0.8%)입니다. 쿠팡파트너스·네이버커넥트는 보통 3.3%, 크몽처럼 중개 수수료·부가세만 떼고 지급하는 플랫폼은 0%입니다. 네이버 애드포스트는 연 지급 합계 125,000원까지 0%이고, 넘으면 초과분부터 보통 8.8%가 적용됩니다. 쿠팡체험단·물품협찬 캠페인처럼 현금 지급이 없는 건은 0%로 두고 받은 제품가를 기록합니다.</p>
-        </details>
-        <details class="faq">
-          <summary>쿠팡체험단처럼 제품만 받은 건 어떻게 기록하나요?</summary>
-          <p>수익 형태를 ‘제품협찬(현물)’로 고르면 세율이 자동으로 0%(비공제)가 되고, 받은 제품 가치를 금액에 적습니다. 현물은 현금 수입 합계·목표 달성률·세금 기준선에서 빠지고, 화면에 ‘제품협찬 가치 OOO원 별도’로 따로 표시됩니다.</p>
-        </details>
-        <details class="faq">
-          <summary>예정·확정·입금완료는 어떻게 나누나요?</summary>
-          <p>예정은 정산 전 예상 금액, 확정은 정산 금액이 확정됐지만 아직 통장에 들어오지 않은 금액, 입금완료는 실제로 입금된 금액입니다. 요약 화면에서 입금완료와 정산 대기를 나눠 보여 주므로 통장 잔고와 장부를 맞추기 쉽습니다.</p>
-        </details>
-        <details class="faq">
-          <summary>월 목표를 달마다 다르게 정할 수 있나요?</summary>
-          <p>네. 목표는 월(YYYY-MM)마다 따로 저장됩니다. 11월 목표를 50만 원, 12월 목표를 100만 원으로 각각 둘 수 있고, 새 달로 넘어가면 직전 달 목표를 초기 제안값으로 보여 줍니다. 저장하면 그 달의 목표만 바뀝니다.</p>
-        </details>
-        <details class="faq">
-          <summary>기록한 내용이 서버로 전송되나요?</summary>
-          <p>아니요. 모든 기록은 브라우저 localStorage에만 저장되고 어디로도 전송되지 않습니다. 기기나 브라우저를 바꾸면 사라지므로, 중요한 기록은 JSON 백업으로 내려받아 두세요.</p>
-        </details>
-      </section>
-
-      <footer class="app-footer">
-        <p class="disclaimer">
-          <strong>기록·계산 참고용 장부입니다.</strong> 원천징수율과 정산 시점은 플랫폼·소득 유형·계약 조건에 따라 달라질 수 있습니다. 세금 신고는 N잡 세금 계산기와 홈택스 안내를 함께 확인하세요.
-          입력한 목표·내역은 이 기기의 브라우저에만 저장되며 서버로 전송되지 않습니다.
-        </p>
-        <p class="footer-links">
-          <a href="../njob-tax/">N잡 세금 계산기</a>
-          <span aria-hidden="true">·</span>
-          <a href="../alba-twojob/">알바·투잡 실수령</a>
-          <span aria-hidden="true">·</span>
-          <a href="../life-ledger/">생활 가계부</a>
-          <span aria-hidden="true">·</span>
-          <a href="../">전체 계산기</a>
-          <span aria-hidden="true">·</span>
-          <a href="../privacy.html">개인정보처리방침</a>
-        </p>
-        <p class="footer-meta">
-          <span>v<span id="appVersion">1.1.0</span></span>
-          <span aria-hidden="true">·</span>
-          <span>입력값은 기기에만 저장</span>
-        </p>
-      
-      <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
-    </footer>
-    </div>
-  </main>
+</main>
 </div>
+
+<button type="button" class="fab" id="fabAdd" aria-label="바로 입력 — 누르면 입력 폼으로 이동, 길게 끌면 위치 이동">
+  <span class="fab-plus" aria-hidden="true">+</span> 바로 입력
+</button>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -722,13 +790,17 @@
 <div class="update-note" id="updateNote" role="dialog" aria-modal="true" aria-labelledby="updateNoteTitle" hidden>
   <div class="update-note__panel">
     <span class="update-note__badge">업데이트 안내</span>
-    <h2 id="updateNoteTitle">부업 가계부, 이렇게 좋아졌어요</h2>
+    <h2 id="updateNoteTitle">부업 가계부, 동선을 확 줄였어요</h2>
     <ul class="update-note__list">
+      <li><b>4탭으로 동선 간소화</b><span>길게 스크롤하지 않아도 됩니다. <b>입력·요약 / 달력·정산 / 내역·백업 / 연간·분석</b> 네 탭으로 나눠, 필요한 화면만 바로 엽니다. 탭은 마지막에 보던 곳으로 다시 열립니다.</span></li>
+      <li><b>부업 수익 달력 + 빠른 입력</b><span>달력·정산 탭에서 날짜를 누르면 그날 기록과 빠른 입력이 바로 뜹니다. 파이업·애드포스트·쿠팡을 고르고 금액만 넣으면 이번 달 합계와 미수령 잔액이 그 자리에서 다시 계산됩니다.</span></li>
+      <li><b>어느 탭에서든 + 바로 입력</b><span>오른쪽 아래 <b>+ 바로 입력</b> 버튼을 누르면 입력 폼으로 바로 갑니다. 길게 끌면 위치도 옮겨 두고 쓸 수 있습니다.</span></li>
       <li><b>내 부업 추가·자동 저장</b><span>파이업·애드센스·티스토리를 한 번 적으면 계속 목록에 남고, 중단한 부업은 과거 기록을 그대로 두고 목록에서만 뺍니다.</span></li>
       <li><b>채널별 + 입금 처리</b><span>파이업·애드포스트처럼 늦게 들어오는 수익을 그 자리에서 입금 처리하고, 누적 미수령 잔액을 괄호로 확인합니다.</span></li>
       <li><b>생활 가계부와 실제 입금일 연동</b><span>발생일이 아니라 통장에 들어온 날·금액이 생활 가계부 잔고에 반영됩니다.</span></li>
       <li><b>실제 입금 내역 모아보기</b><span>채널 카드 아래에서 이번 달·전체 입금을 날짜순으로 한눈에 보고, 잘못 적은 입금만 지웁니다. 건별 ‘입금완료’도 함께 빠집니다.</span></li>
       <li><b>금액 계산기</b><span>금액 칸의 <b>계산</b> 버튼으로 사칙연산해 바로 넣습니다. (예: 78,024 + 12,300 = 90,324)</span></li>
+      <li><b>생활 가계부 지출 대분류 전체</b><span>생활 가계부에서 지출을 적을 때 <b>고정비</b> 대분류(주거·대출, 보험·공과금, 교육·보육)까지 함께 보입니다. 계획대로만 되는 달은 없으니까요.</span></li>
     </ul>
     <div class="update-note__actions">
       <button type="button" class="ghost-btn" id="updateNoteNever">다시는 안 보기</button>

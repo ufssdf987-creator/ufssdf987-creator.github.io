@@ -2049,6 +2049,8 @@ input[type="checkbox"] {
 .update-note__panel {
   width: 100%;
   max-width: 360px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
   padding: 20px 18px 16px;
   border: 1px solid color-mix(in srgb, var(--brand) 45%, var(--line));
   border-radius: 16px;
@@ -2346,4 +2348,329 @@ input[type="checkbox"] {
   background: var(--brand);
   color: var(--on-brand);
   font-size: 15px;
+}
+
+/* ── 4탭 · 패널 (생활 가계부와 같은 탭 바) ─────────────── */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 14px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  position: sticky;
+  top: 4px;
+  z-index: 20;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button {
+  flex: 0 0 auto;
+  padding: 8px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tabs button:hover { color: var(--ink); }
+.tabs button.is-active { background: var(--brand); color: var(--on-brand); }
+.main-tabs { justify-content: space-between; }
+.main-tabs button { flex: 1 1 0; text-align: center; padding: 9px 5px; font-size: 12px; }
+
+.panel[hidden] { display: none; }
+.panel > .card { margin-bottom: 14px; }
+.panel > .card:last-child { margin-bottom: 0; }
+.panel > .install-banner,
+.panel > .quiet-card { margin-bottom: 14px; }
+.panel > .app-footer { margin-top: 18px; }
+
+/* ── 부업 수익 달력 ────────────────────────────────── */
+.cal-nav { padding: 2px 4px; }
+.cal-nav span { min-width: 58px; font-size: 12px; }
+.cal-nav button { padding: 4px 7px; font-size: 16px; }
+
+.cal-sumstrip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+.cal-sumcell {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card-2);
+}
+.cal-sumcell span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--muted-2);
+}
+.cal-sumcell strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cal-weekhead,
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.cal-weekhead { margin-bottom: 5px; }
+.cal-weekhead span {
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--muted-2);
+}
+.cal-weekhead span:first-child { color: var(--coral); }
+.cal-weekhead span:last-child { color: var(--ice); }
+
+.cal-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 5px 2px 4px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--card-2);
+  color: var(--ink-2);
+  font-family: inherit;
+  cursor: pointer;
+  overflow: hidden;
+}
+.cal-cell.is-empty {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+.cal-cell:hover { border-color: var(--line-strong); }
+.cal-cell .cal-num {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--muted);
+}
+.cal-cell .cal-amt {
+  max-width: 100%;
+  font-size: 8.8px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  color: var(--mint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cal-cell .cal-amt.is-pay { color: var(--coral); }
+.cal-cell.has-sum {
+  border-color: color-mix(in srgb, var(--brand) 34%, var(--line));
+  background: var(--brand-soft);
+}
+.cal-cell.has-sum .cal-num { color: var(--ink); }
+.cal-cell.is-today { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 55%, transparent); }
+.cal-cell.is-today .cal-num { color: var(--brand); }
+.cal-cell.is-selected {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 22%, var(--card-2));
+}
+.cal-cell.is-selected .cal-num { color: var(--ink); }
+
+.cal-pay {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+.cal-cell .cal-pay { position: absolute; top: 3px; right: 3px; }
+.cal-legend {
+  margin: 8px 0 0;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--muted-2);
+}
+.cal-legend .cal-pay { margin-right: 4px; vertical-align: middle; }
+
+.cal-quick {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--card-2);
+}
+.cal-quick[hidden] { display: none; }
+.cal-quick-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+.cal-quick-head b { font-size: 13.5px; color: var(--ink); }
+.cal-quick-head span { font-size: 12px; font-weight: 800; color: var(--brand); }
+
+.cal-day-list {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.cal-day-list:empty { margin: 0; }
+.cal-day-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  font-size: 11.5px;
+}
+.cal-day-ch {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.cal-day-amt { flex: 0 0 auto; font-size: 12px; font-weight: 800; }
+.cal-day-del {
+  flex: 0 0 auto;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--muted-2);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+.cal-day-del:hover { color: var(--danger); }
+.cal-day-empty { margin: 0 0 10px; font-size: 11.5px; color: var(--muted-2); }
+.cal-day-empty[hidden] { display: none; }
+
+.cal-ch-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cal-ch-chips .cal-ch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cal-ch-chips .cal-ch.is-active {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-hi);
+}
+.cal-quick-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  margin-top: 8px;
+}
+.cal-quick-row .money-field { flex: 1 1 auto; min-width: 0; }
+.cal-quick-row .btn-primary { flex: 0 0 auto; padding: 0 15px; white-space: nowrap; }
+.cal-merge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.cal-merge input { width: 15px; height: 15px; accent-color: var(--brand); }
+.cal-quick-note { margin: 8px 0 0; font-size: 10.5px; line-height: 1.55; color: var(--muted-2); }
+
+/* ── 플로팅 ‘바로 입력’ (드래그로 위치 이동) ─────────── */
+body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+.fab {
+  position: fixed;
+  right: 18px;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 17px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .45);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.fab[hidden] { display: none; }
+.fab .fab-plus { font-size: 17px; line-height: 1; font-weight: 800; }
+.fab:hover { background: var(--brand-hi); }
+.fab.is-dragging { transform: scale(1.05); box-shadow: 0 14px 32px rgba(0, 0, 0, .55); opacity: .94; }
+.fab.is-dragging::after {
+  content: "놓으면 이 자리에 저장";
+  position: absolute;
+  right: 0;
+  bottom: -26px;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+@media print { .fab { display: none; } }
+
+@media (max-width: 380px) {
+  .main-tabs button { font-size: 11.5px; padding: 8px 3px; }
+  .cal-cell .cal-amt { font-size: 8.2px; }
 }
