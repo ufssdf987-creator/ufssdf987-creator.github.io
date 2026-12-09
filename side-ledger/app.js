@@ -126,6 +126,7 @@
   var deleteArmId = null;
   var payoutKey = null;      // 지금 펼쳐 둔 채널(입금 처리 중)
   var payoutDraft = null;    // { date, amount, memo } — 다시 그려져도 입력값 유지
+  var payoutLogScope = 'month';  // 실제 입금 내역: 이번 달 / 전체
   var inputTax = 'gross';
   var inputRate = DEFAULT_RATE;
   var inputKind = 'cash';
@@ -701,6 +702,17 @@
       var k2 = payoutKeyOf(p2);
       cumPaid[k2] = (cumPaid[k2] || 0) + (Number(p2.amount) || 0);
     });
+    /* 건별로 ‘입금완료’로 적은 수입도 실제 입금입니다 — + 버튼 입금 처리와 똑같이 차감합니다.
+       (그래야 위 입력 폼에서 입금완료를 누르든 + 로 입금 처리하든 남은 미수령이 같은 숫자가 됩니다.) */
+    state.entries.forEach(function (e2) {
+      if (e2.status !== 'paid' || isGift(e2) || e2.refunded) return;
+      var d2 = validDate(e2.paidDate) ? e2.paidDate : e2.date;
+      if (!validDate(d2) || d2 > endIso) return;
+      var a2 = Math.round(entryPaidOf(e2));
+      if (!(a2 > 0)) return;
+      var k3 = chKeyOf(e2);
+      cumPaid[k3] = (cumPaid[k3] || 0) + a2;
+    });
     function cumLeft(key) { return Math.max(0, (cumCash[key] || 0) - (cumPaid[key] || 0)); }
 
     /* 이번 달 수익이 0원이어도 지난달까지 미수령 잔액이 남은 부업은 계속 보여 줍니다. */
@@ -752,36 +764,60 @@
       }
       var open = payoutKey === r.id;
       var draft = (open && payoutDraft) ? payoutDraft : null;
+      var metaBits = [];
+      if (payInfo) metaBits.push(payInfo.replace(/^\(/, '').replace(/\)$/, ''));
+      metaBits.push(r.carryOnly ? '이번 달 0원' : '이번 달 ' + pct.toFixed(1) + '% · ' + r.count + '건');
+      var metaText = '(' + metaBits.join(' · ') + ')';
       var formHtml = '';
       if (open) {
         var dDate = draft ? draft.date : defaultPayoutDate(mk);
         var dAmt = draft ? draft.amount : (left > 0 ? formatAmount(left) : '');
         var dMemo = draft ? draft.memo : '';
-        var list2 = state.payouts.filter(function (p2) { return payoutKeyOf(p2) === r.id && validDate(p2.date) && p2.date <= endIso; })
-          .sort(function (a, b) { return b.date.localeCompare(a.date); }).slice(0, 8);
+        /* 입금 내역 = + 로 넣은 입금 처리(payouts) + 건별 ‘입금완료’ 기록을 한 줄기로 모읍니다. */
+        var payRows = [];
+        state.payouts.forEach(function (p2) {
+          if (payoutKeyOf(p2) !== r.id || !validDate(p2.date) || p2.date > endIso) return;
+          var a2 = Math.round(Number(p2.amount) || 0);
+          if (!(a2 > 0)) return;
+          payRows.push({ kind: 'payout', id: p2.id, date: p2.date, amount: a2, memo: p2.memo || '' });
+        });
+        state.entries.forEach(function (e2) {
+          if (chKeyOf(e2) !== r.id || e2.status !== 'paid' || isGift(e2) || e2.refunded) return;
+          var d2 = validDate(e2.paidDate) ? e2.paidDate : e2.date;
+          if (!validDate(d2) || d2 > endIso) return;
+          var a3 = Math.round(entryPaidOf(e2));
+          if (!(a3 > 0)) return;
+          payRows.push({ kind: 'entry', id: e2.id, date: d2, amount: a3, memo: e2.memo || '' });
+        });
+        payRows.sort(function (a, b) { return b.date.localeCompare(a.date) || b.amount - a.amount; });
+        payRows = payRows.slice(0, 8);
         formHtml = '<form class="ch-payout-form" data-payout-form="' + escapeHtml(r.id) + '">'
           + '<div class="ch-pf-grid">'
           + '<label class="ch-pf-field"><span>입금일</span><input type="date" name="date" value="' + dDate + '" required></label>'
-          + '<label class="ch-pf-field"><span>입금액</span><span class="money-field"><input type="text" name="amount" inputmode="numeric" autocomplete="off" value="' + dAmt + '" placeholder="예: 40,000" required><span class="money-unit" aria-hidden="true">원</span></span></label>'
+          + '<label class="ch-pf-field"><span class="field-head"><span>입금액</span><button type="button" class="calc-btn" data-calc-btn aria-label="입금액 계산기">계산</button></span><span class="money-field"><input type="text" name="amount" inputmode="numeric" autocomplete="off" value="' + dAmt + '" placeholder="예: 40,000" required><span class="money-unit" aria-hidden="true">원</span></span></label>'
           + '<label class="ch-pf-field full"><span>메모 (선택)</span><input type="text" name="memo" maxlength="80" value="' + escapeHtml(dMemo) + '" placeholder="예: 파이업 12월 1차 출금"></label>'
           + '</div>'
-          + '<p class="ch-pf-note">저장하면 생활 가계부 통장에 그 입금일로 더해집니다. 남은 누적 미수령 ' + won(left) + '</p>'
+          + '<p class="ch-pf-note">저장하면 생활 가계부 통장에 그 입금일로 더해집니다. 남은 누적 미수령 ' + won(left) + ' · 건별 ‘입금완료’로 적은 금액은 이미 빠져 있으니 같은 입금을 두 번 넣지 마세요.</p>'
           + '<div class="ch-pf-actions"><button type="button" class="ghost-btn" data-payout-cancel="1">취소</button><button type="submit" class="btn-primary">저장</button></div>'
           + '</form>'
-          + (list2.length ? '<ul class="ch-pay-list">' + list2.map(function (p2) {
-            return '<li class="ch-pay-item"><span class="ch-pay-date">' + p2.date.slice(5).replace('-', '.') + '</span>'
+          + (payRows.length ? '<ul class="ch-pay-list">' + payRows.map(function (p2) {
+            return '<li class="ch-pay-item' + (p2.kind === 'entry' ? ' is-entry' : '') + '"><span class="ch-pay-date">' + p2.date.slice(5).replace('-', '.') + '</span>'
               + '<b>' + won(p2.amount) + '</b>'
               + (p2.memo ? '<small>' + escapeHtml(p2.memo) + '</small>' : '')
-              + '<button type="button" class="ch-pay-del" data-del-payout="' + escapeHtml(p2.id) + '" aria-label="입금 기록 삭제">×</button></li>';
+              + (p2.kind === 'entry'
+                ? '<span class="ch-pay-tag">건별 입금완료</span>'
+                : '<button type="button" class="ch-pay-del" data-del-payout="' + escapeHtml(p2.id) + '" aria-label="입금 기록 삭제">×</button>')
+              + '</li>';
           }).join('') + '</ul>' : '');
       }
       return '<li class="ch-row' + (open ? ' is-open' : '') + (r.carryOnly ? ' is-carry' : '') + '">'
         + '<div class="ch-top">'
-        + '<span class="ch-name"><i class="ch-dot" style="background:' + keyColor(r.id) + '"></i>' + escapeHtml(keyLabel(r.id))
-        + (payInfo ? ' <span class="ch-pay-info">' + payInfo + '</span>' : '') + '</span>'
-        + '<span class="ch-amt">' + won(r.sum) + '<small>' + (r.carryOnly ? '이번 달 0원' : pct.toFixed(1) + '% · ' + r.count + '건') + '</small></span>'
+        + '<span class="ch-name"><i class="ch-dot" style="background:' + keyColor(r.id) + '"></i>' + escapeHtml(keyLabel(r.id)) + '</span>'
+        + '<span class="ch-amt">' + won(r.sum) + '</span>'
         + '<button type="button" class="ch-plus' + (open ? ' is-open' : '') + '" data-payout="' + escapeHtml(r.id) + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-label="' + escapeHtml(keyLabel(r.id)) + ' 입금 처리">' + (open ? '×' : '+') + '</button>'
         + '</div>'
+        /* 둘째 줄: (미수령 · 이번 달 비중 · 건수) — 390px 폭에서도 잘리지 않게 이름·금액과 분리합니다. */
+        + '<div class="ch-meta">' + metaText + '</div>'
         + (r.sum > 0 ? '<div class="ch-bar"><i style="width:' + Math.max(2, pct).toFixed(1) + '%;background:' + keyColor(r.id) + '"></i></div>' : '')
         + formHtml
         + '</li>';
@@ -793,6 +829,82 @@
       cg.hidden = giftSum <= 0;
       cg.textContent = giftSum > 0 ? '제품협찬(현물) ' + won(giftSum) + '은 수입 비중 계산에서 제외했습니다.' : '';
     }
+
+    renderPayoutLog(mk);
+  }
+
+  /* ── 실제 입금 내역 ───────────────────────────────────
+   * 채널별 ‘입금 처리’(payouts)와 입금완료로 적은 수입 기록을 날짜순으로 모아 보여 줍니다.
+   * + 버튼을 하나하나 열지 않아도 지금까지 받은 돈을 한눈에 확인하고, 잘못 적은 입금 기록은 지울 수 있습니다. */
+  function payoutLogRows(mk) {
+    var rows = [];
+    state.payouts.forEach(function (p) {
+      if (!validDate(p.date)) return;
+      if (payoutLogScope === 'month' && String(p.date).slice(0, 7) !== mk) return;
+      var amt = Math.round(Number(p.amount) || 0);
+      if (!(amt > 0)) return;
+      rows.push({
+        kind: 'payout', id: p.id, date: p.date, chKey: payoutKeyOf(p),
+        label: keyLabel(payoutKeyOf(p)), amount: amt, memo: p.memo || ''
+      });
+    });
+    state.entries.forEach(function (e) {
+      if (e.status !== 'paid' || isGift(e) || e.refunded) return;
+      var d = validDate(e.paidDate) ? e.paidDate : e.date;
+      if (!validDate(d)) return;
+      if (payoutLogScope === 'month' && String(d).slice(0, 7) !== mk) return;
+      var amt = Math.round(entryPaidOf(e));
+      if (!(amt > 0)) return;
+      rows.push({
+        kind: 'entry', id: e.id, date: d, chKey: chKeyOf(e),
+        label: chLabelOf(e), amount: amt, memo: e.memo || ''
+      });
+    });
+    rows.sort(function (a, b) {
+      if (a.date !== b.date) return b.date.localeCompare(a.date);
+      return b.amount - a.amount;
+    });
+    return rows;
+  }
+
+  function renderPayoutLog(mk) {
+    var host = $('payoutLog');
+    if (!host) return;
+    var rows = payoutLogRows(mk);
+    var total = rows.reduce(function (a, r) { return a + r.amount; }, 0);
+    var sumEl = $('payoutLogSum');
+    if (sumEl) sumEl.textContent = rows.length ? rows.length + '건 · ' + won(total) : '0건';
+    var tabs = document.querySelectorAll('#payoutScopeTabs button');
+    Array.prototype.forEach.call(tabs, function (b) {
+      var on = b.getAttribute('data-payout-scope') === payoutLogScope;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var noteEl = $('payoutLogNote');
+    if (noteEl) {
+      noteEl.textContent = payoutLogScope === 'month'
+        ? '이번 달(' + mk + ')에 통장으로 들어온 날짜·금액만 모았습니다. ‘전체’로 바꾸면 지금까지 모두 보입니다. ‘삭제’는 잘못 적은 입금 기록만 지우며, 생활 가계부 달력에서도 그 금액이 빠집니다.'
+        : '지금까지 입금 처리한 내역 전체입니다. ‘삭제’는 잘못 적은 입금 기록만 지우며, 생활 가계부 달력에서도 그 금액이 빠집니다.';
+    }
+    var emptyEl = $('payoutLogEmpty');
+    if (emptyEl) emptyEl.hidden = rows.length > 0;
+    var thisYear = String(today().getFullYear());
+    host.innerHTML = rows.map(function (r) {
+      var d = String(r.date).slice(0, 4) === thisYear ? r.date.slice(5).replace('-', '.') : r.date.slice(2).replace(/-/g, '.');
+      return '<li class="plog-item' + (r.kind === 'entry' ? ' is-entry' : '') + '">'
+        + '<div class="plog-top">'
+        + '<span class="plog-date">' + escapeHtml(d) + '</span>'
+        + '<span class="plog-ch"><i class="ch-dot" style="background:' + (r.chKey ? keyColor(r.chKey) : '#A39A8E') + '"></i>' + escapeHtml(r.label) + '</span>'
+        + '<b class="plog-amt">' + won(r.amount) + '</b>'
+        + '</div>'
+        + '<div class="plog-foot">'
+        + '<span class="plog-tag' + (r.kind === 'entry' ? ' is-entry' : '') + '">' + (r.kind === 'entry' ? '입금완료 기록' : '입금 처리') + '</span>'
+        + (r.memo ? '<small class="plog-memo">' + escapeHtml(r.memo) + '</small>' : '')
+        + (r.kind === 'payout'
+          ? '<button type="button" class="plog-del" data-del-payout="' + escapeHtml(r.id) + '" aria-label="이 입금 기록 삭제">삭제</button>'
+          : '<span class="plog-hint">수입 기록에서 관리</span>')
+        + '</div></li>';
+    }).join('');
   }
 
   /* ── 렌더: 분석 ───────────────────────────────────── */
@@ -957,7 +1069,7 @@
       + kindChipsHtml('data-ekind', kindOf(e))
       + '<input type="hidden" name="kind" value="' + kindOf(e) + '">'
       + '</div>'
-      + '<label class="field"><span>금액</span><span class="money-field"><input type="text" name="amount" inputmode="numeric" autocomplete="off" value="' + formatAmount(e.amount) + '" required><span class="money-unit" aria-hidden="true">원</span></span></label>'
+      + '<label class="field"><span class="field-head"><span>금액</span><button type="button" class="calc-btn" data-calc-btn aria-label="금액 계산기">계산</button></span><span class="money-field"><input type="text" name="amount" inputmode="numeric" autocomplete="off" value="' + formatAmount(e.amount) + '" required><span class="money-unit" aria-hidden="true">원</span></span></label>'
       + '<label class="field"><span>금액 기준</span><select name="tax">'
       + '<option value="gross"' + (e.tax === 'gross' ? ' selected' : '') + '>세전</option>'
       + '<option value="net"' + (e.tax === 'net' ? ' selected' : '') + '>실수령(세후)</option></select></label>'
@@ -969,7 +1081,7 @@
       + '<p class="full rate-guide">예) 쿠팡파트너스·네이버커넥트 3.3% · 애드포스트(연 12.5만 원 초과 시) 8.8% · 크몽·체험단 0%</p>'
       + '<label class="field"><span>정산 상태</span><select name="status">' + stOptions + '</select></label>'
       + '<label class="field"><span>실제 입금일 (선택)</span><input type="date" name="paidDate" value="' + (e.paidDate || '') + '"></label>'
-      + '<label class="field"><span>실제 입금액 (선택)</span><span class="money-field"><input type="text" name="paidAmount" inputmode="numeric" autocomplete="off" value="' + (Number(e.paidAmount) > 0 ? formatAmount(e.paidAmount) : '') + '" placeholder="비우면 세후 계산액"><span class="money-unit" aria-hidden="true">원</span></span></label>'
+      + '<label class="field"><span class="field-head"><span>실제 입금액 (선택)</span><button type="button" class="calc-btn" data-calc-btn aria-label="실제 입금액 계산기">계산</button></span><span class="money-field"><input type="text" name="paidAmount" inputmode="numeric" autocomplete="off" value="' + (Number(e.paidAmount) > 0 ? formatAmount(e.paidAmount) : '') + '" placeholder="비우면 세후 계산액"><span class="money-unit" aria-hidden="true">원</span></span></label>'
       + '<div class="full carry-wrap" data-carry-wrap hidden><label class="carry-check"><input type="checkbox" name="carry" checked> <span data-carry-text></span></label></div>'
       + '<p class="full rate-guide">비워두면 발생일 기준입니다. 출금 신청·익월 15일 입금 건은 실제 통장 입금일을 적으면 생활 가계부 통장 잔고가 그날 기준으로 맞춰집니다.</p>'
       + '<label class="field"><span>메모</span><input type="text" name="memo" maxlength="80" value="' + escapeHtml(e.memo) + '"></label>'
@@ -1237,6 +1349,119 @@
     renderAnnual();
     renderTax(mk);
     save();
+  }
+
+  /* ── 금액 계산기 (사칙연산 미니 계산기) ────────────────
+     금액 칸 옆 ‘계산’ 버튼을 누르면 그 자리에서 계산해 반올림한 정수를 쉼표 포맷으로 채웁니다. */
+  var calcTarget = null;
+  var calcExpr = '0';
+
+  function calcInit() {
+    if ($('calcSheet')) return;
+    document.body.insertAdjacentHTML('beforeend',
+      '<div class="calc-sheet" id="calcSheet" hidden>'
+      + '<div class="calc-panel" role="dialog" aria-modal="true" aria-label="금액 계산기">'
+      + '<div class="calc-head"><b>금액 계산기</b><button type="button" class="calc-x" data-calc-act="close" aria-label="닫기">×</button></div>'
+      + '<div class="calc-display" id="calcDisplay">0</div>'
+      + '<div class="calc-keys">'
+      + '<button type="button" class="ck fn" data-calc-act="clear">C</button>'
+      + '<button type="button" class="ck fn" data-calc-act="back" aria-label="한 글자 지우기">←</button>'
+      + '<button type="button" class="ck op" data-calc-key="÷">÷</button>'
+      + '<button type="button" class="ck op" data-calc-key="×">×</button>'
+      + '<button type="button" class="ck" data-calc-key="7">7</button>'
+      + '<button type="button" class="ck" data-calc-key="8">8</button>'
+      + '<button type="button" class="ck" data-calc-key="9">9</button>'
+      + '<button type="button" class="ck op" data-calc-key="-">−</button>'
+      + '<button type="button" class="ck" data-calc-key="4">4</button>'
+      + '<button type="button" class="ck" data-calc-key="5">5</button>'
+      + '<button type="button" class="ck" data-calc-key="6">6</button>'
+      + '<button type="button" class="ck op" data-calc-key="+">+</button>'
+      + '<button type="button" class="ck" data-calc-key="1">1</button>'
+      + '<button type="button" class="ck" data-calc-key="2">2</button>'
+      + '<button type="button" class="ck" data-calc-key="3">3</button>'
+      + '<button type="button" class="ck op" data-calc-act="eq" aria-label="계산하기">=</button>'
+      + '<button type="button" class="ck zero" data-calc-key="0">0</button>'
+      + '<button type="button" class="ck apply" data-calc-act="apply">적용</button>'
+      + '</div></div></div>');
+  }
+
+  function calcFmt(s) {
+    return String(s).split(/([+×÷−-])/).map(function (p) {
+      return /^\d+$/.test(p) ? Number(p).toLocaleString('ko-KR') : p;
+    }).join('');
+  }
+  function calcRender() {
+    var el = $('calcDisplay');
+    if (el) el.textContent = calcFmt(calcExpr);
+  }
+  function calcValueOf(expr) {
+    var s = String(expr).replace(/[^0-9+×÷-]/g, '');
+    if (!s) return 0;
+    var nums = s.split(/[+×÷-]/).map(function (n) { return Number(n) || 0; });
+    var ops = s.match(/[+×÷-]/g) || [];
+    var n2 = [nums[0]], o2 = [];
+    for (var i = 0; i < ops.length; i++) {
+      var op = ops[i], v = nums[i + 1];
+      if (op === '×' || op === '÷') {
+        var last = n2.pop();
+        n2.push(op === '×' ? last * v : (v ? last / v : 0));
+      } else { n2.push(v); o2.push(op); }
+    }
+    var total = n2[0];
+    for (var j = 0; j < o2.length; j++) total = o2[j] === '+' ? total + n2[j + 1] : total - n2[j + 1];
+    return isFinite(total) ? total : 0;
+  }
+  function calcOpen(target) {
+    if (!target) return;
+    calcInit();
+    calcTarget = target;
+    var d = digitsOf(target.value).slice(0, 12);
+    calcExpr = d ? String(Number(d)) : '0';
+    calcRender();
+    $('calcSheet').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function calcClose() {
+    var el = $('calcSheet');
+    if (el) el.hidden = true;
+    calcTarget = null;
+    document.body.style.overflow = '';
+  }
+  function calcKey(k) {
+    var isOp = k === '+' || k === '-' || k === '×' || k === '÷';
+    if (isOp) {
+      if (calcExpr === '0' || calcExpr === '') calcExpr = '0' + k;
+      else if (/[+×÷-]$/.test(calcExpr)) calcExpr = calcExpr.slice(0, -1) + k;
+      else calcExpr += k;
+    } else if (/^\d$/.test(k)) {
+      if (calcExpr === '0') calcExpr = k;
+      else if (calcExpr.replace(/[^0-9]/g, '').length < 12) calcExpr += k;
+    }
+    calcRender();
+  }
+  function calcAction(act) {
+    if (act === 'close') { calcClose(); return; }
+    if (act === 'clear') { calcExpr = '0'; calcRender(); return; }
+    if (act === 'back') {
+      calcExpr = calcExpr.slice(0, -1);
+      if (!calcExpr) calcExpr = '0';
+      calcRender();
+      return;
+    }
+    if (act === 'eq') {
+      calcExpr = String(Math.round(calcValueOf(calcExpr)));
+      calcRender();
+      return;
+    }
+    if (act === 'apply') {
+      var val = Math.max(0, Math.round(calcValueOf(calcExpr)));
+      if (calcTarget) {
+        calcTarget.value = val ? val.toLocaleString('ko-KR') : '';
+        try { calcTarget.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) { /* 무시 */ }
+      }
+      calcClose();
+      toast('계산한 ' + won(val) + '을 금액에 넣었습니다.');
+    }
   }
 
   /* ── 폼 ───────────────────────────────────────────── */
@@ -2001,6 +2226,25 @@
       deleteArmId = null;
       render();
     });
+    if ($('payoutScopeTabs')) {
+      $('payoutScopeTabs').addEventListener('click', function (ev) {
+        var b = ev.target.closest('[data-payout-scope]');
+        if (!b) return;
+        payoutLogScope = b.getAttribute('data-payout-scope') === 'all' ? 'all' : 'month';
+        render();
+      });
+    }
+    if ($('payoutLog')) {
+      $('payoutLog').addEventListener('click', function (ev) {
+        var delP = ev.target.closest('[data-del-payout]');
+        if (!delP) return;
+        var pid = delP.getAttribute('data-del-payout');
+        state.payouts = state.payouts.filter(function (p) { return p.id !== pid; });
+        payoutDraft = null;
+        render();
+        toast('입금 기록을 지웠습니다. 생활 가계부에서도 그 금액이 빠집니다.');
+      });
+    }
     if ($('channelList')) {
       $('channelList').addEventListener('click', function (ev) {
         var cancel = ev.target.closest('[data-payout-cancel]');
@@ -2348,6 +2592,25 @@
     });
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape' && !$('installSheet').hidden) closeInstallSheet();
+      if (ev.key === 'Escape' && $('calcSheet') && !$('calcSheet').hidden) calcClose();
+    });
+
+    /* 금액 계산기: 금액 칸의 ‘계산’ 버튼 → 키 → 적용 */
+    document.addEventListener('click', function (ev) {
+      var openBtn = ev.target.closest('[data-calc-btn]');
+      if (openBtn) {
+        ev.preventDefault();
+        var host = openBtn.closest('.field, .sheet-field, .ch-pf-field');
+        var inp = host ? host.querySelector('input[inputmode="numeric"], input[data-money]') : null;
+        calcOpen(inp);
+        return;
+      }
+      var keyBtn = ev.target.closest('[data-calc-key]');
+      if (keyBtn) { calcKey(keyBtn.getAttribute('data-calc-key')); return; }
+      var actBtn = ev.target.closest('[data-calc-act]');
+      if (actBtn) { calcAction(actBtn.getAttribute('data-calc-act')); return; }
+      var sheet = $('calcSheet');
+      if (sheet && !sheet.hidden && ev.target === sheet) calcClose();
     });
     if (window.matchMedia) {
       try {

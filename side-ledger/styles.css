@@ -2089,3 +2089,261 @@ input[type="checkbox"] {
 .update-note__actions { display: flex; gap: 7px; justify-content: flex-end; margin-top: 16px; }
 .update-note__actions .ghost-btn,
 .update-note__actions .btn-primary { font-size: 12px; padding: 9px 14px; }
+
+/* ── 채널 줄 2줄 레이아웃: 잘림 없이 ────────────────────
+   1줄: 채널명 + 이번 달 금액 + (+)
+   2줄: (미수령 ●원 · 이번 달 ●% · ●건) */
+.ch-top { align-items: center; }
+.ch-name { flex: 1 1 auto; }
+.ch-meta {
+  margin: 2px 0 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  line-height: 1.45;
+  letter-spacing: -.01em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.ch-row.is-open .ch-meta { margin-bottom: 8px; }
+
+/* ── 실제 입금 내역 ──────────────────────────────────── */
+.payout-log {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line-strong);
+}
+.payout-log-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.payout-log-head h3 {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.payout-log-head h3 .badge { font-size: 10px; }
+.plog-tabs {
+  display: inline-flex;
+  gap: 3px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--card-3);
+}
+.plog-tabs button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.plog-tabs button.is-active { background: var(--brand); color: var(--on-brand); }
+.payout-log-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.plog-item {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card-2);
+}
+.plog-item.is-entry { border-style: dashed; }
+.plog-top { display: flex; align-items: baseline; gap: 8px; }
+.plog-date {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.plog-ch {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.plog-ch .ch-dot { flex: 0 0 auto; width: 7px; height: 7px; }
+.plog-amt {
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+}
+.plog-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 3px;
+}
+.plog-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--mint) 18%, transparent);
+  color: var(--mint);
+}
+.plog-tag.is-entry { background: var(--card-3); color: var(--muted); }
+.plog-memo {
+  min-width: 0;
+  font-size: 10.5px;
+  color: var(--muted);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.plog-del {
+  margin-left: auto;
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, var(--line));
+  background: transparent;
+  color: var(--danger);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.plog-del:hover { background: var(--danger-soft); }
+.plog-hint { margin-left: auto; font-size: 9.5px; font-weight: 700; color: var(--muted-2); }
+
+/* ── + 안 입금 내역: 건별 입금완료 항목 ─────────────── */
+.ch-pay-item.is-entry { border-style: dashed; }
+.ch-pay-tag {
+  margin-left: auto;
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--card-3);
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ── 금액 계산기 ─────────────────────────────────────── */
+.field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+.field-head label { color: inherit; font-size: inherit; font-weight: inherit; cursor: pointer; }
+.calc-btn {
+  flex: 0 0 auto;
+  padding: 1px 7px;
+  border: 1px solid color-mix(in srgb, var(--brand) 38%, var(--line));
+  border-radius: 999px;
+  background: transparent;
+  color: var(--brand);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  cursor: pointer;
+}
+.calc-btn:hover { background: var(--brand-soft); border-color: var(--brand); }
+.ch-pf-field .field-head > span { font-size: 10px; font-weight: 700; color: var(--muted); }
+.calc-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(8, 7, 6, .58);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+.calc-sheet[hidden] { display: none; }
+.calc-panel {
+  width: 100%;
+  max-width: 420px;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .6);
+}
+.calc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.calc-head b { font-size: 13px; font-weight: 800; color: var(--ink); }
+.calc-x {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--card-2);
+  color: var(--muted);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+.calc-display {
+  margin-bottom: 9px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card-2);
+  text-align: right;
+  font-size: 21px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.calc-keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.ck {
+  min-height: 46px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--card-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ck:active { transform: scale(.97); }
+.ck.op { color: var(--brand-hi); border-color: color-mix(in srgb, var(--brand) 40%, var(--line)); }
+.ck.fn { color: var(--muted); font-size: 14px; }
+.ck.zero { grid-column: span 2; }
+.ck.apply {
+  grid-column: span 2;
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 15px;
+}

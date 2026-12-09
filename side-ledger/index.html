@@ -335,13 +335,13 @@
             <span>수입원 이름 (기타 직접 입력)</span>
             <input type="text" id="inChannelCustom" maxlength="20" placeholder="예: 리틀리, 작가와, 티스토리">
           </label>
-          <label class="field full">
-            <span>금액</span>
+          <div class="field full">
+            <span class="field-head"><label for="inAmount">금액</label><button type="button" class="calc-btn" data-calc-btn aria-label="금액 계산기">계산</button></span>
             <span class="money-field">
               <input type="text" id="inAmount" inputmode="numeric" autocomplete="off" placeholder="예: 150,000" required>
               <span class="money-unit" aria-hidden="true">원</span>
             </span>
-          </label>
+          </div>
           <div class="full basis-mini kind-mini" role="group" aria-label="수익 형태">
           <span class="basis-mini-label">수익 형태</span>
           <button type="button" data-inkind="cash" class="is-active" aria-pressed="true">현금</button>
@@ -383,13 +383,13 @@
             <span>실제 입금일 (선택)</span>
             <input type="date" id="inPaidDate">
           </label>
-          <label class="field">
-            <span>실제 입금액 (선택)</span>
+          <div class="field">
+            <span class="field-head"><label for="inPaidAmount">실제 입금액 (선택)</label><button type="button" class="calc-btn" data-calc-btn aria-label="실제 입금액 계산기">계산</button></span>
             <span class="money-field">
               <input type="text" id="inPaidAmount" inputmode="numeric" autocomplete="off" placeholder="비우면 세후 계산액">
               <span class="money-unit" aria-hidden="true">원</span>
             </span>
-          </label>
+          </div>
           <p class="basis-help full">비워두면 발생일 기준입니다. 애드포스트 출금 신청·파이업·커넥트·쿠팡(익월 15일)처럼 <b>발생일과 통장 입금일이 다르면 실제 입금일을 적어 주세요.</b> 생활 가계부 통장 잔고가 이 날짜에 맞춰집니다.</p>
           <label class="field full">
             <span>메모 (선택)</span>
@@ -416,6 +416,20 @@
         <ul class="channel-list" id="channelList"></ul>
         <p class="fine" id="channelGiftNote" hidden></p>
         <p class="empty" id="channelEmpty" hidden>이 달에 기록된 수입이 없어 채널 비중이 비어 있습니다.</p>
+
+        <!-- 실제 입금 내역: 입금 처리(payouts)·입금완료 기록을 한 줄씩 모아 봅니다. -->
+        <div class="payout-log" id="payoutLogCard">
+          <div class="payout-log-head">
+            <h3>실제 입금 내역 <span class="badge" id="payoutLogSum">0원</span></h3>
+            <div class="plog-tabs" id="payoutScopeTabs" role="group" aria-label="입금 내역 기간">
+              <button type="button" data-payout-scope="month" class="is-active" aria-pressed="true">이번 달</button>
+              <button type="button" data-payout-scope="all" aria-pressed="false">전체</button>
+            </div>
+          </div>
+          <p class="fine" id="payoutLogNote">통장에 실제로 들어온 날짜·금액만 모았습니다. ‘삭제’는 잘못 적은 입금 기록만 지우며, 생활 가계부 달력에서도 그 금액이 빠집니다.</p>
+          <ul class="payout-log-list" id="payoutLog"></ul>
+          <p class="empty" id="payoutLogEmpty" hidden>아직 입금 처리한 내역이 없습니다. 위 채널의 <b>+</b>를 눌러 입금일·입금액을 저장하면 여기에 쌓입니다.</p>
+        </div>
       </section>
 
       <section class="card analysis-card" id="analysisCard">
@@ -713,6 +727,8 @@
       <li><b>내 부업 추가·자동 저장</b><span>파이업·애드센스·티스토리를 한 번 적으면 계속 목록에 남고, 중단한 부업은 과거 기록을 그대로 두고 목록에서만 뺍니다.</span></li>
       <li><b>채널별 + 입금 처리</b><span>파이업·애드포스트처럼 늦게 들어오는 수익을 그 자리에서 입금 처리하고, 누적 미수령 잔액을 괄호로 확인합니다.</span></li>
       <li><b>생활 가계부와 실제 입금일 연동</b><span>발생일이 아니라 통장에 들어온 날·금액이 생활 가계부 잔고에 반영됩니다.</span></li>
+      <li><b>실제 입금 내역 모아보기</b><span>채널 카드 아래에서 이번 달·전체 입금을 날짜순으로 한눈에 보고, 잘못 적은 입금만 지웁니다. 건별 ‘입금완료’도 함께 빠집니다.</span></li>
+      <li><b>금액 계산기</b><span>금액 칸의 <b>계산</b> 버튼으로 사칙연산해 바로 넣습니다. (예: 78,024 + 12,300 = 90,324)</span></li>
     </ul>
     <div class="update-note__actions">
       <button type="button" class="ghost-btn" id="updateNoteNever">다시는 안 보기</button>

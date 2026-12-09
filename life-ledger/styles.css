@@ -3159,3 +3159,152 @@ html:root[data-theme="light"] {
 .update-note__actions { display: flex; gap: 7px; justify-content: flex-end; margin-top: 16px; }
 .update-note__actions .ghost-btn,
 .update-note__actions .btn-primary { font-size: 12px; padding: 9px 14px; }
+
+/* ── 달력·‘이 날 기록’: 부업 입금(초록) ─────────────── */
+.cal-cell.has-side .cal-d { color: var(--ink); }
+.cal-cell.has-side:not(.has-spend) { border-color: color-mix(in srgb, var(--income-c) 36%, var(--line)); }
+.cal-cell .cal-income {
+  font-size: 7.6px;
+  font-weight: 800;
+  color: var(--income-c);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cal-cell .cal-income.is-long { font-size: 6.8px; letter-spacing: -.045em; }
+.cal-cell .cal-income.is-xlong { font-size: 6.2px; letter-spacing: -.06em; }
+.cal-legend .dot-side { background: var(--income-c); }
+.entry-item.is-side-income {
+  background: color-mix(in srgb, var(--income-soft) 60%, var(--card));
+  border-style: dashed;
+}
+.entry-item.is-side-income .entry-ch { color: var(--ink); }
+.entry-item.is-side-income .fixed-foot { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+a.mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+/* ── 입력 폼 라벨 옆 ‘+ 추가’ ─────────────────────────── */
+.field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+.field-head label { color: inherit; font-size: inherit; font-weight: inherit; cursor: pointer; }
+.field-add {
+  flex: 0 0 auto;
+  padding: 1px 7px;
+  border: 1px solid color-mix(in srgb, var(--brand) 38%, var(--line));
+  border-radius: 999px;
+  background: transparent;
+  color: var(--brand);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  cursor: pointer;
+}
+.field-add:hover { background: var(--brand-soft); border-color: var(--brand); }
+.sheet-field[hidden] { display: none; }
+
+/* ── 금액 계산기 ─────────────────────────────────────── */
+.calc-btn {
+  flex: 0 0 auto;
+  padding: 1px 7px;
+  border: 1px solid color-mix(in srgb, var(--brand) 38%, var(--line));
+  border-radius: 999px;
+  background: transparent;
+  color: var(--brand);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  cursor: pointer;
+}
+.calc-btn:hover { background: var(--brand-soft); border-color: var(--brand); }
+.calc-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(8, 7, 6, .58);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+.calc-sheet[hidden] { display: none; }
+.calc-panel {
+  width: 100%;
+  max-width: 420px;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .6);
+}
+.calc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.calc-head b { font-size: 13px; font-weight: 800; color: var(--ink); }
+.calc-x {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--card-2);
+  color: var(--muted);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+.calc-display {
+  margin-bottom: 9px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card-2);
+  text-align: right;
+  font-size: 21px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.calc-keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.ck {
+  min-height: 46px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--card-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ck:active { transform: scale(.97); }
+.ck.op { color: var(--brand-hi); border-color: color-mix(in srgb, var(--brand) 40%, var(--line)); }
+.ck.fn { color: var(--muted); font-size: 14px; }
+.ck.zero { grid-column: span 2; }
+.ck.apply {
+  grid-column: span 2;
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: 15px;
+}

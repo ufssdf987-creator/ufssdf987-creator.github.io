@@ -225,10 +225,10 @@
             <span>날짜</span>
             <input type="date" id="inDate" required>
           </label>
-          <label class="field">
-            <span>결제수단</span>
+          <div class="field">
+            <span class="field-head"><label for="inMethod">결제수단</label><button type="button" class="field-add" data-quick-add="method">+ 추가</button></span>
             <select id="inMethod"></select>
-          </label>
+          </div>
           <div class="full quick-methods" id="quickMethods" role="group" aria-label="결제수단 바로 선택"></div>
           <div class="full basis-mini" role="group" aria-label="구분">
             <span class="basis-mini-label">구분</span>
@@ -236,22 +236,22 @@
             <button type="button" data-addtype="income" aria-pressed="false">수입</button>
             <button type="button" data-addtype="saving" aria-pressed="false">저축</button>
           </div>
-          <label class="field">
-            <span>대분류</span>
+          <div class="field">
+            <span class="field-head"><label for="inCat">대분류</label><button type="button" class="field-add" data-quick-add="cat">+ 추가</button></span>
             <select id="inCat"></select>
-          </label>
-          <label class="field">
-            <span>소분류</span>
+          </div>
+          <div class="field">
+            <span class="field-head"><label for="inSub">소분류</label><button type="button" class="field-add" data-quick-add="sub">+ 추가</button></span>
             <input type="text" id="inSub" list="subList" maxlength="20" autocomplete="off" placeholder="예: 장보기">
             <datalist id="subList"></datalist>
-          </label>
-          <label class="field full">
-            <span>금액</span>
+          </div>
+          <div class="field full">
+            <span class="field-head"><label for="inAmount">금액</label><button type="button" class="calc-btn" data-calc-btn aria-label="금액 계산기">계산</button></span>
             <span class="money-field">
               <input type="text" id="inAmount" inputmode="numeric" autocomplete="off" placeholder="예: 32,000" required>
               <span class="money-unit" aria-hidden="true">원</span>
             </span>
-          </label>
+          </div>
           <label class="field">
             <span>태그</span>
             <select id="inTag"></select>
@@ -512,10 +512,11 @@
           <span><i class="dot dot-none"></i>무지출</span>
           <span><i class="dot dot-spend"></i>지출</span>
           <span><i class="dot dot-fixed"></i>고정비</span>
+          <span><i class="dot dot-side"></i>부업 입금</span>
           <span><i class="dot dot-out"></i>기간 밖</span>
         </div>
         <div class="cal-stats" id="calStats"></div>
-        <p class="fine">무지출 Day는 고정비·저축·수입을 뺀 변동 지출이 0원인 날입니다. 아직 오지 않은 날짜는 세지 않습니다.</p>
+        <p class="fine">무지출 Day는 고정비·저축·수입을 뺀 변동 지출이 0원인 날입니다. 아직 오지 않은 날짜는 세지 않습니다. 부업 가계부에서 입금 처리한 날은 지출 아래 <b>+금액</b>(초록)으로 함께 보입니다.</p>
       </section>
 
       <section class="card" id="dayCard" hidden>
@@ -709,7 +710,7 @@
             <span class="money-unit" aria-hidden="true">원</span>
           </span>
         </label>
-        <p class="fine">매 기간 수입에 자동으로 들어갑니다. 0원이면 급여를 계산하지 않고 기타 수입만 씁니다.</p>
+        <p class="fine">매 기간 수입에 자동으로 들어갑니다. 수입 기록의 소분류가 ‘월급·급여’인 건도 본업 급여로 함께 합산합니다.</p>
         <div class="field">
           <span>부업 자동 연동</span>
           <label class="switch-row">
@@ -965,6 +966,9 @@
       <li><b>달력 금액을 1원까지</b><span>26.7만 → 266,510처럼 정확한 숫자로 표시합니다.</span></li>
       <li><b>모바일 파일 불러오기 개선</b><span>안드로이드·인앱 브라우저에서도 JSON 백업을 바로 불러옵니다.</span></li>
       <li><b>부업 실제 입금일 연동</b><span>발생일이 아니라 통장에 들어온 날·금액으로 합산해 잔고와 맞춥니다.</span></li>
+      <li><b>월급 기록도 본업 급여로</b><span>수입 기록의 소분류가 ‘월급·급여’면 기타 수입이 아닌 본업 급여 칸에 합산됩니다.</span></li>
+      <li><b>달력에도 부업 입금</b><span>입금일 칸과 ‘이 날 기록’에 <b>+319,110</b>처럼 초록색으로 함께 보입니다.</span></li>
+      <li><b>입력 칸에서 바로 추가·계산</b><span>결제수단·대분류·소분류를 <b>+ 추가</b>로 그 자리에서 만들고, 금액은 <b>계산</b> 버튼으로 사칙연산해 넣습니다.</span></li>
     </ul>
     <div class="update-note__actions">
       <button type="button" class="ghost-btn" id="updateNoteNever">다시는 안 보기</button>
