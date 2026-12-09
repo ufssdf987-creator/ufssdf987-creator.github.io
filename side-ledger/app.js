@@ -334,17 +334,25 @@
           }
           var payouts = [];
           if (Array.isArray(data.payouts)) {
+            /* 내가 추가한 부업(customChannels)도 입금 처리의 채널로 바로 알아봅니다.
+               (불러올 때 채널 맵이 아직 만들어지기 전이라, 모르면 ‘기타’로 떨어지던 문제) */
+            var custMap = {};
+            custom.forEach(function (c) { custMap[c.id] = c; custMap[c.label] = c; });
             data.payouts.forEach(function (p) {
               if (!p || !validDate(p.date)) return;
               var amt = Math.round(Number(p.amount) || 0);
               if (!isFinite(amt) || amt <= 0) return;
               var pch = p.ch;
               var pname = String(p.chName || '').slice(0, 20);
-              if (!CH_BY_ID[pch]) { if (!pname && pch) pname = String(pch).slice(0, 20); pch = 'etc'; }
+              if (!CH_BY_ID[pch]) {
+                if (custMap[pch]) { pch = custMap[pch].id; pname = ''; }
+                else if (custMap[pname]) { pch = custMap[pname].id; pname = ''; }
+                else { if (!pname && pch) pname = String(pch).slice(0, 20); pch = 'etc'; }
+              }
               payouts.push({
                 id: String(p.id || ('p_' + Math.random().toString(36).slice(2, 10))),
                 ch: pch,
-                chName: String(p.chName || '').slice(0, 20),
+                chName: pch === 'etc' ? pname : '',
                 date: p.date,
                 amount: amt,
                 memo: String(p.memo || '').slice(0, 80),
