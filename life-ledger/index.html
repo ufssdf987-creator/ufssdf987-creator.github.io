@@ -242,8 +242,8 @@
           </div>
           <div class="field">
             <span class="field-head"><label for="inSub">소분류</label><button type="button" class="field-add" data-quick-add="sub">+ 추가</button></span>
-            <input type="text" id="inSub" list="subList" maxlength="20" autocomplete="off" placeholder="예: 장보기">
-            <datalist id="subList"></datalist>
+            <select id="inSub" autocomplete="off"></select>
+            <input type="text" id="inSubNew" maxlength="20" autocomplete="off" placeholder="새 소분류 이름 (예: 장보기)" hidden>
           </div>
           <div class="field full">
             <span class="field-head"><label for="inAmount">금액</label><button type="button" class="calc-btn" data-calc-btn aria-label="금액 계산기">계산</button></span>

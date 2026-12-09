@@ -1340,11 +1340,15 @@
     $('inCat').innerHTML = catHtml;
     if (findIn(cats, prevCat)) $('inCat').value = prevCat;
 
+    /* 소분류 후보는 지금 고른 대분류의 소분류만 — 다른 대분류의 소분류가 섞이지 않게 합니다. */
+    /* 소분류 후보는 지금 고른 대분류의 소분류만 — 다른 대분류의 소분류가 섞이지 않게 select 로 받습니다. */
     var cat = findCat($('inCat').value);
-    var subs = [];
-    cats.forEach(function (c) { c.subs.forEach(function (s) { if (subs.indexOf(s) < 0) subs.push(s); }); });
-    if (cat) cat.subs.forEach(function (s) { if (subs.indexOf(s) < 0) subs.unshift(s); });
-    $('subList').innerHTML = subs.map(function (s) { return '<option value="' + escapeHtml(s) + '"></option>'; }).join('');
+    var subSel = $('inSub');
+    var prevSub = subSel.value;
+    subSel.innerHTML = subOptionsHtml(cat, prevSub, false);
+    subSel.value = (cat && prevSub && cat.subs.indexOf(prevSub) >= 0) ? prevSub : '';
+    var subNewInput = $('inSubNew');
+    if (subNewInput) { subNewInput.hidden = true; subNewInput.value = ''; }
 
     var prevMethod = $('inMethod').value || state.settings.lastMethod || 'cash';
     $('inMethod').innerHTML = instrumentOptions(prevMethod);
@@ -1870,8 +1874,72 @@
       + '<span class="money-field"><input type="text" name="' + name + '" data-money="1" inputmode="numeric" autocomplete="off" value="' + escapeHtml(formatAmount(value)) + '" ' + (attrs || '') + '>'
       + '<span class="money-unit" aria-hidden="true">원</span></span></label>';
   }
-  function selectField(label, name, optionsHtml, full) {
-    return '<label class="sheet-field' + (full ? ' full' : '') + '"><span>' + escapeHtml(label) + '</span><select name="' + name + '">' + optionsHtml + '</select></label>';
+  function selectField(label, name, optionsHtml, full, attrs) {
+    return '<label class="sheet-field' + (full ? ' full' : '') + '"><span>' + escapeHtml(label) + '</span><select name="' + name + '" autocomplete="off" ' + (attrs || '') + '>' + optionsHtml + '</select></label>';
+  }
+
+  /* 소분류 선택칸 — 고른 대분류(catId)의 소분류만 넣습니다.
+     다른 대분류의 소분류나 브라우저가 기억한 입력 기록이 섞이지 않도록 자유 입력(input) 대신 select 로 받습니다.
+     예전 기록의 소분류가 지금 그 대분류 목록에 없으면 맨 위에 그 값 하나만 남겨 저장할 때 값이 사라지지 않게 합니다.
+     마지막에 ‘＋ 새 소분류’를 두어 목록에 없는 소분류도 직접 적을 수 있게 합니다. */
+  var SUB_NEW = '__new__';
+  function subOptionsHtml(cat, current, keepLegacy) {
+    var subs = (cat && cat.subs) ? cat.subs.slice() : [];
+    var cur = String(current == null ? '' : current);
+    var html = '<option value="">(소분류 없음)</option>';
+    if (keepLegacy && cur && subs.indexOf(cur) < 0) {
+      html += '<option value="' + escapeHtml(cur) + '" selected>' + escapeHtml(cur) + ' (이전 값)</option>';
+    }
+    subs.forEach(function (s) {
+      html += '<option value="' + escapeHtml(s) + '"' + (s === cur ? ' selected' : '') + '>' + escapeHtml(s) + '</option>';
+    });
+    html += '<option value="' + SUB_NEW + '">＋ 새 소분류 직접 입력</option>';
+    return html;
+  }
+  function subSelectField(cat, current) {
+    return '<label class="sheet-field"><span>소분류</span>'
+      + '<select name="sub" autocomplete="off" data-sub-select>' + subOptionsHtml(cat, current, true) + '</select></label>'
+      + '<label class="sheet-field full" data-sub-new hidden><span>' + (cat ? escapeHtml(cat.name) + ' · ' : '') + '새 소분류</span>'
+      + '<input type="text" name="subNew" maxlength="20" autocomplete="off" placeholder="예: 피클"></label>';
+  }
+  /* 대분류를 바꿀 때 소분류 목록을 그 대분류의 소분류들로 다시 채웁니다. */
+  function syncSubSelect(catSel) {
+    if (!catSel) return;
+    var subSel = $('sheetFields').querySelector('select[name="sub"]');
+    var newField = $('sheetFields').querySelector('[data-sub-new]');
+    if (!subSel) return;
+    var cat = findCat(catSel.value);
+    subSel.innerHTML = subOptionsHtml(cat, '', false);
+    subSel.value = '';
+    syncSubNewField(subSel, newField);
+    if (newField) {
+      var span = newField.querySelector('span');
+      if (span) span.textContent = (cat ? cat.name + ' · ' : '') + '새 소분류';
+    }
+  }
+  function syncSubNewField(subSel, newField) {
+    if (!subSel || !newField) return;
+    var on = subSel.value === SUB_NEW;
+    newField.hidden = !on;
+    var input = newField.querySelector('input');
+    if (!on && input) input.value = '';
+  }
+  /* 열린 시트(#sheetFields)의 대분류·소분류를 연결합니다 — 대분류를 바꾸면 소분류 목록이 바로 갱신됩니다. */
+  function wireSubSelectInSheet() {
+    var catSel = $('sheetFields').querySelector('select[name="catId"]');
+    var subSel = $('sheetFields').querySelector('select[name="sub"]');
+    var newField = $('sheetFields').querySelector('[data-sub-new]');
+    if (catSel) catSel.addEventListener('change', function () { syncSubSelect(catSel); });
+    if (subSel) subSel.addEventListener('change', function () {
+      syncSubNewField(subSel, newField);
+      if (subSel.value === SUB_NEW) {
+        var input = newField && newField.querySelector('input');
+        if (input) setTimeout(function () { try { input.focus(); } catch (e) { /* 무시 */ } }, 30);
+      }
+    });
+  }
+  function pickSubValue(v) {
+    return String(v.sub === SUB_NEW ? (v.subNew || '') : (v.sub || '')).trim().slice(0, 20);
   }
 
   function openSheet(title, html, onSubmit) {
@@ -1993,7 +2061,7 @@
       field('날짜', 'date', 'date', t.date)
       + selectField('구분', 'type', typeOpts)
       + selectField('대분류', 'catId', catOpts, true)
-      + field('소분류', 'sub', 'text', t.sub, false, 'maxlength="20"')
+      + subSelectField(findCat(t.catId), t.sub)
       + moneyField('금액', 'amount', t.amount)
       + selectField('결제수단', 'methodId', instrumentOptions(t.methodId))
       + selectField('태그', 'tag', tagOpts)
@@ -2005,7 +2073,7 @@
         t.date = v.date;
         t.type = TYPES[v.type] ? v.type : t.type;
         t.catId = findCat(v.catId) ? v.catId : t.catId;
-        t.sub = String(v.sub || '').trim().slice(0, 20);
+        t.sub = pickSubValue(v);
         t.amount = amount;
         t.methodId = v.methodId;
         t.tag = String(v.tag || '').slice(0, 10);
@@ -2016,6 +2084,7 @@
         render();
         toast('수정했습니다.');
       });
+    wireSubSelectInSheet();
   }
 
   function duplicateTx(id) {
@@ -2055,7 +2124,7 @@
       + selectField('출금일', 'day', dayOpts)
       + selectField('결제수단', 'methodId', instrumentOptions(f.methodId))
       + selectField('대분류', 'catId', catOpts, true)
-      + field('소분류', 'sub', 'text', f.sub || '', false, 'maxlength="20" placeholder="예: 자동차"')
+      + subSelectField(findCat(f.catId), f.sub || '')
       + '<p class="sheet-hint">한 번 등록하면 어느 달을 열어도 그 달 출금일에 자동 적용됩니다. 29~31일은 그달 마지막 날로 보정되고, 이번 달만 금액을 바꾸거나 건너뛰려면 목록의 ‘이번 달’을 누르세요. 저축 대분류를 고르면 고정저축으로 잡힙니다.</p>',
       function (v) {
         var name = String(v.name || '').trim().slice(0, 20);
@@ -2068,16 +2137,17 @@
           state.fixedMaster.push({
             id: 'f_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
             name: name, amount: amount, methodId: v.methodId, day: clampInt(v.day, 1, 31, 1),
-            catId: cat.id, sub: String(v.sub || '').trim().slice(0, 20), active: true, ex: false
+            catId: cat.id, sub: pickSubValue(v), active: true, ex: false
           });
         } else {
           f.name = name; f.amount = amount; f.methodId = v.methodId; f.day = clampInt(v.day, 1, 31, 1); f.catId = cat.id;
-          f.sub = String(v.sub || '').trim().slice(0, 20); f.ex = false;
+          f.sub = pickSubValue(v); f.ex = false;
         }
         closeSheet();
         render();
         toast(isNew ? '고정지출을 등록했습니다. 매달 자동으로 적용됩니다.' : '고정지출을 수정했습니다. 모든 달에 적용됩니다.');
       });
+    wireSubSelectInSheet();
   }
 
   /* 이번 달만 금액 변경·건너뛰기 */
@@ -2766,6 +2836,13 @@
       });
     });
     $('inCat').addEventListener('change', syncAddForm);
+    $('inSub').addEventListener('change', function () {
+      var on = this.value === SUB_NEW;
+      var inp = $('inSubNew');
+      if (!inp) return;
+      inp.hidden = !on;
+      if (on) { try { inp.focus(); } catch (e) { /* 무시 */ } } else { inp.value = ''; }
+    });
     $('addForm').addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-quick-add]');
       if (!b) return;
@@ -2795,7 +2872,8 @@
       if (amount > 1000000000) { toast('금액은 10억원 이하로 입력해 주세요.'); return; }
       var cat = findCat($('inCat').value);
       if (!cat) { toast('대분류를 골라 주세요.'); return; }
-      var subText = $('inSub').value.trim().slice(0, 20);
+      var subPick = $('inSub').value;
+      var subText = String(subPick === SUB_NEW ? $('inSubNew').value : subPick).trim().slice(0, 20);
       var methodId = $('inMethod').value;
       state.tx.push({
         id: 't_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
