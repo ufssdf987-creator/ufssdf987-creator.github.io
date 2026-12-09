@@ -1,0 +1,169 @@
+<div style="background:#f6f6f6; border-radius:8px; font-size:13px; line-height:1.7; margin:0 0 22px; padding:12px 14px;">이 글에는 제가 크몽에서 판매 중인 전자책(생활 전기 자가점검) 안내가 포함되어 있습니다. 가격과 구성은 2026년 12월 10일 기준입니다.</div>
+<p>콘센트에서 탄 냄새가 났다면, 그 콘센트에 꽂힌 플러그를 먼저 뽑고 그 방 회로의 차단기를 내리세요.</p>
+<p>현장에서 밤에 받는 전화는 대개 세 가지입니다. 콘센트 냄새, 스위치 소리, 등기구 냄새.</p>
+<p>셋 다 불이 붙기 전에 갈리는 시간이 3분 안쪽이었습니다. 오늘은 그 3분을 순서대로 적어 둡니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b88/b88-1-flashlight.jpg" alt="어두운 아파트 거실에서 손전등으로 벽 콘센트와 플러그를 비추는 모습" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">글의 이해를 돕기 위한 이미지입니다.</p>
+
+<h2>먼저 숫자 하나 — 2024년 화재 37,614건 중 10,587건이 전기였습니다</h2>
+<p>소방청이 공표한 <strong>2024년도 화재통계연감</strong>을 보면, 2024년 한 해 전체 화재는 37,614건이고 그중 전기적 요인이 10,587건으로 <strong>28.1%</strong>입니다.</p>
+<p>2015년부터 2024년까지 10년을 묶으면 전체 405,977건 가운데 전기적 요인이 96,901건, <strong>23.9%</strong>입니다. 열 건 중 두 건 반이 전기에서 시작됐다는 뜻입니다.</p>
+<p>재산 피해 비중은 더 높습니다. 같은 10년 동안 전기적 요인으로 인한 재산 피해가 전체의 <strong>26.4%</strong>였습니다.</p>
+<p>이 통계에서 제가 보는 건 하나입니다. 전기 화재는 갑자기 크게 시작하지 않습니다. <strong>몇 주, 몇 달 동안 냄새와 변색으로 먼저 알리고</strong> 마지막에 붙습니다. 그 예고를 지나치는 집이 많다는 게, 현장에서 일하는 사람으로서 제일 답답한 부분입니다.</p>
+
+<h2>밤 11시에 걸려온 전화 3통</h2>
+<h3>1통. "거실 콘센트에서 탄 냄새가 나요"</h3>
+<p>아이를 재우고 막 눕던 시간입니다. 현장에 가서 제일 먼저 한 건 불을 다 끄고 손전등을 켜는 일이었습니다. 형광등 아래에서는 냄새의 주인을 찾기 어렵기 때문입니다.</p>
+<p>벽 쪽을 비추니 콘센트 앞판이 노랗게 변해 있었고, 꽂혀 있던 플러그의 한쪽 다리는 검게 그을려 있었습니다.</p>
+<p>원인은 짐작보다 단순했습니다. <strong>플러그를 끝까지 밀어 넣지 않고 쓰고 있었습니다.</strong> 반쯤 걸친 상태에서 두 금속이 닿는 면적이 줄면, 같은 전류가 좁은 접점에 몰려 열이 납니다. 겉으로는 아무 일도 없어 보이는데, 그 좁은 자리만 매일 밤 데워지고 있었던 겁니다.</p>
+<p>숫자로 보면 이렇습니다. 가정용 콘센트의 표준 정격은 <strong>250V 16A</strong>(KS C 8305)입니다. 220V에서 16A면 <strong>3,520W</strong>까지입니다. 그런데 이 한도는 접점이 깨끗하고 단단하게 물려 있을 때 이야기입니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b88/b88-2-scorch.jpg" alt="앞판이 노랗게 변색되고 한쪽 구멍 주변이 검게 그을린 벽 콘센트와 열로 변색된 플러그" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">글의 이해를 돕기 위한 이미지입니다. 실제 현장에서는 이 단계에서 이미 앞판을 교체합니다.</p>
+
+<h3>2통. "스위치에서 지지직 소리가 나요"</h3>
+<p>두 번째 전화는 소리였습니다. 방 조명 스위치를 켤 때마다 '지직' 하는 소리와 함께 등이 한 번 깜빡인다는 말이었습니다.</p>
+<p>스위치는 켜고 끌 때마다 접점이 아주 짧게 떨어졌다 붙습니다. 그 순간에 작은 불꽃(아크)이 생기는데, 접점이 마모되고 그을음이 끼면 불꽃이 커지고 소리가 납니다. <strong>소리는 경고이고, 깜빡임은 그 옆에서 이미 열이 나고 있다는 신호</strong>입니다.</p>
+<p>이때 스위치 덮개를 열고 직접 만지면 안 됩니다. 스위치는 원칙적으로 활선을 끊지만, 결선이 반대로 된 집도 있습니다. 덮개 안쪽은 집에서 손댈 자리가 아닙니다.</p>
+
+<h3>3통. "형광등에서 계속 탄 냄새가 나요"</h3>
+<p>세 번째는 등기구였습니다. 30분쯤 켜 두면 매캐한 냄새가 올라오고, 등기구 안쪽 철판이 검게 변해 있었습니다.</p>
+<p>오래된 형광등에는 안정기라는 부품이 들어 있습니다. 이게 수명이 다 되면 소리와 열이 늘고, 안쪽 절연이 타면서 냄새가 납니다. <strong>형광등 냄새의 대부분은 전구가 아니라 안정기</strong>입니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b88/b88-3-ballast.jpg" alt="천장에서 내린 오래된 등기구 안쪽의 검게 그을린 안정기와 변색된 배선" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">글의 이해를 돕기 위한 이미지입니다. 안정기가 이만큼 변색됐다면 전구만 갈아도 냄새는 돌아옵니다.</p>
+
+<h2>세 집 모두 공통점이 하나 있었습니다</h2>
+<p>셋 다 그날 밤에 처음 난 일이 아니었습니다. 콘센트는 몇 주 전부터 미지근했고, 스위치는 한 달 전부터 소리가 났고, 등기구는 겨울 내내 냄새가 났습니다. 그사이 집주인은 이렇게 말합니다.</p>
+<p>"플러그가 헐거운가 보다 하고 그냥 꽂아 썼어요."</p>
+<p>"소리는 나는데 켜지긴 해서요."</p>
+<p>"겨울에만 나서 난방 때문인가 했어요."</p>
+<p>세 말 모두 틀린 데가 없습니다. 헐거운 게 맞고, 켜지는 게 맞고, 겨울에 심해지는 게 맞습니다. 다만 <strong>맞는 말이 위험한 상태를 설명해 주지는 않습니다.</strong> 전기는 소리가 나고 냄새가 나도 마지막까지 잘 작동합니다. 그게 이 물건의 성질이고, 그래서 사람들이 마지막 순간까지 그냥 씁니다.</p>
+<p>제가 현장에서 제일 자주 하는 말이 있습니다. "오늘은 안 나겠죠. 근데 오늘 밤에 자면서는 켜 두지 마세요." 그 말이 제일 안 무섭게 들리면서 제일 많이 도움이 됩니다.</p>
+
+<h2>냄새로 원인을 반쯤 가릅니다</h2>
+<p>냄새는 종류가 다릅니다. 코로 한 번 나눠 두면 어디를 먼저 볼지 정해집니다.</p>
+<table style="border-collapse:collapse; font-size:15px; margin:8px 0 18px; width:100%;">
+<tbody>
+<tr>
+<td style="background:#f6f6f6; border:1px solid #dddddd; color:#111827; font-weight:bold; padding:10px 8px;">냄새</td>
+<td style="background:#f6f6f6; border:1px solid #dddddd; color:#111827; font-weight:bold; padding:10px 8px;">정체</td>
+<td style="background:#f6f6f6; border:1px solid #dddddd; color:#111827; font-weight:bold; padding:10px 8px;">먼저 볼 곳</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">고무·플라스틱 타는 냄새</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">전선 피복, 플러그, 콘센트 몸체</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">그 콘센트와 꽂힌 플러그</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">고소하게 탄 냄새</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">히터·등기구에 쌓인 먼지</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">전열기구, 등기구 안쪽</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">매캐한 화학 냄새</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">안정기, 어댑터, 콘트롤러 같은 전자부품</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">등기구·어댑터 본체</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">냄새는 나는데 아무것도 안 보임</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">벽 속 배선, 분전반 안쪽</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">집에서 찾지 말고 부를 곳</td>
+</tr>
+</tbody>
+</table>
+<p>마지막 줄이 제일 중요합니다. 눈에 보이는 콘센트가 깨끗한데 냄새가 계속 난다면, 문제는 <strong>벽 속</strong>에 있습니다. 벽 속 배선과 분전반 안쪽은 열어 보는 순간부터 전기공의 일입니다.</p>
+
+<h2>3분 순서 — 위에서부터 그대로</h2>
+<p>전화를 받고 집에 도착하기 전에, 집에서 이미 끝나 있는 경우가 절반입니다. 그 절반이 아래 순서를 지킨 집입니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b88/b88-6-3min.jpg" alt="탄 냄새가 났을 때 3분 순서 — 코로 찾기, 플러그 뽑기, 차단기 내리기, 변색 확인, 재투입 금지, 화재 시 119" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">이안이아빠의 생활·전기 노트 — 현장에서 쓰는 순서 그대로 정리했습니다.</p>
+
+<p>여기서 두 가지만 덧붙입니다.</p>
+<p>첫째, 차단기를 내릴 때 <strong>어느 회로인지 모르겠으면 메인을 내리세요.</strong> 냉장고가 잠깐 꺼지는 것보다, 원인을 모르는 채 전기가 흐르고 있는 게 훨씬 위험합니다.</p>
+<p>둘째, <strong>다시 올리지 않는 것</strong>이 순서의 마지막 단계입니다. 냄새가 사라졌다고 올리면 같은 자리에서 다시 열이 납니다. 원인을 찾기 전까지는 내려 둔 상태가 정상입니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b88/b88-4-panel.jpg" alt="벽에 매립된 아파트 분전반, 차단기 한 개가 내려가 있는 모습" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">글의 이해를 돕기 위한 이미지입니다. 분전반 안쪽 나사와 배선은 집에서 만지지 않습니다.</p>
+
+<p>참고로, 주택용 누전차단기는 <strong>30mA의 누설 전류가 0.03초 안에 흐르면</strong> 떨어지도록 맞춰져 있습니다(KS C 4613·4621). 사람이 감전되기 전에 끊는 것이 목적입니다. 그런데 이 차단기는 <strong>접촉 불량으로 생기는 열은 잡지 못합니다.</strong> 콘센트 한 곳이 데워지는 건 누전이 아니라 과열이기 때문입니다. 그래서 차단기가 멀쩡해도 콘센트는 탈 수 있습니다.</p>
+
+<h2>이 셋은 하지 마세요</h2>
+<p><strong>1. 물을 붓지 마세요.</strong> 전기 화재에 물을 뿌리면 감전됩니다. 전기 화재는 물질이 타는 화재가 아니라 전기가 만드는 화재라서, 물을 만나는 순간 물줄기를 타고 전류가 올라옵니다. 행정안전부 국민행동요령에도 전기 화재에는 물을 사용하지 말고 먼저 전원을 차단하라고 되어 있습니다.</p>
+<p><strong>2. 차단기를 반복해서 올리지 마세요.</strong> 올렸다 떨어지기를 세 번 반복하는 사이에 벽 속에서 열이 쌓입니다. 한 번 떨어졌으면 원인을 찾는 게 순서입니다.</p>
+<p><strong>3. 피복이 벗겨진 전선을 테이프로 감아 쓰지 마세요.</strong> 임시로 감는 순간이 제일 위험합니다. 겉은 멀쩡해 보이지만 안쪽 심선은 이미 상해 있고, 테이프 아래에서 열이 갇힙니다. 같은 국민행동요령이 피복이 벗겨진 전선은 절연 테이프로 감지 말고 교체하라고 안내하는 이유입니다.</p>
+
+<h2>불이 이미 붙었다면</h2>
+<p>불이 붙은 뒤의 순서는 3분이 아니라 몇 초입니다.</p>
+<p><strong>소리쳐 알리고, 119에 신고하고, 나갈 길을 먼저 확보하세요.</strong> 그다음이 차단기이고, 그다음이 초기 진화입니다. 순서를 바꾸면 소화기를 들고 들어간 사람이 못 나옵니다.</p>
+<p>초기 진화는 <strong>ABC 분말소화기</strong>로 합니다. 전기 화재는 C급으로 분류되고, ABC 분말소화기는 일반·유류·전기 화재를 모두 잡습니다. 가정에 하나 두라고 권하는 이유가 여기 있습니다. 다만 <strong>벽 속이나 분전반 안쪽에서 불이 보이면 소화기를 들고 들어가지 마세요.</strong> 그건 집에서 끄는 불이 아닙니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b88/b88-5-extinguisher.jpg" alt="아파트 엘리베이터 앞 복도에 놓인 소화기" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">복도 소화기는 불이 난 세대 안까지 들어오지 않습니다. 집 안에 하나 있는지 먼저 확인해 보세요.</p>
+
+<h2>집에서 끝나는 일과 불러야 하는 일</h2>
+<table style="border-collapse:collapse; font-size:15px; margin:8px 0 18px; width:100%;">
+<tbody>
+<tr>
+<td style="background:#f6f6f6; border:1px solid #dddddd; color:#111827; font-weight:bold; padding:10px 8px;">상황</td>
+<td style="background:#f6f6f6; border:1px solid #dddddd; color:#111827; font-weight:bold; padding:10px 8px;">집에서 할 수 있는 데까지</td>
+<td style="background:#f6f6f6; border:1px solid #dddddd; color:#111827; font-weight:bold; padding:10px 8px;">그 다음</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">콘센트에서 탄 냄새</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">플러그 뽑기, 차단기 내리기</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">앞판 교체(정전 후, 같은 규격)</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">등기구에서 냄새</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">전원 끄고 식힌 뒤 먼지 제거</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">안정기·등기구 교체</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">스위치에서 소리</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">그 조명 사용 중지, 차단기 내리기</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">스위치 교체</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">분전반 안쪽, 벽 속</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">메인 내리고 문 닫기</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">전기공 호출</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">계량기·공용 배선</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">세대 안 차단기부터 내리기</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">관리사무소에 먼저 연락</td>
+</tr>
+</tbody>
+</table>
+<p>표의 오른쪽 칸이 전부 '교체'인 게 눈에 띕니다. 실제로도 그렇습니다. 타기 시작한 콘센트와 안정기는 고쳐서 쓰는 부품이 아니라 바꾸는 부품입니다.</p>
+
+<h2>돈 이야기 — 콘센트 하나와 그 콘센트에서 시작된 불</h2>
+<p>이 글을 쓰면서 제일 조심스러운 부분입니다. 겁을 주려는 게 아니라, 실제로 그렇게 갈리기 때문입니다.</p>
+<p>콘센트 앞판과 플러그를 바꾸는 일은 그날 오후에 끝납니다. 반대로 그 콘센트에서 불이 나면, 그 뒤로는 내 집만의 문제가 아니게 됩니다. 옆 세대와 아래층이 같이 들어오고, 복구 기간 동안은 살 곳을 따로 구해야 합니다.</p>
+<p>그래서 제가 집집마다 권하는 건 하나입니다. <strong>3분 점검을 한 번 해 두고, 그 결과를 적어 두세요.</strong> 어느 콘센트가 변색됐는지, 어느 회로가 몇 번 떨어졌는지 적어 두면, 나중에 사람을 부를 때도 말이 짧아집니다.</p>
+
+<h2>3분 점검을 표로 정리해 두었습니다</h2>
+<p>이 글에는 순서만 담았습니다. 실제로 집을 한 바퀴 돌면서 확인할 항목, 멀티탭과 콘센트를 고르는 기준, 기사를 부를 때 바가지를 피하는 문의 문장, 입주 전 점검 15항목까지는 분량이 너무 길어져서 전자책으로 따로 정리해 두었습니다.</p>
+<p><strong>생활 전기 자가점검 — 불났을 때 3분 대처 가이드</strong>(15,000원)입니다. 목차는 1장 불이 나갔을 때 3분 대처, 2장 멀티탭·콘센트 위험 신호, 3장 전등·스위치·콘센트 자가점검 5단계, 4장 전기요금 폭탄 잡는 순서, 5장 기사 부를 때 바가지 피하는 법, 부록 입주 전 점검 체크리스트 15항목으로 되어 있습니다.</p>
+<p>이 글에서 다 한 부분은 여기까지입니다. 오늘 밤 집 안을 한 바퀴 훑는 데 필요한 건 이 글만으로 충분합니다. 다만 멀티탭을 새로 사야 하거나, 이사를 앞두고 집 전체를 점검해야 하는 시점이라면 그때는 항목표가 필요합니다.</p>
+
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:10px; margin:26px 0 14px; padding:18px 20px;">
+<p style="color:#111827; font-size:17px; font-weight:bold; line-height:1.5; margin:0 0 8px;">생활 전기 자가점검 — 불났을 때 3분 대처 가이드</p>
+<p style="color:#4b5563; font-size:14px; line-height:1.75; margin:0 0 14px;">3분 대처 5단계 · 멀티탭·콘센트 구별법 · 자가점검 5단계 · 기사 부를 때 바가지 신호 · 입주 점검 15항목</p>
+<p style="margin:0;"><a href="https://kmong.com/gig/876971" style="background:#ff7357; border-radius:8px; color:#111111; display:inline-block; font-size:14px; font-weight:bold; padding:12px 20px; text-decoration:none;" target="_blank" rel="noopener">전자책 목차 보기</a></p>
+</div>
+
+<h2>마지막으로</h2>
+<p>탄 냄새는 귀찮은 신호가 아니라, 아직 시간이 남아 있다는 신호입니다. 그 시간이 3분인 집도 있고 한 달인 집도 있습니다. 어느 쪽이든, 냄새를 맡은 그날 안에 플러그를 뽑고 차단기를 내리는 것만으로 대부분은 끝납니다.</p>
+<p>오늘 밤에 집 안 콘센트 몇 개만 눈으로 한 번 훑어보세요. 노랗게 변한 앞판이 있는지, 플러그가 반쯤 걸려 있는지.</p>
+<p>우리 집은 지금 어느 쪽인가요?</p>
+
+<div style="border-top:1px solid #dddddd; margin-top:34px; padding-top:18px;">
+<p style="color:#6b7280; font-size:13px; margin:0 0 8px;">같이 보면 좋은 글</p>
+<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://ufssdf987.blogspot.com/2026/12/3_01944714914.html" style="color:#b91c1c; text-decoration:underline;">물기를 닦아도 다음 날 또 떨어집니다｜겨울 결로 누전, 차단기 내리기 전에 보는 3곳</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/20a-4400w-2800w.html" style="color:#b91c1c; text-decoration:underline;">온풍기 하나 켰을 뿐인데 차단기가 떨어집니다｜20A 4,400W 회로와 2,800W 멀티탭</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/led-2.html" style="color:#b91c1c; text-decoration:underline;">스위치를 껐는데 등이 살짝 켜져 있습니다｜LED 잔불과 깜빡임</a></p>
+</div>
