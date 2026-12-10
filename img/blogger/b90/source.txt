@@ -1,0 +1,180 @@
+<style>body.item-view .Blog .post-body::first-letter{float:none;font-size:inherit;font-weight:inherit;line-height:inherit;margin-right:0;}</style>
+<img src="https://ufssdf987-creator.github.io/img/blogger/b90/b90-6-summary.png" alt="2026년 귀속 주담대 이자 소득공제 한도 600만~2,000만원 비교표와 같은 이자 1,200만원 기준 절세액 217만 8천원과 132만원 비교" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">같은 이자 1,200만 원인데 상환조건만 바꿔도 절세액이 85만 8천 원 갈립니다. 직접 만든 계산기로 돌린 값입니다.</p>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:8px; font-size:13px; line-height:1.7; margin:0 0 22px; padding:12px 14px;">이 글에는 제가 직접 만든 계산기와 크몽에서 판매 중인 전자책 안내가 포함되어 있습니다. 가격과 구성은 2026년 12월 10일 기준입니다.</div>
+<p>주택담보대출 이자를 1,200만 원 냈는데, 세금은 132만 원만 줄어드는 경우가 있습니다. 반대로 같은 이자를 내고 217만 8천 원이 줄어드는 경우도 있습니다.</p>
+<p>차이는 이자 금액이 아니라 <strong>상환기간·금리 방식·상환방식</strong>에서 갈립니다. 그리고 공제를 받을 수 있는지 자체가 <strong>12월 31일 그 하루</strong>의 세대 상황으로 결정됩니다.</p>
+<p>오늘은 연말정산에서 가장 금액이 큰 소득공제 중 하나인 장기주택저당차입금 이자상환액 공제를, 실제 숫자로 끝까지 확인하겠습니다. 2027년부터는 요건도 하나 더 붙습니다.</p>
+
+<h2>1. 12월 31일에 2주택이면, 그해 이자 전액이 빠집니다</h2>
+<p>국세청 안내의 첫 줄은 사람이 아니라 <strong>날짜</strong>입니다. 세대주 여부와 주택 수는 <strong>과세기간 종료일인 12월 31일 현재</strong>로 판정합니다.</p>
+<p>그래서 과세기간 중에 잠깐 2주택이었더라도 12월 31일에 1주택이면 공제됩니다. 반대로 12월 31일에 세대 구성원 중 누구라도 집이 두 채면, 그해에 낸 이자 전액이 공제 대상에서 빠집니다. 일부만 빠지는 게 아닙니다.</p>
+<p>기본 요건은 세 가지입니다. 근로소득이 있는 거주자, <strong>무주택 또는 1주택 세대의 세대주</strong>, 그리고 <strong>취득 당시 기준시가 6억 원 이하</strong> 주택. 세대주는 실제 거주 여부와 관계없이 적용되고, 세대주가 아닌 세대원은 그 집에 실제로 살아야 공제됩니다. 다만 세대주가 이 공제를 받으면 세대원은 받을 수 없습니다.</p>
+<img src="https://ufssdf987-creator.github.io/img/blogger/b90/b90-4-verdict.png" alt="주담대 이자 소득공제 요건 판정 화면 - 기준시가 6억원 이하, 무주택 세대, 세대주, 차입 요건 3가지, 상환기간·방식 모두 통과 표시" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">요건은 6개 항목으로 나눠서 봐야 합니다. 하나만 어긋나도 이자 전액이 빠집니다.</p>
+
+<h2>2. 한도는 상환조건이 정합니다 — 600만 원에서 2,000만 원</h2>
+<p>대출이 공제 대상이면 이자 전액이 소득공제됩니다. 그런데 그 위에 <strong>연간 한도</strong>가 붙습니다. 이 한도가 상환기간과 금리·상환방식에 따라 네 칸으로 갈립니다.</p>
+<table style="border-collapse:collapse; font-size:15px; margin:8px 0 18px; width:100%;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">상환기간</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">금리·상환방식</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">연간 한도</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><strong>15년 이상</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">고정금리 <strong>그리고</strong> 비거치식 분할상환</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><strong>2,000만 원</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><strong>15년 이상</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">고정금리 <strong>또는</strong> 비거치식 분할상환</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">1,800만 원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><strong>15년 이상</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">그 밖의 방식(변동금리 + 거치식 등)</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">800만 원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><strong>10년 이상 15년 미만</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">고정금리 또는 비거치식 분할상환</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">600만 원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><strong>10년 이상 15년 미만</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">변동금리 + 거치식</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">대상 아님</td>
+</tr>
+</tbody>
+</table>
+<p>여기서 많이 틀리는 게 <strong>비거치식</strong>입니다. 거치기간이 1년 이내여야 하고, 거치기간이 끝난 해부터 상환 마지막 해까지 매년 <strong>차입금의 70% ÷ 상환연수</strong> 이상을 원금으로 갚아야 인정됩니다.</p>
+<p>3억 원을 30년으로 빌렸다면 3억 원의 70%인 2억 1,000만 원을 30으로 나눈 <strong>700만 원</strong>입니다. 해마다 700만 원 이상 원금을 갚아야 비거치식으로 봐줍니다. 거치기간이 2년이면 그 해에 아무리 원금을 갚아도 이 칸에서 빠집니다.</p>
+<img src="https://ufssdf987-creator.github.io/img/blogger/b90/b90-3-limit.png" alt="주담대 이자 소득공제 한도표 - 15년 이상 고정금리 비거치식 2천만원, 15년 이상 고정금리 또는 비거치식 1,800만원, 15년 이상 변동금리 거치식 800만원, 10년 이상 15년 미만 600만원" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">계산기에 조건을 넣으면 내 대출이 어느 칸인지 표시되고, 비거치식 기준금액까지 같이 계산됩니다.</p>
+
+<h2>3. 같은 이자 1,200만 원, 조건만 바꾸면 85만 8천 원 차이</h2>
+<p>숫자로 보겠습니다. 기준시가 4억 5,000만 원 주택을 2024년 1월 1일 이후에 취득했고, 3억 원을 빌려 연 이자 1,200만 원을 냈다고 가정합니다. 총급여 6,000만 원, 부양가족 1명, 청약저축 연 300만 원 납입 조건입니다.</p>
+<p><strong>30년 고정금리, 거치 없이 원금을 갚는 조건</strong>이면 한도가 2,000만 원입니다. 이자 1,200만 원 전액에 청약저축 공제 120만 원을 더해 <strong>소득공제 1,320만 원</strong>이 됩니다.</p>
+<p>절세액은 <strong>217만 8,000원</strong>입니다. 소득공제는 세금에서 바로 빼 주는 세액공제가 아니라서, 줄어드는 세금은 내 한계세율만큼입니다. 15% 구간이면 소득세 198만 원과 지방소득세 19만 8,000원입니다.</p>
+<img src="https://ufssdf987-creator.github.io/img/blogger/b90/b90-1-result.png" alt="주담대 이자 소득공제 계산 결과 - 소득공제 1,320만원, 예상 절세액 2,178,000원, 한도 2,000만원" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">30년 고정금리·비거치 조건. 이자 1,200만 원 전액이 공제되고, 절세액은 217만 8,000원입니다.</p>
+<p>이번에는 <strong>같은 3억 원, 같은 30년인데 변동금리에 거치 2년</strong>을 넣어 보겠습니다. 이자도 똑같이 1,200만 원입니다. 그런데 한도가 <strong>800만 원</strong>으로 내려갑니다.</p>
+<p>청약저축 공제 120만 원이 한도를 먼저 채우고, 주담대 이자에서 공제되는 건 <strong>680만 원</strong>입니다. 나머지 520만 원은 계산에서 빠집니다. 절세액은 <strong>132만 원</strong>입니다. 같은 이자를 냈는데 <strong>85만 8,000원</strong>이 사라진 겁니다.</p>
+<img src="https://ufssdf987-creator.github.io/img/blogger/b90/b90-5-variable.png" alt="변동금리 거치 2년 조건 결과 - 한도 800만원, 실제 소득공제 800만원, 예상 절세액 1,320,000원, 이자 520만원은 공제되지 않음" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">같은 이자 1,200만 원인데 한도 800만 원. 520만 원이 공제에서 잘리고 절세액은 132만 원입니다.</p>
+<p>부양가족을 2명으로 늘리면 과세표준은 150만 원 더 내려갑니다. 다만 한계세율 구간이 그대로면 <strong>이 공제로 줄어드는 세금은 똑같습니다.</strong> 절세액을 키우는 건 부양가족 수가 아니라 공제 한도와 한계세율입니다.</p>
+
+<h2>4. 청약저축·전세대출과 같이 받으면 한도를 나눠 씁니다</h2>
+<p>여기서 사고가 납니다. 주담대 이자 공제, 전세대출 원리금 공제, 청약저축 공제는 <strong>한도를 함께 씁니다</strong>. 소득세법 제52조 제5항 단서가 세 가지 합계가 내 대출의 연간 한도를 넘으면 초과분을 없는 것으로 본다고 정합니다.</p>
+<p>청약저축은 납입액 300만 원의 40%, 최대 120만 원입니다. 총급여 7,000만 원 이하 무주택 세대주가 대상이고, 2025년 납입분부터는 배우자도 각자 받을 수 있습니다. 전세대출은 원리금 상환액의 40%이고, 이 둘은 따로 <strong>합쳐 400만 원 한도</strong>도 있습니다.</p>
+<p>그래서 청약 공제를 받는 해에 집을 사서 이자가 생기면, 세 가지를 합쳐 계산해야 합니다. 위 예시에서 한도 800만 원짜리 대출에 이자가 1,200만 원이어도, 청약 120만 원이 먼저 들어가 주담대 몫이 680만 원으로 줄어든 이유입니다.</p>
+
+<h2>5. 기준시가 6억 원은 지금 시세가 아닙니다</h2>
+<p>가장 많이 오해하는 부분입니다. 6억 원은 <strong>취득 당시 기준시가</strong>입니다. 공시가격이 나중에 7억 원으로 올라도 공제는 계속되고, 반대로 취득할 때 6억 원을 넘었다면 지금 가격이 내려도 공제되지 않습니다.</p>
+<p>공시 전에 대출을 받았다면 대출일 이후 처음 공시된 가격을 기준시가로 봅니다. 2024년 1월 1일 이전에 빌린 대출은 차입 시기별로 기준이 달랐고, 그 대출에는 종전 규정이 적용됩니다.</p>
+<table style="border-collapse:collapse; font-size:15px; margin:8px 0 18px; width:100%;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">차입 시기</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">주택 규모</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">취득 당시 기준시가</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2024.1.1 이후</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">규모 제한 없음</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><strong>6억 원</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2019.1.1 ~ 2023.12.31</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">규모 제한 없음</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">5억 원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2014.1.1 ~ 2018.12.31</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">규모 제한 없음</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">4억 원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2013.12.31 이전</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">국민주택규모</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">3억 원</td>
+</tr>
+</tbody>
+</table>
+<p>주거용 오피스텔은 이 공제 대상이 아닙니다. 월세 세액공제나 전세대출 공제와 달리, 주담대 이자 공제는 아파트·주택만 봅니다.</p>
+
+<h2>6. 차입 요건 3가지는 서류에서 갈립니다</h2>
+<p>대출 자체가 장기주택저당차입금으로 인정되어야 합니다. 요건은 세 가지이고, 하나라도 어긋나면 그 사유가 생긴 날부터 공제가 적용되지 않습니다.</p>
+<p>첫째, <strong>소유권이전등기일이나 보존등기일부터 3개월 이내</strong>에 빌린 돈이어야 합니다. 둘째, <strong>대출 채무자가 저당권이 설정된 그 주택의 소유자</strong>여야 합니다. 배우자 명의 집에 내 이름으로 대출을 받았다면 공제되지 않습니다. 셋째, 그 주택에 저당권을 설정하고 금융회사나 주택도시기금에서 빌려야 합니다.</p>
+<p>대출을 갈아탄 경우는 상환기간을 <strong>처음 빌린 날</strong>부터 계산하고, 기존 대출 잔액까지만 공제 대상입니다. 집을 사면서 전 소유자의 대출을 넘겨받았다면 그 사람이 처음 빌린 때부터 상환기간을 셉니다.</p>
+
+<h2>7. 2027년 1월부터 요건이 하나 붙습니다</h2>
+<p>2026년 12월 2일 국회 본회의를 통과한 소득세법 개정안에 <strong>실거주 요건</strong>이 들어갔습니다. 공포 전이라 시행령 세부 내용은 아직 확정되지 않았지만, 큰 틀은 이렇습니다.</p>
+<p>2027년 1월 1일 이후 지급하는 이자부터는 <strong>주택저당이 설정된 그 주택에 차입자 본인이 실제 거주</strong>해야 합니다. 거주 여부는 과세기간 종료일을 기준으로 판단하고, 취학이나 질병 요양처럼 부득이한 사유는 시행령에서 예외로 정합니다.</p>
+<p>정부 원안은 세대 구성원 전원의 실거주를 요구했지만, 국회 심의에서 차입자 본인으로 완화됐습니다. 대신 세대주도 실거주 요건을 피할 수 없게 됐습니다. 지금은 세대주라면 그 집에 살지 않아도 공제됐다는 점이 달라지는 겁니다.</p>
+<p>그리고 <strong>올해가 마지막 창</strong>입니다. 2026년 12월 31일까지 주택저당권을 설정한 대출은 <strong>2027년부터 2029년까지</strong> 지급하는 이자에 종전 규정이 적용됩니다. 기준일은 매매계약일이 아니라 <strong>주택저당권 설정일</strong>입니다. 2030년 이자분부터는 기존 대출도 실거주 요건을 적용받습니다.</p>
+<p>공제 대상자, 기준시가 6억 원, 600만~2,000만 원 한도는 그대로 유지되는 방향입니다. 확정 여부는 공포 이후 국세청 안내로 확인하셔야 합니다.</p>
+
+<h2>8. 연말정산 때 낼 서류는 다섯 가지입니다</h2>
+<p>12월 31일이 지나면 바꿀 수 없는 게 세대 상황이고, 1월에 할 수 있는 건 서류를 챙기는 일입니다.</p>
+<table style="border-collapse:collapse; font-size:15px; margin:8px 0 18px; width:100%;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">서류</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">확인하는 것</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><strong>이자상환증명서</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">올해 낸 이자 금액. 간소화에 없으면 금융회사에서 직접 발급</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><strong>주민등록표등본</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">12월 31일 기준 세대주 여부와 세대 구성</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><strong>등기사항전부증명서</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">취득일, 저당권 설정, 채무자와 소유자가 같은지</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><strong>취득 당시 기준시가</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">6억 원 이하인지. 취득 무렵 공동주택가격·개별주택가격</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><strong>청약·전세대출 증명서</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">합산 한도를 함께 쓰는 경우 필요</td>
+</tr>
+</tbody>
+</table>
+
+<h2>9. 내 대출이 몇 천만 원 한도인지 30초면 나옵니다</h2>
+<p>위 계산은 제가 만든 계산기로 직접 돌린 값입니다. 상환기간과 거치기간, 금리 방식을 넣으면 비거치식 기준금액까지 자동으로 계산해서 어느 칸에 들어가는지 표시해 줍니다.</p>
+<img src="https://ufssdf987-creator.github.io/img/blogger/b90/b90-2-input.png" alt="주담대 이자 소득공제 계산기 입력 화면 - 무주택 세대주 선택, 취득 당시 기준시가 4억 5천만원, 대출 3억원, 상환기간 30년" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">보유 상황과 취득 시기, 대출 조건만 넣으면 됩니다. 이자상환증명서의 이자 금액을 그대로 넣으세요.</p>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:10px; margin:26px 0 14px; padding:18px 20px;">
+<p style="color:#111827; font-size:17px; font-weight:bold; line-height:1.5; margin:0 0 8px;">주담대 이자 연말정산 소득공제 계산기</p>
+<p style="color:#4b5563; font-size:14px; line-height:1.75; margin:0 0 14px;">보유 상황·기준시가·상환조건으로 공제 가능 여부와 한도 판정 · 청약저축·전세대출 합산 한도 계산 · 설치 없이 바로</p>
+<p style="margin:0;"><a href="https://ufssdf987-creator.github.io/mortgage-tax/" style="background:#ff7357; border-radius:8px; color:#111111; display:inline-block; font-size:14px; font-weight:bold; padding:12px 20px; text-decoration:none;" target="_blank" rel="noopener">내 대출 한도 확인하기</a></p>
+</div>
+
+<h2>10. 12월 31일 전에 정리할 게 더 있으면</h2>
+<p>이 글은 주담대 이자 공제 하나만 다뤘습니다. 실제 연말정산은 카드·의료비·월세·연금저축·부양가족까지 항목이 겹치고, 12월 31일에 금액이 확정되는 것들이 많습니다.</p>
+<p>그 순서를 한 장으로 정리해 둔 자료가 있습니다. <strong>직장인 맞벌이 연말정산 환급 실전 가이드(체크리스트)</strong>(13,000원)로, 청약저축·전세대출 공제와 12월 31일 마감 체크리스트 15항목이 들어 있습니다.</p>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:10px; margin:26px 0 14px; padding:18px 20px;">
+<p style="color:#111827; font-size:17px; font-weight:bold; line-height:1.5; margin:0 0 8px;">직장인 맞벌이 연말정산 환급 실전 가이드 (체크리스트)</p>
+<p style="color:#4b5563; font-size:14px; line-height:1.75; margin:0 0 14px;">12월 31일 전 체크리스트 15항목 · 청약저축·전세대출·월세 공제 정리 · 13,000원</p>
+<p style="margin:0;"><a href="https://kmong.com/gig/877053" style="background:#ff7357; border-radius:8px; color:#111111; display:inline-block; font-size:14px; font-weight:bold; padding:12px 20px; text-decoration:none;" target="_blank" rel="noopener">크몽에서 보기</a></p>
+</div>
+
+<h2>마지막으로</h2>
+<p>주담대 이자 공제는 금액이 커서, 한 칸 차이로 100만 원 가까이 갈립니다. 그런데 정작 사람들이 놓치는 건 금리나 한도표가 아니라 <strong>12월 31일의 세대 상황</strong>과 <strong>내 대출의 상환조건</strong>입니다.</p>
+<p>오늘 확인할 건 두 가지입니다. 이자상환증명서에서 올해 이자 금액과 상환방식을 확인했는지, 그리고 2027년 실거주 요건을 피하려면 저당권 설정일이 언제인지.</p>
+<p>둘 다 12월 안에 확인할 수 있습니다. 1월이 되면 바꿀 수 없는 것들이라서, 지금이 가장 싼 시점입니다.</p>
+
+<div style="border-top:1px solid #dddddd; margin-top:34px; padding-top:18px;">
+<p style="color:#6b7280; font-size:13px; margin:0 0 8px;">같이 보면 좋은 글</p>
+<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://ufssdf987.blogspot.com/2026/12/midyear-tax-refund-2026.html" style="color:#b91c1c; text-decoration:underline;">중도퇴사·이직했는데 연말정산 그냥 넘기면 생기는 일｜근무기간만 인정되는 3가지와 5월 환급 계산</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/60-122-600-36-2026.html" style="color:#b91c1c; text-decoration:underline;">월세 60만 원은 122만 원, 전세대출 600만 원은 36만 원｜2026 연말정산 실제 환급액 비교</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/2-55-2017-02026-8-9.html" style="color:#b91c1c; text-decoration:underline;">자녀 2명이면 55만 원인데 2017년생은 0원입니다｜2026년 귀속 자녀세액공제, 8세가 아니라 9세</a></p>
+</div>
