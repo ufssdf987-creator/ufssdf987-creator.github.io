@@ -3422,3 +3422,64 @@ a.mini-btn {
   .switch-pill { padding: 6px 10px; font-size: 11.5px; gap: 3px; }
   .switch-pill .switch-arrow { font-size: 10px; }
 }
+
+/* ── 체크 항목 자동 연결 (2026-12-10) ─────────────────
+   고정지출·고정저축·전월 카드 대금을 일반 내역으로 적으면 그 내역이 체크 항목을 대신합니다.
+   그 상태와 ‘청구액 보정’ 버튼을 좁은 화면에서도 눌리지 않게 보여 줍니다. */
+.pill.auto { background: var(--brand-soft); color: var(--brand); }
+.cash-bill label { flex: 1 1 auto; min-width: 0; }
+.cash-bill label > span { min-width: 0; }
+.cash-bill .cb-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cash-bill.is-auto .cb-name { color: var(--brand); }
+.cash-bill input:disabled { opacity: .85; cursor: default; }
+.bill-adj {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--card-3);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1.55;
+  letter-spacing: -.01em;
+  cursor: pointer;
+}
+.bill-adj:active { background: var(--brand-soft); color: var(--brand); }
+.bill-note {
+  list-style: none;
+  margin: -3px 0 3px;
+  padding: 0 0 0 16px;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--muted-2);
+  line-height: 1.45;
+  word-break: break-all;
+}
+.card-bill .paid-line { flex-wrap: wrap; }
+.card-bill .paid-line span { flex: 1 1 auto; min-width: 0; }
+.card-bill .paid-line.is-auto { color: var(--brand); }
+.fixed-check.is-auto, .fixed-check.is-auto input:disabled { cursor: default; opacity: 1; }
+.fixed-check-item.is-auto .fc-name, .fixed-check.is-auto { color: var(--brand); }
+.payday-item.is-auto .pd-name { color: var(--brand); }
+
+/* 자동 연결(입력 내역이 대신한) 줄은 ‘지운 금액’처럼 보이지 않게 취소선을 풉니다. */
+.cash-bill.is-auto.is-paid .cb-name,
+.cash-bill.is-auto.is-paid b { color: var(--ink-2); text-decoration: none; }
+.cash-bill.is-auto.is-paid .cb-name { color: var(--brand); }
+.fixed-check-item.is-auto .fc-name,
+.fixed-check-item.is-auto .fc-amt { color: var(--ink-2); text-decoration: none; }
+.fixed-check-item.is-auto .fc-name { color: var(--brand); }
+.fixed-check.is-auto { color: var(--brand); text-decoration: none; }
+.fixed-check-item .fc-auto {
+  flex: 0 0 auto;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}

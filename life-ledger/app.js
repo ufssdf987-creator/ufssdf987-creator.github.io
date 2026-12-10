@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.1.0';
+  var VERSION = '1.2.0';
   var KEY = 'lifeLedger.v1';
   var SIDE_KEY = 'sideLedger.v1';   // 같은 사이트의 /side-ledger/ 저장 키 (읽기 전용)
   var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
@@ -73,6 +73,7 @@
       reserve: {},
       assets: [],
       cardPaid: {},
+      cardAdjust: {},
       ui: { month: monthKeyOf(t), year: t.getFullYear(), tab: 'home', sub: { home: 'entries', plan: 'calendar', money: 'cards', year: 'annual' } }
     };
   }
@@ -339,6 +340,20 @@
       });
     }
 
+    /* 전월 신용카드 대금 직접 보정액(달·카드별). 없으면 지금까지처럼 가계부 집계를 씁니다. */
+    var cardAdjust = {};
+    if (data.cardAdjust && typeof data.cardAdjust === 'object') {
+      Object.keys(data.cardAdjust).forEach(function (mk) {
+        if (!validMonth(mk) || !data.cardAdjust[mk] || typeof data.cardAdjust[mk] !== 'object') return;
+        var row = {};
+        Object.keys(data.cardAdjust[mk]).forEach(function (cid) {
+          var v = Math.round(Number(data.cardAdjust[mk][cid]));
+          if (isFinite(v) && v > 0) row[cid] = v;
+        });
+        cardAdjust[mk] = row;
+      });
+    }
+
     var u = Object.assign({}, base.ui, data.ui || {});
     if (!validMonth(u.month)) u.month = base.ui.month;
     var LEGACY_TABS = { summary: ['home', 'summary'], calendar: ['plan', 'calendar'], entries: ['home', 'entries'], fixed: ['plan', 'fixed'], reserve: ['money', 'reserve'], cards: ['money', 'cards'], annual: ['year', 'annual'], report: ['year', 'report'], settings: ['year', 'settings'] };
@@ -360,7 +375,7 @@
 
     state = {
       v: 1, settings: s, methods: methods, cards: cards, tags: tags, categories: cats,
-      tx: tx, fixedMaster: fixedMaster, fixedOverrides: fixedOverrides, fixedPaid: fixedPaid, budgets: budgets, reserve: reserve, assets: assets, cardPaid: cardPaid, ui: u
+      tx: tx, fixedMaster: fixedMaster, fixedOverrides: fixedOverrides, fixedPaid: fixedPaid, budgets: budgets, reserve: reserve, assets: assets, cardPaid: cardPaid, cardAdjust: cardAdjust, ui: u
     };
     ui = state.ui;
   }
@@ -528,6 +543,186 @@
   function instName(id) { return instrument(id).name; }
   function bucketOf(id) { return instrument(id).bucket; }
 
+  /* ── 체크 항목 자동 정산(매칭) ───────────────────────
+     왼쪽 ‘이번 달 통장 출금’에서 체크박스로 관리하는 고정지출·고정저축·전월 신용카드 대금과
+     같은 돈을 일반 내역으로도 적는 경우가 많습니다(예: ‘엄마 생활비 100만’ 고정지출 + 같은 날 지출 입력).
+     그러면 같은 돈이 ‘변동 지출’과 체크 항목에 두 번 잡혀 통장 잔액이 두 번 빠집니다.
+     그래서 일반 내역이 체크 항목과 같은 이름·같은 카드로 들어오면
+       · 그 체크 항목은 자동으로 ‘출금 완료’가 되고(금액은 실제 적은 금액으로),
+       · 그 내역은 변동 지출·통장 출금에서 빼서 체크 항목 자리에서 딱 한 번만 셉니다. */
+  function squeeze(v) {
+    return String(v == null ? '' : v).toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
+  }
+
+  /* 대분류·소분류 이름이 ‘신용카드 대금’인지 (띄어쓰기·‘신용’ 생략 모두 인정) */
+  var CARD_BILL_WORDS = ['신용카드대금', '카드대금', '카드청구대금', '카드결제대금'];
+  function isCardBillName(v) {
+    var s = squeeze(v);
+    if (!s) return false;
+    for (var i = 0; i < CARD_BILL_WORDS.length; i++) {
+      if (s.indexOf(CARD_BILL_WORDS[i]) >= 0) return true;
+    }
+    return false;
+  }
+  function isCardBillCat(catId) {
+    var c = findCat(catId);
+    return !!(c && isCardBillName(c.name));
+  }
+  function isCardBillTx(t) {
+    return !!(t && t.type === 'expense' && (isCardBillCat(t.catId) || isCardBillName(t.sub)));
+  }
+  /* 카드 목록에 없는(카드사 이름을 못 찾은) 대금 내역의 표시 이름 */
+  function cardBillLabel(t) {
+    var sub = String(t.sub || '').trim();
+    var memo = String(t.memo || '').trim();
+    var label = sub || memo || '카드 대금';
+    if (memo && memo !== sub && isCardBillName(sub) && !isCardBillName(memo)) label = sub + ' · ' + memo;
+    return label.slice(0, 24);
+  }
+
+  /* 카드사 이름에서 매칭 낱말을 뽑습니다(‘국민카드’ → 국민카드·국민). */
+  var CARD_BRANDS = ['국민', 'KB', '현대', '신한', '삼성', '롯데', '우리', '하나', '농협', 'NH', 'BC', '카카오뱅크', '카카오', '토스', '씨티', '시티', '수협', '광주', '전북', '제주', 'IBK', '기업', 'MG'];
+  function cardTokens(card) {
+    var nm = squeeze(card.name);
+    var toks = [];
+    function add(v) { if (v && v.length >= 2 && toks.indexOf(v) < 0) toks.push(v); }
+    add(nm);
+    add(nm.replace(/신용카드/g, '').replace(/체크카드/g, '').replace(/카드/g, ''));
+    CARD_BRANDS.forEach(function (b) {
+      var k = squeeze(b);
+      if (k && nm.indexOf(k) >= 0) add(k);
+    });
+    return toks;
+  }
+
+  /* 이름 매칭 점수 — 같으면 가장 높고, 한쪽이 다른 쪽에 들어 있으면 다음입니다. */
+  function nameScore(name, text) {
+    var x = squeeze(name), y = squeeze(text);
+    if (!x || !y) return 0;
+    if (x === y) return 200 + x.length;
+    if (x.length >= 2 && y.indexOf(x) >= 0) return 100 + x.length;
+    if (y.length >= 3 && x.indexOf(y) >= 0) return 60 + y.length;
+    return 0;
+  }
+
+  function matchCardForTx(t) {
+    var texts = [t.sub, t.memo].map(squeeze).filter(function (v) { return !!v; });
+    var best = null, bestScore = 0;
+    state.cards.forEach(function (card) {
+      cardTokens(card).forEach(function (tok) {
+        texts.forEach(function (txt) {
+          var s = 0;
+          if (txt === tok) s = 300 + tok.length;
+          else if (tok.length >= 2 && txt.indexOf(tok) >= 0) s = 100 + tok.length;
+          else if (txt.length >= 3 && tok.indexOf(txt) >= 0) s = 60 + txt.length;
+          if (s > bestScore) { bestScore = s; best = card; }
+        });
+      });
+    });
+    return best;
+  }
+
+  /* 이번 기간에 결제일이 오는 ‘전월 사용분’ 칸을 찾습니다. */
+  function billSlot(mk, card) {
+    var candidates = [addMonths(mk, -1), addMonths(mk, -2)];
+    for (var i = 0; i < candidates.length; i++) {
+      var d = billDateFor(candidates[i], card.payDay);
+      if (dateInPeriod(isoOf(d), mk)) return { useMk: candidates[i], date: isoOf(d) };
+    }
+    return null;
+  }
+
+  /* 한 기간의 자동 정산 결과
+     used   : { txId: 'card' | 'fixed' | 'saving' } — 변동 지출에서 빼야 하는 내역
+     card   : { cardId: { amount, date, methodId, txIds } } — 입력된 카드 대금
+     extra  : 카드 목록에 없는 이름으로 적은 카드 대금
+     fixed  : { fixedId: { amount, date, methodId, txIds } } — 입력으로 대체된 고정지출·고정저축 */
+  function buildSettlements(mk) {
+    var out = { used: {}, card: {}, extra: [], fixed: {} };
+    var list = txIn(mk);
+
+    /* 1) 대분류·소분류가 ‘신용카드 대금’인 지출 — 소분류·메모의 카드사 이름으로 카드를 찾습니다.
+       계좌이체·현금·체크카드로 낸 대금만 ‘통장에서 나간 돈’입니다.
+       (결제수단이 신용카드인 줄은 카드 대금을 카드로 넘긴 기록이라 그 카드 사용액으로 그대로 둡니다.) */
+    list.forEach(function (t) {
+      if (!isCardBillTx(t)) return;
+      if (bucketOf(t.methodId) === 'credit') return;
+      out.used[t.id] = 'card';
+      var card = matchCardForTx(t);
+      var key = card ? card.id : ('x_' + squeeze(t.sub) + '_' + squeeze(t.memo));
+      if (!out.card[key]) {
+        out.card[key] = {
+          cardId: card ? card.id : '', name: card ? card.name : cardBillLabel(t),
+          amount: 0, date: t.date, methodId: t.methodId, txIds: [], mainAmount: 0, extra: !card
+        };
+      }
+      var rec = out.card[key];
+      rec.amount += t.amount;
+      rec.txIds.push(t.id);
+      if (t.date > rec.date) rec.date = t.date;
+      if (t.amount > rec.mainAmount) { rec.mainAmount = t.amount; rec.methodId = t.methodId; }
+    });
+    Object.keys(out.card).forEach(function (k) { if (out.card[k].extra) out.extra.push(out.card[k]); });
+
+    /* 2) 고정지출·고정저축과 같은 이름으로 적은 내역 — 이름이 가장 잘 맞는 짝부터 하나씩 연결합니다. */
+    var raw = fixedRawItems(mk);
+    var pairs = [];
+    raw.forEach(function (f) {
+      var want = f.kind === 'saving' ? 'saving' : 'expense';
+      var names = [f.name];
+      if (f.sub) names.push(f.sub);
+      list.forEach(function (t) {
+        if (out.used[t.id] || t.type !== want) return;
+        var best = 0, bestText = '';
+        names.forEach(function (nm) {
+          [t.sub, t.memo, t.tag].forEach(function (tx) {
+            var s = nameScore(nm, tx);
+            if (s > best) { best = s; bestText = tx || ''; }
+          });
+        });
+        if (best > 0) pairs.push({ id: f.id, kind: want, txId: t.id, score: best });
+      });
+    });
+    pairs.sort(function (a, b) { return b.score - a.score; });
+    pairs.forEach(function (p) {
+      if (out.used[p.txId]) return;
+      var t = txById(p.txId);
+      if (!t) return;
+      out.used[p.txId] = p.kind === 'saving' ? 'saving' : 'fixed';
+      if (!out.fixed[p.id]) {
+        out.fixed[p.id] = { amount: 0, date: t.date, methodId: t.methodId, txIds: [], mainAmount: 0, kind: p.kind };
+      }
+      var rec = out.fixed[p.id];
+      rec.amount += t.amount;
+      rec.txIds.push(t.id);
+      if (t.date > rec.date) rec.date = t.date;
+      if (t.amount > rec.mainAmount) { rec.mainAmount = t.amount; rec.methodId = t.methodId; }
+    });
+    return out;
+  }
+
+  var settleMemo = {};
+  function settleStamp() {
+    var a = 0;
+    for (var i = 0; i < state.tx.length; i++) a += state.tx[i].amount;
+    return state.tx.length + '|' + a + '|' + state.fixedMaster.length + '|' + state.cards.length
+      + '|' + state.categories.length + '|' + state.settings.startDay;
+  }
+  function settleInfo(mk) {
+    var stamp = settleStamp();
+    var hit = settleMemo[mk];
+    if (hit && hit.stamp === stamp) return hit.val;
+    var val = buildSettlements(mk);
+    settleMemo[mk] = { stamp: stamp, val: val };
+    return val;
+  }
+  function resetSettleMemo() { settleMemo = {}; }
+  /* 이 내역이 체크 항목(카드 대금·고정지출·고정저축)으로 이미 잡혔는지 */
+  function settleTx(t) {
+    if (!t) return '';
+    return settleInfo(periodMkOf(t.date)).used[t.id] || '';
+  }
+
   /* ── 신용카드 할부 ───────────────────────────────────
      할부는 ‘회차별 거래’로 나눠 저장합니다(예: 300,000원 3개월 → 12월·1월·2월에 100,000원씩).
      각 회차가 그 달의 지출이라 카드 월별 사용액·익월 카드사별 대금·달력·무지출 Day 에 저절로 정확히 잡히고,
@@ -629,9 +824,9 @@
   function txIn(mk) {
     return state.tx.filter(function (t) { return dateInPeriod(t.date, mk); });
   }
-  function fixedItems(mk) {
+  /* 고정지출·고정저축 이번 기간 목록 — 자동 정산(입력 대체) 전의 기준 금액만 만듭니다. */
+  function fixedRawItems(mk) {
     var overrides = state.fixedOverrides[mk] || {};
-    var paid = state.fixedPaid[mk] || {};
     var out = [];
     state.fixedMaster.forEach(function (f) {
       if (f.active === false) return;
@@ -640,13 +835,36 @@
       var amount = Object.prototype.hasOwnProperty.call(ov, 'amount') ? ov.amount : f.amount;
       var d = fixedDate(mk, f.day);
       out.push({
-        id: f.id, name: f.name, amount: amount, day: f.day, catId: f.catId, sub: f.sub || '',
+        id: f.id, name: f.name, amount: amount, base: amount, day: f.day, catId: f.catId, sub: f.sub || '',
         methodId: f.methodId, date: isoOf(d), kind: catType(f.catId) === 'saving' ? 'saving' : 'expense',
-        paid: !!paid[f.id], overridden: Object.prototype.hasOwnProperty.call(ov, 'amount'),
+        paid: false, overridden: Object.prototype.hasOwnProperty.call(ov, 'amount'),
         ex: !!f.ex
       });
     });
     out.sort(function (a, b) { return a.date.localeCompare(b.date); });
+    return out;
+  }
+
+  /* 이번 기간 고정지출·고정저축 — 일반 내역으로 같은 항목을 적었으면 그 내역(실제 날짜·금액·수단)이
+     체크 항목을 대신합니다(자동 ‘출금 완료’). 그래서 변동 지출과 두 번 합산되지 않습니다. */
+  function fixedItems(mk) {
+    var paid = state.fixedPaid[mk] || {};
+    var S = settleInfo(mk);
+    var out = fixedRawItems(mk);
+    out.forEach(function (f) {
+      var m = S.fixed[f.id];
+      if (m) {
+        f.base = f.amount;
+        f.amount = m.amount;
+        f.methodId = m.methodId;
+        f.date = m.date;
+        f.paid = true;
+        f.auto = true;
+        f.txIds = m.txIds;
+      } else {
+        f.paid = !!paid[f.id];
+      }
+    });
     return out;
   }
   function fixedIn(mk) {
@@ -668,11 +886,14 @@
 
   function expensesIn(mk) {
     var out = [];
+    var S = settleInfo(mk);
     fixedIn(mk).forEach(function (f) {
       out.push({ kind: 'fixed', row: f, date: isoOf(fixedDate(mk, f.day)), amount: f.amount, catId: f.catId, methodId: f.methodId, deferred: isDeferred(f.methodId) });
     });
     txIn(mk).forEach(function (t) {
       if (t.type !== 'expense') return;
+      /* 체크 항목(고정지출·전월 카드 대금)으로 이미 잡힌 내역은 변동 지출로 또 세지 않습니다. */
+      if (S.used[t.id]) return;
       out.push({ kind: 'tx', row: t, date: t.date, amount: t.amount, catId: t.catId, methodId: t.methodId, deferred: isDeferred(t.methodId) });
     });
     return out;
@@ -692,26 +913,61 @@
     return { immediate: immediate, deferred: deferred, total: immediate + deferred, byMethod: byMethod, byCat: byCat };
   }
 
-  /* 전월 카드 사용액 → 이번 기간 카드사별 출금 예정 */
+  /* 전월 카드 사용액 → 이번 기간 카드사별 출금 예정
+     · 실제 청구액을 ‘신용카드 대금’ 내역으로 적었으면 그 금액이 가계부 집계를 대신합니다(자동 완료).
+     · 적지 않았으면 [청구액 보정]으로 저장한 금액, 그것도 없으면 가계부 집계를 씁니다. */
   function cardBills(mk) {
+    var S = settleInfo(mk);
     var items = [], total = 0, paidTotal = 0;
-    var candidates = [addMonths(mk, -1), addMonths(mk, -2)];
+    var adjRow = state.cardAdjust[mk] || {};
+    var paidRow = state.cardPaid[mk] || {};
+
     state.cards.forEach(function (card) {
-      for (var i = 0; i < candidates.length; i++) {
-        var useMk = candidates[i];
-        var d = billDateFor(useMk, card.payDay);
-        if (!dateInPeriod(isoOf(d), mk)) continue;
-        var amt = spendByInstrument(useMk, card.id);
-        if (amt > 0) {
-          var paid = !!(state.cardPaid[mk] && state.cardPaid[mk][card.id]);
-          if (paid) paidTotal += amt;
-          items.push({ cardId: card.id, name: card.name, payDay: card.payDay, date: isoOf(d), amount: amt, usageMk: useMk, paid: paid });
-          total += amt;
-        }
-        break;
+      var slot = billSlot(mk, card);
+      var auto = slot ? spendByInstrument(slot.useMk, card.id) : 0;
+      var pay = (card.id && S.card[card.id]) ? S.card[card.id] : null;
+      var adj = Object.prototype.hasOwnProperty.call(adjRow, card.id) ? Number(adjRow[card.id]) || 0 : 0;
+      var rec = null;
+      if (pay && pay.amount > 0) {
+        rec = {
+          cardId: card.id, name: card.name, payDay: card.payDay, date: pay.date,
+          amount: pay.amount, auto: auto, usageMk: slot ? slot.useMk : '',
+          source: 'entry', paid: true, methodId: pay.methodId, txIds: pay.txIds
+        };
+      } else if (adj > 0) {
+        rec = {
+          cardId: card.id, name: card.name, payDay: card.payDay,
+          date: slot ? slot.date : isoOf(periodRange(mk).end),
+          amount: adj, auto: auto, usageMk: slot ? slot.useMk : '',
+          source: 'manual', paid: !!paidRow[card.id]
+        };
+      } else if (auto > 0 && slot) {
+        rec = {
+          cardId: card.id, name: card.name, payDay: card.payDay, date: slot.date,
+          amount: auto, auto: auto, usageMk: slot.useMk,
+          source: 'auto', paid: !!paidRow[card.id]
+        };
       }
+      if (!rec || !(rec.amount > 0)) return;
+      if (rec.paid) paidTotal += rec.amount;
+      total += rec.amount;
+      items.push(rec);
     });
-    items.sort(function (a, b) { return a.date.localeCompare(b.date); });
+
+    /* 카드 목록에 없는 이름으로 적은 카드 대금도 출금으로 한 번은 잡아야 잔액이 맞습니다. */
+    S.extra.forEach(function (x) {
+      if (!(x.amount > 0)) return;
+      var isPaid = true;
+      if (isPaid) paidTotal += x.amount;
+      total += x.amount;
+      items.push({
+        cardId: x.cardId || ('x_' + squeeze(x.name)), extra: true, name: x.name || '카드 대금',
+        payDay: 0, date: x.date, amount: x.amount, auto: 0, usageMk: '',
+        source: 'entry', paid: isPaid, methodId: x.methodId, txIds: x.txIds
+      });
+    });
+
+    items.sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
     return { items: items, total: total, paidTotal: paidTotal };
   }
 
@@ -719,6 +975,21 @@
     if (!state.cardPaid[mk]) state.cardPaid[mk] = {};
     if (paid) state.cardPaid[mk][cardId] = true;
     else delete state.cardPaid[mk][cardId];
+  }
+
+  /* 전월 카드 대금 줄 아래 보조 문구 — 왜 이 금액인지, 가계부 집계와 얼마나 다른지 */
+  function billNoteHtml(b) {
+    if (b.source === 'entry') {
+      if (!(b.auto > 0)) return '<li class="bill-note">입력한 실제 대금 기준 · 내역에서 수정</li>';
+      var d = b.amount - b.auto;
+      return '<li class="bill-note">실제 대금 반영 (가계부 집계 ' + won(b.auto) + (d ? ' · 차액 ' + (d > 0 ? '+' : '') + won(d) : '') + ') · 내역에서 수정</li>';
+    }
+    if (b.source === 'manual') {
+      var m = b.amount - b.auto;
+      return '<li class="bill-note">직접 보정' + (b.auto > 0 ? ' (가계부 집계 ' + won(b.auto) + (m ? ' · 차액 ' + (m > 0 ? '+' : '') + won(m) : '') + ')' : '') + '</li>';
+    }
+    if (b.auto > 0) return '<li class="bill-note">가계부 집계 (지난달 카드 사용분)</li>';
+    return '';
   }
 
   /* /side-ledger/ 실수령 수입 읽기 (같은 출처의 localStorage) */
@@ -835,9 +1106,12 @@
     var fixedSavingItems = fixedSavingsIn(mk);
     var fixedSaving = fixedSavingItems.reduce(function (a, f) { return a + f.amount; }, 0);
     var tx = txIn(mk);
-    var txExpense = tx.filter(function (t) { return t.type === 'expense'; });
+    var S = settleInfo(mk);
+    /* 체크 항목(고정지출·고정저축·전월 카드 대금)과 같은 돈을 일반 내역으로 적었으면
+       그 내역은 변동 지출·변동 저축에서 뺍니다(체크 항목 자리에서 한 번만 셉). */
+    var txExpense = tx.filter(function (t) { return t.type === 'expense' && !S.used[t.id]; });
     var variable = txExpense.reduce(function (a, t) { return a + t.amount; }, 0);
-    var txSaving = tx.filter(function (t) { return t.type === 'saving'; }).reduce(function (a, t) { return a + t.amount; }, 0);
+    var txSaving = tx.filter(function (t) { return t.type === 'saving' && !S.used[t.id]; }).reduce(function (a, t) { return a + t.amount; }, 0);
     var saving = txSaving + fixedSaving;
     var otherIncomeAll = tx.filter(function (t) { return t.type === 'income'; }).reduce(function (a, t) { return a + t.amount; }, 0);
     /* 수입 기록 중 소분류가 월급·급여인 건은 ‘기타 수입’이 아니라 본업 급여로 모읍니다.
@@ -934,7 +1208,7 @@
       if (c.type === 'fixed') actual = fixedIn(mk).filter(function (f) { return f.catId === c.id; }).reduce(function (a, f) { return a + f.amount; }, 0);
       else if (c.type === 'saving') actual = txIn(mk).filter(function (t) { return t.type === 'saving' && t.catId === c.id; }).reduce(function (a, t) { return a + t.amount; }, 0)
         + fixedSavingsIn(mk).filter(function (f) { return f.catId === c.id; }).reduce(function (a, f) { return a + f.amount; }, 0);
-      else actual = txIn(mk).filter(function (t) { return t.type === 'expense' && t.catId === c.id; }).reduce(function (a, t) { return a + t.amount; }, 0);
+      else actual = txIn(mk).filter(function (t) { return t.type === 'expense' && t.catId === c.id && !settleTx(t); }).reduce(function (a, t) { return a + t.amount; }, 0);
       rows.push({ cat: c, budget: budget, actual: actual });
     });
     rows.sort(function (a, b) { return (b.actual / (b.budget || 1)) - (a.actual / (a.budget || 1)); });
@@ -1061,15 +1335,24 @@
     cash += '<li class="cash-row"><div>현금·계좌이체 변동 지출<small>바로 나가는 돈</small></div><b>' + won(T.varCash) + '</b></li>';
     cash += '<li class="cash-row"><div>체크카드 변동 지출<small>바로 나가는 돈</small></div><b>' + won(T.varCheck) + '</b></li>';
     if (T.fixedInstantPaid || T.fixedInstantUnpaid) {
-      cash += '<li class="cash-row"><div>고정지출<small>출금 완료 ' + won(T.fixedInstantPaid) + ' · 예정 ' + won(T.fixedInstantUnpaid) + '</small></div><b>' + won(T.fixedInstantPaid) + '</b></li>';
+      var autoFixedN = fixedItems(mk).filter(function (f) { return f.auto; }).length;
+      cash += '<li class="cash-row"><div>고정지출<small>출금 완료 ' + won(T.fixedInstantPaid) + ' · 예정 ' + won(T.fixedInstantUnpaid) + (autoFixedN ? ' · 입력 자동 ' + autoFixedN + '건' : '') + '</small></div><b>' + won(T.fixedInstantPaid) + '</b></li>';
     }
-    cash += '<li class="cash-row"><div>전월 신용카드 대금<small>' + (T.bills.items.length ? T.bills.items.length + '장 · 완료 ' + won(T.bills.paidTotal) + ' · 예정 ' + won(T.billsUnpaid) : '이번 기간에 청구되는 전월 사용 없음') + '</small></div><b>' + won(T.bills.paidTotal) + '</b></li>';
+    var billEntryN = T.bills.items.filter(function (b) { return b.source === 'entry'; }).length;
+    cash += '<li class="cash-row"><div>전월 신용카드 대금<small>' + (T.bills.items.length ? T.bills.items.length + '장 · 완료 ' + won(T.bills.paidTotal) + ' · 예정 ' + won(T.billsUnpaid) + (billEntryN ? ' · 입력 ' + billEntryN + '건' : '') : '이번 기간에 청구되는 전월 사용 없음') + '</small></div><b>' + won(T.bills.paidTotal) + '</b></li>';
     if (T.bills.items.length) {
       T.bills.items.forEach(function (b) {
-        cash += '<li class="cash-bill' + (b.paid ? ' is-paid' : '') + '">'
-          + '<label><input type="checkbox" data-bill-paid="' + escapeHtml(b.cardId) + '"' + (b.paid ? ' checked' : '') + '>'
-          + '<span><span class="cb-name">' + escapeHtml(b.name) + '</span> <span class="cb-date">' + escapeHtml(b.date.slice(5).replace('-', '.')) + ' 결제</span></span></label>'
-          + '<b>' + won(b.amount) + '</b></li>';
+        var isEntry = b.source === 'entry';
+        cash += '<li class="cash-bill' + (b.paid ? ' is-paid' : '') + (isEntry ? ' is-auto' : '') + '">'
+          + '<label>' + (isEntry
+            ? '<input type="checkbox" checked disabled aria-label="입력한 대금으로 자동 출금 완료">'
+            : '<input type="checkbox" data-bill-paid="' + escapeHtml(b.cardId) + '"' + (b.paid ? ' checked' : '') + '>')
+          + '<span><span class="cb-name">' + escapeHtml(b.name) + '</span> <span class="cb-date">'
+          + escapeHtml(String(b.date || '').slice(5).replace('-', '.')) + (isEntry ? ' 입력' : ' 결제') + '</span></span></label>'
+          + '<b>' + won(b.amount) + '</b>'
+          + (b.extra || isEntry ? '' : '<button type="button" class="bill-adj" data-bill-adjust="' + escapeHtml(b.cardId) + '" title="' + escapeHtml(b.name) + ' 청구액 보정">보정</button>')
+          + '</li>'
+          + billNoteHtml(b);
       });
     }
     if (T.savingNow || T.savingPlanned) {
@@ -1118,7 +1401,7 @@
 
   /* ── 달력 ─────────────────────────────────────────── */
   function variableOn(iso) {
-    return state.tx.filter(function (t) { return t.type === 'expense' && t.date === iso; }).reduce(function (a, t) { return a + t.amount; }, 0);
+    return state.tx.filter(function (t) { return t.type === 'expense' && t.date === iso && !settleTx(t); }).reduce(function (a, t) { return a + t.amount; }, 0);
   }
   function fixedOn(iso) {
     var mk = ui.month;
@@ -1260,6 +1543,11 @@
     var ex = t.ex ? '<span class="pill" style="background:var(--card-3);color:var(--muted)">예시</span>' : '';
     var ins = isInstallment(t);
     var insPill = ins ? '<span class="pill ins">' + insLabel(t) + '</span>' : '';
+    /* 같은 돈이 체크 항목(고정지출·고정저축·카드 대금)으로도 잡혔으면 그 사실을 표시합니다. */
+    var st = settleTx(t);
+    var settlePill = st === 'card' ? '<span class="pill auto">카드 대금 연결</span>'
+      : st === 'saving' ? '<span class="pill auto">고정저축 연결</span>'
+        : st === 'fixed' ? '<span class="pill auto">고정지출 연결</span>' : '';
     var gid = ins ? t.installment.groupId : '';
     var delBtn = '<button type="button" class="mini-btn del" data-del="' + escapeHtml(t.id) + '"'
       + (ins ? ' title="이 회차만 삭제합니다. 할부 전체를 지우려면 ‘할부 전체 삭제’를 누르세요."' : '') + '>'
@@ -1284,7 +1572,7 @@
       + '<div class="entry-top"><span class="entry-date">' + escapeHtml(t.date.slice(5).replace('-', '.')) + '</span>'
       + '<span class="pill ' + t.type + '">' + TYPES[t.type] + '</span>'
       + '<span class="pill timing ' + (inst.timing === 'deferred' ? 'next' : 'now') + '">' + (inst.timing === 'deferred' ? '익월 출금' : '즉시') + '</span>'
-      + insPill + tag + ex + '</div>'
+      + insPill + tag + ex + settlePill + '</div>'
       + '<div class="entry-ch">' + escapeHtml(catName(t.catId)) + (t.sub ? ' · ' + escapeHtml(t.sub) : '') + '</div>'
       + (t.memo ? '<p class="entry-memo">' + escapeHtml(t.memo) + '</p>' : '')
       + '</div><div class="entry-right">'
@@ -1306,6 +1594,7 @@
       + '<span class="pill ' + (isSaving ? 'saving' : 'fixed') + '">' + (isSaving ? '고정저축' : '고정지출') + '</span>'
       + '<span class="pill timing ' + (inst.timing === 'deferred' ? 'next' : 'now') + '">' + (inst.timing === 'deferred' ? '익월 출금' : '즉시') + '</span>'
       + (inst.timing === 'deferred' ? '<span class="pill timing next">익월 카드 청구</span>' : (f.paid ? '<span class="pill paid">출금 완료</span>' : '<span class="pill planned">출금 예정</span>'))
+      + (f.auto ? '<span class="pill auto">입력 자동</span>' : '')
       + (f.overridden ? '<span class="fixed-tag over">이번 달 금액</span>' : '')
       + (f.ex ? '<span class="pill" style="background:var(--card-3);color:var(--muted)">예시</span>' : '') + '</div>'
       + '<div class="entry-ch">' + escapeHtml(f.name) + '</div>'
@@ -1317,7 +1606,9 @@
       + '<div class="fixed-foot">'
       + (inst.timing === 'deferred'
         ? '<span class="fixed-tag over">카드로 결제 → 다음 달 대금에 포함</span>'
-        : '<label class="fixed-check' + (f.paid ? ' is-paid' : '') + '"><input type="checkbox" data-fixed-paid="' + escapeHtml(f.id) + '"' + (f.paid ? ' checked' : '') + '> 출금 완료</label>')
+        : (f.auto
+          ? '<label class="fixed-check is-paid is-auto"><input type="checkbox" checked disabled> 입력 내역 자동 연결</label>'
+          : '<label class="fixed-check' + (f.paid ? ' is-paid' : '') + '"><input type="checkbox" data-fixed-paid="' + escapeHtml(f.id) + '"' + (f.paid ? ' checked' : '') + '> 출금 완료</label>'))
       + '<button type="button" class="mini-btn" data-fixed-month="' + escapeHtml(f.id) + '">이번 달</button>'
       + '<button type="button" class="mini-btn" data-fixed-edit="' + escapeHtml(f.id) + '">수정</button>'
       + '<button type="button" class="mini-btn del" data-fixed-del="' + escapeHtml(f.id) + '">' + (deleteArmId === f.id ? '정말 삭제' : '삭제') + '</button>'
@@ -1545,10 +1836,12 @@
   function renderFixedCheck(items) {
     $('fixedCheckList').innerHTML = items.map(function (f) {
       var isCard = bucketOf(f.methodId) === 'credit';
-      return '<li class="fixed-check-item' + (f.paid && !isCard ? ' is-paid' : '') + '">'
+      return '<li class="fixed-check-item' + (f.paid && !isCard ? ' is-paid' : '') + (f.auto ? ' is-auto' : '') + '">'
         + (isCard
           ? '<span class="fixed-tag over">카드</span><span class="fc-name">' + escapeHtml(f.name) + (f.overridden ? ' *' : '') + '</span>'
-          : '<label><input type="checkbox" data-fixed-paid="' + escapeHtml(f.id) + '"' + (f.paid ? ' checked' : '') + '><span class="fc-name">' + escapeHtml(f.name) + (f.overridden ? ' *' : '') + '</span></label>')
+          : (f.auto
+            ? '<label><input type="checkbox" checked disabled><span class="fc-name">' + escapeHtml(f.name) + (f.overridden ? ' *' : '') + '</span><em class="fc-auto">자동</em></label>'
+            : '<label><input type="checkbox" data-fixed-paid="' + escapeHtml(f.id) + '"' + (f.paid ? ' checked' : '') + '><span class="fc-name">' + escapeHtml(f.name) + (f.overridden ? ' *' : '') + '</span></label>'))
         + '<span class="fc-date">' + escapeHtml(f.date.slice(5).replace('-', '.')) + '</span>'
         + '<span class="fc-amt">' + won(f.amount) + '</span></li>';
     }).join('');
@@ -1633,6 +1926,7 @@
       var spent = 0;
       state.tx.forEach(function (t) {
         if (t.type !== 'expense') return;
+        if (settleTx(t)) return;   // 고정지출·카드 대금으로 이미 잡힌 내역
         if (t.date >= isoOf(w.start) && t.date <= isoOf(w.end)) spent += t.amount;
       });
       var remain = perWeek - spent;
@@ -1694,10 +1988,12 @@
     $('cardBadge').textContent = state.cards.length + '장';
 
     var nextMk = addMonths(mk, 1);
+    var entryN = bills.items.filter(function (b) { return b.source === 'entry'; }).length;
     $('billSummary').innerHTML = (bills.total
       ? '<div class="bill-box"><b>이번 기간 전월 카드대금 ' + won(bills.total) + '</b>'
         + '출금 완료 ' + bills.items.filter(function (b) { return b.paid; }).length + '건 · ' + won(bills.paidTotal)
         + ' · 남은 출금 예정 ' + won(bills.total - bills.paidTotal) + ' (카드사별 결제일 기준)'
+        + (entryN ? '<br>‘신용카드 대금’으로 입력한 실제 대금 <b>' + entryN + '건</b>을 그대로 반영했습니다. 변동 지출과는 중복 합산하지 않습니다.' : '')
         + '</div>'
       : '<div class="bill-box is-empty"><b>이번 기간에 청구되는 전월 카드대금이 없습니다.</b>이번 기간에 카드로 쓴 금액은 다음 기간(' + nextMk + ') 결제일에 출금 예정으로 넘어갑니다.</div>')
       + installmentsHtml();
@@ -1715,7 +2011,9 @@
         + (c.required ? '<div class="budget-bar"><i class="' + (over ? 'is-saving' : '') + '" style="width:' + Math.min(100, Math.max(0, pct)).toFixed(1) + '%"></i></div>' : '')
         + '<div class="card-foot"><span>' + (over ? '<span class="ok">실적 달성 · ' + won(spent) + '</span>' : won(spent) + ' / ' + won(c.required)) + '</span><span>' + (c.required ? won(Math.max(0, c.required - spent)) + ' 남음' : '') + '</span></div>'
         + '<div class="card-bill">이번 달 사용 <b>' + won(spent) + '</b> → <span class="next">' + nb.getFullYear() + '.' + pad2(nb.getMonth() + 1) + '.' + pad2(nb.getDate()) + ' ' + won(bill) + ' 출금 예정</span>'
-        + (due ? '<div class="paid-line' + (due.paid ? ' is-paid' : '') + '"><input type="checkbox" data-bill-paid="' + escapeHtml(c.id) + '"' + (due.paid ? ' checked' : '') + '><span>전월 사용 ' + won(due.amount) + ' · ' + due.date.slice(5).replace('-', '.') + ' 출금' + (due.paid ? ' 완료' : ' 예정') + '</span></div>' : '')
+        + (due ? '<div class="paid-line' + (due.paid ? ' is-paid' : '') + (due.source === 'entry' ? ' is-auto' : '') + '"><input type="checkbox"' + (due.source === 'entry' ? ' checked disabled' : ' data-bill-paid="' + escapeHtml(c.id) + '"' + (due.paid ? ' checked' : '')) + '><span>'
+          + (due.source === 'entry' ? '입력한 실제 대금 ' + won(due.amount) + ' · ' + due.date.slice(5).replace('-', '.') + ' 출금' : '전월 사용 ' + won(due.amount) + ' · ' + due.date.slice(5).replace('-', '.') + ' 출금' + (due.paid ? ' 완료' : ' 예정'))
+          + '</span>' + (due.extra || due.source === 'entry' ? '' : '<button type="button" class="bill-adj" data-bill-adjust="' + escapeHtml(c.id) + '">보정</button>') + '</div>' : '')
         + '</div>'
         + '<div class="rec-actions">'
         + '<button type="button" class="mini-btn" data-card-edit="' + escapeHtml(c.id) + '">수정</button>'
@@ -1730,8 +2028,8 @@
       var dd = dday(b.date);
       var cls = dd < 0 ? 'is-past' : dd <= 3 ? 'is-soon' : '';
       var ddText = dd === 0 ? '오늘' : dd > 0 ? 'D-' + dd : '지남';
-      return '<li class="payday-item">'
-        + '<span class="pd-name">' + escapeHtml(b.name) + '<span class="pd-day"> · ' + escapeHtml(b.date.slice(5).replace('-', '.')) + ' 결제 · 전월 사용</span></span>'
+      return '<li class="payday-item' + (b.source === 'entry' ? ' is-auto' : '') + '">'
+        + '<span class="pd-name">' + escapeHtml(b.name) + '<span class="pd-day"> · ' + escapeHtml(String(b.date).slice(5).replace('-', '.')) + (b.source === 'entry' ? ' 입력 · 실제 대금' : ' 결제 · 전월 사용') + '</span></span>'
         + '<span class="pd-dday ' + cls + '">' + ddText + '</span>'
         + '<b class="mono">' + won(b.amount) + '</b>'
         + '</li>';
@@ -1889,6 +2187,7 @@
   }
 
   function render() {
+    resetSettleMemo();
     renderHeader();
     renderSummary();
     renderCalendar();
@@ -2507,6 +2806,33 @@
     toast('카드를 삭제했습니다.');
   }
 
+  /* ── 시트: 전월 카드 대금 청구액 보정 ─────────────────
+     카드사 청구서의 실제 금액을 달·카드별로 저장합니다(localStorage).
+     같은 카드로 ‘신용카드 대금’ 지출을 입력하면 그 실제 내역이 이 보정보다 우선합니다. */
+  function billAdjustSheet(cardId) {
+    var mk = ui.month;
+    var card = findCard(cardId);
+    var name = card ? card.name : '카드';
+    var cur = (state.cardAdjust[mk] && state.cardAdjust[mk][cardId]) || 0;
+    var bills = cardBills(mk);
+    var auto = 0, entered = 0;
+    bills.items.forEach(function (b) { if (b.cardId === cardId) { auto = b.auto || 0; if (b.source === 'entry') entered = b.amount; } });
+    openSheet(name + ' 청구액 보정',
+      moneyField('실제 청구액', 'amount', cur || auto)
+      + '<p class="sheet-hint">카드사 청구서의 실제 금액을 넣으면 이번 기간 <b>전월 신용카드 대금</b>이 그 금액으로 바뀝니다. 가계부 집계는 ' + won(auto) + '입니다. 0을 넣으면 보정을 지우고 가계부 집계로 돌아갑니다.'
+      + (entered > 0 ? ' <b>이번 기간에는 ‘신용카드 대금’으로 입력한 ' + won(entered) + '이 먼저 반영됩니다.</b> 입력한 금액을 고치려면 내역에서 그 기록을 수정하세요.' : ' 같은 카드로 <b>신용카드 대금</b> 지출을 입력하면 그 내역이 가장 먼저 반영됩니다.')
+      + '</p>',
+      function (v) {
+        var amt = parseAmount(v.amount);
+        if (!state.cardAdjust[mk]) state.cardAdjust[mk] = {};
+        if (amt > 0) state.cardAdjust[mk][cardId] = amt;
+        else delete state.cardAdjust[mk][cardId];
+        closeSheet();
+        render();
+        toast(amt > 0 ? name + ' 청구액을 ' + won(amt) + '으로 보정했습니다.' : name + ' 청구액 보정을 지웠습니다.');
+      });
+  }
+
   /* ── 시트: 예비비 ─────────────────────────────────── */
   function reserveSheet(id) {
     var list = reserveList();
@@ -2766,7 +3092,7 @@
       settings: state.settings, methods: state.methods, cards: state.cards, tags: state.tags,
       categories: state.categories, tx: state.tx, fixedMaster: state.fixedMaster,
       fixedOverrides: state.fixedOverrides, fixedPaid: state.fixedPaid, budgets: state.budgets,
-      reserve: state.reserve, assets: state.assets, cardPaid: state.cardPaid
+      reserve: state.reserve, assets: state.assets, cardPaid: state.cardPaid, cardAdjust: state.cardAdjust
     };
     download('생활가계부-백업.json', JSON.stringify(payload, null, 2), 'application/json');
     toast('전체 기록 ' + state.tx.length + '건을 JSON으로 백업했습니다.');
@@ -2840,7 +3166,7 @@
    * 덮어쓰기 확인은 window.confirm 대신 화면 안 2단계 확인(#importConfirm)으로 처리합니다. */
   var pendingImport = null;
   var IMPORT_KEYS = ['settings', 'methods', 'cards', 'tags', 'categories', 'tx', 'fixedMaster',
-    'fixedOverrides', 'fixedPaid', 'budgets', 'reserve', 'assets', 'cardPaid'];
+    'fixedOverrides', 'fixedPaid', 'budgets', 'reserve', 'assets', 'cardPaid', 'cardAdjust'];
 
   function importErrorText(code) {
     if (code === 'json-broken') return 'JSON 형식이 깨져 있습니다. 백업 파일이 온전한지 다시 확인해 주세요.';
@@ -3431,6 +3757,11 @@
     });
 
     // 카드 대금 출금 완료 체크 (요약·카드 탭 공통)
+    document.addEventListener('click', function (ev) {
+      var adj = ev.target.closest ? ev.target.closest('[data-bill-adjust]') : null;
+      if (!adj) return;
+      billAdjustSheet(adj.getAttribute('data-bill-adjust'));
+    });
     document.addEventListener('change', function (ev) {
       var fc = ev.target.closest ? ev.target.closest('[data-fixed-paid]') : null;
       if (fc) {
@@ -4233,7 +4564,7 @@
 
   /* ── 시작 ─────────────────────────────────────────── */
   /* ── 업데이트 안내 (다시는 안 보기 = localStorage 저장) ── */
-  var UPDATE_KEY = 'lifeLedger.updateNote.2026-12-09';
+  var UPDATE_KEY = 'lifeLedger.updateNote.2026-12-10';
   function hideUpdate(never) {
     if (never) { try { localStorage.setItem(UPDATE_KEY, '1'); } catch (e) { /* 무시 */ } }
     var el = $('updateNote');
