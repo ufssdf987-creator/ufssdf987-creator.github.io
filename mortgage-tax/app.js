@@ -160,7 +160,7 @@
 
     el.statLimit.textContent = won(r.limit);
     el.statDeduction.textContent = won(r.incomeDeduction);
-    el.statMarginal.textContent = pct(r.marginalRate);
+    el.statMarginal.textContent = r.gross > 0 ? pct(r.marginalRate) : '—';
     el.statLeft.textContent = won(r.limitLeft);
 
     el.rowInterest.textContent = won(r.interest);
@@ -233,7 +233,7 @@
   function renderLimits(r) {
     var rows = el.limitBody.querySelectorAll('tr[data-kind]');
     for (var i = 0; i < rows.length; i++) {
-      var mine = rows[i].getAttribute('data-kind') === r.limitKind;
+      var mine = r.limit > 0 && rows[i].getAttribute('data-kind') === r.limitKind;
       rows[i].classList.toggle('is-mine', mine);
       var badge = rows[i].querySelector('.badge');
       if (badge) {
