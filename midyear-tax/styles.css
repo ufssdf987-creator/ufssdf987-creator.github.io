@@ -20,6 +20,9 @@ body {
   line-height: 1.65;
   color: var(--ink, #F2EDE4);
   background: var(--bg, #141311);
+  /* 한국어는 단어 중간에서 끊기지 않게, 긴 숫자·주소만 예외로 접습니다 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 a { color: inherit; }
 
