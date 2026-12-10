@@ -1,0 +1,45 @@
+{
+  "id": "/mortgage-tax/",
+  "name": "주담대 이자 연말정산 소득공제 계산기",
+  "short_name": "주담대 이자 공제",
+  "description": "취득 당시 기준시가·세대주·주택 수·상환기간·고정금리·비거치식으로 장기주택저당차입금 이자 소득공제 요건을 판정하고, 600만~2,000만원 한도와 실제 공제액·절세액을 계산합니다. 청약저축·전세대출 합산 한도까지.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "categories": [
+    "finance",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "prefer_related_applications": false
+}
