@@ -116,6 +116,7 @@
     { "@type": "WebApplication", "name": "월배당 목표 계산기(필요 투자금·15.4% 배당소득세·ISA·연금 절세·건보료 2,000만)", "url": "https://ufssdf987-creator.github.io/dividend-goal/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "중도입사·중도퇴사 연말정산 계산기(근무기간 안분·5월 신고·전 직장 소득 합산)", "url": "https://ufssdf987-creator.github.io/midyear-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "주담대 이자 연말정산 소득공제 계산기(기준시가 6억·고정금리 비거치식 2,000만원·청약·전세대출 합산)", "url": "https://ufssdf987-creator.github.io/mortgage-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
+    { "@type": "WebApplication", "name": "근로장려금·자녀장려금 계산기(단독 165만·홑벌이 285만·맞벌이 330만원·재산 1.7억 50% 감액·기한 후 95%)", "url": "https://ufssdf987-creator.github.io/eitc/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "Compound Interest & FIRE Calculator", "url": "https://ufssdf987-creator.github.io/en/compound/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en" },
     { "@type": "WebApplication", "name": "Korea Travel Budget & Tax Refund Calculator", "url": "https://ufssdf987-creator.github.io/en/korea-trip/", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "inLanguage": "en" },
     { "@type": "WebApplication", "name": "Korea Tax Refund Calculator", "url": "https://ufssdf987-creator.github.io/en/korea-tax-refund/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en" },
@@ -1423,14 +1424,14 @@
       </button>
     </div>
     <div class="chips" role="group" aria-label="카테고리 필터">
-      <button class="chip" type="button" data-cat="all" aria-pressed="true">전체<span class="chip__n">60</span></button>
+      <button class="chip" type="button" data-cat="all" aria-pressed="true">전체<span class="chip__n">64</span></button>
       <button class="chip" type="button" data-cat="electric" aria-pressed="false">전기·현장<span class="chip__n">1</span></button>
-      <button class="chip" type="button" data-cat="tax" aria-pressed="false">세금·연말정산<span class="chip__n">9</span></button>
+      <button class="chip" type="button" data-cat="tax" aria-pressed="false">세금·연말정산<span class="chip__n">12</span></button>
       <button class="chip" type="button" data-cat="home" aria-pressed="false">부동산·이사<span class="chip__n">9</span></button>
-      <button class="chip" type="button" data-cat="pay" aria-pressed="false">급여·N잡·부업<span class="chip__n">9</span></button>
-      <button class="chip" type="button" data-cat="money" aria-pressed="false">금융·투자·은퇴<span class="chip__n">13</span></button>
+      <button class="chip" type="button" data-cat="pay" aria-pressed="false">급여·N잡·부업<span class="chip__n">10</span></button>
+      <button class="chip" type="button" data-cat="money" aria-pressed="false">금융·투자·은퇴<span class="chip__n">16</span></button>
       <button class="chip" type="button" data-cat="family" aria-pressed="false">육아·가족·반려동물<span class="chip__n">5</span></button>
-      <button class="chip" type="button" data-cat="life" aria-pressed="false">생활·여행·건강<span class="chip__n">9</span></button>
+      <button class="chip" type="button" data-cat="life" aria-pressed="false">생활·여행·건강<span class="chip__n">11</span></button>
     </div>
   </div>
 
@@ -1527,6 +1528,18 @@
       <p class="card__desc">기준시가·세대주·상환기간·비거치식으로 공제 여부를 판정하고, 이자 600만~2,000만원 한도와 실제 절세액을 계산합니다. 청약저축·전세대출 합산 한도까지.</p>
       <span class="card__tags"><span>2,000만원 한도</span><span>기준시가 6억</span><span>청약·전세 합산</span></span>
       <span class="card__go">내 공제 한도 판정하기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+    <a class="card" href="./eitc/" data-cat="tax" data-slug="eitc" data-keywords="근로장려금 자녀장려금 계산기 2026 165만원 285만원 330만원 단독 홑벌이 맞벌이 총소득 2200만 3200만 4400만 재산 2.4억 1.7억 50% 감액 부양자녀 100만원 기한후 신청 95% 반기 35% 산정표 국세청" style="--accent: var(--brass)">
+      <span class="card__top">
+        <img class="card__icon" src="./eitc/icons/icon-192.png" alt="" width="36" height="36" loading="lazy" decoding="async">
+        <span class="card__kicker">지원금 · 근로·자녀장려금</span>
+      </span>
+      <h2 class="card__title">근로장려금·자녀장려금</h2>
+      <p class="card__desc">가구유형·총급여액 등·재산·부양자녀 수로 국세청 산정표 그대로 얼마 받는지 계산합니다. 재산 1.7억 50% 감액과 2027년 확대분까지.</p>
+      <span class="card__tags"><span>최대 330만원</span><span>산정표 그대로</span><span>2027년 비교</span></span>
+      <span class="card__go">받을 금액 계산하기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
       </span>
     </a>
@@ -2266,6 +2279,7 @@
       <a href="./card-tax/">카드 황금비율·소득공제 계산기</a>
       <a href="./midyear-tax/">중도입사·중도퇴사 연말정산 계산기</a>
       <a href="./mortgage-tax/">주담대 이자 연말정산 소득공제 계산기</a>
+      <a href="./eitc/">근로장려금·자녀장려금 계산기</a>
       <a href="./medical-tax/">의료비 세액공제·실손 계산기</a>
       <a href="./medical-refund/">본인부담상한제 환급 계산기</a>
       <a href="./donation-tax/">고향사랑기부제·기부금 공제 계산기</a>

@@ -1,0 +1,45 @@
+{
+  "id": "/eitc/",
+  "name": "근로장려금·자녀장려금 계산기",
+  "short_name": "근로·자녀장려금",
+  "description": "2026년 귀속 근로장려금·자녀장려금을 국세청 산정표로 계산합니다. 가구유형·총소득·재산 2.4억·부양자녀 수로 예상 지급액과 재산 50%·기한 후 95%·반기 35% 지급액을 구합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "categories": [
+    "finance",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "prefer_related_applications": false
+}
