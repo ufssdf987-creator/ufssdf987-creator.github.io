@@ -775,8 +775,8 @@
     setTab(TAB_IDS.indexOf(hash) >= 0 ? hash : 'system', false);
     var v = $('#appVersion');
     if (v && CFG.version) v.textContent = CFG.version;
-    var d = $('#dataDate');
-    if (d) d.textContent = '2026-11-30';
+    // 기준일은 index.html 의 <time id="dataDate"> 값을 그대로 씁니다.
+    // (예전에 여기서 옛 날짜(11월 30일)로 덮어써서 HTML 의 최신 날짜가 가려졌습니다.)
   }
 
   if (document.readyState === 'loading') {
