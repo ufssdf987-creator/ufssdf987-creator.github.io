@@ -642,6 +642,7 @@ input:focus, select:focus {
 
 
 /* ── 이 앱 전용: 판정 배지·체크 필드 ───────────────────────────── */
+#resultSection, section.card { scroll-margin-top: 76px; }
 .result-badge.is-ok { background: var(--mint-soft, rgba(143, 191, 159, .14)); color: var(--mint-ink, #A8D4B6); border-color: color-mix(in srgb, var(--mint, #8FBF9F) 38%, transparent); }
 .result-badge.is-no { background: var(--due-soft, rgba(217, 119, 87, .16)); color: var(--hot-ink, #E89B84); border-color: color-mix(in srgb, var(--coral, #D97757) 40%, transparent); }
 .result-badge.is-warn { color: var(--brand, #C5A46D); border-color: color-mix(in srgb, var(--brand, #C5A46D) 40%, transparent); }
