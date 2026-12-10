@@ -317,79 +317,6 @@
     }).join('');
   }
 
-  function gradeFor(sets) {
-    var g = GRADES[0];
-    GRADES.forEach(function (x) { if (sets >= x.need) g = x; });
-    return g;
-  }
-  function nextGrade(sets) {
-    for (var i = 0; i < GRADES.length; i++) {
-      if (GRADES[i].need > sets) return GRADES[i];
-    }
-    return null;
-  }
-
-  /* ── 시뮬레이터 ─────────────────────────────────────────────────── */
-  function readNum(id) {
-    var el = $('#' + id);
-    var v = el ? parseFloat(el.value) : 0;
-    if (isNaN(v) || v < 0) v = 0;
-    return v;
-  }
-
-  function renderSim() {
-    var sets = readNum('simSets');
-    var sales = readNum('simSales');
-    var setCount = readNum('simSetCount');
-    var reBuy = readNum('simReBuy');
-    var bonus = readNum('simBonus');
-
-    var linkEarn = sales * 0.06;
-    var setEarn = setCount * 30000;
-    var cash = linkEarn + setEarn;
-    var tax = cash * 0.033;
-    var net = cash - tax;
-
-    var addedSets = Math.floor(reBuy / 365000) + setCount;
-    var after = sets + addedSets;
-
-    var g = gradeFor(sets);
-    var ng = nextGrade(after);
-    var nextNeed = ng ? ng.need : null;
-
-    $('#simGradeName').textContent = g.name;
-    var barPct = 100;
-    if (ng) {
-      var from = g.need;
-      var span = ng.need - from;
-      barPct = span > 0 ? Math.max(0, Math.min(100, ((after - from) / span) * 100)) : 100;
-      $('#simNext').textContent = ng.name + '까지 ' + Math.max(0, ng.need - after).toFixed(1) + '세트 남음';
-    } else {
-      barPct = 100;
-      $('#simNext').textContent = '최고 등급입니다';
-    }
-    $('#simBar').style.width = barPct.toFixed(1) + '%';
-
-    var rows = [
-      ['내 링크 제품 판매의 6%', linkEarn, '판매액 ' + won(sales) + ' 기준'],
-      ['크리에이터 세트 소개 ' + setCount + '건', setEarn, '건당 30,000원'],
-      ['원천징수 3.3%', -tax, '소득세 3% + 지방세 0.3%'],
-      ['실수령 예상', net, '다음 주 금요일 입금 기준']
-    ];
-    $('#simRows').innerHTML = rows.map(function (r) {
-      return '<div class="sim-row"><dt>' + r[0] + '<small>' + r[2] + '</small></dt>' +
-        '<dd class="' + (r[1] < 0 ? 'is-minus' : '') + '">' + (r[1] < 0 ? '−' : '') + won(Math.abs(r[1])) + '</dd></div>';
-    }).join('') +
-      '<div class="sim-row sim-row--sets"><dt>이번 달 새로 쌓이는 세트<small>제품 구매 365,000원당 1세트 + 세트 소개 ' + setCount + '건</small></dt>' +
-      '<dd>+' + addedSets.toFixed(1) + '세트</dd></div>';
-
-    $('#simTotal').textContent = won(cash);
-    $('#simNet').textContent = '3.3% 원천징수 후 ' + won(net);
-    $('#simBonusNote').textContent = bonus > 0
-      ? ' 지난달 장려금 ' + won(bonus) + '은 변동 항목이라 합계에 넣지 않았습니다.'
-      : '';
-  }
-
   /* ── 체크리스트 ─────────────────────────────────────────────────── */
   var CHECKS = [
     '이메일 계정 하나를 새로 쓸 수 있다 (전화번호·일반 아이디 가입 불가)',
@@ -663,19 +590,6 @@
     }, 700);
   }
 
-  var simTimer = null;
-  function trackSimulator() {
-    clearTimeout(simTimer);
-    simTimer = setTimeout(function () {
-      track('simulator_use', {
-        sets: readNum('simSets'),
-        monthly_sales_krw: readNum('simSales'),
-        set_referrals: readNum('simSetCount'),
-        re_buy_krw: readNum('simReBuy')
-      });
-    }, 900);
-  }
-
   /* ── 하단 고정 가입 바 ─────────────────────────────────────────── */
   function initStickyCta() {
     var bar = $('#stickyCta');
@@ -785,11 +699,6 @@
       toast('처음 상태로 돌렸습니다');
     });
 
-    ['simSets', 'simSales', 'simSetCount', 'simReBuy', 'simBonus'].forEach(function (id) {
-      var el = $('#' + id);
-      if (el) el.addEventListener('input', function () { renderSim(); trackSimulator(); });
-    });
-
     /* 모든 가입·제품 CTA 클릭을 위치(position)와 함께 기록 */
     document.addEventListener('click', function (e) {
       var el = e.target && e.target.closest ? e.target.closest('[data-ga-cta]') : null;
@@ -857,7 +766,6 @@
     renderRoutine();
     renderCatalog();
     renderGrades();
-    renderSim();
     renderChecks();
     renderFaq();
     initTheme();

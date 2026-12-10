@@ -43,7 +43,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=1.3.4">
+<link rel="stylesheet" href="styles.css?v=1.3.5">
 <script>
   /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
   (function () {
@@ -904,64 +904,6 @@
       </div>
     </details>
 
-    <section class="sim" aria-labelledby="simTitle">
-      <div class="section-head">
-        <p class="eyebrow">계산기</p>
-        <h2 id="simTitle">내 숫자로 한 달 적립</h2>
-        <p class="section-head__sub">확정 계산되는 항목(링크 6%·세트 30,000원)과 매일 달라지는 항목(등급·기여 장려금)을 분리해서 보여 줍니다.</p>
-      </div>
-
-      <div class="sim__body">
-        <form class="sim__form" id="simForm" autocomplete="off">
-          <label class="sim-field">
-            <span>지금 인정된 누적 세트</span>
-            <input type="number" id="simSets" value="3.9" min="0" max="10000" step="0.1" inputmode="decimal">
-            <small>대시보드의 ‘인정 실적’ 숫자</small>
-          </label>
-          <label class="sim-field">
-            <span>이번 달 내 링크 제품 판매액</span>
-            <input type="number" id="simSales" value="300000" min="0" max="100000000" step="10000" inputmode="numeric">
-            <small>원 단위 · 48시간 내 결제 기준</small>
-          </label>
-          <label class="sim-field">
-            <span>이번 달 소개한 크리에이터 세트</span>
-            <input type="number" id="simSetCount" value="1" min="0" max="1000" step="1" inputmode="numeric">
-            <small>건당 30,000원 적립</small>
-          </label>
-          <label class="sim-field">
-            <span>소개한 분들의 180일 내 구매액</span>
-            <input type="number" id="simReBuy" value="400000" min="0" max="100000000" step="10000" inputmode="numeric">
-            <small>누적이 아니라 ‘앞으로 더’ 쌓일 금액</small>
-          </label>
-          <label class="sim-field">
-            <span>지난달 장려금 수령액 <em>선택</em></span>
-            <input type="number" id="simBonus" value="0" min="0" max="100000000" step="1000" inputmode="numeric">
-            <small>변동 항목 · 참고용으로만 표시</small>
-          </label>
-        </form>
-
-        <div class="sim__out" id="simOut">
-          <div class="sim__grade">
-            <span class="sim__grade-label">현재 등급</span>
-            <strong id="simGradeName">스타터 보너스</strong>
-            <div class="bar"><span id="simBar" style="width:0%"></span></div>
-            <p id="simNext">다음 등급까지 0세트</p>
-          </div>
-          <dl class="sim__rows" id="simRows"></dl>
-          <div class="sim__total">
-            <span>확정 계산 합계</span>
-            <strong id="simTotal">0원</strong>
-            <small id="simNet">3.3% 원천징수 후 0원</small>
-          </div>
-          <p class="sim__warn">
-            등급·기여 장려금은 그날 배분기준금액과 인원에 따라 매일 달라지며 <b>보장 금액이 아닙니다.</b>
-            위 합계에는 넣지 않았습니다.
-            <span id="simBonusNote"></span>
-          </p>
-        </div>
-      </div>
-    </section>
-
     <section class="honest" aria-labelledby="honestTitle">
       <div class="section-head">
         <p class="eyebrow">가입 전에 알아두면 좋은 것</p>
@@ -1241,14 +1183,6 @@
 
   </main>
 
-  <!-- 제휴 상품: 검증된 쿠팡파트너스 링크만 게시 -->
-  <section id="promoSection" aria-labelledby="promoTitle" style="margin:28px 0;padding:20px;border:1px solid #e5e8f0;border-radius:18px;background:#fff;">
-    <h2 id="promoTitle" style="margin:0 0 4px;font-size:17px;letter-spacing:-.01em">매일 쓰는 피부·위생용품</h2>
-    <p style="margin:0 0 14px;font-size:13px;color:#64748b;line-height:1.6">루틴은 그대로 두고, 매일 손이 가는 것만 정리했습니다. 로켓배송으로 다음 날 도착합니다.</p>
-    <div style="display:grid;gap:10px"><div style="display:flex;gap:12px;align-items:center;padding:12px;border:1px solid #eef1f7;border-radius:14px;background:#fafbfe;"><span aria-hidden="true" style="flex:none;width:40px;height:40px;display:grid;place-items:center;font-size:22px;">🧴</span><div style="min-width:0;flex:1"><p style="margin:0;font-size:14px;font-weight:700;line-height:1.4;color:#0f172a;">일리윤 세라마이드 아토 로션 무향 508ml</p><p style="margin:4px 0 0;font-size:12px;color:#6b7b91;line-height:1.5;">508ml · 무향 · 민감성 테스트</p></div><a href="https://link.coupang.com/a/iUUr7UDy9c" target="_blank" rel="sponsored nofollow noopener" style="flex:none;padding:9px 12px;border-radius:10px;background:#2563eb;color:#fff;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;">쿠팡에서 보기</a></div><div style="display:flex;gap:12px;align-items:center;padding:12px;border:1px solid #eef1f7;border-radius:14px;background:#fafbfe;"><span aria-hidden="true" style="flex:none;width:40px;height:40px;display:grid;place-items:center;font-size:22px;">🧴</span><div style="min-width:0;flex:1"><p style="margin:0;font-size:14px;font-weight:700;line-height:1.4;color:#0f172a;">랩신 새니타이저 겔 60ml × 3개</p><p style="margin:4px 0 0;font-size:12px;color:#6b7b91;line-height:1.5;">60ml × 3개 · 가방에 쏙</p></div><a href="https://link.coupang.com/a/i2uAFqo3d6" target="_blank" rel="sponsored nofollow noopener" style="flex:none;padding:9px 12px;border-radius:10px;background:#2563eb;color:#fff;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;">쿠팡에서 보기</a></div><div style="display:flex;gap:12px;align-items:center;padding:12px;border:1px solid #eef1f7;border-radius:14px;background:#fafbfe;"><span aria-hidden="true" style="flex:none;width:40px;height:40px;display:grid;place-items:center;font-size:22px;">💊</span><div style="min-width:0;flex:1"><p style="margin:0;font-size:14px;font-weight:700;line-height:1.4;color:#0f172a;">라운드랩 1025 독도 선크림 SPF50+</p><p style="margin:4px 0 0;font-size:12px;color:#6b7b91;line-height:1.5;">50ml · SPF50+ PA++++ · 13,990원</p></div><a href="https://link.coupang.com/a/i9G8Xg3xLM" target="_blank" rel="sponsored nofollow noopener" style="flex:none;padding:9px 12px;border-radius:10px;background:#2563eb;color:#fff;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;">쿠팡에서 보기</a></div></div>
-    <p style="margin:12px 0 0;font-size:11px;color:#94a3b8;line-height:1.6">쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-  </section>
-
   <!-- 공통 하단 CTA: 파이업 셀프 가입 -->
   <section class="footcta" aria-labelledby="footctaTitle">
     <div class="footcta__inner">
@@ -1338,7 +1272,7 @@
     <p class="footer-meta">
       <span>기준일 <time id="dataDate" datetime="2026-12-08">2026-12-08</time></span>
       <span aria-hidden="true">·</span>
-      <span>v<span id="appVersion">1.3.3</span></span>
+      <span>v<span id="appVersion">1.3.5</span></span>
       <span aria-hidden="true">·</span>
       <span>입력값은 기기 안에만 저장됩니다</span>
     </p>
@@ -1379,8 +1313,8 @@
   </div>
 </noscript>
 
-<script src="config.js?v=1.3.4"></script>
-<script src="app.js?v=1.3.4"></script>
+<script src="config.js?v=1.3.5"></script>
+<script src="app.js?v=1.3.5"></script>
 <script src="../pk-theme.js" defer></script>
 <script>
 /* pk-enhance/v3 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치
