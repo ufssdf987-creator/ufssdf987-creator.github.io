@@ -1,0 +1,45 @@
+{
+  "id": "/midyear-tax/",
+  "name": "중도입사·중도퇴사 연말정산 계산기",
+  "short_name": "중도입사 정산",
+  "description": "근무기간에 쓴 카드·의료비만 인정되는 항목과 1년 전액 인정되는 항목을 나눠 결정세액과 환급액을 계산합니다. 퇴사 정산과 5월 신고, 이직 합산과 미합산의 차이까지.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "categories": [
+    "finance",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "prefer_related_applications": false
+}
