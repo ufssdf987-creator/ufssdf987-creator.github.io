@@ -890,7 +890,79 @@
       </ul>
     </section>
 
-    <footer class="app-footer">
+    
+  <section class="pk-guide" aria-labelledby="pkGuideTitle">
+  <!-- pk-guide/v1 — 실전 해설(원본 deploy/src/guides) -->
+  <style>
+  .pk-guide { max-width:880px; margin:44px auto 0; padding:0 2px 4px; text-align:left; word-break:keep-all; overflow-wrap:anywhere; }
+  .pk-guide > h2 { margin:0 0 6px; font-size:19px; letter-spacing:-.015em; }
+  .pk-guide .pk-g-lede { margin:0 0 18px; font-size:14.5px; line-height:1.8; color:var(--ink-2,#D6CFC2); }
+  .pk-guide h3 { margin:24px 0 6px; font-size:15.5px; letter-spacing:-.01em; }
+  .pk-guide p, .pk-guide li { font-size:14.5px; line-height:1.85; color:var(--ink-2,#D6CFC2); }
+  .pk-guide p { margin:0 0 10px; }
+  .pk-guide ul, .pk-guide ol { margin:0 0 12px; padding-left:20px; }
+  .pk-guide li { margin:4px 0; }
+  .pk-guide strong { color:var(--ink,#F2EDE4); }
+  .pk-guide table { width:100%; border-collapse:collapse; margin:10px 0 14px; font-size:13.5px; }
+  .pk-guide th, .pk-guide td { padding:8px 8px; border-bottom:1px solid var(--line,#2E2A25); text-align:left; vertical-align:top; word-break:keep-all; }
+  .pk-guide td:first-child { white-space:nowrap; }
+  .pk-guide th { color:var(--muted,#A39A8E); font-weight:500; font-size:12.5px; white-space:nowrap; }
+  .pk-guide .pk-g-note { margin:16px 0; padding:14px 16px; background:var(--surface,#1C1A17);
+    border:1px solid var(--line,#2E2A25); border-left:3px solid var(--brand,#C5A46D); border-radius:8px; }
+  .pk-guide .pk-g-note p:last-child { margin-bottom:0; }
+  .pk-guide details { margin:8px 0; padding:10px 14px; background:var(--surface,#1C1A17);
+    border:1px solid var(--line,#2E2A25); border-radius:8px; }
+  .pk-guide summary { cursor:pointer; font-size:14px; font-weight:600; color:var(--ink,#F2EDE4); }
+  .pk-guide details p { margin:8px 0 0; font-size:14px; }
+  @media (max-width:600px) { .pk-guide { margin-top:34px; } .pk-guide th, .pk-guide td { padding:7px 5px; } }
+</style>
+<h2 id="pkGuideTitle">부동산 세금은 ‘언제’에 따라 네 가지로 나뉜다</h2>
+<p class="pk-g-lede">부동산 세금 계산이 어렵게 느껴지는 이유는 세금이 하나가 아니라서입니다. 사는 순간(취득세), 보유하는 동안(재산세·종합부동산세), 파는 순간(양도소득세), 물려주는 순간(증여세·상속세)에 각각 다른 법이 적용됩니다. 이 계산기는 그중 취득세·양도소득세·증여세를 다룹니다.</p>
+
+<h3>1. 취득세 — 사는 순간, 가액으로 세율이 갈린다</h3>
+<table>
+  <thead><tr><th>취득가액</th><th>취득세율</th><th>지방교육세</th><th>농어촌특별세</th></tr></thead>
+  <tbody>
+    <tr><td>6억원 이하</td><td>1%</td><td>취득세의 10%</td><td>0.2% (85㎡ 초과)</td></tr>
+    <tr><td>6억원 초과 ~ 9억원 이하</td><td>가액 × 2/3억 − 3 (%)</td><td>취득세의 10%</td><td>0.2% (85㎡ 초과)</td></tr>
+    <tr><td>9억원 초과</td><td>3%</td><td>취득세의 10%</td><td>0.2% (85㎡ 초과)</td></tr>
+    <tr><td>다주택 중과(조정대상지역 2주택·3주택 이상)</td><td>8% · 12%</td><td>0.4%</td><td>0.6% · 1.0%</td></tr>
+  </tbody>
+</table>
+<p>6억~9억 구간이 ‘2/3억 − 3’이라는 이상한 식인 이유는 6억에서 1%, 9억에서 3%가 되도록 직선으로 이어 붙였기 때문입니다. 7억 5,000만원이면 2%, 7억원이면 1.67%가 됩니다.</p>
+<p><strong>예시</strong> — 6억원 아파트(전용 85㎡ 초과, 1주택)를 산다면 취득세 600만원 + 지방교육세 60만원 + 농어촌특별세 120만원 = <strong>총 780만원</strong>입니다. 같은 6억이라도 85㎡ 이하라면 농특세 120만원이 빠져 660만원이 됩니다. 면적이 세금을 120만원 바꾸는 셈이니, 매물을 볼 때 전용면적을 꼭 확인하세요.</p>
+<p>생애최초로 12억원 이하 주택을 사면 취득세에서 최대 200만원(수도권 등 인구감소지역 외 조건에 따라 300만원)을 감면받을 수 있습니다. 본인과 배우자가 모두 무주택이어야 하고, 취득 후 1주택이어야 합니다.</p>
+
+<h3>2. 양도소득세 — 파는 순간, 보유·거주 기간이 세금을 바꾼다</h3>
+<p>1세대 1주택자가 12억원 이하 주택을 팔면 양도소득세가 비과세됩니다. 12억원을 넘으면 <strong>12억원 초과분에 해당하는 비율만큼만</strong> 과세합니다. 예를 들어 15억원에 팔았다면 양도차익의 (15억−12억)/15억 = 20%만 과세 대상이 됩니다.</p>
+<p>장기보유특별공제는 1세대 1주택의 경우 보유기간 연 2%(최대 40%)와 거주기간 연 4%(최대 40%)를 합쳐 최대 80%까지 받을 수 있습니다. 여기서 중요한 것은 <strong>거주</strong>입니다. 취득가액과 양도가액, 필요경비를 정확히 넣어야 하고, 기본공제 250만원이 적용됩니다.</p>
+<p>다주택자는 조정대상지역 주택을 팔 때 중과세율이 적용되고 장기보유특별공제도 배제되므로, 주택 수와 조정대상지역 여부를 먼저 확인해야 합니다.</p>
+
+<h3>3. 증여세 — 물려주는 순간, 10년 합산이 기준</h3>
+<table>
+  <thead><tr><th>받는 사람</th><th>증여재산공제(10년 합산)</th></tr></thead>
+  <tbody>
+    <tr><td>배우자</td><td>6억원</td></tr>
+    <tr><td>직계존속(부모·조부모) 수증자 성년</td><td>5,000만원</td></tr>
+    <tr><td>직계존속 수증자 미성년</td><td>2,000만원</td></tr>
+    <tr><td>직계비속(자녀) 등</td><td>5,000만원</td></tr>
+  </tbody>
+</table>
+<p>혼인신고일 전후 2년, 또는 자녀 출생·입양일부터 2년 이내에 직계존속에게 받는 증여는 위 공제와 별도로 <strong>1억원</strong>을 더 공제받을 수 있습니다(혼인·출산 합산 1억원 한도). 세율은 1억원 이하 10%에서 시작해 30억원 초과 50%까지 올라가고, 기한 내 신고하면 산출세액의 3%를 공제합니다.</p>
+<p>조부모가 손자녀에게 직접 주면 ‘세대생략 할증’으로 산출세액의 30%(미성년 수증자는 40%)가 더 붙습니다. 부모를 거쳐 주는 것과 세금이 달라지므로, 금액이 클수록 순서를 따져볼 필요가 있습니다.</p>
+
+<h3>계산 전에 확인할 세 가지</h3>
+<ol>
+  <li><strong>주택 수 산정 시점</strong> — 취득세는 취득 후 주택 수, 양도세는 양도일 현재 주택 수, 보유세는 6월 1일 기준입니다. 같은 2주택이라도 세금마다 기준일이 다릅니다.</li>
+  <li><strong>조정대상지역 여부</strong> — 취득·양도 모두 중과 판단의 기준입니다. 지정·해제가 수시로 바뀌므로 계약 전에 고시를 확인하세요.</li>
+  <li><strong>취득가액의 근거</strong> — 매매는 실거래가, 상속·증여는 보충적 평가액(기준시가)이 원칙입니다. 신고가액이 낮으면 나중에 양도세 계산에서 불리해질 수 있습니다.</li>
+</ol>
+
+<div class="pk-g-note">
+  <p><strong>기준</strong> — 지방세법 제11조·제13조의2·제151조, 농어촌특별세법, 소득세법 제89조·제95조·제104조, 상속세 및 증여세법 제53조·제53조의2·제55조·제56조·제57조·제69조를 따랐습니다. 개별 사실관계(일시적 2주택, 상속·증여 취득, 각종 감면)에 따라 결과가 달라지므로 실제 세액은 위택스·홈택스 신고 화면과 관할 시·군·구 고지서로 확인하세요.</p>
+</div>
+  </section>
+<footer class="app-footer">
       <p class="disclaimer">
         <strong>참고용 모의 계산입니다.</strong> 취득세는 지방세법 제11조·제13조의2·제151조와 농어촌특별세법,
         지방세특례제한법 제36조의3(생애최초)을 따랐고, 양도소득세는 소득세법 제89조·제92조·제95조·제103조·제104조와
@@ -926,6 +998,8 @@
       <p class="ad-disclosure" id="footerDisclosure" hidden></p>
     
       <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
+    
+      <p class="pk-legal" style="margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line,rgba(148,163,184,.28));font-size:12.5px;line-height:1.8;color:var(--ink-3,#A39A8E)"><!-- pk-legal/v1 --><a href="/about/" style="color:inherit">소개</a> <span aria-hidden="true">·</span> <a href="/privacy/" style="color:inherit">개인정보처리방침</a> <span aria-hidden="true">·</span> <a href="/contact/" style="color:inherit">문의</a></p>
     </footer>
   
     <!-- pk-profit/v1 — 오늘의 1등 특가 + 파이업 1줄 수익 배관 -->

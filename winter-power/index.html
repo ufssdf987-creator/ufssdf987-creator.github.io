@@ -628,7 +628,70 @@
       </ul>
     </section>
 
-    <footer class="app-footer">
+    
+  <section class="pk-guide" aria-labelledby="pkGuideTitle">
+  <!-- pk-guide/v1 — 실전 해설(원본 deploy/src/guides) -->
+  <style>
+  .pk-guide { max-width:880px; margin:44px auto 0; padding:0 2px 4px; text-align:left; word-break:keep-all; overflow-wrap:anywhere; }
+  .pk-guide > h2 { margin:0 0 6px; font-size:19px; letter-spacing:-.015em; }
+  .pk-guide .pk-g-lede { margin:0 0 18px; font-size:14.5px; line-height:1.8; color:var(--ink-2,#D6CFC2); }
+  .pk-guide h3 { margin:24px 0 6px; font-size:15.5px; letter-spacing:-.01em; }
+  .pk-guide p, .pk-guide li { font-size:14.5px; line-height:1.85; color:var(--ink-2,#D6CFC2); }
+  .pk-guide p { margin:0 0 10px; }
+  .pk-guide ul, .pk-guide ol { margin:0 0 12px; padding-left:20px; }
+  .pk-guide li { margin:4px 0; }
+  .pk-guide strong { color:var(--ink,#F2EDE4); }
+  .pk-guide table { width:100%; border-collapse:collapse; margin:10px 0 14px; font-size:13.5px; }
+  .pk-guide th, .pk-guide td { padding:8px 8px; border-bottom:1px solid var(--line,#2E2A25); text-align:left; vertical-align:top; word-break:keep-all; }
+  .pk-guide td:first-child { white-space:nowrap; }
+  .pk-guide th { color:var(--muted,#A39A8E); font-weight:500; font-size:12.5px; white-space:nowrap; }
+  .pk-guide .pk-g-note { margin:16px 0; padding:14px 16px; background:var(--surface,#1C1A17);
+    border:1px solid var(--line,#2E2A25); border-left:3px solid var(--brand,#C5A46D); border-radius:8px; }
+  .pk-guide .pk-g-note p:last-child { margin-bottom:0; }
+  .pk-guide details { margin:8px 0; padding:10px 14px; background:var(--surface,#1C1A17);
+    border:1px solid var(--line,#2E2A25); border-radius:8px; }
+  .pk-guide summary { cursor:pointer; font-size:14px; font-weight:600; color:var(--ink,#F2EDE4); }
+  .pk-guide details p { margin:8px 0 0; font-size:14px; }
+  @media (max-width:600px) { .pk-guide { margin-top:34px; } .pk-guide th, .pk-guide td { padding:7px 5px; } }
+</style>
+<h2 id="pkGuideTitle">겨울 전기요금 — 청구서가 갑자기 뛰는 세 지점</h2>
+<p class="pk-g-lede">전기요금은 사용량에 단가를 곱하는 단순한 구조가 아닙니다. 구간을 넘는 순간 기본요금이 통째로 오르고, 1,000kWh를 넘으면 슈퍼유저 단가가 붙고, 마지막에 부가세와 기금이 더해집니다. 세 지점만 알면 왜 뛰었는지 설명할 수 있습니다.</p>
+
+<h3>요금이 만들어지는 순서</h3>
+<ol>
+  <li><strong>기본요금</strong> — 마지막으로 밟은 구간의 금액이 통째로 붙습니다. 200kWh 이하 910원, 200~400kWh 1,600원, 400kWh 초과 7,300원(주택용 저압 기준).</li>
+  <li><strong>사용량 요금</strong> — 200kWh까지 120.0원, 200~400kWh 214.6원, 400kWh 초과분 307.3원. 구간별로 나눠 곱합니다.</li>
+  <li><strong>기후환경요금·연료비조정요금</strong> — kWh당 각각 9원·5원 수준(분기별 조정).</li>
+  <li><strong>부가가치세 10% + 전력산업기반기금 2.7%</strong> — 앞의 합계에 붙습니다.</li>
+</ol>
+
+<h3>예시로 따라가기 — 350kWh</h3>
+<p>기본요금 1,600원 + 사용량 요금(200×120 + 150×214.6 = 24,000 + 32,190 = 56,190원) + 기후환경 3,150원 + 연료비조정 1,750원 = 62,690원. 여기에 부가세 6,269원과 기금 1,693원이 붙어 <strong>약 70,652원</strong>이 됩니다.</p>
+<p>같은 350kWh라도 401kWh가 되면 기본요금이 7,300원으로 뛰고, 1kWh 초과분에 307.3원이 붙습니다. 350kWh에서 400kWh로 50kWh를 더 쓰면 약 7만원대 후반이, 450kWh까지 쓰면 10만원을 넘어섭니다. 겨울에 히터 한 대를 켜는 것이 위험한 이유입니다.</p>
+
+<h3>1,000kWh 문턱 — 슈퍼유저</h3>
+<p>동계(12~2월)와 하계(7~8월)에는 1,000kWh를 넘는 사용분에 <strong>kWh당 736.2원</strong>(저압 기준)이 적용됩니다. 3단계 단가 307.3원의 두 배가 넘습니다. 1,000kWh 근처라면 히터 한 대를 줄이는 것만으로 이 구간을 피할 수 있습니다.</p>
+<p>2,000W 팬히터는 하루 2시간이면 한 달 120kWh입니다. 3단계 구간에서는 1kWh가 350원 안팎이 되므로, 히터 하나가 월 4만원 이상을 만듭니다. 전기요(100~150W)와 온수매트(250W)는 8시간을 써도 0.8~2kWh라, 같은 난방이라도 소비전력에 따라 차이가 크게 벌어집니다.</p>
+
+<h3>고압과 저압, 복지할인</h3>
+<ul>
+  <li><strong>고압</strong> — 아파트 단지 전기는 고압으로 공급되어 단가가 조금 낮습니다. 청구서에 ‘고압’ 표시가 없으면 저압으로 두면 됩니다.</li>
+  <li><strong>복지할인</strong> — 가족 할인은 요금의 30%, 월 16,000원 한도입니다. 생명유지장치는 30%에 한도가 없습니다. 여러 개를 골라도 같은 항목은 중복 적용되지 않습니다.</li>
+  <li><strong>에너지바우처</strong> — 복지할인과 별개 제도라 함께 받을 수 있는 경우가 있습니다. 대상 여부는 복지로에서 확인하세요.</li>
+</ul>
+
+<h3>청구서를 볼 때 확인할 것</h3>
+<ol>
+  <li>사용량이 ‘kWh’인지, 금액이 부가세 포함인지 — 부가세 포함 금액을 사용량 칸에 넣으면 계산이 어긋납니다. 이 계산기는 금액으로 사용량을 역산하는 기능을 따로 두었습니다.</li>
+  <li>해당 월이 동계(12~2월)인지 — 슈퍼유저 구간이 적용되는 달입니다.</li>
+  <li>복지할인·에너지바우처가 이미 반영된 청구서인지 — 반영된 금액을 다시 계산하면 실제보다 높게 나옵니다.</li>
+</ol>
+
+<div class="pk-g-note">
+  <p><strong>기준</strong> — 한국전력 주택용 전력(저압·고압) 요금표와 누진 3단계, 동계·하계 슈퍼유저 단가, 부가가치세 10%·전력산업기반기금 2.7%를 반영했습니다. 기후환경요금과 연료비조정요금은 분기마다 바뀌므로 청구서의 해당 월 값을 확인하세요. 실제 청구액은 한전 고지서가 기준입니다.</p>
+</div>
+  </section>
+<footer class="app-footer">
       <p class="disclaimer">
         <strong>참고용 예상 금액입니다.</strong> 한국전력 주택용 전력(저압·고압) 요금표(2023.11.9 시행)와
         기후환경요금 9.0원/kWh, <span id="fuelQuarter">2026년 4분기</span> 연료비조정단가 +5.0원/kWh,
@@ -654,6 +717,8 @@
       <p class="ad-disclosure" id="footerDisclosure">쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     
       <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
+    
+      <p class="pk-legal" style="margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line,rgba(148,163,184,.28));font-size:12.5px;line-height:1.8;color:var(--ink-3,#A39A8E)"><!-- pk-legal/v1 --><a href="/about/" style="color:inherit">소개</a> <span aria-hidden="true">·</span> <a href="/privacy/" style="color:inherit">개인정보처리방침</a> <span aria-hidden="true">·</span> <a href="/contact/" style="color:inherit">문의</a></p>
     </footer>
   </main>
 </div>

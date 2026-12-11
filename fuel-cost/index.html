@@ -481,7 +481,67 @@
         </div>
     </section>
 
-    <footer class="app-footer">
+    
+  <section class="pk-guide" aria-labelledby="pkGuideTitle">
+  <!-- pk-guide/v1 — 실전 해설(원본 deploy/src/guides) -->
+  <style>
+  .pk-guide { max-width:880px; margin:44px auto 0; padding:0 2px 4px; text-align:left; word-break:keep-all; overflow-wrap:anywhere; }
+  .pk-guide > h2 { margin:0 0 6px; font-size:19px; letter-spacing:-.015em; }
+  .pk-guide .pk-g-lede { margin:0 0 18px; font-size:14.5px; line-height:1.8; color:var(--ink-2,#D6CFC2); }
+  .pk-guide h3 { margin:24px 0 6px; font-size:15.5px; letter-spacing:-.01em; }
+  .pk-guide p, .pk-guide li { font-size:14.5px; line-height:1.85; color:var(--ink-2,#D6CFC2); }
+  .pk-guide p { margin:0 0 10px; }
+  .pk-guide ul, .pk-guide ol { margin:0 0 12px; padding-left:20px; }
+  .pk-guide li { margin:4px 0; }
+  .pk-guide strong { color:var(--ink,#F2EDE4); }
+  .pk-guide table { width:100%; border-collapse:collapse; margin:10px 0 14px; font-size:13.5px; }
+  .pk-guide th, .pk-guide td { padding:8px 8px; border-bottom:1px solid var(--line,#2E2A25); text-align:left; vertical-align:top; word-break:keep-all; }
+  .pk-guide td:first-child { white-space:nowrap; }
+  .pk-guide th { color:var(--muted,#A39A8E); font-weight:500; font-size:12.5px; white-space:nowrap; }
+  .pk-guide .pk-g-note { margin:16px 0; padding:14px 16px; background:var(--surface,#1C1A17);
+    border:1px solid var(--line,#2E2A25); border-left:3px solid var(--brand,#C5A46D); border-radius:8px; }
+  .pk-guide .pk-g-note p:last-child { margin-bottom:0; }
+  .pk-guide details { margin:8px 0; padding:10px 14px; background:var(--surface,#1C1A17);
+    border:1px solid var(--line,#2E2A25); border-radius:8px; }
+  .pk-guide summary { cursor:pointer; font-size:14px; font-weight:600; color:var(--ink,#F2EDE4); }
+  .pk-guide details p { margin:8px 0 0; font-size:14px; }
+  @media (max-width:600px) { .pk-guide { margin-top:34px; } .pk-guide th, .pk-guide td { padding:7px 5px; } }
+</style>
+<h2 id="pkGuideTitle">출퇴근 유류비 — 계산식은 세 줄, 오차는 세 곳</h2>
+<p class="pk-g-lede">유류비 계산은 곱하기 세 번이면 끝납니다. 그런데도 실제 기름값과 차이가 나는 이유는 거리·연비·출근일수 세 값이 각각 다르게 잡히기 때문입니다.</p>
+
+<h3>계산식</h3>
+<ol>
+  <li>하루 왕복 거리 × 출근일수 = 월 주행거리</li>
+  <li>월 주행거리 ÷ 연비 = 월 사용 연료(L)</li>
+  <li>연료량 × L당 유가 = 월 유류비</li>
+</ol>
+<p><strong>예시</strong> — 편도 15km(왕복 30km), 주 5일(월 21일), 연비 12km/L, 1,650원/L라면 월 630km ÷ 12 = 52.5L, × 1,650원 = <strong>약 86,625원</strong>입니다. 여기에 통행료와 주차비는 별도로 더해야 합니다.</p>
+
+<h3>오차가 생기는 세 곳</h3>
+<h4>① 편도와 왕복</h4>
+<p>가장 흔한 실수입니다. 집에서 회사까지 15km면 하루 주행은 30km입니다. 계산기에 편도를 넣는 칸과 왕복을 넣는 칸이 따로 있으니, 내비게이션이 보여 주는 숫자가 편도인지 확인하세요.</p>
+<h4>② 공인연비와 실연비</h4>
+<p>제조사 공인연비는 시험 조건의 값입니다. 실제 출퇴근은 신호·정체·에어컨·히터 때문에 10~20% 낮게 나오기 쉽고, 겨울에는 더 떨어집니다. 가장 정확한 방법은 최근 주유 두 번의 주행거리와 주유량으로 직접 계산하는 것입니다. 주행거리 ÷ 주유량 = 실연비.</p>
+<h4>③ 출근일수</h4>
+<p>월 21일은 주 5일 기준의 평균입니다. 주 6일이면 26일, 재택·연차·공휴일이 많으면 그만큼 줄여야 합니다. 공휴일이 많은 달은 실제 출근일수가 18~19일까지 내려갑니다.</p>
+
+<h3>대중교통과 비교할 때</h3>
+<p>차를 타면 기름값만 나가는 것이 아닙니다. 보험료·자동차세·정비·감가상각이 매달 고정으로 나가고, 주차비가 붙습니다. 대중교통과 비교할 때는 기름값만 보지 말고 월 주차비와 통행료를 더한 ‘추가로 나가는 돈’으로 비교하세요. 이미 차를 가지고 있어 고정비가 발생하는 상황이라면, 출퇴근을 대중교통으로 바꿨을 때 아끼는 돈은 기름값·주차비·통행료입니다.</p>
+
+<h3>줄이는 방법 — 차를 바꾸지 않아도 된다</h3>
+<ul>
+  <li><strong>급가속·급제동 줄이기</strong> — 같은 거리도 신호마다 밟았다 놓았다 하면 연료가 더 듭니다. 앞차 흐름을 보고 미리 속도를 줄이는 것만으로 차이가 납니다.</li>
+  <li><strong>공회전 끄기</strong> — 1분 이상 정차할 때 시동을 끄면 연료가 줄어듭니다.</li>
+  <li><strong>타이어 공기압</strong> — 적정보다 낮으면 구름저항이 커져 연비가 떨어집니다.</li>
+  <li><strong>주유 가격 비교</strong> — 같은 동네에서도 주유소별 차이가 리터당 100원 이상 납니다. 월 50L면 5,000원 차이입니다.</li>
+</ul>
+
+<div class="pk-g-note">
+  <p><strong>기준</strong> — 유가는 2026년 12월 4일 기준 기본값이며, 우리 동네 주유소 가격으로 바꾸는 것이 가장 정확합니다. 셀프 주유소·카드 할인은 반영되지 않았습니다. 실제 지출은 주행 습관·날씨·도로 상황에 따라 달라집니다.</p>
+</div>
+  </section>
+<footer class="app-footer">
       <p class="disclaimer">
         <strong>참고용 계산입니다.</strong> 유류비는 하루 왕복 거리 × 출근 일수 ÷ 연비 × L당 유가로 계산하고,
         연간 금액은 같은 달이 12번 이어진다고 보고 단순 환산했습니다.
@@ -511,6 +571,8 @@
       <p class="ad-disclosure" id="footerDisclosure" hidden></p>
     
       <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
+    
+      <p class="pk-legal" style="margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line,rgba(148,163,184,.28));font-size:12.5px;line-height:1.8;color:var(--ink-3,#A39A8E)"><!-- pk-legal/v1 --><a href="/about/" style="color:inherit">소개</a> <span aria-hidden="true">·</span> <a href="/privacy/" style="color:inherit">개인정보처리방침</a> <span aria-hidden="true">·</span> <a href="/contact/" style="color:inherit">문의</a></p>
     </footer>
   </main>
 </div>

@@ -513,7 +513,67 @@
       </ul>
     </section>
 
-    <footer class="footer">
+    
+  <section class="pk-guide" aria-labelledby="pkGuideTitle">
+  <!-- pk-guide/v1 — 실전 해설(원본 deploy/src/guides) -->
+  <style>
+  .pk-guide { max-width:880px; margin:44px auto 0; padding:0 2px 4px; text-align:left; word-break:keep-all; overflow-wrap:anywhere; }
+  .pk-guide > h2 { margin:0 0 6px; font-size:19px; letter-spacing:-.015em; }
+  .pk-guide .pk-g-lede { margin:0 0 18px; font-size:14.5px; line-height:1.8; color:var(--ink-2,#D6CFC2); }
+  .pk-guide h3 { margin:24px 0 6px; font-size:15.5px; letter-spacing:-.01em; }
+  .pk-guide p, .pk-guide li { font-size:14.5px; line-height:1.85; color:var(--ink-2,#D6CFC2); }
+  .pk-guide p { margin:0 0 10px; }
+  .pk-guide ul, .pk-guide ol { margin:0 0 12px; padding-left:20px; }
+  .pk-guide li { margin:4px 0; }
+  .pk-guide strong { color:var(--ink,#F2EDE4); }
+  .pk-guide table { width:100%; border-collapse:collapse; margin:10px 0 14px; font-size:13.5px; }
+  .pk-guide th, .pk-guide td { padding:8px 8px; border-bottom:1px solid var(--line,#2E2A25); text-align:left; vertical-align:top; word-break:keep-all; }
+  .pk-guide td:first-child { white-space:nowrap; }
+  .pk-guide th { color:var(--muted,#A39A8E); font-weight:500; font-size:12.5px; white-space:nowrap; }
+  .pk-guide .pk-g-note { margin:16px 0; padding:14px 16px; background:var(--surface,#1C1A17);
+    border:1px solid var(--line,#2E2A25); border-left:3px solid var(--brand,#C5A46D); border-radius:8px; }
+  .pk-guide .pk-g-note p:last-child { margin-bottom:0; }
+  .pk-guide details { margin:8px 0; padding:10px 14px; background:var(--surface,#1C1A17);
+    border:1px solid var(--line,#2E2A25); border-radius:8px; }
+  .pk-guide summary { cursor:pointer; font-size:14px; font-weight:600; color:var(--ink,#F2EDE4); }
+  .pk-guide details p { margin:8px 0 0; font-size:14px; }
+  @media (max-width:600px) { .pk-guide { margin-top:34px; } .pk-guide th, .pk-guide td { padding:7px 5px; } }
+</style>
+<h2 id="pkGuideTitle">고정비를 줄이는 순서 — 먼저 ‘끊을 수 있는 돈’부터</h2>
+<p class="pk-g-lede">고정비 점검이 어려운 이유는 항목이 많아서가 아니라, 줄일 수 있는 돈과 줄일 수 없는 돈이 섞여 있어서입니다. 같은 100만원이라도 통신비 10만원과 대출 이자 10만원은 손대는 방법이 전혀 다릅니다.</p>
+
+<h3>1. 세 덩어리로 나눈다</h3>
+<table>
+  <thead><tr><th>구분</th><th>예</th><th>줄이는 방법</th></tr></thead>
+  <tbody>
+    <tr><td>완전 고정</td><td>월세, 대출 원리금, 보험료, 학원비</td><td>재계약·갈아타기·해지처럼 결정이 필요한 항목</td></tr>
+    <tr><td>반고정</td><td>전기·가스·수도, 통신, 구독</td><td>사용 습관과 요금제로 매달 조절 가능</td></tr>
+    <tr><td>변동</td><td>식비, 교통비, 생활용품</td><td>고정비가 아니라 예산으로 관리</td></tr>
+  </tbody>
+</table>
+<p>이 계산기는 앞의 두 덩어리만 다룹니다. 변동비까지 넣으면 매달 숫자가 흔들려 ‘고정비가 얼마인지’를 볼 수 없기 때문입니다. 변동비는 생활 가계부에서 따로 관리하세요.</p>
+
+<h3>2. 통장과 카드에서 ‘자동으로 나가는 것’을 먼저 찾는다</h3>
+<p>사람이 기억하는 고정비는 실제보다 적습니다. 가장 정확한 방법은 최근 3개월 통장 거래내역과 카드 명세서에서 같은 날짜·같은 금액으로 반복되는 항목을 표시하는 것입니다. 여기서 자주 빠지는 것이 <strong>연간 결제 항목</strong>입니다. 도메인·구독·보험처럼 1년에 한 번 결제되는 돈은 월 고정비에 넣지 않아 사라진 것처럼 보입니다.</p>
+<p>연 결제 항목은 12로 나눠 월 부담으로 바꿔 넣으세요. 연 36만원짜리 서비스는 월 3만원으로 잡아야 전체 고정비가 맞습니다.</p>
+
+<h3>3. 대출은 ‘원금’과 ‘이자’를 나눈다</h3>
+<p>월 상환액 50만원 중 원금 30만원·이자 20만원이라면, 매달 사라지는 돈은 이자 20만원입니다. 원금은 자산으로 바뀌기 때문입니다. 이 계산기의 ‘대출’ 칸에는 매달 나가는 상환액을 넣되, 결과 화면에서 이자 비중을 함께 보세요. 이자 비중이 높은 초기에는 갈아타기나 중도상환의 효과가 큽니다.</p>
+
+<h3>4. 통신·구독은 ‘쓰는 것만’ 남긴다</h3>
+<p>요금제는 대표 금액으로 시작값을 넣고 실제 청구 금액으로 고쳐 주세요. 할인·결합·약정이 걸려 있으면 실제 금액이 다릅니다. 구독은 최근 3개월 동안 실제로 열어 본 것만 남기고, 나머지는 해지 후보로 표시합니다.</p>
+
+<h3>5. 비율로 판단한다</h3>
+<p>고정비는 금액보다 비율로 보는 것이 정확합니다. 월 소득 350만원에 고정비 130만원이면 37%입니다. 월세·대출·보험·통신·교육을 합쳐 <strong>소득의 40%</strong>를 넘으면, 남은 돈으로 식비·교통비를 감당하기 어려워집니다. 30% 아래로 내리는 것을 목표로 잡고, 먼저 반고정 항목부터 줄이세요. 결정이 필요한 완전 고정 항목은 시간이 걸리지만, 통신·구독은 한 번에 줄일 수 있습니다.</p>
+
+<h3>놓치기 쉬운 지원금</h3>
+<p>고정비를 줄이는 것만큼 중요한 것이 ‘받을 수 있는 돈을 받는 것’입니다. 이 계산기 아래의 진단은 소득·가구 형태·주거 형태를 기준으로 해당될 수 있는 제도를 금액순으로 보여 줍니다. 2026년 2분기 가계동향조사 기준으로 내 고정비가 비슷한 가구와 비교해 어느 항목이 유난히 큰지도 함께 볼 수 있습니다.</p>
+
+<div class="pk-g-note">
+  <p><strong>기준</strong> — 국가데이터처 가계동향조사 2026년 2분기, 지원 제도는 2026년 11월 기준입니다. 가격·요금은 대표 요금제 기준이므로 실제 청구서 금액으로 고쳐 쓰는 것이 정확합니다. 지원금 수급 여부는 복지로·정부24에서 최종 확인하세요.</p>
+</div>
+  </section>
+<footer class="footer">
       <div class="footer__brand">
         <img src="./icons/icon-192.png" alt="" width="24" height="24" decoding="async">
         <strong>고정비 체크기</strong>
@@ -534,6 +594,8 @@
       <p class="footer__copy">© 2026 고정비 체크기 · 이안이 아빠의 공간</p>
     
       <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
+    
+      <p class="pk-legal" style="margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line,rgba(148,163,184,.28));font-size:12.5px;line-height:1.8;color:var(--ink-3,#A39A8E)"><!-- pk-legal/v1 --><a href="/about/" style="color:inherit">소개</a> <span aria-hidden="true">·</span> <a href="/privacy/" style="color:inherit">개인정보처리방침</a> <span aria-hidden="true">·</span> <a href="/contact/" style="color:inherit">문의</a></p>
     </footer>
   </div>
 

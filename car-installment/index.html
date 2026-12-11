@@ -638,7 +638,66 @@
         </div>
     </section>
 
-    <footer class="app-footer">
+    
+  <section class="pk-guide" aria-labelledby="pkGuideTitle">
+  <!-- pk-guide/v1 — 실전 해설(원본 deploy/src/guides) -->
+  <style>
+  .pk-guide { max-width:880px; margin:44px auto 0; padding:0 2px 4px; text-align:left; word-break:keep-all; overflow-wrap:anywhere; }
+  .pk-guide > h2 { margin:0 0 6px; font-size:19px; letter-spacing:-.015em; }
+  .pk-guide .pk-g-lede { margin:0 0 18px; font-size:14.5px; line-height:1.8; color:var(--ink-2,#D6CFC2); }
+  .pk-guide h3 { margin:24px 0 6px; font-size:15.5px; letter-spacing:-.01em; }
+  .pk-guide p, .pk-guide li { font-size:14.5px; line-height:1.85; color:var(--ink-2,#D6CFC2); }
+  .pk-guide p { margin:0 0 10px; }
+  .pk-guide ul, .pk-guide ol { margin:0 0 12px; padding-left:20px; }
+  .pk-guide li { margin:4px 0; }
+  .pk-guide strong { color:var(--ink,#F2EDE4); }
+  .pk-guide table { width:100%; border-collapse:collapse; margin:10px 0 14px; font-size:13.5px; }
+  .pk-guide th, .pk-guide td { padding:8px 8px; border-bottom:1px solid var(--line,#2E2A25); text-align:left; vertical-align:top; word-break:keep-all; }
+  .pk-guide td:first-child { white-space:nowrap; }
+  .pk-guide th { color:var(--muted,#A39A8E); font-weight:500; font-size:12.5px; white-space:nowrap; }
+  .pk-guide .pk-g-note { margin:16px 0; padding:14px 16px; background:var(--surface,#1C1A17);
+    border:1px solid var(--line,#2E2A25); border-left:3px solid var(--brand,#C5A46D); border-radius:8px; }
+  .pk-guide .pk-g-note p:last-child { margin-bottom:0; }
+  .pk-guide details { margin:8px 0; padding:10px 14px; background:var(--surface,#1C1A17);
+    border:1px solid var(--line,#2E2A25); border-radius:8px; }
+  .pk-guide summary { cursor:pointer; font-size:14px; font-weight:600; color:var(--ink,#F2EDE4); }
+  .pk-guide details p { margin:8px 0 0; font-size:14px; }
+  @media (max-width:600px) { .pk-guide { margin-top:34px; } .pk-guide th, .pk-guide td { padding:7px 5px; } }
+</style>
+<h2 id="pkGuideTitle">자동차 할부 — 월 납입금보다 총지출을 먼저 보는 이유</h2>
+<p class="pk-g-lede">할부는 기간을 늘리면 월 납입금이 줄어드는 대신 총 이자와 보험·세금이 함께 늘어납니다. 딜러가 제시하는 ‘월 50만원’만 보면 5년 뒤에 얼마를 더 냈는지 놓치기 쉽습니다.</p>
+
+<h3>1. 할부 원금부터 정확히</h3>
+<p>차값에서 선수금을 뺀 금액이 할부 원금입니다. 3,500만원짜리 차에 선수금 700만원을 넣으면 원금은 2,800만원입니다. 여기에 취득세(승용차 7%), 공채 매입 할인, 번호판·등록 수수료가 초기 현금으로 더 붙습니다. 지방마다 다른 비용이므로 계산기의 ‘기타 등록비’에 직접 넣는 것이 정확합니다.</p>
+<p>서울 기준 1,600cc 이상 신차는 도시철도채권 매입 의무가 있고, 매입 후 즉시 할인받는 구조라 실제 부담은 채권액의 일부입니다. 이 금액을 빼먹으면 초기 현금이 실제보다 적게 나옵니다.</p>
+
+<h3>2. 원리금균등의 구조</h3>
+<p>대부분의 자동차 할부는 원리금균등분할상환입니다. 매달 같은 금액을 내지만, 앞쪽 회차는 이자 비중이 크고 뒤로 갈수록 원금이 빨리 줄어듭니다. 그래서 중도상환을 생각한다면 ‘남은 원금’을 확인해야 합니다. 초반에 갚을수록 이자 절감 효과가 큽니다.</p>
+<p><strong>예시</strong> — 2,800만원, 36개월, 연 5.7%라면 월 납입금은 약 <strong>848,000원</strong>, 총 상환액은 3,053만원으로 이자가 약 <strong>253만원</strong>입니다. 같은 조건에서 60개월로 늘리면 월 538,000원으로 줄지만 총 이자는 약 <strong>430만원</strong>으로 177만원 늘어납니다. 월 31만원을 아끼려고 177만원을 더 내는 셈입니다.</p>
+
+<h3>3. 금리 1%p의 무게</h3>
+<p>2,800만원·36개월 기준으로 금리가 1%p 오르면 월 납입금은 1만 3,000원 안팎, 총액은 50만원 가까이 늘어납니다. 0.1%p 차이도 수십만원이 되므로, 같은 조건에서 여러 금융사를 비교하고 계약 직전 공시 금리를 다시 확인하는 것이 좋습니다. 2026년 10월 여신금융협회 공시 최저금리 평균은 36개월 5.68%, 60개월 5.77%였습니다. 실제 금리는 신용점수와 선수금 비율에 따라 달라집니다.</p>
+
+<h3>4. 자동차세와 보험료도 기간만큼 나간다</h3>
+<p>자동차세는 배기량 기준입니다. 승용차 1,600cc 이하는 cc당 140원, 1,600cc 초과는 cc당 200원에 지방교육세 30%가 붙습니다. 1,598cc면 연 290,820원, 2,000cc면 연 520,000원 수준입니다. 할부 기간이 3년이면 3번, 5년이면 5번 냅니다.</p>
+<p>보험료도 매년 나갑니다. 할부가 끝난 뒤에도 차를 계속 탄다면 어차피 내는 돈이지만, 기간별 총지출을 비교할 때는 같은 기간의 보험료를 양쪽에 똑같이 넣어야 공정한 비교가 됩니다.</p>
+
+<h3>5. 일시불·할부·리스·렌트 비교</h3>
+<table>
+  <thead><tr><th>방식</th><th>내가 부담하는 것</th><th>유리한 경우</th></tr></thead>
+  <tbody>
+    <tr><td>일시불</td><td>차값 전액, 취득세·등록비</td><td>현금 여유가 있고 오래 탈 때</td></tr>
+    <tr><td>할부</td><td>원금 + 이자, 취득세·보험·자동차세</td><td>현금을 다른 곳에 두고 싶을 때</td></tr>
+    <tr><td>장기렌트</td><td>월 렌트료(보험·세금·정비 포함이 일반적)</td><td>3~4년마다 차를 바꾸고 관리가 귀찮을 때</td></tr>
+  </tbody>
+</table>
+<p>렌트료에는 보험·자동차세·정비가 포함된 견적이 일반적입니다. 내 차 쪽에도 같은 항목을 넣어야 조건이 맞습니다. 렌트는 소유가 아니므로 주행거리 제한과 반납 조건(스크래치·마모)을 계약서에서 확인해야 합니다.</p>
+
+<div class="pk-g-note">
+  <p><strong>기준</strong> — 2026년 10월 여신금융협회 공시 금리, 지방세법상 자동차세율을 반영했습니다. 실제 금리는 신용점수·선수금 비율·프로모션에 따라 달라지고, 취득세·등록비는 지자체마다 다릅니다. 최종 금액은 금융사 견적과 등록 관청 고지로 확인하세요.</p>
+</div>
+  </section>
+<footer class="app-footer">
       <p class="disclaimer">
         <strong>참고용 모의 계산입니다.</strong>
         취득세는 지방세법 제12조 제1항 제2호의 세율과 부가세 제외 과세표준(같은 법 시행령 제18조 제2항 제4호),
@@ -673,6 +732,8 @@
       <p class="ad-disclosure" id="footerDisclosure" hidden></p>
     
       <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
+    
+      <p class="pk-legal" style="margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line,rgba(148,163,184,.28));font-size:12.5px;line-height:1.8;color:var(--ink-3,#A39A8E)"><!-- pk-legal/v1 --><a href="/about/" style="color:inherit">소개</a> <span aria-hidden="true">·</span> <a href="/privacy/" style="color:inherit">개인정보처리방침</a> <span aria-hidden="true">·</span> <a href="/contact/" style="color:inherit">문의</a></p>
     </footer>
   </main>
 </div>

@@ -585,7 +585,71 @@
         </div>
     </section>
 
-    <footer class="app-footer">
+    
+  <section class="pk-guide" aria-labelledby="pkGuideTitle">
+  <!-- pk-guide/v1 — 실전 해설(원본 deploy/src/guides) -->
+  <style>
+  .pk-guide { max-width:880px; margin:44px auto 0; padding:0 2px 4px; text-align:left; word-break:keep-all; overflow-wrap:anywhere; }
+  .pk-guide > h2 { margin:0 0 6px; font-size:19px; letter-spacing:-.015em; }
+  .pk-guide .pk-g-lede { margin:0 0 18px; font-size:14.5px; line-height:1.8; color:var(--ink-2,#D6CFC2); }
+  .pk-guide h3 { margin:24px 0 6px; font-size:15.5px; letter-spacing:-.01em; }
+  .pk-guide p, .pk-guide li { font-size:14.5px; line-height:1.85; color:var(--ink-2,#D6CFC2); }
+  .pk-guide p { margin:0 0 10px; }
+  .pk-guide ul, .pk-guide ol { margin:0 0 12px; padding-left:20px; }
+  .pk-guide li { margin:4px 0; }
+  .pk-guide strong { color:var(--ink,#F2EDE4); }
+  .pk-guide table { width:100%; border-collapse:collapse; margin:10px 0 14px; font-size:13.5px; }
+  .pk-guide th, .pk-guide td { padding:8px 8px; border-bottom:1px solid var(--line,#2E2A25); text-align:left; vertical-align:top; word-break:keep-all; }
+  .pk-guide td:first-child { white-space:nowrap; }
+  .pk-guide th { color:var(--muted,#A39A8E); font-weight:500; font-size:12.5px; white-space:nowrap; }
+  .pk-guide .pk-g-note { margin:16px 0; padding:14px 16px; background:var(--surface,#1C1A17);
+    border:1px solid var(--line,#2E2A25); border-left:3px solid var(--brand,#C5A46D); border-radius:8px; }
+  .pk-guide .pk-g-note p:last-child { margin-bottom:0; }
+  .pk-guide details { margin:8px 0; padding:10px 14px; background:var(--surface,#1C1A17);
+    border:1px solid var(--line,#2E2A25); border-radius:8px; }
+  .pk-guide summary { cursor:pointer; font-size:14px; font-weight:600; color:var(--ink,#F2EDE4); }
+  .pk-guide details p { margin:8px 0 0; font-size:14px; }
+  @media (max-width:600px) { .pk-guide { margin-top:34px; } .pk-guide th, .pk-guide td { padding:7px 5px; } }
+</style>
+<h2 id="pkGuideTitle">DSR 한도 — 스트레스 금리가 어디에, 얼마나 붙는가</h2>
+<p class="pk-g-lede">DSR은 ‘내가 실제로 내는 이자’가 아니라 ‘금리가 올랐을 때 감당할 수 있는가’를 보는 심사 지표입니다. 그래서 같은 대출이라도 지역·금리형태·고정기간에 따라 한도가 수천만 원씩 달라집니다.</p>
+
+<h3>1. 식은 하나다</h3>
+<p><strong>DSR = (기존 대출 연간 원리금 + 신규 대출 연간 원리금) ÷ 연소득</strong></p>
+<p>신규 대출은 실제 금리가 아니라 <strong>금리 + 스트레스 금리</strong>로 계산합니다. 기존 대출은 실제 약정 금리로 넣습니다. 총대출액(신청 금액 포함, 마이너스통장은 한도 기준)이 1억원을 넘는 차주에게 40%·50% 기준이 적용되고, 1억원 이하면 은행 자체 심사 기준을 따르므로 한도가 더 클 수 있습니다.</p>
+
+<h3>2. 스트레스 금리는 지역과 상품으로 갈린다</h3>
+<table>
+  <thead><tr><th>구분</th><th>기본 스트레스 금리</th><th>적용 방식</th></tr></thead>
+  <tbody>
+    <tr><td>수도권·규제지역 주담대(3단계)</td><td>3.0%</td><td>기본 적용비율 100%</td></tr>
+    <tr><td>지방 주담대(2단계)</td><td>1.5%</td><td>기본 적용비율 50% → 0.75%p</td></tr>
+    <tr><td>신용대출</td><td>별도</td><td>총 잔액 1억원 초과일 때만 적용</td></tr>
+  </tbody>
+</table>
+<p>여기에 상품 유형별·고정기간별 비율이 한 번 더 곱해집니다. 변동금리는 100%가 그대로 붙고, 고정기간이 만기에서 차지하는 비중이 클수록 비율이 80%·60%·40%로 내려갑니다. 만기 21년 이상을 고정하면 스트레스 금리가 0이 됩니다. ‘5년 고정’은 30년 만기 기준으로 17% 수준이라 수도권 80%가 적용되는 식입니다.</p>
+<p>이 금리는 심사에만 쓰이고 실제로 내는 이자에는 붙지 않습니다. 계산 결과에서 ‘심사용 금리’와 ‘실제 금리’를 나눠 보여 주는 이유입니다.</p>
+
+<h3>3. 한도를 뒤집어 계산해 보기</h3>
+<p>“연소득 6,000만원, DSR 40%면 월 200만원까지 상환 여력이 있다”는 뜻입니다. 30년 원리금균등, 심사 금리 7.2%(4.2% + 3.0%)를 가정하면 이 200만원으로 빌릴 수 있는 원금은 약 <strong>2억 9,500만원</strong>입니다.</p>
+<p>같은 조건에서 금리가 1%p 오르면 같은 200만원으로 빌릴 수 있는 금액은 2억 4,000만원대로 줄고, 반대로 고정기간을 21년 이상으로 늘려 스트레스 금리가 0이 되면 한도는 다시 올라갑니다. 한도가 부족할 때 가장 먼저 볼 것이 ‘금리’가 아니라 ‘상환기간과 고정기간’인 이유입니다.</p>
+
+<h3>4. 신용대출은 상환 방식을 바꿔 본다</h3>
+<p>신용대출은 만기일시상환이 많습니다. 만기일시는 이자만 내다가 만기에 원금을 한꺼번에 갚는 구조라, 은행이 원리금을 계산할 때 원금을 만기까지 나눠 잡습니다. 실제 심사에 가깝게 보려면 계산기의 상환 방식을 ‘원금균등’으로 바꿔 보세요. 같은 금액이라도 연간 원리금이 달라져 한도가 바뀝니다.</p>
+<p>마이너스통장은 한도 전체의 이자를, 신용대출은 실제 상환액을 넣습니다. 비워 두면 0원으로 계산되므로, 기존 대출이 있다면 반드시 넣어야 실제 한도가 나옵니다.</p>
+
+<h3>5. 한도가 나왔다고 끝이 아니다</h3>
+<ul>
+  <li><strong>LTV·DTI</strong> — DSR과 별개로 담보가치 대비 대출 비율(LTV)과 총부채상환비율(DTI)도 함께 봅니다. 아파트 가격이 낮거나 규제지역이면 LTV가 먼저 걸릴 수 있습니다.</li>
+  <li><strong>신용점수·소득 증빙</strong> — 심사는 세전 연소득(상여·사업소득 포함) 기준입니다. 소득 증빙이 부족하면 DSR상 여유가 있어도 한도가 줄어듭니다.</li>
+  <li><strong>기존 대출의 실제 잔액</strong> — 중도상환을 앞두고 있다면 실행 후 잔액으로 다시 계산하는 편이 정확합니다.</li>
+</ul>
+
+<div class="pk-g-note">
+  <p><strong>기준</strong> — 2026년 7월 1일~12월 31일 적용되는 스트레스 DSR 3단계 값입니다. 제도는 반기마다 조정될 수 있으므로 대출 실행 직전에 금융위원회 발표와 은행 심사 기준을 다시 확인하세요. 이 계산 결과는 참고용이며 대출 승인을 보장하지 않습니다.</p>
+</div>
+  </section>
+<footer class="app-footer">
       <p class="disclaimer">
         <strong>참고용 모의 계산입니다.</strong>
         스트레스 DSR은 금융위원회 「스트레스 DSR 제도」 금융행정지도(관리번호 제2024-002호, 유효 2026.7.1~12.31)와
@@ -618,6 +682,8 @@
       <p class="ad-disclosure" id="footerDisclosure" hidden></p>
     
       <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
+    
+      <p class="pk-legal" style="margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line,rgba(148,163,184,.28));font-size:12.5px;line-height:1.8;color:var(--ink-3,#A39A8E)"><!-- pk-legal/v1 --><a href="/about/" style="color:inherit">소개</a> <span aria-hidden="true">·</span> <a href="/privacy/" style="color:inherit">개인정보처리방침</a> <span aria-hidden="true">·</span> <a href="/contact/" style="color:inherit">문의</a></p>
     </footer>
   </main>
 </div>

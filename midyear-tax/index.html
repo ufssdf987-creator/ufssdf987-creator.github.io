@@ -478,6 +478,75 @@
   </section>
 </main>
 
+
+  <section class="pk-guide" aria-labelledby="pkGuideTitle">
+  <!-- pk-guide/v1 — 실전 해설(원본 deploy/src/guides) -->
+  <style>
+  .pk-guide { max-width:880px; margin:44px auto 0; padding:0 2px 4px; text-align:left; word-break:keep-all; overflow-wrap:anywhere; }
+  .pk-guide > h2 { margin:0 0 6px; font-size:19px; letter-spacing:-.015em; }
+  .pk-guide .pk-g-lede { margin:0 0 18px; font-size:14.5px; line-height:1.8; color:var(--ink-2,#D6CFC2); }
+  .pk-guide h3 { margin:24px 0 6px; font-size:15.5px; letter-spacing:-.01em; }
+  .pk-guide p, .pk-guide li { font-size:14.5px; line-height:1.85; color:var(--ink-2,#D6CFC2); }
+  .pk-guide p { margin:0 0 10px; }
+  .pk-guide ul, .pk-guide ol { margin:0 0 12px; padding-left:20px; }
+  .pk-guide li { margin:4px 0; }
+  .pk-guide strong { color:var(--ink,#F2EDE4); }
+  .pk-guide table { width:100%; border-collapse:collapse; margin:10px 0 14px; font-size:13.5px; }
+  .pk-guide th, .pk-guide td { padding:8px 8px; border-bottom:1px solid var(--line,#2E2A25); text-align:left; vertical-align:top; word-break:keep-all; }
+  .pk-guide td:first-child { white-space:nowrap; }
+  .pk-guide th { color:var(--muted,#A39A8E); font-weight:500; font-size:12.5px; white-space:nowrap; }
+  .pk-guide .pk-g-note { margin:16px 0; padding:14px 16px; background:var(--surface,#1C1A17);
+    border:1px solid var(--line,#2E2A25); border-left:3px solid var(--brand,#C5A46D); border-radius:8px; }
+  .pk-guide .pk-g-note p:last-child { margin-bottom:0; }
+  .pk-guide details { margin:8px 0; padding:10px 14px; background:var(--surface,#1C1A17);
+    border:1px solid var(--line,#2E2A25); border-radius:8px; }
+  .pk-guide summary { cursor:pointer; font-size:14px; font-weight:600; color:var(--ink,#F2EDE4); }
+  .pk-guide details p { margin:8px 0 0; font-size:14px; }
+  @media (max-width:600px) { .pk-guide { margin-top:34px; } .pk-guide th, .pk-guide td { padding:7px 5px; } }
+</style>
+<h2 id="pkGuideTitle">중도입사·중도퇴사 연말정산 — 1년치를 넣으면 왜 틀리는가</h2>
+<p class="pk-g-lede">중간에 회사를 옮겼거나 그만뒀다면, 12월에 받은 급여명세서를 그대로 12개월로 늘려 계산하면 안 됩니다. 근무한 개월 수만큼만 소득이 있고, 공제는 항목마다 ‘월할하는 것’과 ‘전액 인정되는 것’이 갈립니다.</p>
+
+<h3>1. 총급여는 근무월수로 다시 계산한다</h3>
+<p>7월 입사라면 7~12월 6개월분이 그 해 총급여입니다. 월 과세급여 300만원이면 총급여는 1,800만원이지 3,600만원이 아닙니다. 여기서 ‘과세급여’는 비과세 식대·차량보조를 뺀 금액입니다. 퇴사자라면 1월~퇴사월이 근무기간입니다.</p>
+<p>중도퇴사 후 재취업하지 않았다면 회사가 연말정산을 해 주지 않습니다. 이때는 다음 해 5월 1~31일에 종합소득세 신고로 빠진 공제를 넣어 환급받습니다. 두 직장 소득을 회사가 합산하지 못한 경우에도 신고 의무가 생깁니다.</p>
+
+<h3>2. 월할하는 공제와 전액 인정되는 공제</h3>
+<table>
+  <thead><tr><th>구분</th><th>항목</th><th>중도입사자 처리</th></tr></thead>
+  <tbody>
+    <tr><td>전액 인정</td><td>기본공제(1명당 150만원), 표준세액공제(13만원), 근로소득공제</td><td>근무 개월 수와 관계없이 1년치 그대로</td></tr>
+    <tr><td>전액 인정</td><td>연금보험료 공제(국민연금·공무원연금)</td><td>입사 전 지역가입자로 낸 금액도 포함</td></tr>
+    <tr><td>총급여 기준</td><td>신용카드 소득공제 25% 문턱</td><td>줄어든 총급여에 25%를 적용</td></tr>
+    <tr><td>실제 지출</td><td>의료비(총급여 3% 초과분), 월세·주택자금, 교육비</td><td>근무기간에 쓴 돈 + 연간 전액 인정 항목</td></tr>
+  </tbody>
+</table>
+<p>가장 많이 틀리는 것이 카드 공제입니다. 카드 사용액 문턱은 <strong>총급여의 25%</strong>입니다. 10월에 입사해 총급여가 900만원이면 문턱은 225만원으로 낮아집니다. 1년치 기준(3,000만원)으로 생각하고 카드값을 넣으면 실제보다 공제가 적게 나옵니다.</p>
+
+<h3>3. 전 직장에서 쓴 돈도 합산된다</h3>
+<p>이직했다면 전 직장에서 쓴 카드·의료비·월세도 그 해 공제 대상입니다. 새 회사에 전 직장 원천징수영수증을 제출하면 합산되지만, 제출하지 않으면 새 회사 기준으로만 정산됩니다. 퇴사한 회사는 급여를 준 달의 다음 달 말일까지 원천징수영수증을 발급해야 합니다(소득세법 제143조).</p>
+<p>회사는 다음 해 3월 10일까지 지급명세서를 제출하므로, 그 전에는 홈택스에서 전 직장 자료가 조회되지 않을 수 있습니다. 5월에 직접 신고할 때는 홈택스의 ‘전 직장 소득’ 자료를 확인하고 진행하세요.</p>
+
+<h3>4. 공제신고서를 안 냈다면</h3>
+<p>퇴사자는 급여를 받기 전에 공제신고서를 내야 합니다. 내지 않으면 회사는 <strong>본인 기본공제와 표준세액공제만</strong> 적용해 정산합니다(소득세법 제137조 제3항). 배우자·자녀 공제, 의료비, 카드, 월세를 하나도 못 받는 상태가 되므로, 퇴사 전에 서류를 챙기는 것이 중요합니다.</p>
+<p>이 계산기의 ‘공제신고서 없이 정산된 경우’와 ‘모두 넣은 경우’를 나란히 보여 주는 이유가 여기 있습니다. 두 값의 차액이 곧 5월에 직접 신고해서 돌려받을 수 있는 금액입니다.</p>
+
+<h3>5월 신고를 놓쳤다면</h3>
+<p>납부기한이 지난 뒤 5년 안에 경정청구를 할 수 있습니다(국세기본법 제45조의2). 환급금은 청구일로부터 3개월 안에 지급되는 것이 원칙이고, 늦어지면 이자가 붙습니다. 금액이 크지 않아도 5년이 지나면 국고로 귀속되므로, 예전 연도를 발견했다면 바로 확인하는 편이 좋습니다.</p>
+
+<h3>계산 전에 준비할 서류</h3>
+<ul>
+  <li>근로계약서 또는 급여명세서(월 과세급여 확인)</li>
+  <li>전 직장 원천징수영수증(이직한 경우)</li>
+  <li>카드사·현금영수증 사용내역(연간 합계)</li>
+  <li>의료비·교육비·월세 납입 증빙</li>
+  <li>부양가족 주민등록등본, 연금보험료 납입 내역</li>
+</ul>
+
+<div class="pk-g-note">
+  <p><strong>기준일 2026-12-10</strong> · 2026년 귀속 기준의 참고용 모의 계산입니다. 실제 세액은 회사가 반영한 공제, 부양가족 인정, 다른 소득 유무에 따라 달라집니다. 자녀세액공제·교육비·월세·주택자금 등 나머지 공제는 <a href="/year-end-tax/">연말정산 환급 계산기</a>에서 확인하세요.</p>
+</div>
+  </section>
 <footer class="app-footer">
   <div class="wrap">
     <div class="footer-links">
@@ -492,6 +561,8 @@
   </div>
 
       <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
+    
+      <p class="pk-legal" style="margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line,rgba(148,163,184,.28));font-size:12.5px;line-height:1.8;color:var(--ink-3,#A39A8E)"><!-- pk-legal/v1 --><a href="/about/" style="color:inherit">소개</a> <span aria-hidden="true">·</span> <a href="/privacy/" style="color:inherit">개인정보처리방침</a> <span aria-hidden="true">·</span> <a href="/contact/" style="color:inherit">문의</a></p>
     </footer>
 
 <script src="calc.js" defer></script>

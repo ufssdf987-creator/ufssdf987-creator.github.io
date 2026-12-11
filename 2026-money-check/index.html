@@ -488,7 +488,73 @@
         </div>
     </section>
 
-    <footer class="app-footer">
+    
+  <section class="pk-guide" aria-labelledby="pkGuideTitle">
+  <!-- pk-guide/v1 — 실전 해설(원본 deploy/src/guides) -->
+  <style>
+  .pk-guide { max-width:880px; margin:44px auto 0; padding:0 2px 4px; text-align:left; word-break:keep-all; overflow-wrap:anywhere; }
+  .pk-guide > h2 { margin:0 0 6px; font-size:19px; letter-spacing:-.015em; }
+  .pk-guide .pk-g-lede { margin:0 0 18px; font-size:14.5px; line-height:1.8; color:var(--ink-2,#D6CFC2); }
+  .pk-guide h3 { margin:24px 0 6px; font-size:15.5px; letter-spacing:-.01em; }
+  .pk-guide p, .pk-guide li { font-size:14.5px; line-height:1.85; color:var(--ink-2,#D6CFC2); }
+  .pk-guide p { margin:0 0 10px; }
+  .pk-guide ul, .pk-guide ol { margin:0 0 12px; padding-left:20px; }
+  .pk-guide li { margin:4px 0; }
+  .pk-guide strong { color:var(--ink,#F2EDE4); }
+  .pk-guide table { width:100%; border-collapse:collapse; margin:10px 0 14px; font-size:13.5px; }
+  .pk-guide th, .pk-guide td { padding:8px 8px; border-bottom:1px solid var(--line,#2E2A25); text-align:left; vertical-align:top; word-break:keep-all; }
+  .pk-guide td:first-child { white-space:nowrap; }
+  .pk-guide th { color:var(--muted,#A39A8E); font-weight:500; font-size:12.5px; white-space:nowrap; }
+  .pk-guide .pk-g-note { margin:16px 0; padding:14px 16px; background:var(--surface,#1C1A17);
+    border:1px solid var(--line,#2E2A25); border-left:3px solid var(--brand,#C5A46D); border-radius:8px; }
+  .pk-guide .pk-g-note p:last-child { margin-bottom:0; }
+  .pk-guide details { margin:8px 0; padding:10px 14px; background:var(--surface,#1C1A17);
+    border:1px solid var(--line,#2E2A25); border-radius:8px; }
+  .pk-guide summary { cursor:pointer; font-size:14px; font-weight:600; color:var(--ink,#F2EDE4); }
+  .pk-guide details p { margin:8px 0 0; font-size:14px; }
+  @media (max-width:600px) { .pk-guide { margin-top:34px; } .pk-guide th, .pk-guide td { padding:7px 5px; } }
+</style>
+<h2 id="pkGuideTitle">2026년에 내 통장이 실제로 달라진 것 — 확정과 예고를 나눠 보기</h2>
+<p class="pk-g-lede">연초마다 ‘4대보험이 오른다’, ‘세액공제가 바뀐다’는 말이 돌지만, 실제로 2026년 급여명세서에 반영된 변화는 몇 개뿐입니다. 확정된 것과 발표만 된 것을 섞으면 내 월급이 실제보다 많이 줄어든 것처럼 보입니다.</p>
+
+<h3>1. 확정된 변화부터</h3>
+<table>
+  <thead><tr><th>항목</th><th>2026년 내용</th><th>내 부담</th></tr></thead>
+  <tbody>
+    <tr><td>국민연금</td><td>총 9.5% 중 근로자 4.75%</td><td>월 급여의 4.75%(상한 659만원)</td></tr>
+    <tr><td>건강보험</td><td>7.19%(+0.1%p)</td><td>근로자 절반 3.595%</td></tr>
+    <tr><td>장기요양</td><td>건강보험료의 13%대</td><td>건강보험료와 함께 절반</td></tr>
+    <tr><td>자녀세액공제</td><td>1명 25만·2명 55만·3명 95만원</td><td>2026년 3월 급여부터 매달 반영</td></tr>
+    <tr><td>최저임금</td><td>시급 × 209시간 = 월 2,156,880원</td><td>월급이 이보다 낮으면 근로시간 확인</td></tr>
+  </tbody>
+</table>
+<p>자녀세액공제는 연간 공제액을 12로 나눠 매달 덜 떼는 방식입니다. 1명이면 월 8,330원, 2명이면 18,330원 수준이 매달 반영됩니다. 연말정산 때 한꺼번에 받는 것이 아니라 매달 조금씩 돌아오는 구조라, 급여명세서에서 ‘소득세’가 조금 줄어든 것으로 보입니다.</p>
+
+<h3>2. 요율 인상분은 ‘전체 급여’가 아니라 과세 기준에 붙는다</h3>
+<p>“건강보험이 0.1%p 올랐다”는 말은 월급 350만원에서 3,500원이 더 나간다는 뜻이 아닙니다. 근로자는 절반만 부담하므로 실제로는 1,750원 안팎입니다. 국민연금도 마찬가지로 총 요율의 절반만 근로자 몫입니다.</p>
+<p>계산기의 ‘예시로 채우기’를 누르면 직장인·월 350만원·월세·자녀 1명 조건이 한 번에 들어갑니다. 여기서 보험료·세액공제·월세 공제가 각각 얼마씩 통장에 영향을 주는지 항목별로 확인할 수 있습니다.</p>
+
+<h3>3. 금액은 그대로인데 조건이 바뀐 것</h3>
+<p>요율이 그대로여도 한도·대상이 바뀌면 내가 받는 금액이 달라집니다. 대표적으로 국민연금 기준소득월액 상한(659만원, 2026년 7월~2027년 6월)과 월세 세액공제·주택자금 공제의 요건입니다. 상한이 오르면 고소득자의 연금 보험료가 늘고, 한도가 바뀌면 공제 금액이 달라집니다.</p>
+<p>이 계산기는 국회 의결·정부 발표로 확정된 것만 2026년 계산에 넣습니다. 확정되지 않은 개정안은 별도 카드로만 보여 주어, 내 통장 변화 합계에 섞이지 않게 했습니다.</p>
+
+<h3>4. 2027년 예고 — 미리 알되, 계산에는 넣지 않는다</h3>
+<p>2026년 12월 2일 국회 본회의를 통과한 세법개정안은 2027년 1월 1일 이후분부터 적용됩니다. 국민연금은 2027년 7월분부터 근로자 5%로 오르고, 근로·자녀장려금 최대지급액도 2027년 신청분부터 올라갑니다. 확정 전 항목은 계산기에서 2027년을 골랐을 때만 반영됩니다.</p>
+
+<h3>5. 내 통장 변화를 확인하는 순서</h3>
+<ol>
+  <li>월 급여(비과세 포함)를 넣는다.</li>
+  <li>부양가족·자녀 수를 넣는다 — 자녀세액공제와 기본공제가 함께 바뀐다.</li>
+  <li>월세·주택자금·연금 납입이 있으면 넣는다 — 세액공제·소득공제가 붙는다.</li>
+  <li>‘2026년’과 ‘2027년’을 번갈아 보며 달라지는 항목만 확인한다.</li>
+</ol>
+<p>급여명세서의 실제 공제액은 회사가 신고한 기준소득월액, 비과세 급여, 부양가족 수에 따라 달라집니다. 이 계산기는 2026년 요율을 내 월소득에 그대로 적용한 예상값입니다.</p>
+
+<div class="pk-g-note">
+  <p><strong>기준</strong> — 2026년에 시행 중인 요율과 법령만 사용했습니다. 국민연금법 부칙(2025.4.2 공포), 건강보험정책심의위원회(2026.9.8), 장기요양위원회(2026.10.30) 결정을 따랐고, 2026년 12월 2일 국회 본회의 통과분은 2027년 항목으로 분리했습니다. 고용보험 1.0% 인상안은 시행령 공포 전이라 0.9%로 두었습니다.</p>
+</div>
+  </section>
+<footer class="app-footer">
       <p class="disclaimer">
         <strong>참고용 모의 계산입니다.</strong> 2026년 12월 4일 기준으로 시행 중인 제도(2026년 적용 최저임금 고시, 국민연금법 개정, 2026년 건강보험료율·장기요양보험료율, 소득세법 제59조의2, 기획재정부 ‘2026년부터 이렇게 달라집니다’)를 내 소득에 적용한 추정치입니다.
         회사가 신고한 기준소득월액·비과세 급여·부양가족 수, 가입한 연금·보험 상품, 카드 사용액에 따라 실제 급여명세서와 차이가 날 수 있습니다.
@@ -515,6 +581,8 @@
       <p class="ad-disclosure" id="footerDisclosure" hidden></p>
     
       <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
+    
+      <p class="pk-legal" style="margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line,rgba(148,163,184,.28));font-size:12.5px;line-height:1.8;color:var(--ink-3,#A39A8E)"><!-- pk-legal/v1 --><a href="/about/" style="color:inherit">소개</a> <span aria-hidden="true">·</span> <a href="/privacy/" style="color:inherit">개인정보처리방침</a> <span aria-hidden="true">·</span> <a href="/contact/" style="color:inherit">문의</a></p>
     </footer>
   </main>
 </div>

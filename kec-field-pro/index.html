@@ -638,7 +638,79 @@
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px"><a href="../utility-bill/" style="display:block;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none;color:inherit"><strong style="display:block;font-size:14px;line-height:1.4">전기요금 계산기</strong><span style="display:block;margin-top:3px;font-size:12px;color:var(--ink-3)">누진제·복지할인</span></a><a href="../electric-car/" style="display:block;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none;color:inherit"><strong style="display:block;font-size:14px;line-height:1.4">전기차 충전비 계산기</strong><span style="display:block;margin-top:3px;font-size:12px;color:var(--ink-3)">보조금·유지비</span></a><a href="../car-tax/" style="display:block;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none;color:inherit"><strong style="display:block;font-size:14px;line-height:1.4">자동차세·유류비</strong><span style="display:block;margin-top:3px;font-size:12px;color:var(--ink-3)">연납 할인</span></a><a href="../overtime-pay/" style="display:block;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none;color:inherit"><strong style="display:block;font-size:14px;line-height:1.4">연장·야간수당</strong><span style="display:block;margin-top:3px;font-size:12px;color:var(--ink-3)">세후 실수령</span></a><a href="../njob-tax/" style="display:block;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none;color:inherit"><strong style="display:block;font-size:14px;line-height:1.4">N잡 세금 계산기</strong><span style="display:block;margin-top:3px;font-size:12px;color:var(--ink-3)">3.3% 원천징수</span></a><a href="../" style="display:block;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none;color:inherit"><strong style="display:block;font-size:14px;line-height:1.4">전체 계산기 51종</strong><span style="display:block;margin-top:3px;font-size:12px;color:var(--ink-3)">생활 계산기 모아 보기</span></a></div>
   </section>
 
-  <footer class="foot">
+  
+  <section class="pk-guide" aria-labelledby="pkGuideTitle">
+  <!-- pk-guide/v1 — 실전 해설(원본 deploy/src/guides) -->
+  <style>
+  .pk-guide { max-width:880px; margin:44px auto 0; padding:0 2px 4px; text-align:left; word-break:keep-all; overflow-wrap:anywhere; }
+  .pk-guide > h2 { margin:0 0 6px; font-size:19px; letter-spacing:-.015em; }
+  .pk-guide .pk-g-lede { margin:0 0 18px; font-size:14.5px; line-height:1.8; color:var(--ink-2,#D6CFC2); }
+  .pk-guide h3 { margin:24px 0 6px; font-size:15.5px; letter-spacing:-.01em; }
+  .pk-guide p, .pk-guide li { font-size:14.5px; line-height:1.85; color:var(--ink-2,#D6CFC2); }
+  .pk-guide p { margin:0 0 10px; }
+  .pk-guide ul, .pk-guide ol { margin:0 0 12px; padding-left:20px; }
+  .pk-guide li { margin:4px 0; }
+  .pk-guide strong { color:var(--ink,#F2EDE4); }
+  .pk-guide table { width:100%; border-collapse:collapse; margin:10px 0 14px; font-size:13.5px; }
+  .pk-guide th, .pk-guide td { padding:8px 8px; border-bottom:1px solid var(--line,#2E2A25); text-align:left; vertical-align:top; word-break:keep-all; }
+  .pk-guide td:first-child { white-space:nowrap; }
+  .pk-guide th { color:var(--muted,#A39A8E); font-weight:500; font-size:12.5px; white-space:nowrap; }
+  .pk-guide .pk-g-note { margin:16px 0; padding:14px 16px; background:var(--surface,#1C1A17);
+    border:1px solid var(--line,#2E2A25); border-left:3px solid var(--brand,#C5A46D); border-radius:8px; }
+  .pk-guide .pk-g-note p:last-child { margin-bottom:0; }
+  .pk-guide details { margin:8px 0; padding:10px 14px; background:var(--surface,#1C1A17);
+    border:1px solid var(--line,#2E2A25); border-radius:8px; }
+  .pk-guide summary { cursor:pointer; font-size:14px; font-weight:600; color:var(--ink,#F2EDE4); }
+  .pk-guide details p { margin:8px 0 0; font-size:14px; }
+  @media (max-width:600px) { .pk-guide { margin-top:34px; } .pk-guide th, .pk-guide td { padding:7px 5px; } }
+</style>
+<h2 id="pkGuideTitle">현장에서 전선 굵기를 정하는 순서 — 전류, 전압강하, 허용전류, 차단기</h2>
+<p class="pk-g-lede">전선 굵기는 ‘감’으로 고르는 것이 아니라 네 단계를 순서대로 통과해야 정해집니다. 부하전류를 먼저 구하고, 전압강하로 굵기를 올리고, 마지막에 허용전류와 차단기로 확정합니다. 순서를 바꾸면 과다 설계가 되거나 반대로 보호가 안 됩니다.</p>
+
+<h3>1단계 — 부하전류</h3>
+<p>전력(kW)만 알고 있다면 전류부터 구합니다. 단상 220V는 <strong>I = P ÷ (220 × 역률)</strong>, 삼상 380V는 <strong>I = P ÷ (√3 × 380 × 역률)</strong>입니다. 역률을 빼먹으면 실제보다 전류를 작게 잡게 됩니다. 히터처럼 역률이 1에 가까운 부하는 차이가 작지만, 모터·형광등·인버터 부하는 역률이 0.8~0.9라 전류가 10~20% 커집니다.</p>
+<p>예: 단상 220V, 4.4kW, 역률 1 → 20.0A. 같은 4.4kW라도 역률 0.85라면 23.5A가 됩니다.</p>
+
+<h3>2단계 — 전압강하</h3>
+<p>KEC 232.3.9는 저압 수전 설비에서 조명 3%, 기타 5%(고압 이상 수전은 조명 6%, 기타 8%)를 넘지 않도록 정하고 있습니다. 구리 연동선의 약산식은 다음과 같습니다.</p>
+<ul>
+  <li>단상 2선: <strong>e = 35.6 × L × I ÷ (1,000 × A)</strong></li>
+  <li>삼상 3선·4선: <strong>e = 30.8 × L × I ÷ (1,000 × A)</strong></li>
+</ul>
+<p>여기서 L은 <strong>한 방향 거리(m)</strong>입니다. 케이블 왕복 길이를 L에 넣으면 전압강하가 두 배로 계산되어 필요 이상으로 굵은 전선을 쓰게 됩니다. 현장에서 가장 흔한 실수입니다.</p>
+<p><strong>예시</strong> — 단상 20A, 거리 30m, 2.5㎟라면 e = 35.6 × 30 × 20 ÷ (1,000 × 2.5) = 8.54V. 220V의 3.9%로, 조명(3%)에는 부족하고 기타 부하(5%)에는 들어옵니다. 조명 회로라면 4㎟로 올려 5.34V(2.4%)로 맞춰야 합니다.</p>
+<p>거리가 100m를 넘으면 초과 1m당 0.005%(최대 0.5%)를 허용치에 더해 줍니다. 150m면 조명 허용치가 3.25%가 됩니다.</p>
+
+<h3>3단계 — 허용전류</h3>
+<p>전압강하를 통과해도 전선이 뜨거워지면 안 됩니다. KS C IEC 60364-5-52의 표는 <strong>주위온도 30℃, 공기 중 1회로</strong> 기준이므로, 실제 포설 조건에 맞춰 보정해야 합니다.</p>
+<ul>
+  <li>주위온도 보정(표 B.52.14) — 여름 옥내 배관은 30℃를 넘는 경우가 많습니다.</li>
+  <li>회로 집합 감소(표 B.52.17) — 같은 관·트레이에 여러 회로가 들어가면 전류를 줄여야 합니다.</li>
+  <li>포설 방식 — 벽체 매립, 단열재 접촉, 트레이, 지중 매설은 각각 계수가 다릅니다.</li>
+</ul>
+<p>보정 후의 허용전류를 IZ라고 하면, 차단기 정격 IN은 IB ≤ IN ≤ IZ를 만족해야 합니다. 전압강하로 굵기를 올리면 허용전류는 대개 자동으로 충족되지만, 짧은 거리·큰 부하에서는 허용전류가 먼저 걸립니다.</p>
+
+<h3>4단계 — 차단기</h3>
+<p>KEC 212.4.1은 IB ≤ IN ≤ IZ와 함께 I2 ≤ 1.45 IZ를 요구합니다. 산업용 배선차단기·누전차단기는 I2 = 1.3 IN, 주택용 배선차단기는 I2 = 1.45 IN으로 봅니다. 그래서 같은 회로라도 주택용 차단기를 쓰면 허용전류 여유가 더 필요합니다.</p>
+<p>차단기 정격은 부하전류보다 한 단계 위(20A 부하 → 20A 또는 30A)에서 시작하고, 전동기라면 기동전류와 기동 시 전압강하를 별도로 검토합니다. 이 계산기는 기동 특성과 단락전류 차단용량을 다루지 않으므로, 전동기가 달린 회로는 제조사 기술자료와 보호협조 검토가 필요합니다.</p>
+
+<h3>중성선과 접지도 함께 본다</h3>
+<p>상도체가 16㎟ 이하면 중성선은 같은 굵기, 35㎟ 이하면 16㎟, 35㎟ 초과면 상도체의 1/2 이상을 씁니다(KEC 142.3.2 표 142.3-1). 고조파가 많은 부하(인버터·LED·컴퓨터)가 많으면 중성선에 전류가 겹치므로 별도 검토가 필요합니다.</p>
+
+<h3>현장 체크리스트</h3>
+<ol>
+  <li>부하 용량은 ‘설치 용량’이 아니라 ‘실제 동시 사용 용량’으로 잡았는지</li>
+  <li>거리는 한 방향인지, 왕복을 두 번 넣지 않았는지</li>
+  <li>조명 회로인지 기타 회로인지 — 허용 전압강하가 3%와 5%로 갈립니다</li>
+  <li>여름 주위온도와 같은 관·트레이의 회로 수를 보정했는지</li>
+  <li>차단기 정격과 허용전류의 관계(IZ ≥ IN)를 확인했는지</li>
+</ol>
+
+<div class="pk-g-note">
+  <p><strong>기준</strong> — KEC 232.3.9 표 232.3-1(전압강하), KS C IEC 60364-5-52 부속서 B(허용전류), KEC 212.4.1(보호장치), KEC 142.3.2(중성선). 표 값은 기준 조건에서의 설계 참고값이며, 고조파가 많은 부하·지중 매설·60℃ 이상 고온·병렬 도체는 별도 검토가 필요합니다. 최종 선정은 전기안전관리자와 설계도서, 제조사 카탈로그로 확정하세요.</p>
+</div>
+  </section>
+<footer class="foot">
     <div class="foot__links">
       <a href="../">전체 앱</a>
       <span aria-hidden="true">·</span>
@@ -649,6 +721,8 @@
     <p class="copy">© 2026 이안이 아빠의 공간 · ufssdf987-creator.github.io</p>
   
       <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
+    
+      <p class="pk-legal" style="margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line,rgba(148,163,184,.28));font-size:12.5px;line-height:1.8;color:var(--ink-3,#A39A8E)"><!-- pk-legal/v1 --><a href="/about/" style="color:inherit">소개</a> <span aria-hidden="true">·</span> <a href="/privacy/" style="color:inherit">개인정보처리방침</a> <span aria-hidden="true">·</span> <a href="/contact/" style="color:inherit">문의</a></p>
     </footer>
 </div>
 
