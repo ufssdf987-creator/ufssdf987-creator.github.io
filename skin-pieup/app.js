@@ -412,6 +412,22 @@
       });
     });
 
+    // 캡처 더 보기/접기 — 기본 6장만 노출하고 나머지는 버튼으로 펼칩니다.
+    $$('.shots__more').forEach(function (btn) {
+      var grid = document.getElementById(btn.getAttribute('data-target'));
+      if (!grid) return;
+      var total = grid.querySelectorAll('figure').length;
+      var label = btn.querySelector('.shots__more-label');
+      if (total <= 6) { btn.hidden = true; return; }
+      if (label) label.textContent = '전체 ' + total + '장 더 보기';
+      btn.addEventListener('click', function () {
+        var open = !grid.classList.toggle('is-collapsed');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (label) label.textContent = open ? '접기' : '전체 ' + total + '장 더 보기';
+        track('proof_more', { set: grid.id, open: open });
+      });
+    });
+
     var lb = $('#lightbox');
     if (!lb) return;
     var img = $('#lightboxImg');

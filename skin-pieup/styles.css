@@ -1723,6 +1723,31 @@ html[data-theme="dark"] .cta { background: linear-gradient(135deg, #2a1a22, #5a2
 .shot figcaption b { font-size: 11.5px; font-weight: 800; color: var(--plum); letter-spacing: -.01em; }
 .shot figcaption span { font-size: 11px; font-weight: 700; color: var(--rose-deep); }
 
+/* 캡처가 쌓여도 한 화면이 길어지지 않게 — 기본 6장만 보여 주고 ‘전체 더 보기’로 펼침 */
+.shots.is-collapsed > figure:nth-of-type(n + 7) { display: none; }
+.shots__more {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 11px 12px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--rose-deep);
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.shots__more:hover { background: var(--surface-2); }
+.shots__more:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+.shots__more svg { transition: transform .2s; }
+.shots:not(.is-collapsed) .shots__more svg { transform: rotate(180deg); }
+
 .proof__note { margin: 12px 0 0; font-size: 11.5px; color: var(--ink-3); line-height: 1.6; }
 .proof__note b { color: var(--ink-2); }
 
@@ -1789,6 +1814,7 @@ body.lb-open { overflow: hidden; }
   .shot figcaption b { font-size: 11px; }
   .proof__tab { font-size: 12.5px; padding: 10px 6px; }
   .proof__tab em { font-size: 10.5px; padding: 1px 6px; }
+  .shots__more { font-size: 12px; padding: 10px; }
 }
 
 /* ── 무료 가입 ≠ 장려금 · 다음 단계 ─────────────────────── */
