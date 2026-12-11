@@ -1,0 +1,182 @@
+<style>body.item-view .Blog .post-body::first-letter{float:none;font-size:inherit;font-weight:inherit;line-height:inherit;margin-right:0;}</style>
+<img src="https://ufssdf987-creator.github.io/img/blogger/b94/b94-0-summary.png" alt="1세대 1주택 양도세 요약 카드 - 거주기간별 장기보유특별공제와 양도세, 2029년부터 보유 공제가 빠지는 개편" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">8억에 사서 15억에 파는 집, 보유 10년 기준입니다. 산 날부터 살았는지가 금액을 바꿉니다.</p>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:8px; font-size:13px; line-height:1.7; margin:0 0 22px; padding:12px 14px;">이 글에는 제가 직접 만든 계산기와 크몽에서 판매 중인 전자책 안내가 포함되어 있습니다. 가격과 구성은 2026년 12월 11일 기준입니다.</div>
+<p>1가구 1주택이면 양도세가 없다는 말은 절반만 맞습니다. 비과세는 세 가지 요건을 동시에 채워야 하고, 하나라도 어긋나면 12억 이하의 집도 과세됩니다.</p>
+<p>게다가 2026년 12월 2일 국회를 통과한 개정으로, 2028년부터는 '얼마나 보유했나'보다 <strong>'얼마나 살았나'</strong>가 세금을 정합니다.</p>
+<p>오늘은 1주택자가 실제로 세금을 맞는 세 가지 경우와, 그 앞에 놓인 날짜를 계산기로 확인해 보겠습니다.</p>
+
+<h2>1. 비과세는 세 요건을 동시에 채워야 합니다</h2>
+<p>먼저 기준을 정확히 두고 가겠습니다. 1세대 1주택 비과세는 다음을 모두 만족해야 합니다.</p>
+<p>첫째, <strong>2년 이상 보유</strong>. 둘째, 취득할 때 그 집이 조정대상지역이었다면 <strong>2년 이상 거주</strong>. 셋째, <strong>양도가액 12억 원 이하</strong>. 넷째, 말이 1주택이지 판정은 <strong>세대 단위</strong>입니다.</p>
+<table style="border-collapse:collapse; font-size:15px; margin:8px 0 18px; width:100%;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">요건</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">내용</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">어긋나면</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">보유</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2년 이상</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2년 미만은 60%, 1년 미만은 70%</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">거주</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">취득 당시 조정대상지역이면 2년 이상</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">전액 과세</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">가격</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">양도가액 12억 원 이하</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">초과분만 안분 과세</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">세대</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">본인·배우자·세대원 합쳐 1주택</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">다주택으로 판정</td>
+</tr>
+</tbody>
+</table>
+<p>세 번째 줄이 오늘의 핵심입니다. 12억을 넘으면 전부 과세가 아니라, 넘는 부분만 잘라서 과세합니다. 반대로 12억 이하라도 앞의 두 요건이 어긋나면 과세됩니다.</p>
+
+<h2>2. 실수 1 — "1채니까 1주택"</h2>
+<p>가장 많이 새는 곳입니다. 1주택 판정은 집이 몇 채인지가 아니라, <strong>세대가 몇 채를 가졌는지</strong>입니다.</p>
+<p>본인 명의로 한 채뿐이어도, 배우자나 함께 사는 세대원 명의로 집이 있으면 세대 기준으로는 2주택입니다. 부모님 집에 주민등록이 얹혀 있는 성인 자녀가 집을 산 경우도 세대 구성에 따라 결과가 달라집니다.</p>
+<p>일시적 2주택처럼 인정되는 예외도 있습니다. 새집을 사고 종전 집을 정해진 기한 안에 파는 경우인데, 기한은 지역과 취득 시점에 따라 달라집니다. 기한을 넘기면 그때부터는 그냥 2주택입니다.</p>
+<p>상속으로 받은 집도 마찬가지입니다. 일정 요건에서 주택 수에서 빠지지만, 요건을 벗어나면 다시 2주택으로 돌아옵니다. "상속이니 괜찮다"고 단정할 수 없는 이유입니다.</p>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:8px; font-size:14px; line-height:1.75; margin:18px 0; padding:14px 16px;"><strong>분양권·입주권도 셉니다</strong><br>주택 수를 셀 때 분양권과 조합원입주권도 들어갑니다. 청약에 당첨된 상태에서 기존 집을 팔면, 그 시점의 주택 수로 판정합니다.</div>
+
+<h2>3. 실수 2 — "12억 넘으면 다 세금"</h2>
+<p>반대 방향의 실수도 많습니다. 12억을 넘으면 집값 전체에 세금이 붙는다고 생각하는 경우입니다.</p>
+<p>실제로는 넘는 비율만큼만 잘라서 과세합니다. 8억에 사서 15억에 팔면 양도차익 7억 원인데, 초과분 비율이 20%(15억 중 12억 초과 3억)이므로 과세 대상 차익은 1억 4,000만 원입니다.</p>
+<p>여기에 장기보유특별공제를 <strong>같은 비율로 줄여서</strong> 적용합니다. 공제 80%를 다 적용하는 게 아니라, 안분된 차익에 80%를 적용하는 구조입니다.</p>
+<img src="https://ufssdf987-creator.github.io/img/blogger/b94/b94-1-result.png" alt="양도소득세 계산 결과 - 15억 양도 8억 취득 보유 10년 거주 10년 1세대 1주택, 과세대상 차익 1억 4,000만원 장특공 80% 과세표준 2,550만원 양도세 282만 1,500원" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">15억에 팔았는데 세금은 282만 1,500원입니다. 12억 초과분 20%만 과세하고, 공제도 같은 비율로 줄인 결과입니다.</p>
+<p>계산을 따라가 보면 이렇습니다. 과세 대상 차익 1억 4,000만 원에서 장특공 80%(1억 1,200만 원)를 빼고, 기본공제 250만 원을 빼면 과세표준 2,550만 원. 여기에 15%를 적용해 256만 5,000원, 지방소득세 10%를 더해 <strong>282만 1,500원</strong>입니다.</p>
+<p>집값이 15억인데 세금이 282만 원이라니 이상하게 들릴 수 있습니다. 그런데 여기엔 조건이 있습니다. <strong>10년을 보유하고, 10년을 실제로 살았을 때</strong>입니다. 이 두 번째 조건이 다음 이야기입니다.</p>
+
+<h2>4. 실수 3 — "살고 있으면 공제는 그대로"</h2>
+<p>장기보유특별공제는 1세대 1주택자에게 보유 연 4%, 거주 연 4%를 각각 최대 40%씩, 합쳐 80%까지 줍니다. 여기서 <strong>거주 연 4%는 2년 이상 실제로 거주해야</strong> 적용됩니다.</p>
+<p>같은 집, 같은 값, 같은 보유 10년인데 거주 기간만 바꿔 보겠습니다.</p>
+<img src="https://ufssdf987-creator.github.io/img/blogger/b94/b94-2-live2.png" alt="거주 2년으로 계산한 양도소득세 - 15억 양도 8억 취득 보유 10년 거주 2년, 장특공 48% 과세표준 7,030만원 총 납부액 1,222만 3,200원" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">보유는 10년인데 거주가 2년이면 공제율이 48%로 떨어지고, 세금은 1,222만 3,200원이 됩니다.</p>
+<p>차이가 <strong>940만 1,700원</strong>입니다. 10년 동안 집값이 오른 것도 같은데, 그 집에 살았는지가 이 금액을 갈랐습니다.</p>
+<table style="border-collapse:collapse; font-size:15px; margin:8px 0 18px; width:100%;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">거주기간</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">장특공</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">양도세 + 지방세</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">거주 없음</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">20%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2,517만 3,500원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2년</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">48%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">1,222만 3,200원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">5년</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">60%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">778만 8,000원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">10년</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">80%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><strong>282만 1,500원</strong></td>
+</tr>
+</tbody>
+</table>
+<p>거주가 2년 미만이면 표2 자체를 못 씁니다. 이때는 일반 공제(표1)가 적용돼 보유 10년이어도 20%입니다. 위 표의 첫 줄이 그 경우입니다.</p>
+<p>여기서 흔한 착각이 하나 있습니다. 전입신고를 옮기지 않고 실제로만 살았다면 거주로 인정되지 않습니다. 반대로 전입만 옮기고 살지 않았어도 인정되지 않습니다. 주민등록과 실거주가 같이 있어야 합니다.</p>
+
+<h2>5. 2028년부터는 '보유'가 빠집니다</h2>
+<p>여기까지가 현행입니다. 2026년 12월 2일 의결된 개정은 이 구조를 바꿉니다.</p>
+<p>장기보유특별공제가 <strong>장기거주 소득공제</strong>로 바뀝니다. 2028년 양도분부터 1세대 1주택은 보유 연 2%·거주 연 6%, 2029년부터는 <strong>보유분이 사라지고 거주 연 8%만</strong> 남습니다.</p>
+<table style="border-collapse:collapse; font-size:15px; margin:8px 0 18px; width:100%;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">양도 시기</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">공제율 (보유 10년·거주 2년)</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">예상 총부담</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2027년까지</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">48% (보유 40 + 거주 8)</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">1,222만 3,200원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2028년</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">32% (보유 20 + 거주 12)</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">1,870만 5,500원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2029년부터</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">16% (거주 16)</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><strong>2,732만 9,500원</strong></td>
+</tr>
+</tbody>
+</table>
+<p>같은 집을 2년만 늦게 팔았을 때 세금이 <strong>1,510만 6,300원</strong> 늘어납니다. 집값이 그대로여도 그렇습니다.</p>
+<p>공제 한도도 함께 줄어듭니다. 2028년에는 20억 원, 2029년부터는 10억 원입니다. 지금은 한도가 사실상 걸리지 않지만, 고가 주택은 앞으로 걸립니다.</p>
+<div style="background:#fffbeb; border:1px solid #fde68a; border-left:4px solid #f59e0b; border-radius:8px; font-size:14px; line-height:1.75; margin:18px 0; padding:14px 16px;"><strong>여기서 갈립니다</strong><br>2027년에 팔면 아직 현행입니다. 개편은 <strong>2028년 1월 1일 이후 양도분</strong>부터 적용됩니다. 개정안은 12월 2일 의결됐고 아직 공포 전이라, 금액은 공포 이후 확정됩니다.</div>
+
+<h2>6. 안 살았으면 공제가 0%가 되는 날</h2>
+<p>2029년부터는 보유 기간이 공제에서 빠지니까, 살지 않은 집은 공제율이 극단적으로 낮아집니다.</p>
+<p>위 표의 조건(보유 10년, 거주 2년)에서 공제율이 48%에서 16%로 내려갔습니다. 여기서 거주가 0년이면 0%입니다. 10년을 보유해도, 한 번도 살지 않았다면 공제는 없습니다.</p>
+<p>이건 임대를 놓고 있는 1주택자에게 직접적인 이야기입니다. 지금은 보유만 해도 연 4%씩 공제를 받았지만, 2029년 이후에는 그 40%가 사라집니다.</p>
+<img src="https://ufssdf987-creator.github.io/img/blogger/b94/b94-7-faq.png" alt="양도세 자주 묻는 질문 - 15억에 팔면 세금이 얼마인지, 거주를 2년 못 채우면 어떻게 되는지, 일시적 2주택과 상속주택 사례" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">계산기 안의 질문 코너에서 7억에 사서 15억에 파는 경우를 계산한 예시입니다. 조건이 다르면 금액도 달라집니다.</p>
+<p>다만 예외도 있습니다. 취학이나 근무, 질병 같은 부득이한 사유로 다른 시·군으로 옮겨 산 기간은 최대 4년까지 거주기간으로 인정됩니다. 요건은 1년 이상 계속 살던 집에서, 고등학교·대학교 취학이나 직장 변경·전근 같은 사유로 다른 시·군으로 이사한 경우입니다.</p>
+<p>어린이집으로 쓴 기간과 공동주택 리모델링 공사기간의 50%도 거주기간으로 인정됩니다. 다만 이렇게 인정받은 기간은 <strong>공제율 계산에만</strong> 쓰입니다. 비과세의 2년 거주요건에는 쓰이지 않습니다.</p>
+
+<h2>7. 1주택자가 같이 봐야 할 세 가지</h2>
+<p>같은 날 의결된 것 중 1주택자에게 직접 닿는 내용이 세 개 더 있습니다.</p>
+<img src="https://ufssdf987-creator.github.io/img/blogger/b94/b94-4-2027.png" alt="2027년 부동산 세제 변경 - 양도세 다주택 중과 한시 완화, 60세 이상 1주택자 감면, 장기보유특별공제 개편, 종부세 1세대 1주택 실거주 기본공제 14억" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">계산기 안의 2027년 변경 요약입니다. 이 계산기는 2026년 세율·공제 기준으로 동작합니다.</p>
+<p><strong>첫째, 종합부동산세 기본공제</strong>입니다. 2027년 6월 1일 과세분부터 1세대 1주택 실거주자는 12억 원에서 <strong>14억 원</strong>으로 올라갑니다. 비거주자는 12억 원 그대로입니다. 같은 1주택인데 살았는지가 2억 원을 가릅니다.</p>
+<p><strong>둘째, 고령 1주택자 양도세 감면</strong>입니다. 나이 요건이 만 65세에서 <strong>만 60세</strong>로 내려갑니다. 2027년 양도분은 50%(5억 원 한도), 2028년 양도분은 30%(3억 원 한도)입니다. 수도권 집을 팔고 비수도권으로 이주하는 등의 요건이 붙습니다.</p>
+<p><strong>셋째, 다주택 중과의 한시 완화</strong>입니다. 2주택자가 조정대상지역 집을 팔면 중과세율이 지금 20%포인트인데, 2027년 양도분은 5%포인트, 2028년은 10%포인트로 낮아집니다. 3주택 이상은 30%포인트에서 10%포인트, 15%포인트로 줄어듭니다.</p>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:8px; font-size:14px; line-height:1.75; margin:18px 0; padding:14px 16px;"><strong>2027년이 마지막 완화 구간입니다</strong><br>중과 완화는 2028년까지입니다. 1주택자는 관계없지만, 정리하려는 집이 두 채라면 이 기간이 판단의 기준이 됩니다.</div>
+
+<h2>8. 10년 이상 산 1주택자는 기본공제가 10배</h2>
+<p>개정안에는 1주택자에게 유리한 조항도 있습니다. 거주기간이 <strong>10년 이상</strong>이고 양도가액이 <strong>30억 원 이하</strong>인 1세대 1주택은 양도소득 기본공제가 연 250만 원에서 <strong>2,500만 원</strong>으로 올라갑니다.</p>
+<p>기본공제는 과세표준에서 빼는 금액이라, 2,500만 원이 늘면 세율 구간이 내려가면서 세금이 줄어듭니다. 10년 넘게 산 집을 팔 때 이 조항을 모르면 손해입니다.</p>
+<p>그래서 계산할 때는 세 가지를 같이 넣어야 합니다. 보유기간, 거주기간, 그리고 양도 시점입니다. 세 번째를 빼먹으면 현행 기준으로 계산해 놓고 2028년에 팔아서 금액이 달라지는 일이 생깁니다.</p>
+
+<h2>9. 세 숫자만 넣으면 바로 나옵니다</h2>
+<p>양도가액, 취득가액, 보유·거주 기간. 이 세 가지만 넣으면 장특공제율과 양도세가 바로 나옵니다.</p>
+<p>12억 초과분 안분, 거주기간별 공제 비교, 고가주택 판정까지 같이 계산됩니다. 2027년 변경 사항도 같은 화면에 정리되어 있습니다.</p>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:10px; margin:26px 0 14px; padding:18px 20px;">
+<p style="color:#111827; font-size:17px; font-weight:bold; line-height:1.5; margin:0 0 8px;">부동산 세금 계산기 (취득세·양도세·증여세)</p>
+<p style="color:#4b5563; font-size:14px; line-height:1.75; margin:0 0 14px;">양도차익·장특공제 표1·표2·12억 초과분 안분 · 거주기간별 비교 · 취득세·증여세까지 한 화면 · 설치 없이 바로</p>
+<p style="margin:0;"><a href="https://ufssdf987-creator.github.io/property-tax/" style="background:#ff7357; border-radius:8px; color:#111111; display:inline-block; font-size:14px; font-weight:bold; padding:12px 20px; text-decoration:none;" target="_blank" rel="noopener">내 양도세 계산하기</a></p>
+</div>
+
+<h2>10. 요건을 표로 정리해 둔 자료</h2>
+<p>이 글은 1주택자가 세금을 맞는 경우만 다뤘습니다. 실제로는 일시적 2주택의 기한, 상속주택, 환산취득가액, 부담부증여까지 갈래가 많습니다.</p>
+<p>그 판단을 표로 정리해 둔 자료가 있습니다. <strong>2026 부동산 취득세 양도세 증여세 절세 가이드</strong>(12,000원)로, 8개 장과 부록 4종, 본문 23쪽입니다. 3장이 1세대 1주택 비과세의 세 요건과 12억 초과 계산 여섯 단계, 5장이 장특공제 표1·표2와 사례, 8장에 2027년 개편안이 들어 있습니다.</p>
+<p>세법은 해마다 바뀌니, 실제 신고 전에는 국세청 안내와 홈택스 모의계산으로 한 번 더 대조하시는 게 안전합니다.</p>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:10px; margin:26px 0 14px; padding:18px 20px;">
+<p style="color:#111827; font-size:17px; font-weight:bold; line-height:1.5; margin:0 0 8px;">2026 부동산 취득세 양도세 증여세 절세 가이드</p>
+<p style="color:#4b5563; font-size:14px; line-height:1.75; margin:0 0 14px;">8개 장 + 부록 4종 · 본문 23쪽 · 1세대 1주택 세 요건 · 12억 초과 6단계 · 장특공제 표1·표2 · 12,000원</p>
+<p style="margin:0;"><a href="https://kmong.com/gig/880312" style="background:#ff7357; border-radius:8px; color:#111111; display:inline-block; font-size:14px; font-weight:bold; padding:12px 20px; text-decoration:none;" target="_blank" rel="noopener">크몽에서 보기</a></p>
+</div>
+
+<div style="border-top:1px solid #dddddd; margin-top:34px; padding-top:22px;">
+<p style="font-size:20px; font-weight:bold; color:#111827; line-height:1.5; margin:0 0 12px;">마지막으로</p>
+<p>1주택자가 세금을 맞는 이유는 대개 세 가지 중 하나입니다. 세대 기준이 1주택이 아니었거나, 12억 안분을 모르고 겁먹었거나, 살지 않은 기간을 공제로 착각한 경우입니다.</p>
+<p>그리고 이제 날짜가 하나 더 붙었습니다. 2028년 이후에 팔면 공제의 기준이 보유에서 거주로 옮겨갑니다.</p>
+<p>오늘 확인할 것은 두 가지입니다. 내가 그 집에 실제로 몇 년을 살았는지, 그리고 그 숫자가 등본에 남아 있는지.</p>
+</div>
+
+<div style="border-top:1px solid #dddddd; margin-top:34px; padding-top:18px;">
+<p style="color:#6b7280; font-size:13px; margin:0 0 8px;">같이 보면 좋은 글</p>
+<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://ufssdf987.blogspot.com/2026/12/1200-132-4-3.html" style="color:#b91c1c; text-decoration:underline;">주담대 이자 1,200만 원 냈는데 세금은 132만 원만 줄었습니다｜공제 한도가 4배 갈리는 조건 3가지</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/2-4200-15-3180.html" style="color:#b91c1c; text-decoration:underline;">전세금 2억, 이사부터 하면 순위를 잃습니다｜내용증명 4,200원부터 지급명령 15만 3,180원까지</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/1000-0-250-12.html" style="color:#b91c1c; text-decoration:underline;">이익 1,000만 원인데 세금 0원?｜해외주식 양도세 250만 원 공제와 12월 손익통산 순서</a></p>
+</div>

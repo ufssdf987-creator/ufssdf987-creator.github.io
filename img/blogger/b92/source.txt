@@ -1,0 +1,228 @@
+<style>body.item-view .Blog .post-body::first-letter{float:none;font-size:inherit;font-weight:inherit;line-height:inherit;margin-right:0;}</style>
+<img src="https://ufssdf987-creator.github.io/img/blogger/b92/b92-0-summary.png" alt="근로·자녀장려금 경계 세 곳 요약 카드 - 소득 기준선, 재산 1억 7,000만 원, 재산 2억 4,000만 원과 2026년 귀속 가구유형별 소득 기준·최대 지급액" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">2026년 소득분 기준입니다. 지금 준비하는 신청은 2027년 5월에 열립니다.</p>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:8px; font-size:13px; line-height:1.7; margin:0 0 22px; padding:12px 14px;">이 글에는 제가 직접 만든 계산기와 크몽에서 판매 중인 전자책 안내가 포함되어 있습니다. 가격과 구성은 2026년 12월 11일 기준입니다.</div>
+<p>근로장려금은 '소득이 적으면 받는 돈'이 아닙니다. 같은 소득이라도 재산이 1억 7,000만 원을 넘는 순간 산정액의 절반만 나오고, 소득이 기준선을 1원이라도 넘으면 0원이 됩니다.</p>
+<p>그래서 탈락하는 사람의 상당수는 조건을 몰라서가 아니라, <strong>어느 숫자가 경계인지</strong> 몰라서 놓칩니다.</p>
+<p>오늘은 금액이 꺾이는 세 지점을 제가 만든 계산기로 직접 계산해 보겠습니다. 재산 100만 원 차이로 242만 원이 사라지는 지점부터 시작하겠습니다.</p>
+
+<h2>1. 지금 준비할 건 2025년이 아니라 2026년 소득입니다</h2>
+<p>먼저 시기를 정리해야 합니다. 근로장려금은 한 해 소득을 다음 해에 신청하는 구조라, 올해 안에 움직일 일과 내년 5월에 움직일 일이 섞여 있습니다.</p>
+<p>2025년 소득분의 마지막 창구였던 기한 후 신청은 <strong>2026년 12월 1일</strong>에 닫혔습니다. 이 창구로 낸 신청은 산정액의 95%만 지급되고, 국세청 안내 기준 지급은 2027년 1월 15일입니다. 정기신청분은 이미 2026년 8월 27일에 지급됐습니다.</p>
+<p>그래서 지금 준비할 것은 <strong>2026년 소득분</strong>입니다. 정기신청은 2027년 5월 1일부터 6월 1일까지이고, 이때 적용되는 기준은 아직 현행 그대로입니다.</p>
+<p>국회에서 통과된 개정 기준은 2027년에 번 소득부터 적용됩니다. 정기신청으로 개정 기준을 처음 받는 시점은 <strong>2028년 5월</strong>입니다.</p>
+<table style="border-collapse:collapse; font-size:15px; margin:8px 0 18px; width:100%;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">신청 시기</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">대상 소득</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">적용 기준</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2027년 9월 반기신청</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2027년 상반기 근로소득</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">개정</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><strong>2027년 5월 정기신청</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><strong>2026년 소득</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><strong>현행</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2028년 5월 정기신청</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2027년 소득</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">개정</td>
+</tr>
+</tbody>
+</table>
+<div style="background:#fffbeb; border:1px solid #fde68a; border-left:4px solid #f59e0b; border-radius:8px; font-size:14px; line-height:1.75; margin:18px 0; padding:14px 16px;"><strong>여기서 갈립니다</strong><br>2027년 5월에 신청하면서 개정 금액을 기대하면 안 됩니다. 그 신청은 2026년 소득분이라 <strong>지금 기준</strong>으로 계산됩니다.</div>
+
+<h2>2. 첫 번째 경계 — 재산 1억 7,000만 원</h2>
+<p>가장 많이 놓치는 지점입니다. 재산 합계가 <strong>1억 7,000만 원 이상 2억 4,000만 원 미만</strong>이면 산정된 금액의 <strong>50%만</strong> 지급합니다.</p>
+<p>홑벌이가구, 총급여 1,000만 원, 부양자녀 2명으로 계산해 보겠습니다. 근로장려금은 평탄구간에 들어가 최대액 285만 원, 자녀장려금은 1인당 100만 원씩 200만 원입니다. 합계 485만 원입니다.</p>
+<img src="https://ufssdf987-creator.github.io/img/blogger/b92/b92-1-result.png" alt="근로장려금 계산 결과 - 홑벌이가구 총급여 1,000만원 자녀 2명 재산 1억 6,900만원, 근로장려금 285만원 자녀장려금 200만원 합계 485만원" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">재산 1억 6,900만 원일 때입니다. 근로 285만 + 자녀 200만 = 485만 원.</p>
+<p>여기서 재산이 100만 원 늘어 1억 7,000만 원이 되면 어떻게 될까요. 같은 소득, 같은 자녀 수인데 결과가 이렇게 바뀝니다.</p>
+<img src="https://ufssdf987-creator.github.io/img/blogger/b92/b92-2-cut.png" alt="재산 1억 7,000만원으로 50% 감액된 계산 결과 - 근로장려금 1,425,000원 자녀장려금 1,000,000원 합계 242만 5,000원" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">재산이 100만 원 늘었을 뿐인데 485만 원이 242만 5,000원이 됐습니다.</p>
+<p>차액이 <strong>242만 5,000원</strong>입니다. 재산 100만 원이 늘어서 잃은 돈이 242만 원이면, 그 100만 원을 지키려고 애쓰는 게 오히려 손해일 수 있습니다.</p>
+<p>중요한 건 재산을 평가할 때 <strong>부채를 빼지 않는다</strong>는 점입니다. 주택담보대출이 2억 원 남아 있어도, 재산은 그대로 다 합산합니다. "빚이 있으니 괜찮겠지"가 통하지 않는 이유입니다.</p>
+
+<h2>3. 두 번째 경계 — 재산 2억 4,000만 원</h2>
+<p>1억 7,000만 원이 '반으로 줄어드는 선'이라면, 2억 4,000만 원은 '아예 끝나는 선'입니다. 재산 합계가 2억 4,000만 원 이상이면 신청 자체가 대상이 아닙니다.</p>
+<p>여기서 많이 걸리는 것이 전세금 평가입니다. 전세로 사는 집은 <strong>간주전세금(기준시가의 55%)과 실제 전세금 가운데 작은 금액</strong>으로 잡습니다. 전세금이 3억 원이어도 기준시가가 낮으면 그보다 적게 잡힙니다.</p>
+<p>반대로 부모님 땅이나 오래된 상가처럼 시가표준액이 낮게 잡히는 재산은 생각보다 적게 들어갑니다. 그래서 "우리는 재산이 넘을 리 없다"고 단정하기 전에, 기준일 재산을 한 번은 직접 더해 봐야 합니다.</p>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:8px; font-size:14px; line-height:1.75; margin:18px 0; padding:14px 16px;"><strong>기준일은 6월 1일입니다</strong><br>2026년 소득분은 2026년 6월 1일 현재 재산으로 판정합니다. 그 뒤에 집을 팔았거나 대출을 갚았어도 이 날짜 기준입니다.</div>
+
+<h2>4. 세 번째 경계 — 소득 기준선, 1원</h2>
+<p>세 번째는 소득입니다. 기준금액 <strong>미만</strong>이어야 하므로, 딱 그 금액이 되면 대상이 아닙니다.</p>
+<table style="border-collapse:collapse; font-size:15px; margin:8px 0 18px; width:100%;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">가구유형</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">소득 기준</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">최대 지급액</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">단독가구</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2,200만 원 미만</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">165만 원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">홑벌이가구</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">3,200만 원 미만</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">285만 원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">맞벌이가구</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">4,400만 원 미만</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">330만 원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">자녀장려금</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">총소득 7,000만 원 미만</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">자녀 1인당 100만 원</td>
+</tr>
+</tbody>
+</table>
+<p>홑벌이가구로 총급여 3,190만 원과 3,200만 원을 비교해 보겠습니다. 10만 원 차이입니다.</p>
+<img src="https://ufssdf987-creator.github.io/img/blogger/b92/b92-3-phase.png" alt="근로장려금 구간 그래프 - 점증 0~700만원 평탄 700~1,400만원 점감 1,400~3,200만원, 홑벌이가구 기준" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">소득이 늘면 같이 늘고(점증), 한동안 최대액에서 멈추고(평탄), 다시 줄어듭니다(점감).</p>
+<p>3,190만 원이면 산정액이 16,000원인데, 여기에 <strong>최소지급 보정</strong>이 붙어 3만 원이 됩니다. 점감구간에서 산정액이 1만 5,000원을 넘고 3만 원에 못 미치면 3만 원으로 올려 주는 규칙입니다.</p>
+<p>3,200만 원이 되면 산정액이 0원이 되고, 최소지급 보정도 붙지 않습니다. 10만 원을 더 벌어서 잃은 돈이 3만 원입니다.</p>
+<p>금액이 작아 보이지만, 이 3만 원이 붙느냐 마느냐가 신청 자체를 포기하게 만드는 경우가 많습니다. 실제로는 자녀장려금까지 함께 받는 가구가 많아서, 경계선 근처에서는 합계로 보면 차이가 더 커집니다.</p>
+
+<h2>5. 자격을 정하는 숫자와 금액을 정하는 숫자가 다릅니다</h2>
+<p>여기서 헷갈리면 계산이 계속 틀립니다. 두 숫자가 따로 있습니다.</p>
+<p><strong>총소득</strong>은 근로소득에 사업소득, 종교인소득, 기타소득, 이자·배당·연금소득을 모두 더한 금액입니다. 신청 자격, 즉 기준금액을 넘었는지를 판정할 때 씁니다.</p>
+<p><strong>총급여액 등</strong>은 근로소득, 사업소득, 종교인소득만 더한 금액입니다. 실제 지급액을 계산할 때 씁니다.</p>
+<p>그래서 국민연금이나 개인연금을 받는 50~60대는 연금까지 더한 총소득으로 자격을 먼저 확인해야 합니다. 근로소득만 보고 "기준 안에 든다"고 판단하면 심사에서 걸립니다.</p>
+<img src="https://ufssdf987-creator.github.io/img/blogger/b92/b92-5-check.png" alt="근로장려금 요건 판정 화면 - 소득요건 통과 총소득 31,900,000원, 재산요건 통과, 자녀장려금 해당 없음, 정기신청 산정액 100% 지급" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">요건은 네 줄로 갈립니다. 하나만 어긋나도 지급액이 0원이 됩니다.</p>
+<p>자녀장려금도 따로 봐야 합니다. 부양자녀가 있어도 총소득이 7,000만 원을 넘으면 지급되지 않고, 연말정산에서 받은 자녀세액공제 금액은 자녀장려금에서 차감됩니다.</p>
+<p>또 하나, 전문직 사업자와 그 배우자, 그리고 계속 근무하는 상용근로자로서 월 평균 근로소득이 500만 원 이상인 사람과 그 배우자는 근로장려금을 신청할 수 없습니다. 맞벌이 가구에서 한 사람만 여기 해당해도 결과가 달라집니다.</p>
+
+<h2>6. 신청 전에 준비하는 네 가지</h2>
+<p>경계를 알았으면 서류를 맞춰야 합니다. 실제로 신청 화면에서 막히는 곳은 네 군데입니다.</p>
+<p>첫째, <strong>원천징수영수증의 총급여액</strong>입니다. 회사가 발급한 총급여액이 그대로 총급여액 등이 됩니다. 사업소득이 섞여 있으면 총수입금액에 업종별 조정률을 곱해 더합니다. 조정률은 업종마다 다릅니다. 도매업 20%, 음식점업 40%, 인적용역 90%입니다.</p>
+<p>둘째, <strong>6월 1일 기준 재산</strong>입니다. 주택·토지의 시가표준액, 승용차 시가표준액, 전세금, 예금·주식·회원권까지 합칩니다. 부채는 빼지 않습니다.</p>
+<p>셋째, <strong>부양자녀 요건</strong>입니다. 18세 미만이고 연간 소득금액이 100만 원 이하여야 합니다. 자녀장려금은 신청서에 자녀를 적어야 계산되므로, 자녀 수를 비워 두면 근로장려금만 나옵니다.</p>
+<p>넷째, <strong>자녀세액공제 중복</strong>입니다. 연말정산에서 자녀세액공제를 받았다면 그 금액만큼 자녀장려금에서 차감됩니다. 홈택스 연말정산 결과에서 확인할 수 있습니다.</p>
+<div style="background:#fffbeb; border:1px solid #fde68a; border-left:4px solid #f59e0b; border-radius:8px; font-size:14px; line-height:1.75; margin:18px 0; padding:14px 16px;"><strong>신청은 세 창구</strong><br>안내문의 모바일 신청, 국세청 손택스 앱, ARS 전화(1544-9944)입니다. 통장 사본이나 카드 비밀번호를 요구하는 연락은 국세청이 아닙니다.</div>
+
+<h2>7. 2027년 소득분부터 기준이 이렇게 바뀝니다</h2>
+<p>2026년 12월 2일 국회 본회의에서 세법 개정안이 의결됐습니다. 아직 공포 전이지만, 근로장려금 기준은 이렇게 올라갑니다.</p>
+<table style="border-collapse:collapse; font-size:15px; margin:8px 0 18px; width:100%;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">가구유형</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">현행 소득 기준</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">개정 소득 기준</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">최대 지급액</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">단독가구</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2,200만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><strong>2,600만 원</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">165만 → <strong>180만 원</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">홑벌이가구</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">3,200만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><strong>3,700만 원</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">285만 → <strong>310만 원</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">맞벌이가구</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">4,400만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><strong>5,200만 원</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">330만 → <strong>360만 원</strong></td>
+</tr>
+</tbody>
+</table>
+<p>같은 소득을 두 기준에 넣으면 금액 차이가 이렇게 납니다. 재산이 1억 7,000만 원 미만이고 다른 소득이 없다고 가정한 값입니다.</p>
+<table style="border-collapse:collapse; font-size:15px; margin:8px 0 18px; width:100%;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">가구·총급여</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">현행</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">개정</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">차이</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">단독 1,500만</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">88만 9,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">116만 5,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">+27만 6,000원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">단독 2,100만</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">12만 7,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">53만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">+40만 3,000원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">홑벌이 2,400만</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">126만 7,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">175만 3,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">+48만 6,000원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">홑벌이 3,190만</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">3만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><strong>68만 8,000원</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">+65만 8,000원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">맞벌이 4,000만</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">48만 9,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">127만 1,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">+78만 2,000원</td>
+</tr>
+</tbody>
+</table>
+<img src="https://ufssdf987-creator.github.io/img/blogger/b92/b92-4-next.png" alt="2027년 귀속 개정안 비교 - 홑벌이가구 총급여 3,190만원 기준 근로장려금 688,000원" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">3,190만 원 그대로인데 2027년 소득이면 3만 원이 68만 8,000원이 됩니다.</p>
+<p>표의 금액은 조세특례제한법 계산식으로 직접 계산한 값입니다. 국세청은 소득을 10만 원 구간으로 나눈 산정표로 지급하기 때문에, 실제 금액은 수천 원 차이가 날 수 있습니다.</p>
+<p>주목할 부분은 맞벌이입니다. 최대 지급액 구간이 800만~1,700만 원에서 800만~1,800만 원으로 넓어져서, 부부 합산 1,800만 원인 가구는 두 기준 모두에서 최대액을 받습니다. 결혼해서 소득을 합쳤을 때 불리해지던 구간이 줄어드는 셈입니다.</p>
+
+<h2>8. 언제 넣고, 언제 들어오나</h2>
+<p>창구는 네 개입니다. 정기, 기한 후, 반기 상반기, 반기 하반기입니다.</p>
+<img src="https://ufssdf987-creator.github.io/img/blogger/b92/b92-6-schedule.png" alt="근로장려금 신청·지급 일정 - 정기 5.1~6.1 산정액 100%, 기한 후 6.2~12.1 산정액 95%, 반기 상반기 9.1~9.15 연간 산정액 35%, 반기 하반기 다음 해 3.1~3.15" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">2026년 신청분 기준입니다. 2027년 신청 일정은 국세청 공고로 확정됩니다.</p>
+<p>금액을 가장 많이 받는 창구는 정기신청입니다. 산정액 100%를 받고, 최근에는 법정 지급기한인 9월 말보다 앞당겨 지급됐습니다. 2026년 신청분은 8월 27일에 지급됐습니다.</p>
+<p>기한 후 신청은 95%입니다. 5%가 줄지만 못 받는 것보다는 낫습니다. 반기신청은 상반기분으로 연간 산정액의 35%를 먼저 받고, 다음 해 6월에 나머지를 정산합니다.</p>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:10px; margin:18px 0; padding:14px 16px; font-size:14px; line-height:1.75;"><strong>반기신청은 근로소득만 됩니다</strong><br>사업소득이나 종교인소득이 섞여 있으면 반기신청 대상이 아닙니다. 프리랜서·사업자 가구는 정기신청 한 번으로 가는 게 맞습니다.</div>
+
+<h2>9. 네 숫자만 넣으면 1분입니다</h2>
+<p>여기까지 읽고 "우리 집은 몇 년도 기준으로 얼마인지"가 궁금해졌다면, 계산기로 바로 확인할 수 있습니다.</p>
+<p>가구유형, 부부합산 총급여액 등, 자녀 수, 재산 합계 네 개만 넣으면 됩니다. 요건 네 줄 판정, 내가 어느 구간인지, 2027년 개정 기준으로 얼마가 되는지까지 같이 나옵니다.</p>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:10px; margin:26px 0 14px; padding:18px 20px;">
+<p style="color:#111827; font-size:17px; font-weight:bold; line-height:1.5; margin:0 0 8px;">근로장려금·자녀장려금 계산기</p>
+<p style="color:#4b5563; font-size:14px; line-height:1.75; margin:0 0 14px;">가구유형·총급여·자녀 수·재산으로 예상 수령액과 요건 판정 · 점증·평탄·점감 구간 표시 · 2027년 개정 기준 비교 · 설치 없이 바로</p>
+<p style="margin:0;"><a href="https://ufssdf987-creator.github.io/eitc/" style="background:#ff7357; border-radius:8px; color:#111111; display:inline-block; font-size:14px; font-weight:bold; padding:12px 20px; text-decoration:none;" target="_blank" rel="noopener">내 장려금 1분 계산하기</a></p>
+</div>
+
+<h2>10. 표로 정리해 둔 자료</h2>
+<p>이 글은 경계 세 곳만 다뤘습니다. 실제로는 가구원 범위, 기준일 셋, 반기 환수 사례, 서면 신청까지 확인할 것이 더 있습니다.</p>
+<p>그 과정을 순서대로 정리해 둔 자료가 있습니다. <strong>2026 근로장려금 자녀장려금 생활비 지원금 가이드</strong>(12,000원)로, 8개 장과 부록 4종, 본문 23쪽입니다. 가구 유형 판정부터 재산 1억 7,000만 원의 절벽, 사례별 계산, 신청 단계, 에너지바우처·통신비 감면 같은 생활비 지원금까지 담겨 있습니다.</p>
+<p>제도가 바뀌면 숫자가 달라지니, 신청 직전에 국세청 안내로 한 번 더 대조하시는 게 좋습니다.</p>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:10px; margin:26px 0 14px; padding:18px 20px;">
+<p style="color:#111827; font-size:17px; font-weight:bold; line-height:1.5; margin:0 0 8px;">2026 근로장려금 자녀장려금 생활비 지원금 가이드</p>
+<p style="color:#4b5563; font-size:14px; line-height:1.75; margin:0 0 14px;">8개 장 + 부록 4종 · 본문 23쪽 · 가구유형 판정 · 1억 7,000만 원 절벽 · 사례 여섯 · 신청 7단계 · 12,000원</p>
+<p style="margin:0;"><a href="https://kmong.com/gig/880441" style="background:#ff7357; border-radius:8px; color:#111111; display:inline-block; font-size:14px; font-weight:bold; padding:12px 20px; text-decoration:none;" target="_blank" rel="noopener">크몽에서 보기</a></p>
+</div>
+
+<div style="border-top:1px solid #dddddd; margin-top:34px; padding-top:22px;">
+<p style="font-size:20px; font-weight:bold; color:#111827; line-height:1.5; margin:0 0 12px;">마지막으로</p>
+<p>오늘 확인할 것은 세 개입니다. 재산이 1억 7,000만 원을 넘는지, 소득이 기준선에 얼마나 가까운지, 그리고 내가 어느 해 소득으로 신청하는지.</p>
+<p>세 번째를 놓치면 금액을 아예 잘못 계산합니다. 2027년 5월에 넣는 신청은 2026년 소득분이고, 지금 기준으로 계산됩니다.</p>
+<p>재산 100만 원 때문에 242만 원을 잃는 일은 생각보다 흔합니다. 신청 전에 한 번만 더해 보시면 됩니다.</p>
+</div>
+
+<div style="border-top:1px solid #dddddd; margin-top:34px; padding-top:18px;">
+<p style="color:#6b7280; font-size:13px; margin:0 0 8px;">같이 보면 좋은 글</p>
+<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://ufssdf987.blogspot.com/2026/11/12-1-2026.html" style="color:#b91c1c; text-decoration:underline;">12월 1일이 지나면 못 받습니다｜2026 근로장려금·자녀장려금 소득·재산 요건과 반기·기한 후 신청 총정리</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/12-18-2026-2027-1.html" style="color:#b91c1c; text-decoration:underline;">12월 18일에 닫힙니다｜2026 연말정산 미리보기로 환급액 확인하는 법과 2027년 1월 일정</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/1-12-4.html" style="color:#b91c1c; text-decoration:underline;">카드포인트 1원도 계좌로 들어옵니다｜12월에 확인해야 하는 숨은 돈 4곳과 조회 순서</a></p>
+</div>
