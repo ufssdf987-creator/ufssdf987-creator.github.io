@@ -6,7 +6,7 @@
  * disclosure : 대가성 고지 문구(카드·푸터에 그대로 노출).
  */
 window.APP_CONFIG = {
-  version: '1.3.6',
+  version: '1.4.0',
   siteName: '파이업 부업 가이드 · 룰루뷰 피부 루틴',
   siteUrl: 'https://ufssdf987-creator.github.io/skin-pieup/',
 
@@ -25,6 +25,13 @@ window.APP_CONFIG = {
     refund: 'https://pie-up.com/legal/refund',
     brand: 'https://lulubeu.co.kr/',
     hometax: 'https://www.hometax.go.kr/'
+  },
+
+  /* 크리에이터 합류 배지 — 숫자·기간만 고치면 상단·가입 버튼 위 배지가 함께 바뀝니다. */
+  creators: {
+    count: 3,
+    start: '12/10~11',
+    asOf: '12/11'
   },
 
   share: {

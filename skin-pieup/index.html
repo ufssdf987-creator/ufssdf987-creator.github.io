@@ -43,7 +43,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=1.3.6">
+<link rel="stylesheet" href="styles.css?v=1.4.0">
 <script>
   /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
   (function () {
@@ -63,13 +63,13 @@
   "applicationCategory": "HealthApplication",
   "operatingSystem": "Any",
   "inLanguage": "ko",
-  "description": "매일 장려금이 진짜 찍히는지 실제 적립·통장 입금 캡처 49장으로 먼저 확인하는 파이업(PIE-UP) 부업 정리. 카톡·DM으로 따로 문의할 필요 없이 이 페이지 하나만 읽고 따라 하면 끝납니다. 무료 가입 3칸부터 크리에이터 세트 365,000원 결제·신청·승인, 신청한 날부터 시작되는 등급·기여 장려금 적립, 매출일 +7일 확정, 다음 주 금요일 3.3% 원천징수 후 출금까지 8단계로 정리했습니다. 피부 타입과 고민을 고르면 룰루뷰(LULUBEU) 제품 조합과 단계별 가격이 나오는 루틴 빌더, 파이업의 2차 모집 불인정·180일 재구매 한정·승급 실적 구조 표와 수익 시뮬레이터, 실제 적립 23장·통장 입금 26장 캡처를 담은 무료 웹앱.",
+  "description": "매일 장려금이 진짜 찍히는지 실제 적립·통장 입금 캡처 49장으로 먼저 확인하는 파이업(PIE-UP) 부업 정리. 무료 가입 3칸부터 크리에이터 세트 365,000원 결제·신청·승인, 승인한 날부터 매일 적립, 매출일 +7일 확정, 다음 주 금요일 3.3% 원천징수 후 출금까지 8단계로 정리했습니다. 피부 타입과 고민을 고르면 룰루뷰(LULUBEU) 제품 조합과 단계별 가격이 나오는 루틴 빌더와 2차 모집 불인정·180일 재구매 한정 구조 도식을 함께 담았습니다.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "featureList": [
     "피부 타입·고민별 룰루뷰 데일리 루틴 조합과 단계별 가격 합계",
-    "파이업 적립 구조(크리에이터 세트 30,000원·제품 6%·등급 장려금 5%·기여 장려금 5%)",
+    "파이업 적립 구조(세트 소개 30,000원·링크 6%·등급 장려금 5%·기여 장려금 5%)",
     "2차 모집 불인정·180일 재구매 한정·승급 실적만 인정되는 구조 도식",
-    "등급별 필요 소개 세트 표와 월 적립 시뮬레이터",
+    "등급별 필요 소개 세트 표",
     "크리에이터 신청 8단계·정산 7일 사이클·출금·세금 안내"
   ]
 }
@@ -87,22 +87,17 @@
     {
       "@type": "Question",
       "name": "크리에이터 세트 365,000원은 가입비인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 한 종류가 아니라 피부 고민·취향에 맞춰 고르는 여러 구성 중 1세트를 고르는 상품입니다. 2026년 12월 8일 판매 페이지 기준으로 딥 클렌징 케어·물광메이크업용·기본 피부케어·필링 결케어·각질제거 피부탈각·기초 주름케어·탄력 영양케어·라이트 8종이 판매 중이고, 어느 세트든 화장품 구성과 AI 프로그램 2종(영상 촬영 가이드·홍보글 자동 작성)이 함께 들어 있으며 값은 모두 365,000원입니다. 화장품 품절·재고 상황에 따라 구성이 달라지거나 새로운 세트가 추가될 수 있으니, 구매 전 공식 판매 페이지(pie-up.com/pack)에서 현재 판매 중인 세트 구성을 확인하세요. 1인 1회, 계정당 1세트만 구매할 수 있습니다. 크리에이터 신청은 선택이라, 신청하지 않아도 제품과 AI 프로그램은 그대로 쓸 수 있습니다. 회원가입·단품 구매·크리에이터 활동에 따로 내는 가입비·교육비·유지비는 없습니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 피부 고민·취향에 맞춰 고르는 8종 중 1세트를 고르는 상품이고, 어느 세트든 화장품 구성과 AI 프로그램 2종이 함께 들어 있으며 값은 모두 365,000원입니다. 1인 1회, 계정당 1세트만 구매할 수 있고 가입비·교육비·유지비는 없습니다." }
     },
     {
       "@type": "Question",
       "name": "파이업은 다단계인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "보상이 계산되는 방식이 다릅니다. 직접 소개한 분까지만 계산하고, 그분이 다시 다른 분을 소개해도 그 실적은 반영되지 않습니다. 내가 소개한 분의 구매는 첫 결제 후 180일 안의 금액만 등급 세트로 환산되고, 등급 장려금은 같은 등급이면 누구를 소개했는지와 관계없이 같은 금액을 나눠 받습니다. 크리에이터 사이에 상하 관계나 소속은 없습니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "직접 소개한 1단계까지만 계산하고, 그분이 다시 다른 분을 소개해도 그 실적은 반영되지 않습니다. 내가 소개한 분의 구매는 첫 결제 후 180일 안의 금액만 등급 세트로 환산되고, 등급 장려금은 같은 등급이면 누구를 소개했는지와 관계없이 같은 금액을 나눠 받습니다." }
     },
     {
       "@type": "Question",
       "name": "돈을 넣으면 돌려받는 구조인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 성과 보상 구조이고, 베이직 등급 장려금은 1인당 누적 35만 원 한도가 있어 한도에 이르면 자동으로 지급이 멈춥니다. 시작 등급은 신청 시점의 조건과 활동에 따라 베이직·스타터·아마추어 등으로 달라지고, 등급과 그날 매출에 따라 장려금과 한도 조건도 다릅니다. 한도는 상한일 뿐 보장 금액이 아니고, 장려금은 매일 플랫폼 전체 매출과 인원에 따라 달라집니다." }
-    },
-    {
-      "@type": "Question",
-      "name": "베이직 장려금 35만 원 한도는 무슨 뜻인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "베이직 등급의 장려금은 1인당 누적 35만 원에서 지급이 자동으로 멈춥니다. 세트 가격(36만 5천 원)보다 적은 상한입니다. 다만 시작 등급은 신청 시점의 조건과 활동에 따라 베이직·스타터·아마추어 등으로 달라지고, 등급과 그날 매출에 따라 장려금과 한도 조건도 다릅니다. 누적 세트를 채워 상위 등급이 되면 한도 조건이 달라집니다. 링크 적립 6%와 세트 소개 30,000원은 이 한도와 별개이고, 장려금은 매일 달라지며 금액을 보장하지 않습니다." }
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 성과 보상 구조이고, 베이직 등급 장려금은 1인당 누적 35만 원 한도가 있어 한도에 이르면 지급이 멈춥니다. 시작 등급은 신청 시점의 조건과 활동에 따라 베이직·스타터·아마추어 등으로 달라지고, 장려금은 매일 플랫폼 전체 매출과 인원에 따라 달라집니다." }
     },
     {
       "@type": "Question",
@@ -155,377 +150,80 @@
       </span>
       <span class="brand__text">
         <b>이안이아빠의 공간</b>
-        <small>문의 0건 · 매일 적립 인증 49장</small>
+        <small>파이업 부업 정리 · 실제 적립 49장</small>
       </span>
     </a>
     <div class="topbar__right">
-      <span class="pill pill--soft">무료 · 설치 없이</span>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="다크 모드 전환" title="다크 모드 전환">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
       </button>
     </div>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="페이지 구성">
-    <button class="tab is-active" id="tab-system" role="tab" aria-selected="true" aria-controls="panel-system" data-tab="system" type="button">
-      <span class="tab__num">1</span> 파이업 구조
-    </button>
-    <button class="tab" id="tab-start" role="tab" aria-selected="false" aria-controls="panel-start" data-tab="start" type="button">
-      <span class="tab__num">2</span> 시작 가이드
-    </button>
-    <button class="tab" id="tab-routine" role="tab" aria-selected="false" aria-controls="panel-routine" data-tab="routine" type="button">
-      <span class="tab__num">3</span> 피부 루틴
-    </button>
+  <nav class="pagenav" aria-label="페이지 바로 가기">
+    <a href="#proof">수익 인증</a>
+    <a href="#routine">피부 루틴</a>
+    <a href="#structure">수익 구조</a>
+    <a href="#upgrade">가입 3단계</a>
+    <a href="#start">시작 8단계</a>
   </nav>
 
   <main>
 
-  <!-- ══════════════════════ 3. 피부 루틴 (보조 탭) ══════════════════════ -->
-  <section class="panel" id="panel-routine" role="tabpanel" aria-labelledby="tab-routine" tabindex="0" hidden>
-
-    <div class="hero hero--tight">
-      <p class="eyebrow">룰루뷰 화장품 · 피부 타입별 루틴</p>
-      <h1>내 피부에 필요한 것만,<br><span class="hl">순서대로</span>.</h1>
-      <p class="hero__sub">
-        파이업에서 파는 제품은 룰루뷰(LULUBEU) 화장품입니다.
-        타입과 고민 두 개만 고르면 오늘 쓸 제품·순서·가격이 바로 정리됩니다.
-      </p>
-      <ul class="hero__points">
-        <li>제품 <b>14종</b></li>
-        <li>미니멀·기본·집중</li>
-        <li>낱개 합계 비교</li>
-      </ul>
-    </div>
-
-    <section class="builder" id="builder" aria-labelledby="builderTitle">
-      <div class="section-head">
-        <p class="eyebrow">진단 1분</p>
-        <h2 id="builderTitle">지금 내 피부는 어느 쪽인가요</h2>
-      </div>
-
-      <fieldset class="field">
-        <legend><span class="field__no">01</span> 피부 타입</legend>
-        <div class="chips" id="typeChips" role="radiogroup" aria-label="피부 타입">
-          <button class="chip is-on" type="button" role="radio" aria-checked="true" data-type="dry">건성<i>세안 후 당김</i></button>
-          <button class="chip" type="button" role="radio" aria-checked="false" data-type="combo">수부지<i>겉은 기름, 속은 건조</i></button>
-          <button class="chip" type="button" role="radio" aria-checked="false" data-type="oily">지성<i>오후면 번들</i></button>
-          <button class="chip" type="button" role="radio" aria-checked="false" data-type="normal">중성·모름<i>크게 안 까다로움</i></button>
-        </div>
-      </fieldset>
-
-      <fieldset class="field">
-        <legend><span class="field__no">02</span> 요즘 고민 <span class="field__hint">여러 개 선택 가능</span></legend>
-        <div class="chips chips--multi" id="concernChips">
-          <button class="chip is-on" type="button" aria-pressed="true" data-concern="dry">속당김·건조</button>
-          <button class="chip" type="button" aria-pressed="false" data-concern="sensitive">민감·장벽</button>
-          <button class="chip" type="button" aria-pressed="false" data-concern="pore">피지·모공</button>
-          <button class="chip" type="button" aria-pressed="false" data-concern="tone">칙칙함·잡티</button>
-          <button class="chip" type="button" aria-pressed="false" data-concern="firm">탄력·주름</button>
-          <button class="chip" type="button" aria-pressed="false" data-concern="texture">각질·결</button>
-        </div>
-      </fieldset>
-
-      <fieldset class="field">
-        <legend><span class="field__no">03</span> 얼마나 정성 쓸까</legend>
-        <div class="segmented" id="depthSeg" role="radiogroup" aria-label="루틴 단계">
-          <button class="seg is-on" type="button" role="radio" aria-checked="true" data-depth="mini">미니멀<i>3단계</i></button>
-          <button class="seg" type="button" role="radio" aria-checked="false" data-depth="basic">기본<i>4~5단계</i></button>
-          <button class="seg" type="button" role="radio" aria-checked="false" data-depth="focus">집중<i>5~6단계</i></button>
-        </div>
-      </fieldset>
-    </section>
-
-    <section class="result" id="result" aria-live="polite" aria-labelledby="resultTitle">
-      <div class="result__head">
-        <div>
-          <p class="eyebrow">추천 루틴</p>
-          <h2 id="resultTitle">건성 · 속당김 기준</h2>
-        </div>
-        <div class="result__sum">
-          <span class="result__label">낱개 합계</span>
-          <strong class="result__price" id="mainTotal">0원</strong>
-        </div>
-      </div>
-
-      <ol class="timeline" id="routineList"></ol>
-
-      <div class="compare" id="compareBox"></div>
-
-      <div class="plus" id="plusBox" hidden>
-        <h3>플러스 케어 <span>주 1~2회, 여유 있을 때</span></h3>
-        <div class="plus__list" id="plusList"></div>
-      </div>
-
-      <div class="result__actions">
-        <button class="btn btn--primary" id="copyBtn" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M6 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V6"/></svg>
-          루틴 요약 복사
-        </button>
-        <button class="btn" id="resetBtn" type="button">처음부터 다시</button>
-      </div>
-      <p class="result__foot">
-        가격·구성은 판매 페이지에서 바뀔 수 있습니다. 결제 전 상세 페이지의 전성분·사용법·유통기한을 꼭 확인하세요.
-        이 페이지의 제품 링크는 민석 님의 파이업 추천 링크이며, 링크를 통해 구매가 발생하면 회사 기준에 따라 적립이 생길 수 있습니다.
-      </p>
-    </section>
-
-    <section class="catalog" aria-labelledby="catalogTitle">
-      <div class="section-head">
-        <p class="eyebrow">전체 제품</p>
-        <h2 id="catalogTitle">룰루뷰 제품 14종, 오늘 가격</h2>
-        <p class="section-head__sub">가격은 2026-11-27 판매 페이지 기준이며, 모든 카드가 민석 님 추천 링크(<code>?ref=BTETPK9Z</code>)로 연결됩니다.</p>
-      </div>
-      <div class="grid" id="catalogGrid"></div>
-    </section>
-
-    <p class="routine-link">
-      무료 가입과 적립·출금 구조는 <a href="#system" data-tab-link="system">1번 ‘파이업 구조’ 탭</a>에 정리해 두었습니다.
-    </p>
-
-    <div class="brandcard">
-      <div class="brandcard__head">
-        <span class="brandcard__flag">브랜드 배경</span>
-        <h2>룰루뷰(LULUBEU)는 어떤 브랜드인가</h2>
-      </div>
-      <p>
-        룰루뷰는 <strong>㈜라콘</strong>이 운영하는 국내 스킨케어 브랜드입니다. 공개된 보도자료로
-        <strong>리필톡피부과·엘브이성형외과와 입점 판매 업무협약(MOU)</strong>을 맺은 사실이 확인되고,
-        NK세포배양액을 내세운 NKCELL 라인으로 알려져 있습니다.
-        파이업은 룰루뷰 제품을 판매하는 공식 온라인몰이며, <strong>판매·결제·환불은 ㈜제이비엠파트너스가 직접</strong> 처리합니다.
-      </p>
-      <p class="brandcard__note">
-        ※ 브랜드가 내세우는 원료 설명과 별개로, 이 페이지는 <b>성분명·용량·사용감·가격</b>만 옮겨 적었습니다.
-        화장품은 사람마다 반응이 다르고, 아래 가격은 <b>2026년 11월 27일 판매 페이지 기준</b>입니다.
-      </p>
-    </div>
-
-  </section>
-
-  <!-- ══════════════════════ 1. 파이업 구조 (기본 탭) ══════════════════════ -->
-  <section class="panel is-active" id="panel-system" role="tabpanel" aria-labelledby="tab-system" tabindex="0">
-
-    <a class="hook-banner" href="#proof" data-ga-cta data-ga-kind="proof" data-ga-pos="hero-banner" aria-label="실제 적립·통장 입금 캡처 49장 바로 보기">
-      <span class="hook-banner__top">
-        <span class="hook-banner__live"><i aria-hidden="true"></i>매일 적립 인증 49장</span>
-        <span class="hook-banner__zero">카톡·DM 문의 <b>0건</b></span>
-      </span>
-      <span class="hook-banner__main">
-        <span class="hook-banner__copy">매일 장려금, 진짜 찍히나 싶죠?<br>말보다 <b>캡처 49장</b>이 먼저입니다</span>
-        <span class="hook-banner__go" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="17" height="17"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </span>
-      </span>
-    </a>
+  <!-- ══════════════════════ 1. 첫 화면 ══════════════════════ -->
+  <section class="sec hero-wrap" id="system">
 
     <div class="hero">
-      <p class="eyebrow">카톡·DM 문의 0건 · 실제 매일 적립 인증 49장</p>
-      <h1>진짜 매일 장려금이 들어온다고?<br><span class="hl">따라만 하면 신청·승인한 날부터 매일 찍힙니다</span>.</h1>
+      <p class="eyebrow">파이업 부업 정리 · 카톡·DM 문의 0건</p>
+      <h1>매일 장려금, 진짜 들어온다고?<br><span class="hl">신청·승인한 날부터 매일 찍힙니다</span></h1>
       <p class="hero__sub">
-        설마 매일 들어올까 싶다면, 아래 실제 적립·통장 입금 캡처 49장부터 보세요.
-        카톡이나 DM으로 따로 물어볼 필요도 없습니다.
-        이 페이지 순서대로 <strong>무료 가입 → 크리에이터 세트(365,000원) 결제 → 신청·승인</strong>만 끝내면,
-        <strong>그날 플랫폼 매출에서 매일 나눠 갖는 등급·기여 장려금이 바로 찍힙니다.</strong>
+        플랫폼 매출이 있는 날마다 장려금이 1인당으로 나뉘어 찍힙니다.
+        가입은 무료 3칸, 적립은 <strong>세트 365,000원 결제 → 크리에이터 승인</strong> 뒤부터입니다.
       </p>
+      <p class="joinbadge" data-join-badge="full">추천 링크로 함께 시작한 크리에이터 <b>3명</b> · 12/10~11 시작 · 12/11 기준</p>
       <ul class="hero__points">
-        <li>플랫폼 매출 있는 날 <b>매일 적립</b></li>
-        <li>카톡·DM 문의 <b>0건</b></li>
-        <li>7일 뒤 확정 → <b>매주 금요일 입금</b></li>
+        <li>매출 있는 날 <b>매일 적립</b></li>
+        <li>카톡·DM <b>0건</b></li>
+        <li>7일 확정 → <b>금요일 입금</b></li>
       </ul>
       <div class="hero-cta">
         <a class="hero-cta__primary" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-pos="hero-signup">
           무료 가입 3분 · 신청 날부터 적립
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="17" height="17"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
         </a>
-        <a class="hero-cta__ghost" href="#proof" data-ga-cta data-ga-kind="proof" data-ga-pos="hero-proof">진짜 매일 찍힌 캡처 49장 보기</a>
+        <a class="hero-cta__ghost" href="#proof" data-ga-cta data-ga-kind="proof" data-ga-pos="hero-proof">실제 캡처 49장 보기</a>
       </div>
-      <p class="hero-cta__note">이메일·비밀번호·비밀번호 확인 = <b>3칸</b> · 이름·연락처는 선택 · 가입 단계에 결제는 없습니다</p>
-      <p class="hero-cta__note"><b>장려금은 자동으로 생기지 않습니다.</b> 크리에이터 세트 365,000원 결제 후 크리에이터 신청·승인이 있어야 적립이 시작됩니다.</p>
-      <a class="hero-cta__jump" href="#upgrade" data-ga-cta data-ga-kind="upgrade" data-ga-pos="hero-upgrade">
-        <span><b>이미 무료 가입만 하고 돌아오셨나요?</b> 다음은 세트 365,000원 → 신청 → 승인, 3단계입니다</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><path d="M12 5v13M6 13l6 6 6-6"/></svg>
-      </a>
+      <p class="hero__note">
+        이메일·비밀번호·비밀번호 확인 = <b>3칸</b> · 가입 단계 결제 0원.<br>
+        장려금은 자동으로 생기지 않습니다 — 세트 결제·승인 뒤부터 매일 적립됩니다.
+      </p>
     </div>
 
-    <section class="ladder" aria-labelledby="ladderTitle">
-      <div class="section-head">
-        <p class="eyebrow">무료 가입 ≠ 장려금</p>
-        <h2 id="ladderTitle">가입만 하면 <span class="hl">0원</span>, 세트·승인까지 가야 찍힙니다</h2>
-        <p class="section-head__sub">무료 가입은 추천 코드 <code>BTETPK9Z</code>를 묶는 1단계입니다. 장려금은 2·3단계를 끝낸 날부터 매일 적립됩니다.</p>
-      </div>
-      <ol class="ladder__steps">
-        <li>
-          <span class="ladder__no">1</span>
-          <b>무료 회원가입</b>
-          <p>이메일·비밀번호 3칸, 3분. 가입 단계 결제 0원.</p>
-          <em class="ladder__out">적립 0원</em>
-        </li>
-        <li>
-          <span class="ladder__no">2</span>
-          <b>크리에이터 세트 365,000원</b>
-          <p>화장품 구성 + AI 프로그램 2종. 피부 고민별 세트 중 선택.</p>
-          <em class="ladder__out">상자 도착</em>
-        </li>
-        <li>
-          <span class="ladder__no">3</span>
-          <b>크리에이터 신청·승인</b>
-          <p>결제 확인 후 신청 버튼 → 약관 동의 → 승인.</p>
-          <em class="ladder__out ladder__out--on">승인일부터 매일 적립</em>
-        </li>
-      </ol>
-      <a class="ladder__jump" href="#upgrade" data-ga-cta data-ga-kind="upgrade" data-ga-pos="ladder-upgrade">
-        <span>이미 무료 가입만 하고 돌아오셨다면 — 세트 신청 3단계</span>
-        <span aria-hidden="true">→</span>
-      </a>
-    </section>
+  </section>
 
-    <section class="upgrade" id="upgrade" aria-labelledby="upgradeTitle">
-      <p class="upgrade__eyebrow">이미 무료 가입을 마쳤다면?</p>
-      <h2 id="upgradeTitle">여기서 바로 <b>크리에이터 세트 신청</b> 3단계</h2>
-      <p class="upgrade__lead">무료 가입한 계정 그대로 이어서 하면 됩니다. 새로 가입할 필요 없습니다. <b>승인 전까지는 적립이 0원</b>이에요.</p>
-      <ol class="upgrade__steps">
-        <li>
-          <span class="upgrade__no">①</span>
-          <h3>세트 365,000원 선택·결제</h3>
-          <p>세트는 한 가지가 아닙니다. 딥 클렌징 케어·물광메이크업용·기본 피부케어·필링 결케어·기초 주름케어·탄력 영양케어처럼 피부 고민별로 나뉘어 있고, 지금 8종이 판매 중입니다. 어느 세트를 골라도 값은 365,000원으로 같고 계정당 1세트만 살 수 있습니다. 화장품 품절·재고 상황에 따라 구성이 달라지거나 새 세트가 추가될 수 있으니 결제 전 판매 페이지에서 그날의 구성을 확인하세요.</p>
-          <a class="upgrade__link" href="https://pie-up.com/pack?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-pos="upgrade-pack">지금 판매 중인 세트 구성 보기 →</a>
-        </li>
-        <li>
-          <span class="upgrade__no">②</span>
-          <h3>크리에이터 신청 제출</h3>
-          <p>결제가 확인되면 크리에이터 페이지에 신청 버튼이 열립니다. 이용약관에 동의하고 제출하세요.</p>
-          <a class="upgrade__link" href="https://pie-up.com/partner/?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-pos="upgrade-partner">신청 안내 보기 →</a>
-        </li>
-        <li>
-          <span class="upgrade__no">③</span>
-          <h3>승인 완료 → 매일 적립 확인</h3>
-          <p>상태가 ‘승인’으로 바뀐 날부터 매일 장려금이 찍힙니다. 7일 뒤 확정, 다음 주 금요일 입금.</p>
-        </li>
-      </ol>
-      <p class="upgrade__note"><b>배송을 기다리지 마세요.</b> 배송 전이라도 결제 확인만 되면 신청할 수 있습니다. 신청을 미루는 동안에도 적립은 0원입니다.</p>
-      <a class="upgrade__btn" href="https://pie-up.com/pack?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-pos="upgrade-main">
-        크리에이터 세트 365,000원 보러 가기
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-      </a>
-      <p class="upgrade__disc">이 링크는 파이업 크리에이터 활동의 일환이며, 링크를 통한 가입·구매 시 회사 기준에 따라 적립이 제공될 수 있습니다. 장려금은 매일 달라지고 보장되지 않습니다.</p>
-    </section>
+  <!-- ══════════════════════ 2. 실제 적립·입금 인증 ══════════════════════ -->
+  <section class="sec proof" id="proof" aria-labelledby="proofTitle">
+    <div class="section-head">
+      <p class="eyebrow">실제 적립·입금 인증 49장 · 12.11 갱신</p>
+      <h2 id="proofTitle">말보다 캡처 49장</h2>
+      <p class="section-head__sub">적립 23장은 앱 화면, 입금 26장은 통장 화면입니다. 제 계정과 다른 크리에이터 계정이 섞여 있어 금액은 사람마다 다르고, 회사도 금액을 보장하지 않습니다.</p>
+    </div>
 
-    <section class="value" aria-labelledby="valueTitle">
-      <div class="section-head">
-        <p class="eyebrow">365,000원, 어디로 가는 돈인가</p>
-        <h2 id="valueTitle">가입비가 아니라 <span class="hl">상자에 담겨 오는 상품</span>입니다</h2>
-        <p class="section-head__sub">판매 페이지에 적힌 구성과 실제 화면에 찍힌 기록만 옮겼습니다. 수익을 보장하는 문구는 쓰지 않습니다.</p>
-      </div>
-      <div class="value__grid">
-        <article class="value__card">
-          <span class="value__tag">01 · 구성</span>
-          <h3>피부 고민별 세트 + AI 프로그램 2종</h3>
-          <p>세트는 한 종류가 아니라 피부 고민·취향에 맞춰 고르는 여러 구성입니다. 어느 세트든 화장품 구성과 AI 프로그램 2종(영상 촬영 가이드·홍보글 자동 작성)이 함께 들어 있고, 세럼·리본 크림처럼 미백·주름개선 이중 기능성 제품이 포함된 세트도 있습니다.</p>
-          <dl class="value__dl">
-            <div><dt>구성</dt><dd>현재 8종 · 모두 365,000원</dd></div>
-            <div><dt>결제</dt><dd>365,000원 · 계정당 1세트</dd></div>
-            <div><dt>함께 오는 것</dt><dd>AI 프로그램 2종 · 1,000P</dd></div>
-          </dl>
-        </article>
-        <article class="value__card">
-          <span class="value__tag">02 · 등급</span>
-          <h3>장려금은 등급마다 천차만별</h3>
-          <p>같은 날 같은 플랫폼이라도 회원 등급과 그날 전체 매출·인원에 따라 1인당 금액이 달라집니다. 등급이 높을수록 받는 풀이 늘어나지만, 그날 매출이 없으면 지급도 없습니다. 어떤 금액도 고정 수익으로 보장되지 않습니다.</p>
-          <dl class="value__dl">
-            <div><dt>금액</dt><dd>등급·그날 매출에 따라 매일 변동</dd></div>
-            <div><dt>입금</dt><dd>매주 금요일 · 10,000원 단위</dd></div>
-            <div><dt>공제</dt><dd>3.3% 원천징수</dd></div>
-          </dl>
-        </article>
-        <article class="value__card">
-          <span class="value__tag">03 · 등급·한도</span>
-          <h3>시작 등급도 사람마다 다릅니다</h3>
-          <p>시작 등급은 신청 시점의 조건과 이후 활동에 따라 베이직·스타터·아마추어 등으로 달라지고, 등급과 그날 매출에 따라 장려금과 한도 조건도 다릅니다. 베이직 등급은 1인당 누적 35만 원에서 지급이 자동으로 멈춘다는 안내가 있고, 상위 등급은 한도 조건이 다릅니다. 어느 등급이든 금액은 그날 매출에 따라 매일 바뀌고 보장되지 않습니다.</p>
-          <dl class="value__dl">
-            <div><dt>시작 등급</dt><dd>베이직·스타터·아마추어 등 조건에 따라</dd></div>
-            <div><dt>베이직 등급</dt><dd>누적 35만 원에서 지급 정지</dd></div>
-            <div><dt>상위 등급</dt><dd>한도 조건 다름 · 필요 세트 충족 시</dd></div>
-          </dl>
-        </article>
-      </div>
+    <ol class="flow">
+      <li><span>1</span><b>매출 발생</b><p>그날 플랫폼 매출에서 장려금 풀이 잡힙니다.</p></li>
+      <li><span>2</span><b>매일 적립</b><p>등급·기여 장려금이 1인당 금액으로 찍힙니다.</p></li>
+      <li><span>3</span><b>7일 뒤 확정</b><p>매출일 +7일 0시에 금액이 고정됩니다.</p></li>
+      <li><span>4</span><b>출금 → 입금</b><p>10,000원 단위 신청 → 금요일 3.3% 공제 후 입금.</p></li>
+    </ol>
 
-      <div class="setlist" id="setList">
-        <h3>지금 판매 중인 크리에이터 세트 8종 — 어느 걸 골라도 365,000원</h3>
-        <p class="setlist__lead">값은 모두 같고, 상자에 담기는 화장품 구성만 다릅니다. 어느 세트든 <b>AI 프로그램 2종</b>(영상 촬영 가이드·홍보글 자동 작성)과 <b>크리에이터 신청 자격·1,000P</b>가 함께 들어갑니다. 한 종류만 고를 수 있는 상품이 아닙니다.</p>
-        <div class="table-wrap">
-          <table class="table table--sets">
-            <caption class="sr-only">2026년 12월 8일 pie-up.com/pack 기준 판매 중인 크리에이터 세트 8종과 상자 구성</caption>
-            <thead>
-              <tr><th scope="col">세트</th><th scope="col">상자 구성</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">딥 클렌징 케어</th><td data-label="구성">리본 크림 + 딥 클렌저 + 케어 필링젤</td></tr>
-              <tr><th scope="row">물광메이크업용</th><td data-label="구성">딥 클렌저 + 케어 필링젤 + 트리플 액티브 미스트</td></tr>
-              <tr><th scope="row">기본 피부케어</th><td data-label="구성">딥 클렌저 + 트리플 액티브 미스트 + 리본 크림</td></tr>
-              <tr><th scope="row">필링 결케어</th><td data-label="구성">케어 필링젤 + 스피큘 앰플 + 리본 크림</td></tr>
-              <tr><th scope="row">각질제거 피부탈각</th><td data-label="구성">딥 클렌저 + 케어 필링젤 + 스피큘 앰플</td></tr>
-              <tr><th scope="row">기초 주름케어</th><td data-label="구성">엑티브 엔케이셀 키트 3종(부스터·세럼·리본 크림)</td></tr>
-              <tr><th scope="row">탄력 영양케어</th><td data-label="구성">스킨 트랜스포밍 세럼 + 리본 크림 + 트리플 액티브 미스트</td></tr>
-              <tr><th scope="row">라이트</th><td data-label="구성">케어 필링젤 + 인퓨젠 3종</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="setlist__note"><b>세트는 고정이 아닙니다.</b> 화장품 품절·재고 상황에 따라 구성이 달라지거나 새로운 세트가 추가될 수 있습니다. 구매 전 공식 판매 페이지(<a href="https://pie-up.com/pack?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-pos="value-pack">pie-up.com/pack</a>)에서 현재 판매 중인 세트 구성을 꼭 확인하세요. 계정당 1세트만 구매할 수 있습니다.</p>
-      </div>
-
-      <p class="value__note">
-        <b>그래서 무료 가입에서 멈추면 안 됩니다.</b> 가입만 한 계정은 적립이 0원이고, 세트를 결제해 크리에이터 신청·승인을 마쳐야 적립이 시작됩니다.
-        시작 등급은 신청 시점의 조건과 이후 활동에 따라 베이직·스타터·아마추어 등으로 달라지고, 등급과 그날 매출에 따라 장려금과 한도 조건도 다릅니다.
-        링크 적립 6%와 세트 소개 30,000원은 등급 장려금·한도와 별개입니다. 장려금은 그날 플랫폼 매출과 인원에 따라 매일 달라지고, 회사가 금액을 보장하지 않습니다.
-      </p>
-    </section>
-
-    <section class="wins" aria-labelledby="winsTitle">
-      <h2 class="sr-only" id="winsTitle">문의 없이 혼자 시작하는 파이업 부업의 세 가지</h2>
-      <ul class="wins__grid">
-        <li>
-          <span class="wins__no">01</span>
-          <b>매일 진짜로 찍히는 장려금</b>
-          <p>플랫폼 전체 매출에서 매일 장려금 풀이 잡혀 1인당 금액으로 적립됩니다. 아래 실제 적립 23장·통장 입금 26장을 그대로 공개합니다.</p>
-        </li>
-        <li>
-          <span class="wins__no">02</span>
-          <b>따로 문의 0건 · 신청 당일 시작</b>
-          <p>카톡·DM으로 설명 들을 필요가 없습니다. 페이지 순서대로 세트(365,000원) 결제 후 신청·승인되면 그날 매출부터 바로 반영됩니다.</p>
-        </li>
-        <li>
-          <span class="wins__no">03</span>
-          <b>7일 뒤 확정 → 매주 금요일 통장 입금</b>
-          <p>매출일 +7일 0시에 확정되고, 10,000원 단위로 출금 신청하면 다음 주 금요일에 3.3% 원천징수 후 입금됩니다.</p>
-        </li>
-      </ul>
-    </section>
-
-    <section class="proof" id="proof" aria-labelledby="proofTitle">
-      <div class="section-head">
-        <p class="eyebrow">실적 인증 · 캡처 49장 (12.11 갱신)</p>
-        <h2 id="proofTitle">실제 적립내역과 실제 입금내역</h2>
-        <p class="section-head__sub">
-          적립은 ‘받을 금액’, 입금은 ‘통장에 들어온 금액’입니다. 파이업 앱 화면과 통장 화면을 그대로 옮겼습니다.
-          캡처에는 <b>제 계정과 다른 크리에이터 계정이 함께</b> 있어 기간과 누계가 서로 다릅니다.
-          이 계정의 실제 기록이며, 회원 등급과 그날 매출에 따라 금액은 천차만별입니다. 특정 크리에이터의 금액이 모든 사람에게 나오는 고정 수익도 아니고, 회사는 금액을 보장하지 않습니다.
-        </p>
-      </div>
-
-      <ol class="flow">
-        <li><span>1</span><b>매출 발생</b><p>그날 플랫폼 매출에서 장려금 풀이 잡힙니다.</p></li>
-        <li><span>2</span><b>매일 적립</b><p>등급·기여 장려금이 1인당 금액으로 표시됩니다.</p></li>
-        <li><span>3</span><b>7일 뒤 확정</b><p>매출일 +7일 0시에 금액이 고정됩니다.</p></li>
-        <li><span>4</span><b>출금 → 입금</b><p>10,000원 단위 신청 → 다음 주 금요일 3.3% 공제 후 입금.</p></li>
-      </ol>
-
-      <div class="proof__switch" role="tablist" aria-label="인증 종류">
-        <button class="proof__tab is-active" id="ptab-earn" role="tab" aria-selected="true" aria-controls="proofEarn" data-set="earn" type="button">
-          실제 적립 내역 <em>23장</em>
-        </button>
-        <button class="proof__tab" id="ptab-deposit" role="tab" aria-selected="false" aria-controls="proofDeposit" data-set="deposit" type="button">
-          실제 통장 입금 <em>26장</em>
-        </button>
-      </div>
+    <div class="proof__switch" role="tablist" aria-label="인증 종류">
+      <button class="proof__tab is-active" id="ptab-earn" role="tab" aria-selected="true" aria-controls="proofEarn" data-set="earn" type="button">
+        실제 적립 내역 <em>23장</em>
+      </button>
+      <button class="proof__tab" id="ptab-deposit" role="tab" aria-selected="false" aria-controls="proofDeposit" data-set="deposit" type="button">
+        실제 통장 입금 <em>26장</em>
+      </button>
+    </div>
 
       <div class="shots is-collapsed" id="proofEarn" role="tabpanel" aria-labelledby="ptab-earn">
         <figure class="shot">
@@ -835,275 +533,298 @@
         </button>
       </div>
 
-      <p class="proof__note">
-        캡처는 파이업 앱 화면과 입금 통장 화면을 그대로 옮긴 것입니다. 제 계정과 다른 크리에이터 계정의 캡처가 섞여 있어
-        계정·조회 기간에 따라 숫자가 다르고, 장려금은 그날 플랫폼 매출과 인원에 따라 매일 달라지므로 <b>금액을 보장하지 않습니다.</b>
-        적립이 현금으로 바로 들어오는 것이 아니라, 확정 → 출금 신청 → 다음 주 금요일 입금 순서를 거친다는 점도 함께 봐 주세요.
-      </p>
-    </section>
-
-    <section class="join" aria-labelledby="joinTitle">
-      <div class="section-head">
-        <p class="eyebrow">가입 3단계</p>
-        <h2 id="joinTitle">가입은 3분, 세트·신청까지 3단계</h2>
-      </div>
-      <ol class="join__steps">
-        <li>
-          <span>1</span>
-          <b>버튼 누르기</b>
-          <p>추천 코드 <code>BTETPK9Z</code>가 자동으로 들어갑니다.</p>
-        </li>
-        <li>
-          <span>2</span>
-          <b>이메일·비밀번호 3칸</b>
-          <p>이름·연락처는 선택. 가입 단계에 결제는 없습니다.</p>
-        </li>
-        <li>
-          <span>3</span>
-          <b>세트 365,000원 → 신청·승인</b>
-          <p>가입만 하면 적립은 0원입니다. <a href="#upgrade" data-ga-cta data-ga-kind="upgrade" data-ga-pos="join-upgrade">세트·신청 3단계</a>까지 가야 찍힙니다.</p>
-        </li>
-      </ol>
-      <a class="join__btn" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-pos="steps-signup">
-        무료 회원가입 시작 · 3분
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-      </a>
-      <p class="join__note">가입은 무료예요 — 이메일·비밀번호 3칸이면 끝나고, 세트·키트 구매 조건은 없어요. 다만 <b>가입만으로는 장려금이 0원</b>이고, 적립은 세트 결제·승인 뒤에 시작됩니다.</p>
-    </section>
-
-    <ol class="tldr">
-      <li><b>①</b><span>내가 <strong>직접 소개한 1단계</strong>까지만 실적 — 2차 모집은 집계되지 않습니다.</span></li>
-      <li><b>②</b><span>그분의 <strong>첫 결제 후 180일</strong> 안 구매만 세트로 환산됩니다.</span></li>
-      <li><b>③</b><span>인정된 구매는 현금이 아니라 <strong>등급을 올리는 실적</strong>이 됩니다.</span></li>
-    </ol>
-    <p class="tldr__note">가입은 이 구조와 상관없이 무료입니다. 세트·키트는 가입한 뒤에 천천히 정하세요.</p>
-    <a class="btn-solid" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-pos="tab2-summary">
-      무료 회원가입 · 3분
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-    </a>
-
-    <details class="fold">
-      <summary>구조 자세히 보기 — 3원칙 · 도식</summary>
-      <div class="fold__body">
-
-    <div class="rules">
-      <article class="rule">
-        <span class="rule__no">01</span>
-        <h2>2차 모집은 실적이 아닙니다</h2>
-        <p>내가 소개한 A가 다시 B를 소개해도, B의 구매는 내 등급에 들어가지 않습니다. 파이업은 <b>“전산에 그걸 집계하는 기능 자체가 없다”</b>고 안내합니다. 무한 단계가 아니라 <b>한 단계에서 끝</b>입니다.</p>
-        <p class="rule__key">내 실적 = 나 → A <span class="muted">(A → B는 0)</span></p>
-      </article>
-
-      <article class="rule">
-        <span class="rule__no">02</span>
-        <h2>180일 안의 재구매만 인정</h2>
-        <p>내가 소개한 분의 구매는 <b>그분이 처음 결제한 날부터 180일</b> 안에 산 금액만 365,000원마다 1세트로 환산됩니다. 180일이 지나도 이미 쌓인 실적은 그대로 남습니다.</p>
-        <p class="rule__key">365,000원 = 1세트 <span class="muted">(첫 결제 후 180일 이내)</span></p>
-      </article>
-
-      <article class="rule">
-        <span class="rule__no">03</span>
-        <h2>현금이 아니라 ‘승급 실적’</h2>
-        <p>그렇게 인정된 금액이 내 통장으로 바로 오는 건 아닙니다. <b>다음 등급으로 올라가는 세트 수</b>로만 계산되고, 등급이 오르면 그 등급 장려금 풀을 나눠 받는 구조입니다.</p>
-        <p class="rule__key">인정 구매 → 세트 → 등급 ↑</p>
-      </article>
-    </div>
-
-    <figure class="diagram" aria-labelledby="diagramCap">
-      <div class="diagram__row diagram__row--top">
-        <div class="node node--me">
-          <b>나</b>
-          <span>크리에이터</span>
-        </div>
-      </div>
-      <div class="diagram__link" aria-hidden="true"></div>
-      <div class="diagram__row">
-        <div class="node node--direct">
-          <b>A</b>
-          <span>내가 직접 소개</span>
-        </div>
-        <div class="node node--direct">
-          <b>B</b>
-          <span>내가 직접 소개</span>
-        </div>
-      </div>
-      <div class="diagram__link diagram__link--dead" aria-hidden="true"></div>
-      <div class="diagram__row">
-        <div class="node node--dead">
-          <b>C</b>
-          <span>A가 소개한 사람</span>
-          <em>내 실적 0</em>
-        </div>
-      </div>
-      <figcaption id="diagramCap">
-        초록 화살표(A·B)만 내 등급 실적이 됩니다. 회색 C는 아무리 많이 사도 내 세트 수에 들어가지 않습니다.
-        대신 C가 <b>내 링크</b>로 들어와 결제하면 제품 금액의 6%가 링크 적립으로 붙습니다.
-      </figcaption>
-    </figure>
-      </div>
-    </details>
-
-    <details class="fold">
-      <summary>적립 4갈래 · 등급표 펼쳐 보기</summary>
-      <div class="fold__body">
-
-    <section class="earn" aria-labelledby="earnTitle">
-      <div class="section-head">
-        <p class="eyebrow">적립은 네 갈래</p>
-        <h2 id="earnTitle">어디서 돈이 붙는지</h2>
-      </div>
-      <div class="earn__grid">
-        <article class="earn-card">
-          <span class="earn-card__tag">01 · 세트 소개</span>
-          <strong>30,000원</strong>
-          <p>내가 가입시킨 분이 크리에이터 세트를 결제하면 정액. 그분이 이후 어떤 링크를 타든 세트 몫은 가입시킨 사람에게, 계정당 1회.</p>
-        </article>
-        <article class="earn-card">
-          <span class="earn-card__tag">02 · 링크 적립</span>
-          <strong>6%</strong>
-          <p>내 링크로 들어온 분이 <b>48시간 안에</b> 결제하면 금액의 6%. 첫 구매든 재구매든 같고, 크리에이터 세트는 제외.</p>
-        </article>
-        <article class="earn-card">
-          <span class="earn-card__tag">03 · 등급 장려금</span>
-          <strong>풀의 5%</strong>
-          <p>등급마다 배분기준금액의 5%가 풀로 잡히고, 그 등급을 달성한 크리에이터가 똑같이 나눠 가집니다. 위로 올라가면 아래 등급 풀까지 함께.</p>
-        </article>
-        <article class="earn-card">
-          <span class="earn-card__tag">04 · 기여 장려금</span>
-          <strong>매일 5%</strong>
-          <p>그날 홍보·판매에 기여한 크리에이터가 배분기준금액의 5%를 똑같이 나눠 받습니다. 등급과 무관하게 한 몫.</p>
-        </article>
-      </div>
-      <p class="earn__note">
-        <b>배분기준금액</b> = 결제 금액 − 부가세 − 제품 공급가 − 결제 수수료. 추천 적립(세트 정액·링크 6%)은 여기서 빼지 않습니다.
-        장려금은 그날 플랫폼 전체 매출과 인원에 따라 달라지고, <b>금액을 보장하지 않습니다.</b>
-      </p>
-    </section>
-
-    <section class="grades" aria-labelledby="gradeTitle">
-      <div class="section-head">
-        <p class="eyebrow">등급표</p>
-        <h2 id="gradeTitle">세트 몇 개에서 등급이 열리나</h2>
-        <p class="section-head__sub">2026-11-27 운영 원칙 페이지 기준. 상위 등급은 아래 등급 장려금까지 함께 받습니다.</p>
-      </div>
-      <div class="table-wrap">
-        <table class="table">
-          <caption class="sr-only">파이업 등급별 필요 소개 세트와 받는 풀</caption>
-          <thead>
-            <tr><th scope="col">등급</th><th scope="col">필요 소개(누적 세트)</th><th scope="col">받는 풀</th></tr>
-          </thead>
-          <tbody id="gradeBody"></tbody>
-        </table>
-      </div>
-      <p class="value__note">
-        <b>누구나 같은 등급에서 시작하지는 않습니다.</b> 표의 ‘필요 소개’는 등급이 열리는 기준일 뿐이고, 시작 등급은 신청 시점의 조건과 이후 활동에 따라 베이직·스타터·아마추어 등으로 달라집니다. 등급과 그날 매출에 따라 장려금과 한도 조건도 다릅니다.
-      </p>
-    </section>
-      </div>
-    </details>
-
-    <section class="honest" aria-labelledby="honestTitle">
-      <div class="section-head">
-        <p class="eyebrow">가입 전에 알아두면 좋은 것</p>
-        <h2 id="honestTitle">세트는 나중에 정해도 됩니다</h2>
-      </div>
-      <ul class="prep-note">
-        <li><b>가입은 무료</b> — 이메일·비밀번호·비밀번호 확인 3칸. 이름·연락처는 선택입니다.</li>
-        <li><b>세트는 상품</b> — 피부 고민에 맞춰 고르는 여러 세트 중 1세트이고, 화장품 구성과 AI 프로그램 2종이 함께 들어갑니다. 신청하지 않아도 제품은 그대로 씁니다.</li>
-        <li><b>의무 구매 없음</b> — 등급 유지 조건도 없고, 한 번 오른 등급은 내려가지 않습니다.</li>
-      </ul>
-    </section>
-
-    <details class="fold">
-      <summary>다단계와 뭐가 다른가 — 구조 비교표</summary>
-      <div class="fold__body">
-
-    <section class="vs" aria-labelledby="vsTitle">
-      <div class="section-head">
-        <p class="eyebrow">구조 비교</p>
-        <h2 id="vsTitle">다단계와 무엇이 다른가</h2>
-      </div>
-      <div class="table-wrap">
-        <table class="table table--vs">
-          <caption class="sr-only">다단계와 파이업의 구조 비교</caption>
-          <thead>
-            <tr><th scope="col">구분</th><th scope="col">흔한 다단계</th><th scope="col">파이업</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">실적 인정 범위</th><td data-label="흔한 다단계">하위 여러 단계</td><td data-label="파이업"><b>내가 직접 소개한 1단계만</b></td></tr>
-            <tr><th scope="row">소개한 사람이 또 소개하면</th><td data-label="흔한 다단계">내 실적에 반영</td><td data-label="파이업"><b>반영 없음</b>(집계 기능 없음)</td></tr>
-            <tr><th scope="row">인정 기간</th><td data-label="흔한 다단계">제한 없음</td><td data-label="파이업"><b>첫 결제 후 180일</b>까지만</td></tr>
-            <tr><th scope="row">인정된 구매 → 현금</th><td data-label="흔한 다단계">수당으로 지급</td><td data-label="파이업"><b>등급 세트로만 환산</b></td></tr>
-            <tr><th scope="row">같은 등급끼리</th><td data-label="흔한 다단계">조직 규모에 따라 차등</td><td data-label="파이업"><b>누구를 소개했든 같은 금액</b></td></tr>
-            <tr><th scope="row">상하 관계·소속</th><td data-label="흔한 다단계">있음</td><td data-label="파이업"><b>없음</b>(교육·안내는 회사가 직접)</td></tr>
-            <tr><th scope="row">가입비·의무 구매</th><td data-label="흔한 다단계">있는 경우 많음</td><td data-label="파이업"><b>없음</b>(세트는 상품, 신청은 선택)</td></tr>
-            <tr><th scope="row">판매·결제·환불 주체</th><td data-label="흔한 다단계">개인 판매자</td><td data-label="파이업"><b>회사(㈜제이비엠파트너스)</b></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-      </div>
-    </details>
-
-    <section class="cta" aria-labelledby="ctaTitle">
-      <div class="cta__body">
-        <p class="eyebrow">가입만 하고 끝내면 0원</p>
-        <h2 id="ctaTitle">다음 두 칸이 남았습니다 — 세트, 그리고 신청</h2>
-        <p>가입은 무료지만, 적립은 세트 결제 후 크리에이터 신청·승인이 끝난 날부터 시작됩니다. 추천 코드 <code>BTETPK9Z</code>는 그대로 붙어 있습니다.</p>
-        <div class="cta__actions">
-          <a class="cta__btn" href="https://pie-up.com/pack?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-pos="tab2-cta-pack">
-            지금 판매 중인 세트 보고 신청하기
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="17" height="17"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="cta__btn cta__btn--ghost" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-pos="tab2-cta">
-            아직 가입 전 — 무료 회원가입 · 3분
-          </a>
-        </div>
-        <p class="cta__disc">이 글은 파이업 크리에이터 활동의 일환으로 작성되었으며, 링크를 통한 가입·구매 시 회사 기준에 따라 적립이 제공될 수 있습니다.</p>
-      </div>
-    </section>
-
+    <p class="proof__note">캡처는 앱·통장 화면을 그대로 옮긴 것입니다. 적립은 바로 현금이 아니라 <b>확정 → 출금 신청 → 다음 주 금요일 입금</b> 순서로 들어옵니다.</p>
   </section>
 
-  <!-- ══════════════════════ 3. 시작 가이드 ══════════════════════ -->
-  <section class="panel" id="panel-start" role="tabpanel" aria-labelledby="tab-start" tabindex="0" hidden>
-
-    <div class="hero hero--tight">
-      <p class="eyebrow">크리에이터 시작 가이드 · 문의 0건</p>
-      <h1>신청 날부터 매일 찍히게,<br>이 순서만 <span class="hl">8단계</span>.</h1>
-      <p class="hero__sub">
-        카톡·DM으로 물어볼 사람이 없어도 괜찮습니다. 가입부터 세트 결제, 크리에이터 신청·승인, 적립 확정, 출금까지
-        <strong>이 순서대로만 따라 하면 승인된 그날 매출부터 매일 장려금이 찍히기 시작</strong>합니다.
-        가입은 무료이고, 세트는 시작하기로 정했을 때만 결제합니다.
-      </p>
-      <ul class="hero__points">
-        <li>가입 무료 · <b>3칸</b></li>
-        <li>세트 <b>365,000원</b> 1회</li>
-        <li>승인 당일부터 <b>매일 적립</b></li>
-      </ul>
+  <!-- ══════════════════════ 3. 피부 루틴 ══════════════════════ -->
+  <section class="sec routine-sec" id="routine" aria-labelledby="routineTitle">
+    <div class="section-head">
+      <p class="eyebrow">룰루뷰 화장품 · 피부 타입별 루틴</p>
+      <h2 id="routineTitle">내 피부에 필요한 것만, 순서대로</h2>
+      <p class="section-head__sub">타입과 고민 두 개만 고르면 오늘 쓸 제품·순서·가격이 정리됩니다. 제품 14종, 모든 링크에 추천 코드가 붙습니다.</p>
     </div>
 
-    <div class="join join--compact">
-      <p class="join__lead"><b>아직 가입 전이라면</b> — 이메일·비밀번호 3칸, 3분이면 끝납니다. 묻지 말고 아래 링크로 바로 시작하세요.</p>
-      <a class="join__btn" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-pos="guide-top">
-        무료 회원가입 먼저 하기
+    <section class="builder" id="builder" aria-labelledby="builderTitle">
+      <div class="section-head">
+        <p class="eyebrow">진단 1분</p>
+        <h2 id="builderTitle">지금 내 피부는 어느 쪽인가요</h2>
+      </div>
+
+      <fieldset class="field">
+        <legend><span class="field__no">01</span> 피부 타입</legend>
+        <div class="chips" id="typeChips" role="radiogroup" aria-label="피부 타입">
+          <button class="chip is-on" type="button" role="radio" aria-checked="true" data-type="dry">건성<i>세안 후 당김</i></button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-type="combo">수부지<i>겉은 기름, 속은 건조</i></button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-type="oily">지성<i>오후면 번들</i></button>
+          <button class="chip" type="button" role="radio" aria-checked="false" data-type="normal">중성·모름<i>크게 안 까다로움</i></button>
+        </div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend><span class="field__no">02</span> 요즘 고민 <span class="field__hint">여러 개 선택 가능</span></legend>
+        <div class="chips chips--multi" id="concernChips">
+          <button class="chip is-on" type="button" aria-pressed="true" data-concern="dry">속당김·건조</button>
+          <button class="chip" type="button" aria-pressed="false" data-concern="sensitive">민감·장벽</button>
+          <button class="chip" type="button" aria-pressed="false" data-concern="pore">피지·모공</button>
+          <button class="chip" type="button" aria-pressed="false" data-concern="tone">칙칙함·잡티</button>
+          <button class="chip" type="button" aria-pressed="false" data-concern="firm">탄력·주름</button>
+          <button class="chip" type="button" aria-pressed="false" data-concern="texture">각질·결</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend><span class="field__no">03</span> 얼마나 정성 쓸까</legend>
+        <div class="segmented" id="depthSeg" role="radiogroup" aria-label="루틴 단계">
+          <button class="seg is-on" type="button" role="radio" aria-checked="true" data-depth="mini">미니멀<i>3단계</i></button>
+          <button class="seg" type="button" role="radio" aria-checked="false" data-depth="basic">기본<i>4~5단계</i></button>
+          <button class="seg" type="button" role="radio" aria-checked="false" data-depth="focus">집중<i>5~6단계</i></button>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="result" id="result" aria-live="polite" aria-labelledby="resultTitle">
+      <div class="result__head">
+        <div>
+          <p class="eyebrow">추천 루틴</p>
+          <h2 id="resultTitle">건성 · 속당김 기준</h2>
+        </div>
+        <div class="result__sum">
+          <span class="result__label">낱개 합계</span>
+          <strong class="result__price" id="mainTotal">0원</strong>
+        </div>
+      </div>
+
+      <ol class="timeline" id="routineList"></ol>
+
+      <div class="compare" id="compareBox"></div>
+
+      <div class="plus" id="plusBox" hidden>
+        <h3>플러스 케어 <span>주 1~2회, 여유 있을 때</span></h3>
+        <div class="plus__list" id="plusList"></div>
+      </div>
+
+      <div class="result__actions">
+        <button class="btn btn--primary" id="copyBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M6 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V6"/></svg>
+          루틴 요약 복사
+        </button>
+        <button class="btn" id="resetBtn" type="button">처음부터 다시</button>
+      </div>
+      <p class="result__foot">가격은 2026-11-27 판매 페이지 기준이고 바뀔 수 있습니다. 링크를 통한 구매 시 회사 기준에 따라 적립이 생길 수 있습니다.</p>
+    </section>
+
+    <details class="fold">
+      <summary>전체 제품 14종 · 오늘 가격</summary>
+      <div class="fold__body">
+        <div class="grid" id="catalogGrid"></div>
+      </div>
+    </details>
+
+    <details class="fold">
+      <summary>룰루뷰(LULUBEU) 브랜드 배경</summary>
+      <div class="fold__body">
+        <p>룰루뷰는 ㈜라콘이 운영하는 국내 스킨케어 브랜드로, 리필톡피부과·엘브이성형외과와 입점 판매 업무협약(MOU)을 맺었습니다. 파이업은 공식 온라인몰이고, 판매·결제·환불은 ㈜제이비엠파트너스가 직접 처리합니다.</p>
+        <p class="brandcard__note">원료 설명과 별개로 이 페이지는 성분명·용량·사용감·가격만 옮겼습니다. 화장품은 사람마다 반응이 다릅니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ══════════════════════ 4. 수익 구조 핵심 3줄 ══════════════════════ -->
+  <section class="sec structure" id="structure" aria-labelledby="structureTitle">
+    <div class="section-head">
+      <p class="eyebrow">수익 구조</p>
+      <h2 id="structureTitle">실적은 한 단계, 인정은 180일, 보상은 등급</h2>
+      <p class="section-head__sub">다단계와 갈리는 지점 세 가지입니다.</p>
+    </div>
+
+    <ul class="tri">
+      <li>
+        <span>01</span>
+        <b>2차 모집은 실적이 아닙니다</b>
+        <p>내가 소개한 A가 B를 소개해도 B는 내 실적에 없습니다. 전산에 집계하는 기능 자체가 없습니다.</p>
+      </li>
+      <li>
+        <span>02</span>
+        <b>180일 안의 재구매만 인정</b>
+        <p>소개한 분이 첫 결제 후 180일 안에 산 금액만 365,000원 = 1세트로 환산됩니다.</p>
+      </li>
+      <li>
+        <span>03</span>
+        <b>현금이 아니라 ‘승급 실적’</b>
+        <p>인정된 구매는 통장으로 오지 않고, 다음 등급으로 올라가는 세트 수가 됩니다.</p>
+      </li>
+    </ul>
+
+    <details class="fold">
+      <summary>구조 도식 · 다단계 비교표</summary>
+      <div class="fold__body">
+        <figure class="diagram" aria-labelledby="diagramCap">
+          <div class="diagram__row diagram__row--top">
+            <div class="node node--me">
+              <b>나</b>
+              <span>크리에이터</span>
+            </div>
+          </div>
+          <div class="diagram__link" aria-hidden="true"></div>
+          <div class="diagram__row">
+            <div class="node node--direct">
+              <b>A</b>
+              <span>내가 직접 소개</span>
+            </div>
+            <div class="node node--direct">
+              <b>B</b>
+              <span>내가 직접 소개</span>
+            </div>
+          </div>
+          <div class="diagram__link diagram__link--dead" aria-hidden="true"></div>
+          <div class="diagram__row">
+            <div class="node node--dead">
+              <b>C</b>
+              <span>A가 소개한 사람</span>
+              <em>내 실적 0</em>
+            </div>
+          </div>
+          <figcaption id="diagramCap">
+            A·B만 내 등급 실적이 됩니다. C는 아무리 많이 사도 내 세트 수에 들어가지 않습니다.
+            대신 C가 <b>내 링크</b>로 결제하면 제품 금액의 6%가 링크 적립으로 붙습니다.
+          </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table class="table table--vs">
+            <caption class="sr-only">다단계와 파이업의 구조 비교</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">흔한 다단계</th><th scope="col">파이업</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">실적 인정 범위</th><td data-label="흔한 다단계">하위 여러 단계</td><td data-label="파이업"><b>내가 직접 소개한 1단계만</b></td></tr>
+              <tr><th scope="row">소개한 사람이 또 소개하면</th><td data-label="흔한 다단계">내 실적에 반영</td><td data-label="파이업"><b>반영 없음</b>(집계 기능 없음)</td></tr>
+              <tr><th scope="row">인정 기간</th><td data-label="흔한 다단계">제한 없음</td><td data-label="파이업"><b>첫 결제 후 180일</b>까지만</td></tr>
+              <tr><th scope="row">인정된 구매 → 현금</th><td data-label="흔한 다단계">수당으로 지급</td><td data-label="파이업"><b>등급 세트로만 환산</b></td></tr>
+              <tr><th scope="row">같은 등급끼리</th><td data-label="흔한 다단계">조직 규모에 따라 차등</td><td data-label="파이업"><b>누구를 소개했든 같은 금액</b></td></tr>
+              <tr><th scope="row">상하 관계·소속</th><td data-label="흔한 다단계">있음</td><td data-label="파이업"><b>없음</b>(교육·안내는 회사가 직접)</td></tr>
+              <tr><th scope="row">가입비·의무 구매</th><td data-label="흔한 다단계">있는 경우 많음</td><td data-label="파이업"><b>없음</b>(세트는 상품, 신청은 선택)</td></tr>
+              <tr><th scope="row">판매·결제·환불 주체</th><td data-label="흔한 다단계">개인 판매자</td><td data-label="파이업"><b>회사(㈜제이비엠파트너스)</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <details class="fold">
+      <summary>적립 4갈래 · 등급표</summary>
+      <div class="fold__body">
+        <div class="earn__grid">
+          <article class="earn-card">
+            <span class="earn-card__tag">01 · 세트 소개</span>
+            <strong>30,000원</strong>
+            <p>내가 가입시킨 분이 크리에이터 세트를 결제하면 정액. 계정당 1회.</p>
+          </article>
+          <article class="earn-card">
+            <span class="earn-card__tag">02 · 링크 적립</span>
+            <strong>6%</strong>
+            <p>내 링크로 들어온 분이 <b>48시간 안에</b> 결제하면 금액의 6%. 세트는 제외.</p>
+          </article>
+          <article class="earn-card">
+            <span class="earn-card__tag">03 · 등급 장려금</span>
+            <strong>풀의 5%</strong>
+            <p>등급마다 풀이 잡히고, 그 등급을 달성한 크리에이터가 똑같이 나눠 가집니다.</p>
+          </article>
+          <article class="earn-card">
+            <span class="earn-card__tag">04 · 기여 장려금</span>
+            <strong>매일 5%</strong>
+            <p>그날 홍보·판매에 기여한 크리에이터가 등급과 무관하게 한 몫씩 나눕니다.</p>
+          </article>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <caption class="sr-only">파이업 등급별 필요 소개 세트와 받는 풀</caption>
+            <thead>
+              <tr><th scope="col">등급</th><th scope="col">필요 소개(누적 세트)</th><th scope="col">받는 풀</th></tr>
+            </thead>
+            <tbody id="gradeBody"></tbody>
+          </table>
+        </div>
+        <p class="fold__note">시작 등급은 신청 시점의 조건과 활동에 따라 베이직·스타터·아마추어 등으로 다릅니다. 베이직 등급은 누적 35만 원에서 지급이 멈추고, 장려금은 매일 플랫폼 매출과 인원에 따라 달라집니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ══════════════════════ 5. 무료 가입 → 세트 → 신청 ══════════════════════ -->
+  <section class="sec" id="upgrade" aria-labelledby="convertTitle">
+    <div class="section-head">
+      <p class="eyebrow">무료 가입 ≠ 장려금</p>
+      <h2 id="convertTitle">가입만 하면 0원, 세트·승인까지 가야 찍힙니다</h2>
+    </div>
+
+    <div class="convert">
+      <ol class="convert__steps">
+        <li>
+          <span class="convert__no">1</span>
+          <div class="convert__txt">
+            <b>무료 회원가입</b>
+            <p>이메일·비밀번호 3칸, 3분. 가입 단계 결제 0원.</p>
+            <em class="convert__out">적립 0원</em>
+          </div>
+        </li>
+        <li>
+          <span class="convert__no">2</span>
+          <div class="convert__txt">
+            <b>크리에이터 세트 365,000원</b>
+            <p>피부 고민별 8종 중 1세트. AI 프로그램 2종 포함, 1인 1회.</p>
+            <em class="convert__out">상자 도착</em>
+            <a class="convert__link" href="https://pie-up.com/pack?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-pos="convert-pack">세트 구성 보기</a>
+          </div>
+        </li>
+        <li>
+          <span class="convert__no">3</span>
+          <div class="convert__txt">
+            <b>크리에이터 신청·승인</b>
+            <p>결제 확인 후 신청 버튼 → 약관 동의 → 승인.</p>
+            <em class="convert__out">승인일부터 매일 적립</em>
+            <a class="convert__link" href="https://pie-up.com/partner/?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-pos="convert-partner">신청 안내 보기</a>
+          </div>
+        </li>
+      </ol>
+      <a class="convert__btn" href="https://pie-up.com/pack?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-pos="convert-btn">
+        지금 판매 중인 세트 8종 보기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
       </a>
-      <p class="join__note">아래 8단계는 이 순서대로만 따라 하면 됩니다. 모르는 게 생겨도 먼저 물어볼 사람을 찾을 필요 없이, 각 단계의 <b>확인·주의</b> 문장만 보면 됩니다.</p>
-      <a class="join__jump" href="#upgrade" data-tab-link="system" data-ga-cta data-ga-kind="upgrade" data-ga-pos="guide-upgrade">
-        이미 무료 가입을 마쳤다면 — 세트 신청 3단계로
-        <span aria-hidden="true">→</span>
-      </a>
+      <p class="convert__note">배송 전이라도 결제 확인만 되면 신청할 수 있습니다. 신청을 미루면 그만큼 적립도 0원입니다.</p>
     </div>
 
-    <div class="prep">
-      <h2>시작 전 준비물 4가지</h2>
-      <ul>
-        <li><b>이메일 계정</b><span>파이업은 이메일로만 가입됩니다. 전화번호·일반 아이디 가입은 안 됩니다.</span></li>
-        <li><b>소개 코드</b><span>가입은 소개로만 열립니다. 아래 링크에 <code>ref=BTETPK9Z</code>가 붙어 있습니다.</span></li>
-        <li><b>세트 결제 수단</b><span>365,000원 1회. 50,000원 이상이면 배송비 무료.</span></li>
-        <li><b>정산 받을 계좌</b><span>출금 신청 때 입금받을 계좌를 확인합니다. 정산·세금 처리가 걸린 일이라 본인 명의 계좌를 준비해 두면 진행이 빠릅니다.</span></li>
-      </ul>
+    <details class="fold">
+      <summary>세트 8종 구성 — 모두 365,000원</summary>
+      <div class="fold__body">
+        <div class="table-wrap">
+          <table class="table table--sets">
+            <caption class="sr-only">2026년 12월 8일 pie-up.com/pack 기준 판매 중인 크리에이터 세트 8종과 상자 구성</caption>
+            <thead>
+              <tr><th scope="col">세트</th><th scope="col">상자 구성</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">딥 클렌징 케어</th><td data-label="구성">리본 크림 + 딥 클렌저 + 케어 필링젤</td></tr>
+              <tr><th scope="row">물광메이크업용</th><td data-label="구성">딥 클렌저 + 케어 필링젤 + 트리플 액티브 미스트</td></tr>
+              <tr><th scope="row">기본 피부케어</th><td data-label="구성">딥 클렌저 + 트리플 액티브 미스트 + 리본 크림</td></tr>
+              <tr><th scope="row">필링 결케어</th><td data-label="구성">케어 필링젤 + 스피큘 앰플 + 리본 크림</td></tr>
+              <tr><th scope="row">각질제거 피부탈각</th><td data-label="구성">딥 클렌저 + 케어 필링젤 + 스피큘 앰플</td></tr>
+              <tr><th scope="row">기초 주름케어</th><td data-label="구성">엑티브 엔케이셀 키트 3종(부스터·세럼·리본 크림)</td></tr>
+              <tr><th scope="row">탄력 영양케어</th><td data-label="구성">스킨 트랜스포밍 세럼 + 리본 크림 + 트리플 액티브 미스트</td></tr>
+              <tr><th scope="row">라이트</th><td data-label="구성">케어 필링젤 + 인퓨젠 3종</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fold__note">어느 세트든 <b>AI 프로그램 2종</b>(영상 촬영 가이드·홍보글 자동 작성)과 <b>1,000P</b>가 함께 들어갑니다. 품절·재고에 따라 구성이 바뀌거나 세트가 추가될 수 있어 결제 전 <a href="https://pie-up.com/pack?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-pos="sets-pack">판매 페이지</a>에서 확인하세요.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ══════════════════════ 6. 크리에이터 8단계 ══════════════════════ -->
+  <section class="sec guide" id="start" aria-labelledby="guideTitle">
+    <div class="section-head">
+      <p class="eyebrow">크리에이터 시작 가이드</p>
+      <h2 id="guideTitle">신청한 날부터 매일 찍히게, 8단계</h2>
+      <p class="section-head__sub">가입은 무료, 세트는 시작하기로 정했을 때만 1회 결제합니다.</p>
     </div>
 
     <ol class="steps">
@@ -1112,15 +833,15 @@
         <span class="step__no">1</span>
         <div class="step__body">
           <h2>추천 링크로 접속하고 이메일로 가입</h2>
-          <p>가입 화면에서 <b>이메일 주소</b>를 넣고 인증합니다. 소개 코드는 링크에 포함되어 있어 따로 입력할 필요가 없습니다.</p>
+          <p>이메일 인증만 하면 끝입니다. 소개 코드는 링크에 포함되어 따로 넣지 않습니다.</p>
           <div class="step__cta">
+            <p class="joinbadge joinbadge--compact" data-join-badge="compact">🔥 최근 이틀(12/10~11) 크리에이터 <b>3명</b> 시작 · 12/11 기준</p>
             <a class="step__cta-btn" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-pos="guide-step1">
               파이업 추천 링크로 가입하기
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
             </a>
-            <span class="step__cta-note">추천 코드 <code>BTETPK9Z</code>가 자동으로 들어갑니다. 이 링크로 가입하면 마이페이지의 소개자가 민석 님으로 표시됩니다.</span>
+            <span class="step__cta-note">추천 코드 <code>BTETPK9Z</code>가 자동으로 들어갑니다. 마이페이지 소개자에 민석 님이 표시됩니다.</span>
           </div>
-          <div class="step__check"><b>확인</b> 가입 후 마이페이지에 추천인(소개자)이 민석 님 계정으로 표시되는지 봅니다.</div>
         </div>
       </li>
 
@@ -1128,14 +849,7 @@
         <span class="step__no">2</span>
         <div class="step__body">
           <h2>크리에이터 세트 365,000원 결제</h2>
-          <p>세트는 한 종류가 아니라 <b>피부 고민·취향에 맞는 여러 구성 중 1세트</b>를 고르는 상품입니다. 어느 세트든 화장품 구성과 <b>AI 프로그램 2종(영상 촬영 가이드·홍보글 자동 작성)</b>이 함께 들어 있고, 값은 모두 같으며 <b>1인 1회, 계정당 1세트만</b> 살 수 있습니다.</p>
-          <ul class="step__list">
-            <li>가입비가 아니라 <b>상품</b>입니다. 신청하지 않아도 화장품과 AI 프로그램은 그대로 씁니다.</li>
-            <li>2026년 12월 8일 기준 <b>8종</b>이 판매 중입니다. 딥 클렌징 케어·물광메이크업용·기본 피부케어·필링 결케어·각질제거 피부탈각·기초 주름케어·탄력 영양케어·라이트로, 세트마다 상자에 담기는 화장품 구성만 다릅니다. 세럼·리본 크림처럼 미백·주름개선 이중 기능성 제품이 들어간 세트도 있습니다.</li>
-            <li><b>화장품 품절·재고 상황에 따라 구성이 달라지거나 새 세트가 추가될 수 있습니다.</b> 결제 전 <a href="https://pie-up.com/pack?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-pos="guide-step2-pack">판매 페이지</a>에서 그날 판매 중인 세트 구성을 확인하세요.</li>
-            <li>결제 시 <b>1,000P</b>가 함께 지급됩니다(1P=1원, 현금 교환 불가).</li>
-            <li>50,000원 이상이라 배송비는 무료입니다.</li>
-          </ul>
+          <p>피부 고민별 8종 중 1세트, AI 프로그램 2종 포함, 1인 1회. 결제 시 1,000P가 함께 지급되고 배송비는 무료입니다.</p>
           <div class="step__check"><b>주의</b> 개봉·사용하면 단순 변심 청약철회가 제한됩니다(봉인 유지 시 7일 이내 가능).</div>
         </div>
       </li>
@@ -1143,9 +857,9 @@
       <li class="step">
         <span class="step__no">3</span>
         <div class="step__body">
-          <h2>결제 확인 후 ‘크리에이터 신청’ 버튼 누르기</h2>
-          <p>크리에이터 신청은 <b>세트를 쓰고 있는 사람에게만</b> 열립니다. 결제가 확인되면 크리에이터 페이지에 신청 버튼이 나타납니다. 신청하면서 <b>크리에이터 이용약관</b>에 동의하고 승인을 받습니다.</p>
-          <div class="step__check"><b>확인</b> 신청 후 상태가 ‘승인’으로 바뀌어야 적립이 시작됩니다. 배송 전이라도 결제 확인만 되면 신청할 수 있습니다.</div>
+          <h2>결제 확인 후 ‘크리에이터 신청’ 누르기</h2>
+          <p>결제가 확인되면 신청 버튼이 열립니다. 약관에 동의하고 제출하면 승인됩니다.</p>
+          <div class="step__check"><b>확인</b> 신청 후 상태가 ‘승인’으로 바뀌어야 적립이 시작됩니다. 승인 전까지는 0원입니다.</div>
         </div>
       </li>
 
@@ -1153,32 +867,24 @@
         <span class="step__no">4</span>
         <div class="step__body">
           <h2>내 링크·상품 링크 확인</h2>
-          <p>승인되면 계정의 추천 코드가 붙은 링크를 쓸 수 있습니다. 상품 페이지 주소 뒤에 <code>?ref=내코드</code>가 붙은 형태이고, 이 페이지의 모든 제품 카드도 같은 방식입니다.</p>
-          <ul class="step__list">
-            <li>링크로 들어온 사람이 <b>48시간 안에</b> 결제해야 6%가 붙습니다.</li>
-            <li>크리에이터 세트는 6% 대상이 아니고 <b>30,000원 정액</b>입니다.</li>
-          </ul>
+          <p>승인되면 <code>?ref=내코드</code>가 붙은 내 링크를 쓸 수 있습니다. 링크로 들어온 사람이 <b>48시간 안에</b> 결제하면 6%, 크리에이터 세트는 6% 대신 <b>30,000원 정액</b>입니다.</p>
         </div>
       </li>
 
       <li class="step">
         <span class="step__no">5</span>
         <div class="step__body">
-          <h2>첫 콘텐츠 만들기 — 써 보고, 순서대로 적기</h2>
-          <p>파이업의 적립은 <b>“직접 쓰고 알리는 것”</b>에서 시작합니다. 제품을 받으면 3일~2주 정도 써 보고, 어떤 제품을 어떤 순서로 썼는지, 발림성·흡수·향·자극 여부를 그대로 적는 편이 오래 갑니다.</p>
-          <ul class="step__list">
-            <li>내돈내산이 아닌 제품을 ‘내돈내산’으로 쓰면 안 됩니다. <b>대가성 문구</b>를 한 줄 넣으세요.</li>
-            <li>수익 보장·투자·라인·하부 같은 표현, 의학적 치료 효과처럼 들리는 효능 표현은 금지입니다.</li>
-            <li>본인 재구매로 등급 실적을 올리려면 산 제품을 <b>모두 콘텐츠로 만들어 회사 인증</b>을 받아야 합니다.</li>
-          </ul>
+          <h2>첫 콘텐츠 만들기</h2>
+          <p>3일~2주 써 보고 어떤 제품을 어떤 순서로 썼는지, 사용감을 그대로 적습니다. 대가성 문구는 한 줄 넣고, 내돈내산이 아닌 제품을 내돈내산으로 쓰면 안 됩니다.</p>
+          <div class="step__check"><b>금지</b> 수익 보장·투자·라인·하부, 치료 효과처럼 들리는 효능 표현은 쓸 수 없습니다.</div>
         </div>
       </li>
 
       <li class="step">
         <span class="step__no">6</span>
         <div class="step__body">
-          <h2>적립이 쌓이는지 확인 (7일 사이클)</h2>
-          <p>예상 적립은 매일 움직이고, <b>매출이 생긴 날부터 7일 뒤인 8일차 0시</b>에 확정됩니다. 화요일 매출이면 다음 주 화요일에 확정되고, 확정된 금액은 바뀌지 않습니다.</p>
+          <h2>적립 확인 — 7일 사이클</h2>
+          <p>매출이 생긴 날부터 <b>7일 뒤인 8일차 0시</b>에 확정됩니다. 화요일 매출이면 다음 주 화요일에 금액이 고정됩니다.</p>
           <div class="step__check"><b>확인</b> 대시보드에서 ‘예상 / 확정 대기 / 확정’ 세 숫자를 구분해서 봅니다.</div>
         </div>
       </li>
@@ -1187,8 +893,8 @@
         <span class="step__no">7</span>
         <div class="step__body">
           <h2>출금 신청 — 10,000원 단위, 다음 주 금요일</h2>
-          <p>확정된 적립금을 <b>10,000원 단위</b>로 신청합니다. 월요일~일요일에 신청한 금액은 <b>다음 주 금요일</b>에 <b>3.3%를 떼고</b> 입금됩니다.</p>
-          <div class="step__check"><b>예</b> 40,000원 신청 → 소득세 3% 1,200원 + 지방세 0.3% 120원 = 1,320원 공제 → <b>38,680원 입금</b>.</div>
+          <p>확정된 적립금을 <b>10,000원 단위</b>로 신청하면 월~일 신청분이 <b>다음 주 금요일</b>에 <b>3.3% 원천징수</b> 후 입금됩니다.</p>
+          <div class="step__check"><b>예</b> 40,000원 신청 → 1,320원 공제 → <b>38,680원 입금</b>.</div>
         </div>
       </li>
 
@@ -1196,7 +902,7 @@
         <span class="step__no">8</span>
         <div class="step__body">
           <h2>다음 해 5월, 종합소득세 신고</h2>
-          <p>3.3%는 미리 낸 세금입니다. 다음 해 5월 종합소득세 신고에서 필요경비와 공제를 반영해 다시 계산합니다. <b>다른 부업 소득과 합산</b>되므로, 건보료 피부양자·지역가입자 여부도 함께 확인하세요.</p>
+          <p>3.3%는 미리 낸 세금입니다. 5월 신고에서 필요경비·공제를 반영해 다시 계산하고, 다른 부업 소득과 합산해 건보료도 확인하세요.</p>
           <a class="step__link" href="../njob-tax/">☞ 부업 3.3% 세금·건강보험료 계산기로 확인하기 →</a>
         </div>
       </li>
@@ -1223,35 +929,33 @@
       </div>
     </section>
 
-    <section class="words" aria-labelledby="wordsTitle">
-      <div class="section-head">
-        <p class="eyebrow">광고 표현</p>
-        <h2 id="wordsTitle">이 말은 쓰면 안 됩니다</h2>
-        <p class="section-head__sub">위반이 확인되면 링크 정지·적립 보류 조치가 있습니다. 같은 뜻이라도 이렇게 바꿔 쓰세요.</p>
+    <details class="fold">
+      <summary>홍보할 때 쓰면 안 되는 표현</summary>
+      <div class="fold__body">
+        <div class="table-wrap">
+          <table class="table table--words">
+            <caption class="sr-only">쓰면 안 되는 표현과 대체 표현</caption>
+            <thead><tr><th scope="col">쓰지 말 것</th><th scope="col">이렇게</th></tr></thead>
+            <tbody>
+              <tr><td data-label="쓰지 말 것">원금 보장 · 확정 수익 · 배당 · 재테크</td><td data-label="이렇게">매출에 따라 매일 달라지는 성과 보상</td></tr>
+              <tr><td data-label="쓰지 말 것">라인 · 하부 · 산하 · 조직</td><td data-label="이렇게">내가 직접 소개한 분</td></tr>
+              <tr><td data-label="쓰지 말 것">이 제품 쓰면 피부병이 낫습니다</td><td data-label="이렇게">사용감·성분·용량 (효능은 제품 표시 기준)</td></tr>
+              <tr><td data-label="쓰지 말 것">가입만 하면 월 100만원</td><td data-label="이렇게">제가 받은 실제 금액과 날짜</td></tr>
+              <tr><td data-label="쓰지 말 것">내돈내산 (실제로는 제공받음)</td><td data-label="이렇게">제품을 제공받아 써 본 후기입니다</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fold__note">위반이 확인되면 링크 정지·적립 보류 조치가 있습니다.</p>
       </div>
-      <div class="table-wrap">
-        <table class="table table--words">
-          <caption class="sr-only">쓰면 안 되는 표현과 대체 표현</caption>
-          <thead><tr><th scope="col">쓰지 말 것</th><th scope="col">이렇게</th></tr></thead>
-          <tbody>
-            <tr><td data-label="쓰지 말 것">원금 보장 · 확정 수익 · 배당 · 재테크</td><td data-label="이렇게">매출에 따라 매일 달라지는 성과 보상</td></tr>
-            <tr><td data-label="쓰지 말 것">라인 · 하부 · 산하 · 조직</td><td data-label="이렇게">내가 직접 소개한 분</td></tr>
-            <tr><td data-label="쓰지 말 것">이 제품 쓰면 피부병이 낫습니다</td><td data-label="이렇게">사용감·성분·용량 (효능은 제품 표시 기준)</td></tr>
-            <tr><td data-label="쓰지 말 것">가입만 하면 월 100만원</td><td data-label="이렇게">제가 받은 실제 금액과 날짜</td></tr>
-            <tr><td data-label="쓰지 말 것">내돈내산 (실제로는 제공받음)</td><td data-label="이렇게">제품을 제공받아 써 본 후기입니다</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+    </details>
 
     <section class="check" aria-labelledby="checkTitle">
       <div class="section-head">
         <p class="eyebrow">시작 전 체크</p>
-        <h2 id="checkTitle">8개 중 6개가 체크되면 시작해도 됩니다</h2>
+        <h2 id="checkTitle">6개가 체크되면 시작해도 됩니다</h2>
       </div>
       <div class="check__list" id="checkList"></div>
       <p class="check__count"><b id="checkCount">0</b> / 8 체크</p>
-      <p class="check__note">체크 상태는 이 기기에만 저장됩니다. 서버로 보내지 않습니다.</p>
     </section>
 
     <section class="faq" aria-labelledby="faqTitle">
@@ -1272,22 +976,19 @@
         <li><a href="https://pie-up.com/partner/" target="_blank" rel="sponsored noopener noreferrer">크리에이터 안내</a><span>적립 4갈래·등급표·7일 사이클</span></li>
         <li><a href="https://pie-up.com/legal/partner" target="_blank" rel="noopener noreferrer">이용약관</a><span>회원가입·청약철회·포인트</span></li>
         <li><a href="https://pie-up.com/legal/refund" target="_blank" rel="noopener noreferrer">환불 규정</a><span>개봉 시 제한 기준</span></li>
-        <li><a href="https://lulubeu.co.kr/" target="_blank" rel="noopener noreferrer">룰루뷰 브랜드 사이트</a><span>브랜드·제품 라인 소개</span></li>
-        <li><a href="https://www.hometax.go.kr/" target="_blank" rel="noopener noreferrer">홈택스</a><span>5월 종합소득세 신고</span></li>
+        <li><a href="https://lulubeu.co.kr/" target="_blank" rel="noopener noreferrer">룰루뷰 브랜드</a><span>브랜드·제품 라인</span></li>
+        <li><a href="https://www.hometax.go.kr/" target="_blank" rel="noopener noreferrer">홈택스</a><span>5월 종합소득세</span></li>
       </ul>
     </section>
-
   </section>
-
-  </main>
 
   <!-- 공통 하단 CTA: 파이업 셀프 가입 -->
   <section class="footcta" aria-labelledby="footctaTitle">
     <div class="footcta__inner">
       <div class="footcta__text">
-        <p class="footcta__eyebrow">매일 적립 인증 49장 · 문의 없는 부업</p>
+        <p class="footcta__eyebrow">적립 인증 49장 · 카톡·DM 문의 0건</p>
         <h2 id="footctaTitle">매일 찍히는지, 3분이면 직접 확인</h2>
-        <p>추천 코드 <code>BTETPK9Z</code>가 자동으로 들어갑니다. 따로 문의할 필요 없이 이 링크로 가입하고 <b>2번 시작 가이드</b>만 따라 하면 됩니다. 가입 단계에는 결제가 없습니다.</p>
+        <p>추천 코드 <code>BTETPK9Z</code>가 자동으로 들어갑니다. 가입 단계에는 결제가 없습니다.</p>
       </div>
       <a class="footcta__btn" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-pos="footcta">
         무료 회원가입 · 3분
@@ -1296,17 +997,6 @@
     </div>
     <p class="footcta__disc">이 페이지는 파이업 크리에이터 활동의 일환으로 작성되었으며, 링크를 통한 가입·구매 시 회사 기준에 따라 적립이 제공될 수 있습니다.</p>
   </section>
-
-  <!-- 스크롤 후 하단 고정 바: 무료 가입 -->
-  <div class="sticky-cta" id="stickyCta" hidden>
-    <div class="sticky-cta__inner">
-      <p class="sticky-cta__text"><b>매일 장려금</b> 인증 49장 · 가입 무료</p>
-      <a class="sticky-cta__btn" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-pos="sticky-bar">
-        3분 가입
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-      </a>
-    </div>
-  </div>
 
   
     <!-- pk-profit/v1 — 오늘의 1등 특가 + 파이업 1줄 수익 배관 -->
@@ -1343,34 +1033,40 @@
         </a>
       </div>
     </section>
-<section aria-labelledby="relatedAppsTitle" style="margin:32px 0">
-    <h2 id="relatedAppsTitle" style="margin:0 0 12px;font-size:17px;letter-spacing:-.01em">함께 많이 쓰는 계산기</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px"><a href="../savings-tax/" style="display:block;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none;color:inherit"><strong style="display:block;font-size:14px;line-height:1.4">예적금 이자 계산기</strong><span style="display:block;margin-top:3px;font-size:12px;color:var(--ink-3)">비과세·이자소득</span></a><a href="../calorie-bmr/" style="display:block;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none;color:inherit"><strong style="display:block;font-size:14px;line-height:1.4">칼로리 계산기</strong><span style="display:block;margin-top:3px;font-size:12px;color:var(--ink-3)">BMR·TDEE·탄단지</span></a></div>
-  </section>
+</main>
+
+  <!-- 스크롤 후 하단 고정 바: 무료 가입 -->
+  <div class="sticky-cta" id="stickyCta" hidden>
+    <div class="sticky-cta__inner">
+      <p class="sticky-cta__text"><b>매일 장려금</b> 인증 49장 · 가입 무료</p>
+      <a class="sticky-cta__btn" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-pos="sticky-bar">
+        3분 가입
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
 
   <footer class="app-footer">
     <p class="disclaimer">
-      <strong>제품 가격 기준일 2026년 11월 27일 · 적립·입금 캡처 2026년 12월 7일.</strong>
-      제품 가격·구성은 파이업 공식몰 판매 페이지에서, 적립 구조·등급표·정산 일정은 파이업 운영 원칙 및 크리에이터 안내 페이지에서 확인해 옮겼습니다.
-      실적 인증 이미지는 파이업 앱 화면과 입금 통장 화면을 캡처한 것이며, 제 계정과 다른 크리에이터 계정이 섞여 있어 계정·조회 기간에 따라 금액이 다릅니다.
-      화장품은 의약품이 아니며, 효능·효과는 제품에 표시된 기능성 내용과 개인 사용감의 범위를 넘어 해석하지 않았습니다.
-      파이업의 장려금은 플랫폼 전체 매출과 인원에 따라 매일 달라지고 회사가 금액을 보장하지 않습니다. 어떤 상품도 투자·금융상품이 아닙니다.
-      룰루뷰는 ㈜라콘의 브랜드이고, 파이업의 판매·결제·환불은 ㈜제이비엠파트너스가 직접 처리합니다.
-      이 페이지의 진단 결과는 참고용이며 피부과 상담을 대신하지 않습니다. 입력값과 체크 상태는 기기 안에만 저장됩니다.
+      <strong>제품 가격 기준일 2026년 11월 27일 · 적립·입금 캡처 2026년 12월 11일.</strong>
+      가격·구성은 파이업 판매 페이지에서, 적립 구조·등급표·정산 일정은 운영 원칙과 크리에이터 안내에서 확인해 옮겼습니다.
+      캡처에는 제 계정과 다른 크리에이터 계정이 섞여 있어 계정·조회 기간에 따라 금액이 다릅니다.
+      장려금은 플랫폼 전체 매출과 인원에 따라 매일 달라지고 회사가 금액을 보장하지 않으며, 어떤 상품도 투자·금융상품이 아닙니다.
+      룰루뷰는 ㈜라콘의 브랜드이고 판매·결제·환불은 ㈜제이비엠파트너스가 처리합니다. 화장품은 의약품이 아니며, 이 페이지의 진단은 피부과 상담을 대신하지 않습니다.
     </p>
     <p class="footer-links">
       <a href="../">전체 앱</a>
       <span aria-hidden="true">·</span>
       <a href="../njob-tax/">N잡 세금 계산기</a>
       <span aria-hidden="true">·</span>
-      <a href="../living-cost/">고정비 체크기</a>
+      <a href="../side-ledger/">부업 가계부</a>
       <span aria-hidden="true">·</span>
       <a href="../privacy.html">개인정보처리방침</a>
     </p>
     <p class="footer-meta">
-      <span>기준일 <time id="dataDate" datetime="2026-12-08">2026-12-08</time></span>
+      <span>기준일 <time id="dataDate" datetime="2026-12-11">2026-12-11</time></span>
       <span aria-hidden="true">·</span>
-      <span>v<span id="appVersion">1.3.5</span></span>
+      <span>v<span id="appVersion">1.4.0</span></span>
       <span aria-hidden="true">·</span>
       <span>입력값은 기기 안에만 저장됩니다</span>
     </p>
@@ -1406,13 +1102,13 @@
 
 <noscript>
   <div class="noscript">
-    <p>이 페이지의 루틴 빌더·시뮬레이터는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p>
+    <p>이 페이지의 루틴 빌더는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p>
     <p>제품 가격(2026-11-27 기준): 엔케이셀 엑티브 부스터 52,000원 · 엔케이셀 스킨 트랜스포밍 세럼 68,000원 · 엔케이셀 리본 크림 100,000원 · 인퓨젠 방아 티 퀵 카밍 토너 32,000원 · 엔케이셀 멜라클리닉 앰플 58,000원 · 멜라클리닉 크림 53,000원 · 엔케이 액티브 딥 클렌저 52,000원 · 트리플 액티브 미스트 50,000원 · 딥포어 버블샷 앰플 42,000원 · 유브이 톤업 선크림 52,000원 · 엑티브 엔케이셀 키트 220,000원.</p>
   </div>
 </noscript>
 
-<script src="config.js?v=1.3.6"></script>
-<script src="app.js?v=1.3.6"></script>
+<script src="config.js?v=1.4.0"></script>
+<script src="app.js?v=1.4.0"></script>
 <script src="../pk-theme.js" defer></script>
 <script>
 /* pk-enhance/v3 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치
