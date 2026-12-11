@@ -123,7 +123,7 @@
 </table>
 <p>같은 집을 2년만 늦게 팔았을 때 세금이 <strong>1,510만 6,300원</strong> 늘어납니다. 집값이 그대로여도 그렇습니다.</p>
 <p>공제 한도도 함께 줄어듭니다. 2028년에는 20억 원, 2029년부터는 10억 원입니다. 지금은 한도가 사실상 걸리지 않지만, 고가 주택은 앞으로 걸립니다.</p>
-<div style="background:#fffbeb; border:1px solid #fde68a; border-left:4px solid #f59e0b; border-radius:8px; font-size:14px; line-height:1.75; margin:18px 0; padding:14px 16px;"><strong>여기서 갈립니다</strong><br>2027년에 팔면 아직 현행입니다. 개편은 <strong>2028년 1월 1일 이후 양도분</strong>부터 적용됩니다. 개정안은 12월 2일 의결됐고 아직 공포 전이라, 금액은 공포 이후 확정됩니다.</div>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:8px; font-size:14px; line-height:1.75; margin:18px 0; padding:14px 16px;"><strong>여기서 갈립니다</strong><br>2027년에 팔면 아직 현행입니다. 개편은 <strong>2028년 1월 1일 이후 양도분</strong>부터 적용됩니다. 개정안은 12월 2일 의결됐고 아직 공포 전이라, 금액은 공포 이후 확정됩니다.</div>
 
 <h2>6. 안 살았으면 공제가 0%가 되는 날</h2>
 <p>2029년부터는 보유 기간이 공제에서 빠지니까, 살지 않은 집은 공제율이 극단적으로 낮아집니다.</p>

@@ -35,7 +35,7 @@
 </tr>
 </tbody>
 </table>
-<div style="background:#fffbeb; border:1px solid #fde68a; border-left:4px solid #f59e0b; border-radius:8px; font-size:14px; line-height:1.75; margin:18px 0; padding:14px 16px;"><strong>여기서 갈립니다</strong><br>2027년 5월에 신청하면서 개정 금액을 기대하면 안 됩니다. 그 신청은 2026년 소득분이라 <strong>지금 기준</strong>으로 계산됩니다.</div>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:8px; font-size:14px; line-height:1.75; margin:18px 0; padding:14px 16px;"><strong>여기서 갈립니다</strong><br>2027년 5월에 신청하면서 개정 금액을 기대하면 안 됩니다. 그 신청은 2026년 소득분이라 <strong>지금 기준</strong>으로 계산됩니다.</div>
 
 <h2>2. 첫 번째 경계 — 재산 1억 7,000만 원</h2>
 <p>가장 많이 놓치는 지점입니다. 재산 합계가 <strong>1억 7,000만 원 이상 2억 4,000만 원 미만</strong>이면 산정된 금액의 <strong>50%만</strong> 지급합니다.</p>
@@ -108,7 +108,7 @@
 <p>둘째, <strong>6월 1일 기준 재산</strong>입니다. 주택·토지의 시가표준액, 승용차 시가표준액, 전세금, 예금·주식·회원권까지 합칩니다. 부채는 빼지 않습니다.</p>
 <p>셋째, <strong>부양자녀 요건</strong>입니다. 18세 미만이고 연간 소득금액이 100만 원 이하여야 합니다. 자녀장려금은 신청서에 자녀를 적어야 계산되므로, 자녀 수를 비워 두면 근로장려금만 나옵니다.</p>
 <p>넷째, <strong>자녀세액공제 중복</strong>입니다. 연말정산에서 자녀세액공제를 받았다면 그 금액만큼 자녀장려금에서 차감됩니다. 홈택스 연말정산 결과에서 확인할 수 있습니다.</p>
-<div style="background:#fffbeb; border:1px solid #fde68a; border-left:4px solid #f59e0b; border-radius:8px; font-size:14px; line-height:1.75; margin:18px 0; padding:14px 16px;"><strong>신청은 세 창구</strong><br>안내문의 모바일 신청, 국세청 손택스 앱, ARS 전화(1544-9944)입니다. 통장 사본이나 카드 비밀번호를 요구하는 연락은 국세청이 아닙니다.</div>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:8px; font-size:14px; line-height:1.75; margin:18px 0; padding:14px 16px;"><strong>신청은 세 창구</strong><br>안내문의 모바일 신청, 국세청 손택스 앱, ARS 전화(1544-9944)입니다. 통장 사본이나 카드 비밀번호를 요구하는 연락은 국세청이 아닙니다.</div>
 
 <h2>7. 2027년 소득분부터 기준이 이렇게 바뀝니다</h2>
 <p>2026년 12월 2일 국회 본회의에서 세법 개정안이 의결됐습니다. 아직 공포 전이지만, 근로장려금 기준은 이렇게 올라갑니다.</p>
