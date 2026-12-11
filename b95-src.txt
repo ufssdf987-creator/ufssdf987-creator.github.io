@@ -21,27 +21,27 @@
 </tr>
 <tr>
 <td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">총 수익</td>
-<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><strong>580,001원</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px; white-space:nowrap;"><strong>580,001원</strong></td>
 <td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">11월 3일부터 오늘까지 쌓인 전부</td>
 </tr>
 <tr>
 <td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">확정</td>
-<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">491,329원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px; white-space:nowrap;">491,329원</td>
 <td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">7일이 지나 금액이 고정된 몫</td>
 </tr>
 <tr>
 <td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">확정 대기</td>
-<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">88,672원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px; white-space:nowrap;">88,672원</td>
 <td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">아직 확정 전인 몫</td>
 </tr>
 <tr>
 <td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">출금·전환 가능</td>
-<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">121,329원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px; white-space:nowrap;">121,329원</td>
 <td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">지금 신청하면 12월 18일 입금</td>
 </tr>
 <tr>
 <td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">추천 적립</td>
-<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">148,920원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px; white-space:nowrap;">148,920원</td>
 <td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">세트 추천 3건 + 링크 추천 3건</td>
 </tr>
 </tbody>
