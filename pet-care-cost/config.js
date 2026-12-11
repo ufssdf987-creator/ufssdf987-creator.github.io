@@ -30,8 +30,8 @@ window.APP_CONFIG = {
     subheading: '배변패드·물티슈·카시트, 줄이기 어려운 고정 지출입니다.',
     items: [
       { name: '탐사 실속형 배변패드 100개입', tag: '100개입 · 대용량', emoji: '🐕', url: 'https://link.coupang.com/a/i9BK4aL8Wy', cta: '쿠팡에서 보기' },
-      { name: '펫케어 반려동물 안심 물티슈 60매 × 6개', tag: '60개입 × 6 · 12,550원', emoji: '🐾', url: 'https://link.coupang.com/a/i9GRhPk9dY', cta: '쿠팡에서 보기' },
-      { name: '몽비앙 강아지 카시트 (차량용 이동가방)', tag: '차량용 · 이동가방', emoji: '🚗', url: 'https://link.coupang.com/a/iJZppvuiWW', cta: '쿠팡에서 보기' }
+      { name: '펫케어 반려동물 안심 물티슈 60매 × 6개', tag: '60개입 × 6 · 12,580원', emoji: '🐾', url: 'https://link.coupang.com/a/i9GRhPk9dY', cta: '쿠팡에서 보기' },
+      { name: '레토 강아지 프리미엄 방수 분리형 카시트', tag: '아이보리 · 29,990원', emoji: '🚗', url: 'https://link.coupang.com/a/jnWUCpPjUq', cta: '쿠팡에서 보기' }
     ]
   },
 

@@ -240,7 +240,7 @@ window.APP_CONFIG = {
     heading: '내 돈 체크하고 장보기',
     subheading: '바뀐 보험료·세금 확인한 김에, 2026년에도 쓸 생활용품 3종.',
     items: [
-      { name: '카시오 일반용 계산기 AX-120ST', tag: '사무용 · 14,830원', emoji: '🧮', url: 'https://link.coupang.com/a/i9GHcPSfSu', cta: '쿠팡에서 보기' },
+      { name: '카시오 일반용 계산기 AX-120ST', tag: '사무용 · 14,530원', emoji: '🧮', url: 'https://link.coupang.com/a/i9GHcPSfSu', cta: '쿠팡에서 보기' },
       { name: '크리넥스 데코 앤 소프트 화장지 3겹 24개입', tag: '37m · 3겹 · 24개입', emoji: '🧻', url: 'https://link.coupang.com/a/i7PB4a3Ciy', cta: '쿠팡에서 보기' },
       { name: '탐사 파워워시 액체세제 본품 2.5L × 4개', tag: '2.5L × 4 · 석 달치 대용량', emoji: '🧼', url: 'https://link.coupang.com/a/i9BJr8I6z6', cta: '쿠팡에서 보기' }
     ]

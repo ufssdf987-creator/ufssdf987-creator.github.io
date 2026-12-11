@@ -31,7 +31,7 @@ window.APP_CONFIG = {
     items: [
       { name: '뉴트리디데이 프리미엄 루테인 골드 90정 × 2개', tag: '90정 × 2 · 눈 건강', emoji: '👀', url: 'https://link.coupang.com/a/i9GCisWhrM', cta: '쿠팡에서 보기' },
       { name: '홈플래닛 3단 높이조절 모니터 받침대', tag: '3단 높이조절 · 9,790원', emoji: '🖥️', url: 'https://link.coupang.com/a/i9GFFwMARE', cta: '쿠팡에서 보기' },
-      { name: '레토 손목패드 일체형 마우스패드 LM-WP01', tag: '손목 받침 일체형 · 5,000원', emoji: '🖱️', url: 'https://link.coupang.com/a/i9GEwP6ALI', cta: '쿠팡에서 보기' }
+      { name: '레토 손목패드 일체형 마우스패드 LM-WP01', tag: '손목 받침 일체형 · 5,500원', emoji: '🖱️', url: 'https://link.coupang.com/a/i9GEwP6ALI', cta: '쿠팡에서 보기' }
     ]
   },
 

@@ -30,7 +30,7 @@ window.APP_CONFIG = {
     subheading: '출근 전에 시키면 그날 밤부터 씁니다. 핫팩·장갑·넥워머 3종.',
     items: [
       { name: '코멧 포켓형 손난로 핫팩 150g, 30개', tag: '150g × 30개 · 하루 하나씩 한 달', emoji: '🔥', url: 'https://link.coupang.com/a/i9BolNRJSu', cta: '쿠팡에서 보기' },
-      { name: '비안 스마트폰 터치 방한 스포츠 장갑', tag: '장갑 낀 채 터치 · 5,000원대', emoji: '🧤', url: 'https://link.coupang.com/a/i9BDkRvJXo', cta: '쿠팡에서 보기' },
+      { name: '비안 스마트폰 터치 방한 스포츠 장갑', tag: '장갑 낀 채 터치 · 6,640원', emoji: '🧤', url: 'https://link.coupang.com/a/i9BDkRvJXo', cta: '쿠팡에서 보기' },
       { name: '롤리트리 아동용 페이크 목폴라 넥워머', tag: '4,000원대 · 아동 방한', emoji: '🧣', url: 'https://link.coupang.com/a/i9BzTGk8D6', cta: '쿠팡에서 보기' }
     ]
   },

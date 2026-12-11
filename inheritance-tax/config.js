@@ -29,7 +29,7 @@ window.APP_CONFIG = {
     heading: '서류 정리하는 밤, 책상 위',
     subheading: '상속세 계산기 옆에 두면 바로 쓰는 사무용품 3종.',
     items: [
-      { name: '카시오 일반용 계산기 AX-120ST', tag: '사무용 · 14,830원', emoji: '🧮', url: 'https://link.coupang.com/a/i9GHcPSfSu', cta: '쿠팡에서 보기' },
+      { name: '카시오 일반용 계산기 AX-120ST', tag: '사무용 · 14,530원', emoji: '🧮', url: 'https://link.coupang.com/a/i9GHcPSfSu', cta: '쿠팡에서 보기' },
       { name: '홈플래닛 3단 높이조절 모니터 받침대', tag: '3단 높이조절 · 9,790원', emoji: '🖥️', url: 'https://link.coupang.com/a/i9GFFwMARE', cta: '쿠팡에서 보기' },
       { name: '써지오 개별 멀티탭 3구 1.5m', tag: '개별 스위치 · 8,700원', emoji: '🔌', url: 'https://link.coupang.com/a/i9GGtPcn4C', cta: '쿠팡에서 보기' }
     ]
