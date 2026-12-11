@@ -2389,6 +2389,8 @@ html { scroll-padding-top: 58px; }
 @media (min-width: 720px) {
   .tri { grid-template-columns: repeat(3, 1fr); }
   .convert { padding: 22px 24px 20px; }
+  /* 넓은 화면에서는 배지를 한 줄 칩처럼 */
+  .joinbadge--compact { width: fit-content; max-width: 100%; padding: 6px 13px; text-align: left; }
 }
 
 @media (max-width: 400px) {
