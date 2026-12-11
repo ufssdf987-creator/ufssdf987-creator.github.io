@@ -76,7 +76,7 @@
       ? list.map(function (it, i) { return cardHtml(it, i); }).join('')
       : '<li class="empty">이 카테고리 상품은 오늘 없습니다. 내일 아침 다시 확인해 주세요.</li>';
     $('listMeta').textContent = state.filter === '전체'
-      ? '전체 ' + list.length + '개 · 할인율 높은 순서는 아니고, 오늘 쓰기 좋은 순서입니다.'
+      ? '전체 ' + list.length + '개 · 할인 폭이 큰 순서입니다.'
       : state.filter + ' ' + list.length + '개';
   }
 
