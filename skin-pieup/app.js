@@ -431,8 +431,11 @@
     var idx = 0;
     var lastFocus = null;
 
+    // 탭 안의 캡처만 목록에 넣습니다. data-solo 카드(상위 등급 참고 사례)는 혼자 열립니다.
     function visibleShots() {
-      return $$('.shot__btn').filter(function (b) { return !b.closest('[hidden]'); });
+      return $$('.shot__btn').filter(function (b) {
+        return !b.closest('[hidden]') && !b.hasAttribute('data-solo');
+      });
     }
 
     function show(i) {
@@ -444,11 +447,15 @@
       img.alt = inner ? inner.alt : '';
       cap.textContent = b.getAttribute('data-cap') || '';
       pos.textContent = (idx + 1) + ' / ' + list.length;
+      // 한 장짜리(data-solo)는 이전·다음 버튼을 숨깁니다
+      var single = list.length < 2;
+      $('#lightboxPrev').hidden = single;
+      $('#lightboxNext').hidden = single;
       $('#lightboxStage').scrollTop = 0;
     }
 
     function open(btn) {
-      list = visibleShots();
+      list = btn.hasAttribute('data-solo') ? [btn] : visibleShots();
       var i = list.indexOf(btn);
       show(i < 0 ? 0 : i);
       lastFocus = document.activeElement;
