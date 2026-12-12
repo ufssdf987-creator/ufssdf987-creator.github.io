@@ -438,6 +438,11 @@
       });
     }
 
+    // 가로 캡처는 확대 화면에서도 화면 폭을 넓게 씁니다(세로 캡처는 540px 유지)
+    img.addEventListener('load', function () {
+      img.classList.toggle('is-wide', img.naturalWidth > img.naturalHeight * 1.15);
+    });
+
     function show(i) {
       if (!list.length) return;
       idx = (i + list.length) % list.length;

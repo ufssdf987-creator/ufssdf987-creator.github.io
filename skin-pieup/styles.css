@@ -1905,6 +1905,8 @@ body.lb-open { overflow: hidden; }
 .lightbox__close svg { width: 18px; height: 18px; }
 .lightbox__stage { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 4px 14px 8px; }
 .lightbox__stage img { display: block; width: 100%; max-width: 540px; margin: 0 auto; border-radius: 10px; background: #fff; }
+/* 가로로 넓은 캡처(상위 등급 사례 등)는 확대 화면에서도 넓게 */
+.lightbox__stage img.is-wide { max-width: 1100px; }
 .lightbox__foot { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 10px 14px 18px; }
 .lightbox__nav {
   width: 40px; height: 40px;
