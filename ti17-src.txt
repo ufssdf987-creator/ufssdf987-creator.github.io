@@ -1,0 +1,142 @@
+<p>차단기 정격은 전선이 견디는 전류를 넘을 수 없습니다.</p>
+<p>30A 차단기에 4㎟를 물리면 단상에서는 맞지만, 상가 분전반처럼 3상 3선으로 관에 넣는 순간 4㎟ 허용전류가 28A라 30A를 못 받칩니다.</p>
+<p>같은 6㎟도 IV(비닐)면 41A, HFIX(고무·XLPE)면 54A입니다. 굵기만 보고 짝을 맞추면 절반은 틀립니다.</p>
+
+<p style="text-align:center; margin:28px 0;"><a href="https://ufssdf987-creator.github.io/kec-field-pro/" target="_blank" rel="noopener" style="display:inline-block; background:#ff7357; color:#111111; font-weight:700; font-size:17px; padding:16px 26px; border-radius:12px; text-decoration:none;">부하·전선·차단기 계산기로 바로 확인하기 →</a></p>
+
+<h2>1. 기준은 딱 한 줄입니다</h2>
+<p>전선을 보호하는 건 차단기입니다. 부하를 보호하는 게 아닙니다.</p>
+<p>그래서 순서가 정해져 있습니다. 부하전류(IB)보다 큰 차단기를 고르고, 그 차단기 정격(IN)보다 허용전류(IZ)가 큰 전선을 고릅니다.</p>
+<p><strong>IB ≤ IN ≤ IZ</strong>, 그리고 <strong>I2 ≤ 1.45 × IZ</strong>입니다. KEC 212.4.1이 이 두 줄을 요구합니다.</p>
+
+<table style="border-collapse:collapse; width:100%; font-size:14px;">
+<tbody>
+<tr>
+<td style="background:#ff7357; color:#111111; font-weight:bold; padding:10px 8px; border:1px solid #ff7357;">구분</td>
+<td style="background:#ff7357; color:#111111; font-weight:bold; padding:10px 8px; border:1px solid #ff7357;">뜻</td>
+</tr>
+<tr><td style="padding:10px 8px; border:1px solid #ddd; white-space:nowrap;">IB</td><td style="padding:10px 8px; border:1px solid #ddd;">회로에 실제로 흐르는 부하전류</td></tr>
+<tr><td style="padding:10px 8px; border:1px solid #ddd; white-space:nowrap;">IN</td><td style="padding:10px 8px; border:1px solid #ddd;">차단기 정격전류 (20·30·50A 같은 숫자)</td></tr>
+<tr><td style="padding:10px 8px; border:1px solid #ddd; white-space:nowrap;">IZ</td><td style="padding:10px 8px; border:1px solid #ddd;">전선 허용전류 (공사방법·절연물·주위온도 반영)</td></tr>
+<tr><td style="padding:10px 8px; border:1px solid #ddd; white-space:nowrap;">I2</td><td style="padding:10px 8px; border:1px solid #ddd;">규약동작전류 = 주택용 MCB 1.45×IN, 산업용 MCCB 1.3×IN</td></tr>
+</tbody>
+</table>
+
+<p>여기서 계산이 하나 줄어듭니다.</p>
+<p>주택용 MCB는 I2가 1.45×IN이라, I2 ≤ 1.45×IZ에 넣으면 결국 <strong>IN ≤ IZ</strong>가 됩니다. 두 번째 식이 첫 번째 식에 흡수됩니다.</p>
+<p>산업용 MCCB는 I2가 1.3×IN이라 <strong>IN ≤ 1.115 × IZ</strong>까지 여유가 생깁니다. 같은 허용전류라도 MCCB 쪽이 조금 더 큰 정격을 쓸 수 있다는 뜻입니다.</p>
+<p>현장에서 숫자 하나로 끝내려면 <strong>차단기 정격 ≤ 전선 허용전류</strong>만 보면 됩니다. 문제는 그 허용전류가 표마다 다르다는 것입니다.</p>
+
+<h2>2. 허용전류는 절연물과 도체 수로 갈립니다</h2>
+<p>아래 표는 KS C IEC 60364-5-52 부속서 B 값입니다.</p>
+<p>조건은 구리 도체, 주위 공기 30℃, 1회로, 전선관에 넣어 벽·콘크리트에 매입하거나 관을 노출로 붙인 경우(B1)입니다.</p>
+
+<table style="border-collapse:collapse; width:100%; font-size:14px;">
+<tbody>
+<tr>
+<td style="background:#ff7357; color:#111111; font-weight:bold; padding:10px 6px; border:1px solid #ff7357;">단면적</td>
+<td style="background:#ff7357; color:#111111; font-weight:bold; padding:10px 6px; border:1px solid #ff7357;">IV 단상<br>2도체</td>
+<td style="background:#ff7357; color:#111111; font-weight:bold; padding:10px 6px; border:1px solid #ff7357;">IV 삼상<br>3도체</td>
+<td style="background:#ff7357; color:#111111; font-weight:bold; padding:10px 6px; border:1px solid #ff7357;">HFIX 단상<br>2도체</td>
+<td style="background:#ff7357; color:#111111; font-weight:bold; padding:10px 6px; border:1px solid #ff7357;">HFIX 삼상<br>3도체</td>
+</tr>
+<tr><td style="padding:9px 6px; border:1px solid #ddd;">2.5㎟</td><td style="padding:9px 6px; border:1px solid #ddd;">24A</td><td style="padding:9px 6px; border:1px solid #ddd;">21A</td><td style="padding:9px 6px; border:1px solid #ddd;">31A</td><td style="padding:9px 6px; border:1px solid #ddd;">28A</td></tr>
+<tr><td style="padding:9px 6px; border:1px solid #ddd;">4㎟</td><td style="padding:9px 6px; border:1px solid #ddd;">32A</td><td style="padding:9px 6px; border:1px solid #ddd;">28A</td><td style="padding:9px 6px; border:1px solid #ddd;">42A</td><td style="padding:9px 6px; border:1px solid #ddd;">37A</td></tr>
+<tr><td style="padding:9px 6px; border:1px solid #ddd;">6㎟</td><td style="padding:9px 6px; border:1px solid #ddd;">41A</td><td style="padding:9px 6px; border:1px solid #ddd;">36A</td><td style="padding:9px 6px; border:1px solid #ddd;">54A</td><td style="padding:9px 6px; border:1px solid #ddd;">48A</td></tr>
+<tr><td style="padding:9px 6px; border:1px solid #ddd;">10㎟</td><td style="padding:9px 6px; border:1px solid #ddd;">57A</td><td style="padding:9px 6px; border:1px solid #ddd;">50A</td><td style="padding:9px 6px; border:1px solid #ddd;">75A</td><td style="padding:9px 6px; border:1px solid #ddd;">66A</td></tr>
+<tr><td style="padding:9px 6px; border:1px solid #ddd;">16㎟</td><td style="padding:9px 6px; border:1px solid #ddd;">76A</td><td style="padding:9px 6px; border:1px solid #ddd;">68A</td><td style="padding:9px 6px; border:1px solid #ddd;">100A</td><td style="padding:9px 6px; border:1px solid #ddd;">88A</td></tr>
+</tbody>
+</table>
+
+<p>같은 2.5㎟가 24A에서 31A까지 벌어집니다. 절연물이 70℃(IV)에서 90℃(HFIX)로 올라가면 그만큼 더 버팁니다.</p>
+<p>도체 수가 2개에서 3개로 늘면 값이 내려갑니다. 열이 옆 전선으로 가기 때문입니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/ti17/ti17-1-limits.png" alt="차단기 정격과 전선 허용전류 짝 — IV·HFIX, 단상 2도체·삼상 3도체 기준표" style="border-radius:12px; display:block; height:auto; margin:16px 0 6px; max-width:100%;">
+<p style="font-size:13px; color:#888;">표를 한 장으로 줄인 카드입니다. 아래 결론표와 같은 값입니다.</p>
+
+<h2>3. 차단기별로 최소 어떤 굵기를 써야 하나</h2>
+<p>위 표에 IB ≤ IN ≤ IZ를 그대로 대입하면 이렇게 정리됩니다.</p>
+<p>각 칸은 <strong>그 차단기를 쓸 수 있는 가장 얇은 전선</strong>입니다. 괄호 안은 그 전선의 허용전류입니다.</p>
+
+<table style="border-collapse:collapse; width:100%; font-size:13.5px;">
+<tbody>
+<tr>
+<td style="background:#ff7357; color:#111111; font-weight:bold; padding:10px 6px; border:1px solid #ff7357;">차단기</td>
+<td style="background:#ff7357; color:#111111; font-weight:bold; padding:10px 6px; border:1px solid #ff7357;">IV<br>단상</td>
+<td style="background:#ff7357; color:#111111; font-weight:bold; padding:10px 6px; border:1px solid #ff7357;">IV<br>삼상</td>
+<td style="background:#ff7357; color:#111111; font-weight:bold; padding:10px 6px; border:1px solid #ff7357;">HFIX<br>단상</td>
+<td style="background:#ff7357; color:#111111; font-weight:bold; padding:10px 6px; border:1px solid #ff7357;">HFIX<br>삼상</td>
+</tr>
+<tr><td style="padding:9px 6px; border:1px solid #ddd;"><strong>20A</strong></td><td style="padding:9px 6px; border:1px solid #ddd;">2.5㎟ (24A)</td><td style="padding:9px 6px; border:1px solid #ddd;">2.5㎟ (21A)</td><td style="padding:9px 6px; border:1px solid #ddd;">2.5㎟ (31A)</td><td style="padding:9px 6px; border:1px solid #ddd;">2.5㎟ (28A)</td></tr>
+<tr><td style="padding:9px 6px; border:1px solid #ddd;"><strong>30A</strong></td><td style="padding:9px 6px; border:1px solid #ddd;">4㎟ (32A)</td><td style="padding:9px 6px; border:1px solid #ddd; color:#c0392b;"><strong>6㎟ (36A)</strong></td><td style="padding:9px 6px; border:1px solid #ddd;">2.5㎟ (31A)</td><td style="padding:9px 6px; border:1px solid #ddd;">4㎟ (37A)</td></tr>
+<tr><td style="padding:9px 6px; border:1px solid #ddd;"><strong>40A</strong></td><td style="padding:9px 6px; border:1px solid #ddd;">6㎟ (41A)</td><td style="padding:9px 6px; border:1px solid #ddd;">10㎟ (50A)</td><td style="padding:9px 6px; border:1px solid #ddd;">4㎟ (42A)</td><td style="padding:9px 6px; border:1px solid #ddd;">6㎟ (48A)</td></tr>
+<tr><td style="padding:9px 6px; border:1px solid #ddd;"><strong>50A</strong></td><td style="padding:9px 6px; border:1px solid #ddd;">10㎟ (57A)</td><td style="padding:9px 6px; border:1px solid #ddd;">10㎟ (50A)</td><td style="padding:9px 6px; border:1px solid #ddd; color:#c0392b;"><strong>6㎟ (54A)</strong></td><td style="padding:9px 6px; border:1px solid #ddd;">10㎟ (66A)</td></tr>
+<tr><td style="padding:9px 6px; border:1px solid #ddd;"><strong>63A</strong></td><td style="padding:9px 6px; border:1px solid #ddd;">16㎟ (76A)</td><td style="padding:9px 6px; border:1px solid #ddd;">16㎟ (68A)</td><td style="padding:9px 6px; border:1px solid #ddd;">10㎟ (75A)</td><td style="padding:9px 6px; border:1px solid #ddd;">10㎟ (66A)</td></tr>
+</tbody>
+</table>
+
+<p>빨간 칸 두 개가 현장에서 자주 갈리는 지점입니다.</p>
+<p><strong>30A에 4㎟</strong>는 단상에서는 맞습니다. 그런데 상가 3상 회로에서 4㎟를 관에 넣으면 28A라 30A가 안 됩니다. 같은 30A인데 6㎟가 필요해집니다.</p>
+<p><strong>50A에 6㎟</strong>는 HFIX 단상에서만 됩니다. IV로 바꾸면 41A라 안 되고, 10㎟로 올려야 합니다.</p>
+
+<p style="background:#f6f4f0; border-left:4px solid #ff7357; padding:16px 18px; margin:20px 0; font-size:15px; line-height:1.8;">"6㎟면 50A까지"라는 말은 절반만 맞습니다. 절연물이 HFIX이고 단상 2도체일 때만 맞습니다. 도면에 적힌 전선 종류를 먼저 봐야 합니다.</p>
+
+<h2>4. 같은 전선도 조건이 나쁘면 한 단계 내려갑니다</h2>
+<p>위 표는 30℃, 1회로 기준입니다. 실제 분전반은 그렇지 않습니다.</p>
+<p>여름 현장 사무실 배관은 35℃를 넘고, 관 하나에 회로 두세 개가 같이 들어갑니다.</p>
+
+<table style="border-collapse:collapse; width:100%; font-size:14px;">
+<tbody>
+<tr>
+<td style="background:#ff7357; color:#111111; font-weight:bold; padding:10px 8px; border:1px solid #ff7357;">조건</td>
+<td style="background:#ff7357; color:#111111; font-weight:bold; padding:10px 8px; border:1px solid #ff7357;">보정계수</td>
+</tr>
+<tr><td style="padding:10px 8px; border:1px solid #ddd;">주위온도 30℃</td><td style="padding:10px 8px; border:1px solid #ddd;">1.00 (표 기준값)</td></tr>
+<tr><td style="padding:10px 8px; border:1px solid #ddd;">35℃</td><td style="padding:10px 8px; border:1px solid #ddd;">0.94</td></tr>
+<tr><td style="padding:10px 8px; border:1px solid #ddd;">40℃</td><td style="padding:10px 8px; border:1px solid #ddd;">0.87</td></tr>
+<tr><td style="padding:10px 8px; border:1px solid #ddd;">관 속 회로 1개</td><td style="padding:10px 8px; border:1px solid #ddd;">1.00</td></tr>
+<tr><td style="padding:10px 8px; border:1px solid #ddd;">관 속 회로 2개</td><td style="padding:10px 8px; border:1px solid #ddd;">0.80</td></tr>
+<tr><td style="padding:10px 8px; border:1px solid #ddd;">관 속 회로 3개</td><td style="padding:10px 8px; border:1px solid #ddd;">0.70</td></tr>
+</tbody>
+</table>
+
+<p>6㎟ IV 삼상(36A)을 40℃ 관에 두 회로 넣으면 36 × 0.87 × 0.80 = <strong>25.1A</strong>입니다.</p>
+<p>30A 차단기는커녕 25A도 못 받칩니다. 표만 보고 30A를 잡으면 그 전선은 계속 열을 받습니다.</p>
+<p>그래서 분전반이 붙어 있는 실내 온도와 관 속 회로 수를 같이 봐야 합니다. 도면에는 잘 안 적혀 있는 값입니다.</p>
+
+<h2>5. 전압강하는 다른 표로 따로 봅니다</h2>
+<p>허용전류를 통과했다고 끝이 아닙니다. 거리가 길면 전압이 떨어집니다.</p>
+<p>단상 2선 220V는 <strong>e = 35.6 × L × I ÷ (1,000 × A)</strong>로 계산합니다.</p>
+<p>20A를 30m 끌고 2.5㎟를 쓰면 8.54V, 220V의 <strong>3.9%</strong>입니다. 조명 회로 기준 3%를 넘습니다.</p>
+<p>같은 조건에서 4㎟로 올리면 5.34V(2.4%)로 들어옵니다. 콘센트·전열처럼 5%까지 허용되는 회로라면 2.5㎟도 통과입니다.</p>
+<p>허용전류는 전선이 타지 않는지를 보고, 전압강하는 기기가 제대로 도는지를 봅니다. 두 표를 다 통과해야 시공이 끝납니다.</p>
+
+<p style="margin:22px 0 4px;"><a href="https://ufssdf987.blogspot.com/2026/12/25-80m-71-kec-23239-4.html" target="_blank" rel="noopener" style="color:#c0392b; text-decoration:underline;">전압강하 4단계로 전선 굵기 고르는 순서는 이 글에 정리해 두었습니다</a></p>
+<p style="font-size:13px; color:#888; margin:0 0 24px;">KEC 232.3.9 표와 80m 2.5㎟ 예시까지 계산한 글입니다.</p>
+
+<h2>6. 분전반 앞에서 확인할 순서</h2>
+<p><strong>1.</strong> 부하전류를 먼저 계산합니다. 단상은 P ÷ 220, 삼상은 P ÷ (√3 × 380)입니다. 역률은 모터가 아니면 1로 봅니다.</p>
+<p><strong>2.</strong> 차단기 정격을 부하전류보다 한 단계 위에서 잡습니다. 20A 부하에 20A 또는 30A입니다.</p>
+<p><strong>3.</strong> 그 차단기 정격보다 허용전류가 큰 전선을 고릅니다. 절연물(IV·HFIX)과 도체 수(단상 2·삼상 3)를 먼저 확인합니다.</p>
+<p><strong>4.</strong> 주위온도와 관 속 회로 수로 보정한 뒤에도 남는지 봅니다. 여기서 걸리면 전선을 한 단계 올립니다.</p>
+<p><strong>5.</strong> 마지막으로 전압강하를 봅니다. 조명 3%, 기타 5%입니다.</p>
+
+<p>이 다섯 단계를 매번 손으로 하다 보니 계산기로 묶어 두었습니다. 부하 용량을 넣으면 부하전류, 전선 굵기, 차단기(AF/AT), 접지선까지 한 번에 나옵니다.</p>
+
+<p style="text-align:center; margin:28px 0;"><a href="https://ufssdf987-creator.github.io/kec-field-pro/" target="_blank" rel="noopener" style="display:inline-block; background:#ff7357; color:#111111; font-weight:700; font-size:17px; padding:16px 26px; border-radius:12px; text-decoration:none;">KEC 전기 현장 실무 계산기 열기 (무료) →</a></p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/ti17/ti17-2-app.jpg" alt="KEC 전기 현장 실무 계산기 — 단상 220V 20A 30m 결과, 전선 2.5㎟, 차단기 30AF/20AT, 전압강하 3.88%" style="border-radius:12px; display:block; height:auto; margin:16px 0 6px; max-width:100%;">
+<p style="font-size:13px; color:#888;">단상 220V·20A·30m를 넣은 화면입니다. 전선 2.5㎟, 차단기 30AF/20AT, 전압강하 3.88%(허용 5%), 접지선 2.5㎟가 한 번에 나옵니다.</p>
+
+<h2>7. 정리</h2>
+<p>차단기 정격은 전선 허용전류보다 클 수 없습니다. 이 한 줄이 시공의 기준입니다.</p>
+<p>2.5㎟는 20A, 4㎟는 30A(단상)까지, 6㎟는 40A(IV 단상) 또는 50A(HFIX 단상)입니다.</p>
+<p>3상으로 바꾸면 4㎟·6㎟가 한 단계씩 내려갑니다. 같은 30A라도 6㎟가 필요합니다.</p>
+<p>여름 배관처럼 조건이 나쁘면 보정계수 0.87 × 0.80이 붙어, 표의 값이 25A까지 떨어집니다.</p>
+
+<p>표와 계산을 한 권으로 묶어 둔 전자책도 있습니다.</p>
+
+<p style="text-align:center; margin:22px 0;"><a href="https://kmong.com/gig/889097" target="_blank" rel="noopener" style="display:inline-block; background:#f1ede4; color:#111111; font-weight:700; font-size:16px; padding:15px 24px; border-radius:12px; text-decoration:none; border:1px solid #d9cbb2;">전기 현장 실무 KEC 계산 핸드북 보기 (27쪽) →</a></p>
+<p style="font-size:13px; color:#888; margin:0 0 26px;">전선 굵기·차단기·접지 계산을 예제와 표 78개로 정리한 책입니다. 이 글의 표와 같은 기준을 씁니다.</p>
+
+<p style="font-size:12px; color:#999; line-height:1.7;">허용전류는 KS C IEC 60364-5-52 부속서 B 표 B.52.2·B.52.4(구리, 주위 공기 30℃, 1회로), 보정은 표 B.52.14·B.52.17, 과부하 보호 협조는 KEC 212.4.1, 전압강하는 KEC 232.3.9를 따랐습니다. 실제 시공 전에는 해당 현장의 KEC 판본과 제조사 자료로 조건값을 확인하세요.</p>
