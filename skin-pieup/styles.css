@@ -1759,7 +1759,7 @@ html[data-theme="dark"] .cta { background: linear-gradient(135deg, #2a1a22, #5a2
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background:
-    radial-gradient(120% 130% at 100% 0%, rgba(196, 84, 122, .10), transparent 58%),
+    radial-gradient(120% 130% at 100% 0%, var(--rose-soft), transparent 60%),
     linear-gradient(180deg, var(--surface), var(--surface-2));
   box-shadow: var(--shadow-m);
   overflow: hidden;
