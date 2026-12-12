@@ -1,0 +1,140 @@
+<style>body.item-view .Blog .post-body::first-letter{float:none;font-size:inherit;font-weight:inherit;line-height:inherit;margin-right:0;}</style>
+<img src="https://ufssdf987-creator.github.io/img/blogger/b96/b96-1-three.png" alt="상가 원상복구 의무를 내가 만든 것, 통상의 손모, 협의 대상 세 가지로 나눈 표" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">민법 제615조·제654조와 상가 임대차 실무에서 쓰는 구분을 표로 정리했습니다.</p>
+
+<p>상가 원상복구 견적서는 총액부터 보면 집니다.</p>
+
+<p>전기와 철거 항목이 "원상복구 일식"으로 뭉쳐 오면 검증할 방법이 없고, 그 금액은 그대로 보증금에서 빠집니다.</p>
+
+<p>저는 현장에서 전기 일을 합니다. 상가 쪽 견적서를 보면 전기 항목이 통째로 빠져 있거나, 반대로 설명 한 줄 없이 큰 금액으로 들어오는 경우가 많습니다. 그 한 줄을 뜯어보는 순서가 이 글입니다.</p>
+
+<h2>첫째, 내가 만든 것과 닳은 것을 먼저 가릅니다</h2>
+<p>원상복구의 기본은 빌린 상태로 돌려놓는 것입니다. 다만 세월이 지나면서 자연히 닳은 부분까지 임차인 책임은 아닙니다.</p>
+
+<p>민법 제615조는 차용물을 반환할 때 원상회복하되 통상의 손모는 그러하지 아니하다고 정하고 있습니다. 이 규정이 임대차에도 준용됩니다(제654조). 벽지가 변색된 것, 바닥이 조금 닳은 것은 원상복구 대상이 아닙니다.</p>
+
+<p>반대로 내가 새로 만든 것은 다릅니다. 칸막이를 세우고, 배관을 옮기고, 간판을 달았다면 그건 내가 만든 상태이므로 원래대로 돌리는 것이 원칙입니다.</p>
+
+<table style="border-collapse:collapse; font-size:15px; margin:10px 0 18px; width:100%;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">구분</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">예</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px;">부담</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">내가 만든 것</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">칸막이, 간판, 추가 배선, 타일 덧방</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">원칙적으로 임차인</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">자연 손모</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">벽지 변색, 바닥 마모, 경미한 흠집</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">임대인</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">협의 대상</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">시설물 인수, 일부 철거 면제</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">계약·협의로 결정</td>
+</tr>
+</tbody>
+</table>
+
+<p>여기서 갈리는 것이 범위입니다. 법은 "원상회복"만 말하고 무엇을 어디까지인지는 계약이 정합니다. 그래서 계약서 특약과 입주 당시 사진이 결론을 바꿉니다.</p>
+
+<h2>둘째, 전기 원복이 철거인지 사용 가능 상태인지</h2>
+<p>전기 견적서에서 제일 먼저 물어야 할 것은 금액이 아닙니다. "철거인가, 남기는 것인가"입니다.</p>
+
+<p>배선과 조명, 분전반을 전부 뜯어내는 철거라면 회로 수만큼 비용이 붙습니다. 반대로 다음 임차인이 그 시설을 그대로 쓰기로 하면 철거 의무 자체가 사라지고, 대신 시설물 가치를 협의하게 됩니다.</p>
+
+<p>이 두 가지는 견적서 금액이 두 배 이상 벌어지는 지점입니다. 그런데 상가 견적서에는 이 구분이 거의 적혀 있지 않습니다.</p>
+
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:10px; margin:22px 0; padding:16px 18px;">
+<p style="color:#111827; font-size:15px; font-weight:bold; line-height:1.6; margin:0 0 8px;">견적서에 없는데 반드시 필요한 항목</p>
+<p style="color:#4b5563; font-size:14px; line-height:1.8; margin:0;">계량기와 한전 계약 명의입니다. 이건 철거 업체 일이 아니라 한전에 따로 신청하는 절차입니다. 폐업·이사 때 계량기를 그대로 두고 나가면 다음 사람이 명의를 못 만들어 전기 사용 신청이 막히는 일이 생깁니다. 견적서 금액과 별개로, 나갈 때 확인해야 할 목록에 꼭 넣어 두세요.</p>
+</div>
+
+<h2>셋째, 단가 단위가 회로·지점·톤인지 일식인지</h2>
+<p>같은 "전기 원복"이라도 단가를 붙이는 단위가 다릅니다. 회로당인지, 지점당인지, 톤당인지가 보이면 그 견적은 검증할 수 있습니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b96/b96-2-unit.png" alt="상가 원상복구 공정별 단가 예시 표 — 전기·조명 원복 회로당 5만~15만 원, 급배수 원복 지점당 10만~30만 원, 폐기물 톤당 25만~45만 원" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">2026년 수도권 소규모 상가(20~40평) 기준으로 정리한 범위입니다. 자재 등급과 층수, 철거 난이도에 따라 달라집니다.</p>
+
+<p>표의 숫자는 정답이 아니라 기준선입니다. 이 범위를 넘는 견적이면 항목별 근거를 요청할 수 있고, 그 요청은 실례가 아닙니다.</p>
+
+<p>가장 흔한 누락은 폐기물과 청소입니다. 철거 견적에 이 두 항목이 없으면 나중에 별도로 청구됩니다. 계약 전에 "폐기물 처리와 청소 포함"을 문구로 남기세요.</p>
+
+<p>부가세가 포함인지 별도인지도 확인해야 합니다. 구두로 "다 포함"이라고 했다가 계산서에서 10%가 붙는 경우가 있습니다.</p>
+
+<h2>회로 하나에 무엇이 들어가는지 봅니다</h2>
+<p>견적서에 "전기·조명 원복 8회로"라고만 적혀 있으면, 그 8회로가 무슨 일을 하는지 알 수 없습니다. 회로 하나는 전선과 차단기, 배관, 그리고 그걸 넣는 인건비입니다.</p>
+
+<p>현장에서 쓰는 계산기로 단상 220V, 부하 22.7A, 거리 25m를 넣어 봤습니다. 전선 2.5㎟, 차단기 30AF/30AT, 전압강하 3.68%가 나옵니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b96/b96-4-kec.png" alt="KEC 전기 현장 계산기 산출 결과 — 단상 2선 220V 22.7A 25m 기준 적정 전선 2.5㎟, 차단기 30AF/30AT, 전압강하 3.68%" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">제가 현장에서 쓰는 계산기 화면입니다. 같은 부하라도 거리가 길면 굵기가 올라가고, 굵기가 올라가면 자재비가 오릅니다.</p>
+
+<p>그래서 "회로당 얼마"라는 단가가 성립하려면 회로 수와 거리, 부하가 함께 적혀 있어야 합니다. 이 세 가지가 빠진 견적은 나중에 조정 대상이 됩니다.</p>
+
+<h2>30평이면 217만 원에서 415만 원 사이입니다</h2>
+<p>도배와 장판을 전부 다시 하고, 타일 6평을 철거한 뒤 시공하고, 간판과 주방기구를 철거하는 경우를 계산해 봤습니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b96/b96-3-30py.png" alt="30평 상가 원상복구 계산 예시 — 도배 39만~66만 원, 장판 54만~90만 원, 타일 30만~51만 원 등 합계 217만~415만 원" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">30평(약 99㎡) 기준 계산 예시입니다. 실제 견적은 면적과 자재, 철거 범위로 달라집니다.</p>
+
+<p>이 범위를 벗어난 견적은 항목별 수량과 단가를 확인해야 합니다. 특히 도배 면적을 실제보다 크게 잡거나, 철거 면적에 벽면과 천장을 중복 계산하는 경우가 있습니다.</p>
+
+<p>전체 철거 대신 다음 임차인 인수를 협의하면 간판·주방기구·타일 항목이 빠집니다. 이 세 항목만으로 65만 원에서 151만 원이 줄어듭니다.</p>
+
+<h2>3년 쓴 간판은 새것 값이 아닙니다</h2>
+<p>내가 설치한 시설물을 3년 썼는데 새것 가격으로 청구하는 것은 과다 청구입니다. 사용 기간만큼 가치는 줄어 있습니다.</p>
+
+<p>실무에서는 내용연수를 기준으로 감가를 계산합니다. 인테리어·마감은 5~10년, 설비·간판은 5~7년, 전기·배관은 10~15년을 적용하는 경우가 많습니다.</p>
+
+<p>잔존가치 = 설치비 × (1 − 사용기간 ÷ 내용연수). 간판 설치비 300만 원을 6년 내용연수로 3년 썼다면 150만 원입니다. 전기 배선 400만 원을 12년 내용연수로 3년 썼다면 300만 원입니다.</p>
+
+<p>협상할 때는 "못 내겠다"가 아니라 "이 항목은 3년 사용으로 잔존가치가 얼마이므로 그 범위에서 부담하겠다"고 말하는 편이 훨씬 빠릅니다. 설치 견적서와 세금계산서가 있으면 그 계산의 근거가 됩니다.</p>
+
+<h2>사진 12장 중 전기에서 꼭 찍어야 할 3장</h2>
+<p>퇴거 분쟁은 사진에서 갈립니다. 입주 당시와 같은 자리, 같은 각도로 찍어 두면 임대인의 주장과 비교할 수 있습니다.</p>
+
+<p>전기 쪽에서 꼭 필요한 것은 세 장입니다. 배전반(차단기 수와 용량이 보이게), 급배수 배관, 그리고 간판 전원이 들어오는 위치입니다. 이 세 장이 있으면 "그 배선은 원래 있던 것"이라는 말에 근거를 댈 수 있습니다.</p>
+
+<p>날짜가 보이게 찍고, 그날 바로 폴더를 만들어 정리하세요. 파일 이름에 날짜를 붙이는 것만으로도 3년 뒤에 쓰임이 달라집니다.</p>
+
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:10px; margin:22px 0; padding:16px 18px;">
+<p style="color:#111827; font-size:15px; font-weight:bold; line-height:1.6; margin:0 0 8px;">견적서에서 바로 보이는 위험 신호 네 가지</p>
+<p style="color:#4b5563; font-size:14px; line-height:1.8; margin:0;">1. 항목이 "원상복구 일식"으로 뭉쳐 있다<br>2. 수량이 실측 면적보다 20% 이상 크다<br>3. 폐기물·청소가 빠져 있다<br>4. 부가세 포함·별도 표시가 없다</p>
+</div>
+
+<h2>정리하면 이 순서입니다</h2>
+<p>범위를 먼저 가르고(내가 만든 것·닳은 것), 전기 원복의 뜻을 확인하고(철거·인수), 단가 단위를 확인합니다(회로·지점·톤). 그다음 감가를 적용하고, 사진과 협의서로 남깁니다.</p>
+
+<p>말로 합의한 것은 다음 날 사라집니다. 범위와 금액, 이행 기한, 보증금 정산 내역을 한 장에 적고 서명을 받아 두세요.</p>
+
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:10px; margin:26px 0 14px; padding:18px 20px;">
+<p style="color:#111827; font-size:17px; font-weight:bold; line-height:1.5; margin:0 0 8px;">이 순서를 표와 계산으로 정리했습니다</p>
+<p style="color:#4b5563; font-size:14px; line-height:1.75; margin:0 0 14px;">계약 특약 5유형 · 90일 순서표 · 공정 12항목 단가표 · 30평 계산 · 감가 4예시 · 견적 검수 12항목 · 사진 12장 · 협의서 6문구</p>
+<p style="margin:0 0 10px;"><a href="https://ufssdf987-creator.github.io/ebooks/" style="background:#ff7357; border-radius:8px; color:#111111; display:inline-block; font-size:14px; font-weight:bold; padding:12px 20px; text-decoration:none;" target="_blank" rel="noopener">전자책 서재에서 보기</a></p>
+<p style="color:#6b7280; font-size:12px; line-height:1.7; margin:0;">상가 원상복구 전자책(19,000원)은 지금 크몽 심사 중입니다. 승인되면 서재 목록에서 바로 열립니다.</p>
+</div>
+
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:10px; margin:18px 0 14px; padding:18px 20px;">
+<p style="color:#111827; font-size:17px; font-weight:bold; line-height:1.5; margin:0 0 8px;">전선 굵기·차단기·견적서를 직접 계산</p>
+<p style="color:#4b5563; font-size:14px; line-height:1.75; margin:0 0 14px;">단상 220V·삼상 380V 전압강하와 허용전류로 전선 굵기(SQ)와 차단기 정격을 계산하고, 자재 수량과 A4 견적서 PDF까지 뽑는 현장 도구입니다.</p>
+<p style="margin:0;"><a href="https://ufssdf987-creator.github.io/kec-field-pro/" style="background:#ff7357; border-radius:8px; color:#111111; display:inline-block; font-size:14px; font-weight:bold; padding:12px 20px; text-decoration:none;" target="_blank" rel="noopener">KEC 전기 현장 계산기 열기</a></p>
+</div>
+
+<h2>마지막으로</h2>
+<p>원상복구는 "얼마를 내느냐"보다 "무엇이 내 의무인지"가 먼저입니다. 범위가 정해지면 금액은 계산으로 좁혀지고, 계산이 되면 협의가 됩니다.</p>
+
+<p>퇴거가 한 달 남았다면 오늘 계약서 특약과 입주 사진부터 꺼내 보세요. 그 두 가지가 없으면 어떤 계산도 임대인의 기억을 이기지 못합니다.</p>
+
+<p>지금 받은 견적서에서 제일 먼저 확인할 항목은 무엇인가요? 저는 전기 원복이 "철거"인지 "인수"인지부터 봅니다.</p>
+
+<div style="border-top:1px solid #dddddd; margin-top:34px; padding-top:18px;">
+<p style="color:#6b7280; font-size:13px; margin:0 0 8px;">같이 보면 좋은 글</p>
+<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://ufssdf987.blogspot.com/2026/12/3_0143260192.html" style="color:#b91c1c; text-decoration:underline;">콘센트 한 곳만 안 됩니다｜아파트 현장 내선전기공이 제일 먼저 여는 3군데</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/11-3-3.html" style="color:#b91c1c; text-decoration:underline;">콘센트에서 탄 냄새가 났습니다｜아파트 전기공이 밤 11시에 달려가 3분 만에 찾은 원인 3가지</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/2-4200-15-3180.html" style="color:#b91c1c; text-decoration:underline;">전세금 2억, 이사부터 하면 순위를 잃습니다｜내용증명 4,200원부터 지급명령 15만 3,180원까지</a></p>
+</div>
