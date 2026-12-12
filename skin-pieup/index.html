@@ -43,7 +43,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=1.4.1">
+<link rel="stylesheet" href="styles.css?v=1.5.0">
 <script>
   /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
   (function () {
@@ -161,6 +161,7 @@
   </header>
 
   <nav class="pagenav" aria-label="페이지 바로 가기">
+    <a href="#comic" class="is-new" data-ga-cta data-ga-kind="comic" data-ga-pos="pagenav-comic">6컷 만화<em>NEW</em></a>
     <a href="#proof">수익 인증</a>
     <a href="#routine">피부 루틴</a>
     <a href="#structure">수익 구조</a>
@@ -199,6 +200,75 @@
       </p>
     </div>
 
+  </section>
+
+  <!-- ══════════════════════ 1-B. 6컷 만화 (신규 카테고리) ══════════════════════ -->
+  <section class="sec comic" id="comic" aria-labelledby="comicTitle">
+    <div class="section-head">
+      <p class="eyebrow">6컷 만화 · 1분 요약</p>
+      <h2 id="comicTitle">글 안 읽어도, 이 6컷이면 끝</h2>
+      <p class="section-head__sub">재고·가입 조건·링크·입금·혼자서도·하루 5분 — 가장 많이 묻는 여섯 가지만 만화로 담았습니다.</p>
+    </div>
+
+    <ol class="comic__grid">
+      <li class="cut">
+        <div class="cut__frame">
+          <img class="cut__img" src="assets/comic/cut-1.jpg" alt="쌓인 화장품 박스 앞에서 머리를 긁적이며 고민하는 남자에게, 안경 쓴 친구가 스마트폰을 내밀며 설명하는 만화 1컷" width="1000" height="1000" loading="lazy" decoding="async">
+          <p class="cut__q">화장품 재고 쌓아두고 내가 직접 팔아야 하나?</p>
+          <span class="cut__num" aria-hidden="true">01</span>
+        </div>
+        <p class="cut__a"><span class="cut__a-badge" aria-hidden="true">A</span><span>아뇨! 내 전용 링크만 달면 배송·CS는 회사가 다 해요</span></p>
+      </li>
+      <li class="cut">
+        <div class="cut__frame">
+          <img class="cut__img" src="assets/comic/cut-2.jpg" alt="기대하는 표정으로 손을 내미는 남자에게, 친구가 화장품 세트 상자를 들어 보이며 손가락을 세워 설명하는 만화 2컷" width="1000" height="1000" loading="lazy" decoding="async">
+          <p class="cut__q">무료 가입만 하면 바로 돈 주나요?</p>
+          <span class="cut__num" aria-hidden="true">02</span>
+        </div>
+        <p class="cut__a"><span class="cut__a-badge" aria-hidden="true">A</span><span><b>가입만 하면 0원!</b> 크리에이터 세트(365,000원 화장품 세트) 1번 구매 → <b>구매확정 후 크리에이터 신청까지 끝나야</b> 내 링크가 열려요</span></p>
+      </li>
+      <li class="cut">
+        <div class="cut__frame">
+          <img class="cut__img" src="assets/comic/cut-3.jpg" alt="노트북 위로 금빛 링크 아이콘이 떠오르고, 스마트폰을 보는 남자에게 친구가 손을 뻗어 설명하는 만화 3컷" width="1000" height="1000" loading="lazy" decoding="async">
+          <p class="cut__q">링크 열면 뭐 하면 돼요?</p>
+          <span class="cut__num" aria-hidden="true">03</span>
+        </div>
+        <p class="cut__a"><span class="cut__a-badge" aria-hidden="true">A</span><span>내 SNS·블로그에 파이업 화장품이나 파이업 홍보글 작성! 그 외 활동기여 4가지 중 1가지만 해도 그날 완료고, <strong class="hl">커미션·장려금</strong>이 쌓여요</span></p>
+      </li>
+      <li class="cut">
+        <div class="cut__frame">
+          <img class="cut__img" src="assets/comic/cut-4.jpg" alt="통장으로 금빛 동전이 떨어지고, 두 손을 뒤로 한 남자가 편하게 웃는 만화 4컷" width="1000" height="1000" loading="lazy" decoding="async">
+          <p class="cut__q">쌓인 돈은 어떻게 받나요?</p>
+          <span class="cut__num" aria-hidden="true">04</span>
+        </div>
+        <p class="cut__a"><span class="cut__a-badge" aria-hidden="true">A</span><span><b>매달 정해진 날 내 통장으로 세후 입금!</b> (실적 따라 달라지며 보장 아님)</span></p>
+      </li>
+      <li class="cut">
+        <div class="cut__frame">
+          <img class="cut__img" src="assets/comic/cut-5.jpg" alt="안심한 표정으로 가슴에 손을 얹은 남자에게, 안경 쓴 친구가 스마트폰의 금빛 별 배지를 가리키며 혼자서도 된다고 설명하는 만화 5컷" width="1000" height="1000" loading="lazy" decoding="async">
+          <p class="cut__q">사람 못 모으는데 혼자 해도 되나요?</p>
+          <span class="cut__num" aria-hidden="true">05</span>
+        </div>
+        <p class="cut__a"><span class="cut__a-badge" aria-hidden="true">A</span><span>네! 지인 영업 없이 혼자 활동기여만 해도 <strong class="hl">홍보·등급 장려금</strong>이 쌓여요 (추천 수익은 별도 보너스!)</span></p>
+      </li>
+      <li class="cut">
+        <div class="cut__frame">
+          <img class="cut__img" src="assets/comic/cut-6.jpg" alt="소파에 기대어 편하게 스마트폰을 든 남자 옆에서, 안경 쓴 친구가 커피잔을 들고 벽시계를 흘낏 보는 만화 6컷" width="1000" height="1000" loading="lazy" decoding="async">
+          <p class="cut__q">하루에 시간 얼마나 써야 해요?</p>
+          <span class="cut__num" aria-hidden="true">06</span>
+        </div>
+        <p class="cut__a"><span class="cut__a-badge" aria-hidden="true">A</span><span>출퇴근길 <strong class="hl">하루 5분!</strong> 링크 복사해 올리거나 활동기여 1개만 체크하면 끝이에요</span></p>
+      </li>
+    </ol>
+
+    <div class="comic__foot">
+      <a class="hero-cta__primary" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-pos="comic-signup">
+        무료 가입 3분 · 신청 날부터 적립
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="17" height="17"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="hero-cta__ghost" href="#proof" data-ga-cta data-ga-kind="proof" data-ga-pos="comic-proof">실제 적립 49장 보기</a>
+    </div>
+    <p class="comic__note">※ 장려금은 매출·인원에 따라 달라지며 보장되지 않습니다. 세트 365,000원은 가입비가 아니라 화장품 세트 구매입니다.</p>
   </section>
 
   <!-- ══════════════════════ 2. 실제 적립·입금 인증 ══════════════════════ -->
@@ -1106,8 +1176,8 @@
   </div>
 </noscript>
 
-<script src="config.js?v=1.4.1"></script>
-<script src="app.js?v=1.4.1"></script>
+<script src="config.js?v=1.5.0"></script>
+<script src="app.js?v=1.5.0"></script>
 <script src="../pk-theme.js" defer></script>
 <script>
 /* pk-enhance/v3 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치
