@@ -97,7 +97,7 @@
 
     /* ── 결과 카드 ── */
     $("bestTotal").textContent = hasIncome ? won(best.decided) : "—";
-    $("bestBadge").textContent = hasIncome ? ("최적 배분 · " + r.advice.length + "개 항목") : "대기";
+    $("bestBadge").textContent = hasIncome ? "최적 배분" : "대기";
 
     var sub;
     if (!hasIncome) {
