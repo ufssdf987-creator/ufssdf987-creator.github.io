@@ -2739,3 +2739,307 @@ html { scroll-padding-top: 58px; }
 @media (max-width: 600px) {
   .pagenav { margin-left: -14px; margin-right: -14px; }
 }
+
+/* ── 🎄 크리스마스 한정 더블 이벤트 팝업 ──────────────────────────
+   app.js 가 data-xmas-start ~ data-xmas-end(KST) 사이에만 띄웁니다.
+   라이트·다크 어느 테마에서도 같은 색이 나오도록, 이 블록 안에서만 색을 직접 지정합니다.
+   숨김 상태는 hidden 속성 → [hidden]{display:none!important} 로 처리합니다. */
+body.xmas-open { overflow: hidden; }
+
+.xmas {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(14px, env(safe-area-inset-top, 0px)) 16px max(14px, env(safe-area-inset-bottom, 0px));
+}
+.xmas__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(122% 74% at 50% -12%, rgba(86, 46, 60, .66), rgba(10, 7, 8, .9) 74%),
+    rgba(10, 7, 8, .7);
+  -webkit-backdrop-filter: blur(7px) saturate(.85);
+  backdrop-filter: blur(7px) saturate(.85);
+}
+.xmas__card {
+  position: relative;
+  width: min(352px, 100%);
+  max-height: calc(100vh - 28px);
+  max-height: calc(100dvh - 28px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 26px 21px 18px;
+  border-radius: 24px;
+  border: 1px solid rgba(216, 180, 140, .42);
+  color: #f7ece7;
+  text-align: center;
+  background:
+    radial-gradient(118% 66% at 50% -16%, rgba(216, 180, 140, .22), transparent 62%),
+    radial-gradient(74% 50% at 108% 4%, rgba(196, 84, 122, .18), transparent 62%),
+    radial-gradient(80% 56% at -10% 96%, rgba(79, 141, 120, .14), transparent 64%),
+    linear-gradient(168deg, #2a1a20 0%, #1e1417 52%, #15100f 100%);
+  box-shadow:
+    0 34px 74px -32px rgba(0, 0, 0, .92),
+    0 0 62px -26px rgba(196, 84, 122, .5),
+    inset 0 1px 0 rgba(255, 236, 214, .08);
+}
+.xmas__card:focus { outline: none; }
+/* 눈발 — 카드 위에 아주 옅게 흩뿌립니다(장식만, 클릭 통과) */
+.xmas__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 11% 17%, rgba(255, 245, 236, .5), transparent 62%),
+    radial-gradient(2.4px 2.4px at 84% 11%, rgba(255, 245, 236, .34), transparent 62%),
+    radial-gradient(1.6px 1.6px at 69% 7%, rgba(255, 245, 236, .3), transparent 62%),
+    radial-gradient(1.8px 1.8px at 26% 9%, rgba(255, 245, 236, .26), transparent 62%),
+    radial-gradient(1.5px 1.5px at 92% 41%, rgba(255, 245, 236, .22), transparent 62%),
+    radial-gradient(1.7px 1.7px at 6% 52%, rgba(255, 245, 236, .2), transparent 62%);
+  opacity: .85;
+}
+/* 금실 테두리 안쪽 한 줄 */
+.xmas__card::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 20px;
+  border: 1px solid rgba(216, 180, 140, .14);
+  pointer-events: none;
+}
+.xmas__card > * { position: relative; z-index: 1; }
+
+.xmas__x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(247, 236, 231, .22);
+  border-radius: 50%;
+  background: #241a1e;
+  color: rgba(247, 236, 231, .78);
+  cursor: pointer;
+  transition: border-color .16s, color .16s;
+}
+.xmas__x:hover { border-color: rgba(216, 180, 140, .7); color: #fff; }
+
+.xmas__kicker {
+  margin: 6px 0 0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .26em;
+  color: #d8b48c;
+}
+.xmas__kicker span { font-size: 9px; vertical-align: 1px; opacity: .8; }
+
+.xmas__title {
+  margin: 12px 0 0;
+  font-family: var(--serif, "Noto Serif KR", "Nanum Myeongjo", Georgia, serif);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -.03em;
+  color: #fdf4ee;
+}
+.xmas__title em {
+  font-style: normal;
+  background: linear-gradient(96deg, #f4dfb4, #d8b48c 44%, #b8915c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.xmas__only {
+  margin: 7px 0 0;
+  font-size: 11.8px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: rgba(247, 236, 231, .58);
+}
+.xmas__period {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 15px 0 0;
+  padding: 7px 13px 8px;
+  border: 1px solid rgba(216, 180, 140, .34);
+  border-radius: 999px;
+  background: rgba(216, 180, 140, .08);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.01em;
+  color: #f0dcbe;
+  white-space: nowrap;
+}
+.xmas__period svg { flex: none; opacity: .8; }
+
+.xmas__benefit {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  margin: 16px 0 0;
+  font-size: 12.8px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -.015em;
+  color: rgba(247, 236, 231, .92);
+}
+.xmas__benefit > span { flex: none; font-size: 7px; line-height: 1.9; color: #d8b48c; }
+.xmas__benefit b {
+  font-weight: 800;
+  color: #f4dfb4;
+  white-space: nowrap;
+}
+
+.xmas__deal {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 11px 10px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(216, 180, 140, .3);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .015)),
+    rgba(30, 20, 23, .5);
+}
+.xmas__deal-side small {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: rgba(247, 236, 231, .52);
+}
+.xmas__deal-side strong {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--serif, "Noto Serif KR", "Nanum Myeongjo", Georgia, serif);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: #fdf4ee;
+}
+.xmas__deal-side.is-add strong {
+  color: #f4dfb4;
+  text-shadow: 0 0 20px rgba(233, 201, 141, .55);
+}
+.xmas__deal-plus {
+  align-self: center;
+  padding-top: 12px;
+  font-family: var(--serif, Georgia, serif);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1;
+  color: #d8b48c;
+}
+.xmas__ex {
+  margin: 9px 0 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: rgba(247, 236, 231, .84);
+}
+.xmas__ex b { color: #d8b48c; font-weight: 800; margin-right: 3px; }
+
+.xmas__cond {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 15px 0 0;
+  font-size: 12.2px;
+  font-weight: 600;
+  color: rgba(247, 236, 231, .74);
+}
+.xmas__cond svg { flex: none; color: #86c9ae; }
+
+.xmas__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  margin: 15px 0 0;
+  padding: 15px 16px;
+  border-radius: 14px;
+  font-size: 14.8px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  text-decoration: none;
+  color: #2a1a12;
+  background: linear-gradient(135deg, #f6e3b8, #d8b48c 46%, #c1975e);
+  box-shadow: 0 14px 26px -18px rgba(216, 180, 140, .85), inset 0 1px 0 rgba(255, 255, 255, .5);
+  transition: transform .16s, box-shadow .16s, filter .16s;
+}
+.xmas__cta:hover { transform: translateY(-1px); filter: brightness(1.04); box-shadow: 0 18px 30px -18px rgba(216, 180, 140, 1), inset 0 1px 0 rgba(255, 255, 255, .55); }
+.xmas__cta:active { transform: translateY(0); }
+.xmas__cta svg { flex: none; }
+
+.xmas__close {
+  width: 100%;
+  margin: 6px 0 0;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  font: inherit;
+  font-size: 12.8px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: rgba(247, 236, 231, .56);
+  cursor: pointer;
+  transition: color .16s, background .16s;
+}
+.xmas__close:hover { color: rgba(247, 236, 231, .92); background: rgba(255, 255, 255, .05); }
+
+.xmas__note {
+  margin: 8px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid rgba(216, 180, 140, .16);
+  font-size: 10.8px;
+  line-height: 1.72;
+  color: rgba(247, 236, 231, .46);
+}
+.xmas__note code {
+  font-family: inherit;
+  font-weight: 800;
+  color: rgba(240, 220, 190, .78);
+  letter-spacing: .02em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .xmas__veil { animation: xmasFade .26s ease-out both; }
+  .xmas__card { animation: xmasRise .36s cubic-bezier(.2, .8, .2, 1) both; }
+  .xmas__cta { animation: xmasGlow 4.2s ease-in-out infinite; }
+  @keyframes xmasFade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes xmasRise {
+    from { opacity: 0; transform: translateY(14px) scale(.972); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes xmasGlow {
+    0%, 100% { box-shadow: 0 14px 26px -18px rgba(216, 180, 140, .85), inset 0 1px 0 rgba(255, 255, 255, .5); }
+    50% { box-shadow: 0 18px 34px -14px rgba(226, 191, 145, .95), inset 0 1px 0 rgba(255, 255, 255, .6); }
+  }
+}
+
+/* 아주 작은 화면(높이 620px 이하)에서는 여백을 줄여 한 화면에 담습니다 */
+@media (max-height: 660px) {
+  .xmas__card { padding: 22px 18px 15px; border-radius: 21px; }
+  .xmas__title { font-size: 24px; }
+  .xmas__deal { margin-top: 12px; padding: 10px 8px 11px; }
+  .xmas__deal-side strong { font-size: 21px; }
+  .xmas__cta { margin-top: 12px; padding: 14px 14px; }
+}
