@@ -12,8 +12,8 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{var t=localStorage.getItem("pickle-theme")||localStorage.getItem("hub-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-<title>2026 US Finance Workbooks: Schedule C, 1099, Schedule E (Excel)</title>
-<meta name="description" content="Free 50/30/20 budget tracker plus 2026 Schedule C, 1099, mileage, contractor estimate, dividend and rental Schedule E workbooks — Excel and Sheets.">
+<title>2026 US Finance Workbooks: 1099, Schedule E, Debt Payoff (Excel)</title>
+<meta name="description" content="Free 50/30/20 budget tracker plus 2026 Schedule C, 1099, mileage, contractor estimate, dividend, rental Schedule E and debt payoff workbooks — Excel and Sheets.">
 <meta name="author" content="Minseok Chae">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://ufssdf987-creator.github.io/en/templates/">
@@ -25,15 +25,15 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Minseok Chae — Finance Workbooks">
 <meta property="og:title" content="2026 finance workbooks for freelancers, contractors, landlords and dividend investors">
-<meta property="og:description" content="A free 50/30/20 budget tracker, a 1099 quarterly tax workbook, a contractor estimate system, a cashflow tracker, a dividend portfolio and a rental Schedule E workbook — Excel and Google Sheets, no macros.">
+<meta property="og:description" content="A free 50/30/20 budget tracker, a 1099 quarterly tax workbook, a contractor estimate system, a cashflow tracker, a dividend portfolio, a rental Schedule E workbook and a debt snowball / avalanche payoff model — Excel and Google Sheets, no macros.">
 <meta property="og:url" content="https://ufssdf987-creator.github.io/en/templates/">
 <meta property="og:image" content="https://ufssdf987-creator.github.io/en/templates/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="2026 finance workbooks — Excel and Google Sheets, free budget tracker plus four paid command centers">
+<meta property="og:image:alt" content="2026 finance workbooks — Excel and Google Sheets, free budget tracker plus six paid command centers">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="2026 finance workbooks for freelancers, contractors and dividend investors">
-<meta name="twitter:description" content="Free 50/30/20 budget tracker plus 2026 Schedule C, 1099-NEC, mileage, quarterly tax and contractor estimate workbooks. Excel and Google Sheets, no macros.">
+<meta name="twitter:description" content="Free 50/30/20 budget tracker plus 2026 Schedule C, 1099-NEC, mileage, quarterly tax, contractor estimate, rental Schedule E and debt payoff workbooks. Excel and Google Sheets, no macros.">
 <meta name="twitter:image" content="https://ufssdf987-creator.github.io/en/templates/og-image.png">
 
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -101,6 +101,14 @@
     },
     {
       "@type": "Question",
+      "name": "Snowball or avalanche — which one actually costs less?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Avalanche, on arithmetic: highest rate first always costs the least interest for the same monthly outlay. On the sample it saves $1,592 and one month. What it does not do is give you an early win — the snowball clears the smallest balance four months in, and a plan you keep following beats a cheaper plan you abandon. The workbook dates both orders from your own balances and prints the interest side by side, so the decision takes a minute instead of an article."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "What happens if a paid workbook is not right for me?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -141,10 +149,10 @@
       <div>
         <span class="eyebrow">2026 edition · Excel &amp; Google Sheets</span>
         <h1>The finance workbooks for people who file a <em>Schedule C</em></h1>
-        <p class="lede">Six workbooks built for the numbers a brokerage app never shows: a free budget tracker, a 1099 quarterly tax workbook, a contractor estimate system, a side-hustle cashflow tracker, a dividend portfolio and a rental Schedule E workbook. Live formulas you can read, no macros, no bank connection — the file is yours to keep.</p>
+        <p class="lede">Seven workbooks built for the numbers an app never shows: a free budget tracker, a 1099 quarterly tax workbook, a contractor estimate system, a side-hustle cashflow tracker, a dividend portfolio, a rental Schedule E workbook and a debt payoff model that runs the snowball and the avalanche side by side. Live formulas you can read, no macros, no bank connection — the file is yours to keep.</p>
         <div class="cta-row">
           <a class="btn btn--solid" href="https://minseokchae.gumroad.com/l/budget-bill-tracker-starter" rel="noopener">Download the free tracker — $0</a>
-          <a class="btn btn--ghost" href="#workbooks">Compare all six</a>
+          <a class="btn btn--ghost" href="#workbooks">Compare all seven</a>
         </div>
         <p class="hero-meta">
           <span>.xlsx + Google Sheets</span>
@@ -203,13 +211,14 @@
       <a href="#estimates">Estimates</a>
       <a href="#dividends">Dividends</a>
       <a href="#rentals">Schedule E</a>
+      <a href="#debt">Debt payoff</a>
       <a href="#faq">Questions</a>
     </nav>
 
     <!-- ── 01 comparison ───────────────────────────────────── -->
     <section class="block" id="workbooks">
-      <div class="block__head"><span class="block__num">01</span><h2>The six workbooks, side by side</h2></div>
-      <p class="muted small" style="max-width:48em">Five paid command centers and the free starter. Each paid file is one question answered completely, not a bundle of forty tabs. Prices shown are the LAUNCH50 launch price applied at checkout; the code ends without notice.</p>
+      <div class="block__head"><span class="block__num">01</span><h2>The seven workbooks, side by side</h2></div>
+      <p class="muted small" style="max-width:48em">Six paid command centers and the free starter. Each paid file is one question answered completely, not a bundle of forty tabs. Prices shown are the LAUNCH50 launch price applied at checkout; the code ends without notice.</p>
 
       <table class="cmp">
         <thead>
@@ -270,9 +279,18 @@
             <td data-label="Sheets" class="sheets">12</td>
             <td data-label="Price" class="price-cell"><span class="was">$24</span><span class="now">$16.08</span><br><a class="buy" href="https://minseokchae.gumroad.com/l/rental-schedule-e-command-center/LAUNCH50" rel="noopener">Get it with LAUNCH50</a></td>
           </tr>
+          <tr>
+            <td data-label="Workbook">
+              <span class="name"><a href="https://minseokchae.gumroad.com/l/debt-payoff-command-center" rel="noopener">Debt Snowball &amp; Avalanche Payoff</a></span>
+              <span class="small muted">US households with two to ten balances.</span>
+            </td>
+            <td data-label="Question" class="ask">Which order clears these balances soonest, and what does each month of waiting cost?</td>
+            <td data-label="Sheets" class="sheets">11</td>
+            <td data-label="Price" class="price-cell"><span class="was">$24</span><span class="now">$16.08</span><br><a class="buy" href="https://minseokchae.gumroad.com/l/debt-payoff-command-center/LAUNCH50" rel="noopener">Get it with LAUNCH50</a></td>
+          </tr>
         </tbody>
       </table>
-      <p class="small muted" style="margin-top:14px">All six are .xlsx with live formulas, open in Excel or Google Sheets, and include a written guide. Personal use — the files are not for resale or redistribution.</p>
+      <p class="small muted" style="margin-top:14px">All seven are .xlsx with live formulas, open in Excel or Google Sheets, and include a written guide. Personal use — the files are not for resale or redistribution.</p>
     </section>
 
     <!-- ── 02 Schedule C ─────────────────────────────── -->
@@ -453,9 +471,23 @@
       <p style="margin-top:16px"><a class="buy" href="https://minseokchae.gumroad.com/l/rental-schedule-e-command-center/LAUNCH50" rel="noopener">Rental Property &amp; Schedule E Command Center — $24 → $16.08 with LAUNCH50</a></p>
     </section>
 
-    <!-- ── 09 why a file ──────────────────────────────── -->
+    <!-- ── 09 debt payoff ──────────────────────────────── -->
+    <section class="block" id="debt">
+      <div class="block__head"><span class="block__num">09</span><h2>Two payoff orders, one budget, and the month the last balance dies</h2></div>
+      <p>Every payoff plan has three moving parts: how much you send each month, which debt receives the extra, and what happens when a balance reaches zero. Most advice fixes the second and ignores the third. The workbook fixes the first, lets you choose the second, and makes the third automatic — so the two orders can be compared in months and dollars instead of argued about.</p>
+      <p>On the sample household — eight debts, $59,540, $1,366 of minimums plus $300 extra — paying the smallest balance first takes <b>44 months and $14,738.72 of interest</b>. Paying the highest rate first takes <b>43 months and $13,146.51</b>. Same money every month, and the order alone hands back <b>$1,592.21</b>. The store card is gone in April 2027 under one order and July 2027 under the other; the Visa costs $6,397 under the snowball and $3,188 under the avalanche. That gap is the whole argument, and in the file it is your number, not a blog's.</p>
+      <div class="grid-3">
+        <div class="card"><h3>The budget never shrinks</h3><p class="small muted">Every debt gets its minimum first; the rest goes to the target in rank order and spills to the next when a balance dies. The freed minimum stays in the pile — the rollover that turns 120 months of minimums into 44.</p></div>
+        <div class="card"><h3>The 0% promo has a date</h3><p class="small muted">An avalanche ranking will happily pay a 0% balance last. On the sample the furniture promo needs $141 a month to clear before February 2028 against a $110 minimum, and the plan does not reach that card until month 18. The sheet says so.</p></div>
+        <div class="card"><h3>Reconciliation, not vibes</h3><p class="small muted">Six check rows compare payments against opening balances plus interest, confirm the balance reaches zero, and confirm no closing balance ever went negative. If an input is wrong, they say so before you pay anything.</p></div>
+      </div>
+      <p style="margin-top:20px">The other eight sheets carry what a payoff plan usually leaves out: utilisation per card and the balance that brings each one to 10%, a one-time lump modelled in the month it lands ($2,500 in April 2027 is worth 3 months and $2,334 on the sample), a net-worth path from today's $23,060 to $91,829 at the finish, a 200-row log of what you actually paid, and a ten-page guide that works a month by hand.</p>
+      <p style="margin-top:16px"><a class="buy" href="https://minseokchae.gumroad.com/l/debt-payoff-command-center/LAUNCH50" rel="noopener">Debt Snowball &amp; Avalanche Payoff Command Center — $24 → $16.08 with LAUNCH50</a></p>
+    </section>
+
+    <!-- ── 10 why a file ──────────────────────────────── -->
     <section class="block" id="why">
-      <div class="block__head"><span class="block__num">09</span><h2>Why a file you own</h2></div>
+      <div class="block__head"><span class="block__num">10</span><h2>Why a file you own</h2></div>
       <div class="grid-2">
         <div class="card"><h3>No macros</h3><p class="small muted" style="margin:0">Nothing to enable, nothing to break, and it opens the same way in Google Sheets. Every formula is visible and editable — if a cell gives you a number you cannot explain, that is a bug in the sheet, not a mystery.</p></div>
         <div class="card"><h3>No bank connection</h3><p class="small muted" style="margin:0">No account linking, no aggregator holding a read-only key to your accounts. The numbers live in one file on your machine or your Drive, and you decide who sees it.</p></div>
@@ -466,7 +498,7 @@
 
     <!-- ── FAQ ───────────────────────────────────────── -->
     <section class="block" id="faq">
-      <div class="block__head"><span class="block__num">10</span><h2>Questions that come up before buying</h2></div>
+      <div class="block__head"><span class="block__num">11</span><h2>Questions that come up before buying</h2></div>
       <div class="faq">
         <details>
           <summary>Is the budget tracker really free?</summary>
@@ -491,6 +523,10 @@
         <details>
           <summary>I have more than one rental. Does the workbook hold them, and what about a suspended loss?</summary>
           <div class="a"><p>Yes. Up to six properties and ten units: one row per property on the Properties sheet, one column per property on Schedule E, and one line per unit on the rent roll. A suspended loss carried in from last year goes on Settings and runs through the same $25,000 allowance model — allowed this year, suspended again, or released when income drops.</p></div>
+        </details>
+        <details>
+          <summary>Snowball or avalanche — which one actually costs less?</summary>
+          <div class="a"><p>Avalanche, on arithmetic: highest rate first always costs the least interest for the same monthly outlay. On the sample it saves $1,592 and one month. What it does not do is give you an early win — the snowball clears the smallest balance four months in, and a plan you keep following beats a cheaper plan you abandon. The workbook dates both orders from your own balances and prints the interest side by side, so the decision takes a minute instead of an article.</p></div>
         </details>
         <details>
           <summary>What happens if a paid workbook is not right for me?</summary>
