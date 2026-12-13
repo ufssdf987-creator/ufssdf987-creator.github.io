@@ -2754,6 +2754,10 @@ body.xmas-open { overflow: hidden; }
   align-items: center;
   justify-content: center;
   padding: max(14px, env(safe-area-inset-top, 0px)) 16px max(14px, env(safe-area-inset-bottom, 0px));
+  /* 안드로이드 크롬·웹뷰의 강제 다크(자동 반전)를 끕니다.
+     이 블록은 처음부터 다크 팝업이라 반전되면 금색 글자·버튼만 눌려 보입니다.
+     color-scheme: only dark = '이미 다크이므로 자동 반전하지 말 것' */
+  color-scheme: only dark;
 }
 .xmas__veil {
   position: absolute;
@@ -2853,11 +2857,13 @@ body.xmas-open { overflow: hidden; }
 }
 .xmas__title em {
   font-style: normal;
-  background: linear-gradient(96deg, #f4dfb4, #d8b48c 44%, #b8915c);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  /* 그라데이션 + background-clip:text 는 강제 다크에서 어둡게 눌려 '더블'이 안 보였습니다.
+     단색 금색으로 고정하고, 자동 반전에서도 이 색을 유지합니다. */
+  color: #f3cf8a !important;
+  -webkit-text-fill-color: #f3cf8a;
+  background: none;
+  text-shadow: 0 0 20px rgba(243, 207, 138, .38);
+  color-scheme: only dark;
 }
 .xmas__only {
   margin: 7px 0 0;
@@ -2913,7 +2919,7 @@ body.xmas-open { overflow: hidden; }
 .xmas__deal {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
-  align-items: center;
+  align-items: start;
   gap: 6px;
   margin: 10px 0 0;
   padding: 11px 10px 12px;
@@ -2943,6 +2949,22 @@ body.xmas-open { overflow: hidden; }
   color: #f4dfb4;
   text-shadow: 0 0 20px rgba(233, 201, 141, .55);
 }
+/* 추가 3세트가 '실적인정 세트'임을 바로 알 수 있게 붙이는 괄호 표기 */
+.xmas__tag {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1px 7px 2px;
+  border: 1px solid rgba(243, 207, 138, .46);
+  border-radius: 999px;
+  background: rgba(243, 207, 138, .14);
+  font-size: 10.2px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  color: #f7dcae !important;
+  -webkit-text-fill-color: #f7dcae;
+}
 .xmas__deal-plus {
   align-self: center;
   padding-top: 12px;
@@ -2960,6 +2982,17 @@ body.xmas-open { overflow: hidden; }
   color: rgba(247, 236, 231, .84);
 }
 .xmas__ex b { color: #d8b48c; font-weight: 800; margin-right: 3px; }
+.xmas__ex b + b { margin-right: 0; color: #f3cf8a; }
+/* 실물 추가가 아니라는 한 줄 — 오해 소지를 막는 안내 */
+.xmas__fine {
+  margin: 5px 0 0;
+  font-size: 10.4px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: -.01em;
+  color: rgba(247, 220, 174, .72);
+}
+.xmas__fine b { color: #ff9d86; font-weight: 800; letter-spacing: 0; }
 
 .xmas__cond {
   display: flex;
@@ -2982,13 +3015,18 @@ body.xmas-open { overflow: hidden; }
   margin: 15px 0 0;
   padding: 15px 16px;
   border-radius: 14px;
+  border: 1px solid #f8e8c4;
   font-size: 14.8px;
   font-weight: 800;
   letter-spacing: -.02em;
   text-decoration: none;
-  color: #2a1a12;
-  background: linear-gradient(135deg, #f6e3b8, #d8b48c 46%, #c1975e);
-  box-shadow: 0 14px 24px -20px rgba(216, 180, 140, .9), inset 0 1px 0 rgba(255, 255, 255, .5);
+  /* 강제 다크에서 금색 그라데이션이 갈색으로 눌리던 문제 — 단색 금색 + 진한 글자로 고정 */
+  color: #2a1a12 !important;
+  -webkit-text-fill-color: #2a1a12;
+  background: #f1d9a6 !important;
+  background-image: none !important;
+  color-scheme: only dark;
+  box-shadow: 0 14px 24px -20px rgba(216, 180, 140, .9), inset 0 1px 0 rgba(255, 255, 255, .55);
   transition: transform .16s, box-shadow .16s, filter .16s;
 }
 .xmas__cta:hover { transform: translateY(-1px); filter: brightness(1.04); box-shadow: 0 18px 30px -18px rgba(216, 180, 140, 1), inset 0 1px 0 rgba(255, 255, 255, .55); }
@@ -3042,11 +3080,21 @@ body.xmas-open { overflow: hidden; }
   }
 }
 
-/* 아주 작은 화면(높이 620px 이하)에서는 여백을 줄여 한 화면에 담습니다 */
-@media (max-height: 660px) {
-  .xmas__card { padding: 22px 18px 15px; border-radius: 21px; }
-  .xmas__title { font-size: 24px; }
-  .xmas__deal { margin-top: 12px; padding: 10px 8px 11px; }
-  .xmas__deal-side strong { font-size: 21px; }
-  .xmas__cta { margin-top: 12px; padding: 14px 14px; }
+/* 아주 작은 화면(높이 700px 이하)에서는 여백을 줄여 한 화면에 담습니다.
+   '실적인정 세트' 괄호 표기 + 안내 두 줄이 들어가도 스크롤 없이 보이게 압축합니다. */
+@media (max-height: 700px) {
+  .xmas__card { padding: 20px 18px 13px; border-radius: 21px; }
+  .xmas__title { margin-top: 9px; font-size: 23px; }
+  .xmas__only { margin-top: 5px; }
+  .xmas__period { margin-top: 11px; padding: 6px 12px 7px; }
+  .xmas__benefit { margin-top: 12px; }
+  .xmas__deal { margin-top: 9px; padding: 9px 8px 10px; }
+  .xmas__deal-side strong { font-size: 20px; }
+  .xmas__tag { margin-top: 3px; padding: 1px 6px 2px; font-size: 9.6px; }
+  .xmas__ex { margin-top: 8px; font-size: 12px; }
+  .xmas__fine { margin-top: 4px; font-size: 10px; line-height: 1.5; }
+  .xmas__cond { margin-top: 11px; }
+  .xmas__cta { margin-top: 11px; padding: 13px 14px; }
+  .xmas__close { padding: 8px 14px; }
+  .xmas__note { margin-top: 6px; padding-top: 8px; font-size: 10.2px; line-height: 1.55; }
 }

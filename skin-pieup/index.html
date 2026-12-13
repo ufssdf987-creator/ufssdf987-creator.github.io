@@ -43,7 +43,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=1.6.0">
+<link rel="stylesheet" href="styles.css?v=1.6.1">
 <script>
   /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
   (function () {
@@ -1170,7 +1170,7 @@
     <p class="footer-meta">
       <span>기준일 <time id="dataDate" datetime="2026-12-12">2026-12-12</time></span>
       <span aria-hidden="true">·</span>
-      <span>v<span id="appVersion">1.6.0</span></span>
+      <span>v<span id="appVersion">1.6.1</span></span>
       <span aria-hidden="true">·</span>
       <span>입력값은 기기 안에만 저장됩니다</span>
     </p>
@@ -1205,9 +1205,13 @@
     <div class="xmas__deal">
       <div class="xmas__deal-side"><small>구매</small><strong>3세트</strong></div>
       <div class="xmas__deal-plus" aria-hidden="true">+</div>
-      <div class="xmas__deal-side is-add"><small>추가</small><strong>3세트</strong></div>
+      <div class="xmas__deal-side is-add">
+        <small>추가</small><strong>3세트</strong>
+        <span class="xmas__tag">(실적인정 세트)</span>
+      </div>
     </div>
-    <p class="xmas__ex"><b>Ex)</b> 3세트 구매 시 3세트 추가!</p>
+    <p class="xmas__ex"><b>Ex)</b> 3세트 구매 시 <b>실적인정 3세트</b> 추가!</p>
+    <p class="xmas__fine">※ 상품 추가 제공 <b>X</b> · 등급 산정용 실적인정 세트<br>화장품 실물 3세트를 더 보내는 이벤트가 아닙니다.</p>
 
     <p class="xmas__cond" id="xmasDesc">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="13" height="13"><path d="M4.5 12.5l4.5 4.5 10-10"/></svg>
@@ -1256,8 +1260,8 @@
   </div>
 </noscript>
 
-<script src="config.js?v=1.6.0"></script>
-<script src="app.js?v=1.6.0"></script>
+<script src="config.js?v=1.6.1"></script>
+<script src="app.js?v=1.6.1"></script>
 <script src="../pk-theme.js" defer></script>
 <script>
 /* pk-enhance/v3 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치
