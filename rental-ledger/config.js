@@ -3,7 +3,7 @@
  * AdSense 승인 전에는 슬롯이 비어 있어 광고 자리가 보이지 않습니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.0',
+  version: '1.0.1',
   siteName: '임대사업자 월세 장부·임대소득세 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/rental-ledger/',
 

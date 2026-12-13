@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.0.0";
+  var VERSION = "1.0.1";
   var KEY = "rentalLedger.v1";
   var calc = window.RLCalc;
   if (!calc) return;
@@ -91,6 +91,7 @@
         luxuryTwo: false,
         vatMode: "none",
         vatInput: 0,
+        manual: null,
         bizReg: null
       }
     };
@@ -890,12 +891,12 @@
     $("taxVatMode").value = s.vatMode || "none";
     setMoney($("taxVatInput"), s.vatInput);
     $("taxBizReg").checked = bizRegistered();
-    if (!($("taxRentReg").value)) {
-      setMoney($("taxRentReg"), 0);
-      setMoney($("taxRentUnreg"), 0);
-      setMoney($("taxRentShop"), 0);
-      setMoney($("taxExp"), 0);
-    }
+    var m = state.settings.manual || {};
+    setMoney($("taxRentReg"), m.rentReg || 0);
+    setMoney($("taxRentUnreg"), m.rentUnreg || 0);
+    setMoney($("taxRentShop"), m.rentShop || 0);
+    setMoney($("taxExp"), m.exp || 0);
+    if ((s.taxMode || "auto") === "manual" && !s.manual) seedManualFromLedger();
   }
 
   function collectTaxInput() {
@@ -984,9 +985,11 @@
 
     var tax = collectTaxInput();
     var res = tax.res;
-    $("taxAutoNote").textContent = d.totalIncome > 0
-      ? "장부에서 " + ui.year + "년 수입 " + won(d.totalRent) + (d.shortRev ? " + 단기 " + won(d.shortRev) : "") + ", 경비 " + won(d.totalExp) + "을 읽었습니다."
-      : "장부 기록이 없어 0원입니다. 직접 입력으로 바꿔 숫자만 넣어도 됩니다.";
+    $("taxAutoNote").textContent = (state.settings.taxMode || "auto") === "manual"
+      ? "직접 입력 중입니다. 참고로 장부에는 등록 " + won(d.reg) + " · 미등록 " + won(d.unreg) + " · 상가 " + won(d.shop) + " · 단기 " + won(d.shortRev) + "이 쌓여 있습니다."
+      : (d.totalIncome > 0
+        ? "장부에서 " + ui.year + "년 수입 " + won(d.totalRent) + (d.shortRev ? " + 단기 " + won(d.shortRev) : "") + ", 경비 " + won(d.totalExp) + "을 읽었습니다."
+        : "장부 기록이 없어 0원입니다. 직접 입력으로 바꿔 숫자만 넣어도 됩니다.");
 
     var hasAny = res.houseIncome > 0 || res.shortNet > 0 || res.shopNet > 0;
     $("taxBig").textContent = won(res.chosenTotal);
@@ -1131,6 +1134,7 @@
       if (el.type === "radio") {
         el.addEventListener("change", function () {
           state.settings.taxMode = this.value;
+          if (this.value === "manual") seedManualFromLedger();
           $("taxManualBox").hidden = this.value !== "manual";
           $("taxAutoBox").hidden = this.value === "manual";
           save();
@@ -1142,6 +1146,10 @@
           applyTaxSetting(this);
           var key = settingKeyFor(this.id);
           if (key) state.settings[key] = readMoney(this);
+          var manualKey = { taxRentReg: "rentReg", taxRentUnreg: "rentUnreg", taxRentShop: "rentShop", taxExp: "exp" }[this.id];
+          if (manualKey) {
+            state.settings.manual = Object.assign({}, state.settings.manual || {}, { [manualKey]: readMoney(this) });
+          }
           save();
           renderTax();
         });
@@ -1159,6 +1167,23 @@
         });
       }
     }
+  }
+
+  function seedManualFromLedger() {
+    if (state.settings.manual) return;
+    var d = yearData(ui.year);
+    var includeMaint = !!state.settings.includeMaint;
+    var manual = {
+      rentReg: d.reg + (includeMaint ? d.maintReg : 0),
+      rentUnreg: d.unreg + (includeMaint ? d.maintUnreg : 0),
+      rentShop: d.shop + (includeMaint ? d.maintShop : 0),
+      exp: d.expHouse + d.expShop + d.expCommon
+    };
+    state.settings.manual = manual;
+    setMoney($("taxRentReg"), manual.rentReg);
+    setMoney($("taxRentUnreg"), manual.rentUnreg);
+    setMoney($("taxRentShop"), manual.rentShop);
+    setMoney($("taxExp"), manual.exp);
   }
 
   function settingKeyFor(id) {
