@@ -145,7 +145,7 @@
 <div style="background:#fff7f4; border:1px solid #f3cfc2; border-left:5px solid #ff7357; border-radius:12px; margin:28px 0 12px; padding:20px 22px;">
 <p style="color:#c2410c; font-size:14px; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">본업 끝나고 5분, 매일 밤 갱신되는 숫자</p>
 <p style="color:#111827; font-size:19px; font-weight:bold; line-height:1.5; margin:0 0 10px;">현장 다니면서 41일 만에 590,621원을 따로 만들었습니다.</p>
-<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 12px;">재고를 안고 팔지도, 지인에게 영업하지도 않았습니다. 퇴근길에 홍보글 하나 올리거나 활동기여 1개만 체크하면 그날 몫은 끝입니다. 아마추어로 올라온 뒤로는 이 속도면 월 50만 원 안팎이 나오겠다는 계산이 섭니다(제 계산이지 확정된 금액이 아닙니다).</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 12px;">재고를 안고 팔지도, 지인에게 영업하지도 않았습니다. 퇴근길에 SNS·블로그 홍보글 하나 올리면 그게 그날 활동 1가지이고, 활동기여 5가지 중 하나만 하면 몫은 끝입니다. 아마추어로 올라온 뒤로는 이 속도면 월 50만 원 안팎이 나오겠다는 계산이 섭니다(제 계산이지 확정된 금액이 아닙니다).</p>
 <p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 16px;">순서는 하나입니다. <strong>무료 가입 3분 → 크리에이터 세트 365,000원 1번 구매 → 결제 확인 후 크리에이터 신청 → 승인</strong>.</p>
 <p style="margin:0 0 10px;"><a href="https://ufssdf987-creator.github.io/skin-pieup/" style="background:#ff7357; border-radius:8px; color:#111111; display:inline-block; font-size:16px; font-weight:bold; padding:14px 22px; text-decoration:none;" target="_blank" rel="noopener">6컷 만화로 30초에 이해하고 무료 가입하기 →</a></p>
 <p style="color:#52525b; font-size:13px; line-height:1.7; margin:0 0 6px;">추천 코드 <strong>BTETPK9Z</strong> — 가입 링크에 자동으로 들어갑니다.</p>
