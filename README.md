@@ -21,6 +21,7 @@
 | [월세 세액공제 계산기](https://ufssdf987-creator.github.io/monthly-rent-tax/) | 17%·15% 구간, 연 1,000만원 한도, 전세대출 공제와 비교 |
 | [주담대 이자 연말정산 소득공제 계산기](https://ufssdf987-creator.github.io/mortgage-tax/) | 기준시가 6억·무주택·1주택 세대주 판정, 고정금리·비거치식 600만~2,000만원 한도, 청약·전세대출 합산 |
 | [근로장려금·자녀장려금 계산기](https://ufssdf987-creator.github.io/eitc/) | 단독 165만·홑벌이 285만·맞벌이 330만원, 재산 1.7억 50% 감액, 자녀 1인당 100만·기한 후 95%·반기 35% |
+| [맞벌이 부부 연말정산 몰아주기 계산기](https://ufssdf987-creator.github.io/couple-tax-split/) | 부양가족·자녀·의료비·교육비를 누구에게 넣을지 3가지 배분 비교, 최적 배분 절세액 |
 | [의료비 세액공제·실손 차감 계산기](https://ufssdf987-creator.github.io/medical-tax/) | 총급여 3% 문턱, 700만원 한도, 난임·미숙아·산후조리원 |
 | [고향사랑기부제·기부금 세액공제 계산기](https://ufssdf987-creator.github.io/donation-tax/) | 10만원 100/110, 20만원까지 40%, 답례품 30% |
 | [숨은 돈 4곳 조회 체크리스트](https://ufssdf987-creator.github.io/hidden-money/) | 카드포인트·숨은보험금·통신비 미환급금·국세 환급금 한 번에 |
