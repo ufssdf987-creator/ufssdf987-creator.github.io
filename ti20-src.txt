@@ -1,0 +1,155 @@
+<img src="https://ufssdf987-creator.github.io/img/blogger/ti20/ti20-1-standards.jpg" alt="접지 기준 변화 — 2021년 종별접지 폐지, 2025년 12월 TT·IT 100Ω 상한 신설, 아파트 TN 계통은 접지저항 조건 없음" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">100Ω이 사라진 시점과 다시 생긴 시점입니다. 현행은 2026년 1월 5일 시행본입니다.</p>
+
+<p style="color:#6b7280; font-size:11px; line-height:1.7; margin:0 0 20px;">※ 이 글에는 제가 직접 쓰고 있는 파이업 추천 코드(BTETPK9Z)와 링크가 들어 있습니다. 링크로 가입하시면 제게 소정의 수익이 생길 수 있고, 가입하시는 분이 내는 금액은 달라지지 않습니다. 금액은 보장되는 수익이 아닙니다.</p>
+
+<p>접지공사의 종별(1종 10Ω·2종·3종 100Ω·특별3종 10Ω)은 2021년 1월 1일 한국전기설비규정(KEC) 시행과 함께 폐지됐습니다. 지금은 접지저항 한 숫자가 아니라 계통에 맞는 조건식으로 판정합니다.</p>
+
+<p>아파트 세대처럼 TN-C-S로 들어오는 저압 수전에는 접지저항 조건이 아예 없습니다. 대신 등전위본딩과 고장 시 차단시간(220V 0.4초)으로 봅니다. 접지저항계로 100Ω을 맞춰 놓고 "접지 끝났다"고 하는 집이 위험한 이유입니다.</p>
+
+<p>100Ω이 완전히 사라진 것은 아닙니다. 2025년 12월 30일 개정으로 TT·IT 계통의 노출도전부 접지극에만 100Ω 상한이 새로 생겼습니다. 검색에 아직 도는 "3종 100Ω"과는 방향이 다릅니다.</p>
+
+<h2>100Ω이 사라진 날과 다시 생긴 날</h2>
+
+<p>접지 기준은 6년 사이에 두 번 움직였습니다. 표로 먼저 보는 게 빠릅니다.</p>
+
+<table style="border-collapse:collapse; font-size:15px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:26%;">시점</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:40%;">바뀐 것</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:34%;">지금 판정</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2021.1.1</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">종별접지 폐지<br>계통접지·보호접지·피뢰시스템접지로 재편</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">계통별 조건식</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2025.12.30</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">TT·IT 노출도전부 접지극 100Ω 이하 단서 신설<br>(기후에너지환경부공고 제2025-198호)</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">계산값과 100Ω 중 작은 값</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2026.1.5</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">현행 시행본<br>(공고 제2025-227호)</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">아래 표 그대로</td>
+</tr>
+</tbody>
+</table>
+
+<p>접지저항 값 자체는 KEC 142.1.2가 "부식·건조·동결 등 대지환경 변화에 충족하고, 인체감전보호를 위한 값과 기계적 요구에 의한 값을 만족"하도록 정합니다. 숫자를 하나로 못 박지 않았습니다. 그 값을 계통별로 정하는 것이 211.2.5부터 211.2.7입니다.</p>
+
+<h2>계통부터 확인합니다</h2>
+
+<p>같은 누전이라도 계통에 따라 재는 대상이 다릅니다. 여기서 갈리면 뒤에 재는 값이 전부 무의미해집니다.</p>
+
+<table style="border-collapse:collapse; font-size:15px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#d9b45b; border:1px solid #d9b45b; color:#111111; font-weight:bold; padding:10px 8px; width:14%;">계통</td>
+<td style="background:#d9b45b; border:1px solid #d9b45b; color:#111111; font-weight:bold; padding:10px 8px; width:38%;">판정 조건</td>
+<td style="background:#d9b45b; border:1px solid #d9b45b; color:#111111; font-weight:bold; padding:10px 8px; width:26%;">재는 것</td>
+<td style="background:#d9b45b; border:1px solid #d9b45b; color:#111111; font-weight:bold; padding:10px 8px; width:22%;">주택·아파트</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">TN</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">Zs × Ia ≤ U0</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">고장루프임피던스</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">여기 해당</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">TT</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">RA × IΔn ≤ 50V<br>+ 접지극 100Ω 이하</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">접지저항</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">단독주택 일부</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">IT</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">RA × Id ≤ 50V(교류)·120V(직류)<br>+ 접지극 100Ω 이하</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">접지저항</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">병원·공정 설비</td>
+</tr>
+</tbody>
+</table>
+
+<p>아파트는 한전 변압기 중성점이 접지된 배전선에서 저압을 받습니다. 건물 인입구에서 PEN을 PE와 N으로 나누는 TN-C-S가 흔하고, KEC 142.4.2가 이 경우의 보호도체와 등전위본딩을 정합니다.</p>
+
+<p>여기서 많이 틀립니다. 한 번 나눈 PE와 N을 분전반에서 다시 이어 놓으면 안 됩니다. KEC 211.2.5는 TN-C-S에서 누전차단기 부하측에 PEN을 쓰지 못하게 하고, PE는 차단기의 전원측에서 PEN에 접속하도록 정합니다.</p>
+
+<p>분전반 접지바와 중성선 단자를 점퍼선으로 이어 놓은 집은 그래서 위험합니다. 누전이 생기면 차단기가 잡아야 할 전류가 중성선으로 빠져나가서, 차단기는 떨어지지 않고 기기 외함에 전압만 남습니다.</p>
+
+<h2>아파트에서 실제로 보는 세 가지</h2>
+
+<p>첫째, 등전위본딩입니다. KEC 143.1은 접지도체·주접지단자와 다음을 등전위본딩하도록 정합니다. 수도관·가스관처럼 외부에서 들어오는 금속배관, 건축물의 철근·철골, 일상에서 만질 수 있는 금속제 난방배관과 공조설비입니다.</p>
+
+<p>143.2.1은 배관을 한 곳에 모아 인입하고 인입구 부근에서 본딩바에 잇도록 합니다. 수도관·가스관은 내부로 들어온 최초의 밸브 후단에서 본딩합니다. 이 위치를 틀리면 배관을 타고 온 전위가 그대로 수전설비로 갑니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/ti20/ti20-2-bonding.jpg" alt="등전위본딩 대상 네 곳 — 인입 금속배관, 철근·철골, 금속 난방배관·공조설비, 주접지단자" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">본딩 대상과 주접지단자에 모이는 도체입니다. 본딩도체 굵기는 아래 표를 봅니다.</p>
+
+<p>둘째, 전기적 연속성입니다. 본딩도체가 실제로 이어져 있는지를 봅니다. 한국전기안전공사의 공통·통합접지 검사업무 처리방법(2018년 1월 25일 적용분)은 육안검사를 먼저 하고, 확인이 어려울 때 측정해 0.2Ω 이하인지 보도록 합니다. 143.2.2의 보조 보호등전위본딩은 동시에 만질 수 있는 두 금속 사이 저항이 50V÷Ia 이하인지로 봅니다.</p>
+
+<p>셋째, 차단시간입니다. 표 211.2-1은 220V(120V 초과 230V 이하)에서 TN 계통 0.4초, TT 계통 0.2초를 요구합니다. 32A 이하 분기회로 기준입니다.</p>
+
+<p>접지가 아무리 좋아도 이 시간 안에 끊기지 않으면 보호가 아닙니다. 누전차단기의 T 버튼은 차단기가 살아 있는지만 알려 주고, 이 시간까지 확인해 주지는 않습니다.</p>
+
+<h2>주접지단자에 뭐가 붙어야 하나</h2>
+
+<p>KEC 142.3.7은 주접지단자에 등전위본딩도체, 접지도체, 보호도체, 기능성 접지도체를 접속하도록 정합니다. 접지단자가 여러 곳이면 서로 이어야 하고, 각 접지도체는 개별로 분리할 수 있어야 하며 접지저항을 재기 쉬워야 합니다.</p>
+
+<p>현장에서 연속성이 안 나오는 1번은 단자 조임입니다. 접지바 나사가 풀려 있거나, 도색과 녹이 끼어 있습니다. 접지저항계를 들이대기 전에 드라이버로 단자를 다시 조이는 것만으로 값이 바뀌는 집이 적지 않습니다.</p>
+
+<h2>본딩도체 굵기는 상도체가 정합니다</h2>
+
+<p>주접지단자로 가는 보호등전위본딩 도체는 설비 안에서 가장 큰 보호접지도체 단면적의 1/2 이상이어야 하고, 구리 6㎟·알루미늄 16㎟·강철 50㎟ 이상이어야 합니다. 구리 25㎟를 넘길 필요는 없습니다(143.3.1).</p>
+
+<p>보조 보호등전위본딩 도체는 더 가늘어도 됩니다. 케이블에 포함되지 않은 경우 기계적 보호가 있으면 구리 2.5㎟, 없으면 4㎟ 이상입니다(143.3.2).</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/ti20/ti20-3-kec.png" alt="KEC 전기 현장 툴의 차단기 정격·접지선 화면 — 상도체 16㎟ 이하는 같은 굵기, 35㎟ 이하는 16㎟, 35㎟ 초과는 1/2" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">제가 현장에서 쓰는 툴의 접지선 표입니다. 보호도체(PE)는 상도체 16㎟ 이하면 같은 굵기, 35㎟ 이하면 16㎟, 35㎟를 넘으면 1/2 이상입니다(KEC 142.3.2 표 142.3-1).</p>
+
+<p>본딩도체와 PE를 같은 값으로 외우면 틀립니다. PE는 회로마다 상도체를 따라가고, 주접지단자 본딩도체는 설비 전체에서 가장 큰 PE를 기준으로 잡습니다.</p>
+
+<h2>통합접지면 SPD가 세트입니다</h2>
+
+<p>전기·피뢰·통신 접지극을 공용하는 통합접지로 하면 서지보호장치(SPD)가 따라붙습니다. KEC 142.6은 통합접지시스템에서 153.1에 따라 SPD를 설치하도록 정합니다.</p>
+
+<p>검사 실무에서는 SPD 연결도체 길이를 50cm 이하로 봅니다. 접지를 통합해 놓고 SPD를 빼면, 낙뢰 때 생긴 전위차가 그대로 기기로 들어갑니다. 접지를 합치는 이득은 등전위이고, 그 등전위를 지켜 주는 부품이 SPD입니다.</p>
+
+<h2>세대에서 확인할 네 가지</h2>
+
+<p>첫째, 분전반 접지바입니다. 녹색선이 단자에 조여 있고 녹이나 도색이 끼어 있지 않은지 봅니다.</p>
+
+<p>둘째, 콘센트 접지극입니다. 3구 콘센트 위아래 금속 단자와 벽 안 녹색선이 이어져 있는지 봅니다. 접지선이 없으면 콘센트만 바꿔도 접지는 생기지 않습니다.</p>
+
+<p>셋째, 주방과 욕실의 금속배관 본딩입니다. 인입된 첫 밸브 뒤에 본딩도체가 붙어 있는지 봅니다. 이게 없으면 배관을 만질 때와 기기 외함을 만질 때 전위차가 생깁니다.</p>
+
+<p>넷째, 누전차단기 T 버튼입니다. 눌렀을 때 손잡이가 떨어지는지 봅니다. 안 떨어지면 차단기가 죽은 것이고, 그 집은 지금 사람을 지켜 주는 장치가 없는 상태입니다.</p>
+
+<div style="background:#fff7f4; border:1px solid #ffd9cc; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 10px; padding:18px 20px;">
+<p style="color:#9a3412; font-size:14px; font-weight:bold; margin:0 0 8px;">기사에게 이 한 마디만 하면 됩니다</p>
+<p style="color:#4b5563; font-size:15px; line-height:1.8; margin:0;">"분전반 접지바와 인입 수도관 본딩 확인하고, 연속성 측정해 주세요." 이 말이 있으면 준비하는 계측기와 시간이 달라집니다. "접지 좀 봐주세요"로는 무엇을 볼지 정해지지 않습니다.</p>
+</div>
+
+<h2>비용은 이렇게 갈립니다</h2>
+
+<p>누전차단기 1개 교체는 출장과 검사까지 5~7만 원입니다. 등전위본딩 보강이나 접지극 추가는 배관이 노출됐는지, 몇 층인지에 따라 금액이 크게 달라집니다.</p>
+
+<p>그래서 순서가 중요합니다. 측정값을 먼저 받고, 그 값으로 보강 범위를 정한 다음 금액을 받습니다. 측정 없이 "접지 공사 200만 원"부터 나오는 견적은 근거가 없는 견적입니다.</p>
+
+<div style="background:#fff7f4; border:1px solid #ffd9cc; border-left:5px solid #ff7357; border-radius:12px; margin:28px 0 12px; padding:20px 22px;">
+<p style="color:#9a3412; font-size:14px; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">본업 끝나고 5분, 매주 금요일 따로 찍히는 돈</p>
+<p style="color:#111827; font-size:19px; font-weight:bold; line-height:1.5; margin:0 0 10px;">저는 현장 다니면서 39일 만에 580,001원을 따로 만들었습니다.</p>
+<p style="color:#4b5563; font-size:15px; line-height:1.8; margin:0 0 12px;">재고 안고 팔지도, 지인한테 영업하지도 않았습니다. 퇴근길에 링크 하나 올리고 활동 1개 체크하면 그날 몫은 끝입니다. 상위 등급 크리에이터는 하루 등급 장려금이 52만~73만 원대까지 찍힌 화면도 있습니다(제 실적이 아닌 참고 사례, 보장 아님).</p>
+<p style="color:#4b5563; font-size:15px; line-height:1.8; margin:0 0 16px;">순서는 딱 하나입니다. <strong>무료 가입 3분 → 크리에이터 세트 365,000원 1번 구매 → 구매확정 후 크리에이터 신청 → 승인</strong>. 승인 전에는 적립이 0원이라, 결제 확인 되면 그날 바로 신청 버튼을 누르는 게 맞습니다.</p>
+<p style="margin:0 0 10px;"><a href="https://ufssdf987-creator.github.io/skin-pieup/" style="background:#ff7357; border-radius:8px; color:#111111; display:inline-block; font-size:16px; font-weight:bold; padding:14px 22px; text-decoration:none;" target="_blank" rel="noopener">6컷 만화로 30초에 이해하고 무료 가입하기 →</a></p>
+<p style="color:#6b7280; font-size:12px; line-height:1.7; margin:0;">가입은 무료입니다. 적립은 세트 365,000원 결제·승인 뒤부터 시작되고, 금액은 매일 달라지며 보장되지 않습니다.</p>
+</div>
+
+<div style="border-top:1px solid #dddddd; margin-top:34px; padding-top:18px;">
+<p style="color:#6b7280; font-size:13px; margin:0 0 8px;">같이 보면 좋은 글</p>
+<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://electricdad.tistory.com/entry/breaker-trip-elb-mccb-diagnosis-2026" style="color:#b91c1c; text-decoration:underline;">차단기가 떨어졌는데 그냥 올리면 안 됩니다｜ELB와 MCCB, 5분에 원인 가르는 법</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/3-5.html" style="color:#b91c1c; text-decoration:underline;">3구 콘센트인데 접지가 없습니다｜이사 온 집 5분 점검, 감전은 여기서 갈립니다</a><br>
+<a href="https://electricdad.tistory.com/entry/breaker-cable-ampacity-kec-2026" style="color:#b91c1c; text-decoration:underline;">30A 차단기에 4㎟를 물렸는데 규격 위반입니다｜분전반 차단기·전선 굵기 짝 맞추는 표</a></p>
+</div>
