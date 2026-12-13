@@ -1,0 +1,155 @@
+<style>body#ttBody .tt_article_useless_p_margin p{margin:0 0 18px;}</style>
+<p style="color:#6b7280; font-size:11px; line-height:1.7; margin:0 0 20px;">※ 이 글에는 제 파이업 추천 코드(BTETPK9Z)와 링크가 들어 있습니다. 링크로 가입하시면 제게 소정의 수익이 생길 수 있고, 가입하시는 분이 내는 금액은 달라지지 않습니다. 금액은 매일 달라지며 보장되는 수익이 아닙니다.</p>
+
+<p>41일 동안 파이업에서 590,621원이 찍혔습니다. 그런데 오늘 말하려는 건 이 숫자가 아닙니다.</p>
+
+<p>숫자를 보고 나서 제 태도가 이상해졌습니다. 애드포스트, 네이버 커넥트, 쿠팡 파트너스에 넣던 정성이 눈에 띄게 줄었습니다.</p>
+
+<p>부업을 하나 더 늘린 게 아니라, 하던 걸 덜 하게 만든 부작용입니다. 왜 그런지 순서대로 풀어 보겠습니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b103/b103-4-dashboard.jpg" alt="파이업 내 적립 현황 — 총 수익 590,621원, 확정된 수익 536,786원, 확정 대기 53,835원, 오늘 적용 등급 아마추어 보너스" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">2026년 12월 13일 제 계정 화면입니다. 이름과 계정 정보는 가렸습니다.</p>
+
+<h2>왜 애드포스트가 갑자기 시시해졌나</h2>
+
+<p>제가 그전에 하던 부업은 세 가지였습니다. 애드포스트로 광고 수익을 받고, 네이버 커넥트와 쿠팡 파트너스로 링크 수수료를 받았습니다.</p>
+
+<p>영상이나 쇼츠를 만들지 않고 글과 링크만 걸면, 이 셋을 합쳐도 한 달에 3~5만 원입니다. 12월에도 그 선을 크게 넘지 않았습니다.</p>
+
+<p>여기에 환불이 붙으면 수수료가 그만큼 깎입니다. 팔린 것처럼 보였던 돈이 다음 정산에서 줄어드는 걸 보면, 열심히 쓴 글값이 이 정도인가 싶습니다.</p>
+
+<table style="border-collapse:collapse; font-size:15px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:27%;">채널</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:38%;">하는 일</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:35%;">제 계정 결과</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">애드포스트</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">글 쓰고 광고 노출</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">세 채널 합쳐 한 달 3~5만 원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">네이버 커넥트</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">글에 상품 링크</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">위 금액에 합산, 환불 시 차감</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">쿠팡 파트너스</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">글에 상품 링크</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">위 금액에 합산, 환불 시 차감</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">파이업</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">하루 5분, 링크·글 1건 + 활동기여 1개</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">41일 590,621원</td>
+</tr>
+</tbody>
+</table>
+
+<p>같은 사람이 같은 시간에 한 일인데 결과가 이렇게 갈립니다. 이유는 재능이 아니라 돈이 찍히는 주기입니다.</p>
+
+<h2>스타터 하루 1만 원, 아마추어는 다른 걸 봅니다</h2>
+
+<p>저는 스타터에서 시작했습니다. 그때 하루 적립은 평균 1만 원 안팎이었고, 회사 일 매출이 없는 날은 0원이었습니다.</p>
+
+<p>지금은 화면에 아마추어 보너스가 찍혀 있습니다. 인정 실적 10.9세트, 소개 3세트입니다. 등급이 오르면 받는 풀이 달라집니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b103/b103-1-grade.jpg" alt="파이업 등급 사다리 — 베이직 누적 35만 원 한도, 스타터 한도 없음, 아마추어 보너스 인정 실적 10.9세트" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">등급마다 풀이 따로 잡히고, 그 등급을 달성한 크리에이터가 똑같이 나눠 갖습니다. 금액은 매일 달라집니다.</p>
+
+<p>베이직은 누적 35만 원에서 지급이 멈춥니다. 스타터부터는 그 한도가 없습니다. 시작 등급은 신청 시점 조건과 활동에 따라 갈리니, 남의 후기 금액을 그대로 기대하면 안 됩니다.</p>
+
+<h2>매일 갱신되는 성적표가 만드는 착각</h2>
+
+<p>파이업의 진짜 차이는 금액이 아니라 확인 속도입니다. 매출이 있는 날이면 밤에 숫자가 갱신됩니다.</p>
+
+<p>링크형 부업은 한 번 팔리면 끝이고, 다음 글이 나와야 다시 움직입니다. 그래서 며칠 손을 놓아도 성적이 그대로입니다.</p>
+
+<p>이 차이가 습관을 바꿉니다. 매일 점수가 나오는 쪽에 손이 먼저 가고, 한 달에 한 번 정산되는 쪽은 뒤로 밀립니다.</p>
+
+<p>저는 이걸 부작용이라고 불렀지만, 정확히는 비교 대상이 바뀐 것입니다. 스타터 때는 하루 1만 원이 기준이었고, 지금은 이번 주 확정 금액이 기준입니다.</p>
+
+<h2>지금 0원인 12개를 접으면 안 되는 이유</h2>
+
+<p>제가 돌리는 수익 파이프라인은 12개입니다. 절반 이상은 지난주에 막 시작했습니다.</p>
+
+<p>이런 채널은 검색에 올라가고 심사를 통과해야 첫 원이 찍힙니다. 지금 0원인 게 정상이고, 몇 달 뒤에 숫자가 나옵니다.</p>
+
+<p>파이업이 잘 된다고 그 12개를 접으면, 나중에 나올 숫자까지 같이 버리는 셈입니다. 저는 파이업을 하면서도 나머지를 접지 않았습니다.</p>
+
+<h2>시작 전에 확인할 조건 4가지</h2>
+
+<p>먼저 조건부터 보십시오. 이걸 모르고 시작하면 첫날부터 어긋납니다.</p>
+
+<p><strong>가입은 무료지만 적립은 다릅니다.</strong> 이메일·비밀번호 세 칸으로 가입하고, 가입 단계에서는 결제가 없습니다. 다만 크리에이터 세트 365,000원을 1회 결제하고 신청·승인까지 끝나야 링크가 열립니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b103/b103-5-upgrade.jpg" alt="파이업 가입 3단계 — 무료 회원가입, 크리에이터 세트 365,000원, 크리에이터 신청·승인" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">승인 전에는 적립이 0원입니다. 결제가 확인되면 그날 바로 신청 버튼을 누르는 게 맞습니다.</p>
+
+<p><strong>금액은 매일 달라집니다.</strong> 플랫폼 매출과 참여 인원에 따라 등급별 풀과 1인당 금액이 바뀝니다. 어제 금액을 오늘 기준으로 쓰면 안 됩니다.</p>
+
+<p><strong>2차 모집은 실적이 아닙니다.</strong> 제가 소개한 사람이 또 다른 사람을 데려와도 제 실적에 들어가지 않습니다. 인정되는 건 직접 소개한 1단계, 첫 결제 후 180일 안의 구매뿐입니다.</p>
+
+<p><strong>돈은 바로 들어오지 않습니다.</strong> 매출일 7일 뒤 8일차 0시에 확정되고, 10,000원 단위로 신청하면 다음 주 금요일에 3.3% 원천징수 후 입금됩니다. 3.3%는 미리 낸 세금이라 다음 해 5월에 다시 계산합니다.</p>
+
+<h2>카톡 0건으로 3명이 시작했습니다</h2>
+
+<p>제가 안내 페이지를 만든 이유는 같은 설명을 반복하기 싫어서였습니다. 조건과 순서를 한 장에 정리해 두면, 물어보는 사람도 줄고 답하는 시간도 줄어듭니다.</p>
+
+<p>그 페이지를 보고 12월 10일과 11일에 세 분이 가입했습니다. 세 분 모두 다음 날부터 적립이 찍혔고, 카톡도 문자도 오가지 않았습니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b103/b103-6-comic.jpg" alt="파이업 안내 페이지의 6컷 만화 — 재고·가입 조건·링크·입금·혼자서도·하루 5분" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
+<p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">가장 많이 묻는 여섯 가지만 만화로 줄인 화면입니다.</p>
+
+<p>추천으로 들어온 돈은 12월 10일 두 건, 11일 한 건, 건당 30,000원 정액입니다. 제가 영업한 돈이 아니라, 페이지를 읽고 스스로 세트를 고른 결과입니다.</p>
+
+<table style="border-collapse:collapse; font-size:15px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:26%;">날짜</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:34%;">구분</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:20%;">금액</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:20%;">상태</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">12-11</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">크리에이터 세트 추천</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">30,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">확정</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">12-10</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">크리에이터 세트 추천</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">30,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">확정</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">12-10</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">크리에이터 세트 추천</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">30,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">확정</td>
+</tr>
+</tbody>
+</table>
+
+<h2>정리하면 3가지입니다</h2>
+
+<p>1. 파이업은 하루 5분으로 매일 숫자가 찍히는 구조입니다. 대신 세트 365,000원 1회 결제와 승인이 먼저 필요합니다.</p>
+
+<p>2. 금액은 매일 달라지고 등급·인원에 따라 갈립니다. 남의 금액을 기준으로 삼으면 안 됩니다.</p>
+
+<p>3. 잘 되는 쪽이 생겨도 나머지 채널을 접지 마십시오. 지금 0원인 것들이 나중에 숫자가 됩니다.</p>
+
+<div style="background:#fff7f4; border:1px solid #f3cfc2; border-left:5px solid #ff7357; border-radius:12px; margin:28px 0 12px; padding:20px 22px;">
+<p style="color:#c2410c; font-size:14px; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">본업 끝나고 5분, 매일 밤 갱신되는 숫자</p>
+<p style="color:#111827; font-size:19px; font-weight:bold; line-height:1.5; margin:0 0 10px;">현장 다니면서 41일 만에 590,621원을 따로 만들었습니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 12px;">재고를 안고 팔지도, 지인에게 영업하지도 않았습니다. 퇴근길에 링크 하나 올리고 활동 1개 체크하면 그날 몫은 끝입니다. 아마추어로 올라온 뒤로는 이 속도면 월 50만 원 안팎이 나오겠다는 계산이 섭니다(제 계산이지 확정된 금액이 아닙니다).</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 16px;">순서는 하나입니다. <strong>무료 가입 3분 → 크리에이터 세트 365,000원 1번 구매 → 결제 확인 후 크리에이터 신청 → 승인</strong>.</p>
+<p style="margin:0 0 10px;"><a href="https://ufssdf987-creator.github.io/skin-pieup/" style="background:#ff7357; border-radius:8px; color:#111111; display:inline-block; font-size:16px; font-weight:bold; padding:14px 22px; text-decoration:none;" target="_blank" rel="noopener">6컷 만화로 30초에 이해하고 무료 가입하기 →</a></p>
+<p style="color:#52525b; font-size:13px; line-height:1.7; margin:0 0 6px;">추천 코드 <strong>BTETPK9Z</strong> — 가입 링크에 자동으로 들어갑니다.</p>
+<p style="color:#71717a; font-size:12px; line-height:1.7; margin:0;">가입은 무료입니다. 적립은 세트 365,000원 결제·승인 뒤부터 시작되고, 금액은 매일 달라지며 보장되지 않습니다.</p>
+</div>
+
+<p style="font-size:14px; line-height:1.9; color:#374151;">참고 링크 — <a href="https://pie-up.com/signup?ref=BTETPK9Z" style="color:#b91c1c; text-decoration:underline;">파이업 가입(추천 코드 BTETPK9Z)</a> · <a href="https://ufssdf987-creator.github.io/skin-pieup/" style="color:#b91c1c; text-decoration:underline;">파이업 조건 정리 페이지</a> · <a href="https://ufssdf987-creator.github.io/side-ledger/" style="color:#b91c1c; text-decoration:underline;">부업 수입 가계부</a></p>
