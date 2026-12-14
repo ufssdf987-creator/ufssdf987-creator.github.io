@@ -1,0 +1,45 @@
+{
+  "id": "/retirement-tax/",
+  "name": "퇴직소득세·IRP 연금 절세 비교 계산기",
+  "short_name": "퇴직소득세·IRP",
+  "description": "퇴직금을 일시금으로 받을 때의 퇴직소득세와 IRP 연금으로 받을 때의 감면(30·40·50%)을 실수령액으로 비교합니다. 근속연수공제·환산급여공제·연금수령한도까지 2026년 세법 그대로.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "categories": [
+    "finance",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "prefer_related_applications": false
+}

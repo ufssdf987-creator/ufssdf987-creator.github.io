@@ -118,6 +118,7 @@
     { "@type": "WebApplication", "name": "중도입사·중도퇴사 연말정산 계산기(근무기간 안분·5월 신고·전 직장 소득 합산)", "url": "https://ufssdf987-creator.github.io/midyear-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "주담대 이자 연말정산 소득공제 계산기(기준시가 6억·고정금리 비거치식 2,000만원·청약·전세대출 합산)", "url": "https://ufssdf987-creator.github.io/mortgage-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "근로장려금·자녀장려금 계산기(단독 165만·홑벌이 285만·맞벌이 330만원·재산 1.7억 50% 감액·기한 후 95%)", "url": "https://ufssdf987-creator.github.io/eitc/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
+    { "@type": "WebApplication", "name": "퇴직소득세·IRP 연금 절세 비교 계산기(일시금 vs 연금수령 30·40·50% 감면·연금수령한도)", "url": "https://ufssdf987-creator.github.io/retirement-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "맞벌이 부부 연말정산 몰아주기 계산기(부양가족·자녀·의료비·교육비 배분 최적화·3가지 시나리오·지방소득세)", "url": "https://ufssdf987-creator.github.io/couple-tax-split/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "Compound Interest & FIRE Calculator", "url": "https://ufssdf987-creator.github.io/en/compound/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en" },
     { "@type": "WebApplication", "name": "Korea Travel Budget & Tax Refund Calculator", "url": "https://ufssdf987-creator.github.io/en/korea-trip/", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "inLanguage": "en" },
@@ -1426,9 +1427,9 @@
       </button>
     </div>
     <div class="chips" role="group" aria-label="카테고리 필터">
-      <button class="chip" type="button" data-cat="all" aria-pressed="true">전체<span class="chip__n">66</span></button>
+      <button class="chip" type="button" data-cat="all" aria-pressed="true">전체<span class="chip__n">67</span></button>
       <button class="chip" type="button" data-cat="electric" aria-pressed="false">전기·현장<span class="chip__n">1</span></button>
-      <button class="chip" type="button" data-cat="tax" aria-pressed="false">세금·연말정산<span class="chip__n">13</span></button>
+      <button class="chip" type="button" data-cat="tax" aria-pressed="false">세금·연말정산<span class="chip__n">14</span></button>
       <button class="chip" type="button" data-cat="home" aria-pressed="false">부동산·이사<span class="chip__n">9</span></button>
       <button class="chip" type="button" data-cat="pay" aria-pressed="false">급여·N잡·부업<span class="chip__n">11</span></button>
       <button class="chip" type="button" data-cat="money" aria-pressed="false">금융·투자·은퇴<span class="chip__n">16</span></button>
@@ -1542,6 +1543,18 @@
       <p class="card__desc">가구유형·총급여액 등·재산·부양자녀 수로 국세청 산정표 그대로 얼마 받는지 계산합니다. 재산 1.7억 50% 감액과 2027년 확대분까지.</p>
       <span class="card__tags"><span>최대 330만원</span><span>산정표 그대로</span><span>2027년 비교</span></span>
       <span class="card__go">받을 금액 계산하기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+    <a class="card" href="./retirement-tax/" data-cat="tax" data-slug="retirement-tax" data-keywords="퇴직소득세 퇴직금 세금 IRP 연금 수령 감면 30% 40% 50% 연금수령한도 환산급여공제 근속연수공제 명예퇴직금 일시금 연금 비교 2026" style="--accent: var(--brass)">
+      <span class="card__top">
+        <img class="card__icon" src="./retirement-tax/icons/icon-192.png" alt="" width="36" height="36" loading="lazy" decoding="async">
+        <span class="card__kicker">퇴직소득세 · IRP 연금</span>
+      </span>
+      <h2 class="card__title">퇴직소득세·IRP 절세 비교</h2>
+      <p class="card__desc">퇴직금을 일시금으로 받을 때의 퇴직소득세와 IRP에서 연금으로 받을 때의 감면(1~10년 30%·11~20년 40%·21년~ 50%)을 실수령액으로 비교합니다. 근속연수공제·환산급여공제와 연금수령한도 초과분까지 원 단위로.</p>
+      <span class="card__tags"><span>최대 50% 감면</span><span>10년 분할</span><span>한도 초과 계산</span></span>
+      <span class="card__go">절세액 계산하기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
       </span>
     </a>
@@ -2321,6 +2334,7 @@
     <table>
       <thead><tr><th>날짜</th><th>업데이트</th></tr></thead>
       <tbody>
+        <tr><td>2026-12-14</td><td>퇴직소득세·IRP 절세 비교 계산기 추가 — 일시금 vs 연금 실수령, 연금수령한도까지</td></tr>
         <tr><td>2026-12-11</td><td>소개·개인정보처리방침·문의 페이지를 새로 만들고 모든 계산기 하단에 연결, 주요 계산기 해설 보강</td></tr>
         <tr><td>2026-12-10</td><td>부업 안내 페이지 정리, 연말정산·취득세·장려금 계산 기준일 갱신</td></tr>
         <tr><td>2026-12-09</td><td>생활 가계부·부업 수입 가계부의 정산·달력·백업 기능 개편</td></tr>
@@ -2344,6 +2358,7 @@
       <a href="./midyear-tax/">중도입사·중도퇴사 연말정산 계산기</a>
       <a href="./mortgage-tax/">주담대 이자 연말정산 소득공제 계산기</a>
       <a href="./eitc/">근로장려금·자녀장려금 계산기</a>
+      <a href="./retirement-tax/">퇴직소득세·IRP 절세 비교 계산기</a>
       <a href="./medical-tax/">의료비 세액공제·실손 계산기</a>
       <a href="./medical-refund/">본인부담상한제 환급 계산기</a>
       <a href="./donation-tax/">고향사랑기부제·기부금 공제 계산기</a>
