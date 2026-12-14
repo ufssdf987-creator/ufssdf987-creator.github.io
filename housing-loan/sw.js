@@ -5,7 +5,7 @@
 'use strict';
 
 var VERSION = '1.0.23';
-var CACHE_NAME = 'hln-v' + VERSION;
+var CACHE_NAME = 'hla-v' + VERSION;
 var CORE_ASSETS = [
   './',
   './index.html',
@@ -32,7 +32,7 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.map(function (key) {
-        if (key !== CACHE_NAME && key.indexOf('hln-') === 0) return caches.delete(key);
+        if (key !== CACHE_NAME && key.indexOf('hla-') === 0) return caches.delete(key);
         return null;
       }));
     }).then(function () {

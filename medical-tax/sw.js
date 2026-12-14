@@ -37,7 +37,7 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.map(function (key) {
-        if (key !== CACHE_NAME) return caches.delete(key);
+        if (key !== CACHE_NAME && key.indexOf('mtc-') === 0) return caches.delete(key);
         return null;
       }));
     }).then(function () {

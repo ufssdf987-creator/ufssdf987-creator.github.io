@@ -6,7 +6,7 @@
  * 캐시 정책
  *  · 문서(HTML)·CSS·JS : network-first  → 새 배포가 있으면 즉시 새 파일을 받아 씁니다.
  *  · 아이콘·이미지      : cache-first(뒤에서 조용히 갱신) → 오프라인에서도 빠르게 뜹니다.
- *  · install 에서 skipWaiting, activate 에서 이전 캐시 전체 삭제 + clients.claim
+ *  · install 에서 skipWaiting, activate 에서 이전 캐시(같은 sp- 접두사)만 삭제 + clients.claim
  *    → 예전 CSS 가 계속 돌려주던 문제를 막습니다.
  */
 'use strict';
@@ -96,7 +96,7 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.map(function (key) {
-        if (key !== CACHE_NAME) return caches.delete(key);
+        if (key !== CACHE_NAME && key.indexOf('sp-') === 0) return caches.delete(key);
         return null;
       }));
     }).then(function () {

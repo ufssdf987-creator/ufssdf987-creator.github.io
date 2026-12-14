@@ -62,14 +62,15 @@ self.addEventListener('fetch', function (event) {
 
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).then(function (res) {
+      // 캐시는 바로 내주고, 뒤에서 새 파일을 받아 갱신합니다(SWR).
+      var fetching = fetch(req).then(function (res) {
         if (res && res.status === 200 && res.type === 'basic') {
           var copy = res.clone();
           caches.open(CACHE_NAME).then(function (cache) { cache.put(req, copy); });
         }
         return res;
-      });
+      }).catch(function () { return hit; });
+      return hit || fetching;
     })
   );
 });
