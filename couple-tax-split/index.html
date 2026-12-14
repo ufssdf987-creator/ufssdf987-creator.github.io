@@ -42,7 +42,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=1.0.2">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
 <script>
   (function () {
@@ -68,7 +68,7 @@
     "부부 각자의 근로소득공제·과세표준·산출세액 계산",
     "부양가족 인적공제(150만원)와 경로우대(70세 이상 100만원) 배분",
     "자녀 기본공제와 자녀세액공제(1명 25만·2명 55만·3명째부터 40만) 배분",
-    "의료비 총급여 3% 문턱과 700만원 한도 반영",
+    "의료비 총급여 3% 문턱과 일반 부양가족 700만원 한도(본인·65세 이상·장애인 의료비는 한도 없음) 반영",
     "교육비 15% 세액공제와 초·중·고 300만·대학 900만원 한도",
     "신용카드 15%·체크·현금 30% 소득공제를 명의자별로 계산",
     "A 몰아주기·B 몰아주기·최적 배분 3가지 시나리오 비교",
@@ -259,13 +259,23 @@
         </div>
         <div class="field-row">
           <div class="field">
-            <label class="field-label" for="medical">의료비 총액 <small>일반 의료비</small></label>
+            <label class="field-label" for="medical">일반 의료비 <small>부양가족 · 700만원 한도</small></label>
             <div class="input-wrap">
               <input id="medical" type="text" inputmode="numeric" value="3000000" autocomplete="off">
               <span class="unit">원</span>
             </div>
-            <p class="field-help">실손보험금을 받은 금액은 빼고 넣으세요.</p>
+            <p class="field-help">배우자·자녀·부모님 등 일반 부양가족 의료비. 실손보험금을 받은 금액은 빼고 넣으세요.</p>
           </div>
+          <div class="field">
+            <label class="field-label" for="medicalExempt">한도 없는 의료비 <small>본인·65세 이상·장애인</small></label>
+            <div class="input-wrap">
+              <input id="medicalExempt" type="text" inputmode="numeric" value="0" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <p class="field-help">본인, 6세 이하, 65세 이상, 장애인, 건강보험 산정특례자 의료비는 700만원 한도가 없습니다.</p>
+          </div>
+        </div>
+        <div class="field-row">
           <div class="field">
             <label class="field-label" for="education">교육비 총액 <small>한도 적용 전</small></label>
             <div class="input-wrap">
@@ -274,8 +284,6 @@
             </div>
             <p class="field-help">초·중·고·보육 1인 300만, 대학 1인 900만까지</p>
           </div>
-        </div>
-        <div class="field-row">
           <div class="field">
             <label class="field-label" for="collegeChildren">대학생 자녀 수</label>
             <div class="input-wrap">
@@ -284,11 +292,10 @@
             </div>
             <p class="field-help">한도 계산에만 씁니다(1인 900만원).</p>
           </div>
-          <div class="field field-note">
-            <p class="field-help">난임·미숙아 의료비는 별도 한도(각 700만원)로 더 공제됩니다. 이 계산기는 일반 의료비만 반영합니다.</p>
-          </div>
         </div>
+        <p class="field-help" id="medCapNote">의료비 세액공제: 일반 0원 (700만원 한도) · 한도 없음 0원</p>
         <p class="field-help" id="eduCapNote">교육비 한도: 0원</p>
+        <p class="field-help">난임시술비(30%)와 미숙아·선천성이상아 의료비(20%)도 700만원 한도가 없지만 이 계산기는 반영하지 않습니다. 위 두 칸에 넣지 마세요. 산후조리원 비용(출산 1회 200만원 한도)도 별도입니다.</p>
       </section>
 
       <section class="card" aria-labelledby="cardTitle">
@@ -483,7 +490,7 @@
     <p>자녀 1명을 맡으면 기본공제 150만원과 자녀세액공제가 따라옵니다. 2026년 귀속 자녀세액공제는 1명 25만원, 2명 55만원, 3명 이상은 55만원에 2명을 넘는 1명당 40만원을 더합니다. <b>한 사람이 두 명을 맡으면 55만원, 한 명씩 나누면 25만+25만=50만원</b>이라 몰아주는 쪽이 5만원 유리합니다. 단, 그 사람의 산출세액이 공제액보다 작으면 남는 금액은 그냥 사라집니다.</p>
 
     <h3>3. 의료비는 문턱이 낮은 쪽, 교육비는 세금이 남는 쪽</h3>
-    <p>의료비는 <b>총급여의 3%를 넘는 금액</b>만 15% 공제합니다(일반 의료비 700만원 한도). 총급여 6,000만원이면 문턱이 180만원, 3,000만원이면 90만원입니다. 의료비 300만원을 소득이 큰 쪽에 넣으면 120만원만 공제 대상이지만, 적은 쪽에 넣으면 210만원이 대상이 됩니다. 반대로 교육비는 문턱 없이 15%를 그대로 돌려받으므로, <b>산출세액이 남아 공제를 다 받을 수 있는 쪽</b>에 넣어야 합니다.</p>
+    <p>의료비는 <b>총급여의 3%를 넘는 금액</b>만 15% 공제합니다. 한도는 <b>일반 부양가족 의료비에만 연 700만원</b>이 붙고(공제액 최대 105만원), 본인·65세 이상·장애인·산정특례 의료비는 <b>한도 없이</b> 전액 대상입니다. 총급여 6,000만원이면 문턱이 180만원, 3,000만원이면 90만원입니다. 의료비 300만원을 소득이 큰 쪽에 넣으면 120만원만 공제 대상이지만, 적은 쪽에 넣으면 210만원이 대상이 됩니다. 반대로 교육비는 문턱 없이 15%를 그대로 돌려받으므로, <b>산출세액이 남아 공제를 다 받을 수 있는 쪽</b>에 넣어야 합니다.</p>
 
     <h3>4. 카드는 옮길 수 없습니다</h3>
     <p>신용카드 15%, 체크·현금영수증 30% 소득공제는 결제한 명의자에게만 붙습니다. 총급여 25%를 넘지 못하면 공제가 0원이므로, 문턱을 못 넘은 사람의 카드로 생활비를 옮기는 것이 유일한 방법입니다. 기본한도는 총급여 7,000만원 이하 300만원(자녀 1명 350만·2명 이상 400만), 초과 250만원(275만·300만)이고, 전통시장·대중교통·문화체육은 추가한도가 따로 있습니다.</p>
@@ -504,7 +511,7 @@
     <ol class="checklist">
       <li><b>부양가족 요건</b> — 부모님은 만 60세 이상, 자녀는 만 20세 이하(장애인은 나이 제한 없음)이고 연간 소득금액이 100만원 이하여야 합니다. 형제자매가 있으면 한 사람만 공제받을 수 있습니다.</li>
       <li><b>자녀세액공제 대상</b> — 2026년 귀속은 9세 이상이지만 2017년생은 빠져, 실질 대상은 2006~2016년생입니다. 8세 이하 자녀도 기본공제 150만원은 받습니다.</li>
-      <li><b>의료비 실손 차감</b> — 실손보험금을 받은 금액은 의료비에서 빼야 합니다. 난임시술비와 미숙아·선천성 이상아 의료비는 700만원 한도가 따로 적용됩니다.</li>
+      <li><b>의료비 실손 차감</b> — 실손보험금을 받은 금액은 의료비에서 빼야 합니다. 일반 부양가족 의료비는 연 700만원까지 15% 공제되고, 본인·6세 이하·65세 이상·장애인·건강보험 산정특례자 의료비는 700만원 한도가 없습니다. 일반 의료비가 총급여 3%에 못 미치면 그 부족분만 한도 없는 의료비에서 뺍니다. 난임시술비는 30%, 미숙아·선천성 이상아 의료비는 20%로 이것도 한도가 없습니다.</li>
       <li><b>교육비 한도</b> — 초·중·고·보육은 1인당 300만원, 대학은 1인당 900만원입니다. 한도를 넘는 금액은 공제되지 않으니 총액을 확인하세요.</li>
       <li><b>카드 명의</b> — 가족카드는 주카드 명의자에게 합산되고, 현금영수증은 발급 명의자에게 귀속됩니다. 총급여 25% 문턱을 넘겼는지부터 확인하세요.</li>
     </ol>

@@ -259,23 +259,36 @@ html[data-theme="dark"] .btn--primary { background: var(--accent); color: var(--
   min-width: 0;
 }
 .hero__box--main {
-  background: linear-gradient(135deg, #10203a 0%, #0b1526 100%);
-  border-color: #1b3054; color: #fff;
+  /* 라이트: 밝은 판 + 짙은 잉크. 다크: 차콜 판 + 밝은 글씨.
+     공통 테마 레이어(pk-luxury)가 라이트에서 이 카드를 크림색으로 덮어도
+     글씨가 같이 어두워지도록 색을 변수로 묶어 둔다. */
+  --hero-main-ink: #101a2b;
+  --hero-main-label: #46566e;
+  --hero-main-note: #516076;
+  background: linear-gradient(135deg, #ffffff 0%, #eef2f8 100%);
+  border-color: #d7dfec;
+  color: var(--hero-main-ink);
 }
-html[data-theme="dark"] .hero__box--main { background: linear-gradient(135deg, #16263f 0%, #0c141f 100%); }
+html[data-theme="dark"] .hero__box--main {
+  --hero-main-ink: #ffffff;
+  --hero-main-label: #b9c9e0;
+  --hero-main-note: #a7b8d2;
+  background: linear-gradient(135deg, #16263f 0%, #0c141f 100%);
+  border-color: #1b3054;
+}
 .hero__label { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
-.hero__box--main .hero__label { color: #9db2cf; }
+.hero__box--main .hero__label { color: var(--hero-main-label); }
 .hero__value {
   font-size: 40px; font-weight: 900; letter-spacing: -.03em; line-height: 1.1;
   color: var(--ink);
   min-width: 0; overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
 }
-.hero__box--main .hero__value { color: #fff; }
+.hero__box--main .hero__value { color: var(--hero-main-ink); }
 .hero__value--sm { font-size: 22px; line-height: 1.2; word-break: keep-all; }
 .hero__value small { font-size: 16px; font-weight: 800; margin-left: 3px; color: inherit; opacity: .8; }
 .hero__note { font-size: 11.5px; color: var(--muted); font-weight: 600; }
-.hero__box--main .hero__note { color: #8fa8c8; }
+.hero__box--main .hero__note { color: var(--hero-main-note); }
 
 .statlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
 .stat {
@@ -480,6 +493,10 @@ caption { text-align: left; }
   .stat span { font-size: 10.5px; }
   .stat strong { font-size: 13px; }
   .tab { font-size: 13px; }
+  /* 라벨이 한 줄로 버티면 입력칸이 0px까지 눌린다 — 좁은 폭에서는 라벨 줄바꿈 허용,
+     입력칸은 최소 폭을 남긴다(320px에서 '배선 거리' 칸이 사라지던 문제). */
+  .input > span { white-space: normal; line-height: 1.25; }
+  .input input, .input select, .input textarea { min-width: 46px; }
 }
 
 @media (min-width: 560px) {

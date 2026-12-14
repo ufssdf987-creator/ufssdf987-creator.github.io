@@ -88,8 +88,12 @@
       addLimit: { under: 3000000, over: 2000000 }
     },
 
-    /* 의료비 — 소득세법 제59조의4 제2항 (일반 의료비 기준) */
-    medical: { thresholdRate: 0.03, rate: 0.15, generalCap: 7000000 },
+    /* 의료비 — 소득세법 제59조의4 제2항
+     *  제1호 일반 부양가족 의료비 : 총급여 3% 초과분, 연 700만원 한도, 15%
+     *  제2호 본인·6세 이하·65세 이상·장애인·산정특례 : 한도 없음, 15%
+     *        (제1호가 3%에 못 미치면 그 부족분만 차감 — 같은 항 제2호 단서)
+     *  제3호 미숙아·선천성이상아 20%, 제4호 난임시술비 30%는 이 계산기에서 다루지 않습니다. */
+    medical: { thresholdRate: 0.03, rate: 0.15, generalCap: 7000000, exemptRate: 0.15 },  /* 난임 30%·미숙아 20%는 미반영 */
 
     /* 교육비 — 소득세법 제59조의4 제3항 */
     education: { rate: 0.15, schoolCap: 3000000, collegeCap: 9000000 }
@@ -267,16 +271,26 @@
     var laborCredit = laborTaxCredit(brackets.tax, gross);
     var childCredit = childTaxCredit(childrenCredit);
 
+    /* 제1호 일반 부양가족 의료비 — 총급여 3% 초과분만, 연 700만원 한도 */
     var medicalPaid = Math.max(0, num(p.medical));
     var medicalThreshold = floorTo(gross * RULES.medical.thresholdRate, 10);
     var medicalBase = Math.min(Math.max(0, medicalPaid - medicalThreshold), RULES.medical.generalCap);
-    var medicalCredit = floorTo(medicalBase * RULES.medical.rate, 10);
+    var medicalGeneralCredit = floorTo(medicalBase * RULES.medical.rate, 10);
+
+    /* 제2호 본인·6세 이하·65세 이상·장애인·산정특례 의료비 — 한도 없음.
+     * 다만 제1호 의료비가 총급여 3%에 못 미치면 그 부족분만 빼고 공제합니다. */
+    var medicalExemptPaid = Math.max(0, num(p.medicalExempt));
+    var medicalShortfall = Math.max(0, medicalThreshold - medicalPaid);
+    var medicalExemptBase = Math.max(0, medicalExemptPaid - medicalShortfall);
+    var medicalExemptCredit = floorTo(medicalExemptBase * RULES.medical.exemptRate, 10);
+
+    var medicalCredit = medicalGeneralCredit + medicalExemptCredit;
 
     var educationBase = Math.max(0, num(p.education));
     var educationCredit = floorTo(educationBase * RULES.education.rate, 10);
 
     /* 의료비·교육비를 하나도 신청하지 않으면 표준세액공제 13만원 */
-    var standardCredit = (medicalPaid <= 0 && educationBase <= 0) ? RULES.standardTaxCredit : 0;
+    var standardCredit = (medicalPaid <= 0 && medicalExemptPaid <= 0 && educationBase <= 0) ? RULES.standardTaxCredit : 0;
 
     var creditCalculated = laborCredit + childCredit + medicalCredit + educationCredit + standardCredit;
     var creditApplied = Math.min(creditCalculated, brackets.tax);
@@ -305,6 +319,11 @@
       medicalCredit: medicalCredit,
       medicalBase: medicalBase,
       medicalThreshold: medicalThreshold,
+      medicalGeneralCredit: medicalGeneralCredit,
+      medicalExemptPaid: medicalExemptPaid,
+      medicalExemptBase: medicalExemptBase,
+      medicalExemptCredit: medicalExemptCredit,
+      medicalShortfall: medicalShortfall,
       educationCredit: educationCredit,
       standardCredit: standardCredit,
       creditCalculated: creditCalculated,
@@ -336,6 +355,7 @@
       dependents: clamp(Math.floor(num(input.dependents)), 0, 8),
       elderly: clamp(Math.floor(num(input.elderly)), 0, clamp(Math.floor(num(input.dependents)), 0, 8)),
       medical: Math.max(0, num(input.medical)),
+      medicalExempt: Math.max(0, num(input.medicalExempt)),   /* 본인·65세 이상·장애인 등 한도 없는 의료비 */
       education: Math.max(0, num(input.education)),
       collegeChildren: clamp(Math.floor(num(input.collegeChildren)), 0, children),
       cardCreditA: Math.max(0, num(input.cardCreditA)),
@@ -366,6 +386,7 @@
     var childrenA = clamp(Math.floor(num(a.childrenA)), 0, inx.children);
     var creditChildrenA = clamp(Math.floor(num(a.creditChildrenA)), 0, Math.min(childrenA, inx.creditChildren));
     var medicalA = clamp(num(a.medicalA), 0, inx.medical);
+    var medicalExemptA = clamp(num(a.medicalExemptA), 0, inx.medicalExempt);
     var eduShareA = clamp(num(a.eduShareA), 0, 1);
 
     var eduBaseTotal = Math.min(inx.education, educationCap(inx));
@@ -381,6 +402,7 @@
       cardCredit: inx.cardCreditA,
       cardCheck: inx.cardCheckA,
       medical: medicalA,
+      medicalExempt: medicalExemptA,
       education: educationA,
       paid: inx.paidA
     });
@@ -393,6 +415,7 @@
       cardCredit: inx.cardCreditB,
       cardCheck: inx.cardCheckB,
       medical: inx.medical - medicalA,
+      medicalExempt: inx.medicalExempt - medicalExemptA,
       education: educationB,
       paid: inx.paidB
     });
@@ -404,6 +427,7 @@
         childrenA: childrenA,
         creditChildrenA: creditChildrenA,
         medicalA: medicalA,
+        medicalExemptA: medicalExemptA,
         eduShareA: eduShareA
       },
       a: personA,
@@ -424,6 +448,7 @@
       childrenA: all ? 0 : inx.children,
       creditChildrenA: all ? 0 : inx.creditChildren,
       medicalA: all ? 0 : inx.medical,
+      medicalExemptA: all ? 0 : inx.medicalExempt,
       eduShareA: all ? 0 : 1
     };
   }
@@ -465,13 +490,29 @@
     ];
     var medCands = candidateList(inx.medical, medExtra);
 
+    /* 한도 없는 의료비는 문턱·한도가 없어 배분에 따라 공제액이 선형으로 움직입니다.
+     * 끝값(0·전부)과 8칸 격자만 봐도 최적을 놓치지 않으면서 탐색량을 작게 유지합니다. */
+    var medExemptCands = [];
+    (function () {
+      var t = inx.medicalExempt;
+      if (t <= 0) { medExemptCands = [0]; return; }
+      var out = [0, t], i;
+      for (i = 1; i < 8; i++) out.push(t * i / 8);
+      var seen = {}, uniq = [];
+      for (i = 0; i < out.length; i++) {
+        var v = Math.max(0, Math.min(t, floorTo(out[i], 1000)));
+        if (!seen[v]) { seen[v] = 1; uniq.push(v); }
+      }
+      medExemptCands = uniq;
+    })();
+
     var eduCands = [];
     var steps = 10;
     for (var s = 0; s <= steps; s++) eduCands.push(s / steps);
 
     var best = null;
     var evals = 0;
-    var d, e, c, x, mi, ei;
+    var d, e, c, x, mi, xi, ei;
 
     for (d = 0; d <= inx.dependents; d++) {
       var elMax = Math.min(d, inx.elderly);
@@ -483,20 +524,23 @@
             /* B가 맡는 자녀 중 자녀세액공제 대상이 남는지 확인 */
             if (creditB - x > inx.children - c) continue;
             for (mi = 0; mi < medCands.length; mi++) {
-              for (ei = 0; ei < eduCands.length; ei++) {
-                evals++;
-                var res = evaluateAllocation(inx, {
-                  depsA: d,
-                  elderlyA: e,
-                  childrenA: c,
-                  creditChildrenA: x,
-                  medicalA: medCands[mi],
-                  eduShareA: eduCands[ei]
-                });
-                /* 합산 결정세액 최소 → 같으면 세액공제를 덜 버리는 쪽 */
-                var score = res.decided * 1000 + res.a.creditWasted + res.b.creditWasted;
-                if (best === null || score < best.score) {
-                  best = { score: score, result: res };
+              for (xi = 0; xi < medExemptCands.length; xi++) {
+                for (ei = 0; ei < eduCands.length; ei++) {
+                  evals++;
+                  var res = evaluateAllocation(inx, {
+                    depsA: d,
+                    elderlyA: e,
+                    childrenA: c,
+                    creditChildrenA: x,
+                    medicalA: medCands[mi],
+                    medicalExemptA: medExemptCands[xi],
+                    eduShareA: eduCands[ei]
+                  });
+                  /* 합산 결정세액 최소 → 같으면 세액공제를 덜 버리는 쪽 */
+                  var score = res.decided * 1000 + res.a.creditWasted + res.b.creditWasted;
+                  if (best === null || score < best.score) {
+                    best = { score: score, result: res };
+                  }
                 }
               }
             }
@@ -538,6 +582,7 @@
       childrenA: alloc.childrenA,
       creditChildrenA: alloc.creditChildrenA,
       medicalA: alloc.medicalA,
+      medicalExemptA: alloc.medicalExemptA,
       eduShareA: alloc.eduShareA
     };
     for (var k in patch) {
@@ -624,25 +669,38 @@
       });
     }
 
-    /* 의료비 */
-    if (inx.medical > 0) {
+    /* 의료비 — 일반(700만원 한도) + 한도 없는 의료비(본인·65세 이상·장애인·산정특례) */
+    if (inx.medical > 0 || inx.medicalExempt > 0) {
       var medA = alloc.medicalA;
-      var altM = flipDecided(inx, alloc, { medicalA: inx.medical - medA });
+      var exA = alloc.medicalExemptA;
+      var altM = flipDecided(inx, alloc, {
+        medicalA: inx.medical - medA,
+        medicalExemptA: inx.medicalExempt - exA
+      });
       var deltaM = altM - base;
-      var whereM = medA >= inx.medical ? "A" : (medA <= 0 ? "B" : "나눠서");
+      var poolA = medA + exA;
+      var poolTotal = inx.medical + inx.medicalExempt;
+      var whereM = poolA >= poolTotal - 1 ? "A" : (poolA <= 1 ? "B" : "나눠서");
       var thA = floorTo(inx.grossA * RULES.medical.thresholdRate, 10);
       var thB = floorTo(inx.grossB * RULES.medical.thresholdRate, 10);
-      var winnerM = medA >= inx.medical - medA ? a : b;
-      var loserM = medA >= inx.medical - medA ? b : a;
+      var countM = [];
+      if (inx.medical > 0) countM.push("일반 A " + fmtMan(medA) + " · B " + fmtMan(inx.medical - medA));
+      if (inx.medicalExempt > 0) countM.push("한도없음 A " + fmtMan(exA) + " · B " + fmtMan(inx.medicalExempt - exA));
+      var reasonM = inx.medical > 0
+        ? "일반 부양가족 의료비는 총급여 3%를 넘는 금액만 15% 공제되고, 연 700만원(공제액 105만원)이 한도입니다. 문턱은 A " + fmtMan(thA) + "원, B " + fmtMan(thB) + "원입니다."
+        : "일반 부양가족 의료비가 없어 문턱(총급여 3%) 전액을 한도 없는 의료비에서 먼저 뺍니다.";
+      if (inx.medicalExempt > 0) {
+        reasonM += " 본인·65세 이상·장애인·산정특례 의료비는 700만원 한도가 없습니다.";
+      }
+      reasonM += " " + (Math.abs(deltaM) < 1
+        ? "어느 쪽에 넣어도 합산 결정세액이 같습니다."
+        : "문턱이 낮은 쪽에 먼저 채우면 같은 병원비로 더 돌려받습니다. " + deltaText(deltaM, whereM === "B" ? "A" : "B"));
       rows.push({
         key: "medical",
         label: "의료비 세액공제",
         who: Math.abs(deltaM) < 1 ? "무관" : whereM,
-        count: "A " + fmtMan(medA) + "원 · B " + fmtMan(inx.medical - medA) + "원",
-        reason: "총급여 3%를 넘는 금액만 15% 공제됩니다. 문턱은 A " + fmtMan(thA) + "원, B " + fmtMan(thB) + "원입니다. " +
-          (Math.abs(deltaM) < 1
-            ? "어느 쪽에 넣어도 합산 결정세액이 같습니다."
-            : "문턱이 낮은 쪽에 먼저 채우면 같은 병원비로 더 돌려받습니다. " + deltaText(deltaM, whereM === "B" ? "A" : "B"))
+        count: countM.join(" / "),
+        reason: reasonM
       });
     }
 
@@ -705,6 +763,9 @@
       if (Math.abs(thA - thB) >= 10000) {
         lines.push("의료비 문턱(총급여 3%)은 A " + fmtMan(thA) + "원, B " + fmtMan(thB) + "원입니다. 문턱이 낮은 " + (thA < thB ? "A" : "B") + "에게 먼저 채우면 같은 병원비로 더 돌려받습니다.");
       }
+    }
+    if (inx.medicalExempt > 0) {
+      lines.push("본인·6세 이하·65세 이상·장애인·산정특례 의료비 " + fmtMan(inx.medicalExempt) + "원은 700만원 한도가 없어 전액이 15% 공제 대상입니다. 일반 의료비가 총급여 3%에 못 미칠 때만 그 부족분이 빠집니다.");
     }
     if (a.decided + b.decided > 0 && (a.creditWasted + b.creditWasted) === 0) {
       lines.push("지금 배분은 두 사람 모두 세액공제를 하나도 버리지 않았습니다. 남은 카드·연금·월세 공제까지 챙기면 여기서 더 줄일 수 있습니다.");

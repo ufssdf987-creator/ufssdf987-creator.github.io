@@ -10,13 +10,13 @@
   if (!calc) return;
 
   var FIELDS = ["grossA", "grossB", "children", "creditChildren", "dependents", "elderly",
-    "collegeChildren", "medical", "education", "cardCreditA", "cardCheckA", "cardCreditB",
+    "collegeChildren", "medical", "medicalExempt", "education", "cardCreditA", "cardCheckA", "cardCreditB",
     "cardCheckB", "paidA", "paidB"];
 
   var DEFAULTS = {
     grossA: 60000000, grossB: 30000000,
     children: 2, creditChildren: 2, dependents: 2, elderly: 1, collegeChildren: 0,
-    medical: 3000000, education: 6000000,
+    medical: 3000000, medicalExempt: 0, education: 6000000,
     cardCreditA: 15000000, cardCheckA: 4000000,
     cardCreditB: 6000000, cardCheckB: 3000000,
     paidA: 2700000, paidB: 550000
@@ -193,6 +193,15 @@
       " (초·중·고·보육 1인 300만원, 대학 1인 900만원 기준)" +
       (input.education > r.educationCap ? " · 입력한 " + won(input.education) + " 중 " + won(r.educationCap) + "만 공제됩니다." : "");
 
+    /* ── 의료비 한도 안내 — 700만원 한도는 일반 의료비에만 붙습니다 ── */
+    var medNote = $("medCapNote");
+    if (medNote) {
+      var generalCredit = a.medicalGeneralCredit + b.medicalGeneralCredit;
+      var exemptCredit = a.medicalExemptCredit + b.medicalExemptCredit;
+      medNote.textContent = "의료비 세액공제: 일반 " + won(generalCredit) + " (700만원 한도 · 총급여 3% 문턱)" +
+        " · 한도 없음 " + won(exemptCredit);
+    }
+
     return r;
   }
 
@@ -357,7 +366,7 @@
 
   function init() {
     restore();
-    var moneyIds = ["grossA", "grossB", "medical", "education", "cardCreditA", "cardCheckA",
+    var moneyIds = ["grossA", "grossB", "medical", "medicalExempt", "education", "cardCreditA", "cardCheckA",
       "cardCreditB", "cardCheckB", "paidA", "paidB"];
     for (var m = 0; m < moneyIds.length; m++) {
       var field = $(moneyIds[m]);
