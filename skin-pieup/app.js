@@ -743,6 +743,53 @@
     initProof();
   }
 
+  /* ── 🎄 첫 화면 크리스마스 D-Day 카운터 ───────────────────────────
+     히어로 밴드(#xmasBand)의 data-xmas-end(KST)까지 남은 시간을 1초마다 갱신합니다.
+     · 끝나면 밴드를 숨깁니다 — 마감된 혜택을 계속 광고하지 않습니다.
+     · 탭이 가려지면 타이머를 멈춰 배터리를 아끼고, 돌아오면 다시 맞춥니다. */
+  function initXmasCountdown() {
+    var band = $('#xmasBand');
+    if (!band) return;
+    var end = Date.parse(band.getAttribute('data-xmas-end') || '');
+    if (isNaN(end)) return;
+    var dday = $('#xmasDday', band);
+    var clock = $('#xmasClock', band);
+    var timer = null;
+
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    function tick() {
+      var left = end - Date.now();
+      if (left <= 0) {
+        band.hidden = true;
+        stop();
+        return;
+      }
+      var s = Math.floor(left / 1000);
+      var d = Math.floor(s / 86400);
+      var h = Math.floor((s % 86400) / 3600);
+      var m = Math.floor((s % 3600) / 60);
+      if (dday) dday.textContent = d > 0 ? 'D-' + d : 'D-DAY';
+      if (clock) {
+        clock.textContent = (d > 0 ? d + '일 ' : '') + two(h) + ':' + two(m) + ':' + two(s % 60);
+      }
+    }
+
+    tick();
+    if (!band.hidden) timer = setInterval(tick, 1000);
+
+    document.addEventListener('visibilitychange', function () {
+      if (band.hidden) return;
+      if (document.hidden) { stop(); return; }
+      tick();
+      if (!timer && !band.hidden) timer = setInterval(tick, 1000);
+    });
+  }
+
   /* ── 🎄 크리스마스 한정 더블 이벤트 팝업 ─────────────────────────────
      기간: 2026-12-13 21:30 ~ 2026-12-25 23:00 (KST)
      · 기간 안에 들어오면 방문할 때마다 자동으로 뜹니다. '다시 안 보기 / 오늘 하루 보지 않기'
@@ -819,6 +866,7 @@
     initTheme();
     initEvents();
     initStickyCta();
+    initXmasCountdown();
     initXmasPopup();
     var v = $('#appVersion');
     if (v && CFG.version) v.textContent = CFG.version;
