@@ -564,6 +564,12 @@
     return Math.round(Math.abs(num(v))).toLocaleString("ko-KR") + "원";
   }
 
+  /** 배분 금액 표기 — 1만원 미만은 '0원'처럼 금액 그대로 */
+  function poolText(v) {
+    var abs = Math.abs(num(v));
+    return abs >= 10000 ? fmtMan(abs) + "원" : wonText(abs);
+  }
+
   /** 이유 문장용 짧은 금액 — 1만원 이상은 만원 단위 */
   function shortWon(v) {
     var abs = Math.abs(num(v));
@@ -684,8 +690,8 @@
       var thA = floorTo(inx.grossA * RULES.medical.thresholdRate, 10);
       var thB = floorTo(inx.grossB * RULES.medical.thresholdRate, 10);
       var countM = [];
-      if (inx.medical > 0) countM.push("일반 A " + fmtMan(medA) + " · B " + fmtMan(inx.medical - medA));
-      if (inx.medicalExempt > 0) countM.push("한도없음 A " + fmtMan(exA) + " · B " + fmtMan(inx.medicalExempt - exA));
+      if (inx.medical > 0) countM.push("일반 A " + poolText(medA) + " · B " + poolText(inx.medical - medA));
+      if (inx.medicalExempt > 0) countM.push("한도없음 A " + poolText(exA) + " · B " + poolText(inx.medicalExempt - exA));
       var reasonM = inx.medical > 0
         ? "일반 부양가족 의료비는 총급여 3%를 넘는 금액만 15% 공제되고, 연 700만원(공제액 105만원)이 한도입니다. 문턱은 A " + fmtMan(thA) + "원, B " + fmtMan(thB) + "원입니다."
         : "일반 부양가족 의료비가 없어 문턱(총급여 3%) 전액을 한도 없는 의료비에서 먼저 뺍니다.";

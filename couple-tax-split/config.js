@@ -3,7 +3,7 @@
  * AdSense 승인 전에는 슬롯이 비어 있어 광고 자리가 보이지 않습니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.2',
+  version: '1.0.3',
   siteName: '맞벌이 부부 연말정산 몰아주기 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/couple-tax-split/',
 
