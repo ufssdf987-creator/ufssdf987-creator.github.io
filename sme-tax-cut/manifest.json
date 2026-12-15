@@ -1,0 +1,45 @@
+{
+  "id": "/sme-tax-cut/",
+  "name": "중소기업 취업자 소득세 감면 계산기",
+  "short_name": "중소기업 감면",
+  "description": "청년 90%·5년, 60세 이상·장애인·경력단절 70%·3년. 중소기업 취업자 소득세 감면액을 연 200만원 한도와 지방소득세 10%까지 계산하고, 못 받은 과거 5년 경정청구 환급액을 보여 줍니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "categories": [
+    "finance",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "prefer_related_applications": false
+}
