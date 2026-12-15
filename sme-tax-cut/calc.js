@@ -323,10 +323,14 @@
     if (reason === 'before-type-start') {
       notes.push(p.label + '은(는) ' + p.startFrom + '. 1. 1. 이후 취업분부터 감면 대상입니다.');
     }
-    if (reason === 'ok' && hasInput && eligibleMonths < 12 && share >= 0.999) {
-      notes.push('연중 취업이라 ' + RULES.year + '년 감면 대상은 ' + eligibleMonths + '개월(' + p.startMonth
-        + '~12월)입니다. 총급여가 12개월치라면 감면대상 급여 비율을 ' + Math.round(eligibleMonths / 12 * 100)
-        + '% 근처로 낮춰야 실제와 맞습니다.');
+    if (reason === 'ok' && hasInput && share >= 0.999) {
+      /* 근무 개월이 12개월이 아니면 D/E 비율을 얼마로 넣어야 하는지 안내합니다.
+         (값을 자동으로 바꾸지 않고, 비율은 이용자가 직접 넣습니다) */
+      var basis = Math.min(workedMonths > 0 ? workedMonths : 12, eligibleMonths);
+      if (basis < 12) {
+        notes.push('이 회사에서 ' + basis + '개월 근무했다면, 총급여가 12개월치일 때 감면대상 급여 비율은 약 '
+          + Math.round(basis / 12 * 100) + '%입니다. 급여가 고르지 않으면 실제 비중을 직접 넣으세요.');
+      }
     }
     if (limitHit && hasInput) {
       notes.push('감면율을 적용한 세액이 연 한도 ' + numText(limit) + '원을 넘어 한도까지만 감면됩니다. '
