@@ -791,10 +791,10 @@
   }
 
   /* ── 🎄 크리스마스 한정 더블 이벤트 팝업 ─────────────────────────────
-     기간: 2026-12-13 21:30 ~ 2026-12-25 23:00 (KST)
+     기간: 2026-12-13 21:30 ~ 2026-12-24 23:00 (KST)
      · 기간 안에 들어오면 방문할 때마다 자동으로 뜹니다. '다시 안 보기 / 오늘 하루 보지 않기'
        같은 저장형 숨김은 넣지 않습니다(사장님 요청). 닫는 길은 × · 닫기 · 배경 · Esc 뿐입니다.
-     · 기간이 지나면(2026-12-25 23:00 이후) data-xmas-end 와 비교해 아예 띄우지 않습니다.
+     · 기간이 지나면(2026-12-24 23:00 이후) data-xmas-end 와 비교해 아예 띄우지 않습니다.
      · 가입 CTA 는 페이지의 다른 버튼과 같이 data-ga-cta 로 두어 기존 cta_click 추적을 그대로 탑니다. */
   function initXmasPopup() {
     var pop = $('#xmasPopup');
@@ -840,7 +840,7 @@
     document.body.classList.add('xmas-open');
     opened = true;
     if (card) { try { card.focus({ preventScroll: true }); } catch (e) { /* 구형 브라우저 무시 */ } }
-    track('xmas_popup_view', { popup: 'christmas-double', period: '2026-12-13T21:30~2026-12-25T23:00' });
+    track('xmas_popup_view', { popup: 'christmas-double', period: '2026-12-13T21:30~2026-12-24T23:00' });
   }
 
   /* 상단 바로가기 높이만큼 앵커 여백을 잡는다(좁은 화면에서 두 줄이 될 ) */

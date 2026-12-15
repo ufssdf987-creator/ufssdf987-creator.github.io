@@ -2481,6 +2481,7 @@ html { scroll-padding-top: 58px; }
 .xmasband__row b { color: #f3cf8a; font-weight: 800; }
 .xmasband__fine { font-size: 10.3px; font-weight: 600; color: rgba(247, 236, 231, .52); letter-spacing: 0; }
 .xmasband__row--time { justify-content: space-between; font-size: 11.3px; color: rgba(247, 236, 231, .64); }
+.xmasband__row--notice { margin-top: 3px; font-size: 10.6px; font-weight: 700; color: rgba(243, 207, 138, .86); letter-spacing: -.01em; }
 .xmasband__timer {
   display: inline-flex;
   align-items: baseline;
@@ -2944,6 +2945,15 @@ body.xmas-open { overflow: hidden; }
   white-space: nowrap;
 }
 .xmas__period svg { flex: none; opacity: .8; }
+/* 일정 변동 안내 — 기간 알약 바로 아래 한 줄, 390px 에서도 넘치지 않게 줄바꿈을 막지 않습니다 */
+.xmas__sched {
+  margin: 6px 0 0;
+  font-size: 11.4px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -.01em;
+  color: rgba(243, 207, 138, .88);
+}
 
 .xmas__benefit {
   margin: 16px 0 0;
@@ -3142,6 +3152,7 @@ body.xmas-open { overflow: hidden; }
   .xmas__title { margin-top: 9px; font-size: 23px; }
   .xmas__only { margin-top: 5px; }
   .xmas__period { margin-top: 11px; padding: 6px 12px 7px; }
+  .xmas__sched { margin-top: 4px; font-size: 10.7px; }
   .xmas__benefit { margin-top: 12px; }
   .xmas__deal { margin-top: 9px; padding: 9px 8px 10px; }
   .xmas__deal-side strong { font-size: 20px; }

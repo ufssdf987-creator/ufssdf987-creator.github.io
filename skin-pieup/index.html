@@ -43,7 +43,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=1.7.0">
+<link rel="stylesheet" href="styles.css?v=1.7.1">
 <script>
   /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
   (function () {
@@ -189,15 +189,16 @@
       </div>
 
       <!-- ② 크리스마스 더블 이벤트 D-Day -->
-      <div class="xmasband" id="xmasBand" data-xmas-end="2026-12-25T23:00:00+09:00">
+      <div class="xmasband" id="xmasBand" data-xmas-end="2026-12-24T23:00:00+09:00">
         <p class="xmasband__row">
           <span class="xmasband__tag">🎄 크리스마스 더블</span>
           <span>세트 구매 시 <b>+1세트</b> <span class="xmasband__fine">실적인정 · 실물 추가 X</span></span>
         </p>
         <p class="xmasband__row xmasband__row--time">
-          <span>12/25(금) 23:00 마감</span>
-          <span class="xmasband__timer"><b id="xmasDday">D-11</b><span id="xmasClock">-</span></span>
+          <span>12/24(목) 23:00 마감</span>
+          <span class="xmasband__timer"><b id="xmasDday">D-8</b><span id="xmasClock">-</span></span>
         </p>
+        <p class="xmasband__row xmasband__row--notice"><span>※ 일정이 변경될 수도 있습니다</span></p>
       </div>
 
       <!-- ③ 3無 안심 보증 -->
@@ -216,7 +217,7 @@
         <ol class="steps3__list">
           <li><span class="steps3__no">1</span><b>가입 링크 클릭</b><i>추천 코드 자동</i></li>
           <li><span class="steps3__no">2</span><b>무료 회원가입</b><i>이메일·비번 3칸</i></li>
-          <li><span class="steps3__no">3</span><b>세트 구매<br>+ 실적 2배</b><i>12/25까지</i></li>
+          <li><span class="steps3__no">3</span><b>세트 구매<br>+ 실적 2배</b><i>12/24까지</i></li>
         </ol>
       </div>
 
@@ -1132,7 +1133,7 @@
     <p class="footer-meta">
       <span>기준일 <time id="dataDate" datetime="2026-12-14">2026-12-14</time></span>
       <span aria-hidden="true">·</span>
-      <span>v<span id="appVersion">1.7.0</span></span>
+      <span>v<span id="appVersion">1.7.1</span></span>
       <span aria-hidden="true">·</span>
       <span>입력값은 기기 안에만 저장됩니다</span>
     </p>
@@ -1142,11 +1143,11 @@
 </div>
 
 <!-- ═══════════ 🎄 크리스마스 한정 더블 이벤트 팝업 ═══════════
-     기간 2026-12-13 21:30 ~ 2026-12-25 23:00(KST) 안에 들어오면 방문할 때마다 자동으로 뜹니다.
+     기간 2026-12-13 21:30 ~ 2026-12-24 23:00(KST) 안에 들어오면 방문할 때마다 자동으로 뜹니다.
      '다시 안 보기 · 오늘 하루 보지 않기'는 넣지 않습니다 — 닫기는 × · 닫기 · 배경 · Esc 뿐입니다.
      기간이 지나면 app.js 가 data-xmas-end 와 비교해 아예 띄우지 않습니다. -->
 <div class="xmas" id="xmasPopup" role="dialog" aria-modal="true" aria-labelledby="xmasTitle" aria-describedby="xmasDesc"
-     data-xmas-start="2026-12-13T21:30:00+09:00" data-xmas-end="2026-12-25T23:00:00+09:00" hidden>
+     data-xmas-start="2026-12-13T21:30:00+09:00" data-xmas-end="2026-12-24T23:00:00+09:00" hidden>
   <div class="xmas__veil" data-xmas-close></div>
   <div class="xmas__card" tabindex="-1">
     <button class="xmas__x" type="button" data-xmas-close aria-label="이벤트 팝업 닫기">
@@ -1159,8 +1160,9 @@
 
     <p class="xmas__period">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.6V12l3 1.8"/></svg>
-      <span>12월 13일 21:30 ~ 12월 25일 23:00</span>
+      <span>12월 13일 21:30 ~ 12월 24일 23:00</span>
     </p>
+    <p class="xmas__sched">※ 일정이 변경될 수도 있습니다</p>
 
     <p class="xmas__benefit">가입 후 크리에이터 세트 구매 시 <b>+1세트</b> 적용</p>
 
@@ -1222,8 +1224,8 @@
   </div>
 </noscript>
 
-<script src="config.js?v=1.7.0"></script>
-<script src="app.js?v=1.7.0"></script>
+<script src="config.js?v=1.7.1"></script>
+<script src="app.js?v=1.7.1"></script>
 <script src="../pk-theme.js" defer></script>
 <script>
 /* pk-enhance/v3 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치
