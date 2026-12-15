@@ -22,6 +22,8 @@
 (function (global) {
   'use strict';
 
+  /* RULES 의 소수 비율은 법령·고시 값을 그대로 적어 둔 기록이고,
+   * 실제 계산은 아래 RATE 의 정수 분수로 합니다(RULES 값과 같아야 합니다). */
   var RULES = {
     verifiedAt: '2026-12-15',
     year: 2026,
@@ -63,8 +65,34 @@
     minimumWage: { hourly: 10320, daily8: 82560 }
   };
 
-  function floorTo10(v) {
-    return Math.floor(Math.max(0, v) / 10) * 10;
+  /* ── 비율 곱셈은 정수 분수로 ───────────────────────────────────
+   * 0.009·0.03595·0.1314 같은 소수는 2진수로 정확히 표현되지 않아
+   * 200000 × 0.009 = 1799.9999999999998 처럼 1원이 깎입니다.
+   * 그래서 비율을 [분자, 분모] 정수 쌍으로 들고 정수 연산으로 내림합니다.
+   * (원 단위 미만 절사 = 지금까지의 계산 방식 그대로) */
+  var RATE = {
+    incomeTax: [6, 100],        // 원천징수 6%
+    taxCredit: [55, 100],       // 근로소득세액공제 55%
+    localTax: [1, 10],          // 개인지방소득세 10%
+    pension: [475, 10000],      // 국민연금 근로자 4.75%
+    health: [3595, 100000],     // 건강보험 근로자 3.595%
+    ltc: [1314, 10000],         // 장기요양 건강보험료의 13.14%
+    employment: [9, 1000],      // 고용보험 실업급여 근로자 0.9%
+    employerStability: [25, 10000] // 고용안정·직업능력개발 0.25%
+  };
+
+  /* amount(정수) × (분자/분모) 를 정확히 계산해 원 미만을 버립니다 */
+  function rateFloor(amount, rate) {
+    var v = Math.floor(Number(amount) || 0);
+    if (v <= 0) return 0;
+    return Math.floor(v * rate[0] / rate[1]);
+  }
+
+  /* 개인지방소득세 = 소득세의 10%, 10원 미만 절사 */
+  function localTaxOf(incomeTax) {
+    var v = Math.floor(Number(incomeTax) || 0);
+    if (v <= 0) return 0;
+    return Math.floor(v * RATE.localTax[0] / RATE.localTax[1] / RULES.tax.localFloor) * RULES.tax.localFloor;
   }
 
   /* 안내 문구에 쓰는 숫자 표기(1,000 단위 구분) */
@@ -77,10 +105,10 @@
     var wage = Math.max(0, Math.floor(Number(dailyWage) || 0));
     var deduction = Math.min(RULES.tax.dailyDeduction, wage);
     var base = wage - deduction;
-    var grossTax = Math.floor(base * RULES.tax.rate);
-    var credit = Math.floor(grossTax * RULES.tax.creditRate);
+    var grossTax = rateFloor(base, RATE.incomeTax);
+    var credit = rateFloor(grossTax, RATE.taxCredit);
     var incomeTax = grossTax - credit;
-    var localTax = floorTo10(incomeTax * RULES.tax.localRate);
+    var localTax = localTaxOf(incomeTax);
     return {
       wage: wage,
       deduction: deduction,
@@ -104,7 +132,7 @@
     var sumIncome = d.incomeTax * days;
     var exempt = sumIncome < RULES.tax.smallAmount;
     var incomeTax = exempt ? 0 : sumIncome;
-    var localTax = exempt ? 0 : floorTo10(incomeTax * RULES.tax.localRate);
+    var localTax = exempt ? 0 : localTaxOf(incomeTax);
     return {
       days: days,
       incomeTax: incomeTax,
@@ -145,7 +173,7 @@
     }
 
     /* 고용보험 — 일용근로자도 적용 (근로자 0.9%) */
-    var employment = Math.floor(gross * RULES.insurance.employment);
+    var employment = rateFloor(gross, RATE.employment);
 
     /* 국민연금·건강보험 — 1개월 미만 고용이면 원칙적으로 공제 없음 */
     var pension = 0;
@@ -160,7 +188,7 @@
       var pensionByDays = days >= RULES.pensionRule.daysBuilding;
       var pensionByIncome = gross >= RULES.pensionRule.incomeThreshold;
       if (pensionByDays || pensionByIncome) {
-        pension = Math.floor(gross * RULES.insurance.pension);
+        pension = rateFloor(gross, RATE.pension);
         pensionApplied = true;
       } else {
         notes.push('국민연금: 1개월 이상 근무했지만 근로일수 ' + RULES.pensionRule.daysBuilding
@@ -169,8 +197,8 @@
       }
       /* 건강보험: 고용기간 1개월 이상 + 월 60시간 이상(8일 이상) 근무 */
       if (days >= 8 || pensionByIncome) {
-        health = Math.floor(gross * RULES.insurance.health);
-        ltc = Math.floor(health * RULES.insurance.ltcOfHealth);
+        health = rateFloor(gross, RATE.health);
+        ltc = rateFloor(health, RATE.ltc);
         healthApplied = true;
       } else {
         notes.push('건강보험: 월 8일(60시간) 이상 근무 요건에 못 미쳐 이번 달은 공제하지 않습니다.');
@@ -193,8 +221,8 @@
       : 0;
 
     /* 사업주가 함께 내는 사회보험 (산재는 업종별이라 표시하지 않음) */
-    var employerEmployment = Math.floor(gross * RULES.insurance.employerEmployment);
-    var employerStability = Math.floor(gross * RULES.insurance.employerStability);
+    var employerEmployment = rateFloor(gross, RATE.employment);
+    var employerStability = rateFloor(gross, RATE.employerStability);
     var employerTotal = employerEmployment + employerStability + fundTotal;
 
     var hasInput = dailyWage > 0 && days > 0;
@@ -260,7 +288,7 @@
       healthApplied: healthApplied,
       notes: notes,
       /* 일당 실수령 — 하루치 세금 + 하루치 고용보험만 반영(연금·건보는 월 단위) */
-      dailyNet: dailyWage - perDay.totalTax - Math.floor(dailyWage * RULES.insurance.employment)
+      dailyNet: dailyWage - perDay.totalTax - rateFloor(dailyWage, RATE.employment)
     };
   }
 
@@ -272,6 +300,8 @@
 
   global.DAILYPAY = {
     RULES: RULES,
+    RATE: RATE,
+    rateFloor: rateFloor,
     dailyTax: dailyTax,
     paymentTax: paymentTax,
     compute: compute,

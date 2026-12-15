@@ -3,7 +3,7 @@
  * 세법·보험료 수치는 calc.js 의 RULES 가 단일 출처입니다.
  */
 window.DAILYPAY_CONFIG = {
-  version: '1.0.0',
+  version: '1.0.1',
   verifiedAt: '2026-12-15',
   examples: {
     min: { wage: '82560', days: '20', term: 'short', payMode: 'daily', fund: '2026' },
