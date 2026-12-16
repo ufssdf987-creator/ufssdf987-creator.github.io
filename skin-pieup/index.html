@@ -43,7 +43,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=1.7.1">
+<link rel="stylesheet" href="styles.css?v=1.7.2">
 <script>
   /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
   (function () {
@@ -188,20 +188,7 @@
         <p class="proofbadge__sub">출금 가능 <b>177,461원</b> · 신청하면 <b>다음 주 금요일</b> 입금</p>
       </div>
 
-      <!-- ② 크리스마스 더블 이벤트 D-Day -->
-      <div class="xmasband" id="xmasBand" data-xmas-end="2026-12-24T23:00:00+09:00">
-        <p class="xmasband__row">
-          <span class="xmasband__tag">🎄 크리스마스 더블</span>
-          <span>세트 구매 시 <b>+1세트</b> <span class="xmasband__fine">실적인정 · 실물 추가 X</span></span>
-        </p>
-        <p class="xmasband__row xmasband__row--time">
-          <span>12/24(목) 23:00 마감</span>
-          <span class="xmasband__timer"><b id="xmasDday">D-8</b><span id="xmasClock">-</span></span>
-        </p>
-        <p class="xmasband__row xmasband__row--notice"><span>※ 일정이 변경될 수도 있습니다</span></p>
-      </div>
-
-      <!-- ③ 3無 안심 보증 -->
+      <!-- ② 3無 안심 보증 -->
       <div class="safe3">
         <p class="safe3__cap">3無 안심 보증</p>
         <ul class="safe3__list" aria-label="지인 강매 0건, 얼굴·신상 노출 0%, 재고 부담 0개">
@@ -211,19 +198,19 @@
         </ul>
       </div>
 
-      <!-- ④ 가입 버튼 바로 위 · 가입 1분 컷 3단계 -->
+      <!-- ③ 가입 버튼 바로 위 · 가입 1분 컷 3단계 -->
       <div class="steps3">
         <p class="steps3__cap">가입 1분 컷 · 3단계</p>
         <ol class="steps3__list">
           <li><span class="steps3__no">1</span><b>가입 링크 클릭</b><i>추천 코드 자동</i></li>
           <li><span class="steps3__no">2</span><b>무료 회원가입</b><i>이메일·비번 3칸</i></li>
-          <li><span class="steps3__no">3</span><b>세트 구매<br>+ 실적 2배</b><i>12/24까지</i></li>
+          <li><span class="steps3__no">3</span><b>세트 구매<br>크리에이터 승인</b><i>365,000원 1회</i></li>
         </ol>
       </div>
 
       <div class="hero-cta">
-        <a class="hero-cta__primary hero-cta__primary--xmas" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-kind="signup" data-ga-pos="hero-signup">
-          크리스마스 2배 혜택 받고 1분 만에 가입하기
+        <a class="hero-cta__primary" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-kind="signup" data-ga-pos="hero-signup">
+          1분 만에 무료 가입하기
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="17" height="17"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
         </a>
       </div>
@@ -1056,7 +1043,7 @@
         <p class="footcta__eyebrow">적립 인증 49장 · 카톡·DM 문의 0건</p>
         <h2 id="footctaTitle">매일 찍히는지, 3분이면 직접 확인</h2>
         <p>추천 코드 <code>BTETPK9Z</code>가 자동으로 들어갑니다. 가입 단계에는 결제가 없습니다.</p>
-        <p class="footcta__steps">1 링크 클릭 → 2 무료 회원가입 → 3 세트 구매 + 실적 2배</p>
+        <p class="footcta__steps">1 링크 클릭 → 2 무료 회원가입 → 3 세트 구매 · 크리에이터 승인</p>
       </div>
       <a class="footcta__btn" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-pos="footcta">
         무료 회원가입 · 3분
@@ -1106,7 +1093,7 @@
   <!-- 스크롤 후 하단 고정 바: 무료 가입 -->
   <div class="sticky-cta" id="stickyCta" hidden>
     <div class="sticky-cta__inner">
-      <p class="sticky-cta__text"><b>크리스마스 2배</b> · 가입 무료 1분</p>
+      <p class="sticky-cta__text"><b>가입 무료 1분</b> · 추천 코드 자동</p>
       <a class="sticky-cta__btn" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-pos="sticky-bar">
         3분 가입
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
@@ -1133,63 +1120,13 @@
     <p class="footer-meta">
       <span>기준일 <time id="dataDate" datetime="2026-12-14">2026-12-14</time></span>
       <span aria-hidden="true">·</span>
-      <span>v<span id="appVersion">1.7.1</span></span>
+      <span>v<span id="appVersion">1.7.2</span></span>
       <span aria-hidden="true">·</span>
       <span>입력값은 기기 안에만 저장됩니다</span>
     </p>
   
       <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
     </footer>
-</div>
-
-<!-- ═══════════ 🎄 크리스마스 한정 더블 이벤트 팝업 ═══════════
-     기간 2026-12-13 21:30 ~ 2026-12-24 23:00(KST) 안에 들어오면 방문할 때마다 자동으로 뜹니다.
-     '다시 안 보기 · 오늘 하루 보지 않기'는 넣지 않습니다 — 닫기는 × · 닫기 · 배경 · Esc 뿐입니다.
-     기간이 지나면 app.js 가 data-xmas-end 와 비교해 아예 띄우지 않습니다. -->
-<div class="xmas" id="xmasPopup" role="dialog" aria-modal="true" aria-labelledby="xmasTitle" aria-describedby="xmasDesc"
-     data-xmas-start="2026-12-13T21:30:00+09:00" data-xmas-end="2026-12-24T23:00:00+09:00" hidden>
-  <div class="xmas__veil" data-xmas-close></div>
-  <div class="xmas__card" tabindex="-1">
-    <button class="xmas__x" type="button" data-xmas-close aria-label="이벤트 팝업 닫기">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" width="16" height="16"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-
-    <p class="xmas__kicker"><span aria-hidden="true">✦</span> MERRY CHRISTMAS <span aria-hidden="true">✦</span></p>
-    <h2 class="xmas__title" id="xmasTitle">크리스마스 한정<br><em>더블</em> 이벤트</h2>
-    <p class="xmas__only">이 추천인 페이지에서만 가능</p>
-
-    <p class="xmas__period">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.6V12l3 1.8"/></svg>
-      <span>12월 13일 21:30 ~ 12월 24일 23:00</span>
-    </p>
-    <p class="xmas__sched">※ 일정이 변경될 수도 있습니다</p>
-
-    <p class="xmas__benefit">가입 후 크리에이터 세트 구매 시 <b>+1세트</b> 적용</p>
-
-    <div class="xmas__deal">
-      <div class="xmas__deal-side"><small>구매</small><strong>3세트</strong></div>
-      <div class="xmas__deal-plus" aria-hidden="true">+</div>
-      <div class="xmas__deal-side is-add">
-        <small>추가</small><strong>3세트</strong>
-        <span class="xmas__tag">(실적인정 세트)</span>
-      </div>
-    </div>
-    <p class="xmas__ex"><b>Ex)</b> 3세트 구매 시 <b>실적인정 3세트</b> 추가!</p>
-    <p class="xmas__fine">※ 상품 추가 제공 <b>X</b> · 등급 산정용 실적인정 세트<br>화장품 실물 3세트를 더 보내는 이벤트가 아닙니다.</p>
-
-    <p class="xmas__cond" id="xmasDesc">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="13" height="13"><path d="M4.5 12.5l4.5 4.5 10-10"/></svg>
-      해당 추천인 링크로 가입 시 적용
-    </p>
-
-    <a class="xmas__cta" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-kind="signup" data-ga-pos="xmas-popup">
-      추천 링크로 더블 혜택 시작
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-    </a>
-    <button class="xmas__close" type="button" data-xmas-close>닫기</button>
-
-    <p class="xmas__note">추천 코드 <code>BTETPK9Z</code> 자동 입력<br>가입은 무료, 적립은 세트 결제·크리에이터 승인 뒤부터입니다.</p>
-  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1224,8 +1161,8 @@
   </div>
 </noscript>
 
-<script src="config.js?v=1.7.1"></script>
-<script src="app.js?v=1.7.1"></script>
+<script src="config.js?v=1.7.2"></script>
+<script src="app.js?v=1.7.2"></script>
 <script src="../pk-theme.js" defer></script>
 <script>
 /* pk-enhance/v3 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치

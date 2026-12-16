@@ -743,106 +743,6 @@
     initProof();
   }
 
-  /* ── 🎄 첫 화면 크리스마스 D-Day 카운터 ───────────────────────────
-     히어로 밴드(#xmasBand)의 data-xmas-end(KST)까지 남은 시간을 1초마다 갱신합니다.
-     · 끝나면 밴드를 숨깁니다 — 마감된 혜택을 계속 광고하지 않습니다.
-     · 탭이 가려지면 타이머를 멈춰 배터리를 아끼고, 돌아오면 다시 맞춥니다. */
-  function initXmasCountdown() {
-    var band = $('#xmasBand');
-    if (!band) return;
-    var end = Date.parse(band.getAttribute('data-xmas-end') || '');
-    if (isNaN(end)) return;
-    var dday = $('#xmasDday', band);
-    var clock = $('#xmasClock', band);
-    var timer = null;
-
-    function two(n) { return (n < 10 ? '0' : '') + n; }
-
-    function stop() {
-      if (timer) { clearInterval(timer); timer = null; }
-    }
-
-    function tick() {
-      var left = end - Date.now();
-      if (left <= 0) {
-        band.hidden = true;
-        stop();
-        return;
-      }
-      var s = Math.floor(left / 1000);
-      var d = Math.floor(s / 86400);
-      var h = Math.floor((s % 86400) / 3600);
-      var m = Math.floor((s % 3600) / 60);
-      if (dday) dday.textContent = d > 0 ? 'D-' + d : 'D-DAY';
-      if (clock) {
-        clock.textContent = (d > 0 ? d + '일 ' : '') + two(h) + ':' + two(m) + ':' + two(s % 60);
-      }
-    }
-
-    tick();
-    if (!band.hidden) timer = setInterval(tick, 1000);
-
-    document.addEventListener('visibilitychange', function () {
-      if (band.hidden) return;
-      if (document.hidden) { stop(); return; }
-      tick();
-      if (!timer && !band.hidden) timer = setInterval(tick, 1000);
-    });
-  }
-
-  /* ── 🎄 크리스마스 한정 더블 이벤트 팝업 ─────────────────────────────
-     기간: 2026-12-13 21:30 ~ 2026-12-24 23:00 (KST)
-     · 기간 안에 들어오면 방문할 때마다 자동으로 뜹니다. '다시 안 보기 / 오늘 하루 보지 않기'
-       같은 저장형 숨김은 넣지 않습니다(사장님 요청). 닫는 길은 × · 닫기 · 배경 · Esc 뿐입니다.
-     · 기간이 지나면(2026-12-24 23:00 이후) data-xmas-end 와 비교해 아예 띄우지 않습니다.
-     · 가입 CTA 는 페이지의 다른 버튼과 같이 data-ga-cta 로 두어 기존 cta_click 추적을 그대로 탑니다. */
-  function initXmasPopup() {
-    var pop = $('#xmasPopup');
-    if (!pop || !pop.hidden) return;
-    var start = Date.parse(pop.getAttribute('data-xmas-start') || '');
-    var end = Date.parse(pop.getAttribute('data-xmas-end') || '');
-    var now = Date.now();
-    if (isNaN(start) || isNaN(end) || now < start || now > end) return;
-
-    var card = $('.xmas__card', pop);
-    var lastFocus = null;
-    var opened = false;
-
-    function close() {
-      if (!opened) return;
-      opened = false;
-      pop.hidden = true;
-      document.body.classList.remove('xmas-open');
-      if (lastFocus && lastFocus.focus) {
-        try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
-      }
-    }
-
-    $$('[data-xmas-close]', pop).forEach(function (el) {
-      el.addEventListener('click', close);
-    });
-
-    pop.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' || e.key === 'Esc') { close(); return; }
-      if (e.key !== 'Tab' || !card) return;
-      var items = $$('a[href], button', card).filter(function (el) { return !el.disabled; });
-      if (!items.length) return;
-      var first = items[0], last = items[items.length - 1];
-      if (e.shiftKey && (document.activeElement === first || document.activeElement === card)) {
-        e.preventDefault(); last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault(); first.focus();
-      }
-    });
-
-    lastFocus = document.activeElement;
-    pop.hidden = false;
-    document.body.classList.add('xmas-open');
-    opened = true;
-    if (card) { try { card.focus({ preventScroll: true }); } catch (e) { /* 구형 브라우저 무시 */ } }
-    track('xmas_popup_view', { popup: 'christmas-double', period: '2026-12-13T21:30~2026-12-24T23:00' });
-  }
-
   /* 상단 바로가기 높이만큼 앵커 여백을 잡는다(좁은 화면에서 두 줄이 될 ) */
   function syncAnchorOffset() {
     var nav = $('.pagenav');
@@ -866,8 +766,6 @@
     initTheme();
     initEvents();
     initStickyCta();
-    initXmasCountdown();
-    initXmasPopup();
     var v = $('#appVersion');
     if (v && CFG.version) v.textContent = CFG.version;
     // 기준일은 index.html 의 <time id="dataDate"> 값을 그대로 씁니다.
