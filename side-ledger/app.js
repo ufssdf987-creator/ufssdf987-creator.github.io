@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.1.1';
+  var VERSION = '1.1.2';
   var KEY = 'sideLedger.v1';
   // 원천징수 세율 세 가지 — 0%(비공제) · 3.3%(사업소득) · 8.8%(기타소득)
   var RATES = [0, 3.3, 8.8];
@@ -125,7 +125,8 @@
   var editingId = null;
   var deleteArmId = null;
   var payoutKey = null;      // 지금 펼쳐 둔 채널(입금 처리 중)
-  var payoutDraft = null;    // { date, amount, memo } — 다시 그려져도 입력값 유지
+  var payoutDraft = null;    // { date, amount, net, memo } — 다시 그려져도 입력값 유지
+  var payoutEditId = null;   // 실제 입금 내역에서 수정 중인 입금 기록 id
   var payoutLogScope = 'month';  // 실제 입금 내역: 이번 달 / 전체
   var inputTax = 'gross';
   var inputRate = DEFAULT_RATE;
@@ -356,6 +357,8 @@
                 chName: pch === 'etc' ? pname : '',
                 date: p.date,
                 amount: amt,
+                /* 예전 기록에는 net 이 없습니다 — 0으로 두면 화면에서 출금액과 같은 금액으로 읽습니다. */
+                net: Math.max(0, Math.round(Number(p.net) || 0)),
                 memo: String(p.memo || '').slice(0, 80),
                 created: Number(p.created) || 0
               });
@@ -597,13 +600,14 @@
       else if (e.status === 'planned') planned += a;
       else confirmed += a;
     });
-    /* 채널별 '입금 처리'(payouts)도 이번 달 통장에 들어온 돈이라 입금완료에 함께 표시합니다. */
-    var paidOut = monthPayouts(mk).reduce(function (a, p2) { return a + (Number(p2.amount) || 0); }, 0);
+    /* 채널별 '입금 처리'(payouts)도 이번 달 통장에 들어온 돈이라 입금완료에 함께 표시합니다.
+       입금 처리분은 통장에 찍힌 실제 입금 금액(실입금)으로 더합니다. */
+    var paidOut = monthPayouts(mk).reduce(function (a, p2) { return a + payoutNet(p2); }, 0);
     $('statPaid').textContent = won(paid + paidOut);
     $('statPending').textContent = won(planned + confirmed);
     $('statPlanned').textContent = won(planned);
     $('statConfirmed').textContent = won(confirmed);
-    $('statPaid').setAttribute('title', '통장에 들어온 금액 (' + basisLabel + ', 환불 제외)');
+    $('statPaid').setAttribute('title', '통장에 들어온 금액 (' + basisLabel + ' 기준, 환불 제외, 입금 처리분은 실입금)');
 
     var note = $('refundNote');
     if (refunds.length) {
@@ -673,6 +677,80 @@
   }
   function monthPayouts(mk) {
     return state.payouts.filter(function (p) { return String(p.date).slice(0, 7) === mk; });
+  }
+  /* 입금 기록은 숫자가 두 개입니다.
+     cut(출금 금액) = 플랫폼이 정산한다고 알려 준 금액 → 채널 미수령에서 차감
+     net(실제 입금 금액) = 원천징수·수수료를 뺀 뒤 통장에 들어온 금액 → 실제 입금 내역·생활 가계부
+     예전 기록(net 없음)은 출금액과 같은 금액으로 봅니다. */
+  function payoutCut(p) {
+    return Math.max(0, Math.round(Number(p && p.amount) || 0));
+  }
+  function payoutNet(p) {
+    var n = Math.round(Number(p && p.net) || 0);
+    var c = payoutCut(p);
+    return n > 0 ? n : c;
+  }
+  function payoutTaxOff(p) { return Math.max(0, payoutCut(p) - payoutNet(p)); }
+
+  /* 출금 금액을 적으면 실제 입금 금액이 비어 있을 때 같은 금액이 따라오게 합니다.
+     사용자가 직접 고친 값(자동으로 넣은 값과 다른 값)은 건드리지 않습니다. */
+  function syncNetMirror(form, src) {
+    var amtEl = form.elements.amount;
+    var netEl = form.elements.net;
+    if (!amtEl || !netEl) return;
+    if (src === netEl) { netEl._mirror = 'user'; return; }
+    if (src !== amtEl) return;   // 출금 금액을 고쳤을 때만 따라오게 합니다(메모·날짜 입력은 건드리지 않음)
+    var cur = digitsOf(netEl.value);
+    if (cur && cur !== (netEl._mirror || '')) return;
+    var next = digitsOf(amtEl.value);
+    netEl.value = next ? formatAmount(next) : '';
+    netEl._mirror = next;
+  }
+
+  /* 출금 금액과 실제 입금 금액의 차이(원천징수·수수료)를 그 자리에서 보여 줍니다. */
+  function paintNetDiff(form) {
+    var el = form.querySelector('[data-net-diff]');
+    if (!el) return;
+    var cut = parseAmount(form.elements.amount ? form.elements.amount.value : '');
+    var netIn = parseAmount(form.elements.net ? form.elements.net.value : '');
+    var net = netIn > 0 ? netIn : cut;
+    el.classList.remove('is-off');
+    if (!cut) { el.textContent = ''; return; }
+    var off = cut - net;
+    if (off > 0) {
+      el.textContent = '원천징수·수수료 ' + won(off) + ' 빠짐';
+      el.classList.add('is-off');
+    } else if (off < 0) {
+      el.textContent = '실입금이 출금보다 ' + won(-off) + ' 많음';
+    } else {
+      el.textContent = '출금 = 실입금';
+    }
+  }
+
+  /* ‘출금액 그대로 / 3.3% 공제 / 8.8% 공제’ 빠른 버튼 */
+  function fillNetFromChip(btn) {
+    var form = btn.closest('form');
+    if (!form || !form.elements.net) return;
+    var cut = parseAmount(form.elements.amount.value);
+    if (!(cut > 0)) {
+      toast('출금 금액을 먼저 입력해 주세요.');
+      try { form.elements.amount.focus(); } catch (e) { /* 무시 */ }
+      return;
+    }
+    var mode = btn.getAttribute('data-net-fill');
+    var net = cut;
+    if (mode === '3.3' || mode === '8.8') net = cut - Math.round(cut * Number(mode) / 100);
+    form.elements.net.value = formatAmount(net);
+    try { form.elements.net.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) { /* 무시 */ }
+    paintNetDiff(form);
+    if (form.hasAttribute('data-payout-form')) {
+      payoutDraft = {
+        date: form.elements.date.value,
+        amount: form.elements.amount.value,
+        net: form.elements.net.value,
+        memo: form.elements.memo.value
+      };
+    }
   }
   function entryPaidOf(e) {
     var paid = Math.round(Number(e.paidAmount) || 0);
@@ -766,10 +844,10 @@
       var payInfo = '';
       if (left > 0) {
         payInfo = paid > 0
-          ? '(누적 입금 ' + won(paid) + ' · 남음 ' + won(left) + ')'
+          ? '(누적 출금 ' + won(paid) + ' · 남음 ' + won(left) + ')'
           : (r.sum > 0 ? '(미수령 ' + won(left) + ')' : '(지난달 미수령 ' + won(left) + ')');
       } else if (paid > 0) {
-        payInfo = '(누적 입금 ' + won(paid) + ' · 전액 입금)';
+        payInfo = '(누적 출금 ' + won(paid) + ' · 미수령 없음)';
       }
       var open = payoutKey === r.id;
       var draft = (open && payoutDraft) ? payoutDraft : null;
@@ -781,14 +859,15 @@
       if (open) {
         var dDate = draft ? draft.date : defaultPayoutDate(mk);
         var dAmt = draft ? draft.amount : (left > 0 ? formatAmount(left) : '');
+        var dNet = draft ? draft.net : '';
         var dMemo = draft ? draft.memo : '';
         /* 입금 내역 = + 로 넣은 입금 처리(payouts) + 건별 ‘입금완료’ 기록을 한 줄기로 모읍니다. */
         var payRows = [];
         state.payouts.forEach(function (p2) {
           if (payoutKeyOf(p2) !== r.id || !validDate(p2.date) || p2.date > endIso) return;
-          var a2 = Math.round(Number(p2.amount) || 0);
+          var a2 = payoutCut(p2);
           if (!(a2 > 0)) return;
-          payRows.push({ kind: 'payout', id: p2.id, date: p2.date, amount: a2, memo: p2.memo || '' });
+          payRows.push({ kind: 'payout', id: p2.id, date: p2.date, amount: payoutNet(p2), cut: a2, memo: p2.memo || '' });
         });
         state.entries.forEach(function (e2) {
           if (chKeyOf(e2) !== r.id || e2.status !== 'paid' || isGift(e2) || e2.refunded) return;
@@ -796,22 +875,30 @@
           if (!validDate(d2) || d2 > endIso) return;
           var a3 = Math.round(entryPaidOf(e2));
           if (!(a3 > 0)) return;
-          payRows.push({ kind: 'entry', id: e2.id, date: d2, amount: a3, memo: e2.memo || '' });
+          payRows.push({ kind: 'entry', id: e2.id, date: d2, amount: a3, cut: a3, memo: e2.memo || '' });
         });
         payRows.sort(function (a, b) { return b.date.localeCompare(a.date) || b.amount - a.amount; });
         payRows = payRows.slice(0, 8);
         formHtml = '<form class="ch-payout-form" data-payout-form="' + escapeHtml(r.id) + '">'
           + '<div class="ch-pf-grid">'
           + '<label class="ch-pf-field"><span>입금일</span><input type="date" name="date" value="' + dDate + '" required></label>'
-          + '<label class="ch-pf-field"><span class="field-head"><span>입금액</span><button type="button" class="calc-btn" data-calc-btn aria-label="입금액 계산기">계산</button></span><span class="money-field"><input type="text" name="amount" inputmode="numeric" autocomplete="off" value="' + dAmt + '" placeholder="예: 40,000" required><span class="money-unit" aria-hidden="true">원</span></span></label>'
-          + '<label class="ch-pf-field full"><span>메모 (선택)</span><input type="text" name="memo" maxlength="80" value="' + escapeHtml(dMemo) + '" placeholder="예: 파이업 12월 1차 출금"></label>'
+          + '<label class="ch-pf-field"><span class="field-head"><span>출금 금액 <em class="ch-pf-em">채널에서 차감</em></span><button type="button" class="calc-btn" data-calc-btn aria-label="출금 금액 계산기">계산</button></span><span class="money-field"><input type="text" name="amount" inputmode="numeric" autocomplete="off" value="' + dAmt + '" placeholder="예: 31,424" required><span class="money-unit" aria-hidden="true">원</span></span></label>'
+          + '<label class="ch-pf-field full"><span class="field-head"><span>실제 입금 금액 <em class="ch-pf-em">통장·생활 가계부</em></span><button type="button" class="calc-btn" data-calc-btn aria-label="실제 입금 금액 계산기">계산</button></span><span class="money-field"><input type="text" name="net" inputmode="numeric" autocomplete="off" value="' + dNet + '" placeholder="비우면 출금 금액과 같음"><span class="money-unit" aria-hidden="true">원</span></span></label>'
           + '</div>'
-          + '<p class="ch-pf-note">저장하면 생활 가계부 통장에 그 입금일로 더해집니다. 남은 누적 미수령 ' + won(left) + ' · 건별 ‘입금완료’로 적은 금액은 이미 빠져 있으니 같은 입금을 두 번 넣지 마세요.</p>'
+          + '<div class="ch-pf-quick">'
+          + '<button type="button" class="ch-pf-chip" data-net-fill="same">출금액 그대로</button>'
+          + '<button type="button" class="ch-pf-chip" data-net-fill="3.3">3.3% 공제</button>'
+          + '<button type="button" class="ch-pf-chip" data-net-fill="8.8">8.8% 공제</button>'
+          + '<span class="ch-pf-diff" data-net-diff aria-live="polite"></span>'
+          + '</div>'
+          + '<label class="ch-pf-field full"><span>메모 (선택)</span><input type="text" name="memo" maxlength="80" value="' + escapeHtml(dMemo) + '" placeholder="예: 파이업 12월 1차 출금"></label>'
+          + '<p class="ch-pf-note"><b>출금 금액</b>은 이 부업의 미수령 잔액에서 빼고(남은 미수령 ' + won(left) + '), <b>실제 입금 금액</b>은 실제 입금 내역과 생활 가계부 통장에 더합니다. 원천징수·수수료로 통장에 덜 들어왔으면 그 금액을 적어 주세요.</p>'
           + '<div class="ch-pf-actions"><button type="button" class="ghost-btn" data-payout-cancel="1">취소</button><button type="submit" class="btn-primary">저장</button></div>'
           + '</form>'
           + (payRows.length ? '<ul class="ch-pay-list">' + payRows.map(function (p2) {
             return '<li class="ch-pay-item' + (p2.kind === 'entry' ? ' is-entry' : '') + '"><span class="ch-pay-date">' + p2.date.slice(5).replace('-', '.') + '</span>'
               + '<b>' + won(p2.amount) + '</b>'
+              + (p2.cut > p2.amount ? '<small class="ch-pay-cut">출금 ' + won(p2.cut) + '</small>' : '')
               + (p2.memo ? '<small>' + escapeHtml(p2.memo) + '</small>' : '')
               + (p2.kind === 'entry'
                 ? '<span class="ch-pay-tag">건별 입금완료</span>'
@@ -850,11 +937,11 @@
     state.payouts.forEach(function (p) {
       if (!validDate(p.date)) return;
       if (payoutLogScope === 'month' && String(p.date).slice(0, 7) !== mk) return;
-      var amt = Math.round(Number(p.amount) || 0);
-      if (!(amt > 0)) return;
+      var cut = payoutCut(p);
+      if (!(cut > 0)) return;
       rows.push({
         kind: 'payout', id: p.id, date: p.date, chKey: payoutKeyOf(p),
-        label: keyLabel(payoutKeyOf(p)), amount: amt, memo: p.memo || ''
+        label: keyLabel(payoutKeyOf(p)), amount: payoutNet(p), cut: cut, memo: p.memo || ''
       });
     });
     state.entries.forEach(function (e) {
@@ -866,7 +953,7 @@
       if (!(amt > 0)) return;
       rows.push({
         kind: 'entry', id: e.id, date: d, chKey: chKeyOf(e),
-        label: chLabelOf(e), amount: amt, memo: e.memo || ''
+        label: chLabelOf(e), amount: amt, cut: amt, memo: e.memo || ''
       });
     });
     rows.sort(function (a, b) {
@@ -892,27 +979,51 @@
     var noteEl = $('payoutLogNote');
     if (noteEl) {
       noteEl.textContent = payoutLogScope === 'month'
-        ? '이번 달(' + mk + ')에 통장으로 들어온 날짜·금액만 모았습니다. ‘전체’로 바꾸면 지금까지 모두 보입니다. ‘삭제’는 잘못 적은 입금 기록만 지우며, 생활 가계부 달력에서도 그 금액이 빠집니다.'
-        : '지금까지 입금 처리한 내역 전체입니다. ‘삭제’는 잘못 적은 입금 기록만 지우며, 생활 가계부 달력에서도 그 금액이 빠집니다.';
+        ? '이번 달(' + mk + ')에 통장으로 들어온 날짜·금액만 모았습니다. 큰 금액은 실제 입금 금액이고, 출금 금액과 다르면 옆에 함께 적었습니다. ‘수정’으로 금액을 고치거나 ‘삭제’로 지우면 생활 가계부 달력에서도 그 금액이 빠집니다.'
+        : '지금까지 입금 처리한 내역 전체입니다. 큰 금액은 실제 입금 금액이고, 출금 금액과 다르면 옆에 함께 적었습니다. ‘수정’으로 금액을 고치거나 ‘삭제’로 지우면 생활 가계부 달력에서도 그 금액이 빠집니다.';
     }
     var emptyEl = $('payoutLogEmpty');
     if (emptyEl) emptyEl.hidden = rows.length > 0;
     var thisYear = String(today().getFullYear());
     host.innerHTML = rows.map(function (r) {
       var d = String(r.date).slice(0, 4) === thisYear ? r.date.slice(5).replace('-', '.') : r.date.slice(2).replace(/-/g, '.');
-      return '<li class="plog-item' + (r.kind === 'entry' ? ' is-entry' : '') + '">'
+      var p = r.kind === 'payout' ? state.payouts.filter(function (x) { return x.id === r.id; })[0] : null;
+      var editing = !!p && payoutEditId === r.id;
+      var editHtml = '';
+      if (editing) {
+        editHtml = '<form class="plog-form" data-payout-edit="' + escapeHtml(r.id) + '">'
+          + '<div class="ch-pf-grid">'
+          + '<label class="ch-pf-field"><span>입금일</span><input type="date" name="date" value="' + p.date + '" required></label>'
+          + '<label class="ch-pf-field"><span>출금 금액 <em class="ch-pf-em">채널 차감</em></span><span class="money-field"><input type="text" name="amount" inputmode="numeric" autocomplete="off" value="' + formatAmount(payoutCut(p)) + '" required><span class="money-unit" aria-hidden="true">원</span></span></label>'
+          + '<label class="ch-pf-field full"><span>실제 입금 금액 <em class="ch-pf-em">통장·생활 가계부</em></span><span class="money-field"><input type="text" name="net" inputmode="numeric" autocomplete="off" value="' + formatAmount(payoutNet(p)) + '" placeholder="비우면 출금 금액과 같음"><span class="money-unit" aria-hidden="true">원</span></span></label>'
+          + '</div>'
+          + '<div class="ch-pf-quick">'
+          + '<button type="button" class="ch-pf-chip" data-net-fill="same">출금액 그대로</button>'
+          + '<button type="button" class="ch-pf-chip" data-net-fill="3.3">3.3% 공제</button>'
+          + '<button type="button" class="ch-pf-chip" data-net-fill="8.8">8.8% 공제</button>'
+          + '<span class="ch-pf-diff" data-net-diff aria-live="polite"></span>'
+          + '</div>'
+          + '<label class="ch-pf-field full"><span>메모 (선택)</span><input type="text" name="memo" maxlength="80" value="' + escapeHtml(p.memo || '') + '"></label>'
+          + '<div class="ch-pf-actions"><button type="button" class="ghost-btn" data-edit-cancel="1">취소</button><button type="submit" class="btn-primary">저장</button></div>'
+          + '</form>';
+      }
+      return '<li class="plog-item' + (r.kind === 'entry' ? ' is-entry' : '') + (editing ? ' is-editing' : '') + '">'
         + '<div class="plog-top">'
         + '<span class="plog-date">' + escapeHtml(d) + '</span>'
         + '<span class="plog-ch"><i class="ch-dot" style="background:' + (r.chKey ? keyColor(r.chKey) : '#A39A8E') + '"></i>' + escapeHtml(r.label) + '</span>'
         + '<b class="plog-amt">' + won(r.amount) + '</b>'
         + '</div>'
+        + (r.cut > r.amount ? '<p class="plog-cut">출금 ' + won(r.cut) + ' · 원천징수·수수료 ' + won(r.cut - r.amount) + '</p>' : '')
         + '<div class="plog-foot">'
         + '<span class="plog-tag' + (r.kind === 'entry' ? ' is-entry' : '') + '">' + (r.kind === 'entry' ? '입금완료 기록' : '입금 처리') + '</span>'
         + (r.memo ? '<small class="plog-memo">' + escapeHtml(r.memo) + '</small>' : '')
         + (r.kind === 'payout'
-          ? '<button type="button" class="plog-del" data-del-payout="' + escapeHtml(r.id) + '" aria-label="이 입금 기록 삭제">삭제</button>'
+          ? '<button type="button" class="plog-edit" data-edit-payout="' + escapeHtml(r.id) + '" aria-label="이 입금 기록 수정">' + (editing ? '닫기' : '수정') + '</button>'
+            + '<button type="button" class="plog-del" data-del-payout="' + escapeHtml(r.id) + '" aria-label="이 입금 기록 삭제">삭제</button>'
           : '<span class="plog-hint">수입 기록에서 관리</span>')
-        + '</div></li>';
+        + '</div>'
+        + editHtml
+        + '</li>';
     }).join('');
   }
 
@@ -1343,6 +1454,13 @@
     if (editPaid) attachMoneyFormat(editPaid);
     var payoutAmt = document.querySelector('.ch-payout-form input[name="amount"]');
     if (payoutAmt) attachMoneyFormat(payoutAmt);
+    var payoutNetEl = document.querySelector('.ch-payout-form input[name="net"]');
+    if (payoutNetEl) attachMoneyFormat(payoutNetEl);
+    var payEditAmt = document.querySelector('.plog-form input[name="amount"]');
+    if (payEditAmt) attachMoneyFormat(payEditAmt);
+    var payEditNet = document.querySelector('.plog-form input[name="net"]');
+    if (payEditNet) attachMoneyFormat(payEditNet);
+    document.querySelectorAll('.ch-payout-form, .plog-form').forEach(paintNetDiff);
     var editForm = document.querySelector('.edit-form');
     if (editForm) {
       if (!editForm._carryBound) {
@@ -1752,7 +1870,7 @@
       exportedAt: new Date().toISOString(),
       goals: state.goals,
       customChannels: customChannels().map(function (c) { return { id: c.id, label: c.label, rate: c.rate, color: c.color, archived: !!c.archived }; }),
-      payouts: state.payouts.map(function (p) { return { id: p.id, ch: p.ch, chName: p.chName || '', date: p.date, amount: p.amount, memo: p.memo || '', created: p.created || 0 }; }),
+      payouts: state.payouts.map(function (p) { return { id: p.id, ch: p.ch, chName: p.chName || '', date: p.date, amount: p.amount, net: payoutNet(p), memo: p.memo || '', created: p.created || 0 }; }),
       entries: state.entries.map(function (e) {
         return { id: e.id, date: e.date, paidDate: e.paidDate || '', paidAmount: Number(e.paidAmount) || 0, carryDone: !!e.carryDone, ch: e.ch, chName: e.chName || '', amount: e.amount, tax: e.tax, taxRate: rateOf(e), kind: kindOf(e), status: e.status, memo: e.memo, created: e.created, ex: e.ex, refunded: !!e.refunded };
       })
@@ -1944,6 +2062,7 @@
           chName: pch === 'etc' ? String(p.chName || '').slice(0, 20) : '',
           date: p.date,
           amount: amt,
+          net: Math.max(0, Math.round(Number(p.net) || 0)),
           memo: String(p.memo || '').slice(0, 80),
           created: Number(p.created) || Date.now()
         });
@@ -2251,13 +2370,52 @@
     }
     if ($('payoutLog')) {
       $('payoutLog').addEventListener('click', function (ev) {
+        var editP = ev.target.closest('[data-edit-payout]');
+        var cancelE = ev.target.closest('[data-edit-cancel]');
+        if (cancelE) { payoutEditId = null; render(); return; }
+        if (editP) {
+          var eid = editP.getAttribute('data-edit-payout');
+          payoutEditId = payoutEditId === eid ? null : eid;
+          render();
+          return;
+        }
+        var netFill = ev.target.closest('[data-net-fill]');
+        if (netFill) { fillNetFromChip(netFill); return; }
         var delP = ev.target.closest('[data-del-payout]');
         if (!delP) return;
         var pid = delP.getAttribute('data-del-payout');
         state.payouts = state.payouts.filter(function (p) { return p.id !== pid; });
         payoutDraft = null;
+        if (payoutEditId === pid) payoutEditId = null;
         render();
         toast('입금 기록을 지웠습니다. 생활 가계부에서도 그 금액이 빠집니다.');
+      });
+      $('payoutLog').addEventListener('input', function (ev) {
+        var f = ev.target.closest('[data-payout-edit]');
+        if (!f) return;
+        syncNetMirror(f, ev.target);
+        paintNetDiff(f);
+      });
+      $('payoutLog').addEventListener('submit', function (ev) {
+        var f = ev.target.closest('[data-payout-edit]');
+        if (!f) return;
+        ev.preventDefault();
+        var p = state.payouts.filter(function (x) { return x.id === f.getAttribute('data-payout-edit'); })[0];
+        if (!p) { payoutEditId = null; render(); return; }
+        var date = f.elements.date.value;
+        var cut = parseAmount(f.elements.amount.value);
+        var netIn = parseAmount(f.elements.net ? f.elements.net.value : '');
+        if (!validDate(date)) { toast('입금일을 확인해 주세요.'); return; }
+        if (!isFinite(cut) || cut <= 0) { toast('출금 금액을 1원 이상 입력해 주세요.'); return; }
+        p.date = date;
+        p.amount = Math.round(cut);
+        p.net = netIn > 0 ? Math.round(netIn) : Math.round(cut);
+        p.memo = String(f.elements.memo ? f.elements.memo.value : '').trim().slice(0, 80);
+        state.ui.month = date.slice(0, 7);
+        payoutEditId = null;
+        payoutDraft = null;
+        render();
+        toast('입금 기록을 고쳤습니다. 출금 ' + won(p.amount) + ' · 실입금 ' + won(p.net) + '으로 채널 잔액과 생활 가계부를 다시 맞혔습니다.');
       });
     }
     if ($('channelList')) {
@@ -2285,16 +2443,21 @@
           }
           return;
         }
+        var netFill = ev.target.closest('[data-net-fill]');
+        if (netFill) { fillNetFromChip(netFill); return; }
       });
       $('channelList').addEventListener('input', function (ev) {
         var f = ev.target.closest('[data-payout-form]');
         if (!f) return;
-        payoutDraft = { date: f.elements.date.value, amount: f.elements.amount.value, memo: f.elements.memo.value };
+        syncNetMirror(f, ev.target);
+        paintNetDiff(f);
+        payoutDraft = { date: f.elements.date.value, amount: f.elements.amount.value, net: f.elements.net ? f.elements.net.value : '', memo: f.elements.memo.value };
       });
       $('channelList').addEventListener('change', function (ev) {
         var f = ev.target.closest('[data-payout-form]');
         if (!f) return;
-        payoutDraft = { date: f.elements.date.value, amount: f.elements.amount.value, memo: f.elements.memo.value };
+        paintNetDiff(f);
+        payoutDraft = { date: f.elements.date.value, amount: f.elements.amount.value, net: f.elements.net ? f.elements.net.value : '', memo: f.elements.memo.value };
       });
       $('channelList').addEventListener('submit', function (ev) {
         var form = ev.target.closest('[data-payout-form]');
@@ -2303,23 +2466,26 @@
         var key = form.getAttribute('data-payout-form');
         var date = form.elements.date.value;
         var amount = parseAmount(form.elements.amount.value);
+        var netIn = parseAmount(form.elements.net ? form.elements.net.value : '');
         var memo = String(form.elements.memo.value || '').trim().slice(0, 80);
         if (!validDate(date)) { toast('입금일을 확인해 주세요.'); return; }
-        if (!isFinite(amount) || amount <= 0) { toast('입금액을 1원 이상 입력해 주세요.'); return; }
+        if (!isFinite(amount) || amount <= 0) { toast('출금 금액을 1원 이상 입력해 주세요.'); return; }
         var target = chFromKey(key);
-        state.payouts.push({
+        var rec = {
           id: 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
           ch: target.ch,
           chName: target.chName,
           date: date,
           amount: Math.round(amount),
+          net: netIn > 0 ? Math.round(netIn) : Math.round(amount),
           memo: memo,
           created: Date.now()
-        });
+        };
+        state.payouts.push(rec);
         payoutKey = null;
         payoutDraft = null;
         render();
-        toast('‘' + keyLabel(key) + '’ ' + won(amount) + ' 입금 처리 — 생활 가계부 ' + date + ' 통장에 반영됩니다.');
+        toast('‘' + keyLabel(key) + '’ 출금 ' + won(rec.amount) + ' · 실입금 ' + won(rec.net) + ' — 채널 잔액은 출금액에서, 생활 가계부 ' + date + ' 통장에는 실입금이 반영됩니다.');
       });
     }
 

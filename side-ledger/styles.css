@@ -1085,6 +1085,41 @@ input[type="checkbox"] {
 .ch-pf-field .money-field input { padding-right: 24px; font-variant-numeric: tabular-nums; }
 .ch-pf-field .money-unit { right: 9px; font-size: 10.5px; }
 .ch-pf-note { margin: 0; font-size: 10px; line-height: 1.5; color: var(--muted-2); }
+.ch-pf-note b { color: var(--ink-2); font-weight: 800; }
+.ch-pf-em {
+  display: inline-block;
+  margin-left: 3px;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 9px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--card-3);
+  color: var(--muted-2);
+  vertical-align: 1px;
+}
+.ch-pf-quick { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.ch-pf-chip {
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--card-3);
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ch-pf-chip:hover { color: var(--brand); border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); }
+.ch-pf-diff {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+.ch-pf-diff.is-off { color: var(--brand); }
+.ch-pay-cut { color: var(--muted) !important; opacity: .85; }
 .ch-pf-actions { display: flex; gap: 7px; justify-content: flex-end; }
 .ch-pf-actions .ghost-btn, .ch-pf-actions .btn-primary { font-size: 11.5px; padding: 7px 12px; }
 
@@ -2247,6 +2282,35 @@ input[type="checkbox"] {
   color: var(--muted);
   word-break: keep-all;
   overflow-wrap: anywhere;
+}
+.plog-cut {
+  margin: 2px 0 0;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+.plog-item.is-editing { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); }
+.plog-edit {
+  margin-left: auto;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.plog-edit:hover { color: var(--brand); border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); }
+.plog-edit + .plog-del { margin-left: 0; }
+.plog-form {
+  display: grid;
+  gap: 7px;
+  margin-top: 7px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
 }
 .plog-del {
   margin-left: auto;

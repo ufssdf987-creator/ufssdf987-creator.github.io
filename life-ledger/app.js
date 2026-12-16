@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.2.0';
+  var VERSION = '1.2.1';
   var KEY = 'lifeLedger.v1';
   var SIDE_KEY = 'sideLedger.v1';   // 같은 사이트의 /side-ledger/ 저장 키 (읽기 전용)
   var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
@@ -1055,14 +1055,18 @@
     });
 
     /* 부업 가계부의 채널별 '입금 처리'(payouts)도 그 입금일의 통장 현금입니다.
-       (입금완료만 모드에서만 — 다른 모드는 발생일 기준 금액을 이미 포함하므로 두 번 더하지 않습니다.) */
+       (입금완료만 모드에서만 — 다른 모드는 발생일 기준 금액을 이미 포함하므로 두 번 더하지 않습니다.)
+       통장에 찍힌 건 실제 입금 금액(net)입니다. 출금 신청액(amount)에서 원천징수·수수료를 뺀 금액이라
+       예전 기록처럼 net 이 없으면 출금액을 그대로 씁니다. */
     if (mode === 'paid' && Array.isArray(data.payouts)) {
       data.payouts.forEach(function (p) {
         if (!p || !validDate(p.date) || !dateInPeriod(p.date, mk)) return;
-        var a = Math.round(Number(p.amount) || 0);
-        if (!(a > 0)) return;
+        var cut = Math.round(Number(p.amount) || 0);
+        if (!(cut > 0)) return;
+        var net = Math.round(Number(p.net) || 0);
+        var a = net > 0 ? net : cut;
         list.push({
-          date: p.date, amount: a, label: sideChannelLabel(data, p.ch, p.chName),
+          date: p.date, amount: a, cut: cut, label: sideChannelLabel(data, p.ch, p.chName),
           memo: String(p.memo || ''), src: 'payout'
         });
       });
@@ -1528,6 +1532,7 @@
       + '<span class="pill tag">' + (it.src === 'payout' ? '입금 처리' : '입금완료') + '</span></div>'
       + '<div class="entry-ch">' + escapeHtml(it.label) + '</div>'
       + (it.memo ? '<p class="entry-memo">' + escapeHtml(it.memo) + '</p>' : '')
+      + (it.cut && it.cut > it.amount ? '<p class="entry-memo">출금 신청 ' + won(it.cut) + ' · 실입금 기준</p>' : '')
       + '</div><div class="entry-right">'
       + '<div class="entry-amt income">+' + won(it.amount) + '</div>'
       + '<span class="entry-basis">부업 가계부 자동</span>'
