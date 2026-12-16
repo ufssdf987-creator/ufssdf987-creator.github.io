@@ -51,7 +51,7 @@
       cta = '<span class="cta-wait">크몽 심사 중 · 곧 오픈</span>';
     }
     return '' +
-      '<li class="book">' +
+      '<li class="book' + (book.featured ? ' is-featured' : '') + '">' +
         '<div class="book-top">' + tag +
           '<span class="book-price">' + won(book.price) + pages + '</span>' +
         '</div>' +
@@ -74,7 +74,8 @@
   function byStatus(a, b) {
     var ao = STATUS_ORDER[a.status] === undefined ? 9 : STATUS_ORDER[a.status];
     var bo = STATUS_ORDER[b.status] === undefined ? 9 : STATUS_ORDER[b.status];
-    return ao - bo;
+    if (ao !== bo) return ao - bo;
+    return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
   }
 
   function render() {

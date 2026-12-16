@@ -312,6 +312,12 @@ a:hover { text-decoration: underline; }
   background: var(--card);
   box-shadow: var(--shadow-sm);
 }
+.book.is-featured {
+  border-color: var(--mint);
+  box-shadow: 0 0 0 1px var(--mint), var(--shadow);
+  background: linear-gradient(160deg, var(--mint-soft) 0%, var(--card) 42%);
+}
+.book.is-featured h3 { font-size: 17px; }
 .book-top {
   display: flex;
   align-items: center;
