@@ -506,13 +506,14 @@
      숫자·기간은 config.js 의 creators 한 곳만 고치면 됩니다. */
   function renderJoinBadges() {
     var c = CFG.creators || {};
-    if (!c.count) return;
-    var n = '<b>' + c.count + '명</b>';
+    if (!c.joined) return;
+    var joined = '<b>' + c.joined + '명</b>';
+    var made = '<b>' + c.made + '명</b>';
     $$('[data-join-badge]').forEach(function (el) {
       var compact = el.getAttribute('data-join-badge') !== 'full';
       el.innerHTML = compact
-        ? '🔥 최근 이틀(' + c.start + ') 크리에이터 ' + n + ' 시작 · ' + c.asOf + ' 기준'
-        : '추천 링크로 함께 시작한 크리에이터 ' + n + ' · ' + c.start + ' 시작 · ' + c.asOf + ' 기준';
+        ? '🔥 추천 링크 가입 ' + joined + ' · 크리에이터 세트 ' + made + ' · ' + c.asOf + ' 기준'
+        : '추천 링크로 가입 ' + joined + ' · 그중 크리에이터 세트 ' + made + ' · 인정 실적 ' + c.sets + ' · ' + c.asOf + ' 기준';
     });
   }
 
