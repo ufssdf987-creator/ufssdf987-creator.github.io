@@ -403,7 +403,7 @@ p { margin: 0 0 14px; }
 .bundle .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
 .bundle h2 { margin-bottom: 8px; font-size: clamp(24px, 3.8vw, 32px); }
 .bundle .price { font-family: var(--serif); font-size: 30px; color: var(--brass-hi); line-height: 1.15; }
-.bundle .price small { font-family: var(--sans); font-size: 12px; line-height: 1.65; letter-spacing: .04em; color: var(--muted); }
+.bundle .price small { display: block; margin-top: 4px; font-family: var(--sans); font-size: 12px; line-height: 1.65; letter-spacing: .04em; color: var(--muted); }
 .bundle .price s { color: var(--muted-2); }
 .bundle .fine { margin: 14px 0 0; font-size: 11.5px; line-height: 1.65; }
 .bundle ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
