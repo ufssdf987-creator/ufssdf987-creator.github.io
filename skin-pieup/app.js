@@ -513,7 +513,7 @@
       var compact = el.getAttribute('data-join-badge') !== 'full';
       el.innerHTML = compact
         ? '🔥 추천 링크 가입 ' + joined + ' · 크리에이터 세트 ' + made + ' · ' + c.asOf + ' 기준'
-        : '추천 링크로 가입 ' + joined + ' · 그중 크리에이터 세트 ' + made + ' · 인정 실적 ' + c.sets + ' · ' + c.asOf + ' 기준';
+        : '추천 링크로 가입 ' + joined + ' · 그중 크리에이터 세트 ' + made + ' · ' + c.asOf + ' 기준';
     });
   }
 
