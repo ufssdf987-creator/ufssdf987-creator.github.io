@@ -1,0 +1,423 @@
+<style>body.item-view .Blog .post-body::first-letter{float:none;font-size:inherit;font-weight:inherit;line-height:inherit;margin-right:0;}</style>
+<p style="color:#6b7280; font-size:11px; line-height:1.7; margin:0 0 20px;">※ 이 글에는 제가 직접 만든 본인부담상한제·실손 환급 계산기와 파이업 추천 코드(BTETPK9Z)가 들어 있습니다. 링크로 가입하시면 제게 소정의 수익이 생길 수 있고, 가입하시는 분이 내는 금액은 달라지지 않습니다. 아래 상한액과 환급 숫자는 2026년 12월 17일 기준 2026년 본인부담상한액(공단 2026년 1월 안내), 국민건강보험법 제44조·시행령 제19조, 실손 표준약관·금융위원회 보도자료(2026.5.6.)를 계산기에 넣어 나온 값입니다.</p>
+
+<p>2026년 본인부담상한제 상한액은 1분위 90만 원부터 10분위 843만 원까지입니다.</p>
+
+<p>한 해 동안 여러 병·의원과 약국에 낸 급여 본인부담금이 내 분위 상한액을 넘으면, 넘은 만큼을 건강보험공단이 다음 해 8월경 돌려줍니다.</p>
+
+<p>병원비 780만 원(급여 600만·비급여 180만), 8분위, 4세대 실손 기준으로 계산하면 공단 환급 154만 원과 실손보험금 478만 8,000원을 빼고, 최종 부담은 147만 2,000원까지 내려갑니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b113/b113-1-input.jpg" alt="본인부담상한제·실손 환급 계산기 입력 화면 — 8분위 상한 446만원, 요양병원 입원일수 0일, 급여 입원 5,200,000원, 급여 외래 800,000원, 비급여 입원 1,200,000원, 비급여 외래 600,000원, 실손 4세대, 의원·병원 1만원" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">계산기에 넣는 값은 분위, 요양병원 입원일수, 급여·비급여 본인부담금, 실손 세대, 통원한 병원 규모입니다. 화면은 8분위·4세대·의원 기준 기본값입니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 2026년 상한액은 90만 원부터 843만 원까지 — 내 분위가 먼저입니다</h2>
+
+<p>본인부담상한제는 같은 해 1월 1일부터 12월 31일까지의 진료일 기준으로 계산합니다. 해가 바뀌면 다시 0원에서 시작합니다.</p>
+
+<p>급여로 인정된 진료비 가운데 내가 낸 본인부담금을 모두 더해, 내 분위 상한액을 넘는 부분을 공단이 대신 내 주는 구조입니다.</p>
+
+<table style="border-collapse:collapse; font-size:14px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:22%;">분위</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:26%;">일반</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:26%;">요양병원 120일 초과</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:26%;">2025년</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>1분위</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">90만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">143만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">89만 원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>2~3분위</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">112만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">181만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">110만 원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>4~5분위</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">173만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">245만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">170만 원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>6~7분위</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">326만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">404만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">320만 원</td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>8분위</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>446만 원</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>580만 원</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#374151; padding:9px 6px;">437만 원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>9분위</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">536만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">698만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">525만 원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>10분위</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>843만 원</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">1,096만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">826만 원</td>
+</tr>
+</tbody>
+</table>
+
+<p>10분위 843만 원이 그해 최고상한액입니다. 한 병원에서 이 금액을 넘게 내면 사전급여로 창구에서 바로 감면됩니다.</p>
+
+<p>이 숫자가 해마다 바뀌는 이유가 있습니다. 시행령 별표 3이 2024년 금액만 고정하고, 2025년부터는 전년도 금액에 전국소비자물가변동률을 곱해 올리도록 했습니다. 변동률은 5%까지만 반영하고 1만 원 미만은 버립니다.</p>
+
+<p>그래서 1분위가 89만 원에서 90만 원으로, 10분위가 826만 원에서 843만 원으로 올랐습니다.</p>
+
+<p>요양병원에 120일을 넘게 입원했다면 오른쪽 '120일 초과' 칸을 씁니다. 8분위면 446만 원이 580만 원으로 올라가고, 공단이 대신 내 주는 돈이 그만큼 줄어듭니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 분위는 소득이 아니라 그달 낸 건강보험료로 정해집니다</h2>
+
+<p>표 이름은 소득분위지만, 실제 분위를 가르는 건 그해 낸 건강보험료입니다.</p>
+
+<p>직장가입자와 피부양자는 개인별로, 회사 부담분을 뺀 본인 몫에 소득월액보험료를 더해 정합니다. 지역가입자는 세대가 낸 보험료로 정하고, 최저보험료만 내는 세대는 1분위로 봅니다.</p>
+
+<p>2026년 진료분의 기준보험료는 2027년에 고시됩니다. 진료한 해에는 내 분위가 아직 확정되지 않는 이유입니다.</p>
+
+<p>지금 짐작할 때 쓰는 경계는 2025년 진료분 고시(보건복지부 고시 제2026-126호) 값입니다.</p>
+
+<table style="border-collapse:collapse; font-size:13px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:22%;">분위</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:42%;">직장·피부양자 (월 보험료)</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:36%;">지역가입자 (세대)</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>1분위</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">57,790원 이하</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">13,850원 이하</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>2~3분위</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">57,791~86,290원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">13,851~19,780원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>4~5분위</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">86,291~114,100원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">19,781~34,520원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>6~7분위</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">114,101~163,860원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">34,521~93,970원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>8분위</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">163,861~206,620원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">93,971~135,360원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>9분위</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">206,621~282,570원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">135,361~217,540원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>10분위</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">282,571원 초과</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">217,541원 초과</td>
+</tr>
+</tbody>
+</table>
+
+<p>급여명세서에서 본인의 건강보험료(근로자 부담분)를 찾아 넣으면 분위가 나옵니다. 장기요양보험료는 빼고 봅니다. 2026년 건강보험료율은 7.19%입니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b113/b113-5-find.jpg" alt="내 분위 찾기 화면 — 직장·피부양자 개인별, 월 건강보험료 142,000원 입력, 6~7분위, 2026년 본인부담상한액 3,260,000원, 분위 경계 114,101~163,860원, 요양병원 120일 초과 404만원" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">월 보험료 142,000원을 넣으면 6~7분위, 2026년 상한액은 3,260,000원입니다. 2025년 진료분 경계로 찾은 값이라 2026년 진료분에는 달라질 수 있습니다.</p>
+
+<div style="background:#fff7f4; border:1px solid #f3cfc2; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 22px; padding:18px 20px;">
+<p style="color:#c2410c; font-size:13px; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">내 분위를 찾을 때 자주 하는 실수 세 가지</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">1. 회사 부담분까지 더한 보험료 — 직장가입자는 급여명세서의 근로자 부담분만 봅니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">2. 장기요양보험료 포함 — 건강보험료만 넣고 장기요양보험료는 뺍니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0;">3. 지역가입자를 개인 기준으로 — 지역가입자는 세대가 낸 보험료 합계로 봅니다.</p>
+</div>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 병원비 780만 원 → 공단 154만 원 → 실손 478만 8,000원, 최종 부담 147만 원</h2>
+
+<p>계산기의 기본값을 그대로 돌려 보겠습니다. 8분위, 의원·병원 통원, 4세대 실손입니다.</p>
+
+<p>병원비 780만 원은 급여 입원 520만 원, 급여 외래 80만 원, 비급여 입원 120만 원, 비급여 외래 60만 원으로 나눴습니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b113/b113-2-result.jpg" alt="본인부담상한제·실손 최종 부담 결과 — 내가 실제로 부담하는 돈 1,472,000원, 병원비 780만원·8분위·4세대, 상한제 산정 대상 6,000,000원, 적용 상한액 4,460,000원, 상한 초과액 1,540,000원, 실손 급여 보상 3,558,000원, 실손 비급여 보상 1,230,000원, 최종 내 부담 1,472,000원(18.9%)" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">병원비 780만 원 가운데 최종 부담은 1,472,000원(18.9%)입니다. 공단 환급 1,540,000원, 실손 4,788,000원으로 나뉩니다.</p>
+
+<table style="border-collapse:collapse; font-size:14px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:36%;">단계</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:30%;">금액</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:34%;">설명</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">급여 본인부담금 합계</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">6,000,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">입원 + 외래</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">적용 상한액 (8분위)</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">4,460,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">2026년 기준</td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>상한 초과액 · 공단 환급</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>1,540,000원</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#374151; padding:9px 6px;">다음 해 8월경 지급</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">상한제 후 급여 부담</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">4,460,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">실손 보상 대상</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">실손 급여 보상</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">3,558,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">자기부담 20%</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">실손 비급여 보상</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">1,230,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">자기부담 30%</td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>최종 내 부담</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>1,472,000원</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#374151; padding:9px 6px;">병원비의 18.9%</td>
+</tr>
+</tbody>
+</table>
+
+<p>급여 600만 원이 상한액 446만 원을 154만 원 넘었습니다. 이 154만 원은 공단이 부담하니 내 계산에서 빠집니다.</p>
+
+<p>남은 급여 446만 원이 실손 대상입니다. 4세대는 급여 자기부담이 20%라서 80%인 3,558,000원을 돌려받습니다. 의원 통원 최소공제 1만 원이 빠진 금액입니다.</p>
+
+<p>비급여 180만 원은 상한제와 상관없이 실손만 봅니다. 4세대 비급여 자기부담 30%를 빼고 1,230,000원입니다.</p>
+
+<p>7,800,000원 − 1,540,000원 − 4,788,000원 = 1,472,000원. 병원비의 18.9%만 내면 됩니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b113/b113-3-table.jpg" alt="계산 과정 한 줄씩 — 급여 본인부담금 합계 6,000,000원, 상한제 산정 대상 6,000,000원, 적용 상한액 4,460,000원, 상한 초과액 1,540,000원, 사후 환급 예상 1,540,000원, 상한제 후 급여 부담 4,460,000원, 실손 급여 보상 3,558,000원, 실손 비급여 보상 1,230,000원, 비급여 진료비 1,800,000원, 최종 내 부담 1,472,000원" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">계산 과정을 열면 상한제와 실손이 겹치지 않게 한 줄씩 나옵니다. 사전급여 감면이 있으면 여기서 함께 빠집니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 영수증 금액을 그대로 더하면 환급액이 커집니다 — 빼야 하는 돈</h2>
+
+<p>영수증의 '본인부담금'을 전부 더하면 안 됩니다. 상한제가 합산하는 건 건강보험이 적용된 급여 본인부담금뿐입니다.</p>
+
+<table style="border-collapse:collapse; font-size:13px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:40%;">빠지는 항목</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:60%;">이유</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>비급여 진료비</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">건강보험 밖이라 상한제에 안 들어갑니다</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>선별급여·전액본인부담</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">임플란트·비급여 주사처럼 전액 환자가 내는 항목</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>2·3인실 상급병실료</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">입원료 차액. 장애인 의료재활 요양병원은 예외</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>추나요법 본인부담금</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">별도 관리 항목이라 합산에서 빠집니다</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>경증질환 상급종합 외래</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">임신부·6세 미만 등은 예외</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>90% 부담 응급실 진료</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">경증·비응급으로 응급실을 이용한 진료분</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>연 365회 초과 외래</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">과다의료이용자 초과분. 2027년부터 300회 기준</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>의료비 지원금</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">국가·지자체가 낸 돈은 본인 부담이 아닙니다</td>
+</tr>
+</tbody>
+</table>
+
+<p>비급여는 상한제로 돌려받지 못합니다. 도수치료·비급여 주사·상급병실료 차액은 실손보험으로만 받을 수 있고, 실손이 없으면 전액 본인 부담입니다.</p>
+
+<div style="background:#fff7f4; border:1px solid #f3cfc2; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 22px; padding:18px 20px;">
+<p style="color:#c2410c; font-size:13px; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">계산기 결과를 믿어도 되는지 3초 점검</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">1. 급여 본인부담금만 넣었나 — 비급여, 전액본인부담, 상급병실료 차액은 빼야 합니다. 헷갈리면 '상한제 산정 제외 금액' 칸에 넣으세요.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">2. 분위가 맞나 — 소득이 아니라 그해 낸 건강보험료로 정해집니다. 직장가입자는 본인 부담 보험료, 지역가입자는 세대 보험료입니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0;">3. 실손 세대가 맞나 — 최초 가입일로 정해집니다. 4세대는 급여 20%·비급여 30%, 5세대는 비급여를 중증 30%·비중증 50%로 나눕니다.</p>
+</div>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 상한제 환급금과 실손보험금은 겹쳐 받을 수 없습니다</h2>
+
+<p>실손보험 표준약관은 "본인부담상한제로 지급받은 금액은 보상하지 않는다"고 정합니다.</p>
+
+<p>그래서 위 계산에서도 실손은 상한제 환급금 154만 원을 빼고, 남은 급여 446만 원에 대해서만 계산했습니다. 두 돈을 더해도 병원비 780만 원을 넘지 않습니다.</p>
+
+<p>순서를 틀리면 보험사가 이미 준 보험금을 다시 회수할 수 있습니다. 청구 순서는 이렇게 잡습니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b113/b113-9-order.jpg" alt="실손 청구 순서 — 1. 연말에 본인부담금 합계 정리, 2. 다음 해 8월경 공단 환급금 확인, 3. 실손보험사에 청구(급여는 상한제 환급 후 남은 금액, 비급여는 전액), 4. 보험금과 환급금 비교" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">실손 청구 순서 — 연말에 합계를 정리하고, 다음 해 8월 공단 환급을 확인한 뒤 실손을 청구합니다.</p>
+
+<p>① 12월에 올해 급여 본인부담금을 모두 더해 둡니다. 비급여는 따로 모읍니다.</p>
+
+<p>② 다음 해 8월경 공단 환급금을 확인합니다. The건강보험 앱, 공단 홈페이지, 1577-1000에서 내역을 봅니다. 사전급여를 받았다면 그 금액도 함께 확인합니다.</p>
+
+<p>③ 실손보험사에 청구합니다. 급여는 상한제 환급 후 남은 금액, 비급여는 전액을 청구하고 상한제 환급 예정액을 알려 줍니다.</p>
+
+<p>④ 보험금과 환급금을 합쳐 병원비를 넘지 않는지 봅니다. 넘게 받았다면 중복 지급분은 돌려줘야 합니다.</p>
+
+<p>실손을 먼저 청구해도 상한제 환급을 못 받는 건 아닙니다. 다만 나중에 보험사가 환급금만큼 회수할 수 있어, 환급이 확정된 뒤 청구하거나 환급 예정액을 먼저 알리는 쪽이 안전합니다.</p>
+
+<p>실손 청구권은 진료받은 날부터 3년입니다(상법 제662조). 상한제 환급이 늦어져도 실손 청구는 먼저 해 두는 편이 좋습니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 같은 병원비에도 세대별 최종 부담은 0원부터 626만 원까지 갈립니다</h2>
+
+<p>같은 780만 원 병원비를 실손 세대만 바꿔 계산하면 이렇게 됩니다.</p>
+
+<table style="border-collapse:collapse; font-size:13px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:30%;">세대</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:28%;">자기부담</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:21%;">실손 보상</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:21%;">최종 부담</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>1세대</strong> ~2009.9</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">손보 0%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">6,260,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>0원</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>2세대</strong> 2009.10~2017.3</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">급여 10%·비급여 20%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">5,444,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">816,000원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>3세대</strong> 2017.4~2021.6</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">급여 20%·비급여 30%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">4,798,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">1,462,000원</td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>4세대</strong> 2021.7~2026.5.5</td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#374151; padding:9px 6px;">급여 20%·비급여 30%</td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#374151; padding:9px 6px;">4,788,000원</td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>1,472,000원</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>5세대</strong> 2026.5.6~</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">급여 20%·비중증 50%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">4,408,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">1,852,000원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>미가입</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">—</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">0원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">6,260,000원</td>
+</tr>
+</tbody>
+</table>
+
+<p>1세대는 손해보험사 계약(자기부담 0%) 기준입니다. 생명보험사 1세대 20%, 2세대 표준형 20%처럼 약관이 다르면 금액이 달라집니다.</p>
+
+<p>실손 세대는 최초 가입일로 정해집니다. 4세대는 2021년 7월부터 2026년 5월 5일까지 가입분, 5세대는 2026년 5월 6일 이후 신규 가입분입니다.</p>
+
+<p>4세대는 급여 입원 자기부담이 연 200만 원을 넘으면 초과분을 보상합니다. 5세대는 비급여를 중증 30%·비중증 50%로 나눴고, 상급·종합병원 급여 입원 자기부담은 연 500만 원까지입니다.</p>
+
+<p>4세대 실손에는 비급여 차등제가 있습니다. 비급여 보험금이 연 100만 원을 넘으면 갱신 보험료가 할증되고, 0원이면 할인됩니다. 급여는 이 차등제와 무관합니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b113/b113-7-gen.jpg" alt="실손보험 세대별 자기부담률과 통원 공제 표 — 1세대 ~2009.9, 2세대 2009.10~2017.3, 3세대 2017.4~2021.6, 4세대 2021.7~2026.5.5, 5세대 2026.5.6~, 급여·비급여 자기부담률과 통원 공제" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">실손보험 세대별 자기부담률과 통원 공제 — 금융위원회 보도자료(2021.6.29.·2026.5.6.)와 표준약관 기준입니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b113/b113-6-compare.jpg" alt="같은 병원비 세대별 비교 — 1세대 구실손 0원, 2세대 표준화 816,000원, 3세대 착한실손 1,462,000원, 4세대 실손 1,472,000원, 5세대 실손 1,852,000원, 미가입 6,260,000원" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">같은 병원비 780만 원을 세대별로 비교한 화면입니다. 1세대 0원부터 미가입 626만 원까지 갈립니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 사전급여와 사후환급 — 신청은 4가지, 12월엔 의료비 공제와 대조합니다</h2>
+
+<p>상한제는 두 갈래로 돈이 돌아옵니다. 한 병원에서 그해 최고상한액 843만 원을 넘겨 냈으면 병원이 공단에 청구해 진료비 낼 때 바로 감면합니다. 이게 사전급여입니다.</p>
+
+<p>요양병원은 2020년부터 사전급여에서 빠졌습니다. 요양병원에 120일을 넘게 입원해 상한액이 1,096만 원으로 올라가면, 이미 감면받은 사전급여를 공단이 환수할 수 있습니다.</p>
+
+<p>여러 병·의원에 낸 연간 합계가 내 상한액을 넘은 경우는 사후환급입니다. 다음 해 8월경 공단이 통보하고, 지급신청서에 계좌를 적어 내면 됩니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b113/b113-8-guide.jpg" alt="본인부담상한제 사전급여와 사후환급 비교 — 사전급여는 한 요양기관 본인부담금이 843만원 초과 시 진료비 낼 때 바로 감면, 사후환급은 연간 합계가 내 상한액 초과 시 다음 해 8월경 통보·지급, 요양병원은 2020년부터 사전급여 제외" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">사전급여는 환자가 할 일이 없고, 사후환급은 공단이 보낸 지급신청서에 계좌를 적어 제출합니다.</p>
+
+<p>신청 방법은 네 가지입니다. The건강보험 앱에서 본인부담상한제 환급 신청, 공단 홈페이지 nhis.or.kr → 민원여기요 → 개인민원 → 환급금 조회·신청, 전화 1577-1000, 가까운 지사 방문·우편·팩스입니다.</p>
+
+<p>보통 신청 후 1~2주가 걸리고, 이의가 있으면 통보받은 날부터 90일 안에 이의신청을 합니다.</p>
+
+<p>2026년 10월 8일 이후 통보분부터는 건강보험료 체납액이 있으면 환급금에서 먼저 공제될 수 있습니다. 지급 계좌는 본인 명의여야 하고, 대리 신청은 위임장과 신분증이 필요합니다.</p>
+
+<p>상한제 환급금은 과세 대상이 아닙니다. 하지만 실제로 낸 의료비가 아니므로, 의료비 세액공제 대상금액에서는 빼야 합니다. 실손보험금도 마찬가지입니다.</p>
+
+<p>환급금이나 실손보험금을 받고도 의료비 세액공제를 그대로 받으면 나중에 가산세가 붙을 수 있습니다. 그래서 12월에 올해 병원·약국 영수증의 급여 본인부담금을 합계해 두면 내년에 편합니다.</p>
+
+<p>상한제는 사람마다 따로 계산합니다. 자녀 병원비를 부모 카드로 냈어도 자녀의 상한액과 비교하고, 분위도 각자(지역가입자는 세대 단위)로 봅니다. 한 사람에게 몰아서 계산할 수 없습니다.</p>
+
+<p>2026년 진료분은 2027년 8월경 분위가 확정되고 환급금이 지급됩니다. 지금은 2026년 상한액표로 미리 계산해 볼 수 있습니다.</p>
+
+<div style="background:#fff7f4; border:1px solid #f3cfc2; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 22px; padding:18px 20px;">
+<p style="color:#c2410c; font-size:13px; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">신청 전에 챙길 네 가지</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">1. 공단 지급신청서(안내문) — 매년 8월경 우편·알림으로 옵니다. The건강보험 앱에서도 조회됩니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">2. 본인 명의 계좌 — 가족 계좌로는 지급되지 않습니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">3. 올해 급여 본인부담금 합계 — 비급여·전액본인부담은 빼고 더합니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0;">4. 요양병원 입원일수와 사전급여 감면 내역 — 120일을 넘으면 상한액이 달라지고, 감면받은 금액은 사후환급에서 빠집니다.</p>
+</div>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 정리 — 숫자 다섯 줄</h2>
+
+<p>1. 2026년 본인부담상한제 상한액은 1분위 90만 원부터 10분위 843만 원까지입니다. 최고상한액은 843만 원입니다.</p>
+
+<p>2. 분위는 소득이 아니라 그해 낸 건강보험료로 정해집니다. 직장가입자는 본인 부담분, 지역가입자는 세대 보험료입니다.</p>
+
+<p>3. 급여 본인부담금 600만 원(8분위)이면 상한액 446만 원을 넘은 154만 원을 공단이 돌려줍니다. 비급여 180만 원은 상한제에서 빠집니다.</p>
+
+<p>4. 같은 780만 원 병원비의 최종 부담은 4세대 147만 2,000원, 5세대 185만 2,000원, 미가입 626만 원입니다.</p>
+
+<p>5. 다음 해 8월경 공단 환급금을 먼저 확인한 뒤 실손을 청구해야 추징이 없습니다. 상한제 환급금은 의료비 세액공제 대상금액에서도 빠집니다.</p>
+
+<div style="background:#1c1917 !important; border:1px solid #4a423a !important; border-radius:14px; margin:30px 0 14px; padding:22px 22px;">
+<p style="color:#f6c177 !important; font-size:14px !important; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">병원비 넣고 30초에 확인하는 방법</p>
+<p style="color:#faf9f5 !important; font-size:19px !important; font-weight:bold; line-height:1.5; margin:0 0 10px;">분위와 병원비만 넣으면 최종 부담까지 나옵니다.</p>
+<p style="color:#e7e5e4 !important; font-size:15px !important; line-height:1.8; margin:0 0 12px;">급여·비급여 본인부담금과 실손 세대를 넣으면 2026년 상한액 기준 공단 환급 예상액, 실손보험금, 내가 실제로 부담하는 돈을 한 화면에서 계산합니다. 요양병원 120일 초과와 사전급여 환수도 같이 나옵니다.</p>
+<p style="margin:0 0 12px;"><a href="https://ufssdf987-creator.github.io/medical-refund/" style="background:#ff7357 !important; border-radius:8px; color:#111111 !important; display:inline-block; font-size:16px !important; font-weight:bold; padding:14px 22px; text-decoration:none;" target="_blank" rel="noopener">본인부담상한제 환급 계산기 →</a></p>
+<p style="color:#d6d3d1 !important; font-size:13px !important; line-height:1.7; margin:0;">회원가입 없이 무료입니다. 2026년 상한액·표준약관 기준이고, 결과는 참고용 모의 계산입니다.</p>
+</div>
+
+<p style="font-size:14px; line-height:1.9; color:#374151;">참고 링크 — <a href="https://ufssdf987-creator.github.io/medical-refund/" style="color:#b91c1c; text-decoration:underline;">본인부담상한제·실손 환급 계산기</a> · <a href="https://ufssdf987-creator.github.io/medical-tax/" style="color:#b91c1c; text-decoration:underline;">의료비 세액공제 계산기</a> · <a href="https://ufssdf987-creator.github.io/year-end-tax/" style="color:#b91c1c; text-decoration:underline;">연말정산 환급 계산기</a></p>
+
+<div style="border-top:1px solid #dddddd; margin-top:32px; padding-top:18px;">
+<p style="color:#6b7280; font-size:13px; margin:0 0 8px;">같이 보면 좋은 글</p>
+<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://ufssdf987.blogspot.com/2026/11/2026-3-200-50.html" style="color:#b91c1c; text-decoration:underline;">실손보험금 받은 병원비는 공제 안 됩니다｜2026 연말정산 의료비 3% 문턱·산후조리원 200만 원·안경 50만 원 기준</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/2027-1-12287-6-7.html" style="color:#b91c1c; text-decoration:underline;">2027년 1월부터 맹장수술 본인부담 122만→87만 원｜포괄수가 6년 만의 개편, 7개 질병군과 도수치료·비대면진료</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/119-4.html" style="color:#b91c1c; text-decoration:underline;">맞벌이 연말정산, 공제를 아내에게 몰아줬더니 119만원 더 냈습니다｜인적공제·의료비·카드 넣을 곳 4개</a></p>
+</div>
+
+<hr style="border:0; border-top:1px solid #e5e7eb; margin:56px 0 44px;">
+
+<div style="margin:0 0 8px; padding:0 2px;">
+<p style="color:#9ca3af; font-size:12px; letter-spacing:1px; margin:0 0 18px;">─ 여기부터는 참고 안내 ─</p>
+<p style="color:#374151; font-size:15px; line-height:1.85; margin:0 0 16px;">병원비 환급은 계산기로 끝나지만, 현장 일이 비는 날의 수입은 따로 만들어 둬야 합니다. 제가 11월부터 돌리고 있는 파이업은 그 빈 날을 메우는 쪽으로 시작했고, 조건과 실계좌 숫자는 아래에 정리해 뒀습니다.</p>
+<p style="margin:0 0 14px;"><a href="https://ufssdf987-creator.github.io/skin-pieup/" style="background:#ff7357 !important; border-radius:8px; color:#111111 !important; display:inline-block; font-size:16px !important; font-weight:bold; padding:15px 24px; text-decoration:none;" target="_blank" rel="noopener">파이업 조건·수익 구조 보기(추천 코드 BTETPK9Z) →</a></p>
+<p style="color:#6b7280; font-size:12px; line-height:1.8; margin:0 0 10px;">파이업 가입은 무료이고, 적립은 크리에이터 세트 365,000원 결제·승인 뒤부터 시작됩니다. 금액은 매일 달라지며 보장되지 않습니다.</p>
+</div>
