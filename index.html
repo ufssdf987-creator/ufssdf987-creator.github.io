@@ -121,6 +121,7 @@
     { "@type": "WebApplication", "name": "퇴직소득세·IRP 연금 절세 비교 계산기(일시금 vs 연금수령 30·40·50% 감면·연금수령한도)", "url": "https://ufssdf987-creator.github.io/retirement-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "일용근로자 일당 실수령 계산기(1일 15만원 공제·6%·55% 세액공제·소액부징수·고용보험 0.9%·퇴직공제 8,700원)", "url": "https://ufssdf987-creator.github.io/daily-worker-pay/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "중소기업 취업자 소득세 감면 계산기(청년 90%·5년, 60세 이상·장애인·경력단절 70%·3년, 200만원 한도, 경정청구 5년)", "url": "https://ufssdf987-creator.github.io/sme-tax-cut/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
+    { "@type": "WebApplication", "name": "연차수당·잔여연차 계산기(발생일수 15~25일, 1년 미만 11일, 통상임금 ÷ 209시간, 사용기간 만료일, 퇴직 정산, 소멸시효 3년)", "url": "https://ufssdf987-creator.github.io/leave-pay/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "맞벌이 부부 연말정산 몰아주기 계산기(부양가족·자녀·의료비·교육비 배분 최적화·3가지 시나리오·지방소득세)", "url": "https://ufssdf987-creator.github.io/couple-tax-split/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "Compound Interest & FIRE Calculator", "url": "https://ufssdf987-creator.github.io/en/compound/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en" },
     { "@type": "WebApplication", "name": "Korea Travel Budget & Tax Refund Calculator", "url": "https://ufssdf987-creator.github.io/en/korea-trip/", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "inLanguage": "en" },
@@ -1429,11 +1430,11 @@
       </button>
     </div>
     <div class="chips" role="group" aria-label="카테고리 필터">
-      <button class="chip" type="button" data-cat="all" aria-pressed="true">전체<span class="chip__n">69</span></button>
+      <button class="chip" type="button" data-cat="all" aria-pressed="true">전체<span class="chip__n">70</span></button>
       <button class="chip" type="button" data-cat="electric" aria-pressed="false">전기·현장<span class="chip__n">1</span></button>
       <button class="chip" type="button" data-cat="tax" aria-pressed="false">세금·연말정산<span class="chip__n">15</span></button>
       <button class="chip" type="button" data-cat="home" aria-pressed="false">부동산·이사<span class="chip__n">9</span></button>
-      <button class="chip" type="button" data-cat="pay" aria-pressed="false">급여·N잡·부업<span class="chip__n">12</span></button>
+      <button class="chip" type="button" data-cat="pay" aria-pressed="false">급여·N잡·부업<span class="chip__n">13</span></button>
       <button class="chip" type="button" data-cat="money" aria-pressed="false">금융·투자·은퇴<span class="chip__n">16</span></button>
       <button class="chip" type="button" data-cat="family" aria-pressed="false">육아·가족·반려동물<span class="chip__n">5</span></button>
       <button class="chip" type="button" data-cat="life" aria-pressed="false">생활·여행·건강<span class="chip__n">11</span></button>
@@ -1581,6 +1582,18 @@
       <p class="card__desc">청년이면 취업일부터 5년간 근로소득세의 90%, 60세 이상·장애인·경력단절 근로자는 3년 70%. 연 200만원 한도와 지방소득세 10%까지 계산하고, 신청을 놓친 과거 5년 경정청구 환급액을 연도별로 보여 줍니다.</p>
       <span class="card__tags"><span>청년 90%·5년</span><span>한도 200만원</span><span>과거 5년 환급</span></span>
       <span class="card__go">감면액 계산하기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+    <a class="card" href="./leave-pay/" data-cat="pay" data-slug="leave-pay" data-keywords="연차수당 계산기 남은 연차 연차 발생일수 미사용 연차 수당 통상임금 209시간 1일 통상임금 연차 사용기간 소멸 연차 사용촉진 회계연도 기준 입사일 기준 1년 미만 11일 25일 퇴직 정산 소멸시효 3년 연차 분할청구권 2027" style="--accent: var(--brass)">
+      <span class="card__top">
+        <img class="card__icon" src="./leave-pay/icons/icon-192.png" alt="" width="36" height="36" loading="lazy" decoding="async">
+        <span class="card__kicker">근로 · 연차</span>
+      </span>
+      <h2 class="card__title">연차수당·남은 연차</h2>
+      <p class="card__desc">입사일만 넣으면 이번 연차연도 발생일수(1년 15일, 3년부터 2년마다 1일, 최대 25일)와 사용기간 만료일, 남은 일수, 연차수당을 원 단위로 계산합니다. 월 통상임금 ÷ 209시간, 퇴직 정산, 3년 소멸시효까지.</p>
+      <span class="card__tags"><span>최대 25일</span><span>통상임금 209시간</span><span>퇴직 정산</span></span>
+      <span class="card__go">남은 연차 계산하기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
       </span>
     </a>
@@ -2389,6 +2402,7 @@
       <a href="./retirement-tax/">퇴직소득세·IRP 절세 비교 계산기</a>
       <a href="./daily-worker-pay/">일용근로자 일당 실수령 계산기</a>
       <a href="./sme-tax-cut/">중소기업 취업자 소득세 감면 계산기</a>
+      <a href="./leave-pay/">연차수당·남은 연차 계산기</a>
       <a href="./medical-tax/">의료비 세액공제·실손 계산기</a>
       <a href="./medical-refund/">본인부담상한제 환급 계산기</a>
       <a href="./donation-tax/">고향사랑기부제·기부금 공제 계산기</a>
