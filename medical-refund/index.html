@@ -4,13 +4,29 @@
 <meta charset="utf-8">
 <script>/*pk-theme-boot*/try{var t=localStorage.getItem("pickle-theme")||localStorage.getItem("hub-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-VT5ZN84FWQ"></script>
+<!-- Google tag (gtag.js) — pk-ga-guard/v1: QA·테스트 접속은 GA4 전송 제외 -->
 <script>
+(function(){
+  var GA4_ID = 'G-VT5ZN84FWQ';
+  var GA4_SRC = 'https://www.googletagmanager.com/gtag/js?id=G-VT5ZN84FWQ';
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+  window.gtag = function(){ window.dataLayer.push(arguments); };
+  var qa = false;
+  try { qa = navigator.webdriver === true || /HeadlessChrome/.test(navigator.userAgent || '') || /[?&]qa=1(?:&|$)/.test(location.search); } catch (e) {}
+  if (!qa) { try { qa = localStorage.getItem('pk_qa') === '1'; } catch (e) {} }
+  if (qa) {
+    window['ga-disable-' + GA4_ID] = true;
+    window.__pkQA = true;
+    window.gtag = function(){};
+    return;
+  }
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = GA4_SRC;
+  document.head.appendChild(s);
   gtag('js', new Date());
   gtag('config', 'G-VT5ZN84FWQ');
+})();
 </script>
 <title>본인부담상한제 환급·실손 계산기 2026 | 90만~843만 · 최종 부담</title>
 <meta name="description" content="2026년 건강보험 본인부담상한액(1분위 90만~10분위 843만원, 요양병원 120일 초과 별도)으로 공단 환급 예상액을 계산하고, 실손보험 1~5세대 자기부담금과 통원 공제를 적용해 내가 실제로 부담하는 돈까지 한 번에 확인합니다.">
@@ -856,9 +872,9 @@
     <!-- pk-profit/v1 — 오늘의 1등 특가 + 파이업 1줄 수익 배관 -->
     <aside class="pk-profit" aria-label="오늘의 특가와 부업 정보">
       <div class="pk-profit-inner">
-        <a class="pk-profit-row pk-profit-deal" href="https://link.coupang.com/a/jvUGnFGdpc" target="_blank" rel="sponsored noopener noreferrer">
+        <a class="pk-profit-row pk-profit-deal" href="https://link.coupang.com/a/jxzIFwHGmG" target="_blank" rel="sponsored noopener noreferrer">
           <span class="pk-profit-tag">오늘 1등</span>
-          <span class="pk-profit-text">🔥 오늘 쿠팡 최대 73% 특가: 맛꾼 맥반석 구운계란 30구 보러 가기 →</span>
+          <span class="pk-profit-text">🔥 오늘 쿠팡 최대 73% 특가: 한일 탄소열선 전기요 L 135×180 보러 가기 →</span>
         </a>
         <a class="pk-profit-row pk-profit-pieup" href="https://ufssdf987-creator.github.io/skin-pieup/">
           <span class="pk-profit-tag">부업</span>
