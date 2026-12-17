@@ -1,0 +1,469 @@
+<style>body.item-view .Blog .post-body::first-letter{float:none;font-size:inherit;font-weight:inherit;line-height:inherit;margin-right:0;}</style>
+<p style="color:#6b7280; font-size:11px; line-height:1.7; margin:0 0 20px;">※ 이 글에는 제가 직접 쓰고 크몽에서 판매 중인 전자책(《장중 못 보는 직장인 스윙 실적 공시 매매 기준표》, 서비스 #893661)과 제 전자책 서재로 가는 링크가 들어 있습니다. 링크로 구매하시면 결제 금액이 저에게 정산되지만, 구매하시는 분이 내는 금액은 같습니다. 아래 판매 금액은 2026년 12월 16일 제 크몽 판매자 화면에서 확인한 값입니다.</p>
+
+<p>12월 16일 19:35, 제 크몽 전자책 《장중 못 보는 직장인 스윙 실적 공시 매매 기준표》가 처음 팔렸습니다.</p>
+
+<p>결제 금액은 21,000원, 크몽 수수료 4,551원을 뺀 정산 예정 수익금은 16,449원입니다.</p>
+
+<p>팔린 책은 종목 추천서가 아니라, 장중에 화면을 못 보는 직장인이 퇴근 후 20분 동안 DART 공시로 후보를 고르고 다음 날 시초가에 기계적으로 사고파는 규칙을 A4 24쪽에 담은 기준표입니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b112/b112-1-first-sale.jpg" alt="크몽 첫 판매 주문 화면 — 주문번호 #7801723, 주문일시 26.12.16 19:35, 장중 못 보는 직장인 스윙 실적 공시 매매 기준표, 24페이지, 결제 금액 21,000원, 전자책 발송 26.12.16 19:35" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">12월 16일 19:35 주문 화면입니다. 주문번호 #7801723, 결제 금액 21,000원, 24페이지 PDF 자동 발송이 같은 시각에 찍혔습니다. 구매자 닉네임은 가렸습니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 12월 16일 19:35, 첫 판매 화면에 찍힌 숫자</h2>
+
+<p>주문번호는 #7801723, 주문 시각은 12월 16일 19:35입니다.</p>
+
+<p>화면에 찍힌 숫자를 표로 옮기면 다섯 줄입니다.</p>
+
+<table style="border-collapse:collapse; font-size:13px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:36%;">항목</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:64%;">화면에 찍힌 값</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>주문일시</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">2026-12-16 19:35</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>결제 금액</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">21,000원 (VAT 포함)</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>크몽 수수료</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">4,551원</td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 6px;"><strong>정산 예정 수익금</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 6px;"><strong>16,449원</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>거래 상태</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">전자책 PDF 자동 발송 완료 · 구매확정 대기</td>
+</tr>
+</tbody>
+</table>
+
+<p>결제와 동시에 PDF가 자동으로 발송됐습니다. 주문 시각과 전자책 발송 시각이 둘 다 19:35로 같습니다.</p>
+
+<p>21,000원에서 수수료 4,551원이 빠지면 16,449원입니다. 수수료율로 따지면 21.7%입니다.</p>
+
+<p>지금은 구매확정 전이라 16,449원은 정산 예정 금액입니다.</p>
+
+<p>이 책은 12월 5일 크몽에 등록했습니다.</p>
+
+<p>첫 판매라는 숫자 하나보다 중요한 건, 어떤 조건에서 이 책이 먼저 팔렸는지입니다.</p>
+
+<p>등록해 둔 여러 권 중에서도 이 책이 먼저 팔린 이유는 주제가 구체적이었기 때문입니다. 장중에 화면을 못 보는 직장인이 스윙을 하면 어디서 막히는지, 그 막히는 자리를 숫자로 잘라 놓았습니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 장중에 화면을 못 보는 직장인은 구조적으로 불리합니다</h2>
+
+<p>장중에 매매하는 직장인은 시간, 정보, 감정 세 가지에서 동시에 밀립니다.</p>
+
+<p>회의가 있고, 현장에 있고, 휴대폰을 볼 수 없는 시간이 하루의 절반입니다. 알림이 오고 화면을 열면 이미 3% 오른 뒤입니다.</p>
+
+<table style="border-collapse:collapse; font-size:13px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:18%;">열위</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:42%;">실제로 생기는 일</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:40%;">이 책의 대응</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>시간</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">장 시작과 마감을 못 본다</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">전날 정한 가격에 예약 주문</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>정보</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">뉴스가 늦게 도착한다</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">공시 원문을 직접 확인</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>감정</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">손실을 참다가 크게 잃는다</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">손절가를 주문에 미리 넣기</td>
+</tr>
+</tbody>
+</table>
+
+<p>그래서 이 책은 매매 전제를 네 줄로 고정했습니다.</p>
+
+<p>① 매매는 하루 한 번, 장 마감 후에 결정한다.</p>
+
+<p>② 다음 날 시초가 부근에서만 진입한다.</p>
+
+<p>③ 손절과 익절은 주문으로 미리 걸어 둔다.</p>
+
+<p>④ 결과는 매매일지로만 평가한다.</p>
+
+<p>장중에 화면을 못 보는 조건을 바꾸려 하지 않습니다. 그 조건을 인정하고, 조건에 맞는 규칙만 남겼습니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b112/b112-pdf-cover.jpg" alt="장중 못 보는 직장인 스윙 실적 공시 매매 기준표 표지 — 퇴근 후 20분, 공시로 매매하는 법, 손절 -5%, 익절 +12%, 보유 한도 10영업일, 동시 보유 3종목, 본문 7장과 부록, A4 24쪽" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">책 표지입니다. "단타 대신 DART 실적 공시를 읽고, 다음 날 시초가에 기계적으로 진입하고 손절하는 규칙"이 이 책의 첫 문장입니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 숫자는 이미 정해 뒀습니다 — 진입 -3~+3%, 손절 -5%, 익절 +12%</h2>
+
+<p>5장에는 매매 규칙을 표 하나로 박아 뒀습니다. 진입은 한 번, 청산은 두 번입니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b112/b112-pdf-rules.jpg" alt="5장 기계적 매매 규칙 10쪽 — 표 5-1 매매 규칙표(진입 시초가 -3~+3%, 1차 손절 -5%, 1차 익절 +12%, 2차 청산 고점 대비 -7%, 보유 최대 10영업일, 동시 3종목, 종목당 자본 10%, 3연속 손실 2주 중단)" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">5장 10쪽 '기계적 매매 규칙'입니다. 표 5-1 매매 규칙표와 자본 1,000만 원 기준 수량 계산 예시가 한 장에 들어 있습니다.</p>
+
+<table style="border-collapse:collapse; font-size:13px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:20%;">구분</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:38%;">규칙</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:42%;">실행 방법</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>진입</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">시초가 -3~+3% 구간</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">전일 종가 기준 예약매수</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>1차 손절</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">진입가 -5%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">자동감시주문으로 등록</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>1차 익절</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">진입가 +12%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">보유 수량의 절반</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>2차 청산</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">고점 대비 -7%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">트레일링 또는 수동</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>보유 기간</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">최대 10영업일</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">기간 종료 시 무조건 청산</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>종목 수</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">동시 3종목</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">종목당 자본의 10% 이내</td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 6px;"><strong>중단</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 6px;">3연속 손실</td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 6px;">2주간 신규 진입 금지</td>
+</tr>
+</tbody>
+</table>
+
+<p>자본 1,000만 원이면 종목당 100만 원입니다. 진입가 10,000원이면 100주, -5% 손절이면 손실은 -5만 원에서 끊깁니다.</p>
+
+<p>동시에 3종목까지만 들고 가니, 전부 손절이 나도 손실은 자본의 1.5%로 묶입니다.</p>
+
+<p>손절 폭을 -5%로 좁게 잡은 건 틀렸을 때 빨리 손실을 확정하기 위해서입니다. -10%로 넓히면 승률이 조금 올라도 기대값은 떨어지기 쉽습니다.</p>
+
+<p>-5% 손절과 +12% 익절을 나란히 놓으면 손익비는 2.4:1, 손익분기 승률은 29.4%입니다. 승률이 30%만 넘어도 기대값이 플러스로 돌아선다는 뜻입니다.</p>
+
+<p>감정 매매를 막는 장치도 숫자로 묶었습니다. 24시간 쿨다운, 3연속 손실 뒤 2주간 신규 진입 금지, 하루 화면은 20분씩 두 번만, 종목당 자본 10% 이내, 일지 의무입니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 후보는 공시 세 갈래에서만 고릅니다 — 실적·수주·자사주 소각</h2>
+
+<p>DART에는 하루 수백 건의 공시가 올라옵니다. 전부 읽을 수 없고, 읽을 필요도 없습니다.</p>
+
+<p>직장인이 스윙 재료로 쓸 수 있는 건 숫자로 확인되는 사실 세 갈래입니다.</p>
+
+<table style="border-collapse:collapse; font-size:13px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:30%;">공시 유형</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:34%;">핵심 내용</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:36%;">확인할 것</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>잠정실적</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">영업이익, 매출, 순이익</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">일회성 요인 확인</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>단일판매·공급계약</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">수주 금액과 기간</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">시가총액 대비 비율</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>자사주 취득·소각</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">주주환원 규모</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">소각인지 취득인지</td>
+</tr>
+</tbody>
+</table>
+
+<p>반대로 유상증자·CB는 자금 조달이라 희석 가능성이 있고, 단기 재료로는 낮게 봅니다.</p>
+
+<p>2장 잠정실적은 다섯 단계로 거릅니다.</p>
+
+<table style="border-collapse:collapse; font-size:13px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:10%;">순서</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:56%;">확인</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:34%;">탈락 기준</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">1</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">영업이익이 전년 동기보다 늘었나</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">감소</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">2</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">전분기보다 늘었나</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">두 분기 연속 감소</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">3</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">시장 예상치를 넘었나</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">예상치 하회</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">4</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">일회성 이익이 섞였나</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">자산 매각·소송 이익이 대부분</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">5</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">공시 시점이 장 마감 후인가</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">장중 공시로 이미 급등</td>
+</tr>
+</tbody>
+</table>
+
+<p>숫자가 커 보여도 함정이 있습니다. 자산 매각 이익, 환율 효과, 보조금·세제 혜택, 비용 이연은 다음 분기에 반복되지 않습니다.</p>
+
+<p>3장 수주는 금액이 아니라 계약금액 ÷ 시가총액으로 봅니다. 5% 미만이면 일상적인 수주라 후보에서 빼고, 5~15%는 1점, 15~30%는 2점, 30% 이상은 2점에 지속성을 따로 확인합니다.</p>
+
+<table style="border-collapse:collapse; font-size:13px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:38%;">계약금액 ÷ 시가총액</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:36%;">해석</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:26%;">점수</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">5% 미만</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">일상적인 수주</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">후보 제외</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">5~15%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">의미 있는 수주</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">1점</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">15~30%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">실적에 영향</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">2점</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">30% 이상</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">구조적 변화 가능</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">2점 + 지속성 확인</td>
+</tr>
+</tbody>
+</table>
+
+<p>자사주는 취득과 소각을 가립니다. 취득은 회사가 주식을 사서 들고 있는 것이라 언제든 팔 수 있고, 소각은 주식을 없애 유통주식을 줄입니다.</p>
+
+<p>그래서 책에서는 소각만 점수로 셉니다. 발행주식 대비 1~3%면 1점, 3~5%면 2점, 5% 이상이면 2점에 지속성을 확인합니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 8점 이상만 남깁니다 — 통합 점수표와 시초가 갭 대응</h2>
+
+<p>4장은 세 가지 공시를 하나의 점수표로 압축합니다. 항목은 다섯 개, 각 항목마다 0~2점입니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b112/b112-pdf-score.jpg" alt="4장 통합 점수표 8쪽 — 표 4-1 점수표(재료 유형, 규모, 지속성, 수급, 시장 상황 각 0~2점), 표 4-2 가상의 세 후보 A 9점 진입, B 6점 보류, C 4점 제외, 8점 이상 진입·6~7점 관찰·5점 이하 제외" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">4장 8쪽 '통합 점수표'입니다. 표 4-1 점수표와 표 4-2 가상의 세 후보, 표 4-3 조정 예시가 함께 있습니다.</p>
+
+<table style="border-collapse:collapse; font-size:13px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:20%;">항목</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:24%;">0점</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:26%;">1점</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:30%;">2점</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>재료 유형</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">배당·기타</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">수주·자사주</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">잠정실적 서프라이즈</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>규모</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">시총 5% 미만</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">5~15%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">15% 이상</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>지속성</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">일회성</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">1회성 계약</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">반복·구조적</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>수급</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">공시 전 급등</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">보합</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">공시 전 조정</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;"><strong>시장 상황</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">지수 급락</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">혼조</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">지수 상승</td>
+</tr>
+</tbody>
+</table>
+
+<p>합계 8점 이상만 진입 후보로 남기고, 6~7점은 관찰, 5점 이하는 버립니다.</p>
+
+<p>점수표의 목적은 좋은 종목을 찾는 게 아니라, 나쁜 후보를 빨리 버리는 것입니다.</p>
+
+<p>같은 4장에서 시초가 구간별 대응도 숫자로 정했습니다. 전일 종가 기준으로 시초가가 -3~+3%면 계획대로 진입합니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b112/b112-pdf-gap.jpg" alt="4장 공시 후 주가 반응과 갭 9쪽 — 시초가 구간별 대응, -3~+3% 계획대로 진입, +3~+7% 절반만 진입·손절 -4%, +7% 이상 과열 갭 진입 안 함, -3% 이하 재료 무시 진입 안 함" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">4장 9쪽 '공시 후 주가 반응과 갭'입니다. 시초가 구간별 대응과 갭 이후 흐름 예시가 표로 정리돼 있습니다.</p>
+
+<table style="border-collapse:collapse; font-size:13px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:32%;">시초가 (전일 종가 기준)</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:26%;">의미</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:42%;">대응</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">-3% ~ +3%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">정상 반응</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">계획대로 진입</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">+3% ~ +7%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">강한 반응</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">절반만 진입, 손절 -4%</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">+7% 이상</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">과열 갭</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">진입하지 않음</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">-3% 이하</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">재료 무시</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">진입하지 않음</td>
+</tr>
+</tbody>
+</table>
+
+<p>갭 상승 후 하락이 가장 흔한 패턴이라, 장중에 대응할 수 없는 직장인은 갭이 큰 날 아예 들어가지 않습니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ A4 24쪽 구성 — 7장과 부록에 담은 것</h2>
+
+<p>책은 A4 24쪽, 본문 7장과 부록으로 이어집니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b112/b112-pdf-toc.jpg" alt="목차 3쪽 — 들어가며, 1장 DART 공시 지도, 2장 잠정실적 공시 필터, 3장 수주 공시와 자사주 소각, 4장 통합 점수표와 시초가 갭, 5장 기계적 매매 규칙과 주문 세팅, 6장 조건검색과 감정 매매 차단 장치, 7장 매매일지와 기대값, 12주 로드맵, 부록 A·B, 마무리" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">목차 3쪽입니다. 들어가며부터 1~7장, 12주 로드맵, 부록 A·B, 마무리까지 24쪽 구성이 한 장에 보입니다.</p>
+
+<p>들어가며는 장중 매매를 포기해야 하는 이유입니다.</p>
+
+<p>1장은 DART 공시 지도와 퇴근 후 20분 루틴입니다. 18시 공시 목록에서 시작해 18:03 세 유형만 남기고, 18:05 후보 3개 이하로 압축해 점수표를 쓰고, 18:12 진입가·손절가·수량을 계산하고, 18:16 예약 주문을 넣고, 18:19 일지에 계획을 적습니다.</p>
+
+<p>2장 잠정실적 필터, 3장 수주와 자사주, 4장 점수표와 갭, 5장 기계적 매매 규칙과 주문 세팅, 6장 조건검색·감정 차단 장치, 7장 매매일지와 기대값입니다.</p>
+
+<p>6장의 조건검색 핵심 지표는 다섯 개입니다. 시가총액 3,000억~5조 원, 거래대금 100억 원 이상, 거래량 20일 평균의 2배 이상, 20일선 위 또는 근접, 당일 실적·수주·자사주 공시입니다.</p>
+
+<p>7장의 기대값 공식은 승률 × 평균 이익 − (1 − 승률) × 평균 손실입니다. 책에 실린 30건 통계 예시는 이런 숫자입니다.</p>
+
+<table style="border-collapse:collapse; font-size:13px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:30%;">항목</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:28%;">값</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 6px; width:42%;">해석</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">매매 횟수</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">30</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">표본 최소선</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">승률</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">43%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">13승 17패</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">평균 이익</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">+11.2%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">목표 12% 근접</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">평균 손실</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">-4.8%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 6px;">손절 준수</td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 6px;"><strong>기대값</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 6px;"><strong>+2.1%</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 6px;">플러스 유지</td>
+</tr>
+</tbody>
+</table>
+
+<p>부록에는 매매일지와 월간 통계 양식, 용어 14개, 위험 경고가 들어 있습니다.</p>
+
+<p>책에 있는 숫자는 예시이고, 자기 위험 한도에 맞게 숫자만 바꿔 쓰도록 안내하고 있습니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 21,000원, A4 24쪽 PDF — 어디서 어떻게 사나</h2>
+
+<p>크몽 상품 페이지에 올라가 있는 그대로입니다. 서비스 번호는 #893661입니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b112/b112-2-gig.jpg" alt="크몽 상품 페이지 실사 — 장중 못 보는 직장인 스윙 실적 공시 매매 기준표, 이안이아빠, 21,000원, 24페이지, PDF, 결제 후 바로 다운로드" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">크몽 상품 페이지 상단입니다. 제목, 가격 21,000원, 24페이지, PDF 파일 형식, 결제 후 바로 다운로드가 표시돼 있습니다.</p>
+
+<p>가격은 21,000원이고, 파일 형식은 PDF, 페이지 수는 24페이지입니다. 결제하면 바로 다운로드할 수 있습니다.</p>
+
+<p>이번 첫 판매도 결제 시각과 같은 19:35에 PDF가 자동 발송됐습니다.</p>
+
+<p>다른 주제의 전자책까지 함께 보고 싶으면 제 전자책 서재를 보면 됩니다. 부업·수익, 절세·생활, 전기·현장으로 나눠 제가 직접 쓴 PDF 전자책을 모아 뒀습니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b112/b112-8-ebooks.jpg" alt="이안이아빠 전자책 서재 웹앱 — 부업·수익, 절세·생활, 전기·현장 카테고리, 검색창, 크몽에서 구매 버튼이 있는 전자책 카드 목록" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">제 전자책 서재입니다. 주제별 분류와 검색 기능이 있고, 판매 중인 책은 카드의 '크몽에서 구매' 버튼으로 바로 이어집니다.</p>
+
+<p>《장중 못 보는 직장인 스윙 실적 공시 매매 기준표》는 규칙 설명서입니다. 수익을 보장하지 않고, 규칙을 지켜도 손실은 발생합니다.</p>
+
+<p>미공개정보 이용과 시세 조종은 자본시장법 위반이고, 신용이나 대출을 이용한 투자를 권하지 않습니다. 매매 전에 본인의 위험 한도를 먼저 정해야 합니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 정리 — 숫자 다섯 줄</h2>
+
+<p>1. 12월 16일 19:35, 첫 판매는 21,000원이었습니다. 수수료 4,551원을 빼면 정산 예정 수익금은 16,449원입니다.</p>
+
+<p>2. 장중에 화면을 못 보는 직장인은 시간·정보·감정에서 밀립니다. 그래서 매매는 장 마감 후 하루 한 번만 결정합니다.</p>
+
+<p>3. 규칙은 숫자입니다. 진입 -3~+3%, 손절 -5%, 1차 익절 +12%, 보유 최대 10영업일, 동시 3종목, 종목당 자본 10%입니다.</p>
+
+<p>4. 후보는 잠정실적·수주·자사주 소각 세 갈래에서만 고르고, 통합 점수표 8점 이상만 남깁니다. 시초가가 +7% 이상 갭이면 들어가지 않습니다.</p>
+
+<p>5. 책은 A4 24쪽 PDF, 가격 21,000원, 서비스 번호 #893661입니다. 결제하면 PDF가 바로 발송됩니다.</p>
+
+<div style="background:#1c1917 !important; border:1px solid #4a423a !important; border-radius:14px; margin:34px 0 14px; padding:22px 22px;">
+<p style="color:#f6c177 !important; font-size:14px !important; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">크몽 첫 판매 전자책 · 서비스 #893661</p>
+<p style="color:#faf9f5 !important; font-size:19px !important; font-weight:bold; line-height:1.5; margin:0 0 10px;">장중 못 보는 직장인 스윙 실적 공시 매매 기준표</p>
+<p style="color:#e7e5e4 !important; font-size:15px !important; line-height:1.8; margin:0 0 12px;">A4 24쪽 PDF · 21,000원 · 결제 즉시 자동 발송. 잠정실적·수주·자사주 공시 필터부터 진입 -3~+3%, 손절 -5%, 익절 +12% 규칙, 매매일지 양식까지 한 권에 담았습니다.</p>
+<p style="margin:0 0 12px;"><a href="https://kmong.com/gig/893661" style="background:#ff7357 !important; border-radius:8px; color:#111111 !important; display:inline-block; font-size:16px !important; font-weight:bold; padding:14px 22px; text-decoration:none;" target="_blank" rel="noopener">크몽에서 이 책 보기 →</a></p>
+<p style="color:#d6d3d1 !important; font-size:14px !important; line-height:1.7; margin:0 0 8px;"><a href="https://ufssdf987-creator.github.io/ebooks/" style="color:#f6c177 !important; text-decoration:underline;">전자책 서재에서 다른 책도 보기 →</a></p>
+<p style="color:#a8a29e !important; font-size:12px !important; line-height:1.7; margin:0;">이 책은 규칙 설명서이며 수익을 보장하지 않습니다. 모든 투자 판단과 책임은 독자 본인에게 있습니다.</p>
+</div>
+
+<p style="font-size:14px; line-height:1.9; color:#374151;">참고 링크 — <a href="https://kmong.com/gig/893661" style="color:#b91c1c; text-decoration:underline;">크몽 상품 페이지(서비스 #893661)</a> · <a href="https://ufssdf987-creator.github.io/ebooks/" style="color:#b91c1c; text-decoration:underline;">전자책 서재(전체 목록)</a></p>
+
+<div style="border-top:1px solid #dddddd; margin-top:32px; padding-top:18px;">
+<p style="color:#6b7280; font-size:13px; margin:0 0 8px;">같이 보면 좋은 글</p>
+<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://ufssdf987.blogspot.com/2026/12/28106-30-84-3180.html" style="color:#b91c1c; text-decoration:underline;">하루 28,106원, 30일이면 84만 3,180원입니다｜아마추어 승급 뒤 대출 이자와 생활비에 넣는 순서</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/11-8-18-0.html" style="color:#b91c1c; text-decoration:underline;">부업 11가지를 깔아 본 순서｜첫 돈까지 8일 걸린 채널과 18일째 0원인 채널의 차이</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/pdf.html" style="color:#b91c1c; text-decoration:underline;">원고는 다 썼는데 PDF로 바꾸니 안 팔립니다｜표지·여백·페이지 번호 셋에서 갈립니다</a></p>
+</div>
