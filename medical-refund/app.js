@@ -431,18 +431,18 @@
     /* 인사이트 */
     var ins;
     if (p.clawback > 0) {
-      ins = '요양병원에 120일을 넘게 입원해 상한액이 ' + manwon(p.ceiling) + '원으로 올라갔습니다. ' +
+      ins = '요양병원에 120일을 넘게 입원해 상한액이 ' + manwon(p.ceiling) + '으로 올라갔습니다. ' +
         '사전급여로 이미 감면받은 ' + won(p.refundPrepaid) + '원 가운데 <strong>' + won(p.clawback) +
         '원</strong>은 공단이 환수할 수 있습니다. 실제 부담은 ' + won(p.finalPay) + '원입니다.';
       setInsight(el.calcInsight, ins, 'is-warn');
     } else if (p.overCap > 0) {
-      ins = '상한액 ' + manwon(p.ceiling) + '원을 넘은 <strong>' + won(p.overCap) + '원</strong>은 공단이 부담합니다. ' +
+      ins = '상한액 ' + manwon(p.ceiling) + '을 넘은 <strong>' + won(p.overCap) + '원</strong>은 공단이 부담합니다. ' +
         '여기에 실손보험금 ' + won(p.insurancePaid) + '원을 더해, ' + won(p.totalMedical) + '원 병원비 중 ' +
         '<strong>' + won(p.finalPay) + '원</strong>만 내면 됩니다. ' +
         '실손은 상한제 환급금을 빼고 계산했으므로 두 돈이 겹치지 않습니다.';
       setInsight(el.calcInsight, ins, 'is-ok');
     } else if (p.ins.enrolled) {
-      ins = '아직 상한액 ' + manwon(p.ceiling) + '원을 넘지 않아 공단 환급은 없습니다. ' +
+      ins = '아직 상한액 ' + manwon(p.ceiling) + '을 넘지 않아 공단 환급은 없습니다. ' +
         '상한액까지 ' + won(p.ceiling - p.cap.eligible) + '원 남았습니다. 실손보험금은 ' +
         won(p.insurancePaid) + '원, 최종 부담은 ' + won(p.finalPay) + '원입니다.';
       setInsight(el.calcInsight, ins, '');
