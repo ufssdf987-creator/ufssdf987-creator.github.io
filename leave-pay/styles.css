@@ -502,8 +502,35 @@ details[open] > summary::after { content: "–"; }
 }
 .data-table td:nth-child(2) { white-space: nowrap; font-weight: 700; color: var(--ink); }
 .data-table td:nth-child(3) { color: var(--muted); font-size: 11.5px; }
+.data-table th[scope="row"] {
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 12px;
+  width: 40%;
+  white-space: nowrap;
+}
+.data-table th[scope="row"] b { color: var(--ink); }
+.data-table td b {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: normal;
+}
+.cell-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+  font-weight: 500;
+}
+.data-table tr.is-total th[scope="row"],
+.data-table tr.is-total td b { color: var(--brand); }
 .data-table tr:last-child td { border-bottom: 0; }
-.data-table tr.is-total td { background: var(--brand-soft); font-weight: 700; color: var(--brand); }
+.data-table tr.is-total th,
+.data-table tr.is-total td { background: var(--brand-soft); font-weight: 700; }
+.data-table tr.is-total th { color: var(--brand); }
 .data-table.compact td { text-align: left; }
 .data-table.compact th { white-space: nowrap; }
 .data-table.compact td { padding: 7px 4px; font-size: 12px; }

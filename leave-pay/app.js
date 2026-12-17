@@ -186,7 +186,8 @@
 
     var rows = r.rows.map(function (row) {
       var cls = row[0] === '연차수당' ? ' class="is-total"' : '';
-      return '<tr' + cls + '><td>' + row[0] + '</td><td>' + row[1] + '</td><td>' + (row[2] || '') + '</td></tr>';
+      var note = row[2] ? '<span class="cell-note">' + row[2] + '</span>' : '';
+      return '<tr' + cls + '><th scope="row">' + row[0] + '</th><td><b>' + row[1] + '</b>' + note + '</td></tr>';
     }).join('');
     el.calcTable.innerHTML = rows;
 
