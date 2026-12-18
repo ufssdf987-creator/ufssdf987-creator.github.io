@@ -59,7 +59,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=1.8.1">
+<link rel="stylesheet" href="styles.css?v=1.8.2">
 <script>
   /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
   (function () {
@@ -79,14 +79,14 @@
   "applicationCategory": "HealthApplication",
   "operatingSystem": "Any",
   "inLanguage": "ko",
-  "description": "매일 장려금이 진짜 찍히는지 실제 적립·통장 입금 캡처 66장으로 먼저 확인하는 파이업(PIE-UP) 부업 정리. 무료 가입 3칸부터 크리에이터 세트 365,000원 결제·신청·승인, 승인한 날부터 매일 적립, 매출일 +7일 확정, 다음 주 금요일 3.3% 원천징수 후 출금까지 8단계로 정리했습니다. 피부 타입과 고민을 고르면 룰루뷰(LULUBEU) 제품 조합과 단계별 가격이 나오는 루틴 빌더와 2차 모집 불인정·180일 재구매 한정 구조 도식을 함께 담았습니다.",
+  "description": "매일 장려금이 진짜 찍히는지 실제 적립·통장 입금 캡처 66장으로 먼저 확인하는 파이업(PIE-UP) 부업 정리. 무료 가입 3칸부터 크리에이터 세트 365,000원 결제·신청·승인, 승인한 날부터 매일 적립, 매출일 +7일 확정, 다음 주 금요일 3.3% 원천징수 후 출금까지 9단계로 정리했습니다. 피부 타입과 고민을 고르면 룰루뷰(LULUBEU) 제품 조합과 단계별 가격이 나오는 루틴 빌더와 2차 모집 불인정·180일 재구매 한정 구조 도식을 함께 담았습니다.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "featureList": [
     "피부 타입·고민별 룰루뷰 데일리 루틴 조합과 단계별 가격 합계",
     "파이업 적립 구조(세트 소개 30,000원·링크 6%·등급 장려금 5%·기여 장려금 5%)",
     "2차 모집 불인정·180일 재구매 한정·승급 실적만 인정되는 구조 도식",
     "등급별 필요 소개 세트 표",
-    "크리에이터 신청 8단계·정산 7일 사이클·출금·세금 안내"
+    "크리에이터 신청 9단계·정산 7일 사이클·출금·세금 안내"
   ]
 }
 </script>
@@ -181,7 +181,7 @@
     <a href="#routine">피부 루틴</a>
     <a href="#structure">수익 구조</a>
     <a href="#upgrade">가입 3단계</a>
-    <a href="#start">시작 8단계</a>
+    <a href="#start">시작 9단계</a>
   </nav>
 
   <main>
@@ -289,29 +289,6 @@
       </div>
       <p class="aft3__note">배송 전이라도 결제 확인만 되면 신청할 수 있습니다. 신청을 미루는 동안에는 적립도 0원입니다.</p>
 
-      <!-- ═══ 크리에이터 승인 후 · 하루 5분 활동 인정 (v1.8.1) ═══ -->
-      <div class="aft3__activity" id="activity">
-        <p class="aft3__eyebrow">크리에이터 승인 후 · 하루 5분</p>
-        <h3>승인 다음은, <em>하루 5분 활동</em> — 그날 1가지만 하면 인정</h3>
-        <p class="aft3__act-lead">활동기여는 5가지가 있고, 그중 <b>하루 1가지만</b> 하면 그날 활동이 인정됩니다. 그중 <b>제일 쉬운 대표 2가지</b>부터 보세요.</p>
-        <ul class="aft3__acts">
-          <li>
-            <span class="aft3__act-no">1</span>
-            <div>
-              <b class="aft3__act-name">프로그램을 이용한 활동</b>
-              <span class="aft3__act-desc">노트북이나 컴퓨터로 켜놓기만 하면 OK</span>
-            </div>
-          </li>
-          <li>
-            <span class="aft3__act-no">2</span>
-            <div>
-              <b class="aft3__act-name">SNS에 홍보글 올리고 링크 첨부</b>
-              <span class="aft3__act-desc">내 SNS에 홍보글을 올리고 링크를 붙이면 OK</span>
-            </div>
-          </li>
-        </ul>
-        <p class="aft3__act-note">하루 5분이면 충분합니다. 그날 활동이 인정되면 기여 장려금 5% 풀이 그날 활동자에게 돌아가고, 등급 장려금 5%는 활동하지 않아도 매일 지급됩니다.</p>
-      </div>
     </div>
   </section>
 
@@ -1109,11 +1086,11 @@
     </details>
   </section>
 
-  <!-- ══════════════════════ 6. 크리에이터 8단계 ══════════════════════ -->
+  <!-- ══════════════════════ 6. 크리에이터 9단계 ══════════════════════ -->
   <section class="sec guide" id="start" aria-labelledby="guideTitle">
     <div class="section-head">
       <p class="eyebrow">크리에이터 시작 가이드</p>
-      <h2 id="guideTitle">신청한 날부터 매일 찍히게, 8단계</h2>
+      <h2 id="guideTitle">신청한 날부터 매일 찍히게, 9단계</h2>
       <p class="section-head__sub">가입은 무료, 세트는 시작하기로 정했을 때만 1회 결제합니다.</p>
     </div>
 
@@ -1156,13 +1133,26 @@
       <li class="step">
         <span class="step__no">4</span>
         <div class="step__body">
+          <h2>승인 다음은, 하루 5분 활동 — 그날 1가지만 하면 인정</h2>
+          <p>활동기여는 5가지가 있고, 그중 <b>하루 1가지만</b> 하면 그날 활동이 인정됩니다. 그중 <b>제일 쉬운 대표 2가지</b>부터 보세요.</p>
+          <ul class="step__list">
+            <li><b>프로그램을 이용한 활동</b> — 노트북이나 컴퓨터로 켜놓기만 하면 OK</li>
+            <li><b>SNS에 홍보글 올리고 링크 첨부</b> — 내 SNS에 홍보글을 올리고 링크를 붙이면 OK</li>
+          </ul>
+          <div class="step__check"><b>하루 5분</b> 그날 활동이 인정되면 기여 장려금 5% 풀이 그날 활동자에게 돌아가고, 등급 장려금 5%는 활동하지 않아도 매일 지급됩니다.</div>
+        </div>
+      </li>
+
+      <li class="step">
+        <span class="step__no">5</span>
+        <div class="step__body">
           <h2>내 링크·상품 링크 확인</h2>
           <p>승인되면 <code>?ref=내코드</code>가 붙은 내 링크를 쓸 수 있습니다. 링크로 들어온 사람이 <b>48시간 안에</b> 결제하면 6%, 크리에이터 세트는 6% 대신 <b>30,000원 정액</b>입니다.</p>
         </div>
       </li>
 
       <li class="step">
-        <span class="step__no">5</span>
+        <span class="step__no">6</span>
         <div class="step__body">
           <h2>첫 콘텐츠 만들기</h2>
           <p>3일~2주 써 보고 어떤 제품을 어떤 순서로 썼는지, 사용감을 그대로 적습니다. 대가성 문구는 한 줄 넣고, 내돈내산이 아닌 제품을 내돈내산으로 쓰면 안 됩니다.</p>
@@ -1171,7 +1161,7 @@
       </li>
 
       <li class="step">
-        <span class="step__no">6</span>
+        <span class="step__no">7</span>
         <div class="step__body">
           <h2>적립 확인 — 7일 사이클</h2>
           <p>매출이 생긴 날부터 <b>7일 뒤인 8일차 0시</b>에 확정됩니다. 화요일 매출이면 다음 주 화요일에 금액이 고정됩니다.</p>
@@ -1180,7 +1170,7 @@
       </li>
 
       <li class="step">
-        <span class="step__no">7</span>
+        <span class="step__no">8</span>
         <div class="step__body">
           <h2>출금 신청 — 10,000원 단위, 다음 주 금요일</h2>
           <p>확정된 적립금을 <b>10,000원 단위</b>로 신청하면 월~일 신청분이 <b>다음 주 금요일</b>에 <b>3.3% 원천징수</b> 후 입금됩니다.</p>
@@ -1189,7 +1179,7 @@
       </li>
 
       <li class="step">
-        <span class="step__no">8</span>
+        <span class="step__no">9</span>
         <div class="step__body">
           <h2>다음 해 5월, 종합소득세 신고</h2>
           <p>3.3%는 미리 낸 세금입니다. 5월 신고에서 필요경비·공제를 반영해 다시 계산하고, 다른 부업 소득과 합산해 건보료도 확인하세요.</p>
@@ -1356,7 +1346,7 @@
     <p class="footer-meta">
       <span>기준일 <time id="dataDate" datetime="2026-12-14">2026-12-14</time></span>
       <span aria-hidden="true">·</span>
-      <span>v<span id="appVersion">1.8.1</span></span>
+      <span>v<span id="appVersion">1.8.2</span></span>
       <span aria-hidden="true">·</span>
       <span>입력값은 기기 안에만 저장됩니다</span>
     </p>
@@ -1367,7 +1357,7 @@
     </footer>
 </div>
 
-<!-- ═══════════ 시작 전 핵심 5가지 안내 팝업 (v1.7.8 → v1.8.1 5번째 줄 추가) ═══════════
+<!-- ═══════════ 시작 전 핵심 5가지 안내 팝업 (v1.7.8 → v1.8.2 5번째 줄 추가) ═══════════
      방문하면 한 번 뜹니다. ✕ · 배경 · Esc 로 닫으면 다음 방문에 다시 뜹니다.
      '오늘 하루 보지 않기'를 누른 날은 localStorage(skin.notice.hide) 로 다시 띄우지 않습니다. -->
 <div class="notice" id="noticePopup" role="dialog" aria-modal="true" aria-labelledby="noticeTitle" aria-describedby="noticeDesc" hidden>
@@ -1461,8 +1451,8 @@
   </div>
 </noscript>
 
-<script src="config.js?v=1.8.1"></script>
-<script src="app.js?v=1.8.1"></script>
+<script src="config.js?v=1.8.2"></script>
+<script src="app.js?v=1.8.2"></script>
 <script src="../pk-theme.js" defer></script>
 <script>
 /* pk-enhance/v3 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치
