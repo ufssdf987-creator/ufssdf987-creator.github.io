@@ -59,7 +59,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=1.8.0">
+<link rel="stylesheet" href="styles.css?v=1.8.1">
 <script>
   /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
   (function () {
@@ -288,6 +288,30 @@
         </a>
       </div>
       <p class="aft3__note">배송 전이라도 결제 확인만 되면 신청할 수 있습니다. 신청을 미루는 동안에는 적립도 0원입니다.</p>
+
+      <!-- ═══ 크리에이터 승인 후 · 하루 5분 활동 인정 (v1.8.1) ═══ -->
+      <div class="aft3__activity" id="activity">
+        <p class="aft3__eyebrow">크리에이터 승인 후 · 하루 5분</p>
+        <h3>승인 다음은, <em>하루 5분 활동</em> — 그날 1가지만 하면 인정</h3>
+        <p class="aft3__act-lead">활동기여는 5가지가 있고, 그중 <b>하루 1가지만</b> 하면 그날 활동이 인정됩니다. 그중 <b>제일 쉬운 대표 2가지</b>부터 보세요.</p>
+        <ul class="aft3__acts">
+          <li>
+            <span class="aft3__act-no">1</span>
+            <div>
+              <b class="aft3__act-name">프로그램을 이용한 활동</b>
+              <span class="aft3__act-desc">노트북이나 컴퓨터로 켜놓기만 하면 OK</span>
+            </div>
+          </li>
+          <li>
+            <span class="aft3__act-no">2</span>
+            <div>
+              <b class="aft3__act-name">SNS에 홍보글 올리고 링크 첨부</b>
+              <span class="aft3__act-desc">내 SNS에 홍보글을 올리고 링크를 붙이면 OK</span>
+            </div>
+          </li>
+        </ul>
+        <p class="aft3__act-note">하루 5분이면 충분합니다. 그날 활동이 인정되면 기여 장려금 5% 풀이 그날 활동자에게 돌아가고, 등급 장려금 5%는 활동하지 않아도 매일 지급됩니다.</p>
+      </div>
     </div>
   </section>
 
@@ -1270,9 +1294,9 @@
     <!-- pk-profit/v1 — 오늘의 1등 특가 + 파이업 1줄 수익 배관 -->
     <aside class="pk-profit" aria-label="오늘의 특가와 부업 정보">
       <div class="pk-profit-inner">
-        <a class="pk-profit-row pk-profit-deal" href="https://link.coupang.com/a/jzeJgBbcbs" target="_blank" rel="sponsored noopener noreferrer">
+        <a class="pk-profit-row pk-profit-deal" href="https://ufssdf987-creator.github.io/deals/">
           <span class="pk-profit-tag">오늘 1등</span>
-          <span class="pk-profit-text">🔥 오늘 쿠팡 최대 70% 특가: 데니그리스 유기농 사과 식초 1L 보러 가기 →</span>
+          <span class="pk-profit-text">🔥 오늘의 쿠팡 특가 8종 보러 가기 →</span>
         </a>
         <p class="pk-profit-note">쿠팡 파트너스 링크로 구매하면 일정액의 수수료를 받습니다. 가격·재고는 쿠팡에서 확인하세요.</p>
       </div>
@@ -1332,7 +1356,7 @@
     <p class="footer-meta">
       <span>기준일 <time id="dataDate" datetime="2026-12-14">2026-12-14</time></span>
       <span aria-hidden="true">·</span>
-      <span>v<span id="appVersion">1.8.0</span></span>
+      <span>v<span id="appVersion">1.8.1</span></span>
       <span aria-hidden="true">·</span>
       <span>입력값은 기기 안에만 저장됩니다</span>
     </p>
@@ -1343,7 +1367,7 @@
     </footer>
 </div>
 
-<!-- ═══════════ 시작 전 핵심 4가지 안내 팝업 (v1.7.8) ═══════════
+<!-- ═══════════ 시작 전 핵심 5가지 안내 팝업 (v1.7.8 → v1.8.1 5번째 줄 추가) ═══════════
      방문하면 한 번 뜹니다. ✕ · 배경 · Esc 로 닫으면 다음 방문에 다시 뜹니다.
      '오늘 하루 보지 않기'를 누른 날은 localStorage(skin.notice.hide) 로 다시 띄우지 않습니다. -->
 <div class="notice" id="noticePopup" role="dialog" aria-modal="true" aria-labelledby="noticeTitle" aria-describedby="noticeDesc" hidden>
@@ -1354,7 +1378,7 @@
     </button>
 
     <p class="notice__kicker">파이업 · 시작 전 확인</p>
-    <h2 class="notice__title" id="noticeTitle">시작 전, <em>이 4가지만</em> 먼저 보세요</h2>
+    <h2 class="notice__title" id="noticeTitle">시작 전, <em>이 5가지만</em> 먼저 보세요</h2>
 
     <ul class="notice__list" id="noticeDesc">
       <li>
@@ -1383,6 +1407,13 @@
         <div class="notice__txt">
           <strong>무료 가입만으로는 수익이 발생하지 않습니다</strong>
           <span>본인 세트 구매·승인 후 정산 시작</span>
+        </div>
+      </li>
+      <li>
+        <span class="notice__no" aria-hidden="true">5</span>
+        <div class="notice__txt">
+          <strong>SNS 홍보글만 올려도 그날 기여활동 인정!</strong>
+          <span>활동기여 5가지 중 하루 1가지 · 링크 첨부하면 OK</span>
         </div>
       </li>
     </ul>
@@ -1430,8 +1461,8 @@
   </div>
 </noscript>
 
-<script src="config.js?v=1.8.0"></script>
-<script src="app.js?v=1.8.0"></script>
+<script src="config.js?v=1.8.1"></script>
+<script src="app.js?v=1.8.1"></script>
 <script src="../pk-theme.js" defer></script>
 <script>
 /* pk-enhance/v3 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치
