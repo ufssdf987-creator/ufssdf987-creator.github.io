@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-18",
   "categories": [
     {
       "key": "all",
@@ -796,7 +796,7 @@
     {
       "id": "contract-power",
       "cat": "electric",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/910281",
       "title": "사업장 전기요금: 계약전력부터 다시 계산",
       "price": 21000,
@@ -811,7 +811,7 @@
     {
       "id": "sangga-restore",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/910274",
       "title": "상가 원상복구: 과다 청구 잘라내는 기준표",
       "price": 19000,
@@ -826,7 +826,7 @@
     {
       "id": "unpaid-invoice",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/910267",
       "title": "못 받은 외주대금: 내용증명부터 강제집행까지",
       "price": 19000,
@@ -841,7 +841,7 @@
     {
       "id": "business-closure",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/910286",
       "title": "폐업 정산: 20일 신고와 30일 순서표",
       "price": 19000,
@@ -856,7 +856,7 @@
     {
       "id": "kitchen-construction",
       "cat": "electric",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/910290",
       "title": "주방 공사 견적: 전기 후드 배수 계산표",
       "price": 21000,
@@ -871,7 +871,7 @@
     {
       "id": "moveout-settlement",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/913156",
       "title": "퇴거 정산: 과다 청구 잘라내는 기준표",
       "price": 19000,
@@ -886,7 +886,7 @@
     {
       "id": "leak-liability",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/913176",
       "title": "아랫집 누수 누가 내나: 책임 구분과 보험 청구",
       "price": 19000,
@@ -901,7 +901,7 @@
     {
       "id": "contract-toxic-clause",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/913193",
       "title": "서명 전 5분: 계약서 독소조항 11개와 수정 문구",
       "price": 21000,
@@ -916,7 +916,7 @@
     {
       "id": "interior-defect",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/913214",
       "title": "인테리어 하자보수: 잔금 유보와 감액 정산 기준",
       "price": 19000,
@@ -931,7 +931,7 @@
     {
       "id": "rent-eviction",
       "cat": "tax",
-      "status": "review",
+      "status": "sale",
       "kmong": "https://kmong.com/gig/913227",
       "title": "월세 연체 명도: 보증금 정산 순서표",
       "price": 19000,
