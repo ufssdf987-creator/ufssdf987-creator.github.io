@@ -59,7 +59,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=1.7.7">
+<link rel="stylesheet" href="styles.css?v=1.7.8">
 <script>
   /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
   (function () {
@@ -1278,7 +1278,7 @@
     <p class="footer-meta">
       <span>기준일 <time id="dataDate" datetime="2026-12-14">2026-12-14</time></span>
       <span aria-hidden="true">·</span>
-      <span>v<span id="appVersion">1.7.7</span></span>
+      <span>v<span id="appVersion">1.7.8</span></span>
       <span aria-hidden="true">·</span>
       <span>입력값은 기기 안에만 저장됩니다</span>
     </p>
@@ -1287,6 +1287,61 @@
     
       <p class="pk-legal" style="margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line,rgba(148,163,184,.28));font-size:12.5px;line-height:1.8;color:var(--ink-3,#A39A8E)"><!-- pk-legal/v1 --><a href="/about/" style="color:inherit">소개</a> <span aria-hidden="true">·</span> <a href="/privacy/" style="color:inherit">개인정보처리방침</a> <span aria-hidden="true">·</span> <a href="/contact/" style="color:inherit">문의</a></p>
     </footer>
+</div>
+
+<!-- ═══════════ 시작 전 핵심 4가지 안내 팝업 (v1.7.8) ═══════════
+     방문하면 한 번 뜹니다. ✕ · 배경 · Esc 로 닫으면 다음 방문에 다시 뜹니다.
+     '오늘 하루 보지 않기'를 누른 날은 localStorage(skin.notice.hide) 로 다시 띄우지 않습니다. -->
+<div class="notice" id="noticePopup" role="dialog" aria-modal="true" aria-labelledby="noticeTitle" aria-describedby="noticeDesc" hidden>
+  <div class="notice__veil" data-notice-close></div>
+  <div class="notice__card" tabindex="-1">
+    <button class="notice__x" type="button" data-notice-close aria-label="안내 팝업 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" width="16" height="16"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <p class="notice__kicker">파이업 · 시작 전 확인</p>
+    <h2 class="notice__title" id="noticeTitle">시작 전, <em>이 4가지만</em> 먼저 보세요</h2>
+
+    <ul class="notice__list" id="noticeDesc">
+      <li>
+        <span class="notice__no" aria-hidden="true">1</span>
+        <div class="notice__txt">
+          <strong>다단계 구조가 성립되지 않습니다</strong>
+          <span>1단 실적만 인정 · 월 의무 재구매 0원</span>
+        </div>
+      </li>
+      <li>
+        <span class="notice__no" aria-hidden="true">2</span>
+        <div class="notice__txt">
+          <strong>모집이나 판매를 하지 않아도 수익은 발생합니다</strong>
+          <span>소개 0명이어도 등급 장려금 매일 정산</span>
+        </div>
+      </li>
+      <li>
+        <span class="notice__no" aria-hidden="true">3</span>
+        <div class="notice__txt">
+          <strong>365,000원은 가입비가 아닙니다</strong>
+          <span>직접 쓰는 기초 화장품 1세트 가격</span>
+        </div>
+      </li>
+      <li>
+        <span class="notice__no" aria-hidden="true">4</span>
+        <div class="notice__txt">
+          <strong>무료 가입만으로는 수익이 발생하지 않습니다</strong>
+          <span>본인 세트 구매·승인 후 정산 시작</span>
+        </div>
+      </li>
+    </ul>
+
+    <div class="notice__btns">
+      <button class="notice__btn notice__btn--ghost" type="button" data-notice-go="#proof" data-ga-cta data-ga-kind="proof" data-ga-pos="notice-popup-proof">실계좌·구조 보기</button>
+      <a class="notice__btn notice__btn--primary" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-kind="signup" data-ga-pos="notice-popup-signup">
+        무료 가입 바로가기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <button class="notice__hide" type="button" data-notice-hide>오늘 하루 보지 않기</button>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1321,8 +1376,8 @@
   </div>
 </noscript>
 
-<script src="config.js?v=1.7.7"></script>
-<script src="app.js?v=1.7.7"></script>
+<script src="config.js?v=1.7.8"></script>
+<script src="app.js?v=1.7.8"></script>
 <script src="../pk-theme.js" defer></script>
 <script>
 /* pk-enhance/v3 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치

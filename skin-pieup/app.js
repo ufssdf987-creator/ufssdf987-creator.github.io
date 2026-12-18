@@ -755,6 +755,86 @@
     window.addEventListener('resize', set);
   }
 
+  /* ── 시작 전 핵심 4가지 안내 팝업 (v1.7.8) ────────────────────────
+     방문하면 한 번 뜹니다. ✕ · 배경 · Esc 로 닫으면 다음 방문에 다시 뜨고,
+     '오늘 하루 보지 않기'를 누른 날은 localStorage(skin.notice.hide) 에 날짜를 남겨 하루 동안 숨깁니다. */
+  function initNoticePopup() {
+    var pop = $('#noticePopup');
+    if (!pop || !pop.hidden) return;
+    var KEY = 'skin.notice.hide';
+    function today() {
+      var d = new Date();
+      var m = d.getMonth() + 1, day = d.getDate();
+      return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+    }
+    try {
+      if (localStorage.getItem(KEY) === today()) return;
+    } catch (e) { /* 저장소를 못 읽으면 그냥 띄웁니다 */ }
+
+    var card = $('.notice__card', pop);
+    var lastFocus = null;
+    var opened = false;
+
+    function close() {
+      if (!opened) return;
+      opened = false;
+      pop.hidden = true;
+      document.body.classList.remove('notice-open');
+      if (lastFocus && lastFocus.focus) {
+        try { lastFocus.focus({ preventScroll: true }); } catch (e) { lastFocus.focus(); }
+      }
+    }
+
+    function hideToday() {
+      try { localStorage.setItem(KEY, today()); } catch (e) { /* 무시 */ }
+      close();
+    }
+
+    function reveal(targetSel) {
+      close();
+      var target = $(targetSel);
+      if (!target) return;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try {
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      } catch (e) { target.scrollIntoView(); }
+    }
+
+    $$('[data-notice-close]', pop).forEach(function (el) {
+      el.addEventListener('click', close);
+    });
+    $$('[data-notice-hide]', pop).forEach(function (el) {
+      el.addEventListener('click', hideToday);
+    });
+    $$('[data-notice-go]', pop).forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        reveal(el.getAttribute('data-notice-go'));
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!opened) return;
+      if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); close(); return; }
+      if (e.key !== 'Tab' || !card) return;
+      var items = $$('a[href], button', card).filter(function (el) { return !el.disabled; });
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === card)) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
+    });
+
+    lastFocus = document.activeElement;
+    pop.hidden = false;
+    document.body.classList.add('notice-open');
+    opened = true;
+    if (card) { try { card.focus({ preventScroll: true }); } catch (e) { /* 구형 브라우저 무시 */ } }
+    track('notice_popup_view', { popup: 'start-check-4' });
+  }
+
   /* ── 시작 ───────────────────────────────────────────────────────── */
   function init() {
     renderRoutine();
@@ -766,6 +846,7 @@
     syncAnchorOffset();
     initTheme();
     initEvents();
+    initNoticePopup();
     initStickyCta();
     var v = $('#appVersion');
     if (v && CFG.version) v.textContent = CFG.version;
