@@ -1,0 +1,33 @@
+{
+  "name": "가상자산(코인) 양도소득세 계산기 | 이안이아빠 생활 계산기",
+  "short_name": "코인 양도세",
+  "description": "코인 양도차익을 넣으면 250만원 공제, 20%+지방소득세 2%=22%, 2028-12-31 시가 의제취득가액, 취득가액 확인 곤란 50% 의제, 코인별 손익통산, 3년 이월결손금까지 계산합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

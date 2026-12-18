@@ -103,6 +103,7 @@
 | [배당소득세 계산기](https://ufssdf987-creator.github.io/dividend-tax/) | 15.4% 원천징수, 금융소득 2,000만원 종합과세, 건보료 |
 | [월배당 목표 계산기](https://ufssdf987-creator.github.io/dividend-goal/) | 목표 세후 월배당까지 필요 투자금, ISA·연금 절세, 건보료 2,000만원 |
 | [해외주식 양도소득세 계산기](https://ufssdf987-creator.github.io/stock-tax/) | 22%, 250만원 공제, 손익통산 |
+| [가상자산(코인) 양도소득세 계산기](https://ufssdf987-creator.github.io/coin-tax/) | 2029년 시행 가상자산 과세: 연 250만원 공제 후 소득세 20%+지방세 2%(22%), 2028-12-31 시가 의제취득가액, 취득가액 확인 곤란 50% 의제, 코인별 손익통산, 3년 이월결손금, 코인 교환 양도금액 |
 | [연금저축·IRP 계산기](https://ufssdf987-creator.github.io/pension-tax/) | 세액공제 900만원, 연금수령한도·연금소득세 |
 | [은퇴자금 계산기](https://ufssdf987-creator.github.io/retire-simulation/) | 은퇴 시점 총자산, 자산 고갈 나이 시뮬레이션 |
 | [해외여행 경비 계산기](https://ufssdf987-creator.github.io/travel-budget/) | 항공·숙박·식비·쇼핑 총경비, 트래블카드, 면세 800달러 |
