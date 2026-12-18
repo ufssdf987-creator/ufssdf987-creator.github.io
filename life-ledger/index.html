@@ -257,12 +257,14 @@
             <button type="button" data-addtype="saving" aria-pressed="false">저축</button>
           </div>
           <div class="field">
-            <span class="field-head"><label for="inCat">대분류</label><button type="button" class="field-add" data-quick-add="cat">+ 추가</button></span>
-            <select id="inCat"></select>
+            <span class="field-head"><span class="field-label" id="inCatLabel">대분류</span><button type="button" class="field-add" data-quick-add="cat">+ 추가</button></span>
+            <button type="button" class="cat-pick-trigger" id="inCatPick" aria-haspopup="dialog" aria-labelledby="inCatLabel inCatValue"><span class="cat-pick-value" id="inCatValue">대분류 선택</span><span class="cat-pick-arrow" aria-hidden="true">›</span></button>
+            <select id="inCat" class="cat-pick-native" tabindex="-1" aria-hidden="true"></select>
           </div>
           <div class="field">
-            <span class="field-head"><label for="inSub">소분류</label><button type="button" class="field-add" data-quick-add="sub">+ 추가</button></span>
-            <select id="inSub" autocomplete="off"></select>
+            <span class="field-head"><span class="field-label" id="inSubLabel">소분류</span><button type="button" class="field-add" data-quick-add="sub">+ 추가</button></span>
+            <button type="button" class="cat-pick-trigger" id="inSubPick" aria-haspopup="dialog" aria-labelledby="inSubLabel inSubValue"><span class="cat-pick-value is-empty" id="inSubValue">(소분류 없음)</span><span class="cat-pick-arrow" aria-hidden="true">›</span></button>
+            <select id="inSub" class="cat-pick-native" tabindex="-1" aria-hidden="true" autocomplete="off"></select>
             <input type="text" id="inSubNew" maxlength="20" autocomplete="off" placeholder="새 소분류 이름 (예: 장보기)" hidden>
           </div>
           <div class="field full">
@@ -928,9 +930,9 @@
     <!-- pk-profit/v1 — 오늘의 1등 특가 + 파이업 1줄 수익 배관 -->
     <aside class="pk-profit" aria-label="오늘의 특가와 부업 정보">
       <div class="pk-profit-inner">
-        <a class="pk-profit-row pk-profit-deal" href="https://link.coupang.com/a/jzeJgBbcbs" target="_blank" rel="sponsored noopener noreferrer">
+        <a class="pk-profit-row pk-profit-deal" href="https://ufssdf987-creator.github.io/deals/">
           <span class="pk-profit-tag">오늘 1등</span>
-          <span class="pk-profit-text">🔥 오늘 쿠팡 최대 70% 특가: 데니그리스 유기농 사과 식초 1L 보러 가기 →</span>
+          <span class="pk-profit-text">🔥 오늘의 쿠팡 특가 8종 보러 가기 →</span>
         </a>
         <a class="pk-profit-row pk-profit-pieup" href="https://ufssdf987-creator.github.io/skin-pieup/">
           <span class="pk-profit-tag">부업</span>
@@ -993,6 +995,23 @@
         <button type="submit" class="btn-primary">저장</button>
       </div>
     </form>
+  </div>
+</div>
+
+<!-- 2단계 카테고리 선택: 대분류를 한 번 누르면 바로 이 대분류의 소분류 목록으로 전환됩니다. -->
+<div class="catpick" id="catPicker" role="dialog" aria-modal="true" aria-labelledby="catPickTitle" hidden>
+  <div class="catpick__panel">
+    <div class="catpick__head">
+      <button type="button" class="catpick__back" id="catPickBack" hidden>← 대분류 다시 고르기</button>
+      <h2 class="catpick__title" id="catPickTitle">대분류 선택</h2>
+      <button type="button" class="catpick__close" id="catPickClose" aria-label="닫기">×</button>
+    </div>
+    <p class="catpick__crumb" id="catPickCrumb" hidden></p>
+    <div class="catpick__list" id="catPickList"></div>
+    <div class="catpick__new" id="catPickNew" hidden>
+      <input type="text" id="catPickNewInput" maxlength="20" autocomplete="off" placeholder="새 소분류 이름 (예: 장보기)" aria-label="새 소분류 이름">
+      <button type="button" class="btn-primary" id="catPickNewAdd">추가하고 선택</button>
+    </div>
   </div>
 </div>
 

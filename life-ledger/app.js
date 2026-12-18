@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.2.1';
+  var VERSION = '1.2.2';
   var KEY = 'lifeLedger.v1';
   var SIDE_KEY = 'sideLedger.v1';   // 같은 사이트의 /side-ledger/ 저장 키 (읽기 전용)
   var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
@@ -1759,6 +1759,7 @@
     });
     renderQuickMethods();
     syncInstallment();
+    syncCatTriggers();
   }
 
   /* 할부 칸 — 지출 + 신용카드일 때만 보입니다(현금·체크·계좌이체·수입·저축은 숨김).
@@ -2356,9 +2357,25 @@
     html += '<option value="' + SUB_NEW + '">＋ 새 소분류 직접 입력</option>';
     return html;
   }
+  /* 대분류·소분류 칸은 버튼(트리거)으로 보여 주고, 실제 값은 숨긴 <select> 에 그대로 담아
+     저장·검증 코드와 기존 데이터 구조를 바꾸지 않습니다. 누르면 2단계 카테고리 선택 시트가 열립니다. */
+  function catPickTriggerHtml(name, valueText, empty) {
+    return '<button type="button" class="cat-pick-trigger" data-cat-pick="' + name + '" aria-haspopup="dialog">'
+      + '<span class="cat-pick-value' + (empty ? ' is-empty' : '') + '" data-cat-pick-value="' + name + '">' + escapeHtml(valueText) + '</span>'
+      + '<span class="cat-pick-arrow" aria-hidden="true">›</span></button>';
+  }
+  function catSelectField(label, name, optionsHtml, currentCatId, full, attrs) {
+    var cat = findCat(currentCatId);
+    return '<div class="sheet-field' + (full === false ? '' : ' full') + '">'
+      + '<span>' + escapeHtml(label) + '</span>'
+      + catPickTriggerHtml(name, cat ? cat.name : '대분류 선택', !cat)
+      + '<select name="' + name + '" autocomplete="off" hidden ' + (attrs || '') + '>' + optionsHtml + '</select></div>';
+  }
   function subSelectField(cat, current) {
-    return '<label class="sheet-field"><span>소분류</span>'
-      + '<select name="sub" autocomplete="off" data-sub-select>' + subOptionsHtml(cat, current, true) + '</select></label>'
+    var cur = String(current == null ? '' : current);
+    return '<div class="sheet-field full"><span>소분류</span>'
+      + catPickTriggerHtml('sub', cur || '(소분류 없음)', !cur)
+      + '<select name="sub" autocomplete="off" hidden data-sub-select>' + subOptionsHtml(cat, current, true) + '</select></div>'
       + '<label class="sheet-field full" data-sub-new hidden><span>' + (cat ? escapeHtml(cat.name) + ' · ' : '') + '새 소분류</span>'
       + '<input type="text" name="subNew" maxlength="20" autocomplete="off" placeholder="예: 피클"></label>';
   }
@@ -2406,6 +2423,9 @@
     $('sheetTitle').textContent = title;
     $('sheetFields').innerHTML = html;
     $$('#sheetFields input[data-money]').forEach(function (i) { attachMoneyFormat(i); });
+    $$('#sheetFields [data-cat-pick]').forEach(function (b) {
+      b.addEventListener('click', function () { openSheetCatPicker(b.getAttribute('data-cat-pick')); });
+    });
     $('editSheet').hidden = false;
     document.body.style.overflow = 'hidden';
     sheetSubmit = onSubmit;
@@ -2425,6 +2445,268 @@
       data[el.name] = el.value;
     });
     return data;
+  }
+
+  /* ── 2단계 카테고리 선택 시트 ──────────────────────────
+     대분류를 한 번 누르면 그 대분류에 맞는 소분류 목록으로 바로 넘어갑니다.
+     · 1단계: 지금 구분(지출/수입/저축)에 맞는 대분류 목록
+     · 2단계: ‘← 대분류 다시 고르기’ + 고른 대분류 이름 + 그 대분류의 소분류 목록
+     소분류를 누르면 값이 반영되고 닫힙니다. ‘＋ 새 소분류 직접 입력’은 그 자리에서 추가·선택합니다. */
+  var catPick = null;
+
+  function catPickGroupsForAdd(type) {
+    if (type === 'expense') {
+      return [{ label: '비고정비', cats: catsByType('variable') }, { label: '고정비', cats: catsByType('fixed') }];
+    }
+    return [{ label: null, cats: catsByType(type) }];
+  }
+  function catPickGroupsForSheet(fixedOnly) {
+    var order = fixedOnly ? ['fixed', 'saving'] : ['variable', 'fixed', 'saving', 'income'];
+    var labels = { variable: '비고정비', fixed: '고정비', saving: fixedOnly ? '고정저축' : '저축', income: '수입' };
+    return order.map(function (t) { return { label: labels[t], cats: catsByType(t) }; })
+      .filter(function (g) { return g.cats.length; });
+  }
+
+  function openCatPicker(cfg) {
+    var root = $('catPicker');
+    if (!root) return;
+    catPick = {
+      groups: cfg.groups || [],
+      catId: cfg.catId || '',
+      sub: String(cfg.sub == null ? '' : cfg.sub),
+      keepLegacy: !!cfg.keepLegacy,
+      onCommit: cfg.onCommit,
+      restoreFocus: document.activeElement
+    };
+    var step = (cfg.startStep === 2 && findCat(catPick.catId)) ? 2 : 1;
+    pickNewHide();
+    root.hidden = false;
+    document.body.style.overflow = 'hidden';
+    renderCatPick(step, 0);
+  }
+
+  function closeCatPicker() {
+    var root = $('catPicker');
+    if (!root || root.hidden) return;
+    root.hidden = true;
+    pickNewHide();
+    var restore = catPick && catPick.restoreFocus;
+    catPick = null;
+    /* 편집 시트 위에 겹쳐 열렸을 때는 시트가 아직 열려 있으므로 본문 스크롤 잠금을 풀지 않습니다. */
+    if ($('editSheet').hidden) document.body.style.overflow = '';
+    if (restore && restore.focus) { try { restore.focus(); } catch (e) { /* 무시 */ } }
+  }
+
+  function pickNewHide() {
+    var box = $('catPickNew');
+    if (box) box.hidden = true;
+    var inp = $('catPickNewInput');
+    if (inp) inp.value = '';
+  }
+  function pickNewOpen() {
+    var box = $('catPickNew');
+    if (!box) return;
+    box.hidden = false;
+    var inp = $('catPickNewInput');
+    if (inp) {
+      inp.value = '';
+      setTimeout(function () { try { inp.focus(); } catch (e) { /* 무시 */ } }, 30);
+    }
+    try { box.scrollIntoView({ block: 'nearest' }); } catch (e) { /* 무시 */ }
+  }
+
+  function renderCatPick(step, dir) {
+    if (!catPick) return;
+    var title = $('catPickTitle');
+    var crumb = $('catPickCrumb');
+    var back = $('catPickBack');
+    var list = $('catPickList');
+    if (!list) return;
+    pickNewHide();
+    var html = '';
+    if (step === 2) {
+      var cat = findCat(catPick.catId);
+      if (!cat) { renderCatPick(1, -1); return; }
+      var cur = catPick.sub;
+      var legacy = catPick.keepLegacy && cur && cat.subs.indexOf(cur) < 0;
+      title.textContent = cat.name;
+      crumb.hidden = false;
+      crumb.textContent = '소분류 선택 · ' + (TYPE_LABEL[cat.type] || '');
+      back.hidden = false;
+      html += '<button type="button" class="catpick__item catpick__item--none' + (cur === '' ? ' is-current' : '') + '" data-cat-sub="">'
+        + '<span class="catpick__name">(소분류 없음)</span>'
+        + (cur === '' ? '<span class="catpick__check" aria-hidden="true">✓</span>' : '') + '</button>';
+      if (legacy) {
+        html += '<button type="button" class="catpick__item is-current" data-cat-sub="' + escapeHtml(cur) + '">'
+          + '<span class="catpick__name">' + escapeHtml(cur) + '</span>'
+          + '<span class="catpick__meta">이전 값</span>'
+          + '<span class="catpick__check" aria-hidden="true">✓</span></button>';
+      }
+      cat.subs.forEach(function (s) {
+        var on = s === cur;
+        html += '<button type="button" class="catpick__item' + (on ? ' is-current' : '') + '" data-cat-sub="' + escapeHtml(s) + '">'
+          + '<span class="catpick__name">' + escapeHtml(s) + '</span>'
+          + (on ? '<span class="catpick__check" aria-hidden="true">✓</span>' : '') + '</button>';
+      });
+      html += '<button type="button" class="catpick__item catpick__item--new" data-cat-sub-new="1">'
+        + '<span class="catpick__name">＋ 새 소분류 직접 입력</span></button>';
+    } else {
+      title.textContent = '대분류 선택';
+      crumb.hidden = true;
+      back.hidden = true;
+      var firstGroup = true;
+      catPick.groups.forEach(function (g) {
+        if (!g.cats || !g.cats.length) return;
+        if (g.label) html += '<div class="catpick__group' + (firstGroup ? ' is-first' : '') + '">' + escapeHtml(g.label) + '</div>';
+        firstGroup = false;
+        g.cats.forEach(function (c) {
+          var on = c.id === catPick.catId;
+          html += '<button type="button" class="catpick__item' + (on ? ' is-current' : '') + '" data-cat-id="' + escapeHtml(c.id) + '">'
+            + '<span class="catpick__name">' + escapeHtml(c.name) + '</span>'
+            + '<span class="catpick__meta">' + ((c.subs && c.subs.length) ? '소분류 ' + c.subs.length : '소분류 없음') + '</span>'
+            + (on ? '<span class="catpick__check" aria-hidden="true">✓</span>' : '<span class="catpick__chev" aria-hidden="true">›</span>')
+            + '</button>';
+        });
+      });
+      if (!html) html = '<p class="catpick__empty">고를 수 있는 대분류가 없습니다. ‘+ 추가’로 먼저 만들어 주세요.</p>';
+    }
+    list.innerHTML = html;
+    list.classList.remove('anim-fwd', 'anim-back');
+    if (dir) {
+      void list.offsetWidth;
+      list.classList.add(dir > 0 ? 'anim-fwd' : 'anim-back');
+    }
+    var panel = list.parentNode;
+    if (panel && panel.scrollTop) panel.scrollTop = 0;
+    var focusEl = list.querySelector('.catpick__item.is-current') || list.querySelector('.catpick__item');
+    if (focusEl) setTimeout(function () { try { focusEl.focus({ preventScroll: true }); } catch (e) { /* 무시 */ } }, 30);
+  }
+
+  function pickCat(catId) {
+    if (!catPick) return;
+    if (catPick.catId !== catId) catPick.sub = '';
+    catPick.catId = catId;
+    renderCatPick(2, 1);
+  }
+
+  function commitCatPick(sub) {
+    if (!catPick) return;
+    var cat = findCat(catPick.catId);
+    if (!cat) return;
+    var onCommit = catPick.onCommit;
+    var val = String(sub == null ? '' : sub).trim().slice(0, 20);
+    closeCatPicker();
+    if (onCommit) onCommit(cat, val);
+  }
+
+  function addCatPickSub() {
+    if (!catPick) return;
+    var cat = findCat(catPick.catId);
+    if (!cat) return;
+    var inp = $('catPickNewInput');
+    var name = inp ? inp.value.trim().slice(0, 20) : '';
+    if (!name) { toast('새 소분류 이름을 입력해 주세요.'); if (inp) inp.focus(); return; }
+    var isNew = cat.subs.indexOf(name) < 0;
+    var catLabel = cat.name;
+    if (isNew) cat.subs.push(name);
+    commitCatPick(name);
+    if (isNew) {
+      toast('‘' + catLabel + '’에 소분류 ‘' + name + '’을(를) 추가했습니다.');
+      render();
+    }
+  }
+
+  /* 입력 폼(+추가 폼)의 대분류·소분류 트리거를 엽니다. */
+  function openAddCatPicker(startStep) {
+    var type = ui.addType === 'income' ? 'income' : ui.addType === 'saving' ? 'saving' : 'expense';
+    openCatPicker({
+      groups: catPickGroupsForAdd(type),
+      catId: $('inCat').value,
+      sub: $('inSub').value === SUB_NEW ? '' : $('inSub').value,
+      keepLegacy: false,
+      startStep: startStep || 1,
+      onCommit: function (cat, sub) {
+        $('inCat').value = cat.id;
+        syncAddForm();
+        var subSel = $('inSub');
+        subSel.innerHTML = subOptionsHtml(cat, sub, false);
+        subSel.value = sub || '';
+        var subNew = $('inSubNew');
+        if (subNew) { subNew.hidden = true; subNew.value = ''; }
+        syncCatTriggers();
+      }
+    });
+  }
+
+  /* 입력 폼의 대분류·소분류 버튼 글자를 숨긴 <select> 값과 맞춥니다. */
+  function syncCatTriggers() {
+    var catVal = $('inCatValue');
+    if (catVal) {
+      var cat = findCat($('inCat').value);
+      catVal.textContent = cat ? cat.name : '대분류 선택';
+      catVal.classList.toggle('is-empty', !cat);
+    }
+    var subVal = $('inSubValue');
+    if (subVal) {
+      var v = $('inSub').value;
+      var txt;
+      if (v === SUB_NEW) {
+        var typed = (($('inSubNew') && $('inSubNew').value) || '').trim();
+        txt = typed ? typed + ' (새 소분류)' : '새 소분류 직접 입력';
+      } else {
+        txt = v || '(소분류 없음)';
+      }
+      subVal.textContent = txt;
+      subVal.classList.toggle('is-empty', !v || v === SUB_NEW);
+    }
+  }
+
+  /* 편집 시트(#sheetFields)의 대분류·소분류 트리거 — 2단계 선택 시트를 엽니다. */
+  function openSheetCatPicker(name) {
+    var fields = $('sheetFields');
+    if (!fields) return;
+    var catSel = fields.querySelector('select[name="catId"]');
+    var subSel = fields.querySelector('select[name="sub"]');
+    if (!catSel || !subSel) return;
+    var fixedOnly = catSel.getAttribute('data-cat-scope') === 'fixed';
+    openCatPicker({
+      groups: catPickGroupsForSheet(fixedOnly),
+      catId: catSel.value,
+      sub: subSel.value === SUB_NEW ? '' : subSel.value,
+      keepLegacy: true,
+      startStep: name === 'sub' ? 2 : 1,
+      onCommit: function (cat, sub) {
+        catSel.value = cat.id;
+        subSel.innerHTML = subOptionsHtml(cat, sub, true);
+        subSel.value = sub || '';
+        syncSubNewField(subSel, fields.querySelector('[data-sub-new]'));
+        updateSheetPickLabels();
+      }
+    });
+  }
+  function updateSheetPickLabels() {
+    var fields = $('sheetFields');
+    if (!fields) return;
+    var catSel = fields.querySelector('select[name="catId"]');
+    var subSel = fields.querySelector('select[name="sub"]');
+    if (!catSel || !subSel) return;
+    var cat = findCat(catSel.value);
+    var catVal = fields.querySelector('[data-cat-pick-value="catId"]');
+    if (catVal) {
+      catVal.textContent = cat ? cat.name : '대분류 선택';
+      catVal.classList.toggle('is-empty', !cat);
+    }
+    var subVal = fields.querySelector('[data-cat-pick-value="sub"]');
+    if (subVal) {
+      var sv = subSel.value;
+      subVal.textContent = sv === SUB_NEW ? '새 소분류 직접 입력' : (sv || '(소분류 없음)');
+      subVal.classList.toggle('is-empty', !sv || sv === SUB_NEW);
+    }
+    var newField = fields.querySelector('[data-sub-new]');
+    if (newField) {
+      var span = newField.querySelector('span');
+      if (span) span.textContent = (cat ? cat.name + ' · ' : '') + '새 소분류';
+    }
   }
 
   /* ── 시트: 입력 폼에서 바로 추가 ─────────────────────
@@ -2482,6 +2764,7 @@
         syncAddForm();
         render();
         $('inCat').value = id;
+        syncCatTriggers();
         toast('‘' + name + '’ 대분류를 추가하고 선택했습니다. 소분류도 바로 더할 수 있습니다.');
       });
   }
@@ -2500,6 +2783,7 @@
         syncAddForm();
         render();
         $('inSub').value = name;
+        syncCatTriggers();
         toast('‘' + cat.name + '’에 소분류 ‘' + name + '’을(를) 추가했습니다.');
       });
   }
@@ -2524,7 +2808,7 @@
     openSheet('기록 수정',
       field('날짜', 'date', 'date', t.date)
       + selectField('구분', 'type', typeOpts)
-      + selectField('대분류', 'catId', catOpts, true)
+      + catSelectField('대분류', 'catId', catOpts, t.catId)
       + subSelectField(findCat(t.catId), t.sub)
       + moneyField('금액', 'amount', t.amount)
       + selectField('결제수단', 'methodId', instrumentOptions(t.methodId))
@@ -2650,6 +2934,7 @@
       if ($('inSub').value !== sub && catNow && catNow.subs.indexOf(sub) >= 0) $('inSub').value = sub;
       if ($('inSub').value !== sub && $('inSubNew')) { $('inSub').value = SUB_NEW; $('inSubNew').hidden = false; $('inSubNew').value = sub; }
     }
+    syncCatTriggers();
     toast('복사한 내역을 채웠습니다. 날짜·금액을 확인하고 ‘기록 추가하기’를 누르세요.');
     var card = $('addCard');
     if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2677,7 +2962,7 @@
       + moneyField('금액', 'amount', f.amount)
       + selectField('출금일', 'day', dayOpts)
       + selectField('결제수단', 'methodId', instrumentOptions(f.methodId))
-      + selectField('대분류', 'catId', catOpts, true)
+      + catSelectField('대분류', 'catId', catOpts, f.catId, true, 'data-cat-scope="fixed"')
       + subSelectField(findCat(f.catId), f.sub || '')
       + '<p class="sheet-hint">한 번 등록하면 어느 달을 열어도 그 달 출금일에 자동 적용됩니다. 29~31일은 그달 마지막 날로 보정되고, 이번 달만 금액을 바꾸거나 건너뛰려면 목록의 ‘이번 달’을 누르세요. 저축 대분류를 고르면 고정저축으로 잡힙니다.</p>',
       function (v) {
@@ -3421,10 +3706,35 @@
     $('inSub').addEventListener('change', function () {
       var on = this.value === SUB_NEW;
       var inp = $('inSubNew');
-      if (!inp) return;
-      inp.hidden = !on;
-      if (on) { try { inp.focus(); } catch (e) { /* 무시 */ } } else { inp.value = ''; }
+      if (inp) {
+        inp.hidden = !on;
+        if (on) { try { inp.focus(); } catch (e) { /* 무시 */ } } else { inp.value = ''; }
+      }
+      syncCatTriggers();
     });
+    if ($('inSubNew')) $('inSubNew').addEventListener('input', syncCatTriggers);
+
+    /* 2단계 카테고리 선택 시트 — 대분류를 누르면 소분류 목록으로 바로 전환됩니다. */
+    if ($('catPicker')) {
+      $('inCatPick').addEventListener('click', function () { openAddCatPicker(1); });
+      $('inSubPick').addEventListener('click', function () { openAddCatPicker(2); });
+      $('catPickClose').addEventListener('click', closeCatPicker);
+      $('catPickBack').addEventListener('click', function () { renderCatPick(1, -1); });
+      $('catPicker').addEventListener('click', function (ev) { if (ev.target === $('catPicker')) closeCatPicker(); });
+      $('catPickList').addEventListener('click', function (ev) {
+        if (!catPick || !ev.target.closest) return;
+        var newBtn = ev.target.closest('[data-cat-sub-new]');
+        if (newBtn) { pickNewOpen(); return; }
+        var subBtn = ev.target.closest('[data-cat-sub]');
+        if (subBtn) { commitCatPick(subBtn.getAttribute('data-cat-sub')); return; }
+        var catBtn = ev.target.closest('[data-cat-id]');
+        if (catBtn) { pickCat(catBtn.getAttribute('data-cat-id')); }
+      });
+      $('catPickNewAdd').addEventListener('click', addCatPickSub);
+      $('catPickNewInput').addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') { ev.preventDefault(); addCatPickSub(); }
+      });
+    }
     $('addForm').addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-quick-add]');
       if (!b) return;
@@ -3953,6 +4263,7 @@
     });
     document.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') {
+        if ($('catPicker') && !$('catPicker').hidden) { closeCatPicker(); return; }
         if ($('calcSheet') && !$('calcSheet').hidden) { calcClose(); return; }
         if (!$('editSheet').hidden) closeSheet();
         if (!$('installSheet').hidden) closeInstallSheet();
