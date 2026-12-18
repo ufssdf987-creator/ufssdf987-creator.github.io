@@ -739,3 +739,11 @@ section[aria-labelledby="whoTitle"] .data-table.compact td:first-child { white-s
 #deemedTable td:first-child, #unknownTable td:first-child { width: 26%; }
 #deemedTable td:nth-child(2), #unknownTable td:nth-child(2) { white-space: normal; }
 #deemedTable td:nth-child(3) b, #unknownTable td:nth-child(3) b { color: var(--brand-hi); }
+
+/* 390px: '2029년 시행 — 달라지는 것' 표는 칸마다 줄바꿈해 가로 스크롤을 없앤다 */
+section[aria-labelledby="lawTitle"] .data-table.compact th,
+section[aria-labelledby="lawTitle"] .data-table.compact td { white-space: normal; }
+section[aria-labelledby="lawTitle"] .data-table.compact td { padding: 7px 4px; font-size: 12px; }
+section[aria-labelledby="lawTitle"] .data-table.compact td:nth-child(2) { color: var(--text-soft); font-weight: 600; }
+section[aria-labelledby="lawTitle"] .data-table.compact td:nth-child(3) { color: var(--muted); font-weight: 500; font-size: 11px; }
+section[aria-labelledby="lawTitle"] .data-table.compact td:first-child { font-weight: 700; color: var(--ink); }
