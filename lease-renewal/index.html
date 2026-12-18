@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html data-pk-app="lease-renewal" lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) — pk-ga-guard/v1: QA·테스트 접속은 GA4 전송 제외 -->
+<script>
+(function(){
+  var GA4_ID = 'G-VT5ZN84FWQ';
+  var GA4_SRC = 'https://www.googletagmanager.com/gtag/js?id=G-VT5ZN84FWQ';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ window.dataLayer.push(arguments); };
+  var qa = false;
+  try { qa = navigator.webdriver === true || /HeadlessChrome/.test(navigator.userAgent || '') || /[?&]qa=1(?:&|$)/.test(location.search); } catch (e) {}
+  if (!qa) { try { qa = localStorage.getItem('pk_qa') === '1'; } catch (e) {} }
+  if (qa) {
+    window['ga-disable-' + GA4_ID] = true;
+    window.__pkQA = true;
+    window.gtag = function(){};
+    return;
+  }
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = GA4_SRC;
+  document.head.appendChild(s);
+  gtag('js', new Date());
+  gtag('config', 'G-VT5ZN84FWQ');
+})();
+</script>
+<script>/*pk-theme-boot*/try{var t=localStorage.getItem("pickle-theme")||localStorage.getItem("hub-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전세·월세 계약갱신·묵시적 갱신 계산기 | 통보일·5% 상한</title>
+<meta name="description" content="계약 만료일만 넣으면 갱신거절·조건변경 통보 기간(만료 6개월~2개월 전)과 마감일, 묵시적 갱신 성립 여부, 해지 통보 후 3개월 효력 발생일, 계약갱신요구권 5% 증액 상한(전환율 5.25%)을 한 번에 계산합니다.">
+<meta name="keywords" content="계약갱신 계산기, 묵시적 갱신, 전세 계약 만료 통보, 월세 계약 갱신, 갱신거절 통보 기간, 만료 6개월 전 2개월 전, 묵시적 갱신 해지 3개월, 계약갱신요구권, 5% 상한, 전월세전환율 5.25%, 전세 반전세 전환, 보증금 반환일 계산, 주택임대차보호법 제6조 제6조의2 제6조의3 제7조">
+<meta name="author" content="이안이 아빠의 공간">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ufssdf987-creator.github.io/lease-renewal/">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="계약갱신">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이안이아빠 생활 계산기">
+<meta property="og:title" content="계약 만료 2개월 전 통보 놓치면 2년 더 — 계약갱신·묵시적 갱신 계산기">
+<meta property="og:description" content="만료일만 넣으면 통보 마감일(만료 6~2개월 전), 묵시적 갱신 성립 여부, 해지 통보 후 3개월 효력 발생일, 갱신 5% 상한을 날짜·금액으로 계산합니다.">
+<meta property="og:url" content="https://ufssdf987-creator.github.io/lease-renewal/">
+<meta property="og:image" content="https://ufssdf987-creator.github.io/lease-renewal/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="전세·월세 계약갱신·묵시적 갱신 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="전세·월세 계약갱신·묵시적 갱신 계산기 | 통보일·5% 상한">
+<meta name="twitter:description" content="만료 6~2개월 전 통보 마감일, 묵시적 갱신 해지 3개월 효력일, 계약갱신요구권 5% 상한과 전환율 5.25%까지 한 번에.">
+<meta name="twitter:image" content="https://ufssdf987-creator.github.io/lease-renewal/icons/og-image.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "전세·월세 계약갱신·묵시적 갱신 계산기 (2026년 기준)",
+  "url": "https://ufssdf987-creator.github.io/lease-renewal/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "계약 만료일을 넣으면 주택임대차보호법 제6조의 갱신거절·조건변경 통보 기간(만료 6개월 전~2개월 전)과 마감일, 묵시적 갱신 성립 여부, 제6조의2의 해지 통보 후 3개월 효력 발생일, 제6조의3·제7조의 계약갱신요구권 5% 증액 상한을 전월세전환율 5.25% 기준으로 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "갱신거절·조건변경 통보 가능 기간(만료 6개월 전~2개월 전)과 도달 마감일",
+    "묵시적 갱신 성립 여부와 갱신 시 새 만료일(만료일 + 2년)",
+    "묵시적 갱신 후 해지 통지 도달일 + 3개월 효력 발생일(초일 불산입)",
+    "계약갱신요구권 1회·2년과 정당한 거절 사유 안내",
+    "보증금·월세 각각 5% 증액 상한과 전월세전환율 5.25% 환산보증금",
+    "전세에서 반전세로 전환할 때의 월세 상한과 임대인 제시 조건 판정"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "계약 만료 2개월 전을 넘기면 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "임대인도 임차인도 기간 안에 갱신거절이나 조건변경을 통지하지 않았다면 같은 조건으로 다시 임대차한 것으로 보고, 존속기간은 2년입니다(주택임대차보호법 제6조). 이때 나가려면 임차인이 해지 통지를 해 임대인이 받은 날부터 3개월이 지나야 효력이 생깁니다(제6조의2)." }
+    },
+    {
+      "@type": "Question",
+      "name": "묵시적 갱신 뒤에도 세입자가 나갈 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "묵시적 갱신된 경우 임차인은 언제든지 해지 통지를 할 수 있고, 임대인이 그 통지를 받은 날부터 3개월이 지나면 효력이 생깁니다(제6조의2). 3개월은 통지 도달일 다음 날부터 세며, 2026년 10월 21일에 도달하면 2027년 1월 21일 24시에 만료되어 1월 22일 0시에 효력이 발생합니다. 임대인에게는 이 해지권이 없습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "임대인이 계약 갱신을 거절할 수 없는 경우가 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "임차인이 만료 6개월 전부터 2개월 전까지 계약갱신을 요구하면 임대인은 정당한 사유 없이 거절하지 못합니다(제6조의3). 2기 차임 연체, 거짓·부정한 방법 임차, 무단 전대, 고의·중과실 파손, 멸실, 재건축·철거, 임대인이나 직계존속·직계비속의 실제 거주, 그 밖에 임차인 의무를 현저히 위반한 중대한 사유가 있으면 거절할 수 있습니다. 갱신요구권은 1회에 한해 행사할 수 있고 갱신기간은 2년입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "갱신할 때 보증금과 월세는 얼마까지 오를 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "계약갱신요구로 갱신되는 임대차는 종전과 같은 조건이되 차임과 보증금은 주택임대차보호법 제7조 범위에서 증감할 수 있습니다. 증액 상한은 약정한 보증금과 차임 각각의 20분의 1, 즉 5%입니다. 5%는 상한일 뿐 의무 인상률이 아니며, 시·도는 조례로 그 범위 안에서 상한을 달리 정할 수 있습니다. 증액 후 1년 이내에는 다시 증액을 청구할 수 없습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "전세를 반전세로 바꿔 달라고 하면 월세는 얼마까지 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "갱신은 종전과 같은 조건으로 하는 것이 원칙이라 전세를 월세로 돌리려면 임차인이 동의해야 합니다. 동의해 전환하는 경우에도 전환 금액에 주택임대차보호법 제7조의2의 전월세전환율을 넘는 월세는 받을 수 없습니다. 2026년 11월 26일 기준금리 3.25%에 2%포인트를 더한 5.25%가 상한이고, 전세 3억원을 5% 올린 3억 1,500만원에서 새 보증금 2억원을 뺀 1억 1,500만원의 월세 상한은 503,125원입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "통지 기간은 보낸 날과 받은 날 중 언제를 기준으로 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "상대방이 있는 의사표시는 상대방에게 도달한 때 효력이 생기므로(민법 제111조) 문자를 보낸 날이나 우편을 부친 날이 아니라 상대방에게 도달한 날이 기준입니다. 마감일 당일에 보내는 것은 위험하니 며칠 앞서 도달시키고, 문자·내용증명처럼 도달 사실을 남길 수 있는 방법을 함께 쓰세요." }
+    }
+  ]
+}
+</script>
+<!-- pk-luxury/v1 — 공통 럭셔리 테마(웜 옵시디언 · 샴페인 브라스) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="../pk-luxury.css">
+<style id="pkNextStyle">
+.pk-next{max-width:960px;margin:28px auto 0;padding:18px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:12px}
+.pk-next-kicker{margin:0 0 4px;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand, #C5A46D)}
+.pk-next h2{margin:0 0 6px;font-size:18.5px;line-height:1.35;letter-spacing:-.02em}
+.pk-next-sub{margin:0 0 14px;font-size:13.5px;line-height:1.6;opacity:.72}
+.pk-next-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:520px){.pk-next-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.pk-next-card{display:block;padding:14px 16px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:10px;background:var(--brand-soft, rgba(197,164,109,.08));text-decoration:none;color:inherit}
+.pk-next-card:hover,.pk-next-card:focus-visible{border-color:var(--brand, #C5A46D)}
+.pk-next-card strong{display:block;font-size:14.5px;line-height:1.4}
+.pk-next-card span{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;opacity:.72}
+</style>
+<style id="pkProfitStyle">
+.pk-profit{width:100%;max-width:960px;margin:20px auto 0;padding:0 16px;box-sizing:border-box}
+.pk-profit-inner{display:flex;flex-direction:column;gap:9px;padding:14px 16px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:12px;background:linear-gradient(135deg, rgba(197,164,109,.07), rgba(217,119,87,.06))}
+.pk-profit-row{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.55;font-weight:700;color:inherit;text-decoration:none}
+.pk-profit-row:hover .pk-profit-text,.pk-profit-row:focus-visible .pk-profit-text{text-decoration:underline}
+.pk-profit-tag{flex:0 0 auto;margin-top:2px;padding:2px 7px;border-radius:4px;background:var(--brand, #C5A46D);color:var(--on-brand, #141311);font-size:10.5px;font-weight:800;letter-spacing:.02em}
+.pk-profit-pieup .pk-profit-tag{background:var(--coral, #D97757);color:#fff}
+.pk-profit-note{margin:0;font-size:11px;line-height:1.5;opacity:.62}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="app-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true">🏠</span>
+      <span class="brand-text">
+        <strong>이안이아빠 생활 계산기</strong>
+        <span>계약갱신·묵시적 갱신</span>
+      </span>
+    </a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <p class="eyebrow">주택임대차보호법 제6조·제6조의2·제6조의3 · 2026년 12월 기준</p>
+    <h1>만료 2개월 전 통보<br>놓치면 2년 더</h1>
+    <p class="lede">집주인은 만료 <b>6개월 전부터 2개월 전</b>까지, 세입자는 <b>2개월 전</b>까지 통지해야 묵시적 갱신을 막습니다. 그 안에 아무 말이 없으면 같은 조건으로 <b>2년 자동 갱신</b>. 통보 마감일·해지 효력일·5% 상한을 날짜와 금액으로 바로 계산합니다.</p>
+    <ul class="facts">
+      <li><b>6~2개월</b><span>임대인 갱신거절·조건변경<br>통보 가능 기간</span></li>
+      <li><b>2개월</b><span>임차인 통지 마감<br>갱신요구 시작·마감</span></li>
+      <li><b>3개월</b><span>묵시적 갱신 뒤<br>해지 통보 → 효력 발생</span></li>
+      <li><b>5%</b><span>보증금·월세 각각<br>갱신 증액 상한</span></li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="inputTitle">
+    <div class="card-head">
+      <h2 id="inputTitle">내 계약 넣기</h2>
+      <span class="hint">만료일 · 통지일 · 금액</span>
+    </div>
+
+    <p class="section-label">1. 계약 기간</p>
+    <div class="fields three">
+      <div class="field">
+        <label for="startDate">계약 시작일</label>
+        <div class="input-wrap">
+          <input id="startDate" name="startDate" type="date" autocomplete="off">
+        </div>
+        <span class="sub">계약서에 적힌 임대차 시작일입니다.</span>
+      </div>
+      <div class="field">
+        <label for="endDate">계약 종료일 <span class="opt">(만료일)</span></label>
+        <div class="input-wrap">
+          <input id="endDate" name="endDate" type="date" autocomplete="off">
+        </div>
+        <span class="sub">계약서의 마지막 날입니다. 6개월·2개월은 이 날에서 거꾸로 셉니다.</span>
+      </div>
+      <div class="field">
+        <label for="baseDate">기준일 <span class="opt">(오늘)</span></label>
+        <div class="input-wrap">
+          <input id="baseDate" name="baseDate" type="date" autocomplete="off">
+        </div>
+        <span class="sub">D-day와 지금 어느 구간인지 판정합니다.</span>
+      </div>
+    </div>
+    <p class="note-strip" id="contractNote">계약기간은 2년(24개월)입니다. 만료일 2027-02-28 기준으로 통보 기간을 계산합니다.</p>
+
+    <p class="section-label">2. 묵시적 갱신 후 해지 통지 <span class="opt">(선택)</span></p>
+    <div class="fields">
+      <div class="field">
+        <label for="receiveDate">해지 통지 도달일</label>
+        <div class="input-wrap">
+          <input id="receiveDate" name="receiveDate" type="date" autocomplete="off">
+        </div>
+        <span class="sub">임대인이 임차인의 해지 통지를 <b>받은 날</b>입니다. 이 날부터 3개월이 지나면 효력이 생깁니다. 비워 두면 계산하지 않습니다.</span>
+      </div>
+    </div>
+    <p class="note-strip">묵시적 갱신된 계약은 임차인만 언제든 해지할 수 있습니다(제6조의2). 통지를 보낸 날이 아니라 <b>임대인이 받은 날</b>이 기준입니다.</p>
+
+    <p class="section-label">3. 갱신 조건 — 보증금·월세</p>
+    <div class="fields">
+      <div class="field">
+        <label for="deposit">기존 보증금</label>
+        <div class="input-wrap">
+          <input id="deposit" name="deposit" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 300,000,000">
+          <span class="unit">원</span>
+        </div>
+        <span class="sub">전세면 전세보증금, 월세·반전세면 월세보증금입니다.</span>
+      </div>
+      <div class="field">
+        <label for="monthlyRent">기존 월세</label>
+        <div class="input-wrap">
+          <input id="monthlyRent" name="monthlyRent" type="text" inputmode="numeric" autocomplete="off" placeholder="전세면 0 또는 비움">
+          <span class="unit">원</span>
+        </div>
+        <span class="sub">전세는 <b>0</b>(또는 비움)으로 두면 됩니다.</span>
+      </div>
+    </div>
+
+    <details class="advanced" id="advBox">
+      <summary>임대인이 제시한 갱신 조건 확인하기 (선택)</summary>
+      <div class="fields">
+        <div class="field">
+          <label for="newDeposit">제시된 새 보증금</label>
+          <div class="input-wrap">
+            <input id="newDeposit" name="newDeposit" type="text" inputmode="numeric" autocomplete="off" placeholder="비우면 기존 그대로">
+            <span class="unit">원</span>
+          </div>
+          <span class="sub">임대인이 요구한 갱신 보증금입니다.</span>
+        </div>
+        <div class="field">
+          <label for="newMonthly">제시된 새 월세</label>
+          <div class="input-wrap">
+            <input id="newMonthly" name="newMonthly" type="text" inputmode="numeric" autocomplete="off" placeholder="비우면 기존 그대로">
+            <span class="unit">원</span>
+          </div>
+          <span class="sub">임대인이 요구한 갱신 월세입니다.</span>
+        </div>
+      </div>
+      <p class="note-strip">비워 둔 항목은 기존 조건 그대로입니다. 보증금을 낮추고 월세를 올리는 <b>전환</b>은 임차인 동의가 있어야 하고, 전월세전환율 <b>5.25%</b> 상한을 함께 따집니다(제7조의2).</p>
+    </details>
+
+    <div class="form-actions">
+      <button class="btn-ghost" type="button" id="resetBtn">예시로 되돌리기</button>
+      <span class="form-note">숫자는 이 기기에만 저장되고 서버로 보내지 않습니다.</span>
+    </div>
+  </section>
+
+  <section class="result-card" id="resultCard" aria-labelledby="resultTitle" aria-live="polite">
+    <div class="result-top">
+      <span class="result-label" id="resultTitle">갱신 통보 마감일</span>
+      <span class="result-badge" id="resultBadge">만료 2개월 전</span>
+    </div>
+    <p class="result-amount date-big" id="deadlineDate">2026-12-28</p>
+    <p class="result-sub" id="deadlineSub">계약 만료 2027-02-28의 2개월 전 — 이날까지 상대방에게 도달해야 합니다.</p>
+
+    <div class="stat-row cols-2">
+      <div class="stat">
+        <span class="stat-label">통보 시작일</span>
+        <b id="statStart">2026-08-28</b>
+      </div>
+      <div class="stat">
+        <span class="stat-label">통보 마감일</span>
+        <b id="statDeadline">2026-12-28</b>
+      </div>
+      <div class="stat">
+        <span class="stat-label">마감까지</span>
+        <b id="statDday">D-10</b>
+      </div>
+      <div class="stat">
+        <span class="stat-label">갱신 시 만료</span>
+        <b id="statRenewed">2029-02-28</b>
+      </div>
+    </div>
+
+    <p class="insight" id="insight"></p>
+
+    <div class="result-actions" id="resultActions"></div>
+
+    <ul class="warn-list" id="warnList" hidden></ul>
+
+    <details class="calc-table-box" id="calcTableBox">
+      <summary>계산 과정 펼치기</summary>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">값</th></tr>
+          </thead>
+          <tbody id="calcTable"></tbody>
+        </table>
+      </div>
+      <p class="fine">통지 기간은 만료일에서 6개월·2개월을 거꾸로 센 같은 날짜이고, 그 달에 같은 날이 없으면 말일입니다(민법 제160조). 상대방이 받은 날(도달일)이 기준입니다.</p>
+    </details>
+  </section>
+
+  <section class="result-card" id="termCard" aria-labelledby="termTitle" aria-live="polite">
+    <div class="result-top">
+      <span class="result-label" id="termTitle">묵시적 갱신 해지 효력 발생일</span>
+      <span class="result-badge">통지 도달일 + 3개월</span>
+    </div>
+    <p class="result-amount date-big" id="termEffectDate">—</p>
+    <p class="result-sub" id="termEffectSub">해지 통지 도달일을 넣으면 효력 발생일이 나옵니다. 3개월은 도달일 다음 날부터 셉니다.</p>
+
+    <div class="stat-row cols-2">
+      <div class="stat">
+        <span class="stat-label">통지 도달일</span>
+        <b id="statReceived">—</b>
+      </div>
+      <div class="stat">
+        <span class="stat-label">3개월 만료일</span>
+        <b id="statThreeMonths">—</b>
+      </div>
+      <div class="stat">
+        <span class="stat-label">효력 발생일</span>
+        <b id="statEffect">—</b>
+      </div>
+      <div class="stat">
+        <span class="stat-label">효력까지</span>
+        <b id="statEffectDday">—</b>
+      </div>
+    </div>
+
+    <p class="insight" id="termInsight">묵시적 갱신 뒤 임차인이 해지 통지를 하면 임대인이 받은 날부터 3개월이 지나 효력이 생깁니다(제6조의2). 그날 0시에 임대차가 끝나므로 보증금 반환과 이사 일정도 그날을 기준으로 잡으세요.</p>
+  </section>
+
+  <section class="result-card" id="capCard" aria-labelledby="capTitle" aria-live="polite">
+    <div class="result-top">
+      <span class="result-label" id="capTitle">갱신 5% 상한 — 환산보증금</span>
+      <span class="result-badge" id="capBadge">법정 전환율 5.25%</span>
+    </div>
+    <p class="result-amount" id="capAmount">315,000,000원</p>
+    <p class="result-sub" id="capSub">보증금 300,000,000원 + 5% = 315,000,000원 (최대 증액 15,000,000원)</p>
+
+    <div class="stat-row cols-2">
+      <div class="stat">
+        <span class="stat-label">보증금 상한</span>
+        <b id="statDepositMax">315,000,000원</b>
+      </div>
+      <div class="stat">
+        <span class="stat-label">보증금 증액</span>
+        <b id="statDepositInc">15,000,000원</b>
+      </div>
+      <div class="stat">
+        <span class="stat-label">월세 상한</span>
+        <b id="statMonthlyMax">0원</b>
+      </div>
+      <div class="stat">
+        <span class="stat-label">월세 증액</span>
+        <b id="statMonthlyInc">0원</b>
+      </div>
+    </div>
+
+    <p class="insight" id="capInsight"></p>
+    <div class="verdict" id="capVerdict" hidden></div>
+
+    <details class="calc-table-box" id="capTableBox">
+      <summary>5% 상한 계산 과정 펼치기</summary>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">금액</th></tr>
+          </thead>
+          <tbody id="capTable"></tbody>
+        </table>
+      </div>
+      <p class="fine">제7조②는 "약정한 차임이나 보증금의 20분의 1"을 초과하는 증액청구를 금지합니다. 보증금과 월세는 각각 5%가 상한이고, 원 미만은 내림했습니다. 시·도 조례로 상한을 더 낮게 정할 수 있습니다.</p>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="whoTitle">
+    <div class="card-head">
+      <h2 id="whoTitle">누가 언제 무엇을 통지하나</h2>
+      <span class="hint">제6조 · 제6조의2 · 제6조의3</span>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table compact">
+        <caption class="sr-only">주체별 갱신 통지 기간과 효력</caption>
+        <thead>
+          <tr><th scope="col">주체</th><th scope="col">기간·마감</th><th scope="col">내용</th><th scope="col">놓치면</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>임대인</td><td>만료 6개월 전 ~ 2개월 전</td><td>갱신거절 또는 조건변경 통지</td><td>같은 조건으로 2년 묵시적 갱신</td></tr>
+          <tr><td>임차인</td><td>만료 2개월 전까지</td><td>갱신거절(나간다는 통지)</td><td>같은 조건으로 2년 묵시적 갱신</td></tr>
+          <tr><td>임차인</td><td>만료 6개월 전 ~ 2개월 전</td><td>계약갱신요구(1회, 2년)</td><td>묵시적 갱신 또는 재계약 협의</td></tr>
+          <tr><td>임차인</td><td>갱신 후 언제든</td><td>해지 통지</td><td>임대인 수령일 + 3개월에 효력</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-strip">통지는 상대방에게 <b>도달한 날</b>이 기준입니다(민법 제111조). 2기의 차임을 연체하거나 의무를 현저히 위반한 임차인에게는 묵시적 갱신 규정이 적용되지 않습니다(제6조③).</p>
+  </section>
+
+  <section class="card" aria-labelledby="rightTitle">
+    <div class="card-head">
+      <h2 id="rightTitle">계약갱신요구권과 5% 상한</h2>
+      <span class="hint">제6조의3 · 제7조</span>
+    </div>
+    <ul class="checklist">
+      <li><b>행사 기간</b> — 만료 6개월 전부터 2개월 전까지. 임차인만 행사할 수 있고 <b>1회</b> 한도이며, 갱신기간은 <b>2년</b>입니다(제6조의3①·②).</li>
+      <li><b>거절 사유</b> — 임대인은 정당한 사유 없이 거절하지 못합니다. 2기 차임 연체, 거짓·부정 임차, 상당한 보상 후 합의, 무단 전대, 고의·중과실 파손, 멸실, 철거·재건축, 임대인 또는 직계존속·직계비속의 실제 거주, 그 밖의 중대한 사유가 있으면 거절할 수 있습니다(제6조의3① 단서).</li>
+      <li><b>5% 상한</b> — 갱신되는 임대차는 종전과 같은 조건이되 차임·보증금은 제7조 범위에서 증감할 수 있습니다(제6조의3③). 증액청구는 약정한 차임·보증금 각각의 <b>20분의 1(5%)</b>을 넘지 못합니다(제7조②). 5%는 상한일 뿐 의무 인상률이 아닙니다.</li>
+      <li><b>조례 상한</b> — 특별시·광역시·특별자치시·도·특별자치도는 지역 임대차 시장 여건을 고려해 5% 범위 안에서 조례로 상한을 달리 정할 수 있습니다(제7조② 단서).</li>
+      <li><b>1년 내 재증액 금지</b> — 증액청구는 계약 또는 증액이 있은 후 1년 이내에는 할 수 없습니다(제7조①).</li>
+      <li><b>초과분 반환</b> — 5%를 넘겨 지급한 초과분은 임차인이 반환을 청구할 수 있습니다(제10조의2). 갱신된 계약의 해지에는 제6조의2가 준용됩니다(제6조의3④).</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="rateTitle">
+    <div class="card-head">
+      <h2 id="rateTitle">2026년 전월세전환율 5.25%</h2>
+      <span class="hint">제7조의2 · 시행령 제9조</span>
+    </div>
+    <p class="lede" style="margin-bottom:10px;font-size:13.5px">보증금 일부를 월세로 바꿀 때 쓸 수 있는 비율은 <b>연 10%</b>와 <b>한국은행 기준금리 + 2%포인트</b> 중 낮은 쪽입니다. 2026년 11월 26일 기준금리 <b>3.25%</b>를 더하면 <b>5.25%</b>가 상한입니다.</p>
+    <ul class="steps">
+      <li data-step="1"><b>환산보증금</b> = 보증금 + (월세 × 12) ÷ 5.25%<br>예: 보증금 5,000만원 + 월세 100만원 → 278,571,429원</li>
+      <li data-step="2"><b>5% 상한 환산보증금</b> = 환산보증금 × 1.05<br>예: 278,571,429원 → 292,500,000원</li>
+      <li data-step="3"><b>전세 → 반전세 전환 월세 상한</b> = (5% 상한 환산보증금 − 새 보증금) × 5.25% ÷ 12<br>예: 전세 3억원, 새 보증금 2억원 → 1억 1,500만원 × 5.25% ÷ 12 = <b>503,125원</b></li>
+    </ul>
+    <p class="note-strip">전세를 월세로 바꾸는 것은 종전과 같은 조건의 갱신 원칙에 어긋나므로 <b>임차인 동의</b>가 있어야 합니다. 동의하더라도 전환되는 금액에는 제7조의2 법정 전환율이 적용됩니다. 기준금리가 바뀌면 전환율도 함께 바뀝니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="dateTitle">
+    <div class="card-head">
+      <h2 id="dateTitle">날짜는 이렇게 셉니다</h2>
+      <span class="hint">민법 제111조 · 제157조 · 제160조</span>
+    </div>
+    <ul class="checklist">
+      <li><b>만료 6개월·2개월 전</b> — 만료일에서 거꾸로 같은 날짜를 셉니다. 그 달에 같은 날이 없으면 말일입니다(민법 제160조③). 만료일 2027-02-28이면 6개월 전은 2026-08-28, 2개월 전은 2026-12-28입니다.</li>
+      <li><b>해지 효력은 초일 불산입</b> — 통지 도달일은 세지 않고 다음 날부터 3개월을 셉니다(민법 제157조). 2026-10-21에 도달하면 3개월이 끝나는 날은 2027-01-21이고, 효력은 그 다음 날인 <b>2027-01-22 0시</b>에 발생합니다.</li>
+      <li><b>도달주의</b> — 문자를 보낸 날, 우편을 부친 날이 아니라 상대방이 내용을 알 수 있는 상태에 놓인 날이 기준입니다(민법 제111조). 마감일에는 여유를 두고 며칠 앞서 도달시키세요.</li>
+      <li><b>2020-12-10 전 계약</b> — 그 전에 체결·갱신한 계약은 구법의 "만료 1개월 전" 기준이 적용될 수 있습니다(부칙, 법률 제17363호).</li>
+    </ul>
+  </section>
+
+  
+    <!-- pk-profit/v1 — 오늘의 1등 특가 + 파이업 1줄 수익 배관 -->
+    <aside class="pk-profit" aria-label="오늘의 특가와 부업 정보">
+      <div class="pk-profit-inner">
+        <a class="pk-profit-row pk-profit-deal" href="https://link.coupang.com/a/jzeJgBbcbs" target="_blank" rel="sponsored noopener noreferrer">
+          <span class="pk-profit-tag">오늘 1등</span>
+          <span class="pk-profit-text">🔥 오늘 쿠팡 최대 70% 특가: 데니그리스 유기농 사과 식초 1L 보러 가기 →</span>
+        </a>
+        <a class="pk-profit-row pk-profit-pieup" href="https://ufssdf987-creator.github.io/skin-pieup/">
+          <span class="pk-profit-tag">부업</span>
+          <span class="pk-profit-text">💡 문의 없이 읽고 바로 시작하는 파이업 구조 보기 →</span>
+        </a>
+        <p class="pk-profit-note">쿠팡 파트너스 링크로 구매하면 일정액의 수수료를 받습니다. 가격·재고는 쿠팡에서 확인하세요.</p>
+      </div>
+    </aside>
+    <!-- pk-next/v1 — 내부 순환: 다음에 볼 계산기 -->
+    <section class="pk-next" aria-labelledby="pkNextTitle">
+      <p class="pk-next-kicker">Next step</p>
+      <h2 id="pkNextTitle">이거 확인하셨다면 같이 챙기세요</h2>
+      <p class="pk-next-sub">지금 계산한 것과 이어지는 계산기입니다. 숫자만 바꾸면 30초면 끝납니다.</p>
+      <div class="pk-next-grid">
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/jeonse-safety/">
+          <strong>전세보증보험·전세가율 계산기</strong>
+          <span>보증금 지킬 수 있나</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/jeonse-vs-wolse/">
+          <strong>전세 vs 월세 계산기</strong>
+          <span>갱신할지 이사할지 비교</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/monthly-rent-tax/">
+          <strong>월세 세액공제 계산기</strong>
+          <span>월세 살면 돌려받는 돈</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/">
+          <strong>전체 계산기</strong>
+          <span>생활 계산기 모아 보기</span>
+        </a>
+      </div>
+    </section>
+<section class="card faq" aria-labelledby="faqTitle">
+    <div class="card-head">
+      <h2 id="faqTitle">자주 묻는 질문</h2>
+      <span class="hint">통보·갱신·5%</span>
+    </div>
+    <details>
+      <summary>계약 만료 2개월 전을 넘기면 어떻게 되나요?</summary>
+      <p>임대인도 임차인도 기간 안에 갱신거절이나 조건변경을 통지하지 않았다면 같은 조건으로 다시 임대차한 것으로 보고, 존속기간은 2년입니다(주택임대차보호법 제6조). 이때 나가려면 임차인이 해지 통지를 해 임대인이 받은 날부터 3개월이 지나야 효력이 생깁니다(제6조의2).</p>
+    </details>
+    <details>
+      <summary>묵시적 갱신 뒤에도 세입자가 나갈 수 있나요?</summary>
+      <p>묵시적 갱신된 경우 임차인은 언제든지 해지 통지를 할 수 있고, 임대인이 그 통지를 받은 날부터 3개월이 지나면 효력이 생깁니다(제6조의2). 3개월은 통지 도달일 다음 날부터 세며, 2026년 10월 21일에 도달하면 2027년 1월 21일 24시에 만료되어 1월 22일 0시에 효력이 발생합니다. 임대인에게는 이 해지권이 없습니다.</p>
+    </details>
+    <details>
+      <summary>임대인이 계약 갱신을 거절할 수 없는 경우가 있나요?</summary>
+      <p>임차인이 만료 6개월 전부터 2개월 전까지 계약갱신을 요구하면 임대인은 정당한 사유 없이 거절하지 못합니다(제6조의3). 2기 차임 연체, 거짓·부정한 방법 임차, 무단 전대, 고의·중과실 파손, 멸실, 재건축·철거, 임대인이나 직계존속·직계비속의 실제 거주, 그 밖에 임차인 의무를 현저히 위반한 중대한 사유가 있으면 거절할 수 있습니다. 갱신요구권은 1회에 한해 행사할 수 있고 갱신기간은 2년입니다.</p>
+    </details>
+    <details>
+      <summary>갱신할 때 보증금과 월세는 얼마까지 오를 수 있나요?</summary>
+      <p>계약갱신요구로 갱신되는 임대차는 종전과 같은 조건이되 차임과 보증금은 주택임대차보호법 제7조 범위에서 증감할 수 있습니다. 증액 상한은 약정한 보증금과 차임 각각의 20분의 1, 즉 5%입니다. 5%는 상한일 뿐 의무 인상률이 아니며, 시·도는 조례로 그 범위 안에서 상한을 달리 정할 수 있습니다. 증액 후 1년 이내에는 다시 증액을 청구할 수 없습니다.</p>
+    </details>
+    <details>
+      <summary>전세를 반전세로 바꿔 달라고 하면 월세는 얼마까지 받을 수 있나요?</summary>
+      <p>갱신은 종전과 같은 조건으로 하는 것이 원칙이라 전세를 월세로 돌리려면 임차인이 동의해야 합니다. 동의해 전환하는 경우에도 전환 금액에 주택임대차보호법 제7조의2의 전월세전환율을 넘는 월세는 받을 수 없습니다. 2026년 11월 26일 기준금리 3.25%에 2%포인트를 더한 5.25%가 상한이고, 전세 3억원을 5% 올린 3억 1,500만원에서 새 보증금 2억원을 뺀 1억 1,500만원의 월세 상한은 503,125원입니다.</p>
+    </details>
+    <details>
+      <summary>통지 기간은 보낸 날과 받은 날 중 언제를 기준으로 하나요?</summary>
+      <p>상대방이 있는 의사표시는 상대방에게 도달한 때 효력이 생기므로(민법 제111조) 문자를 보낸 날이나 우편을 부친 날이 아니라 상대방에게 도달한 날이 기준입니다. 마감일 당일에 보내는 것은 위험하니 며칠 앞서 도달시키고, 문자·내용증명처럼 도달 사실을 남길 수 있는 방법을 함께 쓰세요.</p>
+    </details>
+  </section>
+
+  <p class="disclaimer">
+    이 계산기는 주택임대차보호법 [시행 2026. 1. 2.] [법률 제21065호] 제4조·제6조·제6조의2·제6조의3·제7조·제7조의2, 같은 법 시행령 제9조(2026-11-26 기준금리 3.25% → 전환율 5.25%)와 민법 제111조·제157조·제160조를 기준으로 합니다. 통보 기간의 경계 날짜와 도달 시점, 2기 연체 등 묵시적 갱신 배제 사유, 지자체 조례 상한, 개별 계약의 특약은 법원과 전문가의 판단이 갈릴 수 있으므로 이 계산 결과는 참고용이며 법적 판단을 대신하지 않습니다. 상가·오피스텔 등 상가건물 임대차에는 상가건물 임대차보호법이 따로 적용됩니다.
+  </p>
+
+  <footer class="app-footer">
+    <p class="footer-links">
+      <a href="../jeonse-safety/">전세보증보험·전세가율 계산기</a>
+      <a href="../jeonse-vs-wolse/">전세 vs 월세 계산기</a>
+      <a href="../monthly-rent-tax/">월세 세액공제 계산기</a>
+      <a href="../">생활 계산기 전체</a>
+    </p>
+    <p class="footer-note">기준 확인 2026-12-18 · <a href="privacy.html">개인정보처리방침</a> · 계산 값은 이 기기에서만 처리됩니다.</p>
+  
+      <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
+    
+      <p class="pk-legal" style="margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line,rgba(148,163,184,.28));font-size:12.5px;line-height:1.8;color:var(--ink-3,#A39A8E)"><!-- pk-legal/v1 --><a href="/about/" style="color:inherit">소개</a> <span aria-hidden="true">·</span> <a href="/privacy/" style="color:inherit">개인정보처리방침</a> <span aria-hidden="true">·</span> <a href="/contact/" style="color:inherit">문의</a></p>
+    </footer>
+</main>
+
+<script src="config.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+<script src="../pk-theme.js" defer></script>
+<script>
+/* pk-enhance/v3 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치
+   · 결과 영역(.result / [id*="result"] / 결과 카드)이 화면에 보일 때만 버튼을 붙입니다.
+     결과 영역이 없으면 아무것도 그리지 않습니다.
+   · 버튼은 결과 영역 바로 아래 '흐름 안'에 놓여 기존 버튼·입력을 가리지 않습니다.
+   · 결과가 나중에 나타나는 계산기에서도, 입력·클릭 뒤 다시 찾아 붙입니다. */
+(function () {
+  'use strict';
+
+  var TOAST_COPY = '복사 완료 — 붙여넣기 하세요';
+
+  function toast(msg) {
+    var t = document.createElement('div');
+    t.textContent = msg;
+    t.style.cssText = 'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#23201B;color:#F2EDE4;border:1px solid #3A352E;padding:10px 16px;border-radius:8px;font-size:13px;line-height:1.4;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .18s;max-width:88vw;text-align:center;pointer-events:none';
+    document.body.appendChild(t);
+    requestAnimationFrame(function () { t.style.opacity = '1'; });
+    setTimeout(function () { t.style.opacity = '0'; setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 220); }, 1800);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      document.execCommand('copy'); ta.parentNode.removeChild(ta);
+      toast(TOAST_COPY);
+    } catch (e) { toast('복사가 안 되면 결과를 길게 눌러 복사하세요.'); }
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(TOAST_COPY); }, function () { legacyCopy(text); });
+      return;
+    }
+    legacyCopy(text);
+  }
+
+  function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function short(s, n) { s = clean(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+
+  var AMOUNT_SEL = ['.result-amount', '.result-title', '.result-value', '.result__value', '.result-big',
+    '.result-number', '.result-total', '.result-main', '.big-amount', '[data-result-amount]',
+    '.annual-sum strong', '.kpi strong', '.total-amount'];
+  var LABEL_SEL = ['.result-label', '.result-head .eyebrow', '.result-kicker', '.kpi-label', '.annual-sum > span'];
+  var SUB_SEL = ['.result-sub', '.result-foot', '.result-note', '.result-desc', '.annual-sum small', '.kpi-sub'];
+
+  function pick(scope, sels, needDigit) {
+    for (var i = 0; i < sels.length; i++) {
+      var els;
+      try { els = scope.querySelectorAll(sels[i]); } catch (e) { continue; }
+      for (var j = 0; j < els.length; j++) {
+        var el = els[j];
+        if (el.offsetParent === null) continue;
+        var t = clean(el.textContent);
+        if (!t || t.length > 120) continue;
+        if (needDigit && !/[0-9]/.test(t)) continue;
+        return t;
+      }
+    }
+    return '';
+  }
+
+  function pairLines(scope, max) {
+    var out = [];
+    var dls = scope.querySelectorAll('dl');
+    for (var i = 0; i < dls.length && out.length < max; i++) {
+      var dts = dls[i].querySelectorAll('dt');
+      var dds = dls[i].querySelectorAll('dd');
+      for (var j = 0; j < dts.length && j < dds.length && out.length < max; j++) {
+        var k = short(dts[j].textContent, 22);
+        var v = short(dds[j].textContent, 30);
+        if (k && v && /[0-9]/.test(v)) out.push(k + ' ' + v);
+      }
+    }
+    return out;
+  }
+
+  function pageTitle() {
+    var t = clean((document.title || '').split('|')[0].split(' · ')[0].split(' — ')[0]);
+    var h1 = document.querySelector('h1');
+    if (h1) {
+      var h = short(h1.textContent, 40);
+      if (h && h.length > 3 && t.indexOf(h) === -1 && h.indexOf(t) === -1) t = h;
+    }
+    return short(t || '계산 결과', 46);
+  }
+
+  function summary(scope) {
+    var label = pick(scope, LABEL_SEL, false);
+    var amount = pick(scope, AMOUNT_SEL, true);
+    var sub = pick(scope, SUB_SEL, false);
+    var lines = [];
+    var head = clean([label, amount].filter(Boolean).join(' '));
+    if (head) lines.push(head);
+    if (sub && lines.indexOf(sub) === -1) lines.push(sub);
+    if (lines.length < 2) {
+      pairLines(scope, 3).forEach(function (p) { if (lines.indexOf(p) === -1) lines.push(p); });
+    }
+    if (!lines.length) {
+      var t = short(scope.textContent, 150);
+      if (t) lines.push(t);
+    }
+    var out = ['📋 ' + pageTitle()];
+    lines.slice(0, 5).forEach(function (l) { out.push('· ' + l); });
+    out.push(location.origin + location.pathname);
+    return out.join('\n');
+  }
+
+  function doShare(scope) {
+    var text = summary(scope);
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: text, url: location.href }).catch(function () {});
+      return;
+    }
+    copy(text);
+  }
+
+  var BTN = 'margin:6px 8px 0 0;padding:11px 16px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer';
+  function makeBtn(text, primary, handler) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = primary ? 'btn btn-primary' : 'btn btn-secondary';
+    b.setAttribute(primary ? 'data-pk-share' : 'data-pk-copy', '1');
+    b.textContent = text;
+    b.style.cssText = primary ? BTN + ';border:0;background:var(--brand,#C5A46D);color:var(--on-brand,#141311)' : BTN + ';border:1px solid var(--line-strong,#3A352E);background:transparent;color:var(--ink,#F2EDE4)';
+    b.addEventListener('click', function (e) { e.preventDefault(); handler(e.currentTarget); });
+    return b;
+  }
+
+  function scopeOf(node) { return (node && node.closest('section, article, .card')) || document.body; }
+
+  /* 앱이 이미 자기 복사·공유 버튼을 두었는지 — 본문 안의 '복사'라는 글자가 아니라
+     버튼·링크만 보고 판단합니다. */
+  function hasBtn(host, word) {
+    if (!host || !host.querySelectorAll) return false;
+    var els = host.querySelectorAll('button, a, [role="button"]');
+    for (var i = 0; i < els.length; i++) {
+      if (word.test(els[i].textContent || '')) return true;
+    }
+    return false;
+  }
+
+  function fill(host, scopeGetter) {
+    if (host.getAttribute('data-pk')) return;
+    host.setAttribute('data-pk', '1');
+    if (!hasBtn(host, /복사/) && !host.getAttribute('data-pk-copy-near')) {
+      host.appendChild(makeBtn('📋 결과 요약 복사', false, function (b) { copy(summary(scopeGetter(b))); }));
+    }
+    if (!hasBtn(host, /공유/)) {
+      host.appendChild(makeBtn('💬 친구에게 공유', true, function (b) { doShare(scopeGetter(b)); }));
+    }
+  }
+
+  function addButtons() {
+    var acts = document.querySelectorAll('.result-actions');
+    var filled = 0;
+    for (var i = 0; i < acts.length; i++) {
+      if (acts[i].offsetParent === null) continue;
+      fill(acts[i], function (b) { return scopeOf(b); });
+      filled++;
+    }
+    if (filled) return;
+    if (document.querySelector('[data-pk-row]')) return;
+    var anchor = anchorFor(pickResult());
+    if (!anchor) return;
+    if (hasBtn(scopeOf(anchor), /복사/)) return;   // 결과 카드에 이미 복사 버튼이 있음
+    var host = anchor.parentNode;
+    if (!host) return;
+    var row = document.createElement('div');
+    row.setAttribute('data-pk-row', '1');
+    row.style.cssText = 'margin-top:10px;display:flex;flex-wrap:wrap';
+    host.insertBefore(row, anchor.nextSibling);
+    fill(row, function () { return scopeOf(anchor); });
+  }
+
+  /* 숫자만 감싸는 작은 묶음(요약 헤더·금액 줄)이면 버튼이 그 묶음을 갈라놓지 않도록
+     결과 카드 전체 아래로 내립니다. */
+  function anchorFor(anchor) {
+    if (!anchor) return null;
+    var host = anchor.closest('section, article, .card');
+    if (!host || host === anchor || host.offsetParent === null) return anchor;
+    var parent = anchor.parentNode;
+    if (parent && parent !== host && parent.nodeType === 1 && /sum|head|kpi|amount|figure|big|value/i.test(parent.className || '')) {
+      return host;
+    }
+    return anchor;
+  }
+
+  function pickResult() {
+    var sels = ['.result-amount', '.card--result', '[class*="--result"]', '[id$="-result"]', '[id$="Result"]',
+      '[id*="result" i]', '[id$="-total"]', '[id$="Total"]', '.result', '.result-card'];
+    for (var i = 0; i < sels.length; i++) {
+      var els;
+      try { els = document.querySelectorAll(sels[i]); } catch (e) { continue; }
+      for (var j = 0; j < els.length; j++) {
+        if (els[j].offsetParent !== null) return els[j];
+      }
+    }
+    return null;
+  }
+
+  function placePromo() {
+    var promo = document.getElementById('promoSection') || document.querySelector('.promo-card');
+    if (!promo || promo.getAttribute('data-pk-placed')) return;
+    var target = pickResult();
+    if (!target) return;
+    var scope = target.closest('section, article, .card');
+    if (!scope || scope === promo || scope.contains(promo) || promo.contains(scope)) return;
+    var after = scope;
+    if (scope.nextElementSibling && scope.nextElementSibling.getAttribute('data-pk-row')) after = scope.nextElementSibling;
+    if (after.nextElementSibling === promo) { promo.setAttribute('data-pk-placed', '1'); return; }
+    if (!scope.parentNode) return;
+    scope.parentNode.insertBefore(promo, after.nextSibling);
+    promo.setAttribute('data-pk-placed', '1');
+  }
+
+  function boot() { try { addButtons(); placePromo(); } catch (e) { /* 앱 구조가 달라도 조용히 넘어갑니다 */ } }
+  function reposition() {
+    var promo = document.getElementById('promoSection') || document.querySelector('.promo-card');
+    if (promo) promo.removeAttribute('data-pk-placed');
+    try { placePromo(); } catch (e) { }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 200); });
+  else setTimeout(boot, 200);
+  window.addEventListener('load', function () { setTimeout(boot, 500); });
+
+  var timer = null;
+  function later() {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(boot, 380);
+  }
+  ['input', 'change'].forEach(function (ev) { document.addEventListener(ev, later, true); });
+  document.addEventListener('click', function () { later(); setTimeout(reposition, 350); }, true);
+  window.addEventListener('hashchange', function () { setTimeout(reposition, 350); });
+})();
+</script>
+</body>
+
+</html>

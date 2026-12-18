@@ -138,6 +138,7 @@
     { "@type": "WebApplication", "name": "일용근로자 일당 실수령 계산기(1일 15만원 공제·6%·55% 세액공제·소액부징수·고용보험 0.9%·퇴직공제 8,700원)", "url": "https://ufssdf987-creator.github.io/daily-worker-pay/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "중소기업 취업자 소득세 감면 계산기(청년 90%·5년, 60세 이상·장애인·경력단절 70%·3년, 200만원 한도, 경정청구 5년)", "url": "https://ufssdf987-creator.github.io/sme-tax-cut/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "연차수당·잔여연차 계산기(발생일수 15~25일, 1년 미만 11일, 통상임금 ÷ 209시간, 사용기간 만료일, 퇴직 정산, 소멸시효 3년)", "url": "https://ufssdf987-creator.github.io/leave-pay/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": "ko" },
+    { "@type": "WebApplication", "name": "전세·월세 계약갱신·묵시적 갱신 계산기(만료 6개월~2개월 전 통보 마감일, 묵시적 갱신 2년, 해지 통보 후 3개월 효력일, 계약갱신요구권 5% 상한·전월세전환율 5.25%)", "url": "https://ufssdf987-creator.github.io/lease-renewal/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "맞벌이 부부 연말정산 몰아주기 계산기(부양가족·자녀·의료비·교육비 배분 최적화·3가지 시나리오·지방소득세)", "url": "https://ufssdf987-creator.github.io/couple-tax-split/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "Compound Interest & FIRE Calculator", "url": "https://ufssdf987-creator.github.io/en/compound/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en" },
     { "@type": "WebApplication", "name": "Korea Travel Budget & Tax Refund Calculator", "url": "https://ufssdf987-creator.github.io/en/korea-trip/", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "inLanguage": "en" },
@@ -1446,10 +1447,10 @@
       </button>
     </div>
     <div class="chips" role="group" aria-label="카테고리 필터">
-      <button class="chip" type="button" data-cat="all" aria-pressed="true">전체<span class="chip__n">70</span></button>
+      <button class="chip" type="button" data-cat="all" aria-pressed="true">전체<span class="chip__n">71</span></button>
       <button class="chip" type="button" data-cat="electric" aria-pressed="false">전기·현장<span class="chip__n">1</span></button>
       <button class="chip" type="button" data-cat="tax" aria-pressed="false">세금·연말정산<span class="chip__n">15</span></button>
-      <button class="chip" type="button" data-cat="home" aria-pressed="false">부동산·이사<span class="chip__n">9</span></button>
+      <button class="chip" type="button" data-cat="home" aria-pressed="false">부동산·이사<span class="chip__n">10</span></button>
       <button class="chip" type="button" data-cat="pay" aria-pressed="false">급여·N잡·부업<span class="chip__n">13</span></button>
       <button class="chip" type="button" data-cat="money" aria-pressed="false">금융·투자·은퇴<span class="chip__n">16</span></button>
       <button class="chip" type="button" data-cat="family" aria-pressed="false">육아·가족·반려동물<span class="chip__n">5</span></button>
@@ -1610,6 +1611,18 @@
       <p class="card__desc">입사일만 넣으면 이번 연차연도 발생일수(1년 15일, 3년부터 2년마다 1일, 최대 25일)와 사용기간 만료일, 남은 일수, 연차수당을 원 단위로 계산합니다. 월 통상임금 ÷ 209시간, 퇴직 정산, 3년 소멸시효까지.</p>
       <span class="card__tags"><span>최대 25일</span><span>통상임금 209시간</span><span>퇴직 정산</span></span>
       <span class="card__go">남은 연차 계산하기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+    <a class="card" href="./lease-renewal/" data-cat="home" data-slug="lease-renewal" data-keywords="계약갱신 계산기 묵시적 갱신 전세 계약 만료 통보 월세 계약 갱신 갱신거절 통보 기간 만료 6개월 2개월 전 묵시적 갱신 해지 3개월 계약갱신요구권 5% 상한 전월세전환율 5.25% 전세 반전세 전환 보증금 반환일 주택임대차보호법 제6조 제6조의2 제6조의3 제7조" style="--accent: var(--brass)">
+      <span class="card__top">
+        <img class="card__icon" src="./lease-renewal/icons/icon-192.png" alt="" width="36" height="36" loading="lazy" decoding="async">
+        <span class="card__kicker">임대차 · 갱신</span>
+      </span>
+      <h2 class="card__title">계약갱신·묵시적 갱신</h2>
+      <p class="card__desc">계약 만료일만 넣으면 갱신거절·조건변경 통보 기간(만료 6개월~2개월 전)과 마감일, 묵시적 갱신 성립 여부, 해지 통보 후 3개월 효력 발생일, 계약갱신요구권 5% 증액 상한과 전월세전환율 5.25% 환산보증금을 계산합니다.</p>
+      <span class="card__tags"><span>6~2개월 통보</span><span>해지 3개월</span><span>5% 상한</span></span>
+      <span class="card__go">통보 마감일 계산하기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
       </span>
     </a>
@@ -2389,6 +2402,7 @@
     <table>
       <thead><tr><th>날짜</th><th>업데이트</th></tr></thead>
       <tbody>
+        <tr><td>2026-12-18</td><td>전세·월세 계약갱신·묵시적 갱신 계산기 추가 — 만료 6개월~2개월 전 통보 마감일, 해지 통보 후 3개월 효력일, 계약갱신요구권 5% 상한·전환율 5.25%까지</td></tr>
         <tr><td>2026-12-17</td><td>연차수당·남은 연차 계산기 추가 — 제60조 발생일수(1년 15일·3년부터 2년마다 1일·최대 25일), 통상임금 ÷ 209시간, 퇴직 정산·3년 소멸시효까지</td></tr>
         <tr><td>2026-12-15</td><td>중소기업 취업자 소득세 감면 계산기 추가 — 청년 90%·5년, 200만원 한도, 과거 5년 경정청구까지</td></tr>
         <tr><td>2026-12-15</td><td>일용근로자 일당 실수령 계산기 추가 — 15만원 공제·소액부징수, 고용보험·퇴직공제 8,700원까지</td></tr>
@@ -2420,6 +2434,7 @@
       <a href="./daily-worker-pay/">일용근로자 일당 실수령 계산기</a>
       <a href="./sme-tax-cut/">중소기업 취업자 소득세 감면 계산기</a>
       <a href="./leave-pay/">연차수당·남은 연차 계산기</a>
+      <a href="./lease-renewal/">전세·월세 계약갱신·묵시적 갱신 계산기</a>
       <a href="./medical-tax/">의료비 세액공제·실손 계산기</a>
       <a href="./medical-refund/">본인부담상한제 환급 계산기</a>
       <a href="./donation-tax/">고향사랑기부제·기부금 공제 계산기</a>
