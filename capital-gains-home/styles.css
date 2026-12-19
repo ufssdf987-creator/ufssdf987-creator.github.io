@@ -812,8 +812,7 @@ section[aria-labelledby="lawTitle"] .data-table.compact td:first-child { font-we
 .rate-table td:nth-child(4) { color: var(--text-soft); font-weight: 600; }
 .law-table td:first-child { white-space: nowrap; font-weight: 700; color: var(--ink); }
 .law-table td:nth-child(2) { color: var(--text-soft); font-weight: 600; }
-.law-table td:nth-child(3), .law-table td:nth-child(4) { color: var(--muted); }
-.law-table td:nth-child(4) { color: var(--brand); font-weight: 700; }
+.law-table td:nth-child(3) { color: var(--brand); font-weight: 700; white-space: nowrap; }
 .bracket-table td:nth-child(2) { color: var(--brand); font-weight: 700; white-space: nowrap; }
 .bracket-table td:nth-child(3) { color: var(--text-soft); white-space: nowrap; }
 
