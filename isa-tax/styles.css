@@ -897,3 +897,9 @@ section[aria-labelledby="lawTitle"] .law-table td:nth-child(2) { line-height: 1.
 .isa-table td:nth-child(1) { font-weight: 700; color: var(--ink); }
 .isa-table td:nth-child(2), .isa-table td:nth-child(3), .isa-table td:nth-child(4) { font-weight: 600; color: var(--text-soft); }
 .isa-table td:nth-child(2) { color: var(--brand); }
+
+/* 75호 보정: 일반 ISA 비교 표가 390px 안에 들어오도록 */
+#isaTable { table-layout: fixed; font-size: 11px; }
+#isaTable th, #isaTable td { padding: 6px 3px; word-break: keep-all; white-space: normal; vertical-align: top; }
+#isaTable td:first-child { font-size: 11px; }
+#isaTable thead th { font-size: 10.5px; white-space: normal; }
