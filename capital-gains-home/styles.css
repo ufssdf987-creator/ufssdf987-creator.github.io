@@ -834,3 +834,10 @@ section[aria-labelledby="rateTableTitle"] .data-table.compact td { padding: 7px 
 @media (max-width: 420px) and (min-width: 360px) {
   .hero h1 { font-size: 27px; }
 }
+
+/* 390px: '달라지는 것' 표 3열 — 기본공제 칸은 줄바꿈 없이 한 줄로 */
+section[aria-labelledby="lawTitle"] .law-table th:nth-child(3),
+section[aria-labelledby="lawTitle"] .law-table td:nth-child(3) { white-space: nowrap; text-align: right; }
+section[aria-labelledby="lawTitle"] .law-table th:nth-child(1),
+section[aria-labelledby="lawTitle"] .law-table td:nth-child(1) { width: 20%; }
+section[aria-labelledby="lawTitle"] .law-table td:nth-child(2) { line-height: 1.5; }
