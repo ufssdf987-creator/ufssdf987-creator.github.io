@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  var CAT_LABEL = { income: '부업·수익', tax: '절세·생활', electric: '전기·현장' };
+  var CAT_LABEL = { income: '부업·수익', tax: '주식·절세', electric: '전기·현장' };
   var STATUS_LABEL = { sale: '판매 중', review: '크몽 심사 중', store: '서점 준비' };
   /* 목록 정렬 — 판매 중(sale)을 맨 위로, 그다음 심사 중(review), 서점 준비(store) */
   var STATUS_ORDER = { sale: 0, review: 1, store: 2 };
