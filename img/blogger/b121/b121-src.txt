@@ -57,7 +57,7 @@
 
 <p>바디 미스트는 제가 혼자 쓴 게 아닙니다. 5살 이안이도 샤워한 뒤 건조할 때나 몸이 간지러울 때 같이 뿌립니다. 이안이가 피부를 긁을 때 뿌려줬더니, 그 뒤로는 피부 간지럼 없이 안 긁고 훨씬 편안해합니다.</p>
 
-<p>아이가 같이 쓰는 제품이라 제가 제일 먼저 확인한 건 피부 자극 테스트였습니다. pie-up.com 제품 페이지에는 피부 자극 테스트 자극 지수 0.00, 비자극성(Excellent)으로 적혀 있습니다. 피부 자극 지수 0.00 비자극성 테스트를 통과한 제품이라, 5살 아이와 함께 쓰기에도 부담 없이 쓸 수 있는 순한 사용감이라고 생각합니다.</p>
+<p>아이가 같이 쓰는 제품이라 제가 제일 먼저 확인한 건 피부 자극 테스트였습니다. pie-up.com 제품 페이지에는 피부 자극 테스트 자극 지수 0.00, 비자극성(Excellent)으로 적혀 있습니다. 5살 아이와 함께 쓰기에도 부담 없이 쓸 수 있는 순한 사용감이라고 생각합니다.</p>
 
 <img alt="pie-up.com 인퓨젠 방아 티 쿨 다운 바디 미스트 공식 상세 이미지 — 피부 자극 테스트로 확인한 자극 지수 0.00, Skin Irritation Test Completed, Irritation Index 0.00, Rated Excellent, 판정 결과 비자극성(Excellent)" src="https://ufssdf987-creator.github.io/img/blogger/b121/b121-5-mist-test.jpg" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
 <p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">pie-up.com 제품 상세 페이지에 올라온 공식 안내 이미지입니다. 피부 자극 테스트로 확인한 자극 지수 0.00, 판정 결과 비자극성(Excellent)으로 적혀 있습니다. 맨 아래 작은 글씨의 "모든 피부에 자극이 없음을 의미하지 않습니다"라는 단서도 함께 읽어 주세요.</p>
@@ -82,24 +82,24 @@
 <table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
 <tbody>
 <tr>
-<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:34%;">제품</td>
-<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:16%;">용량</td>
-<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:50%;">가격 · 정가</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:37%;">제품</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:17%;">용량</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:46%;">가격 · 정가</td>
 </tr>
 <tr>
 <td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;"><b>인퓨젠 방아 티 쿨 다운 바디 미스트</b></td>
 <td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">200ml</td>
-<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">36,000원 <span style="color:#9ca3af; text-decoration:line-through;">72,000원</span> 50% 할인</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">36,000원<br><span style="color:#9ca3af; text-decoration:line-through;">72,000원</span> 50% 할인</td>
 </tr>
 <tr>
 <td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>인퓨젠 방아 티 아이스 소르베 크림</strong></td>
-<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>50g(50ml)</strong></td>
-<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>38,000원 &#183; 정가 76,000원 &#183; 50% 할인</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>50g</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>38,000원<br>정가 76,000원 · 50% 할인</strong></td>
 </tr>
 <tr>
 <td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;"><b>엔케이셀 리본 크림</b></td>
 <td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">50ml</td>
-<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">100,000원 <span style="color:#9ca3af; text-decoration:line-through;">200,000원</span> 50% 할인</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">100,000원<br><span style="color:#9ca3af; text-decoration:line-through;">200,000원</span> 50% 할인</td>
 </tr>
 </tbody>
 </table>
@@ -141,9 +141,9 @@
 
 <div style="border-top:1px solid #dddddd; margin-top:32px; padding-top:18px;">
 <p style="color:#6b7280; font-size:13px; margin:0 0 8px;">같이 보면 좋은 글</p>
-<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://ufssdf987.blogspot.com/2026/12/14.html" style="color:#b91c1c; text-decoration:underline;">[크리스마스 선물] 룰루뷰 14종 다 발라본 전기공아빠의 선물 추천!</a><br>
+<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://ufssdf987.blogspot.com/2026/12/14.html" style="color:#b91c1c; text-decoration:underline;">[크리스마스 선물]룰루뷰 14종 다 발라본 전기공아빠의 선물 추천!</a><br>
 <a href="https://ufssdf987.blogspot.com/2026/12/319110-38680-825-47-815059-5-3.html" style="color:#b91c1c; text-decoration:underline;">어제 입금 319,110원, 지난달 38,680원의 8.25배입니다&#65372;파이업 47일 815,059원·하루 5분 활동 인정·세트 3종</a><br>
-<a href="https://ufssdf987.blogspot.com/2026/12/41-59.html" style="color:#b91c1c; text-decoration:underline;">파이업 하면서 생긴 진짜 부작용&#65372;41일 만에 59만 원, 아마추어 승급 뒤 달라진 것</a></p>
+<a href="https://ufssdf987.blogspot.com/2026/12/41-59.html" style="color:#b91c1c; text-decoration:underline;">파이업 하면서 생긴 진짜 부작용&#65372;41일 59만 원, 아마추어 승급 뒤 쿠팡·애드포스트에 현타가 왔습니다</a></p>
 </div>
 
 <hr style="border:0; border-top:1px solid #e5e7eb; margin:56px 0 44px;">
