@@ -23,10 +23,10 @@
 <table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
 <tbody>
 <tr>
-<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:30%;">신청 &#8594; 입금</td>
-<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:22%;">출금 신청</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:29%;">신청 &#8594; 입금</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:24%;">출금 신청</td>
 <td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:22%;">3.3% 원천징수</td>
-<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:26%;">통장 입금</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:25%;">통장 입금</td>
 </tr>
 <tr>
 <td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">11/11 &#8594; 11/20(금)</td>
