@@ -1,0 +1,33 @@
+{
+  "name": "1세대 1주택 양도소득세 계산기 | 이안이아빠 생활 계산기",
+  "short_name": "1주택 양도세",
+  "description": "양도가액이 12억원을 넘는 1세대 1주택의 초과분 안분 양도차익, 보유·거주 각 40%(최대 80%) 장기보유특별공제, 6~45% 누진세율과 지방소득세 10%, 일시적 2주택 3년(조정지역끼리 2년) 처분기한까지 계산합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
