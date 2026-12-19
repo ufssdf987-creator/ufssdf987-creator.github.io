@@ -142,6 +142,7 @@
     { "@type": "WebApplication", "name": "가상자산(코인) 양도소득세 계산기(2029년 시행·250만원 공제·소득세 20%+지방세 2%·2028-12-31 시가 의제취득가액·확인 곤란 50% 의제·코인별 손익통산·3년 이월결손금)", "url": "https://ufssdf987-creator.github.io/coin-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "1세대 1주택 양도소득세 계산기(12억원 초과분 안분·장기보유특별공제 보유 40%+거주 40% 최대 80%·기본공제 250만원·6~45% 누진세율+지방세 10%·일시적 2주택 3년/조정지역끼리 2년)", "url": "https://ufssdf987-creator.github.io/capital-gains-home/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "증여세 계산기(2026~2027·관계별 증여재산공제 10년 통산·혼인출산 공제 1억 추가·10년 합산·부담부증여 채무 인수·세대생략 할증 30% 미성년 20억 초과 40%·10~50% 누진세율·신고세액공제 3%)", "url": "https://ufssdf987-creator.github.io/gift-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
+    { "@type": "WebApplication", "name": "ISA 절세 계산기(2027·생산적금융 ISA 이자·배당 전액 비과세·일반 ISA 일반형 200만/서민형 400만 비과세·초과분 9.9%·연 2,000만·총 2억/1억·청년 소득공제 10% 연 200만)", "url": "https://ufssdf987-creator.github.io/isa-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "맞벌이 부부 연말정산 몰아주기 계산기(부양가족·자녀·의료비·교육비 배분 최적화·3가지 시나리오·지방소득세)", "url": "https://ufssdf987-creator.github.io/couple-tax-split/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "Compound Interest & FIRE Calculator", "url": "https://ufssdf987-creator.github.io/en/compound/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en" },
     { "@type": "WebApplication", "name": "Korea Travel Budget & Tax Refund Calculator", "url": "https://ufssdf987-creator.github.io/en/korea-trip/", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "inLanguage": "en" },
@@ -1450,12 +1451,12 @@
       </button>
     </div>
     <div class="chips" role="group" aria-label="카테고리 필터">
-      <button class="chip" type="button" data-cat="all" aria-pressed="true">전체<span class="chip__n">74</span></button>
+      <button class="chip" type="button" data-cat="all" aria-pressed="true">전체<span class="chip__n">75</span></button>
       <button class="chip" type="button" data-cat="electric" aria-pressed="false">전기·현장<span class="chip__n">1</span></button>
       <button class="chip" type="button" data-cat="tax" aria-pressed="false">세금·연말정산<span class="chip__n">16</span></button>
       <button class="chip" type="button" data-cat="home" aria-pressed="false">부동산·이사<span class="chip__n">11</span></button>
       <button class="chip" type="button" data-cat="pay" aria-pressed="false">급여·N잡·부업<span class="chip__n">13</span></button>
-      <button class="chip" type="button" data-cat="money" aria-pressed="false">금융·투자·은퇴<span class="chip__n">17</span></button>
+      <button class="chip" type="button" data-cat="money" aria-pressed="false">금융·투자·은퇴<span class="chip__n">18</span></button>
       <button class="chip" type="button" data-cat="family" aria-pressed="false">육아·가족·반려동물<span class="chip__n">5</span></button>
       <button class="chip" type="button" data-cat="life" aria-pressed="false">생활·여행·건강<span class="chip__n">11</span></button>
     </div>
@@ -2133,6 +2134,18 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
       </span>
     </a>
+    <a class="card" href="./isa-tax/" data-cat="money" data-slug="isa-tax" data-keywords="ISA 세금 계산기 ISA 계산기 생산적금융 ISA 생산적 ISA 2027 ISA ISA 비과세 200만 ISA 400만 서민형 ISA 분리과세 9.9% ISA 납입한도 연 2000만 총 2억 총 1억 ISA 만기 ISA 3년 청년 ISA 소득공제 10% 200만 ISA 만기 연금계좌 전환 세액공제 300만 국민성장펀드 BDC 조세특례제한법 제91조의18 제91조의29" style="--accent: var(--brass)">
+      <span class="card__top">
+        <img class="card__icon" src="./isa-tax/icons/icon-192.png" alt="" width="36" height="36" loading="lazy" decoding="async">
+        <span class="card__kicker">금융 · ISA 절세</span>
+      </span>
+      <h2 class="card__title">ISA 절세 계산기</h2>
+      <p class="card__desc">생산적금융 ISA(2027년 시행)의 이자·배당 전액 비과세와 일반 ISA 일반형 200만·서민형 400만 비과세, 초과분 9.9% 분리과세를 같은 소득으로 비교합니다. 연 2,000만·총 2억 납입한도와 청년 소득공제(납입액 10%·연 200만) 절세액까지.</p>
+      <span class="card__tags"><span>생산적 ISA 전액 비과세</span><span>총 2억·청년 10%</span><span>9.9% 비교</span></span>
+      <span class="card__go">ISA 절세 계산하기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
     <a class="card" href="./youth-savings/" data-cat="money" data-slug="youth-savings" data-keywords="청년도약계좌 정부기여금 만기 청년 적금 주택드림" style="--accent: #1d4ed8">
       <span class="card__top">
         <img class="card__icon" src="./youth-savings/icons/icon-192.png" alt="" width="36" height="36" loading="lazy" decoding="async">
@@ -2441,6 +2454,7 @@
     <table>
       <thead><tr><th>날짜</th><th>업데이트</th></tr></thead>
       <tbody>
+        <tr><td>2026-12-20</td><td>ISA 절세 계산기 추가 — 생산적금융 ISA 이자·배당 전액 비과세, 일반 ISA 일반형 200만·서민형 400만 비과세와 초과분 9.9% 비교, 연 2,000만·총 2억 납입한도, 청년 소득공제 10%·연 200만 원</td></tr>
         <tr><td>2026-12-19</td><td>증여세 계산기 추가 — 관계별 증여재산공제(10년 통산), 혼인·출산 공제 1억 원 추가, 10년 이내 동일인 합산, 부담부증여 채무 인수, 세대생략 할증 30%(미성년 20억 초과 40%), 10~50% 누진세율, 신고세액공제 3%, 신고기한까지</td></tr>
         <tr><td>2026-12-19</td><td>1세대 1주택 양도소득세 계산기 추가 — 12억원 초과분 안분, 보유·거주 각 40%(최대 80%) 장기보유특별공제, 기본공제 250만원, 6~45% 누진세율+지방세 10%, 일시적 2주택 3년(조정지역끼리 2년) 처분기한까지</td></tr>
         <tr><td>2026-12-19</td><td>가상자산(코인) 양도소득세 계산기 추가 — 2029년 1월 1일 시행 개정안 기준 250만원 공제·22%, 2028-12-31 시가 의제취득가액, 확인 곤란 50% 의제, 코인별 손익통산, 3년 이월결손금까지</td></tr>
@@ -2480,6 +2494,7 @@
       <a href="./coin-tax/">가상자산(코인) 양도소득세 계산기</a>
       <a href="./capital-gains-home/">1세대 1주택 양도소득세 계산기</a>
       <a href="./gift-tax/">증여세 계산기 (관계별 공제·혼인출산 1억)</a>
+      <a href="./isa-tax/">ISA 절세 계산기 (생산적금융 ISA·청년 10%)</a>
       <a href="./medical-tax/">의료비 세액공제·실손 계산기</a>
       <a href="./medical-refund/">본인부담상한제 환급 계산기</a>
       <a href="./donation-tax/">고향사랑기부제·기부금 공제 계산기</a>

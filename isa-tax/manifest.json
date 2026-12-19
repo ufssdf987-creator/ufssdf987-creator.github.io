@@ -1,0 +1,33 @@
+{
+  "name": "ISA 절세 계산기 2027 | 생산적금융 ISA·일반 ISA 비교 | 이안이아빠 생활 계산기",
+  "short_name": "ISA 세금 계산기",
+  "description": "생산적금융 ISA(2027년 시행) 이자·배당 전액 비과세와 일반 ISA 일반형 200만·서민형 400만 비과세, 초과분 9.9% 분리과세를 비교하고, 연 2,000만·총 2억 납입한도와 청년 10% 소득공제(연 200만) 절세액까지 계산합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
