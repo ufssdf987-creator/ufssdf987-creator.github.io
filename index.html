@@ -141,6 +141,7 @@
     { "@type": "WebApplication", "name": "전세·월세 계약갱신·묵시적 갱신 계산기(만료 6개월~2개월 전 통보 마감일, 묵시적 갱신 2년, 해지 통보 후 3개월 효력일, 계약갱신요구권 5% 상한·전월세전환율 5.25%)", "url": "https://ufssdf987-creator.github.io/lease-renewal/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "가상자산(코인) 양도소득세 계산기(2029년 시행·250만원 공제·소득세 20%+지방세 2%·2028-12-31 시가 의제취득가액·확인 곤란 50% 의제·코인별 손익통산·3년 이월결손금)", "url": "https://ufssdf987-creator.github.io/coin-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "1세대 1주택 양도소득세 계산기(12억원 초과분 안분·장기보유특별공제 보유 40%+거주 40% 최대 80%·기본공제 250만원·6~45% 누진세율+지방세 10%·일시적 2주택 3년/조정지역끼리 2년)", "url": "https://ufssdf987-creator.github.io/capital-gains-home/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
+    { "@type": "WebApplication", "name": "증여세 계산기(2026~2027·관계별 증여재산공제 10년 통산·혼인출산 공제 1억 추가·10년 합산·부담부증여 채무 인수·세대생략 할증 30% 미성년 20억 초과 40%·10~50% 누진세율·신고세액공제 3%)", "url": "https://ufssdf987-creator.github.io/gift-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "맞벌이 부부 연말정산 몰아주기 계산기(부양가족·자녀·의료비·교육비 배분 최적화·3가지 시나리오·지방소득세)", "url": "https://ufssdf987-creator.github.io/couple-tax-split/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko" },
     { "@type": "WebApplication", "name": "Compound Interest & FIRE Calculator", "url": "https://ufssdf987-creator.github.io/en/compound/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en" },
     { "@type": "WebApplication", "name": "Korea Travel Budget & Tax Refund Calculator", "url": "https://ufssdf987-creator.github.io/en/korea-trip/", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "inLanguage": "en" },
@@ -1449,9 +1450,9 @@
       </button>
     </div>
     <div class="chips" role="group" aria-label="카테고리 필터">
-      <button class="chip" type="button" data-cat="all" aria-pressed="true">전체<span class="chip__n">73</span></button>
+      <button class="chip" type="button" data-cat="all" aria-pressed="true">전체<span class="chip__n">74</span></button>
       <button class="chip" type="button" data-cat="electric" aria-pressed="false">전기·현장<span class="chip__n">1</span></button>
-      <button class="chip" type="button" data-cat="tax" aria-pressed="false">세금·연말정산<span class="chip__n">15</span></button>
+      <button class="chip" type="button" data-cat="tax" aria-pressed="false">세금·연말정산<span class="chip__n">16</span></button>
       <button class="chip" type="button" data-cat="home" aria-pressed="false">부동산·이사<span class="chip__n">11</span></button>
       <button class="chip" type="button" data-cat="pay" aria-pressed="false">급여·N잡·부업<span class="chip__n">13</span></button>
       <button class="chip" type="button" data-cat="money" aria-pressed="false">금융·투자·은퇴<span class="chip__n">17</span></button>
@@ -1649,6 +1650,18 @@
       <p class="card__desc">양도가액 12억원을 넘는 1세대 1주택의 초과분 안분 양도차익, 보유·거주 각 최대 40%(합계 최대 80%) 장기보유특별공제, 기본공제 250만원, 6~45% 누진세율과 지방소득세 10%, 일시적 2주택 3년(조정지역끼리 2년) 처분기한까지 계산합니다.</p>
       <span class="card__tags"><span>12억 초과분 안분</span><span>장특공제 80%</span><span>일시적 2주택 3년</span></span>
       <span class="card__go">양도세 계산하기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+    <a class="card" href="./gift-tax/" data-cat="tax" data-slug="gift-tax" data-keywords="증여세 계산기 증여세 증여재산공제 배우자 증여 6억 직계존속 5천만원 미성년 2천만원 직계비속 5천만원 기타 친족 1천만원 혼인출산 증여재산공제 혼인 공제 1억 출산 공제 1억 부부 합산 3억 10년 합산 증여세 세대생략 할증 손주 증여세 부담부증여 채무 인수 증여세율 10% 50% 누진공제 신고세액공제 3% 증여세 신고기한 3개월 기납부세액 공제 상속세 및 증여세법 제47조 제53조 제53조의2 제56조 제57조 제69조" style="--accent: var(--brass)">
+      <span class="card__top">
+        <img class="card__icon" src="./gift-tax/icons/icon-192.png" alt="" width="36" height="36" loading="lazy" decoding="async">
+        <span class="card__kicker">세금 · 증여세</span>
+      </span>
+      <h2 class="card__title">증여세 계산기</h2>
+      <p class="card__desc">배우자 6억 원·직계존속 5,000만 원(미성년 2,000만 원)·직계비속 5,000만 원·기타 친족 1,000만 원 증여재산공제와 혼인·출산 공제 1억 원 추가, 10년 이내 동일인 합산, 부담부증여 채무 인수, 세대생략 할증 30%(미성년 20억 원 초과 40%), 10~50% 누진세율과 신고세액공제 3%까지 계산합니다.</p>
+      <span class="card__tags"><span>관계별 공제 10년</span><span>혼인·출산 1억</span><span>세대생략 30%</span></span>
+      <span class="card__go">증여세 계산하기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
       </span>
     </a>
@@ -2428,6 +2441,7 @@
     <table>
       <thead><tr><th>날짜</th><th>업데이트</th></tr></thead>
       <tbody>
+        <tr><td>2026-12-19</td><td>증여세 계산기 추가 — 관계별 증여재산공제(10년 통산), 혼인·출산 공제 1억 원 추가, 10년 이내 동일인 합산, 부담부증여 채무 인수, 세대생략 할증 30%(미성년 20억 초과 40%), 10~50% 누진세율, 신고세액공제 3%, 신고기한까지</td></tr>
         <tr><td>2026-12-19</td><td>1세대 1주택 양도소득세 계산기 추가 — 12억원 초과분 안분, 보유·거주 각 40%(최대 80%) 장기보유특별공제, 기본공제 250만원, 6~45% 누진세율+지방세 10%, 일시적 2주택 3년(조정지역끼리 2년) 처분기한까지</td></tr>
         <tr><td>2026-12-19</td><td>가상자산(코인) 양도소득세 계산기 추가 — 2029년 1월 1일 시행 개정안 기준 250만원 공제·22%, 2028-12-31 시가 의제취득가액, 확인 곤란 50% 의제, 코인별 손익통산, 3년 이월결손금까지</td></tr>
         <tr><td>2026-12-18</td><td>전세·월세 계약갱신·묵시적 갱신 계산기 추가 — 만료 6개월~2개월 전 통보 마감일, 해지 통보 후 3개월 효력일, 계약갱신요구권 5% 상한·전환율 5.25%까지</td></tr>
@@ -2465,6 +2479,7 @@
       <a href="./lease-renewal/">전세·월세 계약갱신·묵시적 갱신 계산기</a>
       <a href="./coin-tax/">가상자산(코인) 양도소득세 계산기</a>
       <a href="./capital-gains-home/">1세대 1주택 양도소득세 계산기</a>
+      <a href="./gift-tax/">증여세 계산기 (관계별 공제·혼인출산 1억)</a>
       <a href="./medical-tax/">의료비 세액공제·실손 계산기</a>
       <a href="./medical-refund/">본인부담상한제 환급 계산기</a>
       <a href="./donation-tax/">고향사랑기부제·기부금 공제 계산기</a>

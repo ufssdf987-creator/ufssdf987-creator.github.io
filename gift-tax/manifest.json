@@ -1,0 +1,33 @@
+{
+  "name": "증여세 계산기 2026~2027 | 이안이아빠 생활 계산기",
+  "short_name": "증여세 계산기",
+  "description": "배우자 6억·직계존속 5천만(미성년 2천만)·직계비속 5천만·기타 친족 1천만 증여재산공제, 혼인·출산 공제 1억 추가, 10년 이내 동일인 합산, 채무 인수(부담부증여), 세대생략 할증 30%·미성년 20억 초과 40%, 10~50% 누진세율, 신고세액공제 3%, 신고기한과 실효세율까지 계산합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

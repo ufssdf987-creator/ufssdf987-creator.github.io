@@ -59,6 +59,7 @@
 | [부동산 세금 계산기](https://ufssdf987-creator.github.io/property-tax/) | 취득세·1세대 1주택 양도소득세·증여세 |
 | [보유세 계산기](https://ufssdf987-creator.github.io/holding-tax/) | 재산세·종합부동산세·공동명의 비교 |
 | [1세대 1주택 양도소득세 계산기](https://ufssdf987-creator.github.io/capital-gains-home/) | 12억원 초과분 안분, 보유·거주 각 40%(최대 80%) 장기보유특별공제, 기본공제 250만원, 6~45% 누진세율+지방세 10%, 일시적 2주택 3년(조정지역끼리 2년) 처분기한 |
+| [증여세 계산기](https://ufssdf987-creator.github.io/gift-tax/) | 관계별 증여재산공제(10년 통산), 혼인·출산 공제 1억 원 추가, 10년 이내 동일인 합산, 부담부증여 채무 인수, 세대생략 할증 30%(미성년 20억 초과 40%), 10~50% 누진세율, 신고세액공제 3% |
 | [임대사업자 월세 장부](https://ufssdf987-creator.github.io/rental-ledger/) | 물건별 입금 대기·완료 체크, 연간 순수익, 분리과세 14% vs 종합과세, 간주임대료·상가 부가세·건보료, 단기임대 가동률 달력 |
 | [상속세 계산기](https://ufssdf987-creator.github.io/inheritance-tax/) | 일괄공제 5억·배우자공제·10년 내 사전증여 합산 |
 
