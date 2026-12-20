@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.9',
+  version: '1.0.10',
   siteName: '2026 월세 세액공제·전세대출 공제 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/monthly-rent-tax/',
 
@@ -26,12 +26,12 @@ window.APP_CONFIG = {
   coupang: {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '이사 전 집 청소 준비',
-    subheading: '월세 공제 확인하고 새 집 첫날 쓰는 3종.',
+    heading: '월세 공제 확인하고 새 집 청소 준비',
+    subheading: '새 집 첫날 쓰는 고무장갑·주방세제, 그리고 청소는 로봇청소기로.',
     items: [
-      { name: '코멧 사선컷팅 테이프 클리너 + 리필 10개', tag: '돌돌이 + 리필 10개', emoji: '🧹', url: 'https://link.coupang.com/a/i2lfmNPxjo', cta: '쿠팡에서 보기' },
-      { name: '코멧 투명 박스 테이프 + 커터기 세트', tag: '48mm × 50m · 3,190원', emoji: '📦', url: 'https://link.coupang.com/a/i9GMSlo6yj', cta: '쿠팡에서 보기' },
-      { name: '탐사 고급 오토락 자동 줄자 5m', tag: '5m · 혼자서도 측정', emoji: '📏', url: 'https://link.coupang.com/a/i9GL4JQJY4', cta: '쿠팡에서 보기' }
+      { name: '코멧 키친 고무장갑 그레이 중(M) 5세트', tag: '중(M) · 5세트 · 7,990원', emoji: '🧤', url: 'https://link.coupang.com/a/jEaLzZm7vo', cta: '쿠팡에서 보기' },
+      { name: '탐사 베이킹소다 주방세제 레몬향 780ml × 2개', tag: '780ml × 2개 · 4,890원', emoji: '🍋', url: 'https://link.coupang.com/a/jEavj0xZBc', cta: '쿠팡에서 보기' },
+      { name: 'LG전자 코드제로 R5 로봇청소기 R585WKA', tag: '카밍베이지 · 로켓배송 · 507,020원', emoji: '🤖', url: 'https://link.coupang.com/a/jEa3yXXQzc', cta: '쿠팡에서 보기' }
     ]
   },
 

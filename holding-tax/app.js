@@ -849,7 +849,7 @@
     if (!items.length) return;
 
     el.promoSection.hidden = false;
-    el.promoHeading.textContent = c.heading || '';
+    el.promoHeading.textContent = c.heading || '보유세 낼 달, 집안 살림 점검';
     el.promoSub.textContent = c.subheading || '';
     el.promoList.innerHTML = items.map(function (it) {
       return '<div class="promo-item">' +

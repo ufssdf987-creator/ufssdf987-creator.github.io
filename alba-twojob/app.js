@@ -432,7 +432,7 @@
       el.promoSection.hidden = true;
     } else {
       el.promoSection.hidden = false;
-      el.promoHeading.textContent = c.heading || '알바·투잡 준비물';
+      el.promoHeading.textContent = c.heading || '야간·새벽 알바, 야식은 라면과 생수로';
       el.promoSub.textContent = c.subheading || '';
       el.promoDisclosure.textContent = c.disclosure || '';
       el.promoList.innerHTML = items.map(function (it) { return promoItem(it, 'sponsored nofollow noopener'); }).join('');

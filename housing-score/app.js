@@ -406,7 +406,7 @@
       el.promoSection.hidden = true;
     } else {
       el.promoSection.hidden = false;
-      el.promoHeading.textContent = c.heading || '입주 준비물';
+      el.promoHeading.textContent = c.heading || '당첨되면 바로 쓸 입주 준비물';
       el.promoSub.textContent = c.subheading || '';
       el.promoDisclosure.textContent = c.disclosure || '';
       el.promoList.innerHTML = items.map(function (it) { return promoItem(it, 'sponsored nofollow noopener'); }).join('');

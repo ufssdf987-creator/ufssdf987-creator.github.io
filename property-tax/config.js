@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.16',
+  version: '1.0.17',
   siteName: '부동산 세금 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/property-tax/',
 
@@ -26,12 +26,12 @@ window.APP_CONFIG = {
   coupang: {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '부동산 세금, 계산하고 겨울 준비',
-    subheading: '양도·보유세 계산하고 창문·문틈부터 막는 3종.',
+    heading: '부동산 세금 계산 끝나면 빨래 준비',
+    subheading: '양도·보유세 확인하고 세제·섬유유연제 대용량으로, 빨래는 10kg 건조기로.',
     items: [
-      { name: '카시오 일반용 계산기 AX-120ST', tag: '사무용 · 14,530원', emoji: '🧮', url: 'https://link.coupang.com/a/i9GHcPSfSu', cta: '쿠팡에서 보기' },
-      { name: '코멧 국내생산 사계절 우레탄 문풍지 3M × 5개', tag: '문틈 바람막이 · 6,010원', emoji: '🚪', url: 'https://link.coupang.com/a/i9GOvCvaFg', cta: '쿠팡에서 보기' },
-      { name: '탐사 국내생산 3중 단열뽁뽁이', tag: '3중 단열 · 창문 냉기 차단', emoji: '🪟', url: 'https://link.coupang.com/a/i9GNOj6Dy8', cta: '쿠팡에서 보기' }
+      { name: '탐사 파워워시 액체세제 본품 2.5L × 4개', tag: '2.5L × 4개 · 10,990원', emoji: '🧼', url: 'https://link.coupang.com/a/i9BJr8I6z6', cta: '쿠팡에서 보기' },
+      { name: '피죤 레귤러 섬유유연제 핑크로즈 본품 20L', tag: '20L 대용량 · 26,200원', emoji: '🌸', url: 'https://link.coupang.com/a/iUWEdEoELc', cta: '쿠팡에서 보기' },
+      { name: 'LG전자 듀얼 인버터 히트펌프 트롬 건조기 10kg RH10WTA', tag: '10kg · 방문설치 · 891,700원', emoji: '🌀', url: 'https://link.coupang.com/a/jEaX9dLvPw', cta: '쿠팡에서 보기' }
     ]
   },
 

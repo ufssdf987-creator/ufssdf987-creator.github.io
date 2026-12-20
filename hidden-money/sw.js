@@ -3,7 +3,7 @@
  */
 'use strict';
 
-var VERSION = '1.1.1';
+var VERSION = '1.1.2';
 var CACHE_NAME = 'hmy-v' + VERSION;
 var CORE_ASSETS = [
   './',

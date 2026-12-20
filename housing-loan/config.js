@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소로 바꿔 주세요.
  */
 window.APP_CONFIG = {
-  version: '1.0.22',
+  version: '1.0.23',
   siteName: '청약 가점·신생아 특례대출 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/housing-loan/',
 
@@ -27,11 +27,11 @@ window.APP_CONFIG = {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     heading: '청약 당첨 후 입주 준비',
-    subheading: '대출 한도 확인하고 치수·짐부터 정리하는 3종.',
+    subheading: '대출 한도 확인하고 기저귀 1단계·아기물티슈 채우고, 아기방 공기까지.',
     items: [
-      { name: '탐사 고급 오토락 자동 줄자 5m', tag: '5m · 혼자서도 측정', emoji: '📏', url: 'https://link.coupang.com/a/i9GL4JQJY4', cta: '쿠팡에서 보기' },
-      { name: '코멧 투명 박스 테이프 + 커터기 세트', tag: '48mm × 50m · 3,190원', emoji: '📦', url: 'https://link.coupang.com/a/i9GMSlo6yj', cta: '쿠팡에서 보기' },
-      { name: '코멧 사선컷팅 테이프 클리너 + 리필 10개', tag: '돌돌이 + 리필 10개', emoji: '🧹', url: 'https://link.coupang.com/a/i2lfmNPxjo', cta: '쿠팡에서 보기' }
+      { name: '하기스 2025 네이처메이드 밴드형 기저귀 1단계 66매', tag: '1단계 · 66매 · 19,240원', emoji: '🍼', url: 'https://link.coupang.com/a/i9BIhheYOy', cta: '쿠팡에서 보기' },
+      { name: '코멧 오리지널 유아용 아기물티슈 캡형 100매 × 10개', tag: '100매 × 10개 · 10,890원', emoji: '👶', url: 'https://link.coupang.com/a/i9BBXJRfCS', cta: '쿠팡에서 보기' },
+      { name: 'LG전자 퓨리케어 360도 Hit 공기청정기 62㎡ AS186HWWA', tag: '62㎡ · 로켓배송 · 336,840원', emoji: '💨', url: 'https://link.coupang.com/a/jEa1J1a1G8', cta: '쿠팡에서 보기' }
     ]
   },
 

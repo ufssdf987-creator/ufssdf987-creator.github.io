@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.3',
+  version: '1.0.4',
   siteName: '은퇴자금·노후생활비 시뮬레이터',
   siteUrl: 'https://ufssdf987-creator.github.io/retire-simulation/',
 
@@ -26,12 +26,12 @@ window.APP_CONFIG = {
   coupang: {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '노후 준비, 건강과 난방부터',
-    subheading: '은퇴자금 계산하고 지금부터 아끼는 3종.',
+    heading: '은퇴자금 계산하고, 전기 아끼는 가전',
+    subheading: '노후 생활비 계산 끝나면 쌀·생수 채우고, 인버터 에어컨으로 전기요금까지.',
     items: [
-      { name: '녹십자 로즈맥스 자동 전자 혈압계 MJ701f', tag: '가정용 자동 · 33,000원', emoji: '💓', url: 'https://link.coupang.com/a/i9GTeBMVXM', cta: '쿠팡에서 보기' },
-      { name: '뉴트리디데이 프리미엄 루테인 골드 90정 × 2개', tag: '90정 × 2 · 눈 건강', emoji: '👀', url: 'https://link.coupang.com/a/i9GCisWhrM', cta: '쿠팡에서 보기' },
-      { name: '일월 숲속애 온수매트', tag: '온수매트 · 건조함 적음', emoji: '♨️', url: 'https://link.coupang.com/a/iV0FQzRrHg', cta: '쿠팡에서 보기' }
+      { name: '평창수 무라벨 생수 2L × 30개', tag: '2L × 30개 · 20,210원', emoji: '💧', url: 'https://link.coupang.com/a/jEawTkIRum', cta: '쿠팡에서 보기' },
+      { name: '곰곰 2026년산 햅쌀 소중한 우리쌀 상등급 10kg', tag: '10kg · 34,990원', emoji: '🍚', url: 'https://link.coupang.com/a/jEaySidzlk', cta: '쿠팡에서 보기' },
+      { name: 'LG전자 인버터 18.7㎡(5.7평형) 휘센 벽걸이 에어컨 SQ06GZ1WCN', tag: '5.7평형 · 방문설치 · 539,000원', emoji: '❄️', url: 'https://link.coupang.com/a/jEa5cWu7Oe', cta: '쿠팡에서 보기' }
     ]
   },
 

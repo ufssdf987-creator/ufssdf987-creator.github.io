@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.19',
+  version: '1.0.20',
   siteName: '전세·월세 전환 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/rent-loan/',
 
@@ -27,11 +27,11 @@ window.APP_CONFIG = {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     heading: '전세·월세 전환, 이사 준비',
-    subheading: '전환 계산 끝나면 치수·짐부터 정리하는 3종.',
+    subheading: '전환 계산 끝나면 화장지·키친타월 채우고, 새 집 세탁기는 그랑데 16kg.',
     items: [
-      { name: '탐사 고급 오토락 자동 줄자 5m', tag: '5m · 혼자서도 측정', emoji: '📏', url: 'https://link.coupang.com/a/i9GL4JQJY4', cta: '쿠팡에서 보기' },
-      { name: '코멧 투명 박스 테이프 + 커터기 세트', tag: '48mm × 50m · 3,190원', emoji: '📦', url: 'https://link.coupang.com/a/i9GMSlo6yj', cta: '쿠팡에서 보기' },
-      { name: '코멧 사선컷팅 테이프 클리너 + 리필 10개', tag: '돌돌이 + 리필 10개', emoji: '🧹', url: 'https://link.coupang.com/a/i2lfmNPxjo', cta: '쿠팡에서 보기' }
+      { name: '크리넥스 3겹 천연펄프 데코 앤 소프트 화장지', tag: '28m · 24개입', emoji: '🧻', url: 'https://link.coupang.com/a/i7PB4a3Ciy', cta: '쿠팡에서 보기' },
+      { name: '코멧 깨끗한 천연펄프 2겹 키친타월 150매 × 8롤', tag: '150매 × 8롤 · 6,870원', emoji: '🧻', url: 'https://link.coupang.com/a/jEaNawmcDY', cta: '쿠팡에서 보기' },
+      { name: '삼성전자 그랑데 통버블 세탁기 16kg WA16CG6441BY', tag: '16kg · 방문설치 · 469,250원', emoji: '🧺', url: 'https://link.coupang.com/a/jEaWsFT6WW', cta: '쿠팡에서 보기' }
     ]
   },
 

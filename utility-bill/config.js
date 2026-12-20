@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.7',
+  version: '1.0.8',
   siteName: '2026 전기요금·도시가스·복지할인 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/utility-bill/',
 
@@ -26,12 +26,12 @@ window.APP_CONFIG = {
   coupang: {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '난방비 아끼는 겨울 필수품',
-    subheading: '전기요금 계산기로 확인한 뒤, 실제로 난방비를 줄이는 물건입니다.',
+    heading: '전기요금 계산기로 확인한 뒤',
+    subheading: '화장지·주방세제 대용량으로 고정비를 줄이고, 인버터 에어컨으로 전기 아끼기.',
     items: [
-      { name: '한일의료기 탄소열선 고급 전기요 HL-D205', tag: '탄소열선 · 전기요', emoji: '🛌', url: 'https://link.coupang.com/a/iUKxRtUptk', cta: '쿠팡에서 보기' },
-      { name: '일월 숲속애 온수매트', tag: '온수매트 · 건조함 적음', emoji: '♨️', url: 'https://link.coupang.com/a/iV0FQzRrHg', cta: '쿠팡에서 보기' },
-      { name: '코멧 포켓형 손난로 핫팩 150g, 30개', tag: '150g × 30개 · 한 달치', emoji: '🔥', url: 'https://link.coupang.com/a/i9BolNRJSu', cta: '쿠팡에서 보기' }
+      { name: '롤앤롤 라벤더 화장지 30롤 3겹 30m × 3개', tag: '30m · 30개입 × 3 · 32,140원', emoji: '🧻', url: 'https://link.coupang.com/a/jD9Min4HZs', cta: '쿠팡에서 보기' },
+      { name: '탐사 베이킹소다 주방세제 레몬향 780ml × 2개', tag: '780ml × 2개 · 4,890원', emoji: '🍋', url: 'https://link.coupang.com/a/jEavj0xZBc', cta: '쿠팡에서 보기' },
+      { name: 'LG전자 인버터 18.7㎡(5.7평형) 휘센 벽걸이 에어컨 SQ06GZ1WCN', tag: '5.7평형 · 방문설치 · 539,000원', emoji: '❄️', url: 'https://link.coupang.com/a/jEa5cWu7Oe', cta: '쿠팡에서 보기' }
     ]
   },
 

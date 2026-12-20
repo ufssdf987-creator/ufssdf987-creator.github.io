@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.3',
+  version: '1.0.4',
   siteName: '해외주식 양도소득세 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/stock-tax/',
 
@@ -26,12 +26,12 @@ window.APP_CONFIG = {
   coupang: {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '해외주식 정리하는 밤, 책상 위',
-    subheading: '양도세 계산하며 눈과 손목을 지키는 3종.',
+    heading: '해외주식 정리하는 밤, 커피와 생수',
+    subheading: '양도세 계산하며 종이컵·생수 챙기고, 목돈은 그램 노트북으로.',
     items: [
-      { name: 'GL1988 초경량 TR 블루라이트 차단 안경', tag: '5g 초경량 · 40% 할인', emoji: '👓', url: 'https://link.coupang.com/a/i9GH1G2Qsm', cta: '쿠팡에서 보기' },
-      { name: '뉴트리디데이 프리미엄 루테인 골드 90정 × 2개', tag: '90정 × 2 · 눈 건강', emoji: '👀', url: 'https://link.coupang.com/a/i9GCisWhrM', cta: '쿠팡에서 보기' },
-      { name: '홈플래닛 3단 높이조절 모니터 받침대', tag: '3단 높이조절 · 9,790원', emoji: '🖥️', url: 'https://link.coupang.com/a/i9GFFwMARE', cta: '쿠팡에서 보기' }
+      { name: '평창수 무라벨 생수 2L × 30개', tag: '2L × 30개 · 20,210원', emoji: '💧', url: 'https://link.coupang.com/a/jEawTkIRum', cta: '쿠팡에서 보기' },
+      { name: '코멧 종이컵 185ml 1,000개입', tag: '185ml · 1,000개입 · 9,990원', emoji: '☕', url: 'https://link.coupang.com/a/jEaPaUFBwy', cta: '쿠팡에서 보기' },
+      { name: 'LG전자 2026 그램 AI 15 라이젠 AI 400 15Z95U', tag: '16GB · 256GB · 2,057,000원', emoji: '💻', url: 'https://link.coupang.com/a/jEa6Fwi0ES', cta: '쿠팡에서 보기' }
     ]
   },
 

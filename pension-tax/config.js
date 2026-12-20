@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.13',
+  version: '1.0.14',
   siteName: '연금저축·IRP 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/pension-tax/',
 
@@ -26,12 +26,12 @@ window.APP_CONFIG = {
   coupang: {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '연금 계산하고 노후 건강까지',
-    subheading: '연금저축·IRP 확인하고 지금부터 챙기는 3종.',
+    heading: '연금 계산하고 식탁까지',
+    subheading: '연금저축·IRP 확인하고 쌀·생수는 대용량으로, 목돈은 IH 전기밥솥으로.',
     items: [
-      { name: '녹십자 로즈맥스 자동 전자 혈압계 MJ701f', tag: '가정용 자동 · 33,000원', emoji: '💓', url: 'https://link.coupang.com/a/i9GTeBMVXM', cta: '쿠팡에서 보기' },
-      { name: '뉴트리디데이 프리미엄 루테인 골드 90정 × 2개', tag: '90정 × 2 · 눈 건강', emoji: '👀', url: 'https://link.coupang.com/a/i9GCisWhrM', cta: '쿠팡에서 보기' },
-      { name: '일월 숲속애 온수매트', tag: '온수매트 · 건조함 적음', emoji: '♨️', url: 'https://link.coupang.com/a/iV0FQzRrHg', cta: '쿠팡에서 보기' }
+      { name: '평창수 무라벨 생수 2L × 30개', tag: '2L × 30개 · 20,210원', emoji: '💧', url: 'https://link.coupang.com/a/jEawTkIRum', cta: '쿠팡에서 보기' },
+      { name: '곰곰 2026년산 햅쌀 소중한 우리쌀 상등급 10kg', tag: '10kg · 34,990원', emoji: '🍚', url: 'https://link.coupang.com/a/jEaySidzlk', cta: '쿠팡에서 보기' },
+      { name: '쿠첸 그레인 풀스테인리스 듀얼프레셔 IH 전기압력밥솥 6인용', tag: '6인용 · 로켓배송 · 311,550원', emoji: '🍲', url: 'https://link.coupang.com/a/jEa8rqK8jI', cta: '쿠팡에서 보기' }
     ]
   },
 

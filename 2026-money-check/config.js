@@ -10,7 +10,7 @@
 window.APP_DATA = {
   year: 2026,
   baseDate: '2026-12-04',
-  version: '1.0.1',
+  version: '1.0.2',
 
   /* ── 2026년 확정 수치 ─────────────────────────────────────── */
   rates: {
@@ -268,12 +268,12 @@ window.APP_CONFIG = {
 
   coupang: {
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '내 돈 체크하고 장보기',
-    subheading: '바뀐 보험료·세금 확인한 김에, 2026년에도 쓸 생활용품 3종.',
+    heading: '바뀐 내 돈, 장바구니부터',
+    subheading: '보험료·세금 달라진 김에 매일 먹는 쌀·생수, 목돈 되면 832L 냉장고까지.',
     items: [
-      { name: '카시오 일반용 계산기 AX-120ST', tag: '사무용 · 14,530원', emoji: '🧮', url: 'https://link.coupang.com/a/i9GHcPSfSu', cta: '쿠팡에서 보기' },
-      { name: '크리넥스 데코 앤 소프트 화장지 3겹 24개입', tag: '37m · 3겹 · 24개입', emoji: '🧻', url: 'https://link.coupang.com/a/i7PB4a3Ciy', cta: '쿠팡에서 보기' },
-      { name: '탐사 파워워시 액체세제 본품 2.5L × 4개', tag: '2.5L × 4 · 석 달치 대용량', emoji: '🧼', url: 'https://link.coupang.com/a/i9BJr8I6z6', cta: '쿠팡에서 보기' }
+      { name: '곰곰 2026년산 햅쌀 소중한 우리쌀 상등급 10kg', tag: '10kg · 34,990원', emoji: '🍚', url: 'https://link.coupang.com/a/jEaySidzlk', cta: '쿠팡에서 보기' },
+      { name: '평창수 무라벨 생수 2L × 30개', tag: '2L × 30개 · 20,210원', emoji: '💧', url: 'https://link.coupang.com/a/jEawTkIRum', cta: '쿠팡에서 보기' },
+      { name: 'LG전자 디오스 AI 오브제컬렉션 냉장고 832L S836MEQ032', tag: '832L · 방문설치 · 1,482,170원', emoji: '🧊', url: 'https://link.coupang.com/a/jEaZLFjLFI', cta: '쿠팡에서 보기' }
     ]
   },
 

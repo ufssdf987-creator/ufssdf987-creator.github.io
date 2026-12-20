@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.8',
+  version: '1.0.9',
   siteName: '2026 국민연금·기초연금 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/national-pension/',
 
@@ -26,12 +26,12 @@ window.APP_CONFIG = {
   coupang: {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '노후 준비, 건강부터',
-    subheading: '연금 계산하고 지금부터 챙기는 건강 3종.',
+    heading: '노후 준비, 밥상부터',
+    subheading: '연금 계산하고 치약·샴푸는 넉넉히, 갓 지은 밥은 IH 전기밥솥으로.',
     items: [
-      { name: '녹십자 로즈맥스 자동 전자 혈압계 MJ701f', tag: '가정용 자동 · 33,000원', emoji: '💓', url: 'https://link.coupang.com/a/i9GTeBMVXM', cta: '쿠팡에서 보기' },
-      { name: '뉴트리디데이 프리미엄 루테인 골드 90정 × 2개', tag: '90정 × 2 · 눈 건강', emoji: '👀', url: 'https://link.coupang.com/a/i9GCisWhrM', cta: '쿠팡에서 보기' },
-      { name: '한일의료기 탄소열선 고급 전기요 HL-D205', tag: '탄소열선 · 전기요', emoji: '🛌', url: 'https://link.coupang.com/a/iUKxRtUptk', cta: '쿠팡에서 보기' }
+      { name: '페리오 뉴 후레쉬 알파 치약 170g × 10개', tag: '170g × 10개 · 9,600원', emoji: '🦷', url: 'https://link.coupang.com/a/jEaHY1J2Xs', cta: '쿠팡에서 보기' },
+      { name: '케라시스 데일리 두피 케어 샴푸 1.5L × 2개', tag: '1.5L × 2개 · 12,700원', emoji: '🧴', url: 'https://link.coupang.com/a/jEaJEexzTU', cta: '쿠팡에서 보기' },
+      { name: '쿠첸 그레인 풀스테인리스 듀얼프레셔 IH 전기압력밥솥 6인용', tag: '6인용 · 로켓배송 · 311,550원', emoji: '🍲', url: 'https://link.coupang.com/a/jEa8rqK8jI', cta: '쿠팡에서 보기' }
     ]
   },
 

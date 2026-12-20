@@ -883,7 +883,7 @@
       return;
     }
     el.promoSection.hidden = false;
-    el.promoHeading.textContent = coupang.heading || '12월 31일 밤, 앱 켜두고 계산할 때';
+    el.promoHeading.textContent = coupang.heading || '연금 계산하고 식탁까지';
     el.promoSub.textContent = coupang.subheading || '';
     var disclosure = coupang.disclosure || '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
     el.promoDisclosure.textContent = disclosure;

@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.11',
+  version: '1.0.12',
   siteName: 'K-패스·대중교통 환급 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/kpass-transit/',
 
@@ -26,12 +26,12 @@ window.APP_CONFIG = {
   coupang: {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '비 오는 출퇴근, 젖지 않게',
-    subheading: '출근길 가방에 넣어 두는 것들입니다.',
+    heading: '출근길 가방에 넣어 둘 것',
+    subheading: '대중교통 환급 확인하고 마스크·생수 챙기고, 집 거실 TV는 목돈으로.',
     items: [
-      { name: 'Naccessory 다회용 판초 우의 2개 세트', tag: '2개 세트 · 9,900원', emoji: '☔', url: 'https://link.coupang.com/a/i2wv75CwiO', cta: '쿠팡에서 보기' },
-      { name: '코멧 포켓형 손난로 핫팩 150g, 30개', tag: '150g × 30개 · 한 달치', emoji: '🔥', url: 'https://link.coupang.com/a/i9BolNRJSu', cta: '쿠팡에서 보기' },
-      { name: '비안 스마트폰 터치 방한 스포츠 장갑', tag: '장갑 낀 채 터치 · 6,640원', emoji: '🧤', url: 'https://link.coupang.com/a/i9BDkRvJXo', cta: '쿠팡에서 보기' }
+      { name: '가드데이 황사방역 마스크 새부리형 성인용 KF94 대형 100매', tag: '대형 · 100매입 · 7,500원', emoji: '😷', url: 'https://link.coupang.com/a/jEaGoy8T7I', cta: '쿠팡에서 보기' },
+      { name: '평창수 무라벨 생수 2L × 30개', tag: '2L × 30개 · 20,210원', emoji: '💧', url: 'https://link.coupang.com/a/jEawTkIRum', cta: '쿠팡에서 보기' },
+      { name: 'LG전자 4K UHD LED NANO AI TV 50인치 50NU810BENA', tag: '50인치 · 방문설치 · 669,330원', emoji: '📺', url: 'https://link.coupang.com/a/jEaUJlajeu', cta: '쿠팡에서 보기' }
     ]
   },
 

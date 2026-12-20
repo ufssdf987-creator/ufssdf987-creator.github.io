@@ -708,7 +708,7 @@
     if (!items.length) return;
 
     el.promoSection.hidden = false;
-    el.promoHeading.textContent = c.heading || '';
+    el.promoHeading.textContent = c.heading || '노후 준비, 밥상부터';
     el.promoSub.textContent = c.subheading || '';
     el.promoList.innerHTML = items.map(function (it) {
       return '<div class="promo-item">' +

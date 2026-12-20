@@ -683,7 +683,7 @@
       return;
     }
     el.promoSection.hidden = false;
-    el.promoHeading.textContent = coupang.heading || '함께 보면 좋은 준비물';
+    el.promoHeading.textContent = coupang.heading || '충전 기다리는 20분, 이제는 집안일';
     el.promoSub.textContent = coupang.subheading || '';
     var disclosure = coupang.disclosure || '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
     el.promoDisclosure.textContent = disclosure;

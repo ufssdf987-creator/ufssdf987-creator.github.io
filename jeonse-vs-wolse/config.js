@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.3',
+  version: '1.0.4',
   siteName: '전세 vs 월세 총주거비 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/jeonse-vs-wolse/',
 
@@ -26,12 +26,12 @@ window.APP_CONFIG = {
   coupang: {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '이사하며 새로 맞추는 것',
-    subheading: '전세·월세 비교 끝나면 첫날 필요한 3종.',
+    heading: '전세·월세 비교 끝나면 빨래 준비',
+    subheading: '집 정한 뒤 캡슐세제·섬유유연제는 대용량으로, 빨래 건조는 10kg 건조기로.',
     items: [
-      { name: '탐사 고급 오토락 자동 줄자 5m', tag: '5m · 혼자서도 측정', emoji: '📏', url: 'https://link.coupang.com/a/i9GL4JQJY4', cta: '쿠팡에서 보기' },
-      { name: '코멧 투명 박스 테이프 + 커터기 세트', tag: '48mm × 50m · 3,190원', emoji: '📦', url: 'https://link.coupang.com/a/i9GMSlo6yj', cta: '쿠팡에서 보기' },
-      { name: '코멧 홈 양면 극세사 차렵이불 SS', tag: 'SS · 사계절 차렵', emoji: '🛏️', url: 'https://link.coupang.com/a/iUOXTBaGe4', cta: '쿠팡에서 보기' }
+      { name: '클린드롭 딥 클린 초고농축 캡슐세제 150개입', tag: '150개입 · 7,400원', emoji: '🫧', url: 'https://link.coupang.com/a/jEarvi4HHE', cta: '쿠팡에서 보기' },
+      { name: '스너글 초고농축 섬유유연제 오리지널 허거블 코튼 2L', tag: '2L · 10,320원', emoji: '🧺', url: 'https://link.coupang.com/a/jEatAWVXYy', cta: '쿠팡에서 보기' },
+      { name: 'LG전자 듀얼 인버터 히트펌프 트롬 건조기 10kg RH10WTA', tag: '10kg · 방문설치 · 891,700원', emoji: '🌀', url: 'https://link.coupang.com/a/jEaX9dLvPw', cta: '쿠팡에서 보기' }
     ]
   },
 

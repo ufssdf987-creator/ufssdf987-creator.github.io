@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.4',
+  version: '1.0.5',
   siteName: '기초대사량·탄단지 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/calorie-bmr/',
 
@@ -27,11 +27,11 @@ window.APP_CONFIG = {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     heading: '먹는 양부터 재보면 계산이 맞습니다',
-    subheading: '기초대사량·탄단지 계산 후 실제 계량과 물 섭취로 이어지는 3종.',
+    subheading: '기초대사량·탄단지 계산 후 쌀·생수로 식단을 채우고, 갓 지은 밥은 IH 전기밥솥으로.',
     items: [
-      { name: '홈플래닛 스테인레스 디지털 주방저울 1kg', tag: '1kg · 6,590원', emoji: '⚖️', url: 'https://link.coupang.com/a/i9GSyLM9Xo', cta: '쿠팡에서 보기' },
-      { name: '락앤락 메트로 머그 텀블러 600ml', tag: '600ml · 보온보냉', emoji: '☕', url: 'https://link.coupang.com/a/iUQfdkygHQ', cta: '쿠팡에서 보기' },
-      { name: '홈플래닛 에어프라이어 5L', tag: '5L · 기름 없이 조리', emoji: '🍳', url: 'https://link.coupang.com/a/iUTnBeNN92', cta: '쿠팡에서 보기' }
+      { name: '곰곰 2026년산 햅쌀 소중한 우리쌀 상등급 10kg', tag: '10kg · 34,990원', emoji: '🍚', url: 'https://link.coupang.com/a/jEaySidzlk', cta: '쿠팡에서 보기' },
+      { name: '평창수 무라벨 생수 2L × 30개', tag: '2L × 30개 · 20,210원', emoji: '💧', url: 'https://link.coupang.com/a/jEawTkIRum', cta: '쿠팡에서 보기' },
+      { name: '쿠첸 그레인 풀스테인리스 듀얼프레셔 IH 전기압력밥솥 6인용', tag: '6인용 · 로켓배송 · 311,550원', emoji: '🍲', url: 'https://link.coupang.com/a/jEa8rqK8jI', cta: '쿠팡에서 보기' }
     ]
   },
 

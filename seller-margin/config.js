@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.3',
+  version: '1.0.4',
   siteName: '마진율·오픈마켓 순수익 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/seller-margin/',
 
@@ -26,12 +26,12 @@ window.APP_CONFIG = {
   coupang: {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '포장·출고 작업대 정리',
-    subheading: '마진 계산하고 바로 쓰는 포장·계산 3종.',
+    heading: '포장·출고 작업대 준비',
+    subheading: '마진 계산하고 종이컵·키친타월 채우고, 주문 관리는 그램 노트북으로.',
     items: [
-      { name: '코멧 투명 박스 테이프 + 커터기 세트', tag: '48mm × 50m · 3,190원', emoji: '📦', url: 'https://link.coupang.com/a/i9GMSlo6yj', cta: '쿠팡에서 보기' },
-      { name: '코멧 사선컷팅 테이프 클리너 + 리필 10개', tag: '돌돌이 + 리필 10개', emoji: '🧹', url: 'https://link.coupang.com/a/i2lfmNPxjo', cta: '쿠팡에서 보기' },
-      { name: '카시오 일반용 계산기 AX-120ST', tag: '사무용 · 14,530원', emoji: '🧮', url: 'https://link.coupang.com/a/i9GHcPSfSu', cta: '쿠팡에서 보기' }
+      { name: '코멧 종이컵 185ml 1,000개입', tag: '185ml · 1,000개입 · 9,990원', emoji: '☕', url: 'https://link.coupang.com/a/jEaPaUFBwy', cta: '쿠팡에서 보기' },
+      { name: '코멧 깨끗한 천연펄프 2겹 키친타월 150매 × 8롤', tag: '150매 × 8롤 · 6,870원', emoji: '🧻', url: 'https://link.coupang.com/a/jEaNawmcDY', cta: '쿠팡에서 보기' },
+      { name: 'LG전자 2026 그램 AI 15 라이젠 AI 400 15Z95U', tag: '16GB · 256GB · 2,057,000원', emoji: '💻', url: 'https://link.coupang.com/a/jEa6Fwi0ES', cta: '쿠팡에서 보기' }
     ]
   },
 

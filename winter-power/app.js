@@ -489,7 +489,7 @@
   var lastPromoRate = null;
   function renderPromo(bill) {
     var coupang = CFG.coupang || {};
-    el.promoHeading.textContent = coupang.heading || '전기 덜 먹는 겨울 가전';
+    el.promoHeading.textContent = coupang.heading || '전기 덜 먹는 가전';
     el.promoSub.textContent = coupang.subheading || '같은 난방이라도 소비전력에 따라 요금 차이가 커요.';
     var disclosure = coupang.disclosure || '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
     el.promoDisclosure.textContent = disclosure;

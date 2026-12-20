@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.4',
+  version: '1.0.5',
   siteName: '임신 주수·출산 혜택 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/baby-due-date/',
 
@@ -27,11 +27,11 @@ window.APP_CONFIG = {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     heading: '출산 전날 로켓배송으로도 늦지 않는 것',
-    subheading: '기저귀·물티슈·휴대용 변기, 막달에 사면 이미 늦습니다.',
+    subheading: '기저귀 1단계·아기물티슈는 막달에 사면 늦고, 아기방 공기까지 생각하면 공기청정기.',
     items: [
-      { name: '하기스 2025 네이처메이드 밴드형 기저귀 1단계 66매', tag: '신생아 1단계 · 로켓배송', emoji: '🍼', url: 'https://link.coupang.com/a/i9BIhheYOy', cta: '쿠팡에서 보기' },
-      { name: '코멧 오리지널 유아용 아기물티슈 100매 × 10개', tag: '100매 × 10팩 · 한 달치', emoji: '👶', url: 'https://link.coupang.com/a/i9BBXJRfCS', cta: '쿠팡에서 보기' },
-      { name: '누다 어린이 휴대용 아기변기 + 리필 25매', tag: '외출용 · 리필 포함', emoji: '🚽', url: 'https://link.coupang.com/a/iJZwolQUk8', cta: '쿠팡에서 보기' }
+      { name: '하기스 2025 네이처메이드 밴드형 기저귀 1단계 66매', tag: '1단계 · 66매 · 19,240원', emoji: '🍼', url: 'https://link.coupang.com/a/i9BIhheYOy', cta: '쿠팡에서 보기' },
+      { name: '코멧 오리지널 유아용 아기물티슈 캡형 100매 × 10개', tag: '100매 × 10개 · 10,890원', emoji: '👶', url: 'https://link.coupang.com/a/i9BBXJRfCS', cta: '쿠팡에서 보기' },
+      { name: 'LG전자 퓨리케어 360도 Hit 공기청정기 62㎡ AS186HWWA', tag: '62㎡ · 로켓배송 · 336,840원', emoji: '💨', url: 'https://link.coupang.com/a/jEa1J1a1G8', cta: '쿠팡에서 보기' }
     ]
   },
 

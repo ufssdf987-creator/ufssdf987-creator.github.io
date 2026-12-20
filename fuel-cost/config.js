@@ -9,7 +9,7 @@
  * 4) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.1.0',
+  version: '1.1.1',
   siteName: '출퇴근 유류비·주행 절약 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/fuel-cost/',
 
@@ -26,10 +26,10 @@ window.APP_CONFIG = {
   coupang: {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '겨울 출퇴근, 앞이 잘 보이게',
-    subheading: '한 달 기름값 아끼는 김에 차에 하나 채워 두는 것들입니다.',
+    heading: '한 달 기름값 아끼면 생수 한 박스',
+    subheading: '유류비 계산 끝나면, 집에서 매일 마시는 2L 생수 30개를 로켓배송으로.',
     items: [
-      { name: '불스원 Rain OK 발수코팅 워셔액 1.8L × 2개', tag: '1.8L × 2개 · 7,900원 · 겨울 김서림·빗길 시야', emoji: '💧', url: 'https://link.coupang.com/a/i9GKrhFJzo', cta: '쿠팡에서 보기' }
+      { name: '평창수 무라벨 생수 2L × 30개', tag: '2L × 30개 · 20,210원', emoji: '💧', url: 'https://link.coupang.com/a/jEawTkIRum', cta: '쿠팡에서 보기' }
     ]
   },
 

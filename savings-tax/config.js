@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.17',
+  version: '1.0.18',
   siteName: '예적금·비과세 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/savings-tax/',
 
@@ -27,11 +27,11 @@ window.APP_CONFIG = {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     heading: '목돈 모으는 날, 새는 돈부터',
-    subheading: '생활용품을 대용량으로 바꾸면 매달 나가는 돈이 줄어듭니다.',
+    subheading: '캡슐세제·화장지 대용량으로 고정비를 줄이고, 목돈 되면 832L 냉장고.',
     items: [
-      { name: '탐사 파워워시 액체세제 본품 2.5L × 4개', tag: '2.5L × 4 · 석 달치 대용량', emoji: '🧼', url: 'https://link.coupang.com/a/i9BJr8I6z6', cta: '쿠팡에서 보기' },
-      { name: '크리넥스 데코 앤 소프트 화장지 3겹 24개입', tag: '37m · 3겹 · 24개입', emoji: '🧻', url: 'https://link.coupang.com/a/i7PB4a3Ciy', cta: '쿠팡에서 보기' },
-      { name: '피죤 강력탈취 섬유유연제 3.1L × 4개', tag: '3.1L × 4 대용량', emoji: '🌸', url: 'https://link.coupang.com/a/iUWEdEoELc', cta: '쿠팡에서 보기' }
+      { name: '클린드롭 딥 클린 초고농축 캡슐세제 150개입', tag: '150개입 · 7,400원', emoji: '🫧', url: 'https://link.coupang.com/a/jEarvi4HHE', cta: '쿠팡에서 보기' },
+      { name: '롤앤롤 라벤더 화장지 30롤 3겹 30m × 3개', tag: '30m · 30개입 × 3 · 32,140원', emoji: '🧻', url: 'https://link.coupang.com/a/jD9Min4HZs', cta: '쿠팡에서 보기' },
+      { name: 'LG전자 디오스 AI 오브제컬렉션 냉장고 832L S836MEQ032', tag: '832L · 방문설치 · 1,482,170원', emoji: '🧊', url: 'https://link.coupang.com/a/jEaZLFjLFI', cta: '쿠팡에서 보기' }
     ]
   },
 

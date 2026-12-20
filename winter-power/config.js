@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구와 sitemap 에 쓰는 실제 배포 주소로 바꿔 주세요.
  */
 window.APP_CONFIG = {
-  version: '1.0.25',
+  version: '1.0.26',
   siteName: '겨울 전기요금 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/winter-power/',
 
@@ -26,12 +26,12 @@ window.APP_CONFIG = {
   coupang: {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '전기 덜 먹는 겨울 가전',
-    subheading: '전기요금 계산기로 확인한 뒤, 실제로 전기를 덜 쓰는 난방용품입니다.',
+    heading: '전기 덜 먹는 가전',
+    subheading: '전기요금 계산기로 확인한 뒤, 세제·섬유유연제를 대용량으로 바꾸고 인버터 에어컨까지.',
     items: [
-      { name: '한일의료기 탄소열선 고급 전기요 HL-D205', tag: '탄소열선 · 전기요', emoji: '🛌', url: 'https://link.coupang.com/a/iUKxRtUptk', cta: '쿠팡에서 보기' },
-      { name: '일월 숲속애 온수매트', tag: '온수매트 · 건조함 적음', emoji: '♨️', url: 'https://link.coupang.com/a/iV0FQzRrHg', cta: '쿠팡에서 보기' },
-      { name: '홈플래닛 접이식 파티션 히터 D2401', tag: '접이식 · 국소 난방', emoji: '🔥', url: 'https://link.coupang.com/a/iW05pEKhWK', cta: '쿠팡에서 보기' }
+      { name: '스너글 초고농축 섬유유연제 오리지널 허거블 코튼 2L', tag: '2L · 10,320원', emoji: '🧺', url: 'https://link.coupang.com/a/jEatAWVXYy', cta: '쿠팡에서 보기' },
+      { name: '탐사 파워워시 액체세제 본품 2.5L × 4개', tag: '2.5L × 4개 · 10,990원', emoji: '🧼', url: 'https://link.coupang.com/a/i9BJr8I6z6', cta: '쿠팡에서 보기' },
+      { name: 'LG전자 인버터 18.7㎡(5.7평형) 휘센 벽걸이 에어컨 SQ06GZ1WCN', tag: '5.7평형 · 방문설치 · 539,000원', emoji: '❄️', url: 'https://link.coupang.com/a/jEa5cWu7Oe', cta: '쿠팡에서 보기' }
     ]
   },
 

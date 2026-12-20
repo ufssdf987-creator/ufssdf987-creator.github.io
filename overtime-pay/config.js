@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.4',
+  version: '1.0.5',
   siteName: '주휴·야간·연장수당 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/overtime-pay/',
 
@@ -26,12 +26,12 @@ window.APP_CONFIG = {
   coupang: {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '야근하는 날 책상 위',
-    subheading: '야근수당 계산하고 손목·눈을 지키는 3종.',
+    heading: '야근하는 날, 라면과 생수',
+    subheading: '야근수당 계산하고 꺼내 먹기 좋은 라면 세트·생수, 보너스로 거실 TV까지.',
     items: [
-      { name: '레토 손목패드 일체형 마우스패드 LM-WP01', tag: '손목 받침 일체형 · 5,500원', emoji: '🖱️', url: 'https://link.coupang.com/a/i9GEwP6ALI', cta: '쿠팡에서 보기' },
-      { name: '홈플래닛 3단 높이조절 모니터 받침대', tag: '3단 높이조절 · 9,790원', emoji: '🖥️', url: 'https://link.coupang.com/a/i9GFFwMARE', cta: '쿠팡에서 보기' },
-      { name: '뉴트리디데이 프리미엄 루테인 골드 90정 × 2개', tag: '90정 × 2 · 눈 건강', emoji: '👀', url: 'https://link.coupang.com/a/i9GCisWhrM', cta: '쿠팡에서 보기' }
+      { name: '봉지라면 세트 신라면·안성탕면·진라면·너구리·짜파게티·라면스틱', tag: '6종 세트 · 29,900원', emoji: '🍜', url: 'https://link.coupang.com/a/jEaAJAXjWe', cta: '쿠팡에서 보기' },
+      { name: '평창수 무라벨 생수 2L × 30개', tag: '2L × 30개 · 20,210원', emoji: '💧', url: 'https://link.coupang.com/a/jEawTkIRum', cta: '쿠팡에서 보기' },
+      { name: 'LG전자 4K UHD LED NANO AI TV 50인치 50NU810BENA', tag: '50인치 · 방문설치 · 669,330원', emoji: '📺', url: 'https://link.coupang.com/a/jEaUJlajeu', cta: '쿠팡에서 보기' }
     ]
   },
 

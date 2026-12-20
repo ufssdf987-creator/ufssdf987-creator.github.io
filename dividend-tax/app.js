@@ -793,7 +793,7 @@
       return;
     }
     el.promoSection.hidden = false;
-    el.promoHeading.textContent = coupang.heading || '배당 받는 계좌, 한 번 정리해 두세요';
+    el.promoHeading.textContent = coupang.heading || '배당금 계산하는 밤, 커피와 생수';
     el.promoSub.textContent = coupang.subheading || '';
     var disclosure = coupang.disclosure || '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
     el.promoDisclosure.textContent = disclosure;

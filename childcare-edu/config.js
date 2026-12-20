@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.8',
+  version: '1.0.9',
   siteName: '2026 보육료·유아학비·교육비 세액공제 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/childcare-edu/',
 
@@ -27,11 +27,11 @@ window.APP_CONFIG = {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     heading: '등원·놀이 준비, 떨어지기 전에',
-    subheading: '기저귀·물티슈·실내 양말은 떨어질 때 사면 이미 늦습니다.',
+    subheading: '기저귀 2단계·물티슈는 떨어질 때 사면 늦고, 교실 공기 생각하면 공기청정기까지.',
     items: [
-      { name: '하기스 2025 네이처메이드 밴드형 기저귀 1단계 66매', tag: '신생아 1단계 · 로켓배송', emoji: '🍼', url: 'https://link.coupang.com/a/i9BIhheYOy', cta: '쿠팡에서 보기' },
-      { name: '코멧 오리지널 유아용 아기물티슈 100매 × 10개', tag: '100매 × 10팩 · 한 달치', emoji: '👶', url: 'https://link.coupang.com/a/i9BBXJRfCS', cta: '쿠팡에서 보기' },
-      { name: '아이뿜 아동용 점핑 스포츠 미끄럼방지 양말 5켤레', tag: '5켤레 · 미끄럼방지', emoji: '🧦', url: 'https://link.coupang.com/a/i2uzuDQBr2', cta: '쿠팡에서 보기' }
+      { name: '하기스 2025 네이처메이드 밴드형 기저귀 2단계 116매', tag: '2단계 · 116매 · 38,130원', emoji: '🍼', url: 'https://link.coupang.com/a/jEaEwf0vMi', cta: '쿠팡에서 보기' },
+      { name: '탐사 클래식 물티슈 캡형 100매 × 10개', tag: '100매 × 10개 · 7,890원', emoji: '💦', url: 'https://link.coupang.com/a/jEaCLRNdiS', cta: '쿠팡에서 보기' },
+      { name: 'LG전자 퓨리케어 360도 Hit 공기청정기 62㎡ AS186HWWA', tag: '62㎡ · 로켓배송 · 336,840원', emoji: '💨', url: 'https://link.coupang.com/a/jEa1J1a1G8', cta: '쿠팡에서 보기' }
     ]
   },
 

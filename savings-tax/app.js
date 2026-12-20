@@ -682,7 +682,7 @@
       return;
     }
     el.promoSection.hidden = false;
-    el.promoHeading.textContent = coupang.heading || '적금 깨지 않으려면, 고정비부터';
+    el.promoHeading.textContent = coupang.heading || '목돈 모으는 날, 새는 돈부터';
     el.promoSub.textContent = coupang.subheading || '';
     var disclosure = coupang.disclosure || '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
     el.promoDisclosure.textContent = disclosure;

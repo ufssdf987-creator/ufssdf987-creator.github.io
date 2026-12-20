@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.3',
+  version: '1.0.4',
   siteName: '전기차 보조금·유지비 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/electric-car/',
 
@@ -26,12 +26,12 @@ window.APP_CONFIG = {
   coupang: {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '충전 기다리는 20분, 차 안 정리',
-    subheading: '전기차 첫 달에 바로 쓰는 거치·방향·워셔 3종.',
+    heading: '충전 기다리는 20분, 이제는 집안일',
+    subheading: '전기차 유지비 아낀 만큼 화장지·생수 채우고, 집 청소는 코드제로 로봇청소기로.',
     items: [
-      { name: '신지모루 차량용 고속 무선충전 거치대 15W', tag: '송풍구형 · 강력고정', emoji: '📱', url: 'https://link.coupang.com/a/i9GIQrHCIm', cta: '쿠팡에서 보기' },
-      { name: '페브리즈 차량용 방향제 다우니향 2개', tag: '2.2ml × 2p · 8,600원', emoji: '🌿', url: 'https://link.coupang.com/a/i9GJFAvgHs', cta: '쿠팡에서 보기' },
-      { name: '불스원 Rain OK 발수코팅 워셔액 1.8L × 2개', tag: '1.8L × 2개 · 7,900원', emoji: '💧', url: 'https://link.coupang.com/a/i9GKrhFJzo', cta: '쿠팡에서 보기' }
+      { name: '롤앤롤 라벤더 화장지 30롤 3겹 30m × 3개', tag: '30m · 30개입 × 3 · 32,140원', emoji: '🧻', url: 'https://link.coupang.com/a/jD9Min4HZs', cta: '쿠팡에서 보기' },
+      { name: '평창수 무라벨 생수 2L × 30개', tag: '2L × 30개 · 20,210원', emoji: '💧', url: 'https://link.coupang.com/a/jEawTkIRum', cta: '쿠팡에서 보기' },
+      { name: 'LG전자 코드제로 R5 로봇청소기 R585WKA', tag: '카밍베이지 · 로켓배송 · 507,020원', emoji: '🤖', url: 'https://link.coupang.com/a/jEa3yXXQzc', cta: '쿠팡에서 보기' }
     ]
   },
 

@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.9',
+  version: '1.0.10',
   siteName: '2026 의료비 세액공제 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/medical-tax/',
 
@@ -26,12 +26,12 @@ window.APP_CONFIG = {
   coupang: {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '병원 다녀온 날, 집에서 챙기는 것',
-    subheading: '의료비 공제 챙기고 같이 사 두는 3종.',
+    heading: '의료비 공제 챙기고, 위생용품도',
+    subheading: '공제 계산 끝나면 마스크·샴푸는 대용량으로, 빨래는 10kg 건조기로.',
     items: [
-      { name: '아이사랑 비접촉 적외선 가정용 체온계', tag: '비접촉 적외선 · 9,900원', emoji: '🌡️', url: 'https://link.coupang.com/a/i9GPCJwo8a', cta: '쿠팡에서 보기' },
-      { name: '에어데이즈 보건용 마스크 대형 KF94 50개', tag: '대형 · 50개입', emoji: '😷', url: 'https://link.coupang.com/a/i9GQpXdSxM', cta: '쿠팡에서 보기' },
-      { name: '랩신 새니타이저 겔 60ml × 3개', tag: '휴대용 손소독제', emoji: '🧴', url: 'https://link.coupang.com/a/i2uAFqo3d6', cta: '쿠팡에서 보기' }
+      { name: '가드데이 황사방역 마스크 새부리형 성인용 KF94 대형 100매', tag: '대형 · 100매입 · 7,500원', emoji: '😷', url: 'https://link.coupang.com/a/jEaGoy8T7I', cta: '쿠팡에서 보기' },
+      { name: '케라시스 데일리 두피 케어 샴푸 1.5L × 2개', tag: '1.5L × 2개 · 12,700원', emoji: '🧴', url: 'https://link.coupang.com/a/jEaJEexzTU', cta: '쿠팡에서 보기' },
+      { name: 'LG전자 듀얼 인버터 히트펌프 트롬 건조기 10kg RH10WTA', tag: '10kg · 방문설치 · 891,700원', emoji: '🌀', url: 'https://link.coupang.com/a/jEaX9dLvPw', cta: '쿠팡에서 보기' }
     ]
   },
 

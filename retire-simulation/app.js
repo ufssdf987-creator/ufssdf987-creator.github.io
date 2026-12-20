@@ -815,7 +815,7 @@
       return;
     }
     el.promoSection.hidden = false;
-    el.promoHeading.textContent = coupang.heading || '노후 준비, 기록부터 남겨 보세요';
+    el.promoHeading.textContent = coupang.heading || '은퇴자금 계산하고, 전기 아끼는 가전';
     el.promoSub.textContent = coupang.subheading || '';
     var disclosure = coupang.disclosure || '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
     el.promoDisclosure.textContent = disclosure;

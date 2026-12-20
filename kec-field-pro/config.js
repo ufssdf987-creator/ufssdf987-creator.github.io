@@ -9,7 +9,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.6',
+  version: '1.0.7',
   siteName: 'KEC 전기 현장 실무 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/kec-field-pro/',
 
@@ -26,12 +26,12 @@ window.APP_CONFIG = {
   coupang: {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
-    heading: '현장 필수 장비 — 절연장갑·작업등',
-    subheading: '시공 전후로 바로 쓰는 KEC 현장 실무템입니다.',
+    heading: '현장 다녀온 날, 생수와 건전지',
+    subheading: '시공 전후로 들고 다니는 생수 2L 30개·AA 건전지, 집에 오면 로봇청소기가 청소.',
     items: [
-      { name: '퓨리트 엔지니어장갑 400V 절연 방수 방유', tag: '400V 절연 · 감전 방지', emoji: '🧰', url: 'https://link.coupang.com/a/i9BFmLt34C', cta: '쿠팡에서 보기' },
-      { name: '홈플래닛 40구 LED 충전식 다용도 작업등', tag: '충전식 40구 · 야간 작업', emoji: '🔦', url: 'https://link.coupang.com/a/i9BG5KX216', cta: '쿠팡에서 보기' },
-      { name: '코멧 포켓형 손난로 핫팩 150g, 30개', tag: '150g × 30개 · 한 달치', emoji: '🔥', url: 'https://link.coupang.com/a/i9BolNRJSu', cta: '쿠팡에서 보기' }
+      { name: '평창수 무라벨 생수 2L × 30개', tag: '2L × 30개 · 20,210원', emoji: '💧', url: 'https://link.coupang.com/a/jEawTkIRum', cta: '쿠팡에서 보기' },
+      { name: '듀라셀 알카라인 AA 건전지 20개입', tag: 'AA · 20개입 · 14,800원', emoji: '🔋', url: 'https://link.coupang.com/a/jEaQRZUthI', cta: '쿠팡에서 보기' },
+      { name: 'LG전자 코드제로 R5 로봇청소기 R585WKA', tag: '카밍베이지 · 로켓배송 · 507,020원', emoji: '🤖', url: 'https://link.coupang.com/a/jEa3yXXQzc', cta: '쿠팡에서 보기' }
     ]
   },
 

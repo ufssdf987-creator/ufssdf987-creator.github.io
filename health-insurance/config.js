@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.18',
+  version: '1.0.19',
   siteName: '건강보험료·피부양자 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/health-insurance/',
 
@@ -27,11 +27,11 @@ window.APP_CONFIG = {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     heading: '병원·약국 다니는 달',
-    subheading: '건보료 계산하고 집에서 챙기는 위생·건강용품 3종.',
+    subheading: '건보료 계산하고 집에서 챙기는 마스크·치약, 그리고 실내 공기까지.',
     items: [
-      { name: '아이사랑 비접촉 적외선 가정용 체온계', tag: '비접촉 적외선 · 9,900원', emoji: '🌡️', url: 'https://link.coupang.com/a/i9GPCJwo8a', cta: '쿠팡에서 보기' },
-      { name: '에어데이즈 보건용 마스크 대형 KF94 50개', tag: '대형 · 50개입', emoji: '😷', url: 'https://link.coupang.com/a/i9GQpXdSxM', cta: '쿠팡에서 보기' },
-      { name: '랩신 새니타이저 겔 60ml × 3개', tag: '휴대용 손소독제', emoji: '🧴', url: 'https://link.coupang.com/a/i2uAFqo3d6', cta: '쿠팡에서 보기' }
+      { name: '가드데이 황사방역 마스크 새부리형 성인용 KF94 대형 100매', tag: '대형 · 100매입 · 7,500원', emoji: '😷', url: 'https://link.coupang.com/a/jEaGoy8T7I', cta: '쿠팡에서 보기' },
+      { name: '페리오 뉴 후레쉬 알파 치약 170g × 10개', tag: '170g × 10개 · 9,600원', emoji: '🦷', url: 'https://link.coupang.com/a/jEaHY1J2Xs', cta: '쿠팡에서 보기' },
+      { name: 'LG전자 퓨리케어 360도 Hit 공기청정기 62㎡ AS186HWWA', tag: '62㎡ · 로켓배송 · 336,840원', emoji: '💨', url: 'https://link.coupang.com/a/jEa1J1a1G8', cta: '쿠팡에서 보기' }
     ]
   },
 

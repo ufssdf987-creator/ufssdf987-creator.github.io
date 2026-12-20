@@ -789,7 +789,7 @@
       return;
     }
     el.promoSection.hidden = false;
-    el.promoHeading.textContent = coupang.heading || '여행 준비물, 미리 챙겨 두세요';
+    el.promoHeading.textContent = coupang.heading || '출발 전날 로켓배송으로도 늦지 않는 것';
     el.promoSub.textContent = coupang.subheading || '';
     var disclosure = coupang.disclosure || '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
     el.promoDisclosure.textContent = disclosure;

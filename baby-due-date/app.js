@@ -719,7 +719,7 @@
       return;
     }
     el.promoSection.hidden = false;
-    if (el.promoHeading) el.promoHeading.textContent = coupang.heading || '출산 전에 미리 챙기는 것';
+    if (el.promoHeading) el.promoHeading.textContent = coupang.heading || '출산 전날 로켓배송으로도 늦지 않는 것';
     if (el.promoSub) el.promoSub.textContent = coupang.subheading || '';
     var disclosure = coupang.disclosure || '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
     if (el.promoDisclosure) el.promoDisclosure.textContent = disclosure;

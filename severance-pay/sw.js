@@ -4,7 +4,7 @@
  */
 'use strict';
 
-var VERSION = '1.0.21';
+var VERSION = '1.0.22';
 var CACHE_NAME = 'spc-v' + VERSION;
 var CORE_ASSETS = [
   './',
