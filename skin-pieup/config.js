@@ -6,7 +6,7 @@
  * disclosure : 대가성 고지 문구(카드·푸터에 그대로 노출).
  */
 window.APP_CONFIG = {
-  version: '1.8.7',
+  version: '1.8.8',
   siteName: '파이업 부업 가이드 · 룰루뷰 피부 루틴',
   siteUrl: 'https://ufssdf987-creator.github.io/skin-pieup/',
 
@@ -32,8 +32,7 @@ window.APP_CONFIG = {
   creators: {
     joined: 13,
     made: 4,
-    sets: '21.5세트',
-    asOf: '12/20'
+    asOf: '12/21'
   },
 
   share: {
