@@ -7,6 +7,8 @@
 
 <p>오늘은 이 책의 규칙표를 먼저 열어 보여 드리고, 같은 기준으로 만든 <b>판매 중 실행서 31권</b>을 주식·절세, 부업·수익, 전기·현장으로 나눠 보여 드리겠습니다.</p>
 
+<p>이 책만 표지부터 부록까지 깊게 다룬 <a href="https://ufssdf987.blogspot.com/2026/12/21000-33-5-12.html" style="color:#b91c1c; font-weight:bold; text-decoration:underline;">12월 16일 글</a>도 같이 보면 좋은 글에 걸어 뒀습니다.</p>
+
 <img src="https://ufssdf987-creator.github.io/img/blogger/b125/b125-1-chart-rules.png" alt="장중 못 보는 직장인 스윙 실적 공시 매매 기준표 한 장 요약 도표 — 퇴근 후 20분 루틴(18:00 공시 목록 → 18:03 실적·수주·자사주 세 유형 → 18:05 후보 3개 이하 점수표 → 18:12 진입가·손절가·수량 → 18:16 예약·자동감시 주문 → 18:19 일지), 매매 규칙표(진입 시초가 -3~+3%, 1차 손절 진입가 -5%, 1차 익절 진입가 +12% 보유 절반, 2차 청산 고점 대비 -7%, 최대 10영업일, 동시 3종목·종목당 자본 10%, 3연속 손실 시 2주 중단), 손익비 2.4:1, 손익분기 승률 29.4%, 3종목 동시 최대 손실 자본 1.5%" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
 <p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">책 5장 매매 규칙표와 18쪽 요약 카드에 실린 숫자를 한 장으로 묶었습니다. 이 책은 수익을 보장하지 않으며, 규칙을 지켜도 손실은 발생합니다.</p>
 
@@ -18,41 +20,7 @@
 
 <p>책은 이 구조를 바꾸지 않으면 종목을 바꿔도 결과는 같다고 짚습니다. 대신 <b>판단 시점을 장이 끝난 뒤로, 보유 기간을 2~10영업일로, 재료를 공시로</b> 옮깁니다.</p>
 
-<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
-<tbody>
-<tr>
-<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:22%;">구분</td>
-<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:39%;">단타</td>
-<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:39%;">공시 스윙</td>
-</tr>
-<tr>
-<td style="border:1px solid #dddddd; padding:9px 5px;">판단 시점</td>
-<td style="border:1px solid #dddddd; padding:9px 5px;">장중 실시간</td>
-<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>장 마감 후</strong></td>
-</tr>
-<tr>
-<td style="border:1px solid #dddddd; padding:9px 5px;">보유 기간</td>
-<td style="border:1px solid #dddddd; padding:9px 5px;">수 분~당일</td>
-<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>2~10영업일</strong></td>
-</tr>
-<tr>
-<td style="border:1px solid #dddddd; padding:9px 5px;">재료</td>
-<td style="border:1px solid #dddddd; padding:9px 5px;">수급·뉴스</td>
-<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>공시·실적</strong></td>
-</tr>
-<tr>
-<td style="border:1px solid #dddddd; padding:9px 5px;">화면 시간</td>
-<td style="border:1px solid #dddddd; padding:9px 5px;">하루 4시간 이상</td>
-<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>하루 20분</strong></td>
-</tr>
-<tr>
-<td style="border:1px solid #dddddd; padding:9px 5px;">실패 원인</td>
-<td style="border:1px solid #dddddd; padding:9px 5px;">늦은 진입</td>
-<td style="border:1px solid #dddddd; padding:9px 5px;">규칙 미준수</td>
-</tr>
-</tbody>
-</table>
-<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 20px;">책 들어가며의 표 0-2 '직장인 기준 비교'. 보유 기간이 길어지면 하루 등락에 덜 흔들리는 대신 재료의 지속성을 봐야 하고, 그래서 공시가 재료가 된다고 설명합니다.</p>
+<p>책 들어가며에서는 단타와 공시 스윙을 나란히 놓고 비교합니다. 판단 시점은 장중 실시간에서 <b>장 마감 후</b>로, 보유 기간은 수 분~당일에서 <b>2~10영업일</b>로, 재료는 수급·뉴스에서 <b>공시·실적</b>으로, 화면 시간은 하루 4시간 이상에서 <b>하루 20분</b>으로 바뀝니다. 실패 원인도 늦은 진입이 아니라 규칙 미준수가 됩니다.</p>
 
 <p>DART에 올라오는 <b>잠정실적, 단일판매·공급계약(수주), 자사주 취득·소각</b>은 누구에게나 같은 시간에 공개되는 사실이고, 다음 날에도 유효합니다.</p>
 
@@ -424,7 +392,8 @@
 
 <div style="border-top:1px solid #dddddd; margin-top:32px; padding-top:18px;">
 <p style="color:#6b7280; font-size:13px; margin:0 0 8px;">같이 보면 좋은 글</p>
-<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://ufssdf987.blogspot.com/2026/12/1000-154-isa-02027-2000-2-10.html" style="color:#b91c1c; text-decoration:underline;">배당 1,000만 원 세금 154만 원인데, 생산적금융 ISA는 0원입니다｜2027년 시행·연 2,000만·총 2억·청년 10% 소득공제</a><br>
+<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://ufssdf987.blogspot.com/2026/12/21000-33-5-12.html" style="color:#b91c1c; text-decoration:underline;">장중에 화면을 못 보는 직장인은 스윙을 이렇게 합니다｜첫 판매 21,000원, 진입 -3~+3%·손절 -5%·익절 +12%</a> <span style="color:#9ca3af; font-size:12px;">(이 책을 표지부터 부록까지 다룬 12월 16일 글)</span><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/1000-154-isa-02027-2000-2-10.html" style="color:#b91c1c; text-decoration:underline;">배당 1,000만 원 세금 154만 원인데, 생산적금융 ISA는 0원입니다｜2027년 시행·연 2,000만·총 2억·청년 10% 소득공제</a><br>
 <a href="https://ufssdf987.blogspot.com/2026/12/1-5-05-7760-10-30.html" style="color:#b91c1c; text-decoration:underline;">부모가 1억 5천만 원 줘도 증여세 0원입니다｜5억이면 7,760만 원·관계별 공제 10년 통산·손주 30% 할증</a><br>
 <a href="https://ufssdf987.blogspot.com/2026/12/20-1-1839-750012-40-80-2-3.html" style="color:#b91c1c; text-decoration:underline;">20억에 판 1주택, 양도소득세는 1,839만 7,500원입니다｜12억 초과분 40%만 과세·장기보유특별공제 80%·일시적 2주택 3년</a></p>
 </div>
