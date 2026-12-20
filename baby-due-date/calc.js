@@ -384,8 +384,143 @@
   /**
    * input: { rank, region(시·도 key), declining(none|declining|special), multiple, weakArea }
    */
+  /* ── 2027년 개편 양육지원급여 (아동기본수당·아이맞이지원금) ─────────
+   * 2027-07 지급 개시, 2027-01-01 출생아부터 소급(2026-12-02 국회 본회의 의결).
+   * 아동기본수당: 13세 미만 기본지역 월 20만·우대지역 월 30만(156개월),
+   *   0~1세 가정양육 월 30만 추가(24개월).
+   * 아이맞이지원금: 첫째 1,000만·둘째 1,200만·셋째 이상 1,500만, 우대지역 +500만(분기 4회).
+   * 2027.1~6월 출생아: 1~6월 기존 아동수당(월 10만)·부모급여(0세 월 100만)·첫만남이용권
+   *   (첫째 200만·둘째 이상 300만) 지급 후 7월 차액 일괄 정산. */
+  var BENEFIT_2027 = {
+    verifiedAt: '2026-12-20',
+    allowanceBase: 200000,
+    allowancePrefer: 300000,
+    homeCareAdd: 300000,
+    allowanceMonths: 156,      // 출생월 ~ 13세 생일 도래 달의 전달 (13년)
+    homeCareMonths: 24,        // 0~1세
+    giftFirst: 10000000,
+    giftSecond: 12000000,
+    giftThirdPlus: 15000000,
+    giftPreferAdd: 5000000,
+    legacyParentBenefit0: 1000000,
+    legacyChildAllowance: 100000,
+    legacyFirstMeetingFirst: 2000000,
+    legacyFirstMeetingLater: 3000000
+  };
+
+  function giftOfOrder2027(orderKey) {
+    if (orderKey === 'first') return BENEFIT_2027.giftFirst;
+    if (orderKey === 'second') return BENEFIT_2027.giftSecond;
+    return BENEFIT_2027.giftThirdPlus;
+  }
+
+  function legacyMeetingOfOrder2027(orderKey) {
+    return orderKey === 'first' ? BENEFIT_2027.legacyFirstMeetingFirst : BENEFIT_2027.legacyFirstMeetingLater;
+  }
+
+  function calcBenefits2027(input) {
+    var o = input || {};
+    var rank = rankOf(o.rank);
+    var province = provinceOf(o.region);
+    var dec = decliningOf(o.declining);
+    var multiple = !!o.multiple;
+    var weakArea = !!o.weakArea;
+    var prefer = !!o.preferRegion;
+    var homeCare = o.homeCare !== false;
+    var children = multiple ? 2 : 1;
+
+    var rankKey = rank.key === 'third' ? 'thirdPlus' : rank.key;
+    var orders;
+    if (!multiple) orders = [rankKey];
+    else if (rankKey === 'first') orders = ['first', 'second'];
+    else if (rankKey === 'second') orders = ['second', 'thirdPlus'];
+    else orders = ['thirdPlus', 'thirdPlus'];
+
+    /* 1) 국민행복카드 — 그대로 */
+    var happyBase = multiple
+      ? Math.max(BENEFIT.happyCard.multipleBase, BENEFIT.happyCard.perFetus * children)
+      : BENEFIT.happyCard.single;
+    var happyArea = weakArea ? BENEFIT.happyCard.weakArea : 0;
+    var happyCard = happyBase + happyArea;
+
+    /* 2) 아이맞이지원금 */
+    var giftPer = orders.map(function (k) { return giftOfOrder2027(k) + (prefer ? BENEFIT_2027.giftPreferAdd : 0); });
+    var childGift = giftPer.reduce(function (a, b) { return a + b; }, 0);
+
+    /* 3) 아동기본수당 */
+    var childMonthly = prefer ? BENEFIT_2027.allowancePrefer : BENEFIT_2027.allowanceBase;
+    var addMonthly = homeCare ? BENEFIT_2027.homeCareAdd : 0;
+    var allowanceMonthly = childMonthly + addMonthly;
+    var perChildLifetime = childMonthly * BENEFIT_2027.allowanceMonths +
+      (homeCare ? BENEFIT_2027.homeCareAdd * BENEFIT_2027.homeCareMonths : 0);
+    var childAllowance = perChildLifetime * children;
+
+    /* 4) 2027년 1~6월 출생아(출산예정일 기준) 7월 차액 정산 */
+    var eddISO = o.edd || null;
+    var settlement = null;
+    if (eddISO && /^2027-(0[1-6])-/.test(String(eddISO))) {
+      var month = parseInt(String(eddISO).slice(5, 7), 10);
+      var months = 7 - month;
+      var allowanceOwed = allowanceMonthly * months * children;
+      var allowanceLegacy = BENEFIT_2027.legacyChildAllowance * months * children;
+      var allowanceRefund = Math.max(0, allowanceOwed - allowanceLegacy);
+      var giftLegacy = orders.reduce(function (acc, k) {
+        return acc + BENEFIT_2027.legacyParentBenefit0 * months + legacyMeetingOfOrder2027(k);
+      }, 0);
+      var giftRefund = Math.max(0, childGift - giftLegacy);
+      settlement = {
+        birthMonth: month,
+        months: months,
+        allowanceOwed: allowanceOwed,
+        allowanceLegacy: allowanceLegacy,
+        allowanceRefund: allowanceRefund,
+        giftLegacy: giftLegacy,
+        giftRefund: giftRefund,
+        total: allowanceRefund + giftRefund
+      };
+    }
+
+    var firstYear = allowanceMonthly * children;
+    var secondYear = allowanceMonthly * children;
+    var afterTwo = childMonthly * children;
+    var to24 = happyCard + childGift + allowanceMonthly * 24 * children;
+    var total = happyCard + childGift + childAllowance;
+
+    return {
+      plan: '2027',
+      rank: rank.key,
+      rankLabel: rank.label,
+      region: province.key,
+      regionName: province.name,
+      metro: province.metro,
+      declining: dec.key,
+      decliningLabel: dec.label,
+      multiple: multiple,
+      weakArea: weakArea,
+      preferRegion: prefer,
+      homeCare: homeCare,
+      children: children,
+      happyCardBase: happyBase,
+      happyCardArea: happyArea,
+      happyCard: happyCard,
+      childGift: childGift,
+      giftPerChild: giftPer[0],
+      childMonthly: childMonthly,
+      allowanceMonthly: allowanceMonthly,
+      childMonths: BENEFIT_2027.allowanceMonths,
+      childAllowance: childAllowance,
+      settlement: settlement,
+      firstYearMonthly: firstYear,
+      secondYearMonthly: secondYear,
+      afterTwoMonthly: afterTwo,
+      to24: to24,
+      total: total
+    };
+  }
+
   function calcBenefits(input) {
     var o = input || {};
+    if (o.plan === '2027' || o.plan === 2027) return calcBenefits2027(o);
     var rank = rankOf(o.rank);
     var province = provinceOf(o.region);
     var dec = decliningOf(o.declining);
@@ -510,6 +645,8 @@
   root.BabyDueCalc = {
     RULES: RULES,
     BENEFIT: BENEFIT,
+    BENEFIT_2027: BENEFIT_2027,
+    calcBenefits2027: calcBenefits2027,
     PROVINCES: PROVINCES,
     RANKS: RANKS,
     DECLINING: DECLINING,

@@ -28,7 +28,7 @@
 </script>
 <script>/*pk-theme-boot*/try{var t=localStorage.getItem("pickle-theme")||localStorage.getItem("hub-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>퇴직금·실업급여·주휴수당 계산기 | 2026년 기준 3초 계산</title>
+<title>퇴직금·실업급여·주휴수당 계산기 | 2026·2027년 기준 3초 계산</title>
 <meta name="description" content="입사일·퇴사일과 급여만 넣으면 2026년 기준 예상 퇴직금과 퇴직소득세, 실업급여(구직급여) 1일액·소정급여일수·총 수령액, 주휴수당과 주급·월 환산액을 바로 계산합니다. 설치 없이 무료.">
 <meta name="keywords" content="퇴직금 계산기, 퇴직금 계산, 실업급여 계산기, 구직급여 계산, 주휴수당 계산기, 퇴직소득세, 2026 최저임금, 알바 주휴수당">
 <meta name="author" content="이안이 아빠의 공간">
@@ -116,11 +116,15 @@
     <span class="brand-mark" aria-hidden="true">₩</span>
     <div class="brand-text">
       <h1>퇴직금·실업급여 계산기</h1>
-      <p>주휴수당까지 · 2026년 기준</p>
+      <p>주휴수당까지 · 2026·2027년 기준</p>
     </div>
-    <span class="year-badge" title="2026년 기준">2026</span>
+    <div class="year-toggle" role="group" aria-label="기준 연도">
+      <button type="button" class="is-active" data-spyear="2026" aria-pressed="true">2026</button>
+      <button type="button" data-spyear="2027" aria-pressed="false">2027</button>
+    </div>
   </div>
 </header>
+<p class="year-note" id="year-note" style="max-width:640px;margin:8px auto 0;padding:0 16px;font-size:12px;color:var(--muted,#9a9186);">2026년 기준: 최저임금 10,320원 · 구직급여 하한 66,048원 · 상한 68,100원</p>
 
 <nav class="tabs" role="tablist" aria-label="계산기 선택">
   <button type="button" class="tab is-active" id="tab-btn-pay" role="tab" aria-selected="true" aria-controls="panel-pay" data-tab="pay">
@@ -415,7 +419,7 @@
     <section class="card">
       <div class="card-head">
         <h2><span class="step">1</span> 시급과 근무시간</h2>
-        <span class="card-hint">2026년 최저임금 10,320원</span>
+        <span class="card-hint" id="wk-min-hint">2026년 최저임금 10,320원</span>
       </div>
 
       <div class="field">
@@ -426,7 +430,7 @@
         </div>
         <p class="fine" id="wk-hourly-help">2026년 최저임금은 10,320원이에요.</p>
         <div class="chips-grid" role="group" aria-label="시급 빠른 선택">
-          <button type="button" data-hourly="10320">최저 10,320</button>
+          <button type="button" id="wk-min-chip" data-hourly="10320">최저 10,320</button>
           <button type="button" data-hourly="11000">11,000</button>
           <button type="button" data-hourly="12000">12,000</button>
         </div>
@@ -724,7 +728,7 @@
     퇴직금은 근로자퇴직급여 보장법 제4조·제8조와 근로기준법 제2조(평균임금)를 따랐고,
     퇴직소득세는 소득세법 제48조·제55조의 계산 순서를 그대로 적용했습니다.
     실업급여는 고용보험법 제45조·제46조·제50조와 시행령 제68조의
-    2026년 1월 1일 이후 이직자 기준(1일 상한 68,100원 · 하한 66,048원)입니다.
+    2026년 1월 1일 이후 이직자 기준(1일 상한 68,100원 · 하한 66,048원), 2027년 기준(1일 하한 68,480원, 현행 상한 68,100원보다 높아 하한 우선)입니다.
     주휴수당은 근로기준법 제18조 제3항·제55조와 시행령 별표 2를 따랐습니다.
     실제 금액은 회사·고용센터·근로계약서와 다를 수 있습니다.
   </p>

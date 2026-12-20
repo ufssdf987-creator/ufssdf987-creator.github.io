@@ -37,7 +37,8 @@
     bizRegistered: false,
     propertyBase: 0,
     extraIncome: 0,
-    propertyPoints: 0
+    propertyPoints: 0,
+    year: "2026"
   };
 
   var last = { tax: null, health: null, shareBlob: null };
@@ -151,8 +152,24 @@
       customRate: Math.max(0, Math.min(98, Number(state.customRate) || 0)) / 100,
       otherExpenseRate: 0.6,
       dependents: state.dependents,
-      children: state.children
+      children: state.children,
+      year: state.year
     };
+  }
+
+  function paintYear() {
+    var y = state.year === "2027" ? "2027" : "2026";
+    all("[data-year]").forEach(function (b) {
+      var on = b.getAttribute("data-year") === y;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var note = $("year-note");
+    if (note) {
+      note.textContent = y === "2027"
+        ? "2027년 기준: 국민연금 10%(근로자 5.0%) · 건강보험 7.19% 동결(3.595%) · 장기요양 0.9994%(건보료의 13.90% → 근로자 0.4997%) · 고용보험 0.9%"
+        : "2026년 기준: 국민연금 9.5%(근로자 4.75%) · 건강보험 7.19%(3.595%) · 장기요양 0.9448%(건보료의 13.14%) · 고용보험 0.9%. 2027년 1월분부터 국민연금 5.0%·장기요양 0.4997%가 적용됩니다.";
+    }
   }
 
   /* ── 탭1 렌더 ────────────────────────────────────────────── */
@@ -274,7 +291,8 @@
       extraIncome: extra,
       bizRegistered: state.bizRegistered,
       propertyTaxBase: state.propertyBase * 10000,
-      propertyPoints: state.propertyPoints
+      propertyPoints: state.propertyPoints,
+      year: state.year
     };
     var h = C.healthInsurance(input);
     last.health = h;
@@ -497,6 +515,14 @@
   }
 
   function bindEvents() {
+    all("[data-year]").forEach(function (b) {
+      on(b, "click", function () {
+        state.year = b.getAttribute("data-year") === "2027" ? "2027" : "2026";
+        paintYear();
+        save();
+        renderAll();
+      });
+    });
     on($("tab-btn-tax"), "click", function () { setTab("tax", false); });
     on($("tab-btn-health"), "click", function () { setTab("health", false); });
     on($("to-health"), "click", function () { setTab("health", false); var el = $("health-result"); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" }); });
@@ -845,6 +871,8 @@
   function init() {
     load();
     clampState();
+    if (state.year !== "2027") state.year = "2026";
+    paintYear();
     renderIndustryChips();
     bindEvents();
     mountAds();

@@ -64,6 +64,7 @@
   /* ── 상태 ─────────────────────────────────────────────── */
   var state = {
     tab: 'basic',
+    year: 2026,
     salary: 50000000,
     children: 0,
     rate: 0,
@@ -80,6 +81,7 @@
     try { raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { raw = null; }
     if (!raw || typeof raw !== 'object') return;
 
+    state.year = Number(raw.year) === 2027 ? 2027 : 2026;
     var s = parseFloat(raw.salary);
     if (isFinite(s) && s >= 0) state.salary = clamp(s, L.salary.min, L.salary.max);
     var k = parseFloat(raw.children);
@@ -393,7 +395,8 @@
       transit: state.basic.transit,
       culture: state.basic.culture,
       dependents: dependentsFor(state.children),
-      rate: state.rate
+      rate: state.rate,
+      year: state.year
     };
   }
 
@@ -421,7 +424,7 @@
   function renderBasic() {
     var input = basicInput();
     var d = S.cardDeduction(input);
-    var b = S.benefit(input.salary, input.dependents, d.final, state.rate);
+    var b = S.benefit(input.salary, input.dependents, d.final, state.rate, state.year);
     var limits = d.limits;
 
     el.bsThresholdHelp.innerHTML = '총급여의 25%인 <strong>' + won(limits.threshold) + '원</strong>을 넘겨 쓴 금액부터 공제가 시작됩니다.';
@@ -571,7 +574,7 @@
   function basicShareText() {
     var input = basicInput();
     var d = S.cardDeduction(input);
-    var b = S.benefit(input.salary, input.dependents, d.final, state.rate);
+    var b = S.benefit(input.salary, input.dependents, d.final, state.rate, state.year);
     return '[카드 소득공제 2026]\n' +
       '총급여 ' + wonShort(input.salary) + ' · 문턱 ' + wonShort(d.threshold) + '\n' +
       '카드·현금 사용 ' + wonShort(d.spend.total) + ' (' + (d.passed ? '문턱 통과' : '문턱 미달') + ')\n' +
@@ -590,7 +593,8 @@
       transit: state.golden.transit,
       culture: state.golden.culture,
       dependents: dependentsFor(state.children),
-      rate: state.rate
+      rate: state.rate,
+      year: state.year
     };
   }
 
@@ -830,8 +834,8 @@
     el.cpStatGapB.textContent = best.passedB ? '통과' : won(best.gapB) + '원';
 
     /* 인사이트 */
-    var thrA = S.cardLimits(input.aSalary, input.claim === 'a' ? input.children : 0).threshold;
-    var thrB = S.cardLimits(input.bSalary, input.claim === 'b' ? input.children : 0).threshold;
+    var thrA = S.cardLimits(input.aSalary, input.claim === 'a' ? input.children : 0, state.year).threshold;
+    var thrB = S.cardLimits(input.bSalary, input.claim === 'b' ? input.children : 0, state.year).threshold;
     var ins;
     if (gain <= 0) {
       ins = 'A에게 몰아주는 것이 가장 유리합니다. A의 한계세율이 높고, 나눠 쓰면 두 사람 모두 문턱을 넘지 못하는 구간이 생기기 때문입니다.';
@@ -1261,6 +1265,35 @@
   }
 
   /* ── 시작 ─────────────────────────────────────────────── */
+  function paintYear() {
+    var y = Number(state.year) === 2027 ? 2027 : 2026;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-year]'), function (b) {
+      var on = Number(b.getAttribute('data-year')) === y;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var note = document.getElementById('yearNote');
+    if (note) {
+      note.innerHTML = y === 2027
+        ? '<strong>2027년 사용분 기준</strong> — 대중교통 40% 폐지(신용 15%로 합산), 문화체육 30% 총급여 제한 폐지, 추가한도 200만(7천만원 초과 100만)·대상은 전통시장+문화체육.'
+        : '<strong>2026년 사용분 기준</strong> — 대중교통 40%, 추가한도 300만(7천만원 초과 200만). 2027년 사용분부터 대중교통 40%가 폐지되고 추가한도가 100만원씩 줄어듭니다.';
+    }
+    var p = document.getElementById('brandYear');
+    if (p) p.textContent = y + ' 소득공제 · 25% 문턱';
+  }
+
+  function bindYear() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-year]'), function (b) {
+      b.addEventListener('click', function () {
+        state.year = Number(b.getAttribute('data-year')) === 2027 ? 2027 : 2026;
+        paintYear();
+        saveState();
+        refresh();
+      });
+    });
+    paintYear();
+  }
+
   function init() {
     cacheEls();
     initDecember();
@@ -1268,6 +1301,7 @@
     if (el.dataDate && S.RULES.verifiedAt) el.dataDate.textContent = S.RULES.verifiedAt;
     if (el.appVersion && CFG.version) el.appVersion.textContent = CFG.version;
     initTabs();
+    bindYear();
     refresh();
     bindBasicEvents();
     bindGoldenEvents();

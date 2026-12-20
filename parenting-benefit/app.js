@@ -28,7 +28,9 @@
     rank: "first",
     region: "nonmetro",
     childcare: false,
-    includeFirst: true
+    includeFirst: true,
+    plan: "2026",
+    preferRegion: false
   };
 
   var RANK_LABEL = { first: "첫째", second: "둘째", third: "셋째 이상" };
@@ -84,6 +86,9 @@
     state.rank = RANK_LABEL[state.rank] ? state.rank : "first";
     state.region = C.BENEFIT.regions[state.region] ? state.region : "metro";
     state.childcare = !!state.childcare;
+    state.plan = state.plan === "2027" ? "2027" : "2026";
+    state.preferRegion = !!state.preferRegion;
+    state.ageMonths = clamp(state.ageMonths, 0, state.plan === "2027" ? 155 : 107);
     if (state.ageMonths >= 24) state.includeFirst = false;
     state.includeFirst = !!state.includeFirst;
   }
@@ -119,6 +124,10 @@
       firstToggle.disabled = state.ageMonths >= 24;
       firstToggle.closest(".switch-row").style.opacity = state.ageMonths >= 24 ? "0.55" : "";
     }
+    var planOpts = $("plan2027Opts");
+    if (planOpts) show(planOpts, state.plan === "2027");
+    var regionField = $("regionField");
+    if (regionField) regionField.style.opacity = state.plan === "2027" ? "0.45" : "";
     markChips("wage", state.wage);
     markChips("months", state.months);
     markChips("spouseMonths", state.spouseMonths);
@@ -238,6 +247,7 @@
   function renderBenefit() {
     var r = C.calcBenefits(state);
     last.benefit = r;
+    if (r.plan === "2027") return renderBenefit2027(r);
 
     setText("benefit-badge", benefitBadge(r));
     setText("benefit-title", "지금부터 만 9세까지 " + man(r.total));
@@ -304,6 +314,61 @@
     b.push(row("첫만남이용권", man(r.firstMeeting),
       r.firstMeeting > 0 ? RANK_LABEL[r.rank] + " · 출생 1회" : "합산하지 않음"));
     b.push(row("합계", man(r.total), "지금부터 만 9세까지", "final"));
+    setHTML("benefit-breakdown-body", b.join(""));
+  }
+
+  function renderBenefit2027(r) {
+    var rankLabel = RANK_LABEL[r.rank] || r.rank;
+    setText("benefit-badge", "2027 개편 · 아동기본수당·아이맞이지원금");
+    setText("benefit-title", "지금부터 만 13세까지 " + man(r.total));
+    setText("benefit-sub",
+      r.age + "개월 · " + rankLabel + " · " + r.regionLabel + " · " +
+      (r.childcare ? "어린이집·유치원 이용" : "0~1세 가정양육"));
+
+    setText("stat-label-month", "이번 달 아동기본수당");
+    setText("stat-label-to2", "만 2세까지");
+    setText("stat-label-child", "아동기본수당 총액");
+    setText("stat-label-first", "아이맞이지원금");
+
+    setText("stat-month-now", man(r.monthlyNow));
+    var parts = ["아동기본수당 " + manNum(r.monthlyChild) + "만"];
+    if (r.age <= 23 && !r.childcare) parts.push("가정양육 가산 30만");
+    setText("stat-month-note", parts.join(" + "));
+    setText("stat-to2", r.age <= 23 ? man(r.totalTo2) : "—");
+    setText("stat-to2-note", r.age <= 23 ? "아이맞이지원금 포함" : "이미 지난 구간");
+    setText("stat-child", man(r.child));
+    setText("stat-child-note", r.childMonths > 0 ? "만 13세까지 " + r.childMonths + "개월" : "지급 대상 아님");
+    setText("stat-first", man(r.firstMeeting));
+    setText("stat-first-note", r.age >= 24 ? "출생 2년 지나 해당 없음"
+      : (r.includeFirst ? rankLabel + " · 분기 4회" : "합산하지 않음"));
+
+    var rows = r.bands.map(function (b) {
+      var period = b.from === b.to ? b.from + "개월" : b.from + "~" + b.to + "개월";
+      var detail = "아동기본수당 " + manNum(b.child) + "만";
+      return "<tr>" +
+        "<td>" + period + "</td>" +
+        "<td>" + manNum(b.monthly) + "만</td>" +
+        "<td>" + detail + "</td>" +
+        "<td>" + manNum(b.total) + "만</td>" +
+        "</tr>";
+    });
+    setHTML("benefit-body", rows.join(""));
+
+    setText("benefit-foot",
+      "2027년 7월 시행(2027년 1월 1일 출생아부터 소급) 아동기본수당·아이맞이지원금 기준입니다. " +
+      "아이맞이지원금 " + man(r.firstMeeting) + "까지 더해 만 13세까지 " + man(r.total) + "입니다. " +
+      "지방자치단체의 출산지원금과 2027년 1~6월 출생아 7월 소급 정산은 따로 확인하세요.");
+    setText("benefit-table-note", "단위는 만원입니다. 2027년 개편 기준으로 13세 미만 아동기본수당(기본 월 20만·우대 30만)과 0~1세 가정양육 가산금(월 30만·24개월)을 반영했습니다.");
+
+    var b = [];
+    b.push(row("자녀 나이", r.age + "개월", r.childcare ? "어린이집 이용" : "가정양육"));
+    b.push(row("아동기본수당", man(r.child),
+      r.childMonths > 0
+        ? r.childMonths + "개월 × 월 " + won(r.monthlyChild) + " (" + r.regionLabel + ")" + (!r.childcare ? " + 가정양육 30만" : "")
+        : "지급 기간 종료"));
+    b.push(row("아이맞이지원금", man(r.firstMeeting),
+      r.firstMeeting > 0 ? rankLabel + (r.preferRegion ? " · 우대지역 +500만" : "") + " · 분기 4회" : "합산하지 않음"));
+    b.push(row("합계", man(r.total), "지금부터 만 13세까지", "final"));
     setHTML("benefit-breakdown-body", b.join(""));
   }
 
@@ -408,7 +473,7 @@
       all("button", seg).forEach(function (b) {
         on(b, "click", function () {
           var v = b.getAttribute("data-value");
-          if (group === "household" || group === "rank") state[group] = v;
+          if (group === "household" || group === "rank" || group === "plan") state[group] = v;
           else return;
           sanitize();
           renderAll();

@@ -13,7 +13,8 @@
     days: '',
     term: 'short',
     payMode: 'daily',
-    fund: '2026'
+    fund: '2026',
+    year: '2026'
   };
   var exampleCursor = 0;
 
@@ -37,7 +38,8 @@
       'resultBadge', 'netAmount', 'netSub', 'statDaily', 'statDeduction', 'statRate', 'statFund',
       'rowWage', 'rowDays', 'rowGross', 'rowDeduction', 'rowBase', 'rowGrossTax', 'rowCredit',
       'rowIncomeTax', 'incomeTaxSmall', 'rowLocalTax', 'rowEmployment', 'rowPension', 'rowHealth',
-      'rowTotal', 'rowNet', 'resultNote', 'smallNote', 'fundNote', 'appVersion'].forEach(function (id) { el[id] = $(id); });
+      'rowTotal', 'rowNet', 'resultNote', 'smallNote', 'fundNote', 'appVersion',
+      'yearNote', 'rowPensionRate', 'rowHealthRate', 'minWageHint'].forEach(function (id) { el[id] = $(id); });
   }
 
   function load() {
@@ -52,6 +54,7 @@
       if (['short', 'long'].indexOf(state.term) < 0) state.term = 'short';
       if (['daily', 'lump'].indexOf(state.payMode) < 0) state.payMode = 'daily';
       if (['2026', 'before'].indexOf(state.fund) < 0) state.fund = '2026';
+      if (['2026', '2027'].indexOf(state.year) < 0) state.year = '2026';
     } catch (e) { /* 저장소 접근 불가 */ }
   }
 
@@ -81,8 +84,29 @@
       days: state.days,
       term: state.term,
       payMode: state.payMode,
-      fund: state.fund
+      fund: state.fund,
+      year: state.year
     };
+  }
+
+  function paintYear() {
+    var y = state.year === '2027' ? '2027' : '2026';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-year]'), function (b) {
+      var on = b.getAttribute('data-year') === y;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var mw = M.RULES.minimumWageByYear[y];
+    if (el.yearNote) {
+      el.yearNote.innerHTML = y === '2027'
+        ? '<strong>2027년 기준</strong>입니다. 국민연금 <strong>5.0%</strong>(총 10%), 건강보험 3.595%(7.19% 동결), 장기요양 <strong>0.4997%</strong>(건보료의 13.90%), 고용보험 0.9%를 적용합니다. 2027년 최저임금 8시간은 <strong>' + won(mw.daily8) + '</strong>입니다.'
+        : '<strong>2026년 기준</strong>입니다. 국민연금 4.75%(총 9.5%)·장기요양 0.4724%(건보료의 13.14%). 2027년 1월분부터 국민연금 <strong>5.0%</strong>·장기요양 <strong>0.4997%</strong>(13.90%)·최저임금 8시간 <strong>' + won(mw.daily8) + '</strong>이 적용됩니다.';
+    }
+    if (el.minWageHint) {
+      el.minWageHint.innerHTML = '비과세 소득(식대 등 별도 지급분)이 있으면 빼고 넣으세요. ' + y + '년 최저임금 8시간은 <strong>' + won(mw.daily8) + '</strong>입니다.';
+    }
+    if (el.rowPensionRate) el.rowPensionRate.textContent = y === '2027' ? '5.0%' : '4.75%';
+    if (el.rowHealthRate) el.rowHealthRate.textContent = y === '2027' ? '3.595% · 장기요양 13.90%' : '3.595% · 장기요양 13.14%';
   }
 
   function render() {
@@ -235,6 +259,14 @@
     el.term.addEventListener('change', function () { readInputs(); save(); render(); });
     el.payMode.addEventListener('change', function () { readInputs(); save(); render(); });
     el.fund.addEventListener('change', function () { readInputs(); save(); render(); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-year]'), function (b) {
+      b.addEventListener('click', function () {
+        state.year = b.getAttribute('data-year') === '2027' ? '2027' : '2026';
+        paintYear();
+        save();
+        render();
+      });
+    });
 
     $('fillExample').addEventListener('click', function () {
       var keys = Object.keys(CFG.examples || {});
@@ -253,6 +285,8 @@
       state.term = 'short';
       state.payMode = 'daily';
       state.fund = '2026';
+      state.year = '2026';
+      paintYear();
       fillInputs();
       save();
       render();
@@ -271,6 +305,7 @@
     cache();
     load();
     fillInputs();
+    paintYear();
     bind();
     render();
     if (el.appVersion) el.appVersion.textContent = CFG.version || '1.0.0';

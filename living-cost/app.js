@@ -545,7 +545,7 @@ const PROGRAMS = [
     link: 'https://www.bokjiro.go.kr',
     linkLabel: '복지로에서 신청',
     docs: '보호자 신분증, 아동 명의 계좌',
-    caution: '2026년에는 9세 미만 아동에게 월 10만원이에요. 비수도권은 월 5천원, 인구감소지역은 월 1만원(고시 지역 2만원)을 더 줘요.',
+    caution: '2026년에는 9세 미만 아동에게 월 10만원이에요. 비수도권은 월 5천원, 인구감소지역은 월 1만원(고시 지역 2만원)을 더 줘요. 2027년 7월부터는 13세 미만 아동기본수당(기본지역 월 20만원·우대지역 30만원, 0~1세 가정양육 +월 30만원)으로 바뀌고, 2027년 1월 1일 출생아부터 소급돼요.',
     match(ctx) {
       if (ctx.children === 0 || !['0', '1', '2-8'].includes(ctx.youngest)) return null;
       const extra = ctx.region === 'declining' ? 10000 : ctx.region === 'nonmetro' ? 5000 : 0;
@@ -567,7 +567,7 @@ const PROGRAMS = [
     link: 'https://www.bokjiro.go.kr',
     linkLabel: '복지로에서 신청',
     docs: '출생신고 시 행복출산 통합신청 가능',
-    caution: '0세는 월 100만원, 1세는 월 50만원이에요. 어린이집을 이용하면 보육료로 차감되고 차액만 지급돼요.',
+    caution: '0세는 월 100만원, 1세는 월 50만원이에요. 어린이집을 이용하면 보육료로 차감되고 차액만 지급돼요. 2027년 7월부터는 아동기본수당·아이맞이지원금으로 통합되고, 2027년 1~6월 출생아는 7월에 차액을 정산받아요.',
     match(ctx) {
       if (ctx.children === 0) return null;
       if (ctx.youngest === '0') {
@@ -589,7 +589,7 @@ const PROGRAMS = [
     link: 'https://www.gov.kr',
     linkLabel: '정부24에서 확인',
     docs: '출생신고 시 통합신청',
-    caution: '첫째 200만원, 둘째 이상 300만원이 국민행복카드 포인트로 지급돼요. 유흥·레저 등 일부 업종에서는 쓸 수 없어요.',
+    caution: '첫째 200만원, 둘째 이상 300만원이 국민행복카드 포인트로 지급돼요. 유흥·레저 등 일부 업종에서는 쓸 수 없어요. 2027년 7월부터는 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 이상 1,500만원, 우대지역 +500만원)으로 바뀌어요(2027.1.1 이후 출생아부터).',
     match(ctx) {
       if (ctx.children === 0 || ctx.youngest !== '0') return null;
       const amount = ctx.children >= 2 ? 3000000 : 2000000;

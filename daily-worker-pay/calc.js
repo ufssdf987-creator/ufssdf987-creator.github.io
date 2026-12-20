@@ -15,6 +15,9 @@
  *  · 고용보험법 시행령 제3조 제2항 — 일용근로자는 고용보험 적용
  *  · 2026년 보험료율 — 국민연금 9.5%(근로자 4.75%), 건강보험 7.19%(근로자 3.595%),
  *    장기요양 건강보험료의 13.14%, 고용보험 실업급여 1.8%(근로자 0.9%)
+ *  · 2027년 보험료율(2027-01-01 이후) — 국민연금 10%(근로자 5.0%), 건강보험 7.19%(3.595%) 동결,
+ *    장기요양 0.9994%(건강보험료의 13.90%), 고용보험 0.9%(1.8% 동결·1.0% 인상안은 시행령 공포 전)
+ *  · 최저임금: 2026년 10,320원(8시간 82,560원) → 2027년 10,700원(8시간 85,600원)
  *  · 건설근로자의 고용개선 등에 관한 법률 제13조·제14조, 시행규칙 제15조·제18조 — 퇴직공제
  *  · 고용노동부·국토교통부 2026.3.30 보도자료 — 퇴직공제부금 일액 6,500원 → 8,700원
  *    (2026.4.1. 이후 최초 입찰공고 공사부터, 퇴직공제금 8,200원 + 부가금 500원)
@@ -61,8 +64,12 @@
       daysPerMonth: 21,         // 시행규칙 제18조: 납부일수 21일 = 1개월
       monthsRequired: 12        // 법 제14조 제1항 제1호: 납부 월수 12개월(=252일)
     },
-    /* 2026년 최저임금 — 비교 기준 */
-    minimumWage: { hourly: 10320, daily8: 82560 }
+    /* 최저임금 — 연도별 비교 기준 */
+    minimumWage: { hourly: 10320, daily8: 82560 },
+    minimumWageByYear: {
+      2026: { hourly: 10320, daily8: 82560 },
+      2027: { hourly: 10700, daily8: 85600 }
+    }
   };
 
   /* ── 비율 곱셈은 정수 분수로 ───────────────────────────────────
@@ -79,6 +86,21 @@
     ltc: [1314, 10000],         // 장기요양 건강보험료의 13.14%
     employment: [9, 1000],      // 고용보험 실업급여 근로자 0.9%
     employerStability: [25, 10000] // 고용안정·직업능력개발 0.25%
+  };
+
+  /* 연도별 보험료율(정수 분수) — 2027년 1월분부터 국민연금 5.0%·장기요양 13.90% */
+  var RATE_BY_YEAR = {
+    2026: RATE,
+    2027: {
+      incomeTax: [6, 100],
+      taxCredit: [55, 100],
+      localTax: [1, 10],
+      pension: [5, 100],          // 국민연금 10%의 절반 = 5.0%
+      health: [3595, 100000],     // 건강보험 7.19%의 절반 = 3.595% (동결)
+      ltc: [1390, 10000],         // 장기요양 건강보험료의 13.90%
+      employment: [9, 1000],      // 고용보험 실업급여 근로자 0.9% (동결)
+      employerStability: [25, 10000]
+    }
   };
 
   /* amount(정수) × (분자/분모) 를 정확히 계산해 원 미만을 버립니다 */
@@ -150,6 +172,8 @@
     var longTerm = input.term === 'long';            // 같은 현장 1개월 이상 계속 근로
     var payMode = input.payMode === 'lump' ? 'lump' : 'daily';
     var fundRate = input.fund === 'before' ? RULES.retirement.fundBefore : RULES.retirement.fund2026;
+    var year = Number(input.year) === 2027 ? 2027 : 2026;
+    var RATE = RATE_BY_YEAR[year];
 
     var perDay = dailyTax(dailyWage);
     var gross = dailyWage * days;
@@ -237,6 +261,8 @@
 
     return {
       hasInput: hasInput,
+      year: year,
+      minWageHourly: RULES.minimumWageByYear[year].hourly,
       wage: dailyWage,
       days: days,
       longTerm: longTerm,
@@ -301,6 +327,7 @@
   global.DAILYPAY = {
     RULES: RULES,
     RATE: RATE,
+    RATE_BY_YEAR: RATE_BY_YEAR,
     rateFloor: rateFloor,
     dailyTax: dailyTax,
     paymentTax: paymentTax,

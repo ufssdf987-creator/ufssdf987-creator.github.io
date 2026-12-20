@@ -148,10 +148,14 @@
       </span>
       <div class="brand-text">
         <h1>카드 황금비율 계산</h1>
-        <p>2026 소득공제 · 25% 문턱 · 12월 배분</p>
+        <p id="brandYear">2026 소득공제 · 25% 문턱</p>
       </div>
     </div>
     <div class="header-actions">
+      <div class="year-toggle" role="group" aria-label="기준 연도" style="display:inline-flex;gap:4px;margin-right:6px;">
+        <button type="button" class="is-active" data-year="2026" aria-pressed="true" style="border:1px solid var(--line,#3a3a3a);background:transparent;color:inherit;font:inherit;font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;">2026</button>
+        <button type="button" data-year="2027" aria-pressed="false" style="border:1px solid var(--line,#3a3a3a);background:transparent;color:inherit;font:inherit;font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;">2027</button>
+      </div>
       <button type="button" class="icon-btn install-btn" id="installBtn" hidden>앱 설치</button>
       <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-label="화면 테마 바꾸기" title="라이트/다크 전환">
         <span id="themeIcon" aria-hidden="true">🌙</span>
@@ -191,6 +195,7 @@
         </div>
         <button type="button" class="ds-btn" id="goGolden">12월 비율 계산하기 →</button>
       </div>
+      <p class="field-help" id="yearNote"><strong>2026년 사용분 기준</strong> — 대중교통 40%, 추가한도 300만(7천만원 초과 200만). 2027년 사용분부터 대중교통 40%가 폐지되고 추가한도가 100만원씩 줄어듭니다.</p>
       <p class="lead">카드 공제는 <strong>쓴 돈 전체</strong>가 아니라 <strong>총급여의 25%를 넘긴 금액</strong>에만 붙습니다. 신용 15%·체크·현금 30%·전통시장·대중교통 40%에, 총급여 7천만원 이하면 문화체육 30%까지. 여기에 <strong>기본한도와 추가한도</strong>가 걸립니다. 올해 쓴 금액만 넣으면 2027년 2월에 돌려받을 세금이 나옵니다.</p>
 
       <section class="card">

@@ -90,6 +90,17 @@
     ]
   };
 
+  /* 2027년 사용분(2027-01-01 이후) 개정 — 2026.12.2 국회 본회의 의결(관보 공개 전)
+   *  · 대중교통 40% 별도 항목 삭제 → 결제수단 공제율(신용 15%·체크·현금 30%)로 일원화
+   *  · 문화체육 30% 총급여 7천만원 제한 폐지(모두 적용)
+   *  · 추가한도: 7천만원 이하 200만원 · 초과 100만원 (대상: 전통시장 + 문화체육)
+   *  · 기본한도(300·350·400 / 250·275·300만원)는 그대로
+   *  · 국민연금 근로자 부담 4.75% → 5.0% (과세표준 추정용) */
+  var RULES_2027 = {
+    addLimit: { under: 2000000, over: 1000000 },
+    npsRate: 0.05
+  };
+
   /* 입력 한계 */
   var LIMITS = {
     salary: { min: 0, max: 300000000, step: 1000000 },
@@ -126,16 +137,20 @@
     return n <= 0 ? "none" : (n === 1 ? "one" : "many");
   }
 
-  function cardLimits(salary, children) {
+  function yearOf(v) { return (v === '2027' || Number(v) === 2027) ? 2027 : 2026; }
+
+  function cardLimits(salary, children, year) {
     var s = Math.max(0, num(salary));
     var over = s > RULES.salaryBreak;
     var key = childBucket(children);
+    var addSet = yearOf(year) === 2027 ? RULES_2027.addLimit : RULES.addLimit;
+    var addLimit = over ? addSet.over : addSet.under;
     return {
+      year: yearOf(year),
       threshold: floorTo(s * RULES.thresholdRate, 10),
       baseLimit: over ? RULES.baseLimit.over[key] : RULES.baseLimit.under[key],
-      addLimit: over ? RULES.addLimit.over : RULES.addLimit.under,
-      maxDeduction: (over ? RULES.baseLimit.over[key] : RULES.baseLimit.under[key]) +
-        (over ? RULES.addLimit.over : RULES.addLimit.under),
+      addLimit: addLimit,
+      maxDeduction: (over ? RULES.baseLimit.over[key] : RULES.baseLimit.under[key]) + addLimit,
       over70: over,
       kids: Math.max(0, Math.floor(num(children))),
       kidsBucket: key
@@ -156,10 +171,11 @@
   }
 
   /** 근로소득공제 + 국민연금 + 기본공제만 반영한 과세표준 추정 */
-  function estimateTaxable(salary, dependents) {
+  function estimateTaxable(salary, dependents, year) {
     var s = Math.max(0, num(salary));
     var people = Math.max(1, Math.floor(num(dependents) || 1));
-    var nps = RULES.npsRate * Math.min(s, RULES.npsAnnualCap);
+    var npsRate = yearOf(year) === 2027 ? RULES_2027.npsRate : RULES.npsRate;
+    var nps = npsRate * Math.min(s, RULES.npsAnnualCap);
     var taxable = s - earnedDeduction(s) - nps - RULES.basicDeduction * people;
     return Math.max(0, floorTo(taxable, 10));
   }
@@ -196,7 +212,8 @@
     input = input || {};
     var salary = Math.max(0, num(input.salary));
     var children = Math.max(0, Math.floor(num(input.children)));
-    var limits = cardLimits(salary, children);
+    var year = yearOf(input.year);
+    var limits = cardLimits(salary, children, year);
 
     var spend = {
       credit: Math.max(0, num(input.credit)),
@@ -205,9 +222,16 @@
       transit: Math.max(0, num(input.transit)),
       culture: Math.max(0, num(input.culture))
     };
-    /* 7천만원 초과자는 문화체육 사용분을 따로 떼지 않고 결제수단(신용카드) 공제율로 계산 */
+    var transitInput = spend.transit;
+    /* 2027년 사용분부터 대중교통 40% 항목이 없어져 결제수단 공제율(신용 15%)로 합산 */
+    if (year === 2027) {
+      spend.credit += spend.transit;
+      spend.transit = 0;
+    }
+    /* 7천만원 초과자는 문화체육 사용분을 따로 떼지 않고 결제수단(신용카드) 공제율로 계산
+       — 2027년 사용분부터는 총급여와 관계없이 문화체육 30% 적용 */
     var cultureInput = spend.culture;
-    if (limits.over70) {
+    if (limits.over70 && year === 2026) {
       spend.credit += cultureInput;
       spend.culture = 0;
     }
@@ -247,17 +271,19 @@
     /* 문턱을 못 넘으면 공제 0 */
     var base = Math.min(raw, limits.baseLimit);
     var over = Math.max(0, raw - limits.baseLimit);
-    var addEligible = ded.market + ded.transit + ded.culture;
+    var addEligible = year === 2027 ? (ded.market + ded.culture) : (ded.market + ded.transit + ded.culture);
     var additional = Math.min(over, addEligible, limits.addLimit);
     var final = floorTo(base + additional, 10);
 
     return {
+      year: year,
       salary: salary,
       children: children,
       limits: limits,
       spend: spend,
+      transitInput: transitInput,
       cultureInput: cultureInput,
-      cultureTreatedAsCredit: limits.over70 ? cultureInput : 0,
+      cultureTreatedAsCredit: (limits.over70 && year === 2026) ? cultureInput : 0,
       threshold: threshold,
       gap: Math.max(0, threshold - spend.total),
       overThreshold: Math.max(0, spend.total - threshold),
@@ -313,8 +339,8 @@
    * 소득공제는 과세표준을 줄이므로 절세액 = 줄어든 과세표준 × 한계세율.
    * 과세표준보다 큰 공제는 그만큼 효과가 없으므로 cap 합니다.
    */
-  function benefit(salary, dependents, deduction, ratePct) {
-    var taxable = estimateTaxable(salary, dependents);
+  function benefit(salary, dependents, deduction, ratePct, year) {
+    var taxable = estimateTaxable(salary, dependents, year);
     var bracket = ratePct ? bracketForRate(ratePct) : marginalRate(taxable);
     if (!bracket) bracket = marginalRate(taxable);
     var ded = Math.max(0, num(deduction));

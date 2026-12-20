@@ -49,6 +49,9 @@
     declining: 'none',
     multiple: false,
     weakArea: false,
+    plan: '2026',
+    preferRegion: false,
+    homeCare: true,
     checks: {},
     example: true
   };
@@ -72,6 +75,9 @@
     if (raw.declining && C.DECLINING[raw.declining]) state.declining = raw.declining;
     state.multiple = !!raw.multiple;
     state.weakArea = !!raw.weakArea;
+    state.plan = raw.plan === '2027' ? '2027' : '2026';
+    state.preferRegion = !!raw.preferRegion;
+    state.homeCare = raw.homeCare !== false;
     if (raw.checks && typeof raw.checks === 'object') {
       Object.keys(raw.checks).forEach(function (key) {
         if (raw.checks[key]) state.checks[key] = true;
@@ -110,6 +116,11 @@
     el.decliningSelect = $('#decliningSelect');
     el.multiple = $('#multiple');
     el.weakArea = $('#weakArea');
+    el.planGroup = $('#planGroup');
+    el.preferRegion = $('#preferRegion');
+    el.homeCare = $('#homeCare');
+    el.plan2027Opts = $('#plan2027Opts');
+    el.moneyLabel = $('#moneyLabel');
 
     el.dueResult = $('#dueResult');
     el.gaNow = $('#gaNow');
@@ -194,6 +205,14 @@
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    $$('#planGroup button').forEach(function (b) {
+      var on = b.getAttribute('data-value') === state.plan;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (el.plan2027Opts) el.plan2027Opts.hidden = state.plan !== '2027';
+    if (el.preferRegion) el.preferRegion.checked = !!state.preferRegion;
+    if (el.homeCare) el.homeCare.checked = state.homeCare !== false;
 
     var info = LABELS[state.mode] || LABELS.lmp;
     if (el.dateLabel) el.dateLabel.textContent = info.label;
@@ -322,10 +341,12 @@
 
   /* ── 렌더: 탭 2 ──────────────────────────────────────────── */
   function renderMoney(b) {
+    if (b.plan === '2027') return renderMoney2027(b);
     el.moneyTotal.textContent = short(b.total);
     el.moneySub.textContent = b.rankLabel + ' · ' + b.regionName + ' · ' +
       (b.multiple ? '쌍둥이' : '단태아') + ' · ' + (b.declining === 'none' ? '인구감소지역 해당 없음' : b.decliningLabel);
     el.moneyBadge.textContent = '2026 기준';
+    if (el.moneyLabel) el.moneyLabel.textContent = '출산 전부터 만 9세까지 받는 돈';
 
     el.moneyRows.innerHTML = [
       bd('국민행복카드', short(b.happyCard), b.multiple ? '다태아 ' + man(b.happyCardBase / 10000) + '만' + (b.happyCardArea ? ' + 취약지 20만' : '') : (b.weakArea ? '단태아 100만 + 취약지 20만' : '임신·출산 진료비 100만')),
@@ -361,6 +382,47 @@
     t.push(row3('부모급여', b.parentBenefit, '1,800만 × ' + b.children + '명 = 0세 12개월 + 1세 12개월'));
     t.push(row3('아동수당', b.childAllowance, won(b.childMonthly) + ' × 108개월 × ' + b.children + '명'));
     t.push(row3('합계', b.total, '만 9세까지 · 지자체 출산축하금 제외', 'final'));
+    el.moneyTable.innerHTML = t.join('');
+  }
+
+  function renderMoney2027(b) {
+    el.moneyTotal.textContent = short(b.total);
+    el.moneySub.textContent = b.rankLabel + ' · ' + b.regionName + ' · ' +
+      (b.multiple ? '쌍둥이' : '단태아') + ' · ' + (b.preferRegion ? '우대지역' : '기본지역') + ' · ' + (b.homeCare ? '0~1세 가정양육' : '어린이집 이용');
+    el.moneyBadge.textContent = '2027 개편 기준';
+    if (el.moneyLabel) el.moneyLabel.textContent = '출산 전부터 만 13세까지 받는 돈 (2027 개편)';
+
+    var s = b.settlement;
+    var rowsHtml = [
+      bd('국민행복카드', short(b.happyCard), b.multiple ? '다태아 ' + man(b.happyCardBase / 10000) + '만' + (b.happyCardArea ? ' + 취약지 20만' : '') : (b.weakArea ? '단태아 100만 + 취약지 20만' : '임신·출산 진료비 100만')),
+      bd('아이맞이지원금', short(b.childGift), (b.multiple ? '아이 2명 · ' : '') + (b.preferRegion ? '우대지역 +500만 · ' : '') + '분기 4회'),
+      bd('아동기본수당', short(b.childAllowance), (b.multiple ? '아이 2명 · ' : '') + man(b.childMonthly) + '만 × 156개월' + (b.homeCare ? ' + 가정양육 30만 × 24개월' : ''))
+    ];
+    if (s) rowsHtml.push(bd('7월 소급 정산', short(s.total), '2027년 ' + s.birthMonth + '월 출생 · 1~6월 기존 지급액 차감'));
+    el.moneyRows.innerHTML = rowsHtml.join('');
+
+    el.statTo24.textContent = short(b.to24);
+    el.statFirstYear.textContent = C.wonShort(b.firstYearMonthly);
+    el.statSecondYear.textContent = C.wonShort(b.secondYearMonthly);
+    el.statAfterTwo.textContent = C.wonShort(b.afterTwoMonthly);
+
+    el.moneyInsight.textContent = '만 2세까지 ' + short(b.to24) + ', 만 13세까지 ' + short(b.total) + '. ' +
+      (b.preferRegion ? '우대지역 기준 아동기본수당 월 30만 원·아이맞이지원금 +500만 원을 반영했습니다.' : '기본지역 기준입니다. 우대지역이면 아동기본수당 월 30만 원·아이맞이지원금 +500만 원이 됩니다.') +
+      (s ? ' 2027년 ' + s.birthMonth + '월 출생아는 7월에 차액 ' + short(s.total) + '을 일괄 정산받습니다.' : '');
+    el.moneyInsight.className = 'insight is-ok';
+
+    var rows = [];
+    rows.push(monthRow('0~11개월', b.allowanceMonthly, '아동기본수당 ' + man(b.childMonthly) + '만' + (b.homeCare ? ' + 가정양육 30만' : ''), b.allowanceMonthly * 12 * b.children, b.multiple));
+    rows.push(monthRow('12~23개월', b.allowanceMonthly, '아동기본수당 ' + man(b.childMonthly) + '만' + (b.homeCare ? ' + 가정양육 30만' : ''), b.allowanceMonthly * 12 * b.children, b.multiple));
+    rows.push(monthRow('24~155개월', b.afterTwoMonthly, '아동기본수당 ' + man(b.childMonthly) + '만', b.afterTwoMonthly * 132, b.multiple));
+    el.monthlyBody.innerHTML = rows.join('');
+
+    var t = [];
+    t.push(row3('국민행복카드', b.happyCard, (b.multiple ? '다태아 기본 140만 → 태아 1명당 100만' : '단태아 100만') + (b.weakArea ? ' + 분만취약지 20만' : '')));
+    t.push(row3('아이맞이지원금', b.childGift, b.multiple ? '출생 순위별 합계' + (b.preferRegion ? ' + 우대 500만×2' : '') : b.rankLabel + ' ' + man(b.giftPerChild / 10000) + '만' + (b.preferRegion ? ' + 우대 500만' : '')));
+    t.push(row3('아동기본수당', b.childAllowance, won(b.childMonthly) + ' × 156개월 × ' + b.children + '명' + (b.homeCare ? ' + 30만×24개월×' + b.children + '명' : '')));
+    if (s) t.push(row3('2027.1~6월 출생 7월 정산', s.total, '아동기본수당 ' + won(s.allowanceRefund) + ' + 아이맞이 ' + won(s.giftRefund)));
+    t.push(row3('합계', b.total, '만 13세까지 · 지자체 출산축하금 제외', 'final'));
     el.moneyTable.innerHTML = t.join('');
   }
 
@@ -424,7 +486,10 @@
       region: state.region,
       declining: state.declining,
       multiple: state.multiple,
-      weakArea: state.weakArea
+      weakArea: state.weakArea,
+      plan: state.plan,
+      preferRegion: state.preferRegion,
+      homeCare: state.homeCare
     };
     last.pregnancy = C.calcPregnancy(input);
     last.benefits = C.calcBenefits(input);
@@ -488,16 +553,29 @@
     var b = last.benefits;
     var p = last.pregnancy;
     if (!b) return '';
-    var lines = [
-      '2026 출산 지원금 계산',
-      '· ' + b.rankLabel + ' · ' + b.regionName + ' · ' + (b.multiple ? '쌍둥이' : '단태아') +
-        (b.declining === 'none' ? '' : ' · ' + b.decliningLabel),
-      '· 국민행복카드 ' + short(b.happyCard),
-      '· 첫만남이용권 ' + short(b.firstMeeting),
-      '· 부모급여 ' + short(b.parentBenefit),
-      '· 아동수당 ' + short(b.childAllowance) + ' (' + won(b.childMonthly) + ' × 108개월)',
-      '· 만 2세까지 ' + short(b.to24) + ' / 만 9세까지 ' + short(b.total)
-    ];
+    var lines;
+    if (b.plan === '2027') {
+      lines = [
+        '2027 출산 지원금 계산 (아동기본수당·아이맞이지원금)',
+        '· ' + b.rankLabel + ' · ' + b.regionName + ' · ' + (b.multiple ? '쌍둥이' : '단태아') + ' · ' + (b.preferRegion ? '우대지역' : '기본지역'),
+        '· 국민행복카드 ' + short(b.happyCard),
+        '· 아이맞이지원금 ' + short(b.childGift),
+        '· 아동기본수당 ' + short(b.childAllowance) + ' (' + won(b.childMonthly) + ' × 156개월' + (b.homeCare ? ' + 가정양육 30만 × 24개월' : '') + ')',
+        '· 만 2세까지 ' + short(b.to24) + ' / 만 13세까지 ' + short(b.total)
+      ];
+      if (b.settlement) lines.push('· 2027년 7월 소급 정산 ' + short(b.settlement.total));
+    } else {
+      lines = [
+        '2026 출산 지원금 계산',
+        '· ' + b.rankLabel + ' · ' + b.regionName + ' · ' + (b.multiple ? '쌍둥이' : '단태아') +
+          (b.declining === 'none' ? '' : ' · ' + b.decliningLabel),
+        '· 국민행복카드 ' + short(b.happyCard),
+        '· 첫만남이용권 ' + short(b.firstMeeting),
+        '· 부모급여 ' + short(b.parentBenefit),
+        '· 아동수당 ' + short(b.childAllowance) + ' (' + won(b.childMonthly) + ' × 108개월)',
+        '· 만 2세까지 ' + short(b.to24) + ' / 만 9세까지 ' + short(b.total)
+      ];
+    }
     if (p && p.ok) lines.push('· 출산예정일 ' + C.formatDateShort(p.edd));
     lines.push('· 계산: ' + (CFG.siteUrl || 'https://ufssdf987-creator.github.io/baby-due-date/'));
     return lines.join('\n');
@@ -802,6 +880,27 @@
     if (el.decliningSelect) {
       el.decliningSelect.addEventListener('change', function () {
         state.declining = el.decliningSelect.value;
+        renderAll();
+        saveState();
+      });
+    }
+    $$('#planGroup button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.plan = b.getAttribute('data-value') === '2027' ? '2027' : '2026';
+        renderAll();
+        saveState();
+      });
+    });
+    if (el.preferRegion) {
+      el.preferRegion.addEventListener('change', function () {
+        state.preferRegion = el.preferRegion.checked;
+        renderAll();
+        saveState();
+      });
+    }
+    if (el.homeCare) {
+      el.homeCare.addEventListener('change', function () {
+        state.homeCare = el.homeCare.checked;
         renderAll();
         saveState();
       });

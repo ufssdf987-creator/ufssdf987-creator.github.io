@@ -5,8 +5,11 @@
  * 3.3% 프리랜서와 4대보험 근로자의 실수령액을 비교합니다.
  * 부업 소득을 더했을 때 5월 종합소득세 추가납부액과 건강보험료도 계산합니다.
  *
- * 기준 확인일: 2026-12-07
- *  - 2026년 최저임금 시급 10,320원(월 209시간 2,156,880원) — 최저임금위원회 고시
+ * 기준 확인일: 2026-12-20 (2026·2027년 선택)
+ *  - 최저임금: 2026년 시급 10,320원(월 209시간 2,156,880원) → 2027년 시급 10,700원
+ *    (월 209시간 2,236,300원, 고용노동부 고시 제2026-60호, 2026.8.5)
+ *  - 2027년 1월분부터 4대보험: 국민연금 10%(근로자 5.0%), 건강보험 7.19%(3.595%) 동결,
+ *    장기요양 0.9994%(0.4997%, 건강보험료의 13.90%), 고용보험 0.9%(1.8% 동결·1.0% 인상안은 시행령 공포 전)
  *  - 근로기준법 제55조(주휴수당: 주 15시간 이상, 1주 소정근로일 개근),
  *    제56조(연장·야간·휴일 가산수당), 제60조(연차)
  *  - 근로자퇴직급여 보장법 제8조(퇴직금: 1년 이상, 1개월분 이상)
@@ -76,11 +79,25 @@
       ltcRate: 0.004724,
       employmentRate: 0.009
     },
-    /* 직장가입자 보수외소득 연 2,000만원 초과 시 추가 건강보험료 */
+    /* 연도별 최저임금 — 확정 고시만 넣습니다 */
+    minWageByYear: {
+      2026: 10320,
+      2027: 10700
+    },
+    /* 연도별 4대보험 근로자 부담률 — 2027년 1월분부터 국민연금 10%·장기요양 0.9994% */
+    socialByYear: {
+      2026: { npsRate: 0.0475, npsMonthlyCap: 6590000, npsMonthlyFloor: 410000, healthRate: 0.03595, ltcRate: 0.004724, employmentRate: 0.009 },
+      2027: { npsRate: 0.05, npsMonthlyCap: 6590000, npsMonthlyFloor: 410000, healthRate: 0.03595, ltcRate: 0.004997, employmentRate: 0.009 }
+    },
+    /* 직장가입자 보수외소득 연 2,000만원 초과 시 추가 건강보험료 (총 요율 — 연도별) */
     sideIncomeThreshold: 20000000,
     healthRateTotal: 0.0719,
-    ltcRateTotal: 0.009448
+    ltcRateTotal: 0.009448,
+    healthRateTotalByYear: { 2026: 0.0719, 2027: 0.0719 },
+    ltcRateTotalByYear: { 2026: 0.009448, 2027: 0.009994 }
   };
+
+  function yearOf(v) { return Number(v) === 2027 ? 2027 : 2026; }
 
   function floorTo(n, unit) { return isFinite(n) ? Math.floor((n + 1e-6) / unit) * unit : 0; }
   function clamp(n, lo, hi) { return Math.min(Math.max(n, lo), hi); }
@@ -133,15 +150,16 @@
     return RULES.childTaxCredit.second + (n - 2) * RULES.childTaxCredit.extra;
   }
 
-  function employeeSocialMonthly(monthlyTaxable) {
+  function employeeSocialMonthly(monthlyTaxable, year) {
     var m = Math.max(0, num(monthlyTaxable));
-    if (m <= 0) return { nps: 0, health: 0, ltc: 0, employment: 0, total: 0 };
-    var npsBase = clamp(m, RULES.social.npsMonthlyFloor, RULES.social.npsMonthlyCap);
-    var nps = floorTo(npsBase * RULES.social.npsRate, 10);
-    var health = floorTo(m * RULES.social.healthRate, 10);
-    var ltc = floorTo(m * RULES.social.ltcRate, 1);
-    var employment = floorTo(m * RULES.social.employmentRate, 10);
-    return { nps: nps, health: health, ltc: ltc, employment: employment, total: nps + health + ltc + employment };
+    var S = RULES.socialByYear[yearOf(year)] || RULES.social;
+    if (m <= 0) return { nps: 0, health: 0, ltc: 0, employment: 0, total: 0, year: yearOf(year) };
+    var npsBase = clamp(m, S.npsMonthlyFloor, S.npsMonthlyCap);
+    var nps = floorTo(npsBase * S.npsRate, 10);
+    var health = floorTo(m * S.healthRate, 10);
+    var ltc = floorTo(m * S.ltcRate, 1);
+    var employment = floorTo(m * S.employmentRate, 10);
+    return { nps: nps, health: health, ltc: ltc, employment: employment, total: nps + health + ltc + employment, year: yearOf(year) };
   }
 
   /* ── 1. 알바 급여 ───────────────────────────────────────── */
@@ -151,6 +169,8 @@
    */
   function albaPay(input) {
     input = input || {};
+    var year = yearOf(input.year);
+    var minWage = RULES.minWageByYear[year];
     var hourly = Math.max(0, num(input.hourly));
     var weeklyHours = clamp(num(input.weeklyHours), 0, 80);
     var workDays = clamp(Math.floor(num(input.workDays) || 5), 1, 7);
@@ -187,14 +207,17 @@
       monthlyGross: monthlyGross,
       hourlyEffective: monthlyHours > 0 ? monthlyGross / monthlyHours : hourly,
       annualGross: monthlyGross * 12,
-      isMinWage: hourly > 0 && hourly < RULES.minWage,
-      minWageGap: Math.max(0, RULES.minWage - hourly)
+      year: year,
+      minWage: minWage,
+      isMinWage: hourly > 0 && hourly < minWage,
+      minWageGap: Math.max(0, minWage - hourly)
     };
   }
 
   /* ── 2. 실수령 비교 (3.3% 프리랜서 vs 4대보험 근로자) ──── */
   function albaNet(input) {
     input = input || {};
+    var year = yearOf(input.year);
     var pay = albaPay(input);
     var dependents = clamp(Math.floor(num(input.dependents)), 0, 10);
     var children = clamp(Math.floor(num(input.children)), 0, 10);
@@ -202,7 +225,7 @@
     var freelanceTax = floorTo(pay.monthlyGross * RULES.withholding.total, 10);
     var freelanceNet = pay.monthlyGross - freelanceTax;
 
-    var social = employeeSocialMonthly(pay.monthlyGross);
+    var social = employeeSocialMonthly(pay.monthlyGross, year);
     var annualTaxable = pay.monthlyGross * 12;
     var earned = earnedDeduction(annualTaxable);
     var basic = (1 + dependents) * RULES.basicDeduction;
@@ -240,6 +263,7 @@
    */
   function sideTax(input) {
     input = input || {};
+    var year = yearOf(input.year);
     var dayGross = Math.max(0, num(input.dayGross));
     var sideMonthly = Math.max(0, num(input.sideMonthly));
     var sideMonths = clamp(num(input.sideMonths) || 12, 0, 12);
@@ -252,7 +276,7 @@
     var sideWithheld = floorTo(sideRevenue * RULES.withholding.total, 10);
 
     var laborIncome = Math.max(0, dayGross - earnedDeduction(dayGross));
-    var socialAnnual = dayGross > 0 ? employeeSocialMonthly(dayGross / 12).total * 12 : 0;
+    var socialAnnual = dayGross > 0 ? employeeSocialMonthly(dayGross / 12, year).total * 12 : 0;
     var basic = (1 + dependents) * RULES.basicDeduction;
 
     var taxBase = Math.max(0, laborIncome + sideIncome - basic - socialAnnual);
@@ -263,19 +287,21 @@
     var totalTax = determined + localTax;
 
     var dayWithheld = input.dayWithheld === undefined || input.dayWithheld === null || num(input.dayWithheld) <= 0
-      ? (dayGross > 0 ? estimateDayWithholding(dayGross, dependents, children) : 0)
+      ? (dayGross > 0 ? estimateDayWithholding(dayGross, dependents, children, year) : 0)
       : Math.max(0, num(input.dayWithheld));
     var dayWithheldEstimated = !(num(input.dayWithheld) > 0);
 
     var prepaid = dayWithheld + sideWithheld;
     var settle = totalTax - prepaid;
 
-    /* 건강보험료: 직장가입자 보수외소득 2,000만원 초과분의 7.19%(+장기요양) */
+    /* 건강보험료: 직장가입자 보수외소득 2,000만원 초과분의 7.19%(+장기요양 — 2027년 0.9994%) */
     var extraBase = Math.max(0, sideIncome - RULES.sideIncomeThreshold);
-    var healthExtra = floorTo(extraBase / 12 * RULES.healthRateTotal, 10) * 12;
-    var ltcExtra = floorTo(extraBase / 12 * RULES.ltcRateTotal, 1) * 12;
+    var healthTotalRate = RULES.healthRateTotalByYear[year];
+    var ltcTotalRate = RULES.ltcRateTotalByYear[year];
+    var healthExtra = floorTo(extraBase / 12 * healthTotalRate, 10) * 12;
+    var ltcExtra = floorTo(extraBase / 12 * ltcTotalRate, 1) * 12;
 
-    var marginal = sideIncome > 0 ? Math.max(0, totalTax - withoutSide(input, dayGross, dependents, children)) : 0;
+    var marginal = sideIncome > 0 ? Math.max(0, totalTax - withoutSide(input, dayGross, dependents, children, year)) : 0;
 
     return {
       sideRevenue: sideRevenue,
@@ -301,14 +327,15 @@
       healthTotalExtra: healthExtra + ltcExtra,
       dependentRisk: sideIncome > RULES.sideIncomeThreshold,
       marginalTax: marginal,
-      sideEffectiveRate: sideRevenue > 0 ? (sideWithheld + Math.max(0, settle)) / sideRevenue : 0
+      sideEffectiveRate: sideRevenue > 0 ? (sideWithheld + Math.max(0, settle)) / sideRevenue : 0,
+      year: year
     };
   }
 
   /* 부업이 없을 때의 총세액 — 한계세율 계산용 */
-  function withoutSide(input, dayGross, dependents, children) {
+  function withoutSide(input, dayGross, dependents, children, year) {
     var laborIncome = Math.max(0, dayGross - earnedDeduction(dayGross));
-    var socialAnnual = dayGross > 0 ? employeeSocialMonthly(dayGross / 12).total * 12 : 0;
+    var socialAnnual = dayGross > 0 ? employeeSocialMonthly(dayGross / 12, year).total * 12 : 0;
     var basic = (1 + dependents) * RULES.basicDeduction;
     var taxBase = Math.max(0, laborIncome - basic - socialAnnual);
     var bracket = applyBrackets(taxBase);
@@ -317,9 +344,9 @@
     return determined + floorTo(determined * RULES.localTaxRate, 10);
   }
 
-  function estimateDayWithholding(dayGross, dependents, children) {
+  function estimateDayWithholding(dayGross, dependents, children, year) {
     var laborIncome = Math.max(0, dayGross - earnedDeduction(dayGross));
-    var socialAnnual = employeeSocialMonthly(dayGross / 12).total * 12;
+    var socialAnnual = employeeSocialMonthly(dayGross / 12, year).total * 12;
     var basic = (1 + clamp(Math.floor(num(dependents)), 0, 10)) * RULES.basicDeduction;
     var taxBase = Math.max(0, laborIncome - basic - socialAnnual);
     var bracket = applyBrackets(taxBase);
@@ -347,6 +374,7 @@
 
   return {
     RULES: RULES,
+    yearOf: yearOf,
     earnedDeduction: earnedDeduction,
     applyBrackets: applyBrackets,
     laborTaxCredit: laborTaxCredit,

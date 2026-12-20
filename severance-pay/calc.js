@@ -18,6 +18,9 @@
  *  - 실업급여: 고용보험법 제45조·제46조·제50조 및 별표 1, 시행령 제68조
  *      2026.1.1. 이후 이직자: 기초일액 상한 113,500원 → 1일 상한 68,100원
  *      하한 = 최저임금 10,320원 × 1일 소정근로시간(8시간 기준) × 80% = 66,048원
+ *      2027.1.1. 이후 이직자: 최저임금 10,700원(고용노동부 고시 제2026-60호) → 하한 68,480원.
+ *        현행 시행령 상한 68,100원은 하한보다 낮아 하한이 우선(제46조 제2항).
+ *        상한 103% 연동 시행령 개정안(약 70,568원)은 2026.12.20 기준 공포 전.
  *      지급률 60%, 소정급여일수 120~270일
  *  - 주휴수당: 근로기준법 제18조 제3항·제55조, 시행령 제30조·별표 2
  *      4주 평균 1주 소정근로시간 15시간 이상 + 그 주 소정근로일 개근
@@ -38,8 +41,13 @@
    * ──────────────────────────────────────────────────────────── */
   var RULES = {
     year: 2026,
-    verifiedAt: "2026-11-26",
+    verifiedAt: "2026-12-20",
     minWage: 10320,
+    /* 연도별 최저임금·구직급여 상한 (2027년 1월 1일 이후 이직자) */
+    byYear: {
+      2026: { minWage: 10320, basisCap: 113500, dailyCap: 68100 },
+      2027: { minWage: 10700, basisCap: 113500, dailyCap: 68100 }
+    },
 
     /* 종합소득 기본세율 — 소득세법 제55조 */
     taxBrackets: [
@@ -326,16 +334,23 @@
     var over50 = !!o.over50;
     var band = bandOf(o.band);
 
+    var year = Number(o.year) === 2027 ? 2027 : 2026;
+    var Y = RULES.byYear[year];
+    var minWage = Y.minWage;
+    var basisCap = Y.basisCap;
+    var dailyCap = Y.dailyCap;
+
     var total3 = mode === "monthly" ? Math.max(0, floor(o.monthlyWage)) * 3 : Math.max(0, floor(o.totalWage));
     var basis = total3 / periodDays;
-    var basisApplied = Math.min(basis, RULES.jobSeek.basisCap);
+    var basisApplied = Math.min(basis, basisCap);
     var raw = basisApplied * RULES.jobSeek.benefitRate;
-    var lowLimit = floor(RULES.minWage * hours * 0.8);
-    var highLimit = RULES.jobSeek.dailyCap;
+    var lowLimit = floor(minWage * hours * 0.8);
+    var highLimit = dailyCap;
+    var capInverted = lowLimit > highLimit;
 
     var daily, rule;
     if (raw < lowLimit) { daily = lowLimit; rule = "min"; }
-    else if (raw > highLimit || basis > RULES.jobSeek.basisCap) { daily = highLimit; rule = "max"; }
+    else if (raw > highLimit || basis > basisCap) { daily = capInverted ? lowLimit : highLimit; rule = capInverted ? "min" : "max"; }
     else { daily = floor(raw); rule = "pct"; }
     daily = floor(daily);
 
@@ -344,12 +359,15 @@
 
     return {
       ok: true,
+      year: year,
+      minWage: minWage,
+      capInverted: capInverted,
       mode: mode,
       periodDays: periodDays,
       total3: total3,
       basis: basis,
       basisApplied: basisApplied,
-      basisCapped: basis > RULES.jobSeek.basisCap,
+      basisCapped: basis > basisCap,
       rawBenefit: raw,
       lowLimit: lowLimit,
       highLimit: highLimit,
@@ -372,6 +390,8 @@
    * ──────────────────────────────────────────────────────────── */
   function weekly(input) {
     var o = input || {};
+    var wYear = Number(o.year) === 2027 ? 2027 : 2026;
+    var wMinWage = RULES.byYear[wYear].minWage;
     var hourly = Math.max(0, Math.round(num(o.hourly)));
     var hours = Math.max(0, round2(o.weeklyHours));
     var attended = o.attended !== false;
@@ -404,9 +424,10 @@
       monthlyTotal: monthlyTotal,
       monthlyHoliday: monthlyHoliday,
       weeksPerMonth: RULES.weekly.weeksPerMonth,
-      belowMin: hourly > 0 && hourly < RULES.minWage,
-      minWageGap: Math.max(0, RULES.minWage - hourly),
-      minWage: RULES.minWage,
+      year: wYear,
+      belowMin: hourly > 0 && hourly < wMinWage,
+      minWageGap: Math.max(0, wMinWage - hourly),
+      minWage: wMinWage,
       /* 40시간 초과분은 주휴가 늘지 않음 */
       cappedByFullWeek: hours > RULES.weekly.fullWeekHours
     };

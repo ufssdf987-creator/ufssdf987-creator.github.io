@@ -378,6 +378,30 @@
         </div>
 
         <div class="field">
+          <span class="field-label" id="planLabel">지원금 기준</span>
+          <div class="segmented segmented-sm" id="planGroup" role="group" aria-labelledby="planLabel">
+            <button type="button" class="is-active" data-value="2026" aria-pressed="true">2026년 제도</button>
+            <button type="button" data-value="2027" aria-pressed="false">2027년 개편</button>
+          </div>
+          <p class="field-help">2027년 개편을 고르면 2027년 7월 시행 아동기본수당·아이맞이지원금(2027년 1월 1일 출생아부터 소급)으로 계산합니다. 출산예정일이 2027년 1~6월이면 7월 차액 소급 정산도 함께 계산됩니다.</p>
+          <div id="plan2027Opts" hidden style="margin-top:10px">
+            <div class="toggle-row">
+              <label class="toggle" for="preferRegion">
+                <input id="preferRegion" type="checkbox">
+                <span class="toggle-track" aria-hidden="true"></span>
+                <span class="toggle-text">우대지역 거주 (아동기본수당 월 30만·아이맞이 +500만)</span>
+              </label>
+              <label class="toggle" for="homeCare">
+                <input id="homeCare" type="checkbox" checked>
+                <span class="toggle-track" aria-hidden="true"></span>
+                <span class="toggle-text">0~1세 가정양육 (월 30만 추가)</span>
+              </label>
+            </div>
+            <p class="field-help">우대지역은 「지방자치분권 및 균형성장에 관한 특별법 시행령」 제44조의3·지방우대지수 고시의 권역별 지방정부 지정 현황 기준입니다. 가정양육 가산금은 어린이집 등을 이용하지 않고 가정에서 보육하는 0~1세 아동에게 24개월간 현금으로 추가됩니다.</p>
+          </div>
+        </div>
+
+        <div class="field">
           <span class="field-label" id="rankLabel">출생 순위</span>
           <div class="segmented segmented-sm" id="rankGroup" role="group" aria-labelledby="rankLabel">
             <button type="button" class="is-active" data-value="first" aria-pressed="true">첫째</button>
@@ -423,7 +447,7 @@
       <section class="card result-card" id="moneyResult">
         <div class="result-head">
           <div>
-            <p class="result-label">출산 전부터 만 9세까지 받는 돈</p>
+            <p class="result-label" id="moneyLabel">출산 전부터 만 9세까지 받는 돈</p>
             <p class="result-amount" aria-live="polite" aria-atomic="true"><span id="moneyTotal">3,234만원</span></p>
             <p class="result-sub" id="moneySub">첫째 · 충남 · 단태아 · 인구감소지역 해당 없음</p>
           </div>
@@ -690,7 +714,7 @@
         <li><strong>아동수당</strong> — 2027년에는 만 10세 미만까지(2028년 만 11세, 2030년 만 13세 미만). 금액은 월 10만원과 지역 가산이 그대로입니다.</li>
         <li><strong>아동기본수당</strong>(2027.7 지급, 2027년 예산 확정·아동수당법 개정) — 2027년 1월 1일 이후 출생아부터 아동수당·부모급여·첫만남이용권이 하나로 바뀝니다. 13세 미만 월 20만원(지방우대 30만원, 절반은 지역상품권), 가정양육 0~1세는 월 30만원 추가.</li>
         <li><strong>아이맞이지원금</strong> — 첫째 1,000만원, 둘째 1,200만원, 셋째 이상 1,500만원(지방우대 +500만원), 1년간 4회 지급.</li>
-        <li>2027년 1~6월 출생아는 기존 급여를 먼저 받고 7월에 차액을 정산합니다. 이 계산기는 2026년 제도 기준입니다.</li>
+        <li>2027년 1~6월 출생아는 기존 급여를 먼저 받고 7월에 차액을 정산합니다. 위 <strong>지원금 기준</strong>에서 <strong>2027년 개편</strong>을 고르면 아동기본수당·아이맞이지원금과 7월 소급 정산까지 계산합니다.</li>
       </ul>
     </section>
 

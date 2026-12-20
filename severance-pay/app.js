@@ -26,6 +26,7 @@
     jobBand: "3to5",
     jobOver50: false,
     jobHours: 8,
+    year: 2026,
     wkHourly: 10320,
     wkHours: 20,
     wkAttend: true
@@ -107,6 +108,7 @@
     state.wkHours = Math.min(80, Math.max(0, Math.round(num(state.wkHours))));
     state.wkAttend = state.wkAttend !== false;
     if (["pay", "job", "weekly"].indexOf(state.tab) < 0) state.tab = "pay";
+    state.year = Number(state.year) === 2027 ? 2027 : 2026;
   }
 
   /* ── 입력 → 화면 동기화 ─────────────────────────────────── */
@@ -244,7 +246,8 @@
       totalWage: man(state.jobWage),
       band: state.jobBand,
       over50: state.jobOver50,
-      dailyHours: state.jobHours
+      dailyHours: state.jobHours,
+      year: state.year
     });
     last.job = r;
 
@@ -261,7 +264,7 @@
 
     setText("job-sub", "소정급여일수 " + r.days + "일 × " + won(r.daily) + " = " + won(r.total));
     setText("job-basis", won(Math.floor(r.basis)));
-    setText("job-basis-note", r.basisCapped ? "상한 113,500원 초과 → 상한 적용" : "3개월 " + r.periodDays + "일 기준");
+    setText("job-basis-note", r.basisCapped ? "상한 " + C.comma(113500) + "원 초과 → 상한 적용" : "3개월 " + r.periodDays + "일 기준");
     setText("job-days", r.days + "일");
     setText("job-days-note", r.bandLabel + (r.over50 ? " · 50세 이상" : " · 50세 미만"));
     setText("job-total", won(r.total));
@@ -275,6 +278,7 @@
     html += row("× 60%", won(r.rawBenefit));
     html += row("하한액 (" + r.dailyHours + "시간 기준)", won(r.lowLimit));
     html += row("상한액", won(r.highLimit));
+    if (r.capInverted) html += row("하한 > 현행 상한 (제46조 제2항)", "하한 " + won(r.lowLimit) + " 우선", "sum");
     html += row("적용 1일 구직급여액", won(r.daily), "final");
     html += row("× 소정급여일수 (" + r.days + "일)", won(r.total), "final");
     html += row("30일 환산", won(r.monthly));
@@ -286,7 +290,8 @@
     var r = C.weekly({
       hourly: state.wkHourly,
       weeklyHours: state.wkHours,
-      attended: state.wkAttend
+      attended: state.wkAttend,
+      year: state.year
     });
     last.weekly = r;
 
@@ -320,7 +325,7 @@
 
     var warn = $("wk-warning");
     var warns = [];
-    if (r.belowMin) warns.push("2026년 최저임금(시급 " + C.comma(r.minWage) + "원)보다 " + won(r.minWageGap) + " 낮아요. 최저임금 미만은 법 위반이에요.");
+    if (r.belowMin) warns.push(r.year + "년 최저임금(시급 " + C.comma(r.minWage) + "원)보다 " + won(r.minWageGap) + " 낮아요. 최저임금 미만은 법 위반이에요.");
     if (r.cappedByFullWeek) warns.push("주 40시간을 넘는 시간은 주휴수당에 반영되지 않아요. 초과분은 연장근로수당으로 따로 계산합니다.");
     if (warns.length) { warn.textContent = warns.join(" "); show(warn, true); }
     else { warn.textContent = ""; show(warn, false); }
@@ -443,6 +448,24 @@
     return last.getFullYear() + "-" + p(last.getMonth() + 1) + "-" + p(last.getDate());
   }
 
+  function paintSpYear() {
+    var y = state.year === 2027 ? 2027 : 2026;
+    all("[data-spyear]").forEach(function (b) {
+      var on = +b.getAttribute("data-spyear") === y;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    setText("year-note", y === 2027
+      ? "2027년 기준: 최저임금 10,700원 · 2027.1.1 이후 이직자 구직급여 하한 68,480원(현행 상한 68,100원보다 높아 하한 우선 — 제46조 제2항)"
+      : "2026년 기준: 최저임금 10,320원 · 구직급여 하한 66,048원 · 상한 68,100원");
+    var wkHelp = $("wk-hourly-help");
+    if (wkHelp) wkHelp.textContent = y === 2027 ? "2027년 최저임금은 10,700원이에요." : "2026년 최저임금은 10,320원이에요.";
+    var chip = $("wk-min-chip");
+    if (chip) { chip.setAttribute("data-hourly", y === 2027 ? "10700" : "10320"); chip.textContent = y === 2027 ? "최저 10,700" : "최저 10,320"; }
+    var hint = $("wk-min-hint");
+    if (hint) hint.textContent = y === 2027 ? "2027년 최저임금 10,700원" : "2026년 최저임금 10,320원";
+  }
+
   function bindEvents() {
     /* 탭 */
     ["pay", "job", "weekly"].forEach(function (key) {
@@ -522,6 +545,18 @@
         syncInputs(); save(); renderWeekly();
       });
     });
+
+    /* 기준 연도 (2026 / 2027) */
+    all("[data-spyear]").forEach(function (b) {
+      on(b, "click", function () {
+        state.year = +b.getAttribute("data-spyear") === 2027 ? 2027 : 2026;
+        if (state.year === 2027 && state.wkHourly === 10320) state.wkHourly = 10700;
+        if (state.year === 2026 && state.wkHourly === 10700) state.wkHourly = 10320;
+        paintSpYear();
+        syncInputs(); save(); renderJob(); renderWeekly();
+      });
+    });
+    paintSpYear();
 
     /* 복사·초기화 */
     on($("share-pay"), "click", function () { share("pay", "toast-pay"); });

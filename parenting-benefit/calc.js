@@ -191,8 +191,97 @@
     return { total: s, months: n };
   }
 
+  /* ── 2027년 개편 양육지원급여 (아동기본수당·아이맞이지원금) ─────────
+   * 2027-07 지급 개시, 2027-01-01 출생아부터 소급(2026-12-02 국회 본회의 의결).
+   * 아동기본수당: 13세 미만 기본지역 월 20만·우대지역 월 30만(최대 156개월),
+   *   0~1세 가정양육(어린이집 미이용) 월 30만 추가(24개월).
+   * 아이맞이지원금: 첫째 1,000만·둘째 1,200만·셋째 이상 1,500만, 우대지역 +500만. */
+  var BENEFIT_2027 = {
+    verifiedAt: "2026-12-20",
+    base: 200000,
+    prefer: 300000,
+    homeCareAdd: 300000,
+    months: 156,
+    homeCareMonths: 24,
+    gift: { first: 10000000, second: 12000000, third: 15000000 },
+    preferAdd: 5000000
+  };
+
+  function calcBenefits2027(o) {
+    var age = clamp(Math.round(num(o.ageMonths, 0)), 0, 155);
+    var rank = BENEFIT.firstMeeting[o.rank] ? o.rank : "first";
+    var prefer = !!o.preferRegion;
+    var childcare = !!o.childcare;
+    var includeGift = o.includeFirst !== false && age < 24;
+    var base = prefer ? BENEFIT_2027.prefer : BENEFIT_2027.base;
+    var add = (!childcare && age <= BENEFIT_2027.homeCareMonths - 1) ? BENEFIT_2027.homeCareAdd : 0;
+
+    function monthlyAt(m) {
+      return base + ((!childcare && m <= BENEFIT_2027.homeCareMonths - 1) ? BENEFIT_2027.homeCareAdd : 0);
+    }
+
+    var child = 0;
+    for (var m = age; m <= BENEFIT_2027.months - 1; m++) child += monthlyAt(m);
+    var childMonths = Math.max(0, BENEFIT_2027.months - age);
+
+    var next12 = 0;
+    for (var n = age; n <= Math.min(age + 11, BENEFIT_2027.months - 1); n++) next12 += monthlyAt(n);
+    var to2 = 0;
+    if (age <= 23) {
+      for (var t = age; t <= 23; t++) to2 += monthlyAt(t);
+    }
+
+    var gift = includeGift ? (BENEFIT_2027.gift[rank] + (prefer ? BENEFIT_2027.preferAdd : 0)) : 0;
+    var monthlyNow = monthlyAt(age);
+
+    var bands = [];
+    var defs = [
+      { from: age, to: 11, label: "0세" },
+      { from: Math.max(age, 12), to: 23, label: "1세" },
+      { from: Math.max(age, 24), to: 85, label: "2~7세" },
+      { from: Math.max(age, 86), to: 155, label: "8~12세" }
+    ];
+    defs.forEach(function (d) {
+      if (d.to < d.from || d.from > 155) return;
+      var monthly = monthlyAt(d.from);
+      var monthsInBand = d.to - d.from + 1;
+      bands.push({
+        from: d.from, to: d.to, label: d.label, months: monthsInBand,
+        parent: 0, child: monthly, care: 0,
+        monthly: monthly, total: monthly * monthsInBand
+      });
+    });
+
+    return {
+      plan: "2027",
+      age: age,
+      rank: rank,
+      region: prefer ? "prefer" : "base",
+      regionLabel: prefer ? "우대지역" : "기본지역",
+      regionAdd: 0,
+      preferRegion: prefer,
+      childcare: childcare,
+      includeFirst: includeGift,
+      parent: 0,
+      parentMonths: 0,
+      child: child,
+      childMonths: childMonths,
+      care: 0,
+      careMonths: 0,
+      firstMeeting: gift,
+      gift: gift,
+      total: child + gift,
+      totalTo2: to2 + gift,
+      next12: next12,
+      monthlyNow: monthlyNow,
+      monthlyChild: base,
+      bands: bands
+    };
+  }
+
   function calcBenefits(input) {
     var o = input || {};
+    if (o.plan === "2027" || o.plan === 2027) return calcBenefits2027(o);
     var age = clamp(Math.round(num(o.ageMonths, 0)), 0, 107);
     var rank = BENEFIT.firstMeeting[o.rank] ? o.rank : "first";
     var regionKey = BENEFIT.regions[o.region] ? o.region : "metro";
@@ -248,6 +337,7 @@
     });
 
     return {
+      plan: "2026",
       age: age,
       rank: rank,
       region: regionKey,

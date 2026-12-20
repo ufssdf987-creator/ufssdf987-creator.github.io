@@ -7,7 +7,8 @@
  *  · 근로기준법 제60조④ — 3년 이상 계속근로자는 최초 1년을 초과하는 매 2년마다 1일 가산, 총 25일 한도
  *  · 근로기준법 제61조 — 연차 사용촉진(서면 1차 6개월 전, 2차 2개월 전)
  *  · 근로기준법 제49조 — 임금채권 소멸시효 3년
- *  · 2026년 적용 최저임금 시간급 10,320원 (고용노동부 고시 제2025-47호, 월 209시간 2,156,880원)
+ *  · 최저임금(경고 기준): 2026년 시간급 10,320원(고용노동부 고시 제2025-47호, 월 209시간 2,156,880원)
+ *      → 2027년 시간급 10,700원(고용노동부 고시 제2026-60호, 월 209시간 2,236,300원)
  *
  * 원칙
  *  · 통상임금 계산은 정수 연산(roundDiv)만 써서 부동소수 1원 오차를 만들지 않습니다.
@@ -18,6 +19,8 @@
 
   var MIN_HOURLY_2026 = 10320;      // 2026년 적용 최저임금 시간급
   var MIN_MONTHLY_2026 = 2156880;   // 2026년 적용 최저임금 월 환산액 (209시간)
+  var MIN_HOURLY_2027 = 10700;      // 2027년 적용 최저임금 시간급 (고용노동부 고시 제2026-60호)
+  var MIN_MONTHLY_2027 = 2236300;   // 2027년 적용 최저임금 월 환산액 (209시간)
   var MAX_ANNUAL_DAYS = 25;
   var MAX_UNDER1_DAYS = 11;
   var MS_DAY = 86400000;
@@ -222,6 +225,11 @@
     var acc = accrual(inp.joinDate, fmtDate(asOf), basis);
     if (!acc) return { ok: false, error: '연차 발생일수를 계산할 수 없습니다. 입사일과 기준일을 확인해 주세요.' };
 
+    // 기준일(asOf)이 속한 해의 최저임금 — 2027년 1월 1일부터 시간급 10,700원
+    var asOfYear = new Date(asOf).getUTCFullYear();
+    var minHourly = asOfYear >= 2027 ? MIN_HOURLY_2027 : MIN_HOURLY_2026;
+    var minMonthly = asOfYear >= 2027 ? MIN_MONTHLY_2027 : MIN_MONTHLY_2026;
+
     // 통상임금 — 월 통상임금 ÷ 월 소정근로시간(209) → 시간급 → × 1일 소정근로시간
     var timeWage = wageMode === 'hourly' ? hourlyWage : roundDiv(monthlyPay, monthlyHours);
     var dayWage = Math.round(timeWage * dailyHours);
@@ -247,8 +255,8 @@
     if (inp.over15 === false) {
       warnings.push('4주 동안을 평균해 1주 소정근로시간이 15시간 미만이면 연차유급휴가 규정이 적용되지 않습니다.');
     }
-    if (timeWage > 0 && timeWage < MIN_HOURLY_2026) {
-      warnings.push('통상시급 ' + fmtNum(timeWage) + '원은 2026년 최저임금 ' + fmtNum(MIN_HOURLY_2026) + '원보다 낮습니다. 통상임금에 고정수당이 빠지지 않았는지 확인하세요.');
+    if (timeWage > 0 && timeWage < minHourly) {
+      warnings.push('통상시급 ' + fmtNum(timeWage) + '원은 ' + asOfYear + '년 최저임금 ' + fmtNum(minHourly) + '원보다 낮습니다. 통상임금에 고정수당이 빠지지 않았는지 확인하세요.');
     }
     if (retired && inp.promote === 'done') {
       warnings.push('퇴직으로 정산하는 미사용 연차에는 사용촉진(제61조)이 적용되지 않습니다. 남은 일수 전부가 수당 대상입니다.');
@@ -329,8 +337,9 @@
       warnings: warnings,
       rows: rows,
       yearTable: yearTable,
-      minHourly: MIN_HOURLY_2026,
-      minMonthly: MIN_MONTHLY_2026
+      minWageYear: asOfYear >= 2027 ? 2027 : 2026,
+      minHourly: minHourly,
+      minMonthly: minMonthly
     };
   }
 
@@ -358,7 +367,9 @@
     manwon: manwon,
     addYears: addYears,
     MIN_HOURLY_2026: MIN_HOURLY_2026,
-    MIN_MONTHLY_2026: MIN_MONTHLY_2026
+    MIN_MONTHLY_2026: MIN_MONTHLY_2026,
+    MIN_HOURLY_2027: MIN_HOURLY_2027,
+    MIN_MONTHLY_2027: MIN_MONTHLY_2027
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

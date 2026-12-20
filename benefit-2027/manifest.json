@@ -1,0 +1,33 @@
+{
+  "name": "2027 혼인·출산·청년 지원금 계산기 | 아동기본수당·아이맞이지원금·청년문화패스 | 이안이아빠 생활 계산기",
+  "short_name": "2027 지원금 계산기",
+  "description": "2027년 달라지는 아동기본수당(월 20만·우대 30만, 0~1세 가정보육 +30만)과 아이맞이지원금(첫째 1,000만~셋째 1,500만, 우대 +500만), 2027년 1~6월 출생아 7월 차액 소급 정산, 청년문화패스(수도권 10만·비수도권 15만), 혼인지원금 100만 원 추진 현황까지 계산합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

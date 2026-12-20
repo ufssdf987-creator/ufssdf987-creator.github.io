@@ -73,6 +73,11 @@
       healthRate: 0.03595,      // 건강보험 7.19%의 근로자 50%
       ltcRate: 0.004724         // 장기요양 0.9448%의 근로자 50%
     },
+    /* 연도별 4대보험 근로자 부담률 — 2027년 1월분부터 국민연금 10%·장기요양 0.9994% */
+    socialByYear: {
+      2026: { npsRate: 0.0475, healthRate: 0.03595, ltcRate: 0.004724 },
+      2027: { npsRate: 0.05, healthRate: 0.03595, ltcRate: 0.004997 }
+    },
 
     /* 건강보험 */
     health: {
@@ -87,6 +92,11 @@
       dependentPropertyLimitHigh: 900000000,
       dependentPropertyIncomeLimit: 10000000,
       propertyPointValue: 211.5            // 재산보험료부과점수당 금액
+    },
+    /* 연도별 건강·장기요양보험료율 — 2027년 건강보험 7.19% 동결, 장기요양 0.9994%(건보료의 13.90%) */
+    healthByYear: {
+      2026: { totalRate: 0.0719, ltcTotalRate: 0.009448, ltcOfHealth: 0.1314 },
+      2027: { totalRate: 0.0719, ltcTotalRate: 0.009994, ltcOfHealth: 0.1390 }
     },
 
     /* 원천징수 */
@@ -131,6 +141,7 @@
   function clamp(n, lo, hi) {
     return Math.min(Math.max(n, lo), hi);
   }
+  function yearOf(v) { return Number(v) === 2027 ? 2027 : 2026; }
   function num(v) {
     var n = typeof v === "number" ? v : parseFloat(String(v == null ? 0 : v).replace(/[^0-9.\-]/g, ""));
     return isFinite(n) ? n : 0;
@@ -246,14 +257,15 @@
    * 4대보험 근로자 부담 (연간, 소득공제용)
    * 월 보험료를 10원 미만 버림한 뒤 12개월로 환산합니다.
    */
-  function employeeSocialInsurance(grossSalary) {
+  function employeeSocialInsurance(grossSalary, year) {
     var g = Math.max(0, num(grossSalary));
+    var S = RULES.socialByYear[yearOf(year)] || RULES.social;
     if (g <= 0) return { nps: 0, health: 0, ltc: 0, total: 0, monthlyBase: 0, monthly: {} };
     var monthlyPay = g / 12;
     var npsBase = Math.min(monthlyPay, RULES.social.npsMonthlyCap);
-    var npsM = floorTo(npsBase * RULES.social.npsRate, 10);
-    var healthM = floorTo(monthlyPay * RULES.social.healthRate, 10);
-    var ltcM = floorTo(monthlyPay * RULES.social.ltcRate, 1);
+    var npsM = floorTo(npsBase * S.npsRate, 10);
+    var healthM = floorTo(monthlyPay * S.healthRate, 10);
+    var ltcM = floorTo(monthlyPay * S.ltcRate, 1);
     var nps = npsM * 12;
     var health = healthM * 12;
     var ltc = ltcM * 12;
@@ -311,7 +323,7 @@
     var totalIncome = labor + biz + etc;
 
     var basic = totalIncome > 0 ? RULES.basicDeductionPerPerson * (1 + dependents) : 0;
-    var si = employeeSocialInsurance(grossSalary);
+    var si = employeeSocialInsurance(grossSalary, opts.year);
     var pension = hasLabor ? si.nps : 0;
     var childCredit = childTaxCredit(children);
 
@@ -406,7 +418,8 @@
     var common = {
       dependents: input.dependents,
       children: input.children,
-      useStandardCredit: input.useStandardCredit
+      useStandardCredit: input.useStandardCredit,
+      year: yearOf(input.year)
     };
 
     /* ① 본업만 있을 때 (회사 연말정산으로 이미 정산된 세금) */
@@ -445,7 +458,8 @@
     var netSide = revenue - incTotal; // 부업 세금까지 반영한 실수령(경비 제외 전, 원천징수 포함 기준)
 
     return {
-      rulesYear: RULES.year,
+      rulesYear: yearOf(input.year),
+      year: yearOf(input.year),
       hasSalary: hasSalary,
       sideType: sideType,
       revenue: revenue,
@@ -520,7 +534,9 @@
     var extra = Math.max(0, num(input.extraIncome));
     var bizIncome = Math.max(0, num(input.bizIncome));
     var evaluated = sideIncome + extra;
-    var H = RULES.health;
+    var hYear = yearOf(input.year);
+    var H = RULES.healthByYear[hYear] || RULES.health;
+    H = Object.assign({}, RULES.health, H);
 
     if (mode === "employee") {
       var over = Math.max(0, evaluated - H.externalIncomeThreshold);
@@ -529,6 +545,7 @@
       var health = floorTo(baseEff * H.totalRate, 10);
       var ltc = floorTo(baseEff * H.ltcTotalRate, 1);
       return {
+        year: hYear,
         mode: mode,
         evaluatedIncome: evaluated,
         threshold: H.externalIncomeThreshold,
@@ -564,6 +581,7 @@
     var propertyPremium = propertyPoints > 0 ? floorTo(propertyPoints * H.propertyPointValue, 10) : 0;
 
     return {
+      year: hYear,
       mode: mode,
       evaluatedIncome: evaluated,
       threshold: H.dependentIncomeLimit,

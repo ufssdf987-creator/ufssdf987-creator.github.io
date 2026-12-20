@@ -58,7 +58,8 @@
     expenseRate: 60,
     dep: 0,
     kid: 0,
-    dayWithheld: 0
+    dayWithheld: 0,
+    year: 2026
   };
 
   var MAX = {
@@ -80,6 +81,7 @@
     });
     if (raw.payType === 'employee' || raw.payType === 'freelance') state.payType = raw.payType;
     if (TABS.indexOf(raw.tab) >= 0) state.tab = raw.tab;
+    state.year = Number(raw.year) === 2027 ? 2027 : 2026;
   }
 
   var saveTimer = null;
@@ -181,7 +183,8 @@
       night: state.night,
       holiday: state.holidayWork,
       dependents: state.dependents,
-      children: state.children
+      children: state.children,
+      year: state.year
     };
   }
 
@@ -236,9 +239,10 @@
     if (pay.holidayWorkPay > 0) items.push({ label: '휴일수당', note: '1.5배', value: won(pay.holidayWorkPay) + '원' });
     items.push({ label: '세전 월 급여', value: won(pay.monthlyGross) + '원', strong: true });
     if (isEmployee) {
-      items.push({ label: '국민연금', note: '4.75%', value: '-' + won(r.employee.social.nps) + '원' });
-      items.push({ label: '건강보험', note: '3.595%', value: '-' + won(r.employee.social.health) + '원' });
-      items.push({ label: '장기요양', note: '0.4724%', value: '-' + won(r.employee.social.ltc) + '원' });
+      var SR = C.RULES.socialByYear[pay.year];
+      items.push({ label: '국민연금', note: pct(SR.npsRate, 2), value: '-' + won(r.employee.social.nps) + '원' });
+      items.push({ label: '건강보험', note: pct(SR.healthRate, 3), value: '-' + won(r.employee.social.health) + '원' });
+      items.push({ label: '장기요양', note: pct(SR.ltcRate, 4), value: '-' + won(r.employee.social.ltc) + '원' });
       items.push({ label: '고용보험', note: '0.9%', value: '-' + won(r.employee.social.employment) + '원' });
       items.push({ label: '소득세·지방소득세', note: r.employee.taxMonthly > 0 ? '연간 결정세액 ÷ 12' : '소득이 낮아 0원', value: '-' + won(r.employee.taxMonthly) + '원' });
     } else {
@@ -266,7 +270,7 @@
       : '주 15시간 미만이라 주휴수당이 없습니다. 주 15시간 이상이면 주휴 ' + (Math.min(8, pay.weeklyHours / 40 * 8)).toFixed(1) + '시간이 붙습니다.';
 
     if (pay.isMinWage) {
-      el.insight.textContent = '시급이 2026년 최저임금 10,320원보다 ' + won(pay.minWageGap) + '원 낮습니다. 최저임금법 위반일 수 있으니 사업주와 확인하고, 해결되지 않으면 고용노동부(1350)에 상담하세요.';
+      el.insight.textContent = '시급이 ' + pay.year + '년 최저임금 ' + nf.format(pay.minWage) + '원보다 ' + won(pay.minWageGap) + '원 낮습니다. 최저임금법 위반일 수 있으니 사업주와 확인하고, 해결되지 않으면 고용노동부(1350)에 상담하세요.';
     }
     renderCompare(r);
   }
@@ -314,8 +318,40 @@
       expenseRate: state.expenseRate / 100,
       dependents: state.dep,
       children: state.kid,
-      dayWithheld: state.dayWithheld
+      dayWithheld: state.dayWithheld,
+      year: state.year
     };
+  }
+
+  function paintYear() {
+    var y = state.year;
+    var S = C.RULES.socialByYear[y];
+    $$('[data-year]').forEach(function (b) {
+      var on = Number(b.getAttribute('data-year')) === y;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var mw = C.RULES.minWageByYear[y];
+    var mwChip = $('#mwChip');
+    if (mwChip) {
+      mwChip.setAttribute('data-value', String(mw));
+      mwChip.textContent = y + ' 최저 ' + nf.format(mw);
+    }
+    var mwNote = $('#minWageNote');
+    if (mwNote) {
+      mwNote.innerHTML = y + '년 최저임금 <strong>' + nf.format(mw) + '원</strong>보다 낮으면 최저임금법 위반입니다(수습 3개월·단순노무 제외).' +
+        (y === 2026 ? ' 2027년은 <strong>10,700원</strong>으로, 위 기준 연도를 2027로 바꾸면 바로 계산됩니다.' : ' 2027년 월 환산 <strong>2,236,300원</strong>(209시간)·수습 감액 9,630원입니다.');
+    }
+    var yNote = $('#yearNote');
+    if (yNote) {
+      yNote.innerHTML = y === 2027
+        ? '<strong>2027년 기준</strong>입니다. 최저임금 <strong>10,700원</strong>, 국민연금 <strong>5.0%</strong>(총 10%), 건강보험 3.595%(7.19% 동결), 장기요양 <strong>0.4997%</strong>(0.9994%·건보료의 13.90%), 고용보험 0.9%(1.8% 동결)를 적용합니다.'
+        : '<strong>2026년 기준</strong>입니다. 2027년 1월분부터 국민연금 <strong>5.0%</strong>(총 10%)·장기요양 <strong>0.4997%</strong>(건보료의 13.90%)·최저임금 <strong>10,700원</strong>이 적용됩니다 — 위 기준 연도를 2027로 바꿔 보세요.';
+    }
+    var rateNote = $('#rateNote');
+    if (rateNote) {
+      rateNote.textContent = '근로자 부담: 국민연금 ' + pct(S.npsRate, 2) + '(총 ' + pct(S.npsRate * 2, 1) + ') · 건강보험 ' + pct(S.healthRate, 3) + '(7.19% 동결) · 장기요양 ' + pct(S.ltcRate, 4) + '(건보료의 ' + (y === 2027 ? '13.90%' : '13.14%') + ') · 고용보험 0.9%';
+    }
   }
 
   function renderSide() {
@@ -597,6 +633,16 @@
     });
   }
 
+  function initYear() {
+    $$('[data-year]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.year = Number(b.getAttribute('data-year')) === 2027 ? 2027 : 2026;
+        paintYear();
+        update();
+      });
+    });
+  }
+
   function initChips() {
     $$('.chips button[data-field]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -652,6 +698,8 @@
     bindNumber(el.expenseRate, 'expenseRate');
     bindNumber(el.dayWithheld, 'dayWithheld');
     initSteppers();
+    initYear();
+    paintYear();
     initChips();
     initExtraHint();
     initTabs();

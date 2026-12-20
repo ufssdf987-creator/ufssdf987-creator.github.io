@@ -425,6 +425,21 @@
       <span class="card-hint">2026년 11월 기준</span>
     </div>
 
+    <p class="field-label">지원금 기준</p>
+    <div class="seg is-2" data-group="plan" role="group" aria-label="지원금 기준">
+      <button type="button" class="is-active" data-value="2026">2026년 제도</button>
+      <button type="button" data-value="2027">2027년 개편</button>
+    </div>
+    <p class="fine">2027년 개편을 고르면 2027년 7월 시행 아동기본수당(13세 미만 월 20만·우대 30만, 0~1세 가정양육 +30만)과 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 이상 1,500만, 우대 +500만)으로 계산합니다.</p>
+    <div id="plan2027Opts" hidden>
+      <div class="switch-row" style="margin-top:10px;">
+        <input class="switch-input" type="checkbox" id="preferRegion" data-toggle="preferRegion">
+        <label class="switch-ui" for="preferRegion" aria-hidden="true"></label>
+        <label class="switch-label" for="preferRegion">우대지역 거주 (아동기본수당 월 30만 · 아이맞이 +500만)</label>
+      </div>
+      <p class="fine">우대지역은 「지방자치분권 및 균형성장에 관한 특별법 시행령」 제44조의3·지방우대지수 고시의 권역별 지방정부 지정 현황 기준입니다.</p>
+    </div>
+
     <label class="field-label" for="age-input">자녀 나이 (개월)</label>
     <div class="num-field">
       <input id="age-input" class="num-input" type="text" inputmode="numeric" autocomplete="off"
@@ -449,6 +464,7 @@
     </div>
     <p class="fine">첫만남이용권은 첫째 200만원, 둘째 이상 300만원입니다. 부모급여·아동수당은 순위와 관계없이 같은 금액입니다.</p>
 
+    <div id="regionField">
     <label class="field-label" for="region-select">사는 지역</label>
     <select id="region-select" class="select">
       <option value="metro">수도권(서울·인천·경기) — 아동수당 10만원</option>
@@ -457,6 +473,8 @@
       <option value="decliningPlus">인구감소 특별지역 — 아동수당 12만원</option>
     </select>
     <p class="fine">2026년부터 수도권 외 지역은 월 5,000원, 인구감소지역은 1만~2만원이 더 붙습니다. 인구감소지역에서 지역사랑상품권으로 받으면 1만원이 더해질 수 있지만, 지자체 조례에 따라 달라 이 계산에는 넣지 않았습니다.</p>
+
+    </div>
 
     <div class="switch-row" style="margin-top:14px;">
       <input class="switch-input" type="checkbox" id="childcare" data-toggle="childcare">
@@ -482,22 +500,22 @@
 
     <div class="stat-grid">
       <div class="stat stat-em">
-        <span class="stat-label">이번 달</span>
+        <span class="stat-label" id="stat-label-month">이번 달</span>
         <strong class="stat-value" id="stat-month-now">110만 5,000원</strong>
         <span class="stat-note" id="stat-month-note">부모급여 100만 + 아동수당 10.5만</span>
       </div>
       <div class="stat">
-        <span class="stat-label">만 2세까지</span>
+        <span class="stat-label" id="stat-label-to2">만 2세까지</span>
         <strong class="stat-value" id="stat-to2">2,252만원</strong>
         <span class="stat-note" id="stat-to2-note">첫만남 포함</span>
       </div>
       <div class="stat">
-        <span class="stat-label">아동수당 총액</span>
+        <span class="stat-label" id="stat-label-child">아동수당 총액</span>
         <strong class="stat-value" id="stat-child">1,134만원</strong>
         <span class="stat-note" id="stat-child-note">만 9세까지 108개월</span>
       </div>
       <div class="stat">
-        <span class="stat-label">첫만남이용권</span>
+        <span class="stat-label" id="stat-label-first">첫만남이용권</span>
         <strong class="stat-value" id="stat-first">200만원</strong>
         <span class="stat-note" id="stat-first-note">출생 1회 · 2년 내 사용</span>
       </div>
@@ -700,6 +718,10 @@
       <h2 id="pkNextTitle">이거 확인하셨다면 같이 챙기세요</h2>
       <p class="pk-next-sub">지금 계산한 것과 이어지는 계산기입니다. 숫자만 바꾸면 30초면 끝납니다.</p>
       <div class="pk-next-grid">
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/benefit-2027/">
+          <strong>2027 혼인·출산·청년 지원금 계산기</strong>
+          <span>아동기본수당·아이맞이지원금</span>
+        </a>
         <a class="pk-next-card" href="https://ufssdf987-creator.github.io/baby-due-date/">
           <strong>임신 주수·출산 지원금</strong>
           <span>출산예정일과 지원금 총액</span>

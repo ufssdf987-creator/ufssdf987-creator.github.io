@@ -168,6 +168,29 @@ a { color: var(--brand); }
   letter-spacing: .02em;
 }
 
+.year-toggle {
+  margin-left: auto;
+  flex: 0 0 auto;
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 998px;
+  background: var(--gold-soft);
+  border: 1px solid var(--line, rgba(255,255,255,.12));
+}
+.year-toggle button {
+  border: 0;
+  background: transparent;
+  color: var(--gold);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 998px;
+  cursor: pointer;
+}
+.year-toggle button.is-active { background: var(--gold, #C5A46D); color: #141311; }
+
 /* ── 탭 ─────────────────────────────────────────────────────── */
 .tabs {
   display: grid;
