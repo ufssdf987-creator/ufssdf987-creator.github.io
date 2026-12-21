@@ -1,0 +1,256 @@
+<style>body.item-view .Blog .post-body::first-letter{float:none;font-size:inherit;font-weight:inherit;line-height:inherit;margin-right:0;}</style>
+<p style="color:#6b7280; font-size:11px; line-height:1.7; margin:0 0 20px;">※ 이 글은 2026년 12월 21일 기준 2026년 귀속(2027년 1~2월 연말정산) 공제 한도로, 국세청 보도자료 「연말정산 꼼꼼하게 챙겨서 혜택으로 돌려받으세요」(2026.12.16)와 국세청 연말정산 종합 안내, 조세특례제한법·소득세법 현행 조문을 대조해 정리한 참고용 안내입니다. 환급금 숫자는 2026 연말정산 환급 계산기(/year-end-tax/)에 예시 값을 넣어 돌린 모의 계산 결과입니다.</p>
+
+<p>월급 450만 원(총급여 5,400만 원), 배우자와 9세 이상 자녀 1명이 있는 3인 가구가 카드 2,000만 원을 신용 1,500만 원·체크 500만 원으로 나눠 썼다면 <b>2027년 2월 예상 환급금은 559,630원</b>입니다.</p>
+
+<p>같은 조건에서 연금저축 600만 원과 IRP 300만 원을 넣으면 <b>2,044,630원</b>으로 늘고, 월세 월 60만 원과 보장성보험 100만 원을 더하면 <b>3,135,330원</b>에서 멈춥니다.</p>
+
+<p>환급금은 얼마를 더 넣느냐보다 <b>총급여 25% 문턱 1,350만 원</b>, <b>총급여 5,500만 원 경계</b>, 그리고 <b>결정세액 0원</b>이라는 세 갈림길에서 달라집니다.</p>
+
+<p>2026년 귀속 연말정산 환급 계산기(/year-end-tax/)는 카드 소득공제와 세액공제를 한 화면에서 계산합니다.</p>
+
+<p>아래 숫자는 모두 이 계산기에 직접 입력값을 넣어 돌린 결과이고, 기납부세액은 급여명세서 대신 계산기가 간이 추정한 3,135,330원을 썼습니다.</p>
+
+<p>실제 원천징수액이 다르면 환급금도 그 차이만큼 달라집니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b126/b126-1-chart-refund.png" alt="2026 연말정산 환급금 시나리오 도표 — 총급여 5,400만 원(월급 450만 원), 3인 가구(부양가족 2명·9세 이상 자녀 1명), 카드 2,000만 원(신용 1,500만+체크 500만) 기준. 카드만 559,630원, +연금저축 400만 원 1,219,630원, +연금저축 600만 원 1,549,630원, +연금저축 600만+IRP 300만 2,044,630원, +월세 60만+보장성보험 100만 3,135,330원(결정세액 0원·환급금이 멈추는 지점). 기납부세액 3,135,330원(간이 추정)" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">같은 총급여·같은 카드 사용액에서 연금저축·IRP·월세·보장성보험을 차례로 더했을 때의 예상 환급금입니다. 마지막 줄은 결정세액이 0원이 되어 환급금이 더 늘지 않는 지점이고, 산출세액 한도(3,251,550원)를 넘는 352,450원은 반영되지 않았습니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 월급 450만 원·3인 가구, 2026 연말정산 환급금은 얼마일까 — 559,630원</h2>
+
+<p>먼저 시나리오의 가정을 고정했습니다. 월급 450만 원에 상여·비과세가 없다고 보고 연간 총급여를 5,400만 원으로 잡았습니다.</p>
+
+<p>가족은 3인 가구입니다. 본인을 빼고 부양가족 2명(배우자, 자녀 1명)을 넣었고, 자녀는 2026년 귀속 자녀세액공제 대상(9세 이상, 2006~2016년생, 2017년생 제외) 1명으로 계산했습니다.</p>
+
+<p>카드는 신용카드 1,500만 원, 체크카드·현금영수증 500만 원으로 합계 2,000만 원입니다. 전통시장·대중교통·도서·공연·영화·체육 사용액은 0원으로 두었습니다.</p>
+
+<p>여기에 연금저축·IRP·월세·보장성보험은 아래 표처럼 한 단계씩만 더했습니다. 의료비·교육비·기부금은 0원입니다.</p>
+
+<p>카드 2,000만 원만 쓴 첫 줄의 결과는 이렇습니다. 카드 소득공제 1,725,000원, 자녀세액공제 250,000원을 포함한 세액공제 합계 910,000원(근로소득세액공제 660,000원 포함)이 반영됐습니다.</p>
+
+<p>결정세액은 국세 2,341,550원과 지방소득세 234,150원을 합쳐 2,575,700원이고, 예상 기납부세액 3,135,330원에서 빼면 <b>559,630원</b>이 남습니다. 이 금액이 2027년 2월에 돌려받을 것으로 계산기가 보여 주는 환급금입니다.</p>
+
+<p>세액공제 합계는 연금저축 400만 원을 더하면 1,510,000원, 600만 원이면 1,810,000원, 연금저축 600만 원과 IRP 300만 원을 채우면 2,260,000원으로 늘어납니다.</p>
+
+<p>표에서 눈여겨볼 줄은 두 곳입니다. 연금저축 600만 원과 IRP 300만 원을 채운 네 번째 줄(2,044,630원), 그리고 월세와 보장성보험을 더했을 때 환급금이 더 늘지 않고 멈추는 다섯 번째 줄(3,135,330원)입니다.</p>
+
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:42%;">추가한 항목</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:28%;">결정세액 (국세+지방)</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:30%;">예상 환급금</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">카드만 (신용 1,500만+체크 500만)</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">2,575,700원</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>559,630원</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">＋ 연금저축 400만 원</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">1,915,700원</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>1,219,630원</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">＋ 연금저축 600만 원</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">1,585,700원</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>1,549,630원</strong></td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>＋ 연금저축 600만 원</strong><br><strong>＋ IRP 300만 원</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>1,090,700원</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>2,044,630원</strong></td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>＋ 월세 월 60만 원</strong><br><strong>＋ 보장성보험 100만 원</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>0원</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>3,135,330원</strong></td>
+</tr>
+</tbody>
+</table>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 20px;">총급여 5,400만 원 · 부양가족 2명 · 자녀 1명(자녀세액공제 대상 1명) · 카드 신용 1,500만+체크 500만 기준. 결정세액은 국세와 지방소득세를 합친 금액이고, 세액공제 합계는 근로소득세액공제 660,000원을 포함한 국세 기준입니다. 다섯째 줄은 세액공제 합계 3,604,000원 중 산출세액 한도(3,251,550원)를 넘는 352,450원이 반영되지 않았습니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b126/b126-5-app-top.png" alt="2026 연말정산 환급 계산기(/year-end-tax/) 390px 라이브 상단 — 연말정산 환급 계산기, 카드 황금비율부터 세액공제까지 2026년 귀속. 카드 황금비율 탭에서 총급여 5,400만 원, 부양가족 2명, 자녀 1명을 넣으면 기본한도 350만 원·추가한도 300만 원·최저사용금액 1,350만 원이 표시되고, 하단에 예상 환급액 559,630원이 뜹니다" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">2026 연말정산 환급 계산기의 390px 모바일 화면입니다. 총급여 5,400만 원·부양가족 2명·자녀 1명을 넣으면 기본한도 350만 원, 최저사용금액 1,350만 원, 하단 예상 환급액 559,630원이 바로 계산됩니다. 회원가입 없이 무료이고 입력값은 기기에만 저장됩니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 8px;">❝ 카드 2,000만 원 썼는데 공제가 172만 5천 원인 이유는? — 문턱 1,350만 원, 결제수단에서 16만 원이 갈립니다</h2>
+
+<p>신용카드 등 소득공제는 쓴 금액 전체에 공제율을 곱하지 않습니다. 신용카드·체크카드·현금영수증 사용액을 모두 합한 금액이 총급여의 25%를 넘어야 하고, 넘은 금액부터만 공제율이 붙습니다.</p>
+
+<p>총급여 5,400만 원의 25%는 1,350만 원입니다. 2,000만 원을 썼다면 문턱을 넘은 금액은 2,000만 원 − 1,350만 원 = 650만 원입니다.</p>
+
+<p>법은 문턱을 신용카드 사용분부터 차감합니다. 그래서 신용카드 1,500만 원 중 1,350만 원이 문턱으로 빠지고, 남은 150만 원에 15%(225,000원), 체크카드 500만 원 전액에 30%(1,500,000원)가 붙어 카드 소득공제는 <b>1,725,000원</b>이 됩니다.</p>
+
+<p>같은 2,000만 원을 모두 신용카드로 썼다면 문턱을 넘은 650만 원에 15%만 붙어 975,000원이 됩니다. 반대로 모두 체크카드로 썼다면 650만 원에 30%가 붙어 1,950,000원입니다.</p>
+
+<p>같은 2,000만 원인데 카드 소득공제가 975,000원과 1,950,000원으로 두 배 가까이 벌어집니다. 소득공제가 975,000원 늘면 15% 구간(지방소득세 포함 16.5%)에서 세금이 160,870원 줄어듭니다. 그래서 예상 환급금이 435,880원과 596,750원으로 갈립니다.</p>
+
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:46%;">2,000만 원을 쓴 방식</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:27%;">카드 소득공제</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:27%;">예상 환급금</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">신용카드 2,000만 원</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">975,000원</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>435,880원</strong></td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>신용 1,500만 + 체크 500만</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>1,725,000원</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>559,630원</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">신용 1,000만 + 체크 1,000만</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">1,950,000원</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>596,750원</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">체크카드 2,000만 원</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">1,950,000원</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>596,750원</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">신용카드 1,350만 원 (문턱 정확히)</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">0원</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>275,000원</strong></td>
+</tr>
+</tbody>
+</table>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 20px;">총급여 5,400만 원·부양가족 2명·자녀 1명(자녀세액공제 250,000원 포함) 기준의 모의 계산입니다. 신용 1,000만+체크 1,000만과 체크 2,000만은 공제액과 환급금이 같은데, 문턱 1,350만 원이 신용 1,000만 원과 체크 350만 원에서 차감되고 남은 체크 650만 원에 30%가 붙기 때문입니다.</p>
+
+<p>문턱 바로 위에서는 효과가 더 큽니다. 신용카드 1,350만 원만 쓰면 문턱에 정확히 닿아 공제는 0원, 환급금은 자녀세액공제 250,000원만 반영된 275,000원입니다. 여기에 체크카드 50만 원을 더하면 50만 원 × 30% = 150,000원이 공제되고 환급금은 299,750원이 됩니다.</p>
+
+<p>2026년 귀속부터는 기본한도도 자녀 수에 따라 달라졌습니다. 총급여 7,000만 원 이하이면 자녀가 없을 때 300만 원, 1명이면 350만 원, 2명 이상이면 400만 원입니다. 총급여 7,000만 원을 넘으면 250만 원·275만 원·300만 원입니다.</p>
+
+<p>추가한도도 따로 있습니다. 총급여 7,000만 원 이하이면 전통시장·대중교통 사용분(40%)과 도서·공연·영화·체육 사용분(30%)을 합쳐 연 300만 원까지, 7,000만 원을 넘으면 전통시장·대중교통 사용분만 연 200만 원까지 기본한도와 별도로 공제합니다.</p>
+
+<p>우리 시나리오는 자녀 1명·총급여 5,400만 원이라 기본한도가 350만 원입니다. 카드 소득공제 1,725,000원은 한도 안에 들어와 전액 인정됩니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b126/b126-2-chart-card-limit.png" alt="2026년 귀속 신용카드 등 소득공제 한도 도표 — 총급여 7,000만 원 이하: 자녀 없음 300만 원, 자녀 1명 350만 원, 자녀 2명 이상 400만 원. 총급여 7,000만 원 초과: 250만 원, 275만 원, 300만 원. 공제율 신용카드 15%, 체크·현금영수증 30%, 전통시장·대중교통 40%, 도서·공연·영화·체육 30%(7,000만 원 이하). 추가한도 7,000만 원 이하 연 300만 원, 7,000만 원 초과 연 200만 원" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">2026년 귀속부터 기본한도가 자녀 수에 따라 1명당 50만 원(총급여 7,000만 원 초과 시 25만 원), 최대 100만 원(초과 시 50만 원) 올라갑니다. 문턱을 넘긴 금액에만 공제율이 붙는 점은 그대로입니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b126/b126-3-official-card.png" alt="국세청 보도자료 「연말정산 꼼꼼하게 챙겨서 혜택으로 돌려받으세요」(2026.12.16.) PDF 실사 — 자녀 수에 따른 신용카드 등 사용금액 소득공제 한도 확대. 기본공제 한도 '25년 기본 300만 원·250만 원 → '26년 기본 300만 원·250만 원, 자녀1인 350만 원·275만 원, 자녀2인 400만 원·300만 원" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">국세청이 2026년 12월 16일 배포한 보도참고자료 10쪽의 표입니다. 2026년 귀속부터 총급여 7,000만 원 이하 자녀 1명은 350만 원, 2명은 400만 원으로 한도가 올라갑니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b126/b126-6-app-card-result.png" alt="2026 연말정산 환급 계산기(/year-end-tax/) 390px 라이브 카드 탭 결과 — 총급여 5,400만원·2,000만원 사용(신용 1,500만·체크 500만), 문턱 통과, 지금까지 카드 공제 1,725,000원, 예상 절세액 285,000원(소득세율 15%+지방세), 남은 기본한도 1,775,000원. 앞으로 카드로 쓸 돈 200만 원을 넣으면 체크카드로 기본한도 채우기 200만원, 공제 +60만원·세금 9만 9,000원 절세 추천" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">카드 탭에서 총급여 5,400만 원, 부양가족 2명, 자녀 1명, 신용 1,500만 원·체크 500만 원을 넣은 결과입니다. 지금까지 쓴 2,000만 원 기준 카드 공제 1,725,000원과 예상 절세액 285,000원이 나오고, '앞으로 카드로 쓸 돈'에 200만 원을 예시로 넣으면 남은 한도를 채우는 순서까지 제안합니다(위 공제·환급 계산은 이 200만 원을 쓰기 전 기준입니다).</p>
+
+<div style="background:#fff7f4; border:1px solid #f3cfc2; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 22px; padding:18px 20px;">
+<p style="color:#c2410c; font-size:13px; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">카드 공제 세 줄 — 문턱·공제율·한도</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">1. 문턱은 총급여의 25%입니다. 총급여 5,400만 원이면 1,350만 원까지는 공제가 0원입니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">2. 문턱을 넘긴 금액에는 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%, 도서·공연·영화·체육 30%(총급여 7,000만 원 이하)가 붙습니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0;">3. 기본한도는 총급여 7,000만 원 이하 자녀 0·1·2명 이상 300·350·400만 원, 7,000만 원 초과 250·275·300만 원이고, 추가한도는 300만 원·200만 원입니다.</p>
+</div>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 연금저축 600만·IRP 300만 넣으면 환급금은? — 2,044,630원, 5,500만 원 경계서 20만 원 줄어듭니다</h2>
+
+<p>세액공제는 소득공제와 다릅니다. 과세표준을 깎는 게 아니라 산출세액에서 직접 빼기 때문에, 넣은 금액에 정해진 공제율을 곱한 만큼 환급금이 거의 그대로 늘어납니다.</p>
+
+<p>연금저축·IRP 세액공제 한도는 연금저축 600만 원, 연금저축과 IRP를 합쳐 900만 원입니다. 공제율은 총급여 5,500만 원 이하(종합소득금액 4,500만 원 이하) 15%, 5,500만 원 초과 12%입니다.</p>
+
+<p>총급여 5,400만 원은 15% 구간입니다. 연금저축 400만 원을 넣으면 600,000원, 600만 원을 채우면 900,000원, 연금저축 600만 원에 IRP 300만 원을 더해 900만 원을 채우면 <b>1,350,000원</b>이 세액공제됩니다.</p>
+
+<p>환급금은 559,630원에서 1,219,630원, 1,549,630원, 2,044,630원 순서로 늘어납니다. 연금저축 400만 원을 넣었을 때 660,000원이 늘어난 것은 세액공제 600,000원에 지방소득세 60,000원이 함께 줄기 때문입니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b126/b126-7-app-credit-result.png" alt="2026 연말정산 환급 계산기(/year-end-tax/) 390px 라이브 세액공제·환급 탭 결과 — 2027년 2월, 2,044,630원 돌려받을 수 있어요. 예상 기납부 3,135,330원 − 결정세액 1,090,700원. 예상 환급액 2,044,630원, 결정세액 1,090,700원, 세액공제 합계 2,260,000원, 카드 소득공제 1,725,000원. 연금저축·IRP 900만원 × 15% 1,350,000원, 자녀세액공제 1명 250,000원" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">연금저축 600만 원과 IRP 300만 원을 넣은 결과입니다. 예상 기납부 3,135,330원에서 결정세액 1,090,700원을 뺀 2,044,630원이 2027년 2월 예상 환급금으로 나옵니다.</p>
+
+<p>경계는 총급여 5,500만 원입니다. 5,500만 원까지는 15%이고, 100원이라도 넘으면 12%가 됩니다.</p>
+
+<p>연금저축 600만 원 기준으로 세액공제가 900,000원에서 720,000원으로 180,000원 줄고, 지방소득세 18,000원을 합치면 <b>198,000원</b>이 줄어듭니다. 월세 월 60만 원(17%)까지 함께 있으면 월세 공제율도 15%로 떨어져 공제가 1,224,000원에서 1,080,000원으로 144,000원 줄어듭니다.</p>
+
+<p>두 항목이 겹치면 324,000원, 지방소득세를 포함해 <b>356,400원</b>이 한꺼번에 줄어듭니다. 계산기에서 총급여를 5,500만 원에서 5,501만 원으로 바꾸면 예상 환급금이 2,889,750원에서 2,533,360원으로 내려갑니다.</p>
+
+<p>연금저축·IRP는 12월 31일까지 납입한 금액이 2026년 귀속으로 인정됩니다. 국세청은 2027년 연말정산 간소화 서비스를 1월 15일에 개통한다고 밝혔습니다.</p>
+
+<p>다만 연금저축·IRP는 나중에 연금으로 받을 때 과세되는 계좌입니다. 중도해지하면 세액공제 받은 금액에 기타소득세가 붙을 수 있으니, 당장 쓸 돈은 넣지 않는 것이 맞습니다.</p>
+
+<div style="background:#fff7f4; border:1px solid #f3cfc2; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 22px; padding:18px 20px;">
+<p style="color:#c2410c; font-size:13px; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">연금계좌 세액공제 숫자 정리</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">1. 한도는 연금저축 600만 원, 연금저축+IRP 합산 900만 원입니다. IRP에만 넣어도 900만 원까지 인정됩니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">2. 공제율은 총급여 5,500만 원 이하 15%, 5,500만 원 초과 12%입니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">3. 15% 구간에서 연금저축 600만 원은 900,000원, 합산 900만 원은 1,350,000원입니다. 12% 구간에서는 720,000원과 1,080,000원으로 줄어듭니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0;">4. 2026년 귀속으로 인정받으려면 12월 31일까지 납입을 마쳐야 합니다.</p>
+</div>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 월세 60만·보험 100만 더하면 어디서 멈출까? — 3,135,330원, 결정세액 0원</h2>
+
+<p>연금저축 600만 원과 IRP 300만 원을 채운 상태(환급금 2,044,630원)에서 월세 월 60만 원과 보장성보험 100만 원을 더해 봤습니다.</p>
+
+<p>월세 세액공제는 연간 월세 720만 원 전액에 17%를 곱해 <b>1,224,000원</b>입니다. 총급여 5,500만 원 이하이기 때문에 17%가 적용됐습니다. 보장성보험료는 연 100만 원 한도로 12%, 120,000원입니다.</p>
+
+<p>두 항목을 더하면 세액공제가 1,344,000원 늘어납니다. 그런데 환급금은 2,044,630원에서 3,135,330원으로 1,090,700원만 늘었습니다.</p>
+
+<p>이유는 산출세액 한도입니다. 세액공제는 산출세액 3,251,550원을 넘어서는 적용되지 않습니다. 연금 단계에서 결정세액은 국세 991,550원과 지방소득세 99,150원, 합계 1,090,700원만 남아 있었습니다.</p>
+
+<p>월세·보험으로 늘어난 세액공제 1,344,000원 중 991,550원만 국세에서 빠지고, 나머지 <b>352,450원</b>은 반영되지 않았습니다.</p>
+
+<p>그 결과 결정세액이 0원이 됐고, 예상 환급금은 기납부세액 3,135,330원에 딱 맞춰 멈춥니다. 결정세액이 0원이면 환급금은 이미 회사에서 뗀 세금 전액입니다. 여기에 어떤 세액공제를 더 넣어도 환급금은 늘지 않습니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b126/b126-8-app-credit-limit.png" alt="2026 연말정산 환급 계산기(/year-end-tax/) 390px 라이브 세액공제·환급 탭 결과 — 2027년 2월, 3,135,330원 돌려받을 수 있어요. 예상 기납부 3,135,330원 − 결정세액 0원. 예상 환급액 3,135,330원, 결정세액 0원, 세액공제 합계 3,604,000원(산출세액 한도 325만 1,550원까지 반영), 카드 소득공제 1,725,000원. 산출세액 한도(325만 1,550원)를 넘는 35만 2,450원은 반영되지 않았습니다" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">월세 월 60만 원과 보장성보험 100만 원을 더한 결과입니다. 결정세액이 0원이 되면서 환급금이 기납부세액 3,135,330원에서 멈춥니다. 계산기 본문에 '산출세액 한도(325만 1,550원)를 넘는 35만 2,450원은 반영되지 않았습니다'라고 표시됩니다.</p>
+
+<p>월세에도 한도가 있습니다. 공제 대상 월세는 연 1,000만 원까지입니다. 월세 월 60만 원은 연 720만 원이라 한도 아래이고, 월 80만 원이면 연 960만 원으로 1,632,000원, 월 84만 원이면 연 1,008만 원이 넘어 한도에 걸려 1,700,000원에서 멈춥니다.</p>
+
+<p>총급여 8,000만 원을 넘으면 월세 세액공제 대상에서 빠지고, 5,500만 원을 넘으면 공제율이 15%로 내려가 최대 1,500,000원이 됩니다.</p>
+
+<p>2026년 귀속부터는 주소지를 달리하는 무주택 맞벌이 주말부부도 각각 월세 세액공제를 받을 수 있고, 부부 합산 연 1,000만 원 한도가 적용됩니다. 기본공제대상 자녀가 3명 이상이면 월세 세액공제 대상 주택 면적 기준도 100㎡ 이하로 완화됐습니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b126/b126-4-official-rent.png" alt="국세청 보도자료 「연말정산 꼼꼼하게 챙겨서 혜택으로 돌려받으세요」(2026.12.16.) PDF 실사 — '26년 귀속 연말정산 달라지는 세금혜택. 월세액 세액공제: 맞벌이 부부 각각 공제 가능. 주소지를 달리하는 무주택 맞벌이 주말부부는 각각 월세액 세액공제 적용 가능(단 부부 합산 연 1천만 원 한도), 대상자 총급여 8천만 원 이하 근로자, 공제율 총급여 수준에 따라 15% 또는 17%, 3자녀 이상 다자녀 가구는 주택 면적 기준 국민주택규모(85㎡) 이하에서 100㎡ 이하로 완화" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">국세청 보도참고자료 2쪽의 월세액 세액공제 부분입니다. 대상은 총급여 8,000만 원 이하 근로자, 공제율은 15% 또는 17%, 부부 합산 연 1,000만 원 한도가 그대로 적혀 있습니다.</p>
+
+<p>보장성보험료는 연 100만 원까지만 인정되고, 이미 연금저축·IRP로 세액공제를 크게 받았다면 이 한도 안에서 어떤 항목부터 채울지 계산기로 비교해 보는 게 빠릅니다.</p>
+
+<div style="background:#fff7f4; border:1px solid #f3cfc2; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 22px; padding:18px 20px;">
+<p style="color:#c2410c; font-size:13px; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">환급금이 멈추는 세 가지 선</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">1. 월세 한도: 공제 대상 월세는 연 1,000만 원(월 83만 3,333원)까지입니다. 17%면 최대 170만 원, 15%면 최대 150만 원입니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">2. 월세 자격: 총급여 8,000만 원을 넘으면 월세 세액공제는 0원입니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0;">3. 환급금 한도: 결정세액이 0원이 되면 환급금은 기납부세액에서 멈춥니다. 산출세액 한도를 넘는 세액공제는 반영되지 않고 사라집니다.</p>
+</div>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">정리 — 숫자 여덟 줄</h2>
+
+<p>1. 월급 450만 원(총급여 5,400만 원)·3인 가구(배우자+9세 이상 자녀 1명), 카드 신용 1,500만+체크 500만=2,000만 원이면 카드 소득공제 1,725,000원, 예상 환급금 559,630원입니다.</p>
+
+<p>2. 카드 문턱은 총급여의 25%인 1,350만 원입니다. 이 금액까지는 공제가 0원이고, 넘은 금액부터 공제율이 붙습니다.</p>
+
+<p>3. 같은 2,000만 원을 신용카드로만 쓰면 공제 975,000원·환급 435,880원, 체크카드로만 쓰면 공제 1,950,000원·환급 596,750원으로 160,870원 차이입니다.</p>
+
+<p>4. 2026년 귀속 카드 기본한도는 총급여 7,000만 원 이하 자녀 0·1·2명 이상 300·350·400만 원, 7,000만 원 초과 250·275·300만 원이고, 추가한도는 7,000만 원 이하 연 300만 원·초과 연 200만 원입니다.</p>
+
+<p>5. 연금저축 400만 원 → 환급 1,219,630원, 600만 원 → 1,549,630원, 연금저축 600만+IRP 300만 → 2,044,630원입니다(총급여 5,500만 원 이하 15% 구간).</p>
+
+<p>6. 총급여 5,500만 원을 조금이라도 넘으면 연금 세액공제율이 15%에서 12%로, 월세 공제율이 17%에서 15%로 떨어집니다. 연금저축 600만 원이면 198,000원, 월세 60만 원까지 있으면 356,400원 줄어듭니다.</p>
+
+<p>7. 월세 월 60만 원(연 720만 원×17%=1,224,000원)과 보장성보험 100만 원(×12%=120,000원)을 더하면 세액공제는 1,344,000원 늘지만 산출세액 한도에 걸려 352,450원이 반영되지 않고, 환급금은 3,135,330원(결정세액 0원)에서 멈춥니다.</p>
+
+<p>8. 2027년 1월 15일 연말정산 간소화 서비스가 열리고, 회사의 일괄제공 명단 등록은 1월 14일, 근로자 동의는 1월 19일까지입니다. 법정 환급금 지급 기한은 4월 9일입니다.</p>
+
+<div style="background:#1c1917 !important; border:1px solid #4a423a !important; border-radius:14px; margin:30px 0 14px; padding:22px 22px;">
+<p style="color:#f6c177 !important; font-size:14px !important; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">2026 연말정산 환급 계산기</p>
+<p style="color:#faf9f5 !important; font-size:19px !important; font-weight:bold; line-height:1.5; margin:0 0 10px;">총급여·카드·연금·월세만 넣으면 카드 공제와 2027년 2월 예상 환급금이 한 화면에 나옵니다.</p>
+<p style="color:#e7e5e4 !important; font-size:15px !important; line-height:1.8; margin:0 0 12px;">카드 탭에서 25% 문턱과 남은 한도, 신용·체크 배분을 확인하고, 세액공제·환급 탭에서 연금저축·IRP·월세·보장성보험·의료비·교육비·고향사랑기부금까지 더해 환급액을 볼 수 있습니다. 원천징수된 소득세를 직접 넣으면 더 정확합니다.</p>
+<p style="margin:0 0 10px;"><a href="https://ufssdf987-creator.github.io/year-end-tax/" style="background:#ff7357 !important; border-radius:8px; color:#111111 !important; display:inline-block; font-size:15px !important; font-weight:bold; text-decoration:none; margin:0 0 8px; padding:12px 16px;" target="_blank" rel="noopener">2026 연말정산 환급 계산기 →</a></p>
+<p style="margin:0 0 12px;"><a href="https://ufssdf987-creator.github.io/card-tax/" style="background:#ff7357 !important; border-radius:8px; color:#111111 !important; display:inline-block; font-size:15px !important; font-weight:bold; text-decoration:none; padding:12px 16px;" target="_blank" rel="noopener">카드 황금비율 계산기 →</a></p>
+<p style="color:#d6d3d1 !important; font-size:13px !important; line-height:1.7; margin:0;">회원가입 없이 무료입니다. 입력값은 기기에만 저장됩니다. 결과는 참고용 모의 계산입니다.</p>
+</div>
+
+<p style="font-size:14px; line-height:1.9; color:#374151;">참고 링크 — <a href="https://nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2201&nttSn=1356780" style="color:#b91c1c; text-decoration:underline;" target="_blank" rel="noopener">국세청 보도자료 「연말정산 꼼꼼하게 챙겨서 혜택으로 돌려받으세요」(2026.12.16)</a> · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7794&mi=2304" style="color:#b91c1c; text-decoration:underline;" target="_blank" rel="noopener">국세청 연말정산 종합 안내</a> · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875&mi=2304" style="color:#b91c1c; text-decoration:underline;" target="_blank" rel="noopener">국세청 연금계좌 세액공제 안내</a> · <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029617915" style="color:#b91c1c; text-decoration:underline;" target="_blank" rel="noopener">조세특례제한법 제126조의2</a> · <a href="https://ufssdf987-creator.github.io/year-end-tax/" style="color:#b91c1c; text-decoration:underline;">2026 연말정산 환급 계산기</a></p>
+
+<div style="border-top:1px solid #dddddd; margin-top:32px; padding-top:18px;">
+<p style="color:#6b7280; font-size:13px; margin:0 0 8px;">같이 보면 좋은 글</p>
+<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://ufssdf987.blogspot.com/2026/12/119-4.html" style="color:#b91c1c; text-decoration:underline;">맞벌이 연말정산, 공제를 아내에게 몰아줬더니 119만원 더 냈습니다｜인적공제·의료비·카드 넣을 곳 4개</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/60-122-600-36-2026.html" style="color:#b91c1c; text-decoration:underline;">월세 60만 원은 122만 원, 전세대출 600만 원은 36만 원｜2026 연말정산 실제 환급액 비교</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/11/12-30-2026-15-30-35.html" style="color:#b91c1c; text-decoration:underline;">12월에 카드만 바꿔도 소득공제 30만 원 차이｜2026 연말정산 신용 15%·체크 30%와 남은 35일 순서</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/11/12-31-148-5-irp-900-3.html" style="color:#b91c1c; text-decoration:underline;">12월 31일 전에 넣어야 148만 5천 원｜연금저축·IRP 900만원 세액공제, 남은 한도 3분 계산</a></p>
+</div>
+
+<hr style="border:0; border-top:1px solid #e5e7eb; margin:56px 0 44px;">
+
+<div style="margin:0 0 8px; padding:0 2px;">
+<p style="color:#9ca3af; font-size:12px; letter-spacing:1px; margin:0 0 18px;">─ 여기부터는 참고 안내 ─</p>
+<p style="color:#374151; font-size:15px; line-height:1.85; margin:0 0 16px;">돈이 새는 곳을 먼저 막고 싶어서 시작한 파이업의 조건과 실계좌 숫자는 <a href="https://ufssdf987-creator.github.io/skin-pieup/" style="color:#b91c1c; font-weight:bold; text-decoration:underline;">파이업 조건·수익 구조 보기(추천 코드 BTETPK9Z) →</a>에 정리해 뒀습니다. 가입은 무료이고, 적립은 크리에이터 세트 365,000원 결제·승인 뒤부터 시작됩니다.</p>
+</div>
