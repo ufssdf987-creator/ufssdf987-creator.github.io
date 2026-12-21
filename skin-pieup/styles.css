@@ -581,6 +581,12 @@ h1 {
   text-overflow: ellipsis;
 }
 .sticky-cta__text b { color: var(--rose-deep); }
+.sticky-cta__btns {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 .sticky-cta__btn {
   flex: none;
   display: inline-flex;
@@ -597,6 +603,22 @@ h1 {
   box-shadow: 0 10px 20px -12px rgba(163, 60, 97, .9);
 }
 .sticky-cta__btn svg { width: 14px; height: 14px; }
+.sticky-cta__kakao {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  background: #fee500;
+  color: #191600;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 10px 20px -12px rgba(0, 0, 0, .45);
+}
+.sticky-cta__kakao svg { width: 15px; height: 15px; }
 body.has-sticky .toast { bottom: 86px; }
 
 /* ── 섹션 헤드 ──────────────────────────────────────────── */
@@ -2471,7 +2493,10 @@ body.lb-open { overflow: hidden; }
   .join__steps li { display: grid; grid-template-columns: 24px 1fr; column-gap: 9px; padding: 11px 12px; }
   .join__steps span { grid-row: span 2; width: 24px; height: 24px; margin: 0; }
   .join__steps b { margin: 1px 0 2px; }
-  .sticky-cta__text { font-size: 12px; }
+  /* 하단 고정 바: 390px에서 텍스트는 빼고 가입·카톡 버튼을 반씩 나란히 */
+  .sticky-cta__text { display: none; }
+  .sticky-cta__btns { flex: 1 1 auto; gap: 8px; }
+  .sticky-cta__btn, .sticky-cta__kakao { flex: 1 1 0; justify-content: center; padding: 11px 10px; }
   .builder, .result, .diagram, .brandcard { padding: 16px; }
   #typeChips { display: grid; grid-template-columns: 1fr 1fr; }
   #typeChips .chip { align-items: flex-start; }

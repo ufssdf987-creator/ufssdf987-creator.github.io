@@ -609,20 +609,26 @@
     }, 700);
   }
 
-  /* ── 하단 고정 가입 바 ─────────────────────────────────────────── */
+  /* ── 하단 고정 가입·카톡 바 ──────────────────────────────────────── */
   function initStickyCta() {
     var bar = $('#stickyCta');
     if (!bar) return;
     var shown = false;
     var footVisible = false;
+    var hero = $('.hero');
     var foot = $('.footcta');
+
+    function triggerY() {
+      // v1.9.1: 예전에는 문서 전체의 45%를 지나야 보여서 모바일에서 한참 안 보였다.
+      // 이제 첫 화면(히어로)을 조금만 지나면 바로 띄운다(최소 200px, 최대 360px).
+      if (!hero) return 200;
+      return Math.min(360, Math.max(200, (hero.offsetHeight || 0) * 0.4));
+    }
 
     function sync() {
       var doc = document.documentElement;
       var y = window.pageYOffset || doc.scrollTop || 0;
-      var max = (doc.scrollHeight || 0) - window.innerHeight;
-      var ratio = max > 0 ? y / max : 0;
-      var want = ratio >= 0.45 && !footVisible;
+      var want = y >= triggerY() && !footVisible;
       if (want === shown) return;
       shown = want;
       if (shown) bar.hidden = false;
