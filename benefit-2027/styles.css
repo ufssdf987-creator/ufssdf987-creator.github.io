@@ -903,3 +903,14 @@ section[aria-labelledby="lawTitle"] .law-table td:nth-child(2) { line-height: 1.
 #isaTable th, #isaTable td { padding: 6px 3px; word-break: keep-all; white-space: normal; vertical-align: top; }
 #isaTable td:first-child { font-size: 11px; }
 #isaTable thead th { font-size: 10.5px; white-space: normal; }
+
+/* ── 함께 많이 쓰는 계산기 (관련 앱) ───────────────────────── */
+.related-apps { margin: 28px 0 0; }
+.related-apps h2 { margin: 0 0 10px; font-size: 15px; letter-spacing: -0.01em; color: var(--ink-2, var(--text-soft, #D6CFC2)); }
+.related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+@media (min-width: 760px) { .related-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.related-app { display: flex; flex-direction: column; gap: 3px; padding: 14px; border: 1px solid var(--line, #2E2A25); border-radius: var(--radius, 12px); background: var(--surface, var(--card, #1C1A17)); text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+.related-app:hover { border-color: var(--brand, #C5A46D); transform: translateY(-2px); }
+.related-app strong { font-size: 12.8px; font-weight: 800; }
+.related-app span { font-size: 11px; line-height: 1.5; color: var(--muted, #A39A8E); }
+@media (max-width: 400px) { .related-grid { grid-template-columns: minmax(0, 1fr); } }
