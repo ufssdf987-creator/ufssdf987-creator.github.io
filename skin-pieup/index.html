@@ -59,7 +59,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=1.8.9">
+<link rel="stylesheet" href="styles.css?v=1.9.0">
 <script>
   /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
   (function () {
@@ -283,6 +283,17 @@
         </a>
       </div>
       <p class="aft3__note">배송 전이라도 결제 확인만 되면 신청할 수 있습니다. 신청을 미루는 동안에는 적립도 0원입니다.</p>
+
+      <!-- 카톡 오픈채팅 문의 (v1.9.0) -->
+      <div class="kakao" id="kakao">
+        <p class="kakao__title">가입하셨거나 <em>크리에이터 세트까지 가입</em>하신 분은 카톡 주세요</p>
+        <p class="kakao__sub">아니면 따로 궁금한 점이 있으신 분도 카카오톡 오픈채팅으로 연락 주세요.<br>문의가 많아 답장이 조금 늦을 수 있습니다.</p>
+        <a class="kakao__btn" href="https://open.kakao.com/o/sr7rZGVi" target="_blank" rel="noopener noreferrer" data-ga-cta data-ga-kind="kakao" data-ga-pos="after-signup-kakao">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M21 11.6a9 9 0 0 1-13.2 7.9L3 20.5l1.1-4.6A9 9 0 1 1 21 11.6z"/></svg>
+          카톡 오픈채팅으로 연락하기
+        </a>
+        <p class="kakao__url">open.kakao.com/o/sr7rZGVi</p>
+      </div>
 
     </div>
   </section>
@@ -1032,6 +1043,7 @@
       </a>
       <p class="convert__note">배송 전이라도 결제 확인만 되면 신청할 수 있습니다. 신청을 미루면 그만큼 적립도 0원입니다.</p>
       <p class="convert__more"><a href="#after-signup">이미 무료 가입을 마쳤다면 → 가입 후 3단계부터</a></p>
+      <p class="convert__more"><a href="#kakao" data-ga-cta data-ga-kind="kakao" data-ga-pos="convert-kakao">가입·세트가 궁금하시면 카톡 오픈채팅으로 →</a></p>
     </div>
 
     <details class="fold">
@@ -1337,11 +1349,13 @@
       <a href="../njob-tax/">N잡 세금 계산기</a>
       <span aria-hidden="true">·</span>
       <a href="../side-ledger/">부업 가계부</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://open.kakao.com/o/sr7rZGVi" target="_blank" rel="noopener noreferrer" data-ga-cta data-ga-kind="kakao" data-ga-pos="footer-kakao">카톡 오픈채팅</a>
     </p>
     <p class="footer-meta">
       <span>기준일 <time id="dataDate" datetime="2026-12-14">2026-12-14</time></span>
       <span aria-hidden="true">·</span>
-      <span>v<span id="appVersion">1.8.9</span></span>
+      <span>v<span id="appVersion">1.9.0</span></span>
       <span aria-hidden="true">·</span>
       <span>입력값은 기기 안에만 저장됩니다</span>
     </p>
@@ -1446,8 +1460,8 @@
   </div>
 </noscript>
 
-<script src="config.js?v=1.8.9"></script>
-<script src="app.js?v=1.8.9"></script>
+<script src="config.js?v=1.9.0"></script>
+<script src="app.js?v=1.9.0"></script>
 <script src="../pk-theme.js" defer></script>
 <script>
 /* pk-enhance/v3 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치

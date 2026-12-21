@@ -1499,6 +1499,7 @@ html[data-theme="dark"] .cta { background: linear-gradient(135deg, #2a1a22, #5a2
 .faq__item[open] summary { border-bottom: 1px dashed var(--line); }
 .faq__a { padding: 12px 15px 14px; }
 .faq__a p { margin: 0; font-size: 12.8px; color: var(--ink-2); }
+.faq__a a { color: var(--rose-deep); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
 
 .refs__list {
   margin: 0;
@@ -3055,6 +3056,16 @@ html { scroll-padding-top: 58px; }
 .aft3__btn--primary { border-color: transparent; background: var(--rose); color: var(--on-brand); }
 .aft3__btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-m); }
 .aft3__note { margin: 10px 0 0; font-size: 11.6px; line-height: 1.6; color: var(--ink-3); text-align: center; }
+
+/* 카톡 오픈채팅 문의 (v1.9.0) */
+.kakao { margin: 16px 0 0; padding: 15px 14px 13px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface-2); text-align: center; }
+.kakao__title { margin: 0; font-size: 13.2px; font-weight: 800; line-height: 1.55; color: var(--ink); letter-spacing: -.01em; }
+.kakao__title em { font-style: normal; color: var(--rose-deep); }
+.kakao__sub { margin: 5px 0 0; font-size: 12px; line-height: 1.6; color: var(--ink-2); }
+.kakao__btn { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 12px 0 0; padding: 12px 14px; border: 1px solid rgba(25, 25, 25, .08); border-radius: 12px; background: #fee500; color: #191919; font-size: 13px; font-weight: 800; letter-spacing: -.01em; text-decoration: none; transition: transform .16s, box-shadow .16s; }
+.kakao__btn svg { width: 16px; height: 16px; flex: none; }
+.kakao__btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-m); }
+.kakao__url { margin: 8px 0 0; font-size: 11px; color: var(--ink-3); letter-spacing: .01em; word-break: break-all; }
 
 @media (min-width: 560px) {
   .aft3__cta { grid-template-columns: 1fr 1fr; }
