@@ -640,10 +640,16 @@
     }
 
     if (foot && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        footVisible = !!(entries[0] && entries[0].isIntersecting);
+      // 하단 CTA(.footcta)나 푸터(.app-footer)가 화면에 보이면 바를 숨긴다
+      var hideEls = [foot, $('.app-footer')].filter(Boolean);
+      var seen = new Map();
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { seen.set(en.target, !!en.isIntersecting); });
+        footVisible = false;
+        seen.forEach(function (v) { if (v) footVisible = true; });
         sync();
-      }).observe(foot);
+      });
+      hideEls.forEach(function (el) { io.observe(el); });
     }
 
     var ticking = false;
