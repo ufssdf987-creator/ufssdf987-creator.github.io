@@ -1,7 +1,7 @@
 <style>body.item-view .Blog .post-body::first-letter{float:none;font-size:inherit;font-weight:inherit;line-height:inherit;margin-right:0;}</style>
 <img src="https://ufssdf987-creator.github.io/img/blogger/b94/b94-0-summary.png" alt="1세대 1주택 양도세 요약 카드 - 거주기간별 장기보유특별공제와 양도세, 2029년부터 보유 공제가 빠지는 개편" style="border-radius:12px; display:block; height:auto; margin:12px 0 6px; max-width:100%;">
 <p style="font-size:12px; line-height:1.6; color:#6b7280; margin:0 0 22px;">8억에 사서 15억에 파는 집, 보유 10년 기준입니다. 산 날부터 살았는지가 금액을 바꿉니다.</p>
-<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:8px; font-size:13px; line-height:1.7; margin:0 0 22px; padding:12px 14px;">이 글에는 제가 직접 만든 계산기와 크몽에서 판매 중인 전자책 안내가 포함되어 있습니다. 가격과 구성은 2026년 12월 11일 기준입니다.</div>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:8px; font-size:13px; line-height:1.7; margin:0 0 22px; padding:12px 14px;">이 글에는 제가 직접 만든 무료 계산기 안내가 포함되어 있습니다. 계산은 2026년 세율·공제 기준입니다.</div>
 <p>1가구 1주택이면 양도세가 없다는 말은 절반만 맞습니다. 비과세는 세 가지 요건을 동시에 채워야 하고, 하나라도 어긋나면 12억 이하의 집도 과세됩니다.</p>
 <p>게다가 2026년 12월 2일 국회를 통과한 개정으로, 2028년부터는 '얼마나 보유했나'보다 <strong>'얼마나 살았나'</strong>가 세금을 정합니다.</p>
 <p>오늘은 1주택자가 실제로 세금을 맞는 세 가지 경우와, 그 앞에 놓인 날짜를 계산기로 확인해 보겠습니다.</p>
@@ -183,14 +183,14 @@
 <p style="margin:0;"><a href="https://ufssdf987-creator.github.io/property-tax/" style="background:#ff7357; border-radius:8px; color:#111111; display:inline-block; font-size:14px; font-weight:bold; padding:12px 20px; text-decoration:none;" target="_blank" rel="noopener">내 양도세 계산하기</a></p>
 </div>
 
-<h2>10. 요건을 표로 정리해 둔 자료</h2>
+<h2>10. 갈래가 많은 경우에는 계산기 두 개로 확인</h2>
 <p>이 글은 1주택자가 세금을 맞는 경우만 다뤘습니다. 실제로는 일시적 2주택의 기한, 상속주택, 환산취득가액, 부담부증여까지 갈래가 많습니다.</p>
-<p>그 판단을 표로 정리해 둔 자료가 있습니다. <strong>2026 부동산 취득세 양도세 증여세 절세 가이드</strong>(12,000원)로, 8개 장과 부록 4종, 본문 23쪽입니다. 3장이 1세대 1주택 비과세의 세 요건과 12억 초과 계산 여섯 단계, 5장이 장특공제 표1·표2와 사례, 8장에 2027년 개편안이 들어 있습니다.</p>
+<p>이럴 때는 표보다 숫자를 직접 넣어 보는 게 빠릅니다. 양도가액·취득가액·보유·거주 기간을 넣으면 12억 초과분 안분과 장특공제, 양도세가 나오고, 보유세(재산세·종부세)는 단독명의와 공동명의를 나란히 비교할 수 있습니다.</p>
 <p>세법은 해마다 바뀌니, 실제 신고 전에는 국세청 안내와 홈택스 모의계산으로 한 번 더 대조하시는 게 안전합니다.</p>
 <div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:4px solid #ff7357; border-radius:10px; margin:26px 0 14px; padding:18px 20px;">
-<p style="color:#111827; font-size:17px; font-weight:bold; line-height:1.5; margin:0 0 8px;">2026 부동산 취득세 양도세 증여세 절세 가이드</p>
-<p style="color:#4b5563; font-size:14px; line-height:1.75; margin:0 0 14px;">8개 장 + 부록 4종 · 본문 23쪽 · 1세대 1주택 세 요건 · 12억 초과 6단계 · 장특공제 표1·표2 · 12,000원</p>
-<p style="margin:0;"><a href="https://kmong.com/gig/880312" style="background:#ff7357; border-radius:8px; color:#111111; display:inline-block; font-size:14px; font-weight:bold; padding:12px 20px; text-decoration:none;" target="_blank" rel="noopener">크몽에서 보기</a></p>
+<p style="color:#111827; font-size:17px; font-weight:bold; line-height:1.5; margin:0 0 8px;">1세대 1주택 양도소득세 계산기</p>
+<p style="color:#4b5563; font-size:14px; line-height:1.75; margin:0 0 14px;">12억 초과분 안분 · 장특공제 80% · 거주기간별 비교 · 일시적 2주택 3년 · 기본공제 250만 원</p>
+<p style="margin:0;"><a href="https://ufssdf987-creator.github.io/capital-gains-home/" style="background:#ff7357; border-radius:8px; color:#111111; display:inline-block; font-size:14px; font-weight:bold; padding:12px 20px; text-decoration:none;" target="_blank" rel="noopener">양도소득세 계산기 열기</a></p>
 </div>
 
 <div style="border-top:1px solid #dddddd; margin-top:34px; padding-top:22px;">
