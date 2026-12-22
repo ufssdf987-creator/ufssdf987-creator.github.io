@@ -1,3 +1,4 @@
+<style>body.item-view .Blog .post-body::first-letter{float:none;font-size:inherit;font-weight:inherit;line-height:inherit;margin-right:0;}</style>
 <h2>이용약관</h2>
 <p>이안이아빠의 생활·전기 노트(https://ufssdf987.blogspot.com, 이하 '블로그')를 방문해 주셔서 감사합니다. 이 약관은 블로그가 제공하는 콘텐츠와 서비스를 이용할 때 적용되는 기준을 안내합니다.<br />
 시행일: 2026년 12월 23일</p>

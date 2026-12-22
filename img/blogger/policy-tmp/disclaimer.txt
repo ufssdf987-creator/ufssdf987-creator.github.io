@@ -1,3 +1,4 @@
+<style>body.item-view .Blog .post-body::first-letter{float:none;font-size:inherit;font-weight:inherit;line-height:inherit;margin-right:0;}</style>
 <h2>면책·운영 원칙</h2>
 <p>이안이아빠의 생활·전기 노트(https://ufssdf987.blogspot.com, 이하 '블로그')는 생활 속 전기·세금·집 관리 정보를 정리해 공유하는 개인 블로그입니다. 이 페이지는 블로그 글을 읽을 때 알아 두셔야 할 기준과 운영 원칙을 안내합니다.<br />
 시행일: 2026년 12월 23일</p>
