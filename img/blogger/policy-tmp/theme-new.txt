@@ -3672,7 +3672,7 @@ padding-right:$(sidebar.width)
                         <b:widget-setting name='reactionsLabel'/>
                         <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
                         <b:widget-setting name='style.layout'>1x1</b:widget-setting>
-                        <b:widget-setting name='showLabels'>true</b:widget-setting>
+                        <b:widget-setting name='showLabels'>false</b:widget-setting>
                         <b:widget-setting name='showLocation'>true</b:widget-setting>
                         <b:widget-setting name='showTimestamp'>true</b:widget-setting>
                         <b:widget-setting name='postsPerAd'>1</b:widget-setting>
