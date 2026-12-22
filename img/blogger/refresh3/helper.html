@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>copy helper</title>
+<style>
+body{margin:0;padding:12px;font-family:sans-serif;background:#111;color:#eee}
+button{font-size:20px;padding:12px 24px;cursor:pointer}
+textarea{width:100%;height:40px;opacity:.2}
+#st{font-size:14px;margin-top:8px}
+</style>
+</head>
+<body>
+<button id="b" type="button">복사</button>
+<div id="st">loading</div>
+<textarea id="t"></textarea>
+<script>
+var id = new URLSearchParams(location.search).get('id') || '';
+var t = document.getElementById('t');
+var st = document.getElementById('st');
+fetch(id + '.txt', {cache:'no-store'}).then(function(r){ return r.text(); }).then(function(txt){
+  t.value = txt;
+  st.textContent = 'ready len=' + txt.length;
+}).catch(function(e){ st.textContent = 'err ' + e; });
+document.getElementById('b').addEventListener('click', function(){
+  t.focus();
+  t.select();
+  var ok = document.execCommand('copy');
+  st.textContent = 'copied ' + ok + ' len=' + t.value.length;
+});
+</script>
+</body>
+</html>
