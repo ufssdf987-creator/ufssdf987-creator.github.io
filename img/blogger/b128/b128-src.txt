@@ -1,0 +1,214 @@
+<style>body.item-view .Blog .post-body::first-letter{float:none;font-size:inherit;font-weight:inherit;line-height:inherit;margin-right:0;}</style>
+<p style="color:#6b7280; font-size:11px; line-height:1.7; margin:0 0 20px;">※ 이 글은 파이업 크리에이터 활동의 일환으로 작성했고, 맨 끝에 제 추천 링크가 1줄 들어 있습니다. 링크를 통한 가입·구매 시 회사 기준에 따라 제게 적립이 제공될 수 있으며, 가입하시는 분이 내는 금액은 달라지지 않습니다. 아래 금액은 2026년 12월 22일 08:40 제 계정 화면에 찍힌 값이고, 적립 금액은 매일 달라지며 회사가 금액을 보장하지 않습니다. 룰루뷰 제품 후기는 직접 써 보고 쓴 개인 경험담이며, 화장품은 질병의 예방·치료를 위한 의약품이 아닙니다.</p>
+
+<p>2026년 11월 3일에 시작해 12월 21일까지, 49일 만에 파이업 세미프로에 올랐습니다.</p>
+
+<p>50일째인 12월 22일 08:40 기준 누적 수익은 <b>1,212,654원</b>(확정 693,121원 + 확정 대기 519,533원)이고, 오늘부터 세미프로 수익이 찍히기 시작합니다.</p>
+
+<p>아파트 현장에서 내선전기 일을 하는 남자가 화장품 크리에이터로 올라간 건 말 솜씨나 재능이 아니라, 직접 써 본 제품, 짧은 루틴, 7일 뒤 확정되는 누적 구조 세 가지 덕분이었습니다.</p>
+
+<h3 style="font-size:17px; font-weight:bold; margin:26px 0 10px; color:#111111;">한눈에 보는 3줄 요약</h3>
+
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:24%;">구분</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:76%;">내용</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>기간</strong></td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">2026-11-03 ~ 12-21, <strong>딱 49일 만에 파이업 세미프로 달성</strong> (12-22 50일째부터 세미프로 수익)</td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>누적 수익</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>1,212,654원 = 확정 693,121원 + 확정 대기 519,533원</strong> (12-22 08:40 기준) · 출금·전환 가능 323,121원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>남자도 되는 이유</strong></td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">① 직접 써 본 제품 실사용 ② 퇴근 후 5분 짧은 루틴 ③ 7일 뒤 확정되는 누적 구조</td>
+</tr>
+</tbody>
+</table>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 20px;">금액은 2026년 12월 22일 08:40 제 계정의 '내 적립 현황' 화면 기준입니다. 적립 금액은 매일 달라지고 회사가 금액을 보장하지 않습니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b128/b128-1-earnings.jpg" alt="파이업 내 적립 현황 2026-12-22 08:40 — 총 수익 1,212,654원, 확정 대기 수익 519,533원, 확정된 수익 693,121원, 출금·전환 가능액 323,121원(출금 시 01월 04일(월) 지급)" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">2026년 12월 22일 08:40 제 계정의 '내 적립 현황'입니다. 총 수익 1,212,654원, 확정 대기 519,533원, 확정된 수익 693,121원, 출금·전환 가능액 323,121원(출금 시 01월 04일(월) 지급)이 찍혀 있습니다. 상단 합산 카드 4개까지만 담았습니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 49일 만에 세미프로 — 날짜와 네 칸 숫자부터 짚습니다</h2>
+
+<p>11월 3일을 1일째로 세면 11월 30일이 28일째, 12월 1일이 29일째, 12월 21일이 49일째입니다. 날짜로 11월 3일부터 12월 21일까지가 딱 49일이고, 오늘 12월 22일이 50일째입니다.</p>
+
+<p>12월 21일까지는 라이징 등급이었습니다. 49일째까지의 실적이 반영되며 세미프로 등급이 됐고, 12월 22일 50일째인 오늘부터 세미프로(화면 표기 '세미 프로 보너스') 수익이 찍히기 시작합니다.</p>
+
+<p>화면에 보이는 네 칸은 서로 맞물려 있습니다. 먼저 <b>확정된 수익 693,121원</b>과 <b>확정 대기 수익 519,533원</b>을 더하면 <b>총 수익 1,212,654원</b>입니다. 693,121 + 519,533 = 1,212,654, 계산이 맞습니다.</p>
+
+<p>확정 대기 수익 519,533원은 아직 7일이 지나지 않은 적립입니다. 화면 안내에 따르면 매출이 생긴 날부터 7일 뒤인 8일차(다음 주 같은 요일)가 시작되는 전날 밤 11시에 확정되고, 확정되면 금액이 바뀌지 않고 출금할 수 있습니다.</p>
+
+<p><b>출금·전환 가능액 323,121원</b>은 확정된 693,121원에서 그동안 출금 신청한 370,000원(11월 11일 40,000원 + 12월 7일 330,000원)을 뺀 금액입니다. 693,121 − 370,000 = 323,121원이고, 출금하면 1월 4일(월)에 지급됩니다.</p>
+
+<p>이 화면의 숫자는 12월 22일 08:40 기준입니다. 화면에 "오늘 몫은 밤 11시 지나면 더해져요"라고 적혀 있듯, 오늘 하루의 적립은 밤 11시가 지나야 더해집니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 49일 수익 흐름 — 첫 입금 38,680원에서 1,212,654원까지</h2>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b128/b128-2-flow.png" alt="파이업 49일 수익 흐름 도표 — 11-03 1일째 0원에서 시작, 11-20 18일째 첫 입금 38,680원, 12-14 42일째 609,574원, 12-18 46일째 794,871원, 12-19 47일째 815,059원, 12-21 49일째 1,176,621원(세미프로 달성), 12-22 50일째 1,212,654원" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">11월 3일(1일째)부터 12월 22일(50일째)까지 제 계정 '내 적립' 화면에 찍힌 누적 수익 흐름입니다. 11-20의 38,680원은 총 수익이 아니라 첫 입금(11월 11일 40,000원 출금 신청의 세후 금액)입니다.</p>
+
+<p>11월 3일 시작했을 때 총 수익은 0원이었습니다. 첫 입금은 11월 20일 14시 17분에 찍힌 <b>38,680원</b>입니다. 11월 11일 40,000원을 출금 신청하면서 3.3%인 1,320원이 원천징수된 금액입니다.</p>
+
+<p>두 번째 입금은 12월 18일 13시 55분에 찍힌 <b>319,110원</b>입니다. 12월 7일 330,000원 출금 신청분에서 3.3%인 10,890원이 빠진 금액으로, 첫 입금 38,680원의 8.25배입니다.</p>
+
+<p>계정 화면에 찍힌 누적 수익은 이렇게 올라왔습니다. 12월 14일(42일째) 609,574원으로 60만 원을 넘었고, 12월 18일(46일째) 794,871원, 12월 19일(47일째) 815,059원, 12월 21일(49일째) 1,176,621원, 12월 22일(50일째) 1,212,654원입니다.</p>
+
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:25%;">날짜</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:17%;">일수</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:30%;">총 수익</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:28%;">확정 + 확정 대기</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">11-03</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">1일째</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>0원에서 시작</strong></td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">—</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">11-20</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">18일째</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>첫 입금 38,680원</strong></td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">40,000원 신청 − 3.3%</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">12-14</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">42일째</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>609,574원</strong></td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">60만 원 돌파</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">12-18</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">46일째</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>794,871원</strong></td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">590,621 + 204,250</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">12-19</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">47일째</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>815,059원</strong></td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">597,527 + 217,532</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">12-21</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">49일째</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>1,176,621원</strong></td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">665,015 + 511,606</td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>12-22 08:40</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>50일째</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>1,212,654원</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>693,121 + 519,533</strong></td>
+</tr>
+</tbody>
+</table>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 20px;">각 날짜의 총 수익 = 확정된 수익 + 확정 대기 수익입니다(590,621+204,250=794,871 / 597,527+217,532=815,059 / 665,015+511,606=1,176,621 / 693,121+519,533=1,212,654). 12-22는 08:40 화면 기준이고, 12-14는 확정·대기 구분 없이 총 수익만 확인된 날입니다.</p>
+
+<p>하루 적립은 어느 정도였을까요. 등급 장려금 화면에 찍힌 날짜별 내 적립은 12월 13일 18,953원, 12월 14일 25,441원, 12월 15일 28,106원, 12월 16일 30,121원이었습니다. 등급 장려금은 그날 회사 매출과 나눠 받는 인원에 따라 매일 달라지기 때문에, 이 숫자는 그날 하루의 기록일 뿐 고정 금액이 아닙니다.</p>
+
+<p>49일간의 흐름을 한 줄로 줄이면 이렇습니다. 0원에서 시작해 18일째에 첫 38,680원을 입금받았고, 42일째에 60만 원을 넘었으며, 49일째에 1,176,621원을 찍고 세미프로에 올랐습니다. 50일째인 오늘 08:40 기준 1,212,654원입니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 남자도 가능한 이유 1 — 직접 써 본 제품이라 쓸 말이 있습니다</h2>
+
+<p>제 직업은 아파트 현장 내선전기공입니다. 현장에서 하루 종일 먼지와 땀을 뒤집어쓰고 나면 옷깃이 닿는 어깨 쪽이 유독 신경 쓰였습니다. 붉은기가 올라오고 각질이 일고, 저녁이 되면 가려워서 긁게 되는 날이 많았습니다.</p>
+
+<p>2년 넘게 피부과를 다니며 연고와 주사를 받아 봤지만, 주사를 맞아도 그때뿐이고 자국만 남았습니다. 반쯤 포기한 상태였습니다.</p>
+
+<p>그러다 2026년 11월 3일 파이업을 시작하면서 룰루뷰 화장품을 직접 써 보게 됐습니다. 신경 쓰이는 어깨부터 잡아 보자고 고른 게 인퓨젠 방아 티 쿨 다운 바디 미스트, 인퓨젠 방아 티 아이스 소르베 크림, 엔케이셀 리본 크림 3종입니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b128/b128-3-shoulder.jpg" alt="어깨 피부 비교 사진 — 위는 2026년 12월 19일, 아래는 2026년 11월 4일 같은 각도. 11월 4일에는 붉게 올라온 부위와 각질이 뚜렷했고 12월 19일에는 같은 자리가 한결 잔잔해졌습니다" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">2026년 11월 4일(아래)과 12월 19일(위) 같은 각도로 찍은 제 어깨입니다. 11월 4일에는 붉게 올라온 부위와 각질이 뚜렷했고, 12월 19일에는 같은 자리가 한결 잔잔해졌습니다. 45일 동안 직접 쓴 뒤 남긴 개인 기록이고, 개인별 체감은 다를 수 있습니다.</p>
+
+<p>순서는 단순했습니다. 샤워 후 물기를 가볍게 털어낸 상태에서 ① 바디 미스트로 열감과 가려움을 가라앉히고, ② 아이스 소르베 크림으로 촉촉함을 채운 뒤, ③ 리본 크림으로 보습막을 덮는 3단계입니다. 낮에 가려움이 올라올 때마다 바디 미스트를 한 번 더 뿌려 줬습니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b128/b128-4-mist.jpg" alt="인퓨젠 방아 티 쿨 다운 바디 미스트 200ml 실사 — 뿌옇게 비치는 반투명 용기에 역립 펌프가 달려 있습니다" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">집에서 직접 찍은 인퓨젠 방아 티 쿨 다운 바디 미스트 200ml입니다. 뿌옇게 비치는 반투명 용기에 역립 펌프가 달려 있어 거꾸로 들어도 분사가 됩니다.</p>
+
+<p>바디 미스트는 샤워 직후 목·어깨·팔에 한 번 뿌리고, 등 뒤처럼 손이 닿지 않는 곳은 용기를 거꾸로 들어 뿌렸습니다. 거꾸로 들어도 분사되는 역립 펌프라 혼자서도 등까지 뿌릴 수 있었습니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b128/b128-5-sorbet.jpg" alt="인퓨젠 방아 티 아이스 소르베 크림 50g 실사 — 흰 뚜껑과 연한 연두빛 용기" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">집에서 직접 찍은 인퓨젠 방아 티 아이스 소르베 크림 50g입니다. 뚜껑을 열면 연한 연두빛 크림이 들어 있습니다.</p>
+
+<p>아이스 소르베 크림은 피부에 닿는 순간 샤베트처럼 사르르 녹는 제형입니다. 열감이 올라온 목과 어깨 부위에 얇게 펴 바르면 산뜻하게 마무리됐습니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b128/b128-6-reborn.jpg" alt="엔케이셀 리본 크림 50ml 실사 — 검정 용기에 NK CELL Reborn Cream이라고 적혀 있습니다" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">집에서 직접 찍은 엔케이셀 리본 크림 50ml입니다. 검정 용기에 NK CELL Reborn Cream이라고 적혀 있고, 뚜껑을 열면 노르스름한 고영양 크림이 들어 있습니다.</p>
+
+<p>리본 크림은 시어버터와 식물성 오일 기반의 고영양 리프팅 크림입니다. 앞의 두 제품이 가볍게 마무리하는 쪽이라면, 리본 크림은 보습막을 확실히 덮어 주는 쪽이었습니다.</p>
+
+<p>처음 며칠은 크게 달라지는 게 없어서 반신반의했습니다. 그런데 샤워 후 루틴을 매일 반복해 45일이 지난 12월 19일, 11월 4일 사진과 같은 각도로 다시 찍어 비교해 보니 붉은기와 각질, 가려움이 한결 잔잔해져 있었습니다. 이 글은 어디까지나 제 개인 경험담이고, 이 제품들은 질병의 예방과 치료를 위한 의약품이 아닌 화장품입니다.</p>
+
+<p>화장품을 잘 아는 전문가여야 크리에이터를 한다고 생각했는데, 제 경우는 반대였습니다. 현장에서 2년 넘게 겪은 어깨 고민이 있었고, 그걸 직접 풀어 본 기록이 글이 됐습니다. 남자라서 어색할 것 같았던 지점은 오히려 직접 겪어 본 사람이라는 쪽에서 채워졌습니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 남자도 가능한 이유 2 — 퇴근 후 5분, 짧은 루틴이라 끊기지 않습니다</h2>
+
+<p>파이업을 하면서 하루에 많은 시간을 쏟은 날은 없었습니다. 현장 일이 끝나고 집에 돌아오면 샤워 뒤 3단계를 바르는 것, 그리고 그날 쓴 내용을 사진 한두 장과 짧은 글로 남기는 것까지 합쳐 5분 안팎입니다.</p>
+
+<p>파이업은 활동기여 5가지 중 하루 1가지만 하면 그날 활동이 인정됩니다. 노트북·컴퓨터로 프로그램을 켜 두거나, SNS에 홍보글을 쓰면서 링크를 붙이는 식입니다. 제 경우는 샤워 후 루틴과 어깨 기록을 짧게 올리는 쪽이었습니다.</p>
+
+<p>긴 글을 쓸 시간이 없어도 됐고, 매일 다른 걸 할 필요도 없었습니다. 같은 시간에 같은 순서로 바르고, 같은 형식으로 짧게 남기니 현장 일정이 바빠도 끊기지 않았습니다.</p>
+
+<p>남자라서 화장품 얘기를 길게 쓰는 게 어색하게 느껴질 수 있습니다. 그런데 5분이면 끝나는 기록은 어색함보다 꾸준함이 이겼습니다. 49일을 채운 건 한 번의 큰 결심이 아니라 매일의 짧은 반복이었습니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 남자도 가능한 이유 3 — 7일 뒤 확정되며 쌓이는 누적 구조</h2>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b128/b128-7-grade.jpg" alt="2026년 12월 17일 내 등급 장려금 내역 — 2026-11-03~12-17 45일 누계 494,322원(확정 381,081원·대기 113,241원), 12-16 30,121원, 12-15 28,106원, 12-14 25,441원, 12-13 18,953원" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">2026년 12월 17일 제 계정의 등급 장려금 내역입니다. 2026년 11월 3일~12월 17일 45일 누계 494,322원(확정 381,081원·대기 113,241원)이 찍혀 있습니다. 표의 등급당 풀과 날짜별 내 적립은 그날 하루의 예시이고, 등급 장려금은 그날 회사 매출과 나눠 받는 인원에 따라 매일 달라집니다.</p>
+
+<p>파이업 수익은 한 군데에서만 나오지 않습니다. ① 세트 소개 30,000원 정액(계정당 1회) ② 링크 적립 6%(내 링크로 들어온 분이 48시간 안에 결제하면 금액의 6%, 세트 제외) ③ 등급 장려금 풀의 5%(활동과 상관없이 매일 지급) ④ 기여 장려금 매일 5%(그날 홍보·판매에 기여한 크리에이터에게 지급) — 이 네 갈래입니다.</p>
+
+<p>이 중 매일 쌓이는 쪽이 등급 장려금입니다. 11월 3일부터 11월 30일까지 28일간 등급 장려금 누계는 249,345원(확정 167,556원·대기 81,789원)이었고, 12월 17일까지 45일간은 494,322원(확정 381,081원·대기 113,241원)으로 늘었습니다.</p>
+
+<p>구조의 핵심은 '바로 들어오는 돈이 아니라 7일 뒤 확정되는 돈'이라는 점입니다. 매출이 생긴 날부터 7일 뒤인 8일차가 시작되는 전날 밤 11시에 확정되고, 확정된 금액은 줄지 않습니다. 출금을 신청하면 3.3%를 원천징수한 뒤 지급되는데, 12월 22일 화면에는 '출금 시 01월 04일(월) 지급'으로 적혀 있습니다.</p>
+
+<p>그래서 49일 동안의 기록이 전부 통장에 찍힌 건 아니지만, 확정 693,121원과 확정 대기 519,533원으로 계정에 남아 있습니다. 하루하루가 사라지지 않고 다음 주의 확정 금액으로 이어지는 구조라, 남자든 여자든 꾸준히 쌓은 시간이 그대로 남습니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ "화장품 크리에이터는 여성분만?" — 제 계정이 답입니다</h2>
+
+<p>화장품 크리에이터라고 하면 여성분들이 많이 활동하는 건 맞습니다. 그래서 "남자가 화장품 크리에이터를 해도 되나요?"라는 질문이 자연스럽게 나옵니다.</p>
+
+<p>제 계정은 건설업 현장에서 내선전기 일을 하는 남자 계정입니다. 그 계정이 11월 3일 시작해 49일 만에 세미프로에 올랐고, 50일째인 12월 22일 08:40 기준 누적 수익 1,212,654원을 찍었습니다.</p>
+
+<p>필요했던 건 화장품에 대한 해박한 지식이 아니라, 2년 넘게 고민했던 어깨를 직접 케어한 기록과 매일 짧게 남기는 습관이었습니다. 남자도 충분히 활동하고 올라갈 수 있다는 걸, 이 글에 적은 숫자가 대신 보여 줍니다.</p>
+
+<p>물론 사람마다 조건과 활동량이 다르고, 적립 금액은 매일 달라지며 회사가 금액을 보장하지 않습니다. 그래도 49일 동안 제 계정 화면에 찍힌 숫자는 어떤 말보다 분명했습니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">정리 — 숫자 여덟 줄</h2>
+
+<p>1. 2026년 11월 3일을 1일째로 세면 12월 21일이 49일째이고, 이날까지 파이업 세미프로에 올랐습니다. 12월 22일 50일째인 오늘부터 세미프로 수익이 찍히기 시작합니다.</p>
+
+<p>2. 12월 22일 08:40 기준 누적 수익 1,212,654원 = 확정된 수익 693,121원 + 확정 대기 수익 519,533원입니다.</p>
+
+<p>3. 출금·전환 가능액 323,121원 = 확정 693,121원 − 그동안 출금 신청한 370,000원(11월 11일 40,000원 + 12월 7일 330,000원). 지급 예정일은 1월 4일(월)입니다.</p>
+
+<p>4. 첫 입금은 11월 20일 38,680원(40,000원 신청 − 3.3% 1,320원), 두 번째 입금은 12월 18일 319,110원(330,000원 신청 − 3.3% 10,890원)으로 8.25배가 됐습니다.</p>
+
+<p>5. 누적 수익 흐름은 42일째(12월 14일) 609,574원 → 46일째(12월 18일) 794,871원 → 47일째(12월 19일) 815,059원 → 49일째(12월 21일) 1,176,621원 → 50일째(12월 22일) 1,212,654원입니다.</p>
+
+<p>6. 남자도 가능한 이유 하나는 실사용입니다. 아파트 현장 내선전기공이 2년 넘게 고민한 어깨에 인퓨젠 바디 미스트 → 아이스 소르베 크림 → 엔케이셀 리본 크림 3단계를 45일 직접 써 보고 남긴 기록이 콘텐츠가 됐습니다.</p>
+
+<p>7. 이유 둘은 짧은 루틴, 이유 셋은 누적 구조입니다. 활동기여 5가지 중 하루 1가지와 샤워 뒤 3단계면 충분했고, 적립은 7일 뒤 확정되어 계정에 쌓입니다. 등급 장려금 누계는 11월 3일~30일 249,345원에서 45일(12월 17일) 494,322원으로 늘었습니다.</p>
+
+<p>8. 화장품 크리에이터는 여성만의 일이 아닙니다. 49일 세미프로, 50일째 1,212,654원은 2026년 12월 22일 08:40 제 계정 화면에 찍힌 숫자입니다.</p>
+
+<div style="border-top:1px solid #dddddd; margin-top:32px; padding-top:18px;">
+<p style="color:#6b7280; font-size:13px; margin:0 0 8px;">같이 보면 좋은 글</p>
+<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://ufssdf987.blogspot.com/2026/12/2-45-11-412-19-5.html" style="color:#b91c1c; text-decoration:underline;">2년 넘게 피부과를 다녀도 좀처럼 잡히지 않던 어깨, 45일 룰루뷰 루틴 뒤 한결 차분해졌습니다</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/319110-38680-825-47-815059-5-3.html" style="color:#b91c1c; text-decoration:underline;">파이업 47일 815,059원｜입금 319,110원, 38,680원의 8.25배</a></p>
+</div>
+
+<hr style="border:0; border-top:1px solid #e5e7eb; margin:56px 0 44px;">
+
+<div style="margin:0 0 8px; padding:0 2px;">
+<p style="color:#9ca3af; font-size:12px; letter-spacing:1px; margin:0 0 18px;">─ 여기부터는 참고 안내 ─</p>
+<p style="color:#374151; font-size:15px; line-height:1.85; margin:0 0 16px;">파이업 조건·수익 구조와 실계좌 숫자는 <a href="https://ufssdf987-creator.github.io/skin-pieup/" style="color:#b91c1c; font-weight:bold; text-decoration:underline;">파이업 조건·수익 구조 보기(추천 코드 BTETPK9Z) →</a>에 정리해 뒀습니다. 가입은 무료이고, 적립은 크리에이터 세트 365,000원 결제·승인 뒤부터 시작됩니다.</p>
+</div>
