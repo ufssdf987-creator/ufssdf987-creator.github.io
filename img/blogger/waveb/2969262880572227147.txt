@@ -1,0 +1,138 @@
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">한눈에 보기</h2>
+
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:26%;">구분</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:74%;">내용</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">발생</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:74%;">1년 이상 출근율 80% 이상이면 15일 · 3년 이상부터 2년마다 1일 가산(최대 25일)</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">수당 계산</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:74%;">1일 통상임금 × 남은 일수 · 월 통상임금 300만 원이면 1일 114,833원, 5일 574,165원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">소멸 조건</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:74%;">회사가 <strong>서면 사용촉진 절차</strong>를 기한 안에 밟아야 수당 없이 소멸 · 미이행이면 수당 지급</td>
+</tr>
+</tbody>
+</table>
+
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">※ 2026년 12월 23일 기준, 근로기준법 제60조·제61조와 고용노동부 행정해석을 바탕으로 정리했습니다. 회계연도·입사일 기준에 따라 발생일이 달라집니다.</p>
+
+
+<style>.pb-t{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0;}.pb-t th,.pb-t td{border:1px solid #4a4a4a;padding:8px;text-align:left;vertical-align:top;}.pb-t th{background:#2b2b2b;color:#fff;font-weight:700;}</style><p>1년 동안 80% 이상 출근한 근로자에게는 연차 15일이, 3년 이상 근속하면 2년마다 1일이 더해져 최대 25일까지 발생합니다.</p><p>연차는 발생일부터 1년 안에 쓰지 않으면 소멸하지만, 회사가 법이 정한 사용촉진 절차를 밟지 않았다면 미사용수당을 받을 수 있습니다.</p><p>12월에 남은 연차 일수와 내 1일 통상임금을 먼저 확인해 보세요.</p><div style="text-align:center;margin:18px 0 8px;"><img alt="근속별 연차 일수와 미사용수당 기준을 정리한 요약 카드" src="https://ufssdf987-creator.github.io/img/blogger/blogger-annualleave-2026.png" style="max-width:100%;height:auto;border-radius:10px;" /><p style="font-size:13px;margin:6px 0 0;opacity:.7;">핵심 숫자만 모은 요약 카드입니다. 근거와 계산은 아래 본문에 있습니다.</p></div><h2>1. 근속별 연차 일수</h2><table class="pb-t"><tr><th>계속 근로기간</th><th>연차 일수</th><th>근거</th></tr><tr><td>1년 미만</td><td>1개월 개근 시 1일(최대 11일)</td><td>근로기준법 제60조 제2항</td></tr><tr><td>1년 이상(출근율 80% 이상)</td><td>15일</td><td>제60조 제1항</td></tr><tr><td>3년 이상</td><td>16일부터 2년마다 1일 가산</td><td>제60조 제4항</td></tr><tr><td>21년 이상</td><td>25일(법정 한도)</td><td>제60조 제4항</td></tr></table><p>1년 미만 근무자는 한 달을 개근할 때마다 다음 달에 1일이 생깁니다. 입사 1년이 되면 15일이 새로 발생하므로, 첫해에 쌓이는 연차는 결과적으로 최대 11일입니다.</p><p>5인 미만 사업장과 4주 평균 주 15시간 미만 근무자는 연차 규정이 적용되지 않습니다.</p><h2>2. 미사용수당은 얼마일까</h2><p>연차수당은 '1일 통상임금 × 남은 연차 일수'로 계산합니다. 월 통상임금 300만 원, 주 40시간 근무자라면 1일 통상임금은 300만 원 ÷ 209시간 × 8시간 = 114,833원입니다.</p><table class="pb-t"><tr><th>월 통상임금</th><th>1일 통상임금</th><th>5일</th><th>10일</th><th>15일</th></tr><tr><td>250만 원</td><td>95,694원</td><td>478,470원</td><td>956,940원</td><td>1,435,410원</td></tr><tr><td>300만 원</td><td>114,833원</td><td>574,165원</td><td>1,148,330원</td><td>1,722,495원</td></tr><tr><td>400만 원</td><td>153,110원</td><td>765,550원</td><td>1,531,100원</td><td>2,296,650원</td></tr></table><p>계산에 쓰는 통상임금에는 기본급과 고정 수당이 들어갑니다. 상여금처럼 지급 조건이 붙은 돈이 포함되는지는 회사 규정과 판례에 따라 달라질 수 있습니다.</p><h2>3. 사용촉진, 이 절차를 다 밟아야 수당이 사라집니다</h2><p>미사용 연차를 수당 없이 소멸시키려면 회사가 두 단계를 모두 서면으로 진행해야 합니다. 한 단계라도 빠지거나 기한을 넘기면 미사용분은 수당 지급 대상입니다.</p><table class="pb-t"><tr><th>단계</th><th>1년 이상 근로자</th><th>1년 미만 근로자</th></tr><tr><td>1차 촉구</td><td>소멸 6개월 전 기준 10일 이내 서면 촉구</td><td>1년 되기 3개월 전 기준 10일 이내</td></tr><tr><td>근로자 통보</td><td>촉구받은 날부터 10일 이내 사용 시기 통보</td><td>같음</td></tr><tr><td>2차 통보</td><td>소멸 2개월 전까지 사용자가 시기 지정·서면 통보</td><td>1년 되기 1개월 전까지</td></tr></table><p>회계연도 기준으로 12월 31일에 연차가 소멸하는 회사라면, 6개월 전인 6월 말까지 1차 촉구가 있었는지가 핵심입니다. 구두 안내나 사내 공지 한 번으로는 효력이 인정되기 어렵습니다.</p><h2>4. 퇴사할 때와 소멸시효</h2><p>퇴사하면 남은 연차는 전부 수당으로 정산됩니다. 사용촉진은 계속 근무를 전제로 한 제도라 퇴사로 쓸 수 없게 된 연차에는 적용되지 않습니다.</p><p>연차수당은 임금이므로 소멸시효가 3년입니다. 기준일은 연차 발생일이 아니라, 1년이 지나 사용하지 못한 것이 확정된 다음 날입니다.</p><p>입사 1년차라면 남은 연차를 먼저 확인하세요. 1년 미만 기간에 생긴 연차는 입사 1년이 되는 날까지 쓰지 않으면 사용권이 소멸하고, 그때까지 회사가 사용촉진을 했다면 수당 없이 사라질 수 있습니다.</p><p>반대로 회사가 촉구만 하고 실제로는 지정한 날 출근시켜 일을 시켰다면, 수당 지급 의무가 되살아납니다. 형식만 갖춘 촉진은 인정되지 않습니다.</p><p>회계연도 기준으로 연차를 운영하는 회사는 1월 1일에 연차가 새로 생깁니다. 입사일 기준이라면 내가 입사한 달에 연차가 갱신되므로, 12월은 회사마다 의미가 다릅니다. 먼저 우리 회사가 어느 쪽인지 확인하는 것이 순서입니다.</p><p>남은 연차가 많다면 12월에 몰아 쓰기보다 일주일에 하루씩 미리 잡아 두는 편이 좋습니다. 연말에는 팀 일정이 겹치기 쉬워 원하는 날짜를 못 잡을 수 있고, 촉진 절차가 끝난 뒤에는 회사가 지정한 날짜에 쉬어야 할 수도 있습니다.</p><p>수당을 청구할 때는 근로계약서, 급여명세서, 연차 잔여일수가 확인되는 자료를 모아 두세요. 미사용 일수와 산정 기준을 서면으로 남겨 두면 회사와 확인할 때도 빠르게 정리됩니다.</p><h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 12월 연차 정산 5분 체크리스트</h2>
+<div style="background:#fff7f4; border:1px solid #f3cfc2; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 22px; padding:18px 20px;">
+<p style="color:#c2410c; font-size:13px; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">수당을 놓치지 않으려면 이 순서로 확인하세요</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 급여명세서·사내 인사시스템에서 <strong>남은 연차 일수</strong> 확인</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 우리 회사 연차 기준이 <strong>회계연도</strong>인지 <strong>입사일</strong>인지 확인</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 근로기준법 제60조의 법정 일수와 내 발생 일수 대조</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 회사가 사용촉진을 <strong>서면</strong>으로, 기한 안에 했는지 확인</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 미사용 일수 × 1일 통상임금으로 수당 계산</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0;">☑ 미지급이면 근로계약서·급여명세서·연차 내역을 모아 고용노동부 1350 상담</p>
+</div>
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 사용촉진 이행 여부에 따른 수당 지급 의무</h2>
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:42%;">회사가 한 일</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:22%;">수당 지급 의무</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:36%;">근거</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:42%;">기한 안에 1차 서면 촉구 + 2차 시기 지정 통보</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:22%;">없음(사용촉진 성립)</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:36%;">근로기준법 제61조</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:42%;">구두·사내 공지로만 촉구</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:22%;">있음</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:36%;">서면 요건 미충족</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:42%;">촉구만 하고 근로자 통보·시기 지정 없음</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:22%;">있음</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:36%;">절차 미이행</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:42%;">퇴사로 쓰지 못하게 된 연차</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:22%;">있음</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:36%;">사용촉진 적용 제외</td>
+</tr>
+</tbody>
+</table>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">※ 회사가 촉구만 하고 실제 지정일에도 출근시켜 일을 시켰다면 수당 지급 의무가 되살아납니다.</p>
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 자주 묻는 질문 Q&amp;A</h2>
+
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 회사가 "12월 31일까지 다 쓰라"고 공지했는데 수당을 못 받나요?</p>
+<p style="margin:0 0 12px;">사내 공지 한 번만으로는 사용촉진으로 인정되기 어렵습니다. <strong>1차 서면 촉구(소멸 6개월 전 10일 이내)</strong>, 근로자의 사용 시기 통보, <strong>2차 시기 지정 서면 통보(소멸 2개월 전까지)</strong>가 기한 안에 이뤄져야 수당 없이 소멸합니다.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 회계연도 기준인데 12월에 연차가 사라지나요?</p>
+<p style="margin:0 0 12px;">회계연도 기준 회사는 보통 1월 1일에 연차가 새로 생기고 그해 12월 31일에 소멸합니다. 입사일 기준이면 입사한 달에 갱신되므로 12월의 의미가 달라집니다. 먼저 우리 회사가 어느 쪽인지 확인하세요.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 아르바이트도 연차가 생기나요?</p>
+<p style="margin:0 0 12px;">5인 이상 사업장이면서 4주 평균 주 15시간 이상 일하면 연차가 생깁니다. 주 15시간 미만이거나 5인 미만 사업장이면 연차 규정이 적용되지 않습니다.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 연차수당을 못 받으면 언제까지 청구할 수 있나요?</p>
+<p style="margin:0 0 12px;">연차수당은 임금이므로 소멸시효가 <strong>3년</strong>입니다. 기준일은 연차 발생일이 아니라 그 연차를 쓰지 못한 것이 확정된 다음 날입니다.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 통상임금은 어떻게 계산하나요?</p>
+<p style="margin:0 0 12px;">통상임금은 기본급과 고정 수당을 합한 금액입니다. 시급은 월 통상임금을 209시간으로 나누고, 1일 통상임금은 시급에 8시간을 곱합니다. 상여금처럼 지급 조건이 붙은 돈은 회사 규정과 판례에 따라 포함 여부가 달라질 수 있습니다.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 회사가 지정한 날에 연차를 써야 하나요?</p>
+<p style="margin:0 0 12px;">2차 시기 지정 통보가 적법하게 이뤄졌다면 회사가 지정한 날짜에 쉬어야 합니다. 다만 그 전에 근로자가 10일 안에 사용 시기를 통보했다면 회사는 그 시기를 존중해야 하므로, 촉구를 받으면 먼저 내 일정을 서면으로 통보하세요.</p>
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 통상임금 계산 3단계(월 300만 원 예시)</h2>
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:24%;">순서</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:42%;">계산</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:34%;">결과</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:24%;">1. 월 통상임금</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:42%;">기본급 + 고정 수당</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:34%;">3,000,000원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:24%;">2. 시급</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:42%;">월 통상임금 ÷ 209시간</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:34%;">14,354원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:24%;">3. 1일 통상임금</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:42%;">시급 × 8시간</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:34%;">114,833원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:24%;">4. 남은 연차 5일</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:42%;">1일 통상임금 × 5일</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:34%;">574,165원</td>
+</tr>
+</tbody>
+</table>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">※ 209시간은 주 40시간 근무자의 월 평균 유급시간(주휴 8시간 포함)입니다.</p>
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 주의사항</h2>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 22px; padding:16px 18px;">
+<p style="color:#111111; font-size:14px; font-weight:700; margin:0 0 8px;">계산할 때 자주 틀리는 부분</p>
+<ul style="color:#374151; font-size:14px; line-height:1.8; margin:0; padding-left:18px;">
+<li>통상임금에는 기본급과 고정 수당이 들어가며, 상여금 포함 여부는 회사 규정과 판례에 따라 달라질 수 있습니다.</li>
+<li>입사 1년 미만 기간에 생긴 연차는 입사 1년이 되는 날까지 쓰지 않으면 사용권이 소멸합니다.</li>
+<li>회사가 지정한 날 출근시켜 일을 시켰다면 형식만 갖춘 촉진으로 인정되지 않습니다.</li>
+<li>급여명세서·근로계약서·연차 잔여일수 자료를 서면으로 남겨 두세요.</li>
+<li>연차 운영 방식(회계연도·입사일 기준)은 회사 규정을 함께 확인해야 합니다.</li>
+</ul>
+</div>
+<h2>5. 공식 확인 경로 네 단계</h2><table class="pb-t"><tr><th>순서</th><th>할 일</th><th>확인처</th></tr><tr><td>1</td><td>내 연차 잔여일수 확인</td><td>급여명세서·사내 인사시스템</td></tr><tr><td>2</td><td>법정 일수와 비교</td><td>국가법령정보센터 근로기준법 제60조·제61조</td></tr><tr><td>3</td><td>미사용 일수·수당을 서면으로 문의</td><td>회사 인사·총무</td></tr><tr><td>4</td><td>미지급 시 상담·진정</td><td>고용노동부 1350 · 노동포털</td></tr></table><div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:5px solid #ff7357; border-radius:12px; margin:28px 0 18px; padding:16px 18px;">
+<p style="color:#111111; font-size:15px; font-weight:700; margin:0 0 8px;">공식 출처 및 기준일</p>
+<p style="color:#374151; font-size:13px; line-height:1.8; margin:0 0 6px;"><strong>기준일</strong> · 2026년 12월 23일</p>
+<ul style="color:#374151; font-size:13px; line-height:1.8; margin:0 0 8px; padding-left:18px;">
+<li>근로기준법 제60조·제61조(법제처 국가법령정보센터)</li>
+<li>고용노동부 연차유급휴가·연차수당 안내 · 상담 1350</li>
+<li>고용노동부 노동포털</li>
+</ul>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0;">※ 이 글은 일반 정보이며, 연차 운영 방식과 통상임금 범위에 따라 금액이 달라질 수 있습니다. 회사 규정과 근로계약을 함께 확인하고, 분쟁은 고용노동부 상담을 이용하세요.</p>
+</div>
+<div style="border-top:1px solid #dddddd; margin-top:22px; padding-top:14px;">
+<p style="color:#6b7280; font-size:13px; margin:0 0 8px;">관련 계산기 · 관련 글</p>
+<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://ufssdf987-creator.github.io/leave-pay/" style="color:#b91c1c; text-decoration:underline;">연차수당 계산기</a> · <a href="https://ufssdf987.blogspot.com/2026/12/12-1-114832-300-209-5-574160.html" style="color:#b91c1c; text-decoration:underline;">12월 연차수당 1일 114,832원｜월 300만 원이면 5일 574,160원</a></p>
+</div>
+<h2>함께 보면 좋은 글</h2><ul><li><a href="https://ufssdf987.blogspot.com/2026/12/2026-10320-2156880-4.html">2026년 시급 10,320원｜최저임금과 주휴수당 계산</a></li><li><a href="https://ufssdf987.blogspot.com/2026/11/2026-1-6-60486-8100.html">퇴직금·실업급여, 내 돈 얼마인지 계산</a></li><li><a href="https://ufssdf987.blogspot.com/2026/11/2026-300.html">2026 육아휴직급여·부모급여·아동수당</a></li></ul><p style="font-size:12px;color:#9ca3af;margin:18px 0 0;">※ 2026년 12월 1일 기준, 근로기준법 제60조·제61조(2026.10.8. 시행)와 고용노동부 행정해석을 근거로 정리했습니다. 연차 운영 방식(회계연도·입사일 기준)에 따라 발생일과 소멸일이 달라질 수 있으니 회사 규정을 함께 확인하세요.</p>

@@ -1,0 +1,138 @@
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">한눈에 보기</h2>
+
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:26%;">구분</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:74%;">내용</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">지원금</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:74%;">1인 <strong>15만 원</strong> · 청소년기(2008~2013년생)·준고령기(1962~1966년생)는 1만 원 추가해 16만 원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">사용 기한</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:74%;"><strong>2026년 12월 31일</strong>까지 · 미사용분 이월·현금 교환 불가</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">확인·문의</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:74%;">누리집·앱 <strong>나의 마이카드</strong>에서 잔액 확인 · 고객센터 1544-3412</td>
+</tr>
+</tbody>
+</table>
+
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">※ 2026년 12월 23일 기준, 문화체육관광부·한국문화예술위원회 문화누리카드 2026년 안내를 정리했습니다.</p>
+
+
+<style>.pb-t{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0;}.pb-t th,.pb-t td{border:1px solid #4a4a4a;padding:8px;text-align:left;vertical-align:top;}.pb-t th{background:#2b2b2b;color:#fff;font-weight:700;}</style><p>2026년 문화누리카드는 1인당 15만 원, 청소년기(2008~2013년생)와 준고령기(1962~1966년생)는 1만 원을 더해 16만 원이 충전됩니다.</p><p>쓰지 않은 금액은 2026년 12월 31일까지만 쓸 수 있고, 이월도 현금 교환도 되지 않습니다.</p><p>잔액은 문화누리카드 누리집이나 앱의 '나의 마이카드'에서 바로 확인할 수 있습니다.</p><div style="text-align:center;margin:18px 0 8px;"><img alt="2026 문화누리카드 지원금액과 사용 기한을 정리한 요약 카드" src="https://ufssdf987-creator.github.io/img/blogger/blogger-mnuri-2026.png" style="max-width:100%;height:auto;border-radius:10px;" /><p style="font-size:13px;margin:6px 0 0;opacity:.7;">핵심 숫자만 모은 요약 카드입니다. 근거와 계산은 아래 본문에 있습니다.</p></div><h2>1. 2026년 문화누리카드 한눈에</h2><table class="pb-t"><tr><th>항목</th><th>2026년 기준</th><th>메모</th></tr><tr><td>지원금</td><td>1인 15만 원</td><td>청소년·준고령은 1만 원 추가</td></tr><tr><td>대상</td><td>6세 이상 기초생활수급자·차상위계층</td><td>2020.12.31. 이전 출생자</td></tr><tr><td>발급 기간</td><td>2026.2.2.~11.30.</td><td>주민센터·누리집·앱·ARS</td></tr><tr><td>사용 기한</td><td>2026.12.31.</td><td>기간 내 미사용분 자동 소멸</td></tr><tr><td>문의</td><td>1544-3412</td><td>문화누리카드 고객센터</td></tr></table><p>2025년에 카드를 발급받고 3만 원 이상 쓴 이력이 있으면, 자격이 유지되는 경우 별도 신청 없이 자동으로 충전됩니다. 충전 여부는 문자 안내와 누리집에서 확인할 수 있습니다.</p><p>올해 처음 대상이 됐다면 11월 30일까지 발급 신청을 마쳐야 했습니다. 기한이 지났더라도 주민센터에 문의해 볼 수는 있지만, 지자체 예산이 소진되면 발급 자체가 조기 마감되므로 내년에는 2월 초에 바로 신청하는 편이 안전합니다.</p><h2>2. 쓸 수 있는 곳과 안 되는 곳</h2><table class="pb-t"><tr><th>분야</th><th>되는 곳</th><th>안 되는 곳</th></tr><tr><td>문화예술</td><td>공연·전시·영화·도서·음반·사진관</td><td>학원·예술교육 수강료</td></tr><tr><td>관광</td><td>철도·고속·시외버스·숙박·테마파크·온천</td><td>일반 여행용품 구매</td></tr><tr><td>체육</td><td>스포츠 관람·체육시설·체육용품</td><td>마트·백화점·다이소</td></tr><tr><td>온라인</td><td>가맹 온라인 예매처</td><td>쿠팡·G마켓 등 전자상거래</td></tr></table><p>가맹점인지 헷갈리면 누리집의 가맹점 검색이나 앱의 '내 위치 검색'으로 주변 가맹점을 확인하면 됩니다. 네이버 지도에서 '내 주변 문화누리카드 가맹점'을 검색해도 됩니다.</p><p>영화는 가맹 극장에서 관람료 할인으로, 도서는 주요 서점에서 구매 할인으로 쓸 수 있고, 프로스포츠 관람료와 놀이공원 입장권에도 적용됩니다. 할인율은 가맹점마다 다르니 결제 전에 안내를 확인하세요.</p><p>남은 금액이 적다면 12월에 도서 한두 권이나 영화 관람으로 정리하는 방법이 가장 간단합니다. 결제 취소가 어려운 시기이니, 금액이 애매하면 일부만 결제해 잔액을 남기지 않는 편이 좋습니다.</p><p>대상 여부가 헷갈리면 복지로나 주민센터에서 기초생활수급자·차상위계층 자격을 확인할 수 있습니다. 같은 세대에 살아도 카드는 개인별로 발급되니, 대상자가 두 명이면 각각 신청해야 두 사람 몫이 들어옵니다.</p><p>12월 말에는 가맹점 결제가 몰립니다. 공연·영화는 미리 예매해 두면 현장 대기 없이 쓸 수 있고, 숙박·철도처럼 날짜를 골라야 하는 상품은 취소 규정을 먼저 확인하세요. 사용내역은 결제 후 바로 반영되지 않을 수 있으니 잔액은 하루 뒤 다시 확인하는 편이 정확합니다.</p><p>카드를 잃어버렸다면 주민센터에서 재발급 받을 수 있습니다. 다만 재발급 전에 잔액을 먼저 사용해야 충전금을 잃지 않습니다. 유효기간이 남아 있어도 재발급이 필요한 경우가 있으니, 카드 앞면의 기간을 한 번 확인해 두세요.</p><h2>3. 12월에 특히 조심할 세 가지</h2><p>첫째, 12월 20일 이후 결제 취소는 피하는 편이 좋습니다. 취소·환불은 영업일 기준 3~5일이 걸려 사용 기한이 지나면 그 금액을 다시 쓸 수 없습니다.</p><p>둘째, 카드는 본인만 쓸 수 있습니다. 양도·매매는 부정사용으로 처리될 수 있습니다. 셋째, 잔액이 남아 있어도 다음 해로 넘어가지 않습니다.</p><table class="pb-t"><tr><th>상황</th><th>결과</th><th>대응</th></tr><tr><td>12월 29일 결제 후 31일 취소</td><td>환불이 1월로 넘어가 소멸</td><td>12월 20일 이후 취소 자제</td></tr><tr><td>카드 유효기간 만료</td><td>결제 불가</td><td>주민센터·온라인 재발급</td></tr><tr><td>카드 없이 결제</td><td>간편결제 등록으로 가능</td><td>NH페이·네이버페이에 카드 등록</td></tr></table><h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 12월 마지막 주, 잔액 정리 5단계 체크리스트</h2>
+<div style="background:#fff7f4; border:1px solid #f3cfc2; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 22px; padding:18px 20px;">
+<p style="color:#c2410c; font-size:13px; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">문화누리카드 잔액을 남기지 않으려면</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 문화누리카드 누리집·앱의 <strong>나의 마이카드</strong>에서 잔액 확인</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 앱의 <strong>내 위치 검색</strong>으로 집 근처 가맹점 확인</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 온라인 예매처의 영화·공연 날짜와 잔여 좌석 확인</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 결제 전 가맹점별 할인율과 사용 가능 품목 안내 확인</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0;">☑ 12월 20일 이후 결제 취소는 피하고, 남은 금액은 도서·영화 등으로 마무리</p>
+</div>
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 남은 잔액별 정리 예시</h2>
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:20%;">남은 잔액(예시)</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:42%;">정리 방법(예시)</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:38%;">확인할 점</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:20%;">1만 원 이하</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:42%;">도서 1권 또는 영화 1편 할인</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:38%;">가맹점별 할인율, 차액 결제 가능 여부</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:20%;">1만~3만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:42%;">도서 2~3권, 프로스포츠 관람 1경기</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:38%;">온라인 예매 수수료가 별도인지</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:20%;">3만~8만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:42%;">공연 1편, 테마파크 입장권</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:38%;">취소·환불 규정과 사용 기한</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:20%;">8만 원 이상</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:42%;">철도·숙박 등 날짜 지정 상품</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:38%;">예약 취소 시 환불 기한</td>
+</tr>
+</tbody>
+</table>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">※ 정리 방법은 예시이며, 가맹점별 할인율·결제 조건은 달라질 수 있습니다. 결제 전 가맹점 안내를 확인하세요.</p>
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 자주 묻는 질문 Q&amp;A</h2>
+
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 올해 쓰지 못한 금액은 내년으로 넘어가나요?</p>
+<p style="margin:0 0 12px;">넘어가지 않습니다. 문화누리카드 충전금은 해당 연도 <strong>12월 31일까지만</strong> 사용할 수 있고, 남은 금액은 자동 소멸합니다. 현금으로 바꿀 수도 없습니다.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 가족이 두 명이면 카드 한 장으로 합쳐 쓸 수 있나요?</p>
+<p style="margin:0 0 12px;">카드는 대상자 1명마다 따로 발급되고 <strong>본인만</strong> 쓸 수 있습니다. 같은 세대에 살아도 개인별로 신청·사용해야 두 사람 몫이 모두 들어옵니다.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 남은 금액이 적을 때는 어디에 쓰는 게 좋나요?</p>
+<p style="margin:0 0 12px;">도서 한두 권이나 영화 1편이 가장 간단합니다. 다만 결제 취소·환불은 영업일 기준 3~5일이 걸려 사용 기한을 넘길 수 있으니 12월 20일 이후에는 취소가 필요한 결제를 피하세요.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 카드를 잃어버리면 잔액도 사라지나요?</p>
+<p style="margin:0 0 12px;">주민센터에서 재발급받으면 충전금은 유지됩니다. 다만 재발급 전에 잔액을 먼저 사용해 두는 편이 안전하고, 카드 앞면의 유효기간도 함께 확인하세요.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 잔액이 안 보이거나 결제가 취소됐는데요?</p>
+<p style="margin:0 0 12px;">결제 내역은 바로 반영되지 않을 수 있으니 하루 뒤 다시 확인하고, 그래도 다르면 문화누리카드 고객센터(1544-3412)에 문의하세요. 결제를 취소하면 영업일 기준 3~5일이 걸려 연말에는 기한을 넘길 수 있으니 취소는 일찍 하세요.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 올해 대상이 아닌데 내년에는 신청할 수 있나요?</p>
+<p style="margin:0 0 12px;">기초생활수급자·차상위계층 자격을 유지하거나 새로 갖추게 되면 다음 해 신청 대상이 될 수 있습니다. 발급은 보통 2월 초에 시작되고 예산이 소진되면 조기 마감되므로, 내년에는 2월 초에 바로 신청하세요.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 결제할 때 카드 실물이 꼭 있어야 하나요?</p>
+<p style="margin:0 0 12px;">가맹 온라인 예매처에서는 NH페이·네이버페이 등에 문화누리카드를 등록해 간편결제로 쓸 수 있습니다. 현장 결제는 카드 실물을 쓰는 가맹점이 많으니, 온라인 결제 전 앱에서 카드를 미리 등록해 두세요.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 사용 내역과 잔액은 어디서 보나요?</p>
+<p style="margin:0 0 12px;">문화누리카드 누리집(mnuri.kr)이나 앱의 <strong>나의 마이카드</strong>에서 잔액과 사용 내역을 확인할 수 있습니다. 결제 직후에는 바로 반영되지 않을 수 있으니 하루 뒤 다시 확인하고, 차이가 나면 고객센터(1544-3412)에 문의하세요.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 가맹점이 맞는지 미리 확인하려면요?</p>
+<p style="margin:0 0 12px;">문화누리카드 누리집의 가맹점 찾기나 앱의 내 위치 검색으로 주변 가맹점을 확인할 수 있고, 네이버 지도에서 내 주변 문화누리카드 가맹점을 검색해도 됩니다. 가게에 가기 전에 전화로 사용 가능 여부를 한 번 확인하면 헛걸음을 줄일 수 있습니다.</p>
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 12월 마지막 주 일정표</h2>
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:24%;">시기</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:76%;">할 일</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:24%;">12월 20일 전</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:76%;">취소·변경이 필요할 수 있는 예매와 결제를 이때까지 마무리</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:24%;">12월 24~26일</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:76%;">도서·영화·공연 등 남은 금액 결제</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:24%;">12월 29~30일</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:76%;">앱에서 잔액과 사용내역 재확인(결제 반영은 하루 뒤)</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:24%;">12월 31일</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:76%;">마지막 사용 가능일 · 24시 이후 남은 금액 자동 소멸</td>
+</tr>
+</tbody>
+</table>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">※ 날짜는 2026년 12월 기준 사용 기한(12월 31일)에 맞춘 예시 일정입니다.</p>
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 주의사항</h2>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 22px; padding:16px 18px;">
+<p style="color:#111111; font-size:14px; font-weight:700; margin:0 0 8px;">12월에 특히 조심할 점</p>
+<ul style="color:#374151; font-size:14px; line-height:1.8; margin:0; padding-left:18px;">
+<li>카드는 본인만 쓸 수 있습니다. 양도·매매는 부정사용으로 처리될 수 있습니다.</li>
+<li>12월 31일 24시가 지나면 남은 금액은 자동 소멸하며 이월·현금 교환은 되지 않습니다.</li>
+<li>12월 20일 이후 결제 취소는 환불이 1월로 넘어가 소멸할 수 있습니다.</li>
+<li>결제 직후 잔액이 바로 반영되지 않을 수 있으니 하루 뒤 다시 확인하세요.</li>
+<li>잔액이 애매하면 일부만 결제해 잔액을 남기지 않는 편이 좋습니다.</li>
+</ul>
+</div>
+<h2>4. 공식 확인 경로 네 단계</h2><table class="pb-t"><tr><th>순서</th><th>할 일</th><th>확인처</th></tr><tr><td>1</td><td>문화누리카드 누리집 접속·본인 인증</td><td>mnuri.kr</td></tr><tr><td>2</td><td>나의 마이카드에서 잔액·사용내역 확인</td><td>누리집·모바일 앱</td></tr><tr><td>3</td><td>주변 가맹점 검색 후 결제</td><td>가맹점 찾기·내 위치 검색</td></tr><tr><td>4</td><td>잔액·발급 문의</td><td>1544-3412</td></tr></table><div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:5px solid #ff7357; border-radius:12px; margin:28px 0 18px; padding:16px 18px;">
+<p style="color:#111111; font-size:15px; font-weight:700; margin:0 0 8px;">공식 출처 및 기준일</p>
+<p style="color:#374151; font-size:13px; line-height:1.8; margin:0 0 6px;"><strong>기준일</strong> · 2026년 12월 23일</p>
+<ul style="color:#374151; font-size:13px; line-height:1.8; margin:0 0 8px; padding-left:18px;">
+<li>문화체육관광부·한국문화예술위원회 문화누리카드 2026년 사업 안내</li>
+<li>문화누리카드 누리집(mnuri.kr) · 고객센터 1544-3412</li>
+<li>지자체 문화누리카드 발급·사용 안내</li>
+</ul>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0;">※ 지원금·발급 기한·사용처는 지자체 예산과 가맹점 사정에 따라 달라질 수 있습니다. 본인 자격과 잔액은 주민센터나 공식 누리집에서 확인하세요.</p>
+</div>
+<div style="border-top:1px solid #dddddd; margin-top:22px; padding-top:14px;">
+<p style="color:#6b7280; font-size:13px; margin:0 0 8px;">관련 계산기 · 관련 글</p>
+<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://ufssdf987-creator.github.io/hidden-money/" style="color:#b91c1c; text-decoration:underline;">숨은 돈 통합 조회 체크리스트</a> · <a href="https://ufssdf987.blogspot.com/2026/12/1-12-4.html" style="color:#b91c1c; text-decoration:underline;">카드포인트 1원도 계좌로 들어옵니다｜12월 숨은 돈 4곳</a></p>
+</div>
+<h2>함께 보면 좋은 글</h2><ul><li><a href="https://ufssdf987.blogspot.com/2026/11/12-31-70-30.html">12월 31일에 닫히는 겨울 난방비 지원금｜에너지바우처</a></li><li><a href="https://ufssdf987.blogspot.com/2026/11/12-1-2026.html">12월 1일이 지나면 못 받습니다｜근로·자녀장려금</a></li><li><a href="https://ufssdf987.blogspot.com/2026/11/44-1-36402026-k-60.html">지하철 44번 타면 1만 3,640원｜K-패스</a></li></ul><p style="font-size:12px;color:#9ca3af;margin:18px 0 0;">※ 2026년 12월 1일 기준, 문화체육관광부·한국문화예술위원회와 지자체 문화누리카드 안내(2026년 지원금 15만 원, 발급 2.2.~11.30., 사용 12.31.까지)를 근거로 정리했습니다. 생애주기 추가 지원은 예산 소진 시 조기 마감될 수 있습니다.</p>

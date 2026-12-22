@@ -1,0 +1,176 @@
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">한눈에 보기</h2>
+
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:26%;">구분</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:74%;">내용</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">사용 기간</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:74%;">구매 후 <strong>5~8년</strong> · 10년이 넘었거나 피복이 상했으면 교체 검토</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">온도·시간</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:74%;">취침 시 <strong>40~45도 이하</strong> · 타이머 2~3시간 · 얇은 시트 한 장</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">전원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:74%;">벽 콘센트 <strong>단독</strong> 사용 · 멀티탭에 난로와 함께 꽂지 않기</td>
+</tr>
+</tbody>
+</table>
+
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">※ 2026년 12월 23일 기준, 한국전기안전공사·제품안전정보센터·한국소비자원 안내를 바탕으로 정리했습니다.</p>
+
+
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin:0 0 26px;background:#fafafa;"><p style="margin:0;font-size:13px;letter-spacing:.1em;color:#6b7280;">핵심 요약 카드</p><div style="text-align:center;margin:14px 0 18px;"><img alt="전기장판·전기요 안전 기준 여섯 가지를 정리한 요약 카드" src="https://ufssdf987-creator.github.io/img/blogger/blogger-heatingpad-card.png" style="max-width:100%;height:auto;border-radius:10px;" /></div><p>전기요 사고는 대부분 열선이 꺾인 채 접어 둔 제품, 또는 난로와 같은 콘센트에 함께 꽂아 둔 자리에서 시작됩니다.</p><p>제품 수명 5~8년, 취침 온도 40~45도 이하, 전원은 벽 콘센트 단독. 이 세 가지만 지켜도 겨울철 전기요 사고의 상당 부분을 막을 수 있습니다.</p><p>아래 표에서 우리 집 제품이 어디에 해당하는지 먼저 확인해 보세요.</p><table class="pb-t"><tr><th>확인 항목</th><th>기준</th><th>어디서 보나</th></tr><tr><td>사용 기간</td><td>구매 후 5~8년</td><td>제품 라벨·보증서의 제조연월</td></tr><tr><td>열선 상태</td><td>꺾임·눌어붙음·부분 발열 없음</td><td>펼친 상태에서 손으로 훑어보기</td></tr><tr><td>취침 설정</td><td>40~45도 이하, 타이머 2~3시간</td><td>온도조절기 표시창</td></tr><tr><td>전원 연결</td><td>벽 콘센트 단독 사용</td><td>멀티탭에 난로와 함께 꽂혀 있는지</td></tr><tr><td>안전인증</td><td>KC 인증번호 표시</td><td>제품 라벨 → 제품안전정보센터 조회</td></tr></table><h2>우리 집 전기요는 한 달에 몇 kWh 쓸까</h2><p>전기요는 1인용 60W 안팎부터 2인용 200W 이상까지 차이가 큽니다. 라벨에 적힌 소비전력으로 한 달 사용량을 계산하면 아래와 같습니다.</p><table class="pb-t"><tr><th>소비전력</th><th>하루 8시간</th><th>한 달(30일)</th></tr><tr><td>60W</td><td>0.48kWh</td><td>14.4kWh</td></tr><tr><td>100W</td><td>0.80kWh</td><td>24.0kWh</td></tr><tr><td>200W</td><td>1.60kWh</td><td>48.0kWh</td></tr></table><p>고지서에서 1kWh당 단가를 확인해 곱하면 우리 집 금액이 나옵니다. 같은 사용량이라도 누진 구간이 높은 달은 단가가 올라가니, 겨울에는 사용량 자체를 줄이는 편이 확실합니다.</p><h2>공식 확인 경로 네 단계</h2><table class="pb-t"><tr><th>순서</th><th>할 일</th><th>확인처</th></tr><tr><td>1</td><td>제품 라벨에서 KC 인증번호와 제조연월 확인</td><td>전기요·전기장판 라벨</td></tr><tr><td>2</td><td>인증번호로 안전인증 정보 조회</td><td>제품안전정보센터(safetykorea.kr)</td></tr><tr><td>3</td><td>같은 제품의 리콜·안전성 조사 이력 확인</td><td>같은 사이트 리콜 게시판</td></tr><tr><td>4</td><td>이상 징후는 제조사 고객센터 점검 요청, 분쟁은 상담 접수</td><td>소비자상담센터 1372</td></tr></table><h2>함께 보면 좋은 글</h2><ul><li><a href="https://ufssdf987.blogspot.com/2026/11/blog-post_24.html">멀티탭 과부하 화재 예방법</a></li><li><a href="https://ufssdf987.blogspot.com/2026/11/3_0594479917.html">누전차단기 자가 점검 방법</a></li><li><a href="https://ufssdf987.blogspot.com/2026/11/3_01810009647.html">겨울철 전기히터·온풍기 전기요금</a></li></ul><p style="font-size:12px;color:#9ca3af;margin:14px 0 0;">※ 2026년 12월 1일 기준, 제품안전정보센터·한국전기안전공사·한국소비자원 공식 안내를 참고해 정리했습니다. 제품마다 표시 기준이 다를 수 있으니 사용 전 제품 라벨과 설명서를 함께 확인하세요.</p></div><p>겨울이면 거실 소파와 아이 방 침대에 전기장판과 전기요가 하나씩 놓입니다. 난방비를 아끼려는 선택으로는 합리적이지만, 전기요는 매일 피부에 닿고 밟히고 접히는 제품이라 관리가 소홀해지기 쉽습니다. 실제로 겨울철 전기 화재 원인에는 전기장판과 전기요가 꾸준히 이름을 올립니다.</p>
+<div style="text-align:center;"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj9ObQQswJLYxvulr2lzWztw0-HX9ODbFhgsheuZtj_auwnQ3A2JxTDGpTGhN08o9W7oilTrkYE1RPkhIZ0tMAXP-bEpgdhvp1GwUTt4LJhFtapJiGgT7IyOLEDko-yn7DuSa-NlNYB2JQ3gEdah07ap8A5bYgqQ6Fn_b1uHFBOc7kWswyuGsJ0unsIMI8/s1672/post5-blanket.png" width="100%" style="max-width:800px;height:auto;" alt="정리된 침대 위 전기장판과 온도조절기를 표현한 일러스트" /></div>
+<h2>1. 전기요가 위험해지는 순간</h2>
+<ul>
+<li><strong>접어서 보관할 때</strong> — 열선이 꺾이면 안쪽 구리선이 끊어지고, 그 자리에서만 열이 집중됩니다. 다음 겨울에 펴서 쓰면 그 부분이 타는 경우가 많습니다.</li>
+<li><strong>라텍스·메모리폼 위에서 사용할 때</strong> — 열이 빠져나가지 못하고 축적됩니다.</li>
+<li><strong>두꺼운 이불을 여러 겹 덮을 때</strong> — 마찬가지로 열이 갇힙니다.</li>
+<li><strong>무거운 물건을 올려두거나 반려동물이 물었을 때</strong> — 피복이 상하면 합선 위험이 생깁니다.</li>
+<li><strong>구매한 지 10년이 넘은 제품</strong> — 열선과 절연 피복이 노후됩니다. 전기요의 권장 사용 기간은 대개 5~8년입니다.</li>
+</ul>
+<h2>2. 화재보다 흔한 것이 저온화상입니다</h2>
+<p>40~45도의 낮은 온도라도 같은 부위에 오래 닿으면 피부가 서서히 손상되는 저온화상이 생깁니다. 잠든 상태에서는 통증을 늦게 느끼기 때문에 더 위험합니다. 특히 피부가 얇은 아이와 어르신, 당뇨나 혈액순환 질환이 있는 분은 주의가 필요합니다.</p>
+<ul>
+<li>취침 시에는 타이머를 2~3시간으로 맞추거나 자동 꺼짐 기능을 사용합니다.</li>
+<li>온도는 가장 낮은 단계부터 올리고, 피부에 직접 닿는 곳에 얇은 시트를 한 장 깝니다.</li>
+<li>아이 방은 보호자 침실보다 온도를 낮게, 그리고 아이가 온도조절기를 만지지 않게 배치합니다.</li>
+</ul>
+<h2>3. 올바르게 쓰는 7가지</h2>
+<ol>
+<li>사용 전에 펴서 열선이 꺾인 자국, 눌어붙은 부분, 피복이 벗겨진 곳이 없는지 눈으로 확인합니다.</li>
+<li>온도조절기 위에 이불이나 베개를 올리지 않습니다. 발열부가 막히면 오작동합니다.</li>
+<li>전원은 벽 콘센트에 직접 꽂습니다. 멀티탭에 난로와 함께 꽂으면 용량이 부족할 수 있습니다.</li>
+<li>물을 흘린 경우 즉시 전원을 뽑고 완전히 말린 뒤 사용합니다.</li>
+<li>임신 중이거나 심장 질환이 있는 경우 사용 전 의료진과 상담합니다.</li>
+<li>장시간 외출 시에는 반드시 전원을 뽑습니다.</li>
+<li>이상한 냄새, 변색, 일부만 따뜻해지는 증상이 있으면 바로 사용을 중단합니다.</li>
+</ol>
+<h2>4. 보관과 세탁</h2>
+<p>보관할 때는 접지 말고 돌돌 말아 통에 넣습니다. 세탁은 제품 표시사항을 따르고, 물세탁이 안 되는 제품은 물티슈나 마른 천으로 닦습니다. 완전히 건조하지 않은 채 보관하면 곰팡이와 절연 열화의 원인이 됩니다.</p>
+<h2>5. 사용 전 1분 체크리스트</h2>
+<p>① 피복이 벗겨진 곳은 없는지 ② 열선이 꺾인 자국이 있는지 ③ 온도조절기가 정상으로 켜지는지 ④ 콘센트와 플러그가 뜨겁지 않은지 ⑤ 아이가 만질 수 있는 자리에 있는지. 이 다섯 가지만 확인해도 대부분의 사고는 예방할 수 있습니다.</p>
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 자주 묻는 질문 Q&amp;A</h2>
+
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 전기요를 접어서 보관하면 왜 위험한가요?</p>
+<p style="margin:0 0 12px;">열선이 꺾이면 안쪽 구리선이 끊어지거나 그 자리에서만 열이 집중됩니다. 다음 겨울에 펴서 쓰면 그 부분이 눌어붙거나 타는 경우가 많습니다. 보관은 접지 말고 돌돌 말아 통에 넣으세요.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 저온화상은 어느 정도 온도에서 생기나요?</p>
+<p style="margin:0 0 12px;">40~45도의 낮은 온도라도 같은 부위에 오래 닿으면 피부가 서서히 손상됩니다. 잠든 상태에서는 통증을 늦게 느껴 더 위험하므로 취침 시 40~45도 이하, 타이머 2~3시간, 얇은 시트 한 장을 깔아 직접 접촉을 피하세요.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 전기요는 몇 년쯤 쓰고 바꿔야 하나요?</p>
+<p style="margin:0 0 12px;">권장 사용 기간은 대개 5~8년입니다. 구매한 지 10년이 넘었거나 열선 자국·피복 벗겨짐·일부만 따뜻해지는 증상이 있으면 아깝더라도 교체하는 편이 안전합니다.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 임신 중이거나 심장 질환이 있으면 써도 되나요?</p>
+<p style="margin:0 0 12px;">사용 전에 의료진과 상담하세요. 임신부, 심장 질환자, 피부가 얇은 아이와 어르신, 당뇨나 혈액순환 질환이 있는 분은 저온화상과 체온 관련 위험을 함께 살펴야 합니다.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 전기요와 전기장판은 뭐가 다른가요?</p>
+<p style="margin:0 0 12px;">전기요는 몸 위에 덮는 형태, 전기장판은 침대나 바닥에 까는 형태입니다. 둘 다 열선 제품이라 접지 말고 보관하기, 벽 콘센트 단독 사용, 40~45도 이하와 타이머 사용이라는 관리 원칙은 같습니다.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 세탁은 어떻게 하나요?</p>
+<p style="margin:0 0 12px;">제품 표시사항을 따르세요. 물세탁이 안 되는 제품은 물티슈나 마른 천으로 닦고, 완전히 건조한 뒤 보관해야 곰팡이와 절연 열화를 막을 수 있습니다. 온도조절기와 플러그가 젖은 채로 전원을 넣지 마세요.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 전기요를 켜 둔 채 외출해도 되나요?</p>
+<p style="margin:0 0 12px;">장시간 외출 시에는 반드시 전원을 뽑으세요. 타이머가 있더라도 제품 고장이나 주변 천·이불이 닿는 상황까지 막아 주지는 않습니다. 외출 전 코드를 뽑고, 돌아와서 상태를 확인한 뒤 다시 켜는 습관이 안전합니다.</p>
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 이상 증상별 원인과 대처</h2>
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:26%;">증상</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:32%;">의심 원인</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:42%;">할 일</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">일부만 따뜻함</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:32%;">열선 꺾임·단선</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:42%;">즉시 사용 중단·교체</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">탄 냄새·변색</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:32%;">과열·피복 손상</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:42%;">전원 뽑고 교체</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">플러그가 뜨거움</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:32%;">접촉 불량·과부하</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:42%;">벽 콘센트 단독 사용 여부 확인</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">온도조절기 오작동</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:32%;">내부 부품 노후</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:42%;">제조사 고객센터 점검</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">누전차단기 내려감</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:32%;">누전·습기</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:42%;">전원 뽑고 점검 의뢰</td>
+</tr>
+</tbody>
+</table>
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 소비전력별 한 달 전기요금 예시</h2>
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:20%;">소비전력</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:32%;">한 달(30일·하루 8시간)</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:24%;">kWh당 120원 가정</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:24%;">kWh당 200원 가정</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:20%;">60W</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:32%;">14.4kWh</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:24%;">약 1,730원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:24%;">약 2,880원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:20%;">100W</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:32%;">24.0kWh</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:24%;">약 2,880원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:24%;">약 4,800원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:20%;">200W</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:32%;">48.0kWh</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:24%;">약 5,760원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:24%;">약 9,600원</td>
+</tr>
+</tbody>
+</table>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">※ kWh당 단가는 비교를 위한 가정이며, 실제 요금은 누진 구간과 다른 가전의 사용량에 따라 달라집니다.</p>
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 시즌 끝 보관·내년 꺼내기 체크리스트</h2>
+<div style="background:#fff7f4; border:1px solid #f3cfc2; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 22px; padding:18px 20px;">
+<p style="color:#c2410c; font-size:13px; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">전기요를 거둘 때와 다시 꺼낼 때</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 전원을 뽑고 완전히 식힌 뒤 <strong>접지 말고 돌돌 말아</strong> 통에 보관</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 보관 전 먼지·물기 제거, 완전히 건조했는지 확인</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 내년에 펴서 열선 꺾임·눌어붙은 자국·피복 벗겨짐 확인</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ KC 인증번호와 제조연월 확인, 5~8년 지났으면 교체 검토</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 온도조절기 정상 작동과 타이머·자동 꺼짐 기능 확인</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0;">☑ 벽 콘센트 단독 사용, 멀티탭에 난로와 함께 꽂지 않기</p>
+</div>
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 주의사항</h2>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 22px; padding:16px 18px;">
+<p style="color:#111111; font-size:14px; font-weight:700; margin:0 0 8px;">사용 전 꼭 확인할 것</p>
+<ul style="color:#374151; font-size:14px; line-height:1.8; margin:0; padding-left:18px;">
+<li>라텍스·메모리폼 위에서 쓰거나 두꺼운 이불을 여러 겹 덮으면 열이 빠져나가지 못합니다.</li>
+<li>무거운 물건을 올리거나 반려동물이 물게 두지 마세요. 피복이 상하면 합선 위험이 생깁니다.</li>
+<li>물을 흘리면 즉시 전원을 뽑고 완전히 말린 뒤 사용합니다.</li>
+<li>제품 라벨의 KC 인증번호와 제조연월을 확인하고, 리콜 이력은 제품안전정보센터에서 조회하세요.</li>
+<li>아이 방은 온도조절기를 아이 손이 닿지 않는 곳에 두세요.</li>
+</ul>
+</div>
+<h2>정리</h2>
+<p>전기요는 '싸고 편한 난방'이 아니라 '관리가 필요한 전기 제품'입니다. 특히 5년이 넘은 제품이라면 올해 한 번 꼼꼼히 살펴보고, 열선이 상했다면 아깝더라도 교체하는 편이 안전합니다.</p><div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:5px solid #ff7357; border-radius:12px; margin:28px 0 18px; padding:16px 18px;">
+<p style="color:#111111; font-size:15px; font-weight:700; margin:0 0 8px;">공식 출처 및 기준일</p>
+<p style="color:#374151; font-size:13px; line-height:1.8; margin:0 0 6px;"><strong>기준일</strong> · 2026년 12월 23일</p>
+<ul style="color:#374151; font-size:13px; line-height:1.8; margin:0 0 8px; padding-left:18px;">
+<li>한국전기안전공사 전기요·전기장판 안전 사용 안내</li>
+<li>제품안전정보센터(safetykorea.kr) KC 인증·리콜 정보</li>
+<li>한국소비자원 소비자상담센터 1372</li>
+</ul>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0;">※ 제품마다 표시 기준과 사용 조건이 다를 수 있으니 사용 전 제품 라벨과 설명서를 함께 확인하세요.</p>
+</div>
+<div style="border-top:1px solid #dddddd; margin-top:22px; padding-top:14px;">
+<p style="color:#6b7280; font-size:13px; margin:0 0 8px;">관련 계산기 · 관련 글</p>
+<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://ufssdf987-creator.github.io/utility-bill/" style="color:#b91c1c; text-decoration:underline;">전기요금 계산기</a> · <a href="https://ufssdf987.blogspot.com/2026/11/220v20a4400w.html" style="color:#b91c1c; text-decoration:underline;">건조기·식기세척기·인덕션, 우리 집 콘센트가 감당할까?</a></p>
+</div>
+<div style="text-align:left;border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin:26px 0 10px;background:#fafafa;"><p style="margin:0 0 6px;font-size:12px;color:#6b7280;">무료 계산기</p><p style="margin:0 0 8px;font-size:16px;font-weight:700;color:#111827;">전기요·전기장판 한 달 요금, 얼마나 나올까요?</p><p style="margin:0 0 14px;font-size:14px;line-height:1.7;color:#374151;">소비전력과 하루 사용 시간만 넣으면 우리 집 전기요 한 달 요금과 누진 구간이 바로 나옵니다.</p><p style="margin:0;"><a href="https://ufssdf987-creator.github.io/winter-power/" style="display:inline-block;background:#111827;color:#fff;font-size:14px;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:8px;">겨울 전기요금 계산기 열기 →</a></p></div>
+ 

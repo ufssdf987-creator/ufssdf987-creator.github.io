@@ -1,0 +1,168 @@
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">한눈에 보기</h2>
+
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:26%;">구분</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:74%;">내용</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">위험 시점</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:74%;">기온이 <strong>영하 5도 아래</strong>로 내려가면 실외 노출 배관·계량기함부터 얼기 시작</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">외출 전 3가지</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:74%;">보일러 <strong>외출 모드(10~15도)</strong> · 베란다 창문 닫기 · 노출 배관 보온재 겹쳐 감기</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">해동 순서</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:74%;">수전 열어 두기 → 따뜻한 물수건·헤어드라이어 약풍 → <strong>끓는 물 금지</strong> · 균열 의심 시 메인 밸브 잠그고 신고</td>
+</tr>
+</tbody>
+</table>
+
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">※ 2026년 12월 23일 기준, 기상청 한파 예보·행정안전부 겨울철 수도관 동파 예방 안내와 한국가스안전공사 보일러 안전 안내를 바탕으로 정리했습니다.</p>
+
+
+<p>기온이 영하 5도 아래로 내려가면 수도관과 보일러 배관이 얼기 시작합니다. 동파는 갑자기 찾아오지 않고, 평소에 관리하지 않은 부분부터 조용히 얼어붙습니다. 문제는 물이 나오지 않는 것으로 끝나지 않는다는 점입니다. 얼어 있던 배관이 녹으면서 압력을 이기지 못하고 갈라지면, 물이 새고 아래층까지 피해가 번집니다.</p>
+<div style="text-align:center;"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhadzFdfGLCxhrJOB23Fqi5d-wSA9NckR2LMx4odjGzMfOreTvtj_18UmXigiAQXj_ALVATdVZDmGGTeaKTcFtISJQ0CcQVhniKd55pg1BxVhkTJfCwhyFKv0vMoU4dIEfqsBK5hhPZ9p9BhrKbIi8fRymqzdOjwnAjFT-G6nJWBUs_-snxIBeuM4zsENM/s1672/post6-pipe.png" width="100%" style="max-width:800px;height:auto;" alt="겨울철 노출 배관 보온과 동파 예방을 표현한 일러스트" /></div>
+<p>겨울마다 반복되는 일이므로, 미리 준비할 수 있는 부분을 정리했습니다.</p>
+<h2>1. 동파는 어디서 시작될까</h2>
+<p>가장 먼저 얼는 곳은 실외에 노출된 부분입니다. 외벽을 타고 올라가는 수도관, 베란다나 다용도실의 수도꼭지, 계량기함, 그리고 창가에 가까운 배관입니다. 단열이 약한 오래된 주택이나 복도식 아파트의 계량기함은 특히 취약합니다.</p>
+<h2>2. 외출 전 5분 점검</h2>
+<ol>
+<li>보일러를 완전히 끄지 말고 '외출 모드'로 둡니다. 실내 온도가 10~15도 아래로 떨어지지 않게 유지하는 것이 핵심입니다.</li>
+<li>장기간 집을 비울 때는 수도 계량기 뒤의 메인 밸브를 잠그고, 남은 물을 빼 줍니다.</li>
+<li>영하 10도 이하가 예상되면 수도꼭지를 아주 약하게 틀어 물이 한 방울씩 흐르게 합니다. 흐르는 물은 잘 얼지 않습니다.</li>
+<li>베란다 창문과 다용도실 문을 닫아 찬 공기가 배관에 닿지 않게 합니다.</li>
+<li>계량기함과 노출 배관에 보온재(에어캡, 보온 테이프)를 감습니다.</li>
+</ol>
+<p>보온재는 틈이 생기면 효과가 크게 떨어집니다. 관을 감을 때 겹치는 부분을 5cm 이상 겹쳐 감고, 테이프로 단단히 고정하세요.</p>
+<h2>3. 전기 열선은 주의해서</h2>
+<p>배관용 전기 열선은 편리하지만, 피복이 벗겨진 상태로 쓰면 누전과 화재 위험이 있습니다. 제품에 물이 닿는 곳에 쓰는 용도인지 확인하고, 오래된 열선은 교체하는 편이 안전합니다. 열선을 여러 개 이어 붙이거나 연장선으로 연결하는 것은 피하세요.</p>
+<h2>4. 얼었을 때 해동 순서</h2>
+<ol>
+<li>먼저 해당 수도꼭지를 열어 둡니다. 얼음이 녹으면서 물이 나갈 곳이 있어야 배관이 터지지 않습니다.</li>
+<li>따뜻한 물수건을 대거나 헤어드라이어를 약한 바람으로 멀리서 쐬며 천천히 녹입니다.</li>
+<li>끓는 물을 갑자기 붓지 않습니다. 급격한 온도 변화는 파손을 부릅니다.</li>
+<li>이미 배관이 갈라졌다면 즉시 메인 밸브를 잠그고, 관리사무소나 전문 업체에 연락합니다.</li>
+</ol>
+<p>해동이 안 되거나 물이 새는 흔적이 보이면 직접 고치려 하지 마세요. 겨울철 누수는 아래층 피해로 이어질 수 있어, 빠른 신고가 오히려 비용을 줄입니다.</p>
+<h2>5. 보일러에서 기억할 것</h2>
+<p>가스 보일러의 배관도 예외가 아닙니다. 온수가 나오지 않거나 보일러가 반복해서 멈춘다면 배관 동결을 의심해야 합니다. 실내 온도를 급격히 올리기보다 18~20도로 유지하고, 장기 외출 시에도 전원을 끄지 않는 것이 좋습니다.</p>
+<style>.pb-t{border-collapse:collapse;width:100%;font-size:14px;margin:18px 0;}.pb-t th,.pb-t td{border:1px solid #4a4a4a;padding:8px;text-align:left;vertical-align:top;}.pb-t th{background:#2b2b2b;color:#fff;font-weight:700;}</style><h2>6. 얼었을 때와 터졌을 때 구분법</h2><p>물이 안 나온다고 모두 터진 것은 아닙니다. 얼었는지 갈라졌는지를 먼저 구분해야 손해를 줄일 수 있어요.</p><table class="pb-t"><tr><th>증상</th><th>상태</th><th>할 일</th></tr><tr><td>수도꼭지를 열면 한 방울씩 나옴</td><td>부분 동결</td><td>수전 열어 두고 서서히 해동</td></tr><tr><td>물이 전혀 안 나오고 소리도 없음</td><td>배관 동결</td><td>수전 열고 헤어드라이어 약풍으로 천천히</td></tr><tr><td>벽·바닥이 젖거나 물소리</td><td>배관 균열</td><td>즉시 메인 밸브 잠그고 신고</td></tr><tr><td>계량기가 계속 돌아감</td><td>누수 진행</td><td>밸브 잠그고 관리사무소·업체 연락</td></tr></table><h2>7. 장기 외출·빈집은 이렇게</h2><table class="pb-t"><tr><th>기간</th><th>할 일</th></tr><tr><td>2~3일</td><td>보일러 외출 모드, 창문 닫기, 수전 약간 열기</td></tr><tr><td>1~2주</td><td>메인 밸브 잠그고 남은 물 빼기, 보일러 10~15도 유지</td></tr><tr><td>한 달 이상</td><td>밸브 잠금·물 빼기, 관리사무소에 부재 알리기</td></tr></table><h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 외출 전 5분 동파 예방 체크리스트</h2>
+<div style="background:#fff7f4; border:1px solid #f3cfc2; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 22px; padding:18px 20px;">
+<p style="color:#c2410c; font-size:13px; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">현관을 나서기 전, 이 7가지만 확인하세요</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 보일러를 끄지 않고 <strong>외출 모드</strong>로 두었나요? 실내 10~15도를 유지합니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 베란다·다용도실 창문과 문을 닫아 찬 공기가 배관에 닿지 않게 했나요?</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 계량기함과 노출 배관에 보온재를 감았고, 이음새를 <strong>5cm 이상 겹쳐</strong> 테이프로 고정했나요?</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 영하 10도 이하 예보라면 수도꼭지를 한 방울씩 흐르게 틀어 두었나요?</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 장기 외출이라면 <strong>메인 밸브를 잠그고 남은 물을 뺐나요?</strong></p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 전기 열선의 피복이 벗겨지지 않았고, 연장선에 이어 쓰지 않았나요?</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0;">☑ 관리사무소에 부재 기간을 알렸나요?</p>
+</div>
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 기온별 행동 기준</h2>
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:20%;">예상 기온</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:40%;">취약 지점</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:40%;">오늘 할 일</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:20%;">영하 5도 이상</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:40%;">외벽 노출 배관, 계량기함</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:40%;">보온재·이음새 점검, 보일러 외출 모드</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:20%;">영하 5~10도</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:40%;">베란다·다용도실 수전, 창가 배관</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:40%;">수전 한 방울씩, 창문 닫기, 보일러 10~15도</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:20%;">영하 10도 이하</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:40%;">오래된 주택 계량기함, 빈집</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:40%;">메인 밸브 잠금·물 빼기, 보일러 10~15도 유지, 부재 알리기</td>
+</tr>
+</tbody>
+</table>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">※ 일 최저기온 예보와 기상청 한파 특보를 기준으로 정리한 행동 기준입니다. 주택 구조와 배관 상태에 따라 조치를 조정하세요.</p>
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 자주 묻는 질문 Q&amp;A</h2>
+
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 보일러를 완전히 꺼 두면 안 되나요?</p>
+<p style="margin:0 0 12px;">꺼 두지 마세요. 실내 온도가 10도 아래로 떨어지면 벽 속 배관부터 얼기 시작합니다. 외출 모드로 두고 실내 10~15도를 유지하는 것이 가장 안전합니다. 장기간 집을 비울 때는 보일러를 10~15도로 두고, 메인 밸브를 잠근 뒤 남은 물을 빼세요.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 수도꼭지는 얼마나 틀어 둬야 하나요?</p>
+<p style="margin:0 0 12px;">영하 10도 이하 예보가 나올 때 <strong>한 방울씩 계속 흐르게</strong> 하면 충분합니다. 흐르는 물은 멈춰 있는 물보다 잘 얼지 않습니다. 많이 틀 필요는 없고, 아주 약하게 흐를 정도면 됩니다.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 얼었는데 끓는 물을 부으면 빨리 녹나요?</p>
+<p style="margin:0 0 12px;">안 됩니다. 급격한 온도 변화는 배관에 금이 가게 합니다. 수전을 열어 둔 채 따뜻한 물수건을 대거나 헤어드라이어를 약한 바람으로 멀리서 쬐며 천천히 녹이세요. 벽이나 바닥이 젖거나 물소리가 들리면 이미 균열이 생긴 것이므로 즉시 메인 밸브를 잠그고 관리사무소나 업체에 연락하세요.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 계량기함 계량기가 계속 돌아가면 어떻게 하나요?</p>
+<p style="margin:0 0 12px;">집 안에서 물을 쓰지 않는데도 계량기가 돌아가면 어딘가에서 물이 새고 있다는 뜻입니다. 메인 밸브를 잠갔을 때 멈추면 집 안 배관, 잠가도 계속 돌면 계량기 이후 공용 배관일 수 있으니 관리사무소에 점검을 요청하세요.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 임대 아파트인데 동파·누수 수리는 누가 하나요?</p>
+<p style="margin:0 0 12px;">보일러 외출 모드, 창문 닫기, 보온재 감기처럼 일상적으로 할 수 있는 예방은 세입자가 챙기고, 배관 균열이나 동파 수리처럼 손쓸 수 없는 고장은 지체 없이 관리사무소와 집주인에게 알리세요. 계약과 원인에 따라 부담 주체가 달라질 수 있으니(민법 제623조) 사진과 연락 기록을 남겨 두면 좋습니다.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 난방은 되는데 온수만 안 나오면요?</p>
+<p style="margin:0 0 12px;">보일러 배관이나 온수 배관이 언 상태일 수 있습니다. 온수 수전을 열어 둔 채 따뜻한 물수건으로 천천히 녹이고, 보일러가 반복해서 멈추거나 온수가 계속 나오지 않으면 가스보일러 업체에 점검을 요청하세요.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 겨울 실내 온도는 몇 도가 좋나요?</p>
+<p style="margin:0 0 12px;">겨울철 실내 적정 온도는 18~20도입니다. 급격히 올리기보다 이 범위로 유지하고, 장기 외출 시에도 전원을 끄지 말고 10~15도로 두는 것이 배관 동파를 막습니다. 난방비까지 아끼려면 문풍지와 두꺼운 커튼으로 열이 빠지는 곳부터 막으세요.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 해동이 잘 안 되면 어떻게 하나요?</p>
+<p style="margin:0 0 12px;">물수건을 따뜻하게 다시 적셔 바꾸면서 30분 이상 천천히 녹여 보세요. 그래도 물이 나오지 않거나 물이 새는 흔적이 보이면 직접 고치려 하지 말고 메인 밸브를 잠근 뒤 관리사무소나 배관 업체에 연락하세요. 풀린 뒤에도 수전을 조금씩 열어 압력을 서서히 올리는 것이 안전합니다.</p>
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 동파 예방 용품과 비용 예시</h2>
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:24%;">용품</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:26%;">대략 비용(2026년 12월 예시)</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:24%;">쓰는 곳</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:26%;">메모</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:24%;">보온재·에어캡</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">5,000~2만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:24%;">노출 배관·계량기함</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">이음새 5cm 이상 겹치기</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:24%;">보온 테이프</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">3,000~1만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:24%;">베란다 수전 연결부</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">접착 상태 수시 확인</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:24%;">배관용 전기 열선</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">2만~5만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:24%;">노출 배관</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">방수·접지 확인, 연장선 금지</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:24%;">계량기함 보온커버</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">1만~2만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:24%;">계량기함</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">검침구는 가리지 않기</td>
+</tr>
+</tbody>
+</table>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">※ 가정용 제품의 온라인 가격대를 참고한 예시이며, 제품과 판매처에 따라 달라집니다.</p>
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 주의사항</h2>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 22px; padding:16px 18px;">
+<p style="color:#111111; font-size:14px; font-weight:700; margin:0 0 8px;">동파 대응에서 조심할 점</p>
+<ul style="color:#374151; font-size:14px; line-height:1.8; margin:0; padding-left:18px;">
+<li>수전을 열어 두지 않은 채 해동하면 배관 안에서 얼음이 녹으며 압력이 올라가 터질 수 있습니다.</li>
+<li>전기 열선은 피복이 벗겨지거나 오래된 제품이면 교체하고, 여러 개를 이어 붙이거나 연장선으로 연결하지 마세요.</li>
+<li>계량기함 단열재는 검침구를 가리지 않도록 감으세요.</li>
+<li>해동 후에도 물이 나오지 않거나 물이 샌다면 다시 밸브를 잠그고 전문가에게 의뢰하세요. 윗집·아래집 누수 피해로 번질 수 있습니다.</li>
+<li>아래층 누수 흔적이 보이면 바로 관리사무소에 알려 피해를 줄이세요.</li>
+</ul>
+</div>
+<h2>정리</h2><p>동파 예방은 거창하지 않습니다. 보일러를 끄지 않고, 노출 배관을 감싸고, 물을 아주 조금 흐르게 하는 세 가지가 대부분을 차지합니다. 한파 예보가 나오는 날 아침에 5분만 투자하면, 겨울 내내 물 걱정을 덜 수 있습니다.</p><div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:5px solid #ff7357; border-radius:12px; margin:28px 0 18px; padding:16px 18px;">
+<p style="color:#111111; font-size:15px; font-weight:700; margin:0 0 8px;">공식 출처 및 기준일</p>
+<p style="color:#374151; font-size:13px; line-height:1.8; margin:0 0 6px;"><strong>기준일</strong> · 2026년 12월 23일</p>
+<ul style="color:#374151; font-size:13px; line-height:1.8; margin:0 0 8px; padding-left:18px;">
+<li>기상청 한파 특보·최저기온 예보</li>
+<li>행정안전부·지자체 겨울철 수도관 동파 예방 안내</li>
+<li>한국가스안전공사 가스보일러 등 겨울철 안전 사용 안내</li>
+</ul>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0;">※ 이 글은 일반적인 동파 예방 안내이며, 주택 구조·배관 상태·보일러 기종에 따라 적용 방법과 결과가 달라질 수 있습니다. 수리가 필요하면 관리사무소나 가스·배관 전문 업체에 의뢰하세요.</p>
+</div>
+<div style="border-top:1px solid #dddddd; margin-top:22px; padding-top:14px;">
+<p style="color:#6b7280; font-size:13px; margin:0 0 8px;">관련 계산기 · 관련 글</p>
+<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://ufssdf987-creator.github.io/winter-power/" style="color:#b91c1c; text-decoration:underline;">겨울 난방비·전기요금 계산기</a> · <a href="https://ufssdf987.blogspot.com/2026/11/vs.html" style="color:#b91c1c; text-decoration:underline;">겨울철 보일러 외출모드 vs 전원 끄기, 실제 가스비 차이</a></p>
+</div>

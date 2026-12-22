@@ -1,0 +1,141 @@
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">한눈에 보기</h2>
+
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:26%;">구분</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:74%;">내용</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">점검</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:74%;"><strong>한 달에 한 번, 3분</strong> · 테스트 버튼을 끝까지 눌러 스위치가 내려가는지 확인</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">정상</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:74%;">딸깍 소리와 함께 스위치가 내려가고 불이 꺼짐 → 스위치를 올려 원상 복구</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:26%;">교체 신호</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:74%;">반응 없음 · 스위치 헐렁 · 변색·탄 냄새 · 설치 15~20년 경과</td>
+</tr>
+</tbody>
+</table>
+
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">※ 2026년 12월 23일 기준, 한국전기안전공사 안내와 가정용 누전차단기 기준(30mA·0.03초)을 정리했습니다.</p>
+
+
+<div style="border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin:0 0 26px;background:#fafafa;"><p style="margin:0;font-size:13px;letter-spacing:.1em;color:#6b7280;">핵심 요약 카드</p><div style="text-align:center;margin:14px 0 18px;"><img alt="누전차단기 자가 점검 기준을 정리한 요약 카드" src="https://ufssdf987-creator.github.io/img/blogger/blogger-elcb-card.png" style="max-width:100%;height:auto;border-radius:10px;" /></div><p>누전차단기는 고장 나도 티가 나지 않습니다. 그래서 테스트 버튼을 직접 눌러 보는 것이 유일한 확인 방법입니다.</p><p>한 달에 한 번, 3분이면 끝납니다. 버튼을 눌렀을 때 스위치가 내려가고 불이 꺼지면 정상입니다.</p><p>먼저 우리 집 분전함에 어떤 차단기가 있는지부터 구분해 두면 원인을 찾기가 훨씬 쉬워집니다.</p><table class="pb-t"><tr><th>차단기</th><th>잡아내는 것</th><th>작동 기준</th></tr><tr><td>배선용 차단기</td><td>과부하·합선</td><td>전류가 정격을 넘으면 차단</td></tr><tr><td>누전차단기</td><td>누설전류(감전)</td><td>가정용 30mA·0.03초에 차단</td></tr><tr><td>겸용 차단기</td><td>과부하 + 누전</td><td>가정 분전함에 흔한 형태</td></tr></table><h2>정상과 이상, 이렇게 구분합니다</h2><table class="pb-t"><tr><th>테스트 버튼을 눌렀을 때</th><th>판정</th><th>할 일</th></tr><tr><td>딸깍 소리와 함께 스위치가 내려가고 불이 꺼짐</td><td>정상</td><td>스위치를 올려 원상 복구</td></tr><tr><td>아무 반응이 없음</td><td>작동 불량</td><td>감전 보호가 안 되므로 교체</td></tr><tr><td>손으로 눌러야 겨우 올라감</td><td>노후 의심</td><td>교체 검토</td></tr><tr><td>몸체 변색·탄 냄새</td><td>과열 흔적</td><td>사용 중단 후 점검 의뢰</td></tr></table><p>차단기를 테이프로 고정하거나 억지로 올려 두는 행동은 보호 장치를 없애는 것과 같습니다. 원인을 찾기 전에는 다시 올리지 마세요.</p><h2>공식 확인 경로 네 단계</h2><table class="pb-t"><tr><th>순서</th><th>할 일</th><th>확인처</th></tr><tr><td>1</td><td>분전함 안쪽 라벨에서 차단기 정격과 제조연월 확인</td><td>분전반 문 안쪽</td></tr><tr><td>2</td><td>테스트 버튼으로 월 1회 작동 확인</td><td>3분이면 충분</td></tr><tr><td>3</td><td>작동하지 않으면 전기안전 상담·점검 요청</td><td>한국전기안전공사 1588-7500</td></tr><tr><td>4</td><td>교체는 전기공사업 등록업체에 의뢰</td><td>직접 작업 금지</td></tr></table><h2>함께 보면 좋은 글</h2><ul><li><a href="https://ufssdf987.blogspot.com/2026/11/blog-post_751.html">정전됐을 때 집에서 먼저 확인할 일</a></li><li><a href="https://ufssdf987.blogspot.com/2026/11/220v20a4400w.html">콘센트가 감당할 수 있는 용량 계산법</a></li><li><a href="https://ufssdf987.blogspot.com/2026/11/blog-post_24.html">멀티탭 과부하 화재 예방법</a></li></ul><p style="font-size:12px;color:#9ca3af;margin:14px 0 0;">※ 2026년 12월 1일 기준, 제품안전정보센터·한국전기안전공사·한국소비자원 공식 안내를 참고해 정리했습니다. 제품마다 표시 기준이 다를 수 있으니 사용 전 제품 라벨과 설명서를 함께 확인하세요.</p></div><p>집 안 분전함을 열면 스위치가 두 종류로 나뉘어 있는 것을 볼 수 있습니다. 하나는 과부하와 합선을 막는 배선용 차단기이고, 다른 하나는 새는 전기를 잡아 주는 누전차단기입니다. 감전 사고와 전기 화재를 막는 마지막 방어선인데도, 대부분의 가정에서는 몇 년 동안 한 번도 눌러 보지 않습니다.</p>
+<div style="text-align:center;"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgR4VbTyes9xqs6xBbSnwbTs_JDlI82a9wYYgjGr9fZ1lbe_4fdWQJJP0Cz5eQnuD_x-Zd8kUzpUuLcpPcqaogEgGBZotHLqv6k-DK4RiBP5H2c8oPY7MiYQkTlYeob8TOodjGctqphfyPnwVporCZ-62KbNfdm2Ui_4oWSd_psmRKerGutnq78dBmgI6Q/s1672/post2-breaker.png" width="100%" style="max-width:800px;height:auto;" alt="분전함의 누전차단기와 테스트 버튼을 표현한 일러스트" /></div>
+<p>누전차단기는 고장 나도 티가 나지 않습니다. 그래서 '작동하는지 확인하는 일'이 유지관리의 전부라고 해도 과언이 아닙니다. 아래 순서대로 하면 3분이면 끝납니다.</p>
+<h2>1. 누전차단기가 하는 일</h2>
+<p>누전차단기는 들어오는 전류와 나가는 전류의 차이를 감시합니다. 전선 피복이 벗겨지거나 젖은 곳으로 전기가 새면 두 값이 달라지는데, 이 차이가 기준(가정용은 보통 30mA)을 넘으면 0.03초 안에 회로를 끊습니다. 사람이 감전되어 몸에 전류가 흐르는 상황에서도 이 속도라면 치명상을 막을 수 있습니다.</p>
+<p>반대로 배선용 차단기는 전류가 너무 많이 흐를 때(과부하, 합선) 내려갑니다. 두 장치가 역할이 다르기 때문에, 누전차단기가 내려간 상황을 '전기를 너무 써서 그렇다'고 넘겨 짚으면 원인을 놓치게 됩니다.</p>
+<h2>2. 한 달에 한 번, 테스트 버튼 점검 순서</h2>
+<ol>
+<li>불을 켜 둔 상태에서 분전함을 엽니다. 누전차단기에는 대개 '테스트' 또는 'TEST'라고 적힌 작은 버튼이 있습니다.</li>
+<li>버튼을 끝까지 눌렀다가 놓습니다. 정상이라면 '딸깍' 소리와 함께 스위치가 아래로 내려가고, 집안 불이 꺼집니다.</li>
+<li>스위치를 위로 올려 원래 상태로 되돌립니다. 이때 다시 올라가고 불이 들어오면 정상입니다.</li>
+<li>버튼을 눌러도 스위치가 내려가지 않으면 그 차단기는 이미 작동하지 않는 상태입니다. 감전 보호가 되지 않는다는 뜻이므로 교체가 필요합니다.</li>
+</ol>
+<p>점검 시기는 한 달에 한 번이면 충분합니다. 다만 컴퓨터나 정수기처럼 갑자기 꺼지면 곤란한 기기가 있다면, 사용하지 않는 시간대에 하시는 편이 좋습니다. 냉장고는 잠깐 꺼져도 큰 문제가 없지만, 작업 중인 문서나 예약 녹화가 있다면 미리 저장해 두세요.</p>
+<h2>3. 차단기가 내려갔을 때 원인 찾는 순서</h2>
+<ol>
+<li>먼저 그 회로에 꽂힌 플러그를 모두 뽑습니다.</li>
+<li>차단기를 올립니다. 올라가면 전기 자체는 정상이고, 문제는 꽂혀 있던 기기나 콘센트 쪽입니다.</li>
+<li>기기를 하나씩 꽂으면서 어느 것을 꽂을 때 다시 내려가는지 확인합니다. 그 기기가 원인입니다.</li>
+<li>모든 플러그를 뽑았는데도 올라가지 않는다면 배선이나 콘센트 내부, 또는 습기로 인한 누전일 수 있습니다. 이때는 임의로 다시 올리지 말고 점검을 받는 편이 안전합니다.</li>
+</ol>
+<p>주의할 점은, 차단기를 테이프로 고정하거나 억지로 올려 두는 행동입니다. 보호 장치가 작동하지 않게 만드는 것이므로 화재로 이어질 수 있습니다.</p>
+<h2>4. 겨울철에 유독 자주 내려가는 이유</h2>
+<p>겨울에는 실내외 온도 차로 창가와 벽에 결로가 생기고, 그 물기가 콘센트나 배선에 닿으면서 누전이 발생하기 쉽습니다. 김장을 하거나 세탁기를 오래 돌릴 때, 가습기를 콘센트 가까이에 둘 때도 같은 일이 생깁니다. 욕실과 주방처럼 물을 쓰는 공간의 콘센트는 방수 커버가 있는 제품을 쓰고, 물이 튀는 자리에는 연장선을 끌어오지 않는 것이 좋습니다.</p>
+<h2>5. 교체를 고민해야 하는 신호</h2>
+<ul>
+<li>테스트 버튼을 눌러도 반응이 없습니다.</li>
+<li>스위치가 헐렁하거나 손으로 눌러야 겨우 올라갑니다.</li>
+<li>차단기 몸체가 변색되었거나 탄 냄새가 납니다.</li>
+<li>설치된 지 15~20년이 넘었습니다. 내부 부품은 시간이 지나면 동작 특성이 달라집니다.</li>
+</ul>
+<p>교체는 분전반 작업이므로 직접 하지 마시고, 한국전기안전공사(1588-7500) 상담이나 자격을 갖춘 전기 공사 업체를 통해 진행하세요. 차단기 한 개 교체는 비용이 크지 않지만, 잘못 만지면 감전 위험이 있습니다.</p>
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 자주 묻는 질문 Q&amp;A</h2>
+
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 테스트 버튼을 눌렀을 때 불이 꺼지면 정상인가요?</p>
+<p style="margin:0 0 12px;">네. 딸깍 소리와 함께 스위치가 내려가고 불이 꺼지면 정상입니다. 다시 스위치를 올려 원상 복구하면 됩니다. 반대로 아무 반응이 없으면 차단기가 작동하지 않는 상태이므로 빨리 교체해야 합니다.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 차단기가 자주 내려가면 전기를 너무 써서인가요?</p>
+<p style="margin:0 0 12px;">아닙니다. 누전차단기는 새는 전류(감전)를 잡는 장치이고, 과부하는 배선용 차단기가 잡습니다. 누전차단기가 내려갔다면 그 회로의 기기·콘센트·습기에서 누전이 생겼는지 플러그를 하나씩 뽑으며 확인하세요.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 테스트 버튼을 얼마나 자주 눌러야 하나요?</p>
+<p style="margin:0 0 12px;">한 달에 한 번이면 충분합니다. 컴퓨터·정수기처럼 갑자기 꺼지면 곤란한 기기가 있다면 사용하지 않는 시간대에 하세요.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 차단기 교체는 직접 해도 되나요?</p>
+<p style="margin:0 0 12px;">분전반 작업은 감전 위험이 있어 직접 하지 마시고, 한국전기안전공사(1588-7500) 상담이나 전기공사업 등록업체에 의뢰하세요.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 차단기가 내려간 상태에서 다시 올려도 되나요?</p>
+<p style="margin:0 0 12px;">그 회로의 플러그를 모두 뽑은 뒤 올려 보는 것까지는 괜찮습니다. 올라가면 꽂혀 있던 기기를 하나씩 확인하세요. 아무것도 꽂지 않았는데 다시 내려가면 억지로 올리지 말고 점검을 받으세요.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 테스트 버튼은 어디에 있나요?</p>
+<p style="margin:0 0 12px;">차단기 몸체에 테스트 또는 TEST라고 적힌 작은 버튼이 있습니다. 그런 버튼이 없는 제품은 누전차단기가 아닐 수 있으니 분전함 라벨과 차단기 표기를 확인하세요.</p>
+<p style="font-weight:700; color:#111111; font-size:15px; line-height:1.7; margin:18px 0 6px;">Q. 플러그를 다 뽑았는데도 차단기가 다시 내려가면요?</p>
+<p style="margin:0 0 12px;">배선·콘센트 내부, 또는 결로·습기로 인한 누전일 수 있습니다. 억지로 다시 올리지 말고 그 회로를 사용하지 않은 채 점검을 의뢰하세요. 다른 회로까지 내려갔다면 분전반 전체를 점검해야 합니다.</p>
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 차단기가 내려갔을 때 원인 찾기 체크리스트</h2>
+<div style="background:#fff7f4; border:1px solid #f3cfc2; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 22px; padding:18px 20px;">
+<p style="color:#c2410c; font-size:13px; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">이 순서로 하나씩 확인하세요</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 그 회로에 꽂힌 플러그를 모두 뽑습니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 차단기를 올립니다. 올라가면 전기 자체는 정상입니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 기기를 하나씩 꽂아 다시 내려가는 기기를 찾습니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">☑ 플러그를 모두 뽑았는데도 안 올라가면 배선·콘센트·습기 누전 → 점검 의뢰.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0;">☑ 차단기를 테이프로 고정하거나 억지로 올려 두지 않습니다.</p>
+</div>
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 겨울에 누전이 잦은 장소와 대처</h2>
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:20%;">장소·상황</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:34%;">흔한 원인</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:46%;">대처</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:20%;">욕실 콘센트</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:34%;">습기·물 튐</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:46%;">방수 커버 사용, 연장선 금지, 15mA 누전차단기 검토</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:20%;">주방</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:34%;">김장·세탁기·가습기 물기</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:46%;">젖은 손 사용을 피하고 플러그 뽑기</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:20%;">창가·베란다</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:34%;">결로</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:46%;">물기 닦고 환기, 콘센트 주변 건조</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:20%;">오래된 가전</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:34%;">피복 노후</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px; width:46%;">사용 중단·교체·점검</td>
+</tr>
+</tbody>
+</table>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">※ 욕실처럼 물이 닿는 곳은 KEC가 요구하는 방적형·접지·15mA 기준을 함께 확인하세요.</p>
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 주의사항</h2>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 22px; padding:16px 18px;">
+<p style="color:#111111; font-size:14px; font-weight:700; margin:0 0 8px;">차단기를 다룰 때</p>
+<ul style="color:#374151; font-size:14px; line-height:1.8; margin:0; padding-left:18px;">
+<li>가정용 누전차단기는 보통 30mA·0.03초에 동작합니다.</li>
+<li>차단기를 테이프로 고정하거나 억지로 올려 두면 보호 장치를 없애는 것과 같습니다.</li>
+<li>설치 후 15~20년이 넘었거나 몸체가 변색·탄 냄새가 나면 교체를 검토하세요.</li>
+<li>분전반 안쪽은 직접 만지지 말고 전기공사업 등록업체에 의뢰하세요.</li>
+<li>정전이 잦은 겨울에는 컴퓨터·정수기 등 민감한 기기를 미리 저장·보호하세요.</li>
+</ul>
+</div>
+<h2>정리</h2>
+<p>누전차단기는 '한 번도 내려간 적이 없다'는 것이 안심할 근거가 되지 못합니다. 고장이 나면 조용히 아무 일도 하지 않기 때문입니다. 달력에 한 달에 한 번 표시해 두고 테스트 버튼을 눌러 보는 것, 그리고 차단기가 내려갔을 때 원인을 하나씩 확인하는 습관. 이 두 가지만으로도 집안 전기 안전은 한 단계 올라갑니다.</p>
+ <div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:5px solid #ff7357; border-radius:12px; margin:28px 0 18px; padding:16px 18px;">
+<p style="color:#111111; font-size:15px; font-weight:700; margin:0 0 8px;">공식 출처 및 기준일</p>
+<p style="color:#374151; font-size:13px; line-height:1.8; margin:0 0 6px;"><strong>기준일</strong> · 2026년 12월 23일</p>
+<ul style="color:#374151; font-size:13px; line-height:1.8; margin:0 0 8px; padding-left:18px;">
+<li>한국전기안전공사(1588-7500) 전기안전 점검 안내</li>
+<li>한국전기설비규정(KEC) 누전차단기 관련 기준(가정용 30mA·0.03초)</li>
+<li>제품안전정보센터 KC 인증 정보</li>
+</ul>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0;">※ 차단기 종류와 회로 구성은 가정마다 다르므로 교체·점검은 자격을 갖춘 업체에 의뢰하세요.</p>
+</div>
+<div style="border-top:1px solid #dddddd; margin-top:22px; padding-top:14px;">
+<p style="color:#6b7280; font-size:13px; margin:0 0 8px;">관련 계산기 · 관련 글</p>
+<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://ufssdf987-creator.github.io/kec-field-pro/" style="color:#b91c1c; text-decoration:underline;">KEC 전압강하·전선 굵기 계산기</a> · <a href="https://ufssdf987.blogspot.com/2026/12/3_01944714914.html" style="color:#b91c1c; text-decoration:underline;">물기를 닦아도 다음 날 또 떨어집니다｜겨울 결로 누전</a></p>
+</div>
