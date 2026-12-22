@@ -1,0 +1,289 @@
+<style>body.item-view .Blog .post-body::first-letter{float:none;font-size:inherit;font-weight:inherit;line-height:inherit;margin-right:0;}</style>
+<p style="color:#6b7280; font-size:11px; line-height:1.7; margin:0 0 20px;">※ 이 글은 2026년 12월 19일 기준 소득세법 제89조·제95조·제103조·제104조, 같은 법 시행령 제154조·제155조·제159조의4·제160조, 지방세법 제103조의3과 2026년 12월 2일 국회 본회의를 통과한 소득세법 개정안(의안 2223414, 공포 전)을 대조해 정리한 참고용 정보입니다. 아래 세액은 직접 계산한 예시이며, 개별 주택의 취득가액·필요경비·거주기간에 따라 달라질 수 있습니다.</p>
+
+<p>20억 원에 판 1세대 1주택, 양도소득세는 1,839만 7,500원입니다.</p>
+
+<p>양도가액 12억 원까지는 비과세라지만, 넘는 순간 전액이 아니라 <b>12억 원 초과 비율만큼의 양도차익</b>에만 세금이 붙습니다.</p>
+
+<p>20억 원에 취득가액 8억 원, 필요경비 2,000만 원이라면 양도차익 11억 8,000만 원 가운데 과세되는 몫은 40%인 4억 7,200만 원이고, 여기에 10년 보유·10년 거주 장기보유특별공제 80%를 빼면 과세표준이 9,190만 원까지 내려갑니다.</p>
+
+<p>여기에 2027년 1월 1일 이후 양도분부터 거주 10년 이상·양도가액 30억 원 이하 1세대 1주택은 기본공제가 250만 원에서 2,500만 원으로 늘어나는 개정안(공포 전)까지 겹칩니다. 일시적 2주택은 처분기한이 3년이지만, 2026년 10월 1일부터 조정대상지역끼리는 2년으로 줄었습니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">한눈에 보기 · 3줄 요약</h2>
+
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:24%;">구분</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:76%;">내용</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>계산 4단계</strong></td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">양도가액 20억·취득가액 8억·필요경비 2,000만 원 → 양도차익 11억 8,000만 원 · 과세 비율 (20억−12억)÷20억 = <strong>40%</strong> → 과세 대상 4억 7,200만 원</td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>총 납부세액</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>1,839만 7,500원</strong> = 양도소득세 1,672만 5,000원 + 지방소득세 167만 2,500원 (장기보유특별공제 80% 3억 7,760만 원·기본공제 250만 원을 뺀 과세표준 9,190만 원)</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>일시적 2주택·2027년</strong></td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">처분기한 3년(둘 다 조정대상지역이고 2026-08-04 이후 취득·10-01 이후 양도면 2년) · 2027-01-01 양도분부터 거주 10년·양도가액 30억 원 이하 1세대 1주택 기본공제 2,500만 원(개정안, 공포 전)</td>
+</tr>
+</tbody>
+</table>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 20px;">※ 2026년 12월 19일 기준 소득세법 제89조·제95조·제104조와 2026년 12월 2일 국회 통과 개정안(공포 전)을 바탕으로 계산한 예시입니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b119/b119-1-formula.png" alt="1세대 1주택 12억 초과 양도소득세 4단계 계산 도표 — 양도가액 20억, 취득가액 8억, 필요경비 2,000만, 10년 보유·10년 거주 기준. 양도차익 11억 8,000만 원, 12억 초과 비율 (20억−12억)÷20억=40%라서 과세 양도차익 4억 7,200만 원, 장기보유특별공제 보유 10년 40%+거주 10년 40%=80%로 3억 7,760만 원, 양도소득금액 9,440만 원, 기본공제 250만 원, 과세표준 9,190만 원, 양도소득세 9,190만×35%−누진공제 1,544만=1,672.5만 원, 지방소득세 10% 167.25만 원, 총 납부세액 1,839.75만 원. 양도가액별 과세 비율은 12억 원 이하 0%, 15억 원 20%, 20억 원 40%, 30억 원 60%" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">20억 원에 판 1세대 1주택을 네 단계로 계산했습니다. 12억 원을 넘는 8억 원의 비율(40%)만큼의 양도차익 4억 7,200만 원에만 과세하고, 장기보유특별공제 80%와 기본공제 250만 원을 차례로 뺍니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 12억까지는 비과세, 넘는 차익만 과세 — 20억이면 40%</h2>
+
+<p>1세대 1주택 비과세는 양도일 현재 세대 전체가 국내에 주택 1채만 보유하고, 그 주택을 2년 이상 보유했을 때 적용됩니다.</p>
+
+<p>취득 당시 그 주택이 조정대상지역에 있었다면 보유기간 중 2년 이상 거주도 해야 합니다(소득세법 시행령 제154조 제1항).</p>
+
+<p>이 요건을 갖춘 주택이라도 주택과 부수토지의 양도 당시 실지거래가액 합계가 <b>12억 원을 넘는 고가주택</b>은 비과세 대상에서 빠집니다(소득세법 제89조 제1항 제3호).</p>
+
+<p>다만 12억 원을 넘는 부분 전부가 아니라, 양도차익에 <b>(양도가액 − 12억 원) ÷ 양도가액</b> 비율을 곱한 만큼만 과세합니다(제95조 제3항, 시행령 제160조 제1항).</p>
+
+<p>양도가액 20억 원이면 (20억 − 12억) ÷ 20억 = 40%입니다. 양도차익 11억 8,000만 원의 40%인 4억 7,200만 원에만 세금이 붙는다는 뜻입니다.</p>
+
+<p>양도가액 15억 원이면 20%, 30억 원이면 60%, 50억 원이면 (50−12)÷50 = 76%가 과세 비율이 됩니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b119/b119-2-law.png" alt="국가법령정보센터 소득세법 제95조(양도소득금액과 장기보유 특별공제액) 원문 — 제95조 ② 1세대 1주택 장기보유특별공제 표2, 보유기간별 공제율 3년 이상 4년 미만 12%부터 10년 이상 40%, 거주기간별 공제율 2년 이상 3년 미만 8%(보유기간 3년 이상에 한정), 3년 이상 4년 미만 12%부터 10년 이상 40%, 표1(일반) 보유기간별 공제율 3년 이상 4년 미만 6%부터 15년 이상 30%" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">국가법령정보센터의 소득세법 제95조 원문입니다. 표2가 1세대 1주택(보유 공제율 + 거주 공제율), 표1이 일반 자산(보유기간별 연 2%, 최대 30%)입니다.</p>
+
+<div style="background:#fff7f4; border:1px solid #f3cfc2; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 22px; padding:18px 20px;">
+<p style="color:#c2410c; font-size:13px; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">12억 원 기준, 여기서 갈립니다</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">1. 기준은 <b>양도가액</b>입니다. 취득가액이 12억 원을 넘어도 양도가액이 12억 원 이하면 비과세입니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">2. 부부 공동명의라도 각자 받은 대금이 아니라 <b>주택 전체 양도가액</b>으로 12억 원 초과 여부를 봅니다(시행령 제156조 제1항).</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0;">3. 비과세 요건을 못 갖추면 양도가액이 12억 원 이하여도 <b>양도차익 전액</b>에 과세합니다.</p>
+</div>
+
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:30%;">양도가액</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:40%;">과세 비율</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:30%;">과세되는 차익</td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>12억 원 이하</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>0% (비과세)</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>0원</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">15억 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">(15−12)÷15 = 20%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">양도차익의 20%</td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>20억 원</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>(20−12)÷20 = 40%</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>양도차익의 40%</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">30억 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">(30−12)÷30 = 60%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">양도차익의 60%</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">50억 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">(50−12)÷50 = 76%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">양도차익의 76%</td>
+</tr>
+</tbody>
+</table>
+
+<p>비과세 요건을 갖췄는지는 양도일 현재를 기준으로 봅니다. 보유기간은 취득일부터 양도일까지이고, 취득일은 잔금일과 등기접수일 중 빠른 날입니다.</p>
+
+<p>취득 당시 조정대상지역 여부는 이후 조정대상지역에서 해제돼도 사라지지 않습니다. 2017년 8월 2일 이전에 취득했거나 그 전에 매매계약을 맺고 계약금을 지급한 경우 등은 거주요건 예외입니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 장기보유특별공제 80% — 보유 10년 40% + 거주 10년 40%</h2>
+
+<p>과세대상 양도차익에서 빼는 장기보유특별공제는 1세대 1주택과 그 밖의 주택에 표가 다릅니다.</p>
+
+<p>1세대 1주택이면서 양도일 현재 국내에 1주택을 보유하고 보유기간 중 거주기간이 2년 이상이면 <b>표2</b>를 적용합니다(소득세법 제95조 제2항, 시행령 제159조의4).</p>
+
+<p>보유기간 연 4%와 거주기간 연 4%를 따로 계산해 더합니다. 보유는 3년 이상부터 12%, 거주는 2년 이상 3년 미만이면 8%이고, 3년 이상부터 12%입니다.</p>
+
+<p>둘 다 10년 이상이면 40% + 40% = <b>최대 80%</b>입니다. 10년 보유·10년 거주였다면 과세 양도차익 4억 7,200만 원의 80%인 3억 7,760만 원을 공제받습니다.</p>
+
+<p>거주기간이 2년 미만이면 1세대 1주택이라도 표2를 못 받습니다. 이때는 보유기간 연 2%씩, 15년 이상 최대 30%인 <b>표1</b>(일반 공제표)이 적용됩니다.</p>
+
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:34%;">기간</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:22%;">표2 보유</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:22%;">표2 거주</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:22%;">표1 보유</td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>2년 이상 3년 미만</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>—</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>8%</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>—</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">3년 이상 4년 미만</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">12%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">12%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">6%</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">5년 이상 6년 미만</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">20%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">20%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">10%</td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>10년 이상</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>40%</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>40%</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>20%</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">15년 이상</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">40%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">40%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">30%</td>
+</tr>
+</tbody>
+</table>
+
+<p>거주기간 차이가 세금을 얼마나 바꾸는지 20억 원 사례로 보면 선명합니다. 10년 보유·10년 거주(80%)는 산출세액 1,672만 5,000원이지만, 10년 보유·2년 거주(40% + 8% = 48%)는 7,237만 7,200원으로 약 5,565만 원이 늘어납니다.</p>
+
+<p>취득 당시 비조정대상지역이어서 거주 없이도 비과세 요건은 갖춘 경우, 거주기간 0년이면 표1 20%만 적용돼 산출세액이 1억 2,410만 원까지 올라갑니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b119/b119-3-app-result.png" alt="1세대 1주택 양도소득세 계산기 결과 카드 — 양도가액 16억, 취득가액 8억, 필요경비 2,000만, 보유 10년·거주 10년. 전체 양도차익 780,000,000원, 과세대상 양도차익 195,000,000원, 장기보유특별공제 −156,000,000원, 양도소득금액 39,000,000원, 기본공제 −2,500,000원, 과세표준 36,500,000원, 양도소득세 4,215,000원, 지방소득세 421,500원, 총 납부세액 4,636,500원" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">계산기(/capital-gains-home/)에 양도가액 16억 원, 취득가액 8억 원, 필요경비 2,000만 원, 보유 10년·거주 10년을 넣은 결과입니다. 12억 초과분 비율 25%의 양도차익 1억 9,500만 원에서 장특공제 80%(1억 5,600만 원)와 기본공제 250만 원을 빼면 과세표준 3,650만 원, 총 4,636,500원이 나옵니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b119/b119-4-app-deduction.png" alt="1세대 1주택 양도소득세 계산기 장기보유특별공제 카드 — 1세대 1주택 표2 80%, 보유기간 공제율 40%, 거주기간 공제율 40%, 합계 공제율 80%, 공제 대상 양도차익 195,000,000원, 장기보유특별공제 −156,000,000원" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">공제 카드는 보유 공제율과 거주 공제율을 따로 보여 줍니다. 보유 10년 40% + 거주 10년 40% = 80%, 공제 대상 양도차익 1억 9,500만 원의 80%인 1억 5,600만 원을 양도소득금액에서 뺍니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b119/b119-6-app-rate.png" alt="1세대 1주택 양도소득세 계산기 장기보유특별공제율 표 — 기간별 표2 보유기간 공제율과 표2 거주기간 공제율, 표1 보유기간 공제율. 3년 이상 4년 미만 12%·12%·6%, 10년 이상 40%·40%·20%, 15년 이상 40%·40%·30%, 2년 이상 3년 미만 거주 8%" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">계산기 안의 장기보유특별공제율 표입니다. 표2는 보유 3년 이상 12%부터, 거주는 2년 이상 3년 미만 8%부터 시작해 각각 10년 이상 40%에서 멈춥니다. 표2는 보유 공제율과 거주 공제율을 더해 최대 80%입니다.</p>
+
+<div style="background:#fff7f4; border:1px solid #f3cfc2; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 22px; padding:18px 20px;">
+<p style="color:#c2410c; font-size:13px; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">80%를 가르는 세 가지</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">1. <b>거주 2년</b> — 거주기간이 2년이 안 되면 표2(최대 80%) 대신 표1(최대 30%)입니다. 취득 당시 조정대상지역이 아니어도 표2에는 거주 2년이 필요합니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">2. <b>보유 3년</b> — 보유기간이 3년 미만이면 장기보유특별공제가 아예 없습니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0;">3. <b>고가주택 안분</b> — 12억 원 초과 고가주택은 양도차익에 (양도가액−12억)÷양도가액을 곱한 금액에서 같은 공제율을 적용합니다.</p>
+</div>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 일시적 2주택은 3년, 조정대상지역끼리는 2년 — 날짜로 확인</h2>
+
+<p>일시적 2주택 특례는 갈아타기 중 잠시 2주택이 된 1세대가 기한 안에 종전주택을 팔면 1세대 1주택으로 봐 주는 제도입니다(소득세법 시행령 제155조 제1항).</p>
+
+<p>요건은 세 가지입니다. 종전주택을 취득한 날부터 <b>1년 이상 지난 후</b> 신규주택을 취득해야 하고, 신규주택을 취득한 날부터 <b>처분기한 안에</b> 종전주택을 양도해야 하며, 종전주택이 보유 2년(취득 당시 조정대상지역이면 거주 2년) 요건도 갖춰야 합니다.</p>
+
+<p>처분기한은 기본 3년입니다. 그런데 2026년 9월 30일 개정(대통령령 제36737호)으로 2026년 10월 1일부터, 신규주택 취득일 현재 <b>종전주택과 신규주택이 모두 조정대상지역</b>이고 신규주택을 <b>2026년 8월 4일 이후</b> 취득해 <b>2026년 10월 1일 이후</b> 종전주택을 양도하면 처분기한이 <b>2년</b>으로 줄었습니다.</p>
+
+<p>2026년 8월 3일 이전에 신규주택을 취득했거나 그때까지 매매계약을 맺고 계약금을 지급한 사실이 증빙되면 종전처럼 3년입니다.</p>
+
+<p>처분기한은 신규주택 취득일부터 셉니다. 2024년 6월 10일에 신규주택을 취득했다면 3년이 되는 2027년 6월 10일까지, 2026년 8월 4일에 취득했고 둘 다 조정대상지역이라면 2년이 되는 2028년 8월 4일까지 종전주택을 양도해야 합니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b119/b119-7-temp2-chart.png" alt="일시적 2주택 처분기한 판정 도표 — 1년 요건: 종전주택 취득일부터 1년 이상 지난 후 신규주택 취득(예: 2022-03-15 취득 → 2023-03-15 이후). 처분기한 3년: 신규주택 취득일부터 3년 이내 종전주택 양도(예: 2024-06-10 → 2027-06-10까지). 조정대상지역끼리는 2년: 둘 다 조정대상지역 + 2026-08-04 이후 신규 취득 + 2026-10-01 이후 종전 양도(예: 2026-08-04 → 2028-08-04까지). 비과세 요건: 보유 2년, 취득 당시 조정대상지역이면 거주 2년, 양도가액 12억 초과분 안분" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">일시적 2주택 처분기한을 세 단계로 정리했습니다. 1년 요건과 처분기한(3년, 조건을 갖추면 2년)을 지켜도 보유 2년·거주 2년 같은 비과세 요건은 따로 확인해야 합니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b119/b119-5-app-temp2.png" alt="1세대 1주택 양도소득세 계산기 일시적 2주택 판정 카드 — 1세대 1주택: 일시적 2주택 특례 충족, 보유 2년 이상: 보유기간 10년 0개월, 거주 2년 해당 없음, 양도가액 12억 원 초과 4억 원은 초과 비율만큼 과세, 종전 취득 후 1년 이상 지나 신규 취득: 종전 취득일 2022-03-15 → 1년 되는 날 2023-03-15, 신규 취득일 2024-06-10, 신규 취득일부터 3년 이내 종전주택 양도: 처분기한 2027-06-10 · 양도일 2026-12-20 · 기한까지 172일 남음" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">계산기의 '일시적 2주택' 모드에서 종전 취득일 2022-03-15, 신규 취득일 2024-06-10, 종전 양도일 2026-12-20을 넣은 판정입니다. 1년 요건을 넘겼고 처분기한 2027-06-10까지 172일이 남아 특례를 충족합니다.</p>
+
+<p>기한 마지막 날이 토요일이나 공휴일이면 그다음 날까지 양도하면 됩니다. 기한이 되는 날 현재 한국자산관리공사 매각 의뢰, 법원 경매 신청, 국세징수법 공매 진행, 재개발·재건축 현금청산금 소송·미지급, 매도청구·수용재결 진행·미지급 중 하나면 기한 안에 양도한 것으로 봅니다(시행령 제155조 제18항).</p>
+
+<p>기한을 넘기면 양도일 현재 2주택자가 됩니다. 조정대상지역 주택은 2026년 5월 10일 이후 다주택 중과가 다시 적용돼, 1세대 2주택은 기본세율에 20%포인트(3주택 이상은 30%포인트)를 더하고 장기보유특별공제도 배제됩니다(소득세법 제104조 제7항).</p>
+
+<p>수도권 법인이나 공공기관이 지방으로 이전해 종사자가 신규주택을 취득한 경우는 처분기한이 3년에서 5년으로 늘어납니다(제155조 제16항).</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 2027년부터 기본공제 2,500만 원 — 양도 시기로 갈리는 세금</h2>
+
+<p>2026년 12월 2일 국회 본회의를 통과한 소득세법 개정안(의안 2223414, 공포 전)은 보유기간 중 거주기간이 10년 이상이고 양도가액이 30억 원 이하인 1세대 1주택(장기거주주택)의 양도소득 기본공제를 연 250만 원에서 <b>연 2,500만 원</b>으로 올렸습니다.</p>
+
+<p>2027년 1월 1일 이후 양도분부터 적용합니다. 250만 원을 넘는 2,250만 원 부분은 그 장기거주주택의 양도소득금액에서만 공제하고, 특수관계인에게 양도하는 경우 등은 제외됩니다.</p>
+
+<p>양도일은 잔금청산일이고, 잔금을 받기 전에 소유권이전등기를 접수하면 등기접수일이 양도일입니다. 2026년에 계약했더라도 잔금이 2027년이면 2027년 양도분입니다.</p>
+
+<p>같은 개정안은 2028년 1월 1일 이후 양도분의 주택 공제 구조도 바꿉니다. 2028년에는 보유 연 2%(최대 20%)와 거주 연 6%(최대 60%)를 합산하고, 2029년부터는 거주 연 8%만 적용해 최대 80%이고 보유 공제는 없어집니다.</p>
+
+<p>공제한도도 새로 생깁니다. 납세자별 연간 한도와 양도 주택별 한도가 각각 2028년 20억 원, 2029년 이후 10억 원입니다.</p>
+
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:20%;">양도 시기</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:54%;">1세대 1주택 공제</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:26%;">기본공제</td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>2026년</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>보유 연 4%(40%) + 거주 연 4%(40%) = 최대 80%</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#1f2937; padding:9px 5px;"><strong>250만 원</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">2027년</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">보유 4% + 거주 4% = 최대 80% (그대로)</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">2,500만 원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">2028년</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">보유 연 2%(20%) + 거주 연 6%(60%) · 한도 20억 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">2,500만 원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">2029년 이후</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">거주 연 8%만(최대 80%) · 보유 공제 없음 · 한도 10억 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 5px;">2,500만 원</td>
+</tr>
+</tbody>
+</table>
+
+<p>기본공제 2,500만 원은 2027년 양도분부터이므로, 양도 시기를 2026년과 2027년으로 나눠 계산해 보면 세액 차이를 바로 확인할 수 있습니다. 계산기에서는 '2027년 양도'를 누르면 거주 10년 이상·양도가액 30억 원 이하일 때 기본공제 2,500만 원이 적용됩니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b119/b119-8-app-law.png" alt="1세대 1주택 양도소득세 계산기 2027년·2028년 달라지는 것 표 — 2026년 보유 연 4%(40%)+거주 연 4%(40%)=최대 80%·기본공제 250만 원, 2027년 최대 80%·2,500만 원, 2028년 보유 연 2%(20%)+거주 연 6%(60%) 한도 20억 원·2,500만 원, 2029년 이후 거주 연 8%만(최대 80%) 보유 공제 없음 한도 10억 원·2,500만 원. 2027년 양도분 거주 10년 이상 양도가액 30억 원 이하 1세대 1주택 기본공제 2,500만 원, 2028년 1월 1일 이후 장기거주 소득공제 개편, 아직 공포 전(2026-12-02 국회 통과)" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">계산기의 '2027년·2028년 — 달라지는 것' 안내입니다. 2027년 양도분은 거주 10년 이상·양도가액 30억 원 이하 1세대 1주택에 기본공제 2,500만 원이 적용되고, 2028년 이후 장기보유특별공제는 거주 중심의 장기거주 소득공제로 바뀝니다.</p>
+
+<p>세율은 과세표준에 따라 6%부터 45%까지 8단계 누진세율입니다. 1,400만 원 이하 6%, 5,000만 원 이하 15%(누진공제 126만 원), 8,800만 원 이하 24%(576만 원), 1억 5,000만 원 이하 35%(1,544만 원), 3억 원 이하 38%(1,994만 원), 5억 원 이하 40%(2,594만 원), 10억 원 이하 42%(3,594만 원), 10억 원 초과 45%(6,594만 원)입니다(소득세법 제55조, 제104조 제1항 제1호).</p>
+
+<p>여기에 개인지방소득세로 양도소득세 산출세액의 10%를 더합니다(지방세법 제103조의3). 20억 원 사례에서 산출세액 1,672만 5,000원에 지방소득세 167만 2,500원이 붙어 총 1,839만 7,500원이 됩니다.</p>
+
+<p>주택을 2년 미만 보유해 팔면 1세대 1주택 비과세를 받을 수 없고, 보유 1년 미만은 70%, 1년 이상 2년 미만은 60%의 단기세율을 기본세율 산출세액과 비교해 큰 세액으로 계산합니다(제104조 제1항 제2호·제3호).</p>
+
+<div style="background:#fff7f4; border:1px solid #f3cfc2; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 22px; padding:18px 20px;">
+<p style="color:#c2410c; font-size:13px; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">양도 전에 확인할 세 줄</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">1. 잔금일을 2027년으로 옮길 수 있으면 — 거주 10년 이상·양도가액 30억 원 이하 1세대 1주택은 기본공제가 250만 원에서 2,500만 원으로 늘어납니다(2027-01-01 이후 양도분, 개정안).</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">2. 거주기간 2년을 채웠는지 — 거주 2년 미만이면 표2(최대 80%) 대신 표1(최대 30%)이 적용됩니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0;">3. 일시적 2주택이면 처분기한 — 신규주택 취득일부터 3년, 둘 다 조정대상지역이고 2026-08-04 이후 취득·2026-10-01 이후 양도라면 2년입니다.</p>
+</div>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">정리 — 숫자 다섯 줄</h2>
+
+<p>1. 1세대 1주택 비과세 한도는 양도가액 12억 원입니다. 12억 원을 넘으면 양도차익 × (양도가액 − 12억 원) ÷ 양도가액만큼만 과세합니다.</p>
+
+<p>2. 장기보유특별공제는 1세대 1주택·거주 2년 이상이면 보유 연 4% + 거주 연 4%로 최대 80%, 거주 2년 미만은 표1 최대 30%입니다. 보유 3년 미만은 공제가 없습니다.</p>
+
+<p>3. 20억 원(취득 8억·필요경비 2,000만·10년 보유·10년 거주)의 경우 양도소득세 1,672만 5,000원과 지방소득세 167만 2,500원, 총 1,839만 7,500원입니다.</p>
+
+<p>4. 일시적 2주택은 종전주택 취득 후 1년 이상 지난 후 신규주택 취득, 신규주택 취득일부터 3년(둘 다 조정대상지역이고 2026-08-04 이후 취득·2026-10-01 이후 양도라면 2년) 이내 종전주택 양도를 지켜야 합니다.</p>
+
+<p>5. 2027년 1월 1일 이후 양도분부터 거주 10년 이상·양도가액 30억 원 이하 1세대 1주택은 기본공제가 2,500만 원으로 늘어납니다(2026-12-02 국회 통과 개정안, 공포 전). 2028년부터 장기보유특별공제는 거주 중심으로 개편됩니다.</p>
+
+<div style="background:#1c1917 !important; border:1px solid #4a423a !important; border-radius:14px; margin:30px 0 14px; padding:22px 22px;">
+<p style="color:#f6c177 !important; font-size:14px !important; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">1세대 1주택 양도소득세 계산기</p>
+<p style="color:#faf9f5 !important; font-size:19px !important; font-weight:bold; line-height:1.5; margin:0 0 10px;">12억 초과분 안분부터 80% 장특공제, 일시적 2주택 처분기한까지 한 화면에서 계산합니다.</p>
+<p style="color:#e7e5e4 !important; font-size:15px !important; line-height:1.8; margin:0 0 12px;">양도가액·취득가액·필요경비와 보유·거주기간만 넣으면 과세대상 양도차익, 장기보유특별공제율(보유 40% + 거주 40%), 기본공제 250만 원(2027년 2,500만 원), 6~45% 누진세율과 지방소득세 10%까지 바로 나옵니다. 일시적 2주택은 날짜를 넣으면 처분기한과 남은 일수를 표시합니다.</p>
+<p style="margin:0 0 10px;"><a href="https://ufssdf987-creator.github.io/capital-gains-home/" style="background:#ff7357 !important; border-radius:8px; color:#111111 !important; display:inline-block; font-size:15px !important; font-weight:bold; text-decoration:none; margin:0 0 8px; padding:12px 16px;" target="_blank" rel="noopener">1세대 1주택 양도소득세 계산기 →</a></p>
+<p style="margin:0 0 12px;"><a href="https://ufssdf987-creator.github.io/property-tax/" style="background:#ff7357 !important; border-radius:8px; color:#111111 !important; display:inline-block; font-size:15px !important; font-weight:bold; text-decoration:none; padding:12px 16px;" target="_blank" rel="noopener">부동산 세금 계산기(취득세·증여세) →</a></p>
+<p style="color:#d6d3d1 !important; font-size:13px !important; line-height:1.7; margin:0;">회원가입 없이 무료입니다. 입력값은 기기에만 저장됩니다. 결과는 참고용 모의 계산입니다.</p>
+</div>
+
+<p style="font-size:14px; line-height:1.9; color:#374151;">참고 링크 — <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=009500&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" style="color:#b91c1c; text-decoration:underline;" target="_blank" rel="noopener">국가법령정보센터 소득세법 제95조</a> · <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7711&amp;mi=2227" style="color:#b91c1c; text-decoration:underline;" target="_blank" rel="noopener">국세청 양도소득세 세율</a> · <a href="https://ufssdf987-creator.github.io/capital-gains-home/" style="color:#b91c1c; text-decoration:underline;">1세대 1주택 양도소득세 계산기</a></p>
+
+<div style="border-top:1px solid #dddddd; margin-top:32px; padding-top:18px;">
+<p style="color:#6b7280; font-size:13px; margin:0 0 8px;">같이 보면 좋은 글</p>
+<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://ufssdf987.blogspot.com/2026/12/1-1-12-2.html" style="color:#b91c1c; text-decoration:underline;">1가구 1주택은 세금이 없습니다｜그 말이 틀리는 세 경우와 12월 2일 의결된 개편</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/2-5-3.html" style="color:#b91c1c; text-decoration:underline;">전세 만료 2개월 전까지 통보 안 하면 자동 연장됩니다｜묵시적 갱신·계약갱신청구권 5% 상한·중도해지 3개월 통보일</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/12-15-3-2026.html" style="color:#b91c1c; text-decoration:underline;">12월 15일 넘기면 3%가 먼저 붙습니다｜2026 종부세 분납·납부유예 신청 마감일 정리</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/1000-154-isa-02027-2000-2-10.html" style="color:#b91c1c; text-decoration:underline;">생산적금융 ISA 2027년 시행｜배당 1,000만 원 세금 154만→0원</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/1-5-05-7760-10-30.html" style="color:#b91c1c; text-decoration:underline;">부모가 1억 5천만 원 줘도 증여세 0원｜5억이면 7,760만 원</a></p>
+</div>

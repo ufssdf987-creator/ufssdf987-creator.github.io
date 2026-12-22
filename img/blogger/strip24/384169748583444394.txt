@@ -1,0 +1,298 @@
+<style>body.item-view .Blog .post-body::first-letter{float:none;font-size:inherit;font-weight:inherit;line-height:inherit;margin-right:0;}</style>
+<p style="color:#6b7280; font-size:11px; line-height:1.7; margin:0 0 20px;">※ 이 글은 2026년 12월 22일 기준 지방세법 제12조·제127조·제151조, 지방세특례제한법 제66조(시행 2026. 6. 2.), 지방세법 시행령 제20조(시행 2026. 12. 3.), 2026년 12월 2일 국회 본회의를 통과해 12월 15일 국무회의 공포안이 의결된 조세특례제한법 개정안, 그리고 12월 21일 국회 행정안전위원회·법제사법위원회를 통과한 지방세특례제한법·지방세법 개정안 보도(12월 22일 본회의 표결 전)를 대조해 정리한 참고용 안내입니다. 아래 숫자는 자동차 할부 계산기(/car-installment/)에 예시 값을 넣어 돌린 모의 계산 결과입니다.</p>
+
+<p>3,500만 원짜리 승용차를 선수금 20%(700만 원) 내고 36개월 할부(연 5.7%)로 사면 <b>월 납입금은 848,013원, 총 이자는 2,528,468원</b>입니다.</p>
+
+<p>여기에 취득세 2,227,270원과 3년 자동차세 857,900원을 더하면 기간 총지출은 <b>40,613,638원</b>이고, 같은 차를 현금 일시불로 사면 이자 없이 차량가와 취득세 37,227,270원(3년 자동차세 포함 38,085,170원)이면 끝납니다.</p>
+
+<p>전기차라면 <b>2026년 12월 31일까지 취득한 차</b>에 취득세 140만 원이 감면됩니다. 4,500만 원 전기차는 납부 취득세가 2,863,630원에서 1,463,630원으로 줄고, 2027년 1월 1일 이후 취득분부터는 12월 21일 국회 행정안전위원회·법제사법위원회를 통과한 개정안대로면 90만 원 감면으로 줄어 50만 원 늘어납니다(12월 22일 본회의 표결 전).</p>
+
+<p>자동차 할부 계산기(/car-installment/)는 차량가·선수금·기간·금리만 넣으면 월 납입금과 총이자, 취득세·자동차세를 더한 총지출, 일시불·할부·장기렌트 비교까지 한 화면에 보여 줍니다.</p>
+
+<p>아래 숫자는 모두 이 계산기에 직접 입력값을 넣어 돌린 결과이고, 세율·감면은 현행 법 조문과 국회 심사 보도로 대조했습니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b127/b127-5-app-top.png" alt="자동차 할부 계산기(/car-installment/) 390px 라이브 상단 — 차량 가격 35,000,000원, 승용 7%, 선수금 20%(700만 원), 할부 원금 2,800만 원, 하단 고정 바 월 납입 848,013원·총 이자 253만 원" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">자동차 할부 계산기(/car-installment/) 390px 라이브 상단입니다. 차량 가격 35,000,000원, 승용 7%, 선수금 20%를 넣으면 입력하는 동안에도 아래 고정 바에 월 납입 848,013원과 총 이자 253만 원이 바로 바뀝니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b127/b127-1-chart-scenario.png" alt="3,500만 원 승용차(1,598cc) 선수금 20%·36개월·연 5.7% 할부 도표 — 월 납입금 848,013원, 총이자 2,528,468원, 취득세 2,227,270원(과세표준 31,818,181원×7%), 초기 현금 9,227,270원, 3년 자동차세 857,900원, 기간 총지출 40,613,638원" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">차량가 3,500만 원(부가세 포함)·승용 1,598cc·선수금 700만 원(20%)·할부 원금 2,800만 원·36개월·연 5.7% 원리금균등분할상환 기준입니다. 일시불이면 차량가와 취득세 37,227,270원(3년 자동차세 포함 38,085,170원)이고, 할부는 같은 조건에서 이자 2,528,468원만큼 더 냅니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 3,500만 원 차 36개월 할부 — 월 848,013원, 총이자 2,528,468원</h2>
+
+<p>먼저 시나리오의 가정을 고정했습니다. 차량가는 부가세를 포함한 3,500만 원, 승용차 1,598cc입니다.</p>
+
+<p>선수금은 차량가의 20%인 700만 원을 넣었습니다. 할부 원금은 2,800만 원이고, 기간 36개월·연 5.7% 원리금균등분할상환(매달 같은 금액)으로 계산했습니다.</p>
+
+<p>연 5.7%는 계산기의 기본 금리로, 여신금융협회 공시정보포털 자동차할부 공시(2026년 10월 기준)의 36개월 최저금리 평균 5.68%·60개월 5.77%를 바탕으로 잡은 값입니다. 실제 적용 금리는 신용점수·선수금 비율·차종에 따라 달라집니다.</p>
+
+<p>결과는 이렇습니다. 할부 원금 2,800만 원에 연 5.7%를 36개월로 나누면 <b>월 납입금 848,013원</b>, 총 상환액은 30,528,468원이고 그중 <b>이자가 2,528,468원</b>입니다.</p>
+
+<p>여기서 끝이 아닙니다. 차를 사면 취득세가 붙습니다. 비영업용 승용자동차 취득세율은 7%이고, 과세표준은 부가세를 뺀 31,818,181원입니다. 여기에 7%를 곱한 2,227,272원에서 10원 미만을 버리면 <b>취득세는 2,227,270원</b>입니다.</p>
+
+<p>할부로 사든 일시불로 사든 취득세는 차량가 전체에 매깁니다. 그래서 첫 현금은 선수금 700만 원과 취득세 2,227,270원을 더한 <b>9,227,270원</b>입니다.</p>
+
+<p>자동차세도 들어갑니다. 1,598cc 승용차는 배기량 1cc당 140원을 곱한 본세 223,720원에 지방교육세 30% 67,100원이 붙어 <b>연 290,820원</b>입니다. 보유 3년차에는 5%를 경감해 276,260원이 되고, 3년 뒤 신차 기준 3년 자동차세는 857,900원입니다.</p>
+
+<p>세 항목을 다시 더하면 초기 현금 9,227,270원 + 총 상환액 30,528,468원 + 3년 자동차세 857,900원 = <b>기간 총지출 40,613,638원</b>입니다. 현금 일시불(37,227,270원)과 비교하면 할부 이자 2,528,468원만큼 더 내는 셈입니다.</p>
+
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:24%;">구분</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:34%;">계산</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:42%;">금액</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">차량가</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">부가세 포함 출고가</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>35,000,000원</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">취득세</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">31,818,181원×7%</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>2,227,270원</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">초기 현금</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">선수금 700만+취득세</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>9,227,270원</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">월 납입금</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">원리금균등 36개월</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>848,013원</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">총 이자</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">30,528,468원−2,800만</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>2,528,468원</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">3년 자동차세</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">연 290,820원·3년차 5%</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;"><strong>857,900원</strong></td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>기간 총지출</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>초기+총상환+자동차세</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>40,613,638원</strong></td>
+</tr>
+</tbody>
+</table>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 20px;">3,500만 원·승용 1,598cc·선수금 20%(700만 원)·36개월·연 5.7% 기준. 취득세는 지방세법 제12조 제1항 제2호 가목의 비영업용 승용 7%, 과세표준은 부가세를 뺀 출고가(지방세법 시행령 제18조 제2항 제4호)입니다. 자동차세는 지방세법 제127조·제151조에 따라 1,598cc×140원=223,720원에 지방교육세 30%를 더한 금액을 1기분·2기분으로 나눠 10원 미만을 절사했습니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b127/b127-6-app-result.png" alt="자동차 할부 계산기(/car-installment/) 390px 라이브 결과 카드 — 월 할부 원리금 84만 8,013원, 초기 현금 923만 원, 할부 원금 2,800만 원, 총 이자 253만 원, 기간 총 지출 4,061만 원, 월 납입금 계산 과정" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">자동차 할부 계산기(/car-installment/) 390px 라이브 화면입니다. 차량가 3,500만 원·승용·선수금 20%·36개월·연 5.7%를 넣으면 월 84만 8,013원, 총 이자 252만 8,468원, 기간 총 지출 4,061만 원이 바로 나옵니다. 소수 단위 아래 원 단위까지 보려면 계산 과정 줄의 '월 납입금 848,013원'을 보면 됩니다.</p>
+
+<div style="background:#fff7f4; border:1px solid #f3cfc2; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 22px; padding:18px 20px;">
+<p style="color:#c2410c; font-size:13px; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">36개월 할부에서 먼저 볼 세 숫자</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">1. 초기 현금 9,227,270원: 선수금 700만 원 + 취득세 2,227,270원입니다. 여기에 번호판·공채 할인 같은 기타 등록비가 지역마다 더 붙습니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">2. 할부 원금 2,800만 원: 차량가 3,500만 원에서 선수금 700만 원을 뺀 금액입니다. 이 금액에 연 5.7% 이자가 붙습니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0;">3. 총지출 40,613,638원: 3년 동안 차에 들어가는 돈을 모두 더한 값입니다. 일시불 37,227,270원과의 차이 3,386,368원 가운데 857,900원은 어느 쪽이든 내는 자동차세이고, 할부 때문에 더 내는 몫은 이자 2,528,468원입니다.</p>
+</div>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 36개월·48개월·60개월 — 월 31만 원 줄고 이자는 171만 원 늘어납니다</h2>
+
+<p>같은 차량가 3,500만 원, 선수금 20%, 연 5.7%에서 기간만 36개월·48개월·60개월로 바꿔 봤습니다.</p>
+
+<p>36개월은 월 848,013원·총이자 2,528,468원·총지출 40,613,638원입니다. 48개월은 월 653,737원·총이자 3,379,376원·총지출 41,726,286원, 60개월은 월 537,421원·총이자 4,245,260원·총지출 42,839,370원입니다.</p>
+
+<p>36개월을 60개월로 늘리면 매달 내는 돈은 310,592원 줄어듭니다. 대신 총이자는 1,716,792원 늘고, 기간 자동차세까지 3년 857,900원에서 5년 1,366,840원으로 508,940원 늘어 기간 총지출은 2,225,732원 많아집니다.</p>
+
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:22%;">기간</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:26%;">월 납입</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:26%;">총 이자</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:26%;">기간 총지출</td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>36개월</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>848,013원</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>2,528,468원</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>40,613,638원</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">48개월</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">653,737원</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">3,379,376원</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">41,726,286원</td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>60개월</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>537,421원</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>4,245,260원</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>42,839,370원</strong></td>
+</tr>
+</tbody>
+</table>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 20px;">할부 원금 2,800만 원·연 5.7%·원리금균등분할상환. 기간 자동차세는 36개월 857,900원, 48개월 1,119,640원, 60개월 1,366,840원이며 총지출에 포함했습니다. 금액은 계산기 화면에서 만원 단위로 반올림해 보여 주는 값(4,061만·4,173만·4,284만 원)과 원 단위 값이 조금 다를 수 있습니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b127/b127-2-chart-terms.png" alt="자동차 할부 계산기 도표 — 36개월 월 848,013원·총이자 2,528,468원·총지출 40,613,638원, 48개월 월 653,737원·총이자 3,379,376원, 60개월 월 537,421원·총이자 4,245,260원. 금리 4.7% 월 835,419원, 5.7% 848,013원, 6.7% 860,723원" style="border-radius:12px; display:block; height:auto; margin:22px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">36개월을 60개월로 늘리면 월 납입금은 310,592원 줄지만 총이자는 1,716,792원, 기간 총지출은 2,225,732원 늘어납니다. 아래쪽은 같은 36개월에서 금리만 4.7%·5.7%·6.7%로 바꾼 값입니다.</p>
+
+<p>금리도 같은 방식으로 비교했습니다. 같은 36개월에서 연 4.7%면 월 835,419원·총이자 2,075,084원, 연 6.7%면 월 860,723원·총이자 2,986,028원입니다.</p>
+
+<p>기준 5.7%와 비교하면 4.7%는 매달 12,594원, 총이자 453,384원이 적고 6.7%는 매달 12,710원, 총이자 457,560원이 많습니다. 금리 1%p가 계약서에서 왔다 갔다 하는 것만으로 3년 총이자가 45만 원 안팎 달라지는 셈입니다.</p>
+
+<table style="border-collapse:collapse; font-size:13.5px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:20%;">금리</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:26%;">월 납입</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:26%;">총 이자</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:28%;">5.7% 대비</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">연 4.7%</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">835,419원</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">2,075,084원</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">월 −12,594원</td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>연 5.7%</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>848,013원</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>2,528,468원</strong></td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>기준</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">연 6.7%</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">860,723원</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">2,986,028원</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">월 +12,710원</td>
+</tr>
+</tbody>
+</table>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 20px;">할부 원금 2,800만 원·36개월·원리금균등분할상환. 5.7% 대비 총이자 차이는 4.7%가 −453,384원, 6.7%가 +457,560원입니다. 기간을 60개월로 늘리면 4.7% 524,555원·5.7% 537,421원·6.7% 550,479원으로 격차가 더 벌어집니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b127/b127-7-app-terms.png" alt="자동차 할부 계산기(/car-installment/) 390px 라이브 기간별 총 지출 비교 표 — 36개월 848,013원·253만 원·4,061만 원, 48개월 653,737원·338만 원·4,173만 원, 60개월 537,421원·425만 원·4,284만 원" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">계산기 화면의 '36·48·60개월 총 지출 비교' 표입니다. 화면은 만원 단위로 반올림해 보여 주고, 본문 표의 원 단위 값은 계산 과정에서 그대로 뽑은 값입니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 전기차 취득세 140만 원 — 12월 31일이 취득일 기준입니다</h2>
+
+<p>자동차 세금은 매년 바뀌는 세율이 적지 않습니다. 올해 연말과 2027년 1월 차이도 그래서 먼저 봐야 합니다.</p>
+
+<p>지방세특례제한법 제66조 제4항은 환경친화적 자동차법에 따라 고시된 전기자동차를 취득하면 <b>2026년 12월 31일까지</b> 취득세액이 140만 원 이하이면 취득세를 면제하고, 140만 원을 넘으면 취득세액에서 140만 원을 공제한다고 정해 두었습니다. 수소전기차(제5항)와 경차(제67조)의 75만 원 감면은 2027년 12월 31일까지 남아 있습니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b127/b127-3-official-ev.png" alt="국가법령정보센터 지방세특례제한법 제66조 조문 실사 — 전기자동차를 취득하는 경우 2026년 12월 31일까지 취득세액이 140만 원 이하이면 면제, 140만 원을 초과하면 140만 원 공제" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">국가법령정보센터의 지방세특례제한법 제66조 제4항입니다. 적용기한이 2026년 12월 31일, 한도가 140만 원으로 못 박혀 있습니다.</p>
+
+<p>기준이 되는 날은 계약일이나 등록일이 아니라 <b>취득일</b>입니다. 지방세법 시행령 제20조 제3항 제1호는 주문·판매용으로 만든 차량의 취득일을 '실수요자가 차량을 인도받는 날'과 '계약서상 잔금지급일' 중 빠른 날로 정합니다.</p>
+
+<p>예를 들어 12월 28일에 차를 받았고 계약서상 잔금일이 1월 5일이면 취득일은 인도일인 12월 28일이고, 반대로 잔금을 12월 30일에 냈고 인도가 1월 4일이면 취득일은 잔금일인 12월 30일입니다. 12월에 계약만 해 두고 인도와 잔금이 1월로 넘어가면 2027년 기준이 됩니다.</p>
+
+<p>전기차 4,500만 원을 같은 조건(선수금 20% 900만 원, 36개월, 연 5.7%)으로 계산하면 달라지는 숫자가 보입니다. 과세표준 40,909,090원에 7%를 매긴 산출세액은 2,863,630원이고, 여기서 140만 원을 빼면 <b>납부 취득세는 1,463,630원</b>입니다.</p>
+
+<p>같은 차의 초기 현금은 선수금 900만 원과 취득세 1,463,630원을 더한 10,463,630원, 월 납입금은 1,090,303원, 총이자는 3,250,908원입니다. 전기차 자동차세는 배기량과 상관없이 '그 밖의 승용자동차' 연 10만 원에 지방교육세 3만 원을 더한 <b>연 13만 원</b>이고 차령 경감은 없습니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b127/b127-8-app-ev.png" alt="자동차 할부 계산기(/car-installment/) 전기차 4,500만 원 취득세 계산 — 과세표준 40,909,090원, 세율 7%, 산출세액 2,863,630원, 취득세 감면 −1,400,000원, 납부 취득세 146만 원, 자동차세 연 13만 원, 36개월 자동차세 39만 원" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">계산기에 차량가 4,500만 원·전기·수소·감면 적용을 넣었을 때의 세금 상세입니다. 산출세액 2,863,630원에서 140만 원을 빼 1,463,630원(화면 표기 146만 원)이 남습니다.</p>
+
+<div style="background:#fff7f4; border:1px solid #f3cfc2; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 22px; padding:18px 20px;">
+<p style="color:#c2410c; font-size:13px; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">12월 31일 전에 확인할 세 가지</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">1. 취득일: 인도받은 날과 계약서상 잔금지급일 중 빠른 날입니다. 할부로 사도 기준은 같습니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">2. 감면 신청: 감면은 자동으로 들어가지 않습니다. 차량 등록 때 감면 신청을 해야 140만 원이 빠집니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0;">3. 개별소비세와 다른 날: 개별소비세 감면은 제조장(수입차는 보세구역)에서 차가 나온 반출일이 기준입니다. 12월에 계약해도 반출이 1월이면 2027년 기준입니다.</p>
+</div>
+
+<p>2027년에는 140만 원이 그대로가지 않습니다. 12월 21일 국회 행정안전위원회와 법제사법위원회를 통과한 지방세특례제한법 개정안은 전기차 취득세 감면 한도를 2027년 90만 원, 2028년과 2029년 70만 원으로 낮추고 적용기한을 2029년 12월 31일까지 늘렸습니다.</p>
+
+<p>이 개정안이 12월 22일·29일 본회의를 통과하면 4,500만 원 전기차의 납부 취득세는 2027년 1월 1일 취득분부터 1,963,630원으로 50만 원 늘어납니다. 반대로 본회의를 통과하지 못하면 현행 조문이 2026년 12월 31일 종료라 2027년 1월 1일 취득분부터는 감면이 0원이 되어 2,863,630원, 140만 원이 늘어납니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 2027년 1월 1일 — 확정된 것과 본회의에 남은 것</h2>
+
+<p>연말 신차 구매에서 헷갈리기 쉬운 부분이 '이미 정해진 세금'과 '국회에 남은 세금'입니다.</p>
+
+<p>이미 확정된 쪽은 개별소비세입니다. 12월 2일 국회 본회의를 통과하고 12월 15일 국무회의에서 공포안이 의결된 조세특례제한법 개정안에 따라 2027년 1월 1일 반출분부터 전기차 감면 한도는 최대 300만 원에서 200만 원으로(2028년 100만 원), 수소전기차는 400만 원에서 300만 원으로(2028년 150만 원) 줄어듭니다. 하이브리드차 감면(최대 70만 원)은 2026년 12월 31일 반출분을 끝으로 사라집니다.</p>
+
+<p>개별소비세는 승용차 5%입니다. 부가세를 뺀 출고가가 4,000만 원이면 개별소비세가 200만 원이라 2027년 한도(200만 원) 안에 들어와 차이가 0원입니다. 6,000만 원이면 개별소비세가 300만 원이라 한도가 100만 원 줄고, 여기에 교육세 30%(30만 원)와 부가세 10%(개소세·교육세 합계 130만 원의 10%인 13만 원)가 함께 붙어 최대 143만 원이 늘어납니다.</p>
+
+<p>하이브리드차는 감면 70만 원에 교육세 30%(21만 원)와 부가세 10%(9만 원)가 함께 붙어 실제 차이는 최대 약 100만 원입니다. 12월에 계약했어도 공장 반출이 1월이면 감면을 받지 못하고, 반대로 이미 반출된 재고차·전시차는 1월에 등록해도 올해 기준이 적용됩니다.</p>
+
+<table style="border-collapse:collapse; font-size:13px; margin:10px 0 8px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:30%;">항목 (2026년)</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:36%;">2027년</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 5px; width:34%;">상태</td>
+</tr>
+<tr>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>전기차 취득세</strong><br>최대 140만 원</td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>90만 원</strong><br>2028~2029년 70만 원</td>
+<td style="background:#fff7f4; border:1px solid #dddddd; color:#111111; padding:9px 5px;"><strong>12/21 상임위 통과</strong><br>본회의 표결 전</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">전기차 개별소비세<br>최대 300만 원</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">최대 200만 원<br>2028년 100만 원</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">확정 · 2027.1.1 시행<br>반출일 기준</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">하이브리드 개별소비세<br>최대 70만 원</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">감면 종료</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">확정 · 2026.12.31<br>반출분까지</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; padding:9px 5px;">장기렌터카 지방세<br>영업용 세율</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">비영업용 세율로<br>단계 인상</td>
+<td style="border:1px solid #dddddd; padding:9px 5px;">12/21 상임위 통과<br>본회의 표결 전</td>
+</tr>
+</tbody>
+</table>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 20px;">확정: 조세특례제한법 개정안(2026.12.2 국회 본회의, 12.15 국무회의 공포안 의결). 통과 전: 지방세특례제한법·지방세법 개정안(2026.12.21 행정안전위원회·법제사법위원회 통과, 12.22·12.29 본회의 예정). 표결 결과에 따라 최종 숫자는 달라질 수 있습니다.</p>
+
+<p>장기렌터카도 12월 21일 상임위를 통과한 지방세법 개정안에 들어 있습니다. 장기 대여 렌터카를 비영업용으로 보고 취득세율을 영업용 4%에서 7%로(경차는 4% 유지), 자동차세를 cc당 18~24원에서 비영업용 표준세율(80~200원)에 지방교육세 30%를 더한 금액으로 올리는 내용입니다.</p>
+
+<p>다만 인상 시점은 보도 기준으로 대기업·중견기업 2029년, 중소기업 2031년부터입니다. '장기' 대여의 기준 기간과 단계별 세율은 시행령에서 정하므로 렌터카 회사(사업자)가 내는 세금이 월 대여료에 어떻게 반영되는지는 계약서의 조정 조항을 확인해야 합니다. 이 법안도 아직 본회의 표결 전입니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 취득세·자동차세 — 무엇을 보고 계산했나</h2>
+
+<p>계산기에 들어간 세율은 모두 현행 조문에서 가져왔습니다.</p>
+
+<p>취득세는 지방세법 제12조 제1항 제2호의 차량 세율입니다. 비영업용 승용자동차는 1천분의 70(7%), 경자동차는 1천분의 40(4%), 그 밖의 비영업용 승합·화물차는 1천분의 50(5%), 영업용은 1천분의 40(4%)입니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b127/b127-4-official-acq.png" alt="국가법령정보센터 지방세법 제12조 조문 실사 — 차량: 비영업용 승용자동차 1천분의 70, 경자동차 1천분의 40, 그 밖의 비영업용 1천분의 50" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">국가법령정보센터의 지방세법 제12조입니다. 비영업용 승용자동차 세율이 1천분의 70, 곧 7%입니다.</p>
+
+<p>과세표준은 부가가치세를 뺀 취득가액(지방세법 시행령 제18조 제2항 제4호)이라 출고가를 1.1로 나눠 잡습니다. 3,500만 원 차의 과세표준은 31,818,181원이고, 여기에 7%를 곱한 2,227,270원이 취득세입니다. 자동차 취득세에는 지방교육세와 농어촌특별세가 따로 붙지 않습니다.</p>
+
+<p>자동차세는 지방세법 제127조의 표준세율을 씁니다. 비영업용 승용차는 배기량 1,000cc 이하 1cc당 80원, 1,600cc 이하 140원, 1,600cc 초과 200원이고, 여기에 지방교육세 30%가 붙습니다.</p>
+
+<p>차령이 3년 이상이면 1년마다 5%p씩 경감해 차령 12년을 넘으면 50%까지 줄어듭니다. 전기·수소 승용차는 배기량이 없어 '그 밖의 승용자동차'로 연 10만 원 정액에 지방교육세 3만 원을 더한 연 13만 원이며 차령 경감은 없습니다.</p>
+
+<p>취득세는 취득일부터 60일 이내에 신고·납부하고, 차량 등록 전에 내야 등록을 마칠 수 있습니다. 감면은 등록할 때 감면 신청을 해야 적용됩니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">정리 — 숫자 여덟 줄</h2>
+
+<p>1. 3,500만 원 승용차(1,598cc)·선수금 20%(700만 원)·36개월·연 5.7% 할부면 월 납입금 848,013원, 총이자 2,528,468원입니다.</p>
+
+<p>2. 취득세는 과세표준 31,818,181원×7%=2,227,270원, 초기 현금은 선수금 700만 원+취득세 2,227,270원=9,227,270원입니다.</p>
+
+<p>3. 3년 자동차세는 857,900원(연 290,820원, 3년차 5% 경감), 기간 총지출은 40,613,638원입니다. 현금 일시불 37,227,270원과의 차이는 이자 2,528,468원입니다.</p>
+
+<p>4. 48개월은 월 653,737원·총이자 3,379,376원, 60개월은 월 537,421원·총이자 4,245,260원입니다. 36→60개월이면 월 310,592원 줄고 이자는 1,716,792원, 총지출은 2,225,732원 늘어납니다.</p>
+
+<p>5. 같은 36개월에서 연 4.7%는 월 835,419원·총이자 2,075,084원, 연 6.7%는 월 860,723원·총이자 2,986,028원입니다. 5.7%와 비교하면 1%p 차이에 월 12,594원·12,710원, 총이자 453,384원·457,560원이 갈립니다.</p>
+
+<p>6. 전기차 취득세 140만 원 감면은 2026년 12월 31일까지 취득분입니다. 취득일은 인도일과 계약서상 잔금지급일 중 빠른 날이고, 다음 해부터는 12월 21일 상임위 통과 개정안 기준 90만 원(본회의 표결 전)으로 줄어듭니다.</p>
+
+<p>7. 4,500만 원 전기차(선수금 20%·36개월·연 5.7%)는 산출세액 2,863,630원에서 140만 원을 빼 납부 취득세 1,463,630원, 초기 현금 10,463,630원, 월 1,090,303원, 총이자 3,250,908원, 자동차세 연 13만 원, 총지출 50,104,538원입니다.</p>
+
+<p>8. 2027년 1월 1일 반출분부터 전기차 개별소비세 한도는 최대 200만 원으로 줄고 하이브리드 감면은 끝납니다(확정, 반출일 기준). 전기차 취득세 90만 원과 장기렌터카 세율 인상은 12월 21일 상임위를 통과해 12월 22일·29일 본회의 표결을 기다리고 있습니다.</p>
+
+<div style="background:#1c1917 !important; border:1px solid #4a423a !important; border-radius:14px; margin:30px 0 14px; padding:22px 22px;">
+<p style="color:#f6c177 !important; font-size:14px !important; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">자동차 할부 계산기</p>
+<p style="color:#faf9f5 !important; font-size:19px !important; font-weight:bold; line-height:1.5; margin:0 0 10px;">차량가·선수금·기간·금리만 넣으면 월 납입금, 총이자, 취득세·자동차세까지 한 화면에 나옵니다.</p>
+<p style="color:#e7e5e4 !important; font-size:15px !important; line-height:1.8; margin:0 0 12px;">기간별 총지출 비교와 금리 1%p 시뮬레이션, 일시불·할부·장기렌트 비교, 전기차 140만 원 감면까지 넣어 계산할 수 있습니다. 출고가는 부가세 포함 가격을 그대로 넣으면 됩니다.</p>
+<p style="margin:0 0 10px;"><a href="https://ufssdf987-creator.github.io/car-installment/" style="background:#ff7357 !important; border-radius:8px; color:#111111 !important; display:inline-block; font-size:15px !important; font-weight:bold; text-decoration:none; margin:0 0 8px; padding:12px 16px;" target="_blank" rel="noopener">자동차 할부 계산기 →</a></p>
+<p style="margin:0 0 12px;"><a href="https://ufssdf987-creator.github.io/car-tax/" style="background:#ff7357 !important; border-radius:8px; color:#111111 !important; display:inline-block; font-size:15px !important; font-weight:bold; text-decoration:none; padding:12px 16px;" target="_blank" rel="noopener">2026 자동차세 연납 계산기 →</a></p>
+<p style="color:#d6d3d1 !important; font-size:13px !important; line-height:1.7; margin:0;">회원가입 없이 무료입니다. 입력값은 기기에만 저장됩니다. 결과는 참고용 모의 계산입니다.</p>
+</div>
+
+<p style="font-size:14px; line-height:1.9; color:#374151;">참고 링크 — <a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1026456293" style="color:#b91c1c; text-decoration:underline;" target="_blank" rel="noopener">지방세법 제12조</a> · <a href="https://law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A7%80%EB%B0%A9%EC%84%B8%EB%B2%95/%EC%A0%9C127%EC%A1%B0" style="color:#b91c1c; text-decoration:underline;" target="_blank" rel="noopener">지방세법 제127조</a> · <a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1018475201" style="color:#b91c1c; text-decoration:underline;" target="_blank" rel="noopener">지방세특례제한법 제66조</a> · <a href="https://law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95/%EC%A0%9C109%EC%A1%B0" style="color:#b91c1c; text-decoration:underline;" target="_blank" rel="noopener">조세특례제한법 제109조</a> · <a href="https://www.etnews.com/20261221000240" style="color:#b91c1c; text-decoration:underline;" target="_blank" rel="noopener">전자신문 2026.12.21 국회 행안위 지방세 개편안</a> · <a href="https://www.fnnews.com/news/202612211834179606" style="color:#b91c1c; text-decoration:underline;" target="_blank" rel="noopener">파이낸셜뉴스 2026.12.21 법사위 통과</a> · <a href="https://www.etoday.co.kr/news/view/2663528" style="color:#b91c1c; text-decoration:underline;" target="_blank" rel="noopener">이투데이 2026.12.21 행안위 의결</a> · <a href="https://ufssdf987-creator.github.io/car-installment/" style="color:#b91c1c; text-decoration:underline;">자동차 할부 계산기</a></p>
+
+<div style="border-top:1px solid #dddddd; margin-top:32px; padding-top:18px;">
+<p style="color:#6b7280; font-size:13px; margin:0 0 8px;">같이 보면 좋은 글</p>
+<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://ufssdf987.blogspot.com/2026/11/2026-458-1369.html" style="color:#b91c1c; text-decoration:underline;">2026 자동차세 연납 4.58%, 1월·3월·6월·9월 공제율과 겨울철 실연비·유류비 관리법</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/11/12.html" style="color:#b91c1c; text-decoration:underline;">시동이 힘없이 도는 12월 아침｜배터리·공기압·부동액, 한파 전에 확인할 순서</a></p>
+</div>
