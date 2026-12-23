@@ -162,6 +162,7 @@
       " · " + mLabel + " 연납 납부액 " + won(r.pay));
 
     setText("stat-annual", won(r.annualTotal));
+    setText("taxYearLabel", r.taxYear + "년 연세액");
     setText("stat-pay", won(r.pay));
     setText("stat-pay-note", mLabel + " " + windowRange(m));
     setText("stat-saving", won(r.saving));

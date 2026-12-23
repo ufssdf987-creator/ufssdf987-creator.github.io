@@ -692,6 +692,17 @@ table th {
    13. 앱별 미세 보정 — 화면을 직접 보고 확인한 것만 여기에
    ══════════════════════════════════════════════════════════════ */
 
+/* 수익 배관 '부업' 배지 — 다크 테마 코랄(#D97757) 위 글자는 #141311(5.9:1).
+   라이트 테마 코랄(#B4492C)은 어두워져 흰 글씨(5.4:1)로. */
+:root[data-theme="light"] .pk-profit-pieup .pk-profit-tag {
+  color: #FFFDFA;
+}
+
+/* card-tax '12월 비율 계산하기' — 라이트 테마 브랜드(#9A7448) 위 흰 글씨는 4.2:1이라 한 단계 진한 브랜드로 */
+:root[data-theme="light"] .ds-btn {
+  background: var(--brand-strong);
+}
+
 /* KEC 현장 계산기 — 헤더만 남색 그라데이션이 하드코딩돼 있어 차콜로 */
 [data-pk-app="kec-field-pro"] .head {
   background: linear-gradient(180deg, #1A1815 0%, #141311 100%) !important;

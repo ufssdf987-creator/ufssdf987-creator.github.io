@@ -421,7 +421,7 @@ a { color: var(--brand); }
   border-radius: 5px;
   padding: 1px 5px;
 }
-.chips-wrap button.is-active .chip-rate { background: #fff; color: var(--brand); }
+.chips-wrap button.is-active .chip-rate { background: var(--brand-strong, var(--brand)); color: var(--on-brand, #141311); }
 
 /* ── 스위치 ───────────────────────────────────────────────── */
 .switch-row {

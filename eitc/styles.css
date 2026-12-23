@@ -694,7 +694,7 @@ input:focus, select:focus {
 }
 .phase-seg i { font-style: normal; padding: 0 4px; }
 .phase-seg.is-inc { background: color-mix(in srgb, var(--brand, #C5A46D) 22%, transparent); }
-.phase-seg.is-flat { background: color-mix(in srgb, var(--brand, #C5A46D) 46%, transparent); color: var(--on-brand, #141311); }
+.phase-seg.is-flat { background: var(--brand-strong, var(--brand, #C5A46D)); color: var(--on-brand, #141311); }
 .phase-seg.is-dec { background: color-mix(in srgb, var(--brand, #C5A46D) 18%, transparent); }
 .phase-marker {
   position: absolute;
