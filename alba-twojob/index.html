@@ -43,8 +43,8 @@
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="2026 알바·투잡 실수령 &amp; N잡 세금 계산기">
-<meta property="og:title" content="2026 알바·투잡 실수령 계산기 — 3.3% vs 4대보험">
-<meta property="og:description" content="2026·2027 최저임금(10,320·10,700원) 주휴수당부터 3.3%와 4대보험 실수령 비교, 부업 5월 종합소득세·건강보험료까지 한 번에 계산합니다.">
+<meta property="og:title" content="알바 실수령액 계산기 2026 — 최저시급 10,320원·주 20시간이면?">
+<meta property="og:description" content="2026년 최저시급 10,320원·주 20시간(주휴 4시간 포함)이면 월 세전 1,076,229원, 3.3% 프리랜서 1,040,719원, 4대보험 근로자 971,655원. 2027년 최저시급 10,700원이면 세전 1,115,857원·3.3% 1,079,037원.">
 <meta property="og:url" content="https://ufssdf987-creator.github.io/alba-twojob/">
 <meta property="og:image" content="https://ufssdf987-creator.github.io/alba-twojob/icons/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -52,8 +52,8 @@
 <meta property="og:image:alt" content="2026 알바·투잡 실수령 계산기 — 주휴수당과 3.3% vs 4대보험">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="2026 알바·투잡 실수령 계산기 — 3.3% vs 4대보험">
-<meta name="twitter:description" content="주 20시간 알바의 주휴수당과 실수령액, 3.3%와 4대보험 중 뭐가 나은지, 부업 5월 세금까지.">
+<meta name="twitter:title" content="알바 실수령액 계산기 2026 — 최저시급 10,320원·주 20시간이면?">
+<meta name="twitter:description" content="2026년 최저시급 10,320원·주 20시간(주휴 4시간 포함)이면 월 세전 1,076,229원, 3.3% 프리랜서 1,040,719원, 4대보험 근로자 971,655원. 2027년 최저시급 10,700원이면 세전 1,115,857원·3.3% 1,079,037원.">
 <meta name="twitter:image" content="https://ufssdf987-creator.github.io/alba-twojob/icons/og-image.png">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -97,28 +97,51 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "2026년·2027년 최저임금은 얼마인가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "2026년 최저임금은 시급 10,320원(월 환산 2,156,880원)이고, 2027년 최저임금은 시급 10,700원(월 환산 2,236,300원, 고용노동부 고시 제2026-60호)입니다. 하루 8시간, 주 5일(주 40시간) 근무 기준으로 월 209시간을 곱한 금액이며 주휴수당을 포함합니다. 수습 기간에도 3개월 이내라면 최저임금의 90% 이상을 지급해야 합니다(1년 이상 근로계약, 단순노무 제외) — 2027년 수습 감액은 9,630원입니다." }
-    },
-    {
-      "@type": "Question",
       "name": "주휴수당은 언제 받을 수 있나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "1주 소정근로시간이 15시간 이상이고 그 주의 소정근로일을 개근하면 받을 수 있습니다. 금액은 1일 소정근로시간에 시급을 곱한 값이고, 주 40시간 미만 근로자는 (주 소정근로시간 ÷ 40) × 8시간으로 계산합니다. 주 20시간 근무라면 주휴시간은 4시간으로, 2026년 최저임금 10,320원이면 주 41,280원, 2027년 최저임금 10,700원이면 주 42,800원입니다." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1주 소정근로시간이 15시간 이상이고 소정근로일을 개근하면 받을 수 있습니다. 금액은 1일 소정근로시간 × 시급이고, 주 40시간 미만이면 (주 소정근로시간 ÷ 40) × 8시간으로 계산합니다."
+      }
     },
     {
       "@type": "Question",
-      "name": "3.3% 떼는 알바와 4대보험 알바 중 뭐가 유리한가요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "당장 받는 현금은 3.3%가 조금 많습니다. 4대보험은 근로자 부담이 월 급여의 9% 안팎이기 때문입니다. 하지만 4대보험 근로자는 1년 이상 근속하면 퇴직금(1개월분), 실업급여, 산재·건강보험 혜택을 받고, 소득이 낮으면 소득세가 0원인 경우도 많습니다. 반대로 3.3% 사업소득은 5월 종합소득세 신고 때 더 낼 수 있고, 소득이 잡히면 건강보험료·피부양자 자격에도 영향을 줍니다." }
+      "name": "3.3%와 4대보험 중 뭐가 유리한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "당장 받는 현금은 3.3%가 조금 많습니다. 4대보험은 근로자 부담이 월 급여의 9% 안팎이기 때문입니다. 대신 4대보험 근로자는 퇴직금·실업급여·산재·건강보험 혜택을 받고, 소득이 낮으면 소득세가 0원인 경우도 많습니다. 3.3%는 5월 종합소득세와 건강보험료로 다시 나올 수 있습니다."
+      }
     },
     {
       "@type": "Question",
-      "name": "부업으로 번 돈도 5월에 세금을 내나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "네. 3.3%만 떼고 받은 사업소득(프리랜서·강사·배달·블로그 수익 등)은 다음 해 5월 종합소득세 신고 때 본업 근로소득과 합산됩니다. 3.3%는 미리 낸 세금이라 최종 세금이 그보다 적으면 돌려받고, 많으면 차액을 더 냅니다. 부업 소득이 연 300만원 이하면 신고 의무가 면제되는 경우가 있지만, 3.3%를 떼였다면 환급을 받으려면 신고해야 합니다." }
+      "name": "퇴직금은 얼마나 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1년 이상 계속 근로하면 1개월분 급여(평균임금 30일분) 이상이 쌓입니다. 주 20시간 알바라면 월 급여 107만원 기준 1년에 107만원 안팎입니다. 3.3% 계약에는 퇴직금이 없으니 계약서에 ‘프리랜서’로 적혀 있어도 실제로는 근로자라면 퇴직금을 청구할 수 있는 경우가 많습니다."
+      }
     },
     {
       "@type": "Question",
-      "name": "부업 소득이 있으면 건강보험료가 오르나요?",
-      "acceptedAnswer": { "@type": "Answer", "text": "직장가입자는 보수외소득(이자·배당·사업·기타소득)이 연 2,000만원을 넘으면 초과분에 대해 추가 건강보험료가 붙습니다. 연간 보수외소득이 2,000만원 이하라면 추가 보험료는 없지만, 가족의 피부양자로 등록된 경우 연 소득 2,000만원을 넘으면 피부양자 자격을 잃을 수 있습니다." }
+      "name": "부업 수입이 적으면 신고 안 해도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "연 300만원 이하 사업소득은 신고 의무가 면제되는 경우가 있습니다. 다만 3.3%를 뗀 경우에는 신고하면 돌려받을 수 있고, 다른 소득과 합산해 세율이 올라가면 더 낼 수도 있습니다. 소득이 2,000만원을 넘으면 건강보험료도 확인해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "3.3% 떼고 받았는데 왜 더 내나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "3.3%는 최저 세율(6%)보다도 낮은 미리 내는 세금입니다. 본업 소득과 합치면 15%·24% 구간이 되기 때문에 차액이 발생합니다. 반대로 본업 소득이 낮아 최종 세율이 6%보다 낮으면 환급됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "부업 소득이 생기면 실업급여를 받을 수 없나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "실업급여 수급 중 부업으로 소득이 발생하면 신고해야 하고, 소득에 따라 급여가 감액되거나 지급이 중단될 수 있습니다. 3.3% 사업소득도 예외가 아니므로, 수급 중이라면 고용센터에 먼저 확인하세요."
+      }
     }
   ]
 }

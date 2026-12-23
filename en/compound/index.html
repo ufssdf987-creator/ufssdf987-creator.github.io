@@ -43,8 +43,8 @@
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Compound Interest &amp; FIRE Calculator">
-<meta property="og:title" content="Compound Interest &amp; FIRE Calculator">
-<meta property="og:description" content="Monthly investing, inflation-adjusted returns, a year-by-year chart and your FIRE number using the 4% rule.">
+<meta property="og:title" content="Compound Interest &amp; FIRE Calculator — $500/Month at 7%">
+<meta property="og:description" content="$10,000 + $500/mo at 7% reaches $292,465 in 20 years ($130,000 in, $162,465 growth; $178,483 in today&#x27;s money). FIRE number at 4% for $40,000/yr: $1,000,000.">
 <meta property="og:url" content="https://ufssdf987-creator.github.io/en/compound/">
 <meta property="og:image" content="https://ufssdf987-creator.github.io/en/compound/icons/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -52,8 +52,8 @@
 <meta property="og:image:alt" content="Compound Interest and FIRE Calculator">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Compound Interest &amp; FIRE Calculator">
-<meta name="twitter:description" content="See what monthly investing becomes in 10, 20 or 30 years — in today's dollars — and how far you are from financial independence.">
+<meta name="twitter:title" content="Compound Interest &amp; FIRE Calculator — $500/Month at 7%">
+<meta name="twitter:description" content="$10,000 + $500/mo at 7% reaches $292,465 in 20 years ($130,000 in, $162,465 growth; $178,483 in today&#x27;s money). FIRE number at 4% for $40,000/yr: $1,000,000.">
 <meta name="twitter:image" content="https://ufssdf987-creator.github.io/en/compound/icons/og-image.png">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -96,23 +96,43 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What is the 4% rule?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The 4% rule comes from the Trinity study: withdrawing about 4% of a portfolio in the first year and raising that amount with inflation historically lasted 30 years in most US market periods. It implies a FIRE number of 25 times your annual spending. It is a planning rule of thumb, not a guarantee, and results depend on markets, fees, taxes and how long you need the money to last." }
+      "name": "Is 7% a realistic annual return?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Historically the S&P 500 has returned about 10% a year before inflation over long periods, and roughly 7% after inflation. Future returns are uncertain, and a global portfolio, bonds or cash will differ. Many planners use 5–7% nominal for a mixed portfolio, or 4–5% real. The point of the calculator is to test a range, not to pick one number."
+      }
     },
     {
       "@type": "Question",
-      "name": "Should I use nominal or real returns?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Both are shown. The nominal figure is the number on your statement in the future. The real figure is that balance converted back into today's purchasing power by dividing by (1 + inflation) each year, which is the number that matters for lifestyle planning." }
+      "name": "Why is my balance lower than the chart says?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three usual reasons: your fund charges fees (subtract the expense ratio from the return), markets do not deliver a steady percentage every year, and contributions happen on different dates. Sequence-of-returns risk means a bad decade early hurts more than the same decade late."
+      }
     },
     {
       "@type": "Question",
-      "name": "Does this calculator include taxes and fees?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. It assumes a constant return with monthly compounding and no fees, taxes or currency changes. To approximate a fund expense ratio, reduce the annual return by that percentage (for example 7% minus 0.5% = 6.5%)." }
+      "name": "Does the 4% rule still work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 4% rule came from US data for a 30-year retirement. Longer retirements, high starting valuations and low bond yields have led researchers to suggest 3.3–3.8% for very long horizons, while some argue 4–5% is still fine with flexibility. Treat the FIRE number as a target that moves with your spending and the rate you trust."
+      }
     },
     {
       "@type": "Question",
-      "name": "Why is my balance different from my broker's?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Markets do not return a constant percentage. A steady 7% is a planning assumption, while real portfolios rise and fall, and the order of returns changes the outcome. Contributions also usually happen at different times of the month." }
+      "name": "Should I include my pension or home?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only count assets you can sell or draw income from. A paid-off home lowers the spending you need to cover, which reduces the FIRE number, but it is not part of the invested portfolio. State pensions and annuities reduce the gap between spending and portfolio income."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data saved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your numbers stay in this browser only. Nothing is uploaded, and the reset button at the bottom clears them."
+      }
     }
   ]
 }
