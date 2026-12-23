@@ -27,6 +27,16 @@
   --radius: 20px;
   --radius-s: 14px;
   --maxw: 920px;
+  /* 인앱 브라우저가 화면 아래 중앙에 띄우는 '맨 위로(^)' 버튼이 차지하는 높이.
+     이 버튼은 페이지 요소가 아니라 브라우저가 직접 그리는 것이라 옮길 수 없어,
+     하단 고정 바를 그 위로 띄워 카톡 버튼이 가리지 않게 합니다(v2.0.1). */
+  --fab-safe: 74px;
+}
+
+/* 마우스가 있는 데스크톱(포인터 fine)에는 브라우저 '맨 위로' 버튼이 없으므로 원래대로 하단에 붙입니다. */
+@media (hover: hover) and (pointer: fine) {
+  :root { --fab-safe: 0px; }
+  body.has-sticky::after { display: none; }
 }
 
 html[data-theme="dark"] {
@@ -544,24 +554,42 @@ h1 {
 }
 .prep-note b { color: var(--ink); }
 
-/* ── 하단 고정 가입 바 ────────────────────────────────── */
+/* ── 하단 고정 가입 바 ──────────────────────────────────
+   v2.0.1: 인앱 브라우저의 떠 있는 '맨 위로(^)' 버튼(화면 아래 14~69px 중앙) 위로 74px 띄워
+   카톡 버튼이 가리지 않게 합니다. 바 아래 빈 자리는 body.has-sticky::after 그라데이션으로 덮습니다. */
 .sticky-cta {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: calc(var(--fab-safe) + env(safe-area-inset-bottom));
   z-index: 55;
-  padding: 9px max(14px, env(safe-area-inset-left)) calc(9px + env(safe-area-inset-bottom));
+  padding: 9px max(14px, env(safe-area-inset-left)) 9px;
   background: color-mix(in srgb, var(--surface) 92%, transparent);
   backdrop-filter: blur(14px);
   border-top: 1px solid var(--line);
   box-shadow: 0 -10px 24px -18px rgba(58, 31, 43, .45);
-  transform: translateY(110%);
+  transform: translateY(calc(100% + var(--fab-safe) + 14px));
   opacity: 0;
   pointer-events: none;
   transition: transform .22s ease, opacity .22s ease;
 }
 .sticky-cta.is-on { transform: none; opacity: 1; pointer-events: auto; }
+/* 떠 있는 하단 바 아래(브라우저 '맨 위로' 버튼 자리)를 배경으로 살짝 가라앉혀
+   바가 붕 떠 보이지 않게 합니다. */
+body.has-sticky::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--fab-safe) + env(safe-area-inset-bottom));
+  z-index: 39;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--bg) 0%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 72%, transparent) 62%,
+    color-mix(in srgb, var(--bg) 92%, transparent) 100%);
+}
 .sticky-cta__inner {
   max-width: 560px;
   margin: 0 auto;
