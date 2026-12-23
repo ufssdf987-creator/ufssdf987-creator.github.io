@@ -1,0 +1,381 @@
+<style>body.item-view .Blog .post-body::first-letter{float:none;font-size:inherit;font-weight:inherit;line-height:inherit;margin-right:0;}</style>
+<p>맞벌이 부부 연말정산은 공제를 많이 받는 싸움이 아니라, 그 공제를 어느 쪽 과세표준에 얹는지의 싸움입니다.</p>
+
+<p>남편 총급여 7,500만 원, 아내 2,400만 원인 부부로 계산해 보니 남편에게 몰아주면 6,714,830원, 아내에게 몰아주면 7,676,880원, 항목별로 나눠 넣으면 6,485,330원이 나왔습니다.</p>
+
+<p>같은 소득, 같은 병원비, 같은 카드 사용액인데 배분만 바꿔서 119만 1,550원이 갈렸습니다. 기준은 네 줄입니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">한눈에 보기 · 3줄 요약</h2>
+<table style="border-collapse:collapse; font-size:15px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:18%;">구분</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:57%;">이 부부의 숫자</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:25%;">확인</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">배분 3가지</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;"><b>남편 몰아주기 6,714,830원 · 아내 몰아주기 7,676,880원 · 항목별 최적 6,485,330원</b><br>아내에게 전부 몰면 최적보다 119만 1,550원을 더 냅니다</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2026년 귀속<br>남편 7,500만·아내 2,400만 원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">넣을 곳 4개</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">부양가족·자녀는 한계세율 높은 쪽(남편 24% vs 아내 6%), <b>의료비는 3% 문턱이 낮은 쪽(아내 72만 원)</b>, 카드는 명의자 그대로</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">세액공제는 산출세액이 남는 쪽</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">왜 갈리나</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">부양가족 1명당 150만 원 공제가 24%면 36만 원, 6%면 9만 원 — 아내는 공제를 받아도 깎을 세금이 2만 원도 안 남습니다</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">지방소득세 포함 최적 7,133,850원</td>
+</tr>
+</tbody>
+</table>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b106/b106-1-income.jpg" alt="부부 연말정산 몰아주기 계산기 입력 화면 — A 남편 총급여 75,000,000원, B 아내 총급여 24,000,000원" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">제가 만든 계산기에 이 부부의 총급여를 그대로 넣은 화면입니다. A·B는 이름표일 뿐이라 소득이 큰 쪽을 A에 넣었습니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 먼저 이 부부의 숫자부터 맞춰 봅니다</h2>
+
+<p>계산은 각자 따로 합니다. 부부 합산 소득이 같아도 누구 쪽에 얹느냐로 세금이 달라지기 때문에, 3가지 배분을 같은 입력으로 비교했습니다.</p>
+
+<table style="border-collapse:collapse; font-size:15px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:42%;">항목</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:58%;">넣은 값(2026년 귀속)</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">A 남편 총급여</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">75,000,000원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">B 아내 총급여</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">24,000,000원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">자녀</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">1명 (기본공제·자녀세액공제 대상 1명)</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">부양가족</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">1명 (그중 70세 이상 1명)</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">의료비</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">3,000,000원 (실손 수령액 차감 후)</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">카드 사용액</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">A 신용 2,200만·체크 300만 / B 신용 600만·체크 100만</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">기납부세액</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">A 6,800,000원 / B 350,000원</td>
+</tr>
+</tbody>
+</table>
+
+<p>여기서 두 사람의 위치가 갈립니다. 남편 과세표준은 54,612,000원으로 24% 구간이고, 아내는 13,350,000원으로 6% 구간입니다.</p>
+
+<p>같은 150만 원을 빼도 남편은 36만 원, 아내는 9만 원입니다. 이 차이가 몰아주기의 전부입니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b106/b106-2-result.jpg" alt="최적 배분 부부 합산 결정세액 6,485,330원, 지방세 포함 7,133,850원, A 6,466,880원·B 18,450원, 예상 환급 66만원" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">최적 배분을 적용한 결과입니다. A 6,466,880원, B 18,450원, 합쳐서 6,485,330원입니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 인적공제 150만 원이 9만 원도 36만 원도 되는 이유</h2>
+
+<p>부양가족 1명당 기본공제는 150만 원입니다. 세금에서 바로 빼주는 게 아니라 소득에서 빼는 돈이라, 최종 효과는 그 사람의 한계세율만큼입니다.</p>
+
+<table style="border-collapse:collapse; font-size:15px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:30%;">과세표준 구간</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:22%;">세율</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:24%;">150만 원 공제</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:24%;">지방세 포함</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">1,400만 원 이하</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">6%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">90,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">99,000원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">5,000만 원 이하</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">15%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">225,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">247,500원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">8,800만 원 이하</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">24%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">360,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">396,000원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">1억 5,000만 원 이하</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">35%</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">525,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">577,500원</td>
+</tr>
+</tbody>
+</table>
+
+<p>이 부부의 부양가족은 1명에 70세 이상이라 경로우대 100만 원이 붙어 250만 원입니다.</p>
+
+<p>남편에게 넣으면 250만 원의 24%인 60만 원, 아내에게 넣으면 6%인 15만 원입니다. 45만 원이 여기서 갈립니다.</p>
+
+<p>그런데 계산기에 넣어 보면 그 차이가 58만 원까지 벌어집니다. 아내가 낼 세금이 2만 원도 안 남아서, 공제를 받아도 깎을 세금이 없기 때문입니다.</p>
+
+<p>자녀도 같은 구조입니다. 기본공제 150만 원에 자녀세액공제가 따라붙습니다.</p>
+
+<p>남편이 자녀를 맡으면 150만 원의 24%(36만 원)에 자녀세액공제 25만 원이 더해져 61만 원이 줄어듭니다. 아내에게 옮기면 합산이 59만 원 늘어납니다.</p>
+
+<p>자녀가 2명이면 계산이 하나 더 있습니다. 한 사람이 둘을 맡으면 55만 원, 한 명씩 나눠 맡으면 25만 원씩 50만 원입니다. 몰아주는 쪽이 5만 원 유리합니다.</p>
+
+<div style="background:#fff3d6; border:1px solid #f0d9a0; border-radius:12px; margin:24px 0 22px; padding:18px 20px; transform:rotate(-0.35deg);">
+<p style="color:#92400e; font-size:13px; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">포스트잇 — 맞벌이면 배우자 공제는 아예 없습니다</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">배우자 기본공제는 배우자의 연간 소득금액이 100만 원 이하일 때만 됩니다. 맞벌이는 둘 다 넘으니 서로 공제할 수 없고, 기본공제는 본인·자녀·부모 쪽에서만 나옵니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0;">부모님이 형제자매 여러 명의 부양가족이면 한 사람만 공제받습니다. 두 명이 각각 받을 수는 없습니다.</p>
+</div>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 의료비는 왜 소득이 적은 쪽에 넣나</h2>
+
+<p>의료비는 총급여의 3%를 넘는 금액만 15% 세액공제됩니다. 이 3%가 사람마다 다른 문턱입니다.</p>
+
+<table style="border-collapse:collapse; font-size:15px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:34%;">구분</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:33%;">A 남편</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:33%;">B 아내</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">총급여</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">75,000,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">24,000,000원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">3% 문턱</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2,250,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">720,000원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">공제 대상(의료비 300만)</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">750,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">2,280,000원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">15% 세액공제</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">112,500원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">342,000원</td>
+</tr>
+</tbody>
+</table>
+
+<p>같은 300만 원인데 남편에게 넣으면 11만 2,500원, 아내에게 넣으면 34만 2,000원입니다. 22만 9,500원 차이입니다.</p>
+
+<p>그래서 의료비는 소득이 적은 쪽에 먼저 채우는 게 유리합니다. 계산기도 남편 0원·아내 300만 원으로 잡았습니다.</p>
+
+<p>여기서 많이 틀리는 게 700만 원 한도입니다. 한도는 모든 의료비에 붙는 게 아니라 일반 의료비에만 붙습니다.</p>
+
+<table style="border-collapse:collapse; font-size:15px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:46%;">의료비 종류</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:27%;">공제 대상 한도</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:27%;">공제율</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">일반 부양가족 의료비</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">연 700만 원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">15%</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">본인·6세 이하·65세 이상·장애인·중증질환자</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">한도 없음</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">15%</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">미숙아·선천성이상아</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">한도 없음</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">20%</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">난임시술비</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">한도 없음</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">30%</td>
+</tr>
+</tbody>
+</table>
+
+<p>본인 의료비도 한도가 없습니다. 내가 크게 아팠던 해라면 700만 원에서 잘리지 않는다는 뜻입니다.</p>
+
+<p>실손보험금을 받은 금액은 의료비에서 먼저 빼야 합니다. 병원에 낸 금액이 아니라 최종적으로 내 주머니에서 나간 금액이 기준입니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 신용카드는 옮길 수 없습니다</h2>
+
+<p>카드 소득공제는 실제 결제한 카드의 명의자에게만 붙습니다. 배분으로 넘길 수 있는 항목이 아니라서, 각자 총급여 25% 문턱을 넘겼는지만 봅니다.</p>
+
+<table style="border-collapse:collapse; font-size:15px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:40%;">계산</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:30%;">A 남편</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:30%;">B 아내</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">25% 문턱</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">18,750,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">6,000,000원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">사용액</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">25,000,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">7,000,000원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">문턱 초과분</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">6,250,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">1,000,000원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">소득공제</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">1,387,500원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">300,000원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">세금이 줄어드는 액수</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">333,000원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">18,000원</td>
+</tr>
+</tbody>
+</table>
+
+<p>계산 방법은 이렇습니다. 신용카드 15%, 체크카드·현금영수증 30%를 문턱을 넘은 금액부터 적용하고, 문턱은 공제율이 낮은 신용카드 쪽에서 먼저 채웁니다.</p>
+
+<p>남편은 초과분 625만 원 중 체크 300만 원에 30%(90만 원), 신용 325만 원에 15%(48만 7,500원)가 붙어 138만 7,500원입니다.</p>
+
+<p>문제는 다음입니다. 같은 138만 7,500원이라도 24% 구간에 얹히면 33만 3,000원이 줄지만, 6% 구간에서는 1만 8,000원입니다.</p>
+
+<p>카드는 옮길 수 없으니, 결국 누구 명의로 쓰느냐를 정해야 합니다. 문턱을 못 넘는 사람의 카드로 쓴 돈은 공제가 0원입니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b106/b106-6-card.jpg" alt="카드 사용액 입력 화면 — A 명의 신용카드 22,000,000원·체크 3,000,000원, B 명의 신용카드 6,000,000원·체크 1,000,000원" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">아내가 600만 원만 썼다면 문턱과 똑같아서 초과분이 0원, 공제도 0원입니다. 이 부부는 700만 원을 써서 30만 원이 붙었습니다.</p>
+
+<p>한도도 같이 봐야 합니다. 기본한도는 총급여 7,000만 원 이하 300만 원, 넘으면 250만 원이고, 자녀가 있으면 1명당 50만 원(7,000만 원 초과는 25만 원)이 올라갑니다.</p>
+
+<div style="background:#fff7f4; border:1px solid #f3cfc2; border-left:5px solid #ff7357; border-radius:12px; margin:24px 0 22px; padding:18px 20px;">
+<p style="color:#c2410c; font-size:13px; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">현장에서 자주 갈리는 세 줄</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">1. 가족카드로 긁은 금액은 주카드 명의자 사용액으로 잡힙니다. 남편 카드의 가족카드를 아내가 써도 남편 실적입니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">2. 현금영수증은 발급받은 명의자에게 귀속됩니다. 계산할 때 번호를 누구 것으로 하느냐가 실적을 가릅니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0;">3. 12월에 몰아서 긁어도 문턱을 못 넘으면 0원입니다. 문턱까지는 공제가 없다는 걸 먼저 확인하세요.</p>
+</div>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 세액공제는 세금이 남는 쪽에 넣어야 합니다</h2>
+
+<p>여기까지는 소득공제 이야기였습니다. 자녀세액공제·의료비 세액공제는 세금에서 직접 빼는 돈이라 조건이 하나 더 붙습니다.</p>
+
+<p>그 사람의 산출세액보다 공제액이 크면, 남는 금액은 사라집니다. 이월도 환급도 없습니다.</p>
+
+<p>이 부부의 아내는 산출세액이 801,000원입니다. 근로소득세액공제 440,550원과 의료비 세액공제 342,000원을 빼면 결정세액이 18,450원만 남습니다.</p>
+
+<p>여기에 자녀세액공제 25만 원을 넣으면 23만 원이 넘게 사라집니다. 그래서 자녀는 남편 쪽에 넣는 게 맞습니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b106/b106-3-alloc.jpg" alt="항목별로 누구에게 — 부양가족 인적공제 A 추천, 자녀 기본공제·자녀세액공제 A 추천, 의료비 세액공제 B 추천, 신용카드 등 소득공제 배분 불가" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">계산기가 항목마다 고른 담당자와 이유입니다. 반대로 옮겼을 때 늘어나는 금액까지 같이 보여줍니다.</p>
+
+<p>화면에 나온 숫자를 그대로 옮기면 이렇습니다. 부양가족을 아내에게 옮기면 합산이 58만 원, 자녀를 옮기면 59만 원, 의료비를 남편에게 옮기면 23만 원 늘어납니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 3가지로 나눠 보면 차이가 이렇게 납니다</h2>
+
+<table style="border-collapse:collapse; font-size:15px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:28%;">배분</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:23%;">A 남편</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:21%;">B 아내</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:10px 8px; width:28%;">부부 합산</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">A 몰아주기</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">6,484,380원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">230,450원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">6,714,830원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">B 몰아주기</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">7,676,880원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">0원</td>
+<td style="border:1px solid #dddddd; color:#374151; padding:10px 8px;">7,676,880원</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; font-weight:bold; padding:10px 8px;">항목별 최적</td>
+<td style="border:1px solid #dddddd; color:#374151; font-weight:bold; padding:10px 8px;">6,466,880원</td>
+<td style="border:1px solid #dddddd; color:#374151; font-weight:bold; padding:10px 8px;">18,450원</td>
+<td style="border:1px solid #dddddd; color:#374151; font-weight:bold; padding:10px 8px;">6,485,330원</td>
+</tr>
+</tbody>
+</table>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b106/b106-5-scenario.jpg" alt="3가지 시나리오 비교 — A 몰아주기 6,714,830원, B 몰아주기 7,676,880원, 최적 배분 6,485,330원" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">같은 입력으로 배분만 바꾼 화면입니다. A 몰아주기 +23만 원, B 몰아주기 +119만 원이 붙습니다.</p>
+
+<p>아내에게 전부 몰아주면 7,676,880원입니다. 최적 배분보다 119만 1,550원을 더 내는 겁니다.</p>
+
+<p>이유는 두 가지입니다. 아내의 한계세율이 6%로 낮고, 소득공제를 다 써도 깎을 세금이 남지 않습니다.</p>
+
+<p>지방소득세까지 넣으면 최적 배분은 7,133,850원입니다. 기납부세액이 A 680만 원·B 35만 원이라, 이 배분이면 환급은 합쳐서 66만 원입니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/img/blogger/b106/b106-4-person.jpg" alt="사람별 계산서 — A 총급여 75,000,000원, 과세표준 54,612,000원, 산출세액 7,346,880원, 결정세액 6,466,880원 / B 총급여 24,000,000원, 과세표준 13,350,000원, 산출세액 801,000원, 결정세액 18,450원" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">사람별 계산서입니다. 과세표준 24%와 6%, 산출세액 7,346,880원과 801,000원이 나란히 찍힙니다.</p>
+
+<p>표만 보면 복잡한데, 실제로 회사에 낼 서류에서 바뀌는 건 네 칸입니다. 부양가족, 자녀, 의료비, 카드입니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 제출 전에 확인할 5가지</h2>
+
+<p>1. 부양가족 요건입니다. 부모님은 만 60세 이상, 자녀는 만 20세 이하(장애인은 나이 제한 없음)이고 연간 소득금액이 100만 원 이하여야 합니다.</p>
+
+<p>2. 자녀세액공제 대상입니다. 2026년 귀속은 9세 이상이지만 2017년생은 부칙으로 빠져, 실제 대상은 2006~2016년생입니다. 8세 이하 자녀도 기본공제 150만 원은 받습니다.</p>
+
+<p>3. 실손보험금 차감입니다. 받은 금액을 빼지 않으면 공제가 과하게 잡혀 나중에 회사에서 다시 정산해야 합니다.</p>
+
+<p>4. 카드 명의입니다. 가족카드와 현금영수증이 누구 실적으로 잡히는지 확인하고, 문턱을 못 넘은 사람의 카드를 생활비 쪽으로 돌리세요.</p>
+
+<p>5. 2027년 이후 개정분입니다. 2026년 12월 2일 국회를 통과한 세법개정안은 2027년 이후 과세분에 적용됩니다. 2026년 귀속 연말·정산에는 이 글의 숫자가 기준입니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">❝ 정리 — 넣을 곳 4개</h2>
+
+<p>1. 인적공제와 자녀는 한계세율이 높은 쪽에 넣습니다. 이 부부는 남편(24%)입니다.</p>
+
+<p>2. 의료비는 3% 문턱이 낮은 쪽에 넣습니다. 이 부부는 아내(72만 원)입니다.</p>
+
+<p>3. 카드는 옮길 수 없습니다. 명의자별로 25% 문턱을 넘겼는지만 확인합니다.</p>
+
+<p>4. 세액공제는 세금이 남는 쪽에 넣습니다. 산출세액이 공제액보다 작으면 남는 돈은 사라집니다.</p>
+
+<div style="background:#1c1917 !important; border:1px solid #4a423a !important; border-radius:14px; margin:30px 0 14px; padding:22px 22px;">
+<p style="color:#f6c177 !important; font-size:14px !important; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">내 숫자로 30초에 확인하는 방법</p>
+<p style="color:#fafaf9 !important; font-size:19px !important; font-weight:bold; line-height:1.5; margin:0 0 10px;">총급여 두 칸만 넣으면 배분 3가지를 한 번에 비교합니다.</p>
+<p style="color:#e7e5e4 !important; font-size:15px !important; line-height:1.8; margin:0 0 12px;">부부 총급여, 자녀 수, 부양가족 수, 의료비, 카드 사용액을 넣으면 부양가족·자녀·의료비를 누구에게 넣을지 계산해 최적 배분과 추가 절세액을 보여줍니다. 지방소득세와 예상 환급액까지 같이 나옵니다.</p>
+<p style="margin:0 0 12px;"><a href="https://ufssdf987-creator.github.io/couple-tax-split/" style="background:#ff7357 !important; border-radius:8px; color:#111111 !important; display:inline-block; font-size:16px !important; font-weight:bold; padding:14px 22px; text-decoration:none;" target="_blank" rel="noopener">맞벌이 부부 연말정산 몰아주기 계산기 →</a></p>
+<p style="color:#d6d3d1 !important; font-size:13px !important; line-height:1.7; margin:0;">회원가입 없이 무료로 계산됩니다. 2026년 귀속 기준이고, 결과는 참고용 모의 계산입니다.</p>
+</div>
+
+<p style="font-size:14px; line-height:1.9; color:#374151;">참고 링크 — <a href="https://ufssdf987-creator.github.io/couple-tax-split/" style="color:#b91c1c; text-decoration:underline;">부부 연말정산 몰아주기 계산기</a> · <a href="https://ufssdf987-creator.github.io/medical-tax/" style="color:#b91c1c; text-decoration:underline;">의료비 세액공제 계산기</a> · <a href="https://ufssdf987-creator.github.io/card-tax/" style="color:#b91c1c; text-decoration:underline;">카드 황금비율 계산기</a> · <a href="https://ufssdf987-creator.github.io/year-end-tax/" style="color:#b91c1c; text-decoration:underline;">연말정산 환급 계산기</a></p>
+
+<div style="border-top:1px solid #dddddd; margin-top:32px; padding-top:18px;">
+<p style="color:#6b7280; font-size:13px; margin:0 0 8px;">같이 보면 좋은 글</p>
+<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://ufssdf987.blogspot.com/2026/12/midyear-tax-refund-2026.html" style="color:#b91c1c; text-decoration:underline;">중도입사·중도퇴사 연말정산, 근무기간이 공제를 가릅니다</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/1200-132-4-3.html" style="color:#b91c1c; text-decoration:underline;">주담대 이자 1,200만 원, 132만 원 돌려받는 조건</a><br>
+<a href="https://ufssdf987-creator.github.io/side-ledger/" style="color:#b91c1c; text-decoration:underline;">부업 수입 가계부｜채널별 순수익을 한 화면에서 기록하기</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/02026-150.html" style="color:#b91c1c; text-decoration:underline;">부모님 모시고 사는데 공제 0원?｜2026 연말정산 부양가족 인적공제, 한 명당 150만 원 조건</a><br>
+<a href="https://ufssdf987.blogspot.com/2026/12/15-2027-2026.html" style="color:#b91c1c; text-decoration:underline;">어린이집·유치원도 15% 돌려받습니다｜2027년 연말정산(2026년 귀속) 교육비 세액공제 달라진 점</a></p>
+</div>
+<div style="background:#f9fafb; border:1px solid #e5e7eb; border-left:5px solid #ff7357; border-radius:12px; margin:28px 0 18px; padding:16px 18px;">
+<p style="color:#111111; font-size:15px; font-weight:700; margin:0 0 8px;">공식 출처 및 기준일</p>
+<p style="color:#374151; font-size:13px; line-height:1.8; margin:0 0 6px;"><strong>기준일</strong> · 2026년 12월 23일 기준</p>
+<p style="color:#374151; font-size:13px; line-height:1.8; margin:0 0 6px;"><strong>공식 기관</strong> · 국세청, 법제처(국가법령정보센터)</p>
+<p style="color:#374151; font-size:13px; line-height:1.8; margin:0 0 8px;"><strong>근거</strong> · 소득세법 제50조(기본공제)·제59조의2(자녀세액공제)·제59조의4(의료비 세액공제)·제126조의2(신용카드 등 사용금액에 대한 소득공제), 국세청 연말정산 안내, 2026년 귀속 기준 (2026년 12월 2일 통과 세법개정안은 2027년 이후 과세분 적용)</p>
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0;">세법·제도·요금은 개정될 수 있으며, 개인 상황에 따라 달라지므로 실제 적용 전 공식 기관 안내를 확인하세요. (전문 자문 아님)</p>
+</div>
