@@ -3151,21 +3151,61 @@ body { line-height: 1.7; }
 .gwhy__list em { font-style: normal; font-size: 13px; font-weight: 800; color: var(--rose-deep); font-variant-numeric: tabular-nums; }
 .gwhy__note { margin: 9px 0 0; font-size: 11.8px; line-height: 1.65; color: var(--ink-3); }
 
-.gshots { display: grid; gap: 8px; margin: 12px 0 0; }
-.gshots .shot { align-self: start; }
-.gshots .shot__btn { aspect-ratio: auto; border-bottom: 1px solid var(--line-soft); border-radius: 0; }
-.gshots .shot__btn img { height: auto; object-fit: contain; }
-.gshots .shot__btn::after { display: none; }
-.gshots .shot figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; padding: 7px 10px 8px; }
-.gshots .shot figcaption b { font-size: 12px; }
-.gshots .shot figcaption span { font-size: 11.5px; }
-@media (min-width: 640px) {
-  .gshots { grid-template-columns: 1fr 1fr; }
-  .gshots .shot:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* ══════════════════════════════════════════════════════════════
+   v2.0.5 (2026-12-25) — 12-24 등급 카드 안 실측 캡처 · 표 아래 중복 갤러리 제거
+   ══════════════════════════════════════════════════════════════ */
+.table--g24 .g24__src { display: inline-block; }
+/* 썸네일 위 오른쪽에 ‘확대’ 표시를 둬서 캡처 안 글자를 가리지 않는다 */
+.table--g24 .g24__shot {
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: 200px;
+  margin-top: 1px;
+  padding: 15px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  aspect-ratio: auto;
+  overflow: visible;
+  cursor: zoom-in;
+  box-shadow: none;
+}
+.table--g24 .g24__shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface-2);
+  box-shadow: var(--shadow-s);
+  transition: border-color .2s;
+}
+.table--g24 .g24__shot:hover img,
+.table--g24 .g24__shot:focus-visible img { border-color: var(--rose); transform: none; }
+.table--g24 .g24__shot:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; border-radius: 9px; }
+.table--g24 .g24__shot::after {
+  content: "확대";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: auto;
+  font-size: 9.5px;
+  line-height: 1.5;
+  padding: 0 6px;
+  border: 1px solid var(--rose);
+  border-radius: 999px;
+  color: var(--rose-deep);
+  background: var(--rose-soft);
 }
 @media (max-width: 600px) {
   .table--g24 tbody td:nth-child(2) { font-size: 13.5px; }
   .table--g24 tbody td:nth-child(3) { white-space: normal; }
+  .table--g24 .g24__shot { max-width: none; margin-top: 2px; }
+  .table--g24 .g24__shot img { border-radius: 10px; }
+  .table--g24 .g24__shot:focus-visible { border-radius: 10px; }
+  .table--g24 .g24__shot::after { font-size: 10px; }
   .gwhy__list li { grid-template-columns: 1fr; }
   .gwhy__list em { justify-self: start; }
 }
