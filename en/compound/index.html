@@ -557,11 +557,11 @@
       <section class="related-apps" aria-labelledby="relatedAppsTitle">
         <h2 id="relatedAppsTitle">More free tools</h2>
         <div class="related-grid">
-          <a class="related-app" href="../korea-trip/"><strong>Korea Travel Budget</strong><span>Daily costs &amp; tax refund</span></a>
-          <a class="related-app" href="../../compound-etf/"><strong>ETF monthly investing</strong><span>Dividend reinvestment (Korean page)</span></a>
-          <a class="related-app" href="../../retire-simulation/"><strong>Retirement drawdown</strong><span>When the money runs out (Korean page)</span></a>
-          <a class="related-app" href="../../isa-tax/"><strong>ISA tax calculator</strong><span>Tax-free ISA vs general (Korean page)</span></a>
-          <a class="related-app" href="../../"><strong>All calculators</strong><span>Back to the hub</span></a>
+          <a class="related-app" data-ga-cta="1" data-ga-pos="related-1" data-ga-kind="related" data-ga-name="Korea Travel Budget" href="../korea-trip/"><strong>Korea Travel Budget</strong><span>Daily costs &amp; tax refund</span></a>
+          <a class="related-app" data-ga-cta="1" data-ga-pos="related-2" data-ga-kind="related" data-ga-name="ETF monthly investing" href="../../compound-etf/"><strong>ETF monthly investing</strong><span>Dividend reinvestment (Korean page)</span></a>
+          <a class="related-app" data-ga-cta="1" data-ga-pos="related-3" data-ga-kind="related" data-ga-name="Retirement drawdown" href="../../retire-simulation/"><strong>Retirement drawdown</strong><span>When the money runs out (Korean page)</span></a>
+          <a class="related-app" data-ga-cta="1" data-ga-pos="related-4" data-ga-kind="related" data-ga-name="ISA tax calculator" href="../../isa-tax/"><strong>ISA tax calculator</strong><span>Tax-free ISA vs general (Korean page)</span></a>
+          <a class="related-app" data-ga-cta="1" data-ga-pos="related-5" data-ga-kind="related" data-ga-name="All calculators" href="../../"><strong>All calculators</strong><span>Back to the hub</span></a>
         </div>
       </section>
 
@@ -600,11 +600,11 @@
       <h2 id="pkNextTitle">Checked this? Grab these next</h2>
       <p class="pk-next-sub">More free calculators from the same set. No sign-up, no install.</p>
       <div class="pk-next-grid">
-        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/en/korea-trip/">
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/en/korea-trip/" data-ga-cta="1" data-ga-pos="next-1" data-ga-kind="related" data-ga-name="Korea Travel Budget Calculator">
           <strong>Korea Travel Budget Calculator</strong>
           <span>Daily costs & tax refund</span>
         </a>
-        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/">
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/" data-ga-cta="1" data-ga-pos="next-hub" data-ga-kind="hub" data-ga-name="All calculators">
           <strong>All calculators</strong>
           <span>Browse the whole set</span>
         </a>
@@ -656,5 +656,32 @@
 <script src="calc.js"></script>
 <script src="app.js"></script>
 <script src="../../pk-theme.js" defer></script>
+<!-- pk-cta/v1 — 제휴 카드·관련 계산기 클릭 추적 속성 -->
+<script>
+/* pk-cta-en/v1 — GA4 cta_click for English/Japanese pages (same params as pk-enhance v4) */
+(function () {
+  document.addEventListener('click', function (e) {
+    try {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var el = t.closest('a[data-ga-cta],a[href*="link.coupang.com"],[data-ga-cta]');
+      if (!el) return;
+      var link = el.tagName === 'A' ? el : (el.closest('a') || el.querySelector('a[href]'));
+      var href = (link && link.href) || el.getAttribute('href') || '';
+      var kind = el.getAttribute('data-ga-kind') || (/link\.coupang\.com/.test(href) ? 'coupang' : 'internal');
+      var nm = el.querySelector('strong');
+      var item = el.getAttribute('data-ga-name') || (nm ? nm.textContent.replace(/\s+/g, ' ').trim() : '');
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event', 'cta_click', {
+        position: el.getAttribute('data-ga-pos') || 'link',
+        kind: kind,
+        item: item,
+        link_url: href || location.href,
+        target: (link && link.getAttribute && link.getAttribute('target')) || el.getAttribute('target') || '_self'
+      });
+    } catch (err) {}
+  }, true);
+})();
+</script>
 </body>
 </html>
