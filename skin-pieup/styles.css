@@ -3095,3 +3095,77 @@ body { line-height: 1.7; }
   box-shadow: var(--shadow-s);
 }
 .bridge a:hover { border-color: var(--rose); }
+
+/* ══════════════════════════════════════════════════════════════
+   v2.0.4 (2026-12-25) — 12-24 등급별 일일 적립표 · 사람 늘어도 오르는 흐름 · 실측 5장
+   ══════════════════════════════════════════════════════════════ */
+.g24 { margin: 14px 0 0; }
+.g24__head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0; }
+.g24__title { font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; color: var(--plum); }
+.g24__badge {
+  display: inline-block;
+  padding: 4px 9px;
+  border: 1px solid var(--rose);
+  border-radius: 999px;
+  background: var(--rose-soft);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--rose-deep);
+}
+.g24__cap { margin: 5px 0 8px; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+.g24 .table-wrap { border-radius: 12px; }
+.table--g24 { min-width: 0; }
+.table--g24 thead th small { display: block; margin-top: 1px; font-size: 10px; font-weight: 700; color: var(--ink-3); }
+.table--g24 tbody th { font-size: 13.5px; }
+.table--g24 tbody td:nth-child(2) { font-weight: 800; color: var(--rose-deep); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table--g24 tbody td:nth-child(3) { font-size: 12px; color: var(--ink-2); }
+.table--g24 tbody tr.is-me { background: var(--rose-soft); }
+.table--g24 tbody tr.is-me th { color: var(--rose-deep); }
+.g24__note { margin: 9px 0 0; font-size: 12.5px; line-height: 1.68; color: var(--ink-2); }
+.g24__note b { color: var(--ink); }
+
+.gwhy {
+  margin: 12px 0 0;
+  padding: 13px 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.gwhy__q { margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.45; color: var(--plum); }
+.gwhy__lead { margin: 6px 0 0; font-size: 13.8px; line-height: 1.7; color: var(--ink-2); }
+.gwhy__lead b { color: var(--ink); }
+.gwhy__list { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.gwhy__list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1px 10px;
+  padding: 8px 11px 9px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+}
+.gwhy__list span { font-size: 11.5px; font-weight: 800; color: var(--ink-3); }
+.gwhy__list b { font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; color: var(--plum); font-variant-numeric: tabular-nums; }
+.gwhy__list em { font-style: normal; font-size: 13px; font-weight: 800; color: var(--rose-deep); font-variant-numeric: tabular-nums; }
+.gwhy__note { margin: 9px 0 0; font-size: 11.8px; line-height: 1.65; color: var(--ink-3); }
+
+.gshots { display: grid; gap: 8px; margin: 12px 0 0; }
+.gshots .shot { align-self: start; }
+.gshots .shot__btn { aspect-ratio: auto; border-bottom: 1px solid var(--line-soft); border-radius: 0; }
+.gshots .shot__btn img { height: auto; object-fit: contain; }
+.gshots .shot__btn::after { display: none; }
+.gshots .shot figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; padding: 7px 10px 8px; }
+.gshots .shot figcaption b { font-size: 12px; }
+.gshots .shot figcaption span { font-size: 11.5px; }
+@media (min-width: 640px) {
+  .gshots { grid-template-columns: 1fr 1fr; }
+  .gshots .shot:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .table--g24 tbody td:nth-child(2) { font-size: 13.5px; }
+  .table--g24 tbody td:nth-child(3) { white-space: normal; }
+  .gwhy__list li { grid-template-columns: 1fr; }
+  .gwhy__list em { justify-self: start; }
+}
