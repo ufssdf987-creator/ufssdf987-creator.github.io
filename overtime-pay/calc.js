@@ -160,6 +160,10 @@
     if (!isFinite(n)) return 0;
     return Math.round(n * 100) / 100;
   }
+  /** 0.0475 → "4.75" · 0.05 → "5" (요율을 % 표시 문자열로) */
+  function ratePct(rate) {
+    return String(Math.round(num(rate) * 1000000) / 10000);
+  }
   function comma(n) {
     var v = Math.round(num(n));
     return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -404,14 +408,15 @@
     } else if (deduction === "social") {
       var social = employeeSocial(monthlyGross, year);
       var tax = incomeTaxOf(monthlyGross, dependents, children, social.total);
+      var socialRate = RULES.socialByYear[year] || RULES.social;
       deductionResult.social = social;
       deductionResult.tax = tax;
       deductionResult.total = social.total + tax.totalMonthly;
       deductionResult.detail = [
-        { key: "nps", label: "국민연금 4.75%", amount: social.nps },
-        { key: "health", label: "건강보험 3.595%", amount: social.health },
-        { key: "ltc", label: "장기요양 0.4724%", amount: social.ltc },
-        { key: "employment", label: "고용보험 0.9%", amount: social.employment },
+        { key: "nps", label: "국민연금 " + ratePct(socialRate.npsRate) + "%", amount: social.nps },
+        { key: "health", label: "건강보험 " + ratePct(socialRate.healthRate) + "%", amount: social.health },
+        { key: "ltc", label: "장기요양 " + ratePct(socialRate.ltcRate) + "%", amount: social.ltc },
+        { key: "employment", label: "고용보험 " + ratePct(socialRate.employmentRate) + "%", amount: social.employment },
         { key: "income", label: "근로소득세", amount: tax.incomeMonthly },
         { key: "local", label: "지방소득세 10%", amount: tax.localMonthly }
       ];
