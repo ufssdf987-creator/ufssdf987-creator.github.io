@@ -1,5 +1,0 @@
-
-<div style="border-top: 1px solid #dddddd; margin-top: 30px; padding-top: 18px;">
-<p style="color: #6b7280; font-size: 13px; margin: 0 0 8px;" data-ke-size="size16">같이 보면 좋은 글</p>
-<p style="font-size: 14px; line-height: 1.9; margin: 0;" data-ke-size="size16"><a style="color: #b91c1c; text-decoration: underline;" href="https://electricdad.tistory.com/entry/monthly-rent-tax-credit-2026-year-end-17-15-1700000">월세 세액공제 17%&middot;15% 조건｜2026 연말정산 준비서류와 최대 170만원</a></p>
-</div>
