@@ -323,7 +323,7 @@
         position: el.getAttribute('data-ga-pos') || 'unknown',
         kind: el.getAttribute('data-ga-kind') || 'unknown',
         item: el.getAttribute('data-ga-name') || '',
-        link_url: el.href || ''
+        link_url: el.href || el.getAttribute('data-ga-url') || ''
       });
     });
 
@@ -434,6 +434,84 @@
     track('notice_popup_view', { popup: 'start-check-4' });
   }
 
+  /* ── 공유 · QR 상자 (v2.0.8) ─────────────────────────────────────
+     · 링크 복사: 이 페이지 주소(config.js siteUrl)를 클립보드로 복사합니다.
+     · 공유하기: navigator.share 가 있는 기기(모바일)에서만 버튼을 보이고, 공유 창을 엽니다.
+     · QR 은 index.html 안의 인라인 SVG 라 외부 이미지 서비스·추적 요청이 없습니다. */
+  function initShareBox() {
+    var box = $('.sharebox');
+    if (!box) return;
+    var url = (CFG && CFG.siteUrl) || 'https://ufssdf987-creator.github.io/skin-pieup/';
+    var shareBtn = $('#shareBtn');
+    var copyBtn = $('#copyLinkBtn');
+    var status = $('#shareStatus');
+    var copyLabel = copyBtn ? $('.sharebox__label', copyBtn) : null;
+    var copyText = copyLabel ? copyLabel.textContent : '링크 복사';
+    var timer = null;
+
+    function say(msg) {
+      if (status) status.textContent = msg;
+    }
+
+    function legacyCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand('copy');
+        ta.parentNode.removeChild(ta);
+        return !!ok;
+      } catch (e) { return false; }
+    }
+
+    function flashCopied() {
+      if (copyLabel) copyLabel.textContent = '복사됨 ✓';
+      if (copyBtn) copyBtn.classList.add('is-done');
+      say('링크를 복사했어요.');
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        if (copyLabel) copyLabel.textContent = copyText;
+        if (copyBtn) copyBtn.classList.remove('is-done');
+        say('');
+      }, 2000);
+    }
+
+    function copyUrl() {
+      function done(ok) {
+        if (ok) { flashCopied(); return; }
+        say('복사가 안 되면 주소창의 주소를 길게 눌러 복사해 주세요.');
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(legacyCopy(url)); });
+      } else {
+        done(legacyCopy(url));
+      }
+    }
+
+    var canShare = !!(navigator.share && typeof navigator.share === 'function');
+    if (shareBtn) {
+      shareBtn.hidden = !canShare;
+      shareBtn.addEventListener('click', function () {
+        if (!canShare) return;
+        navigator.share({
+          title: document.title,
+          text: '파이업 실제 적립 기록 정리',
+          url: url
+        }).then(function () {
+          say('공유 창을 열었어요.');
+        }).catch(function (err) {
+          if (err && err.name === 'AbortError') return;  // 사용자가 공유 창을 닫음
+          copyUrl();
+        });
+      });
+    }
+    if (copyBtn) copyBtn.addEventListener('click', copyUrl);
+  }
+
   /* ── 시작 ───────────────────────────────────────────────────────── */
   function init() {
     renderGrades();
@@ -443,6 +521,7 @@
     syncAnchorOffset();
     initTheme();
     initEvents();
+    initShareBox();
     initNoticePopup();
     initStickyCta();
     var v = $('#appVersion');

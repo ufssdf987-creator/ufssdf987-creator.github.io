@@ -3209,3 +3209,79 @@ body { line-height: 1.7; }
   .gwhy__list li { grid-template-columns: 1fr; }
   .gwhy__list em { justify-self: start; }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   v2.0.8 (2026-12-25) — 공유 · QR 상자 (링크 복사 · 공유하기 · 로컬 생성 QR)
+   ══════════════════════════════════════════════════════════════ */
+.sharebox__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: linear-gradient(180deg, var(--surface), var(--surface-2));
+  box-shadow: var(--shadow-s);
+}
+.sharebox__kicker { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--rose-deep); }
+.sharebox__title { margin: 2px 0 0; font-size: 16.5px; font-weight: 800; line-height: 1.38; letter-spacing: -.03em; color: var(--plum); }
+.sharebox__sub { margin: 3px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+.sharebox__btns { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.sharebox__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color .16s, color .16s, transform .16s;
+}
+.sharebox__btn:hover { border-color: var(--rose); color: var(--rose-deep); }
+.sharebox__btn:active { transform: translateY(1px); }
+.sharebox__btn:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+.sharebox__btn svg { flex: 0 0 auto; }
+.sharebox__btn--primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+  color: var(--on-brand);
+  box-shadow: 0 10px 18px -12px rgba(163, 60, 97, .8);
+}
+.sharebox__btn--primary:hover { color: var(--on-brand); filter: brightness(1.04); }
+.sharebox__btn.is-done { border-color: var(--sage); color: var(--sage); }
+.sharebox__status { margin: 6px 0 0; font-size: 12px; font-weight: 700; line-height: 1.4; color: var(--rose-deep); }
+.sharebox__status:empty { margin: 0; }
+.sharebox__qr { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.sharebox__qrbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #ffffff;
+}
+.sharebox__qrsvg { display: block; width: 88px; height: 88px; }
+.sharebox__qr figcaption { font-size: 10.5px; font-weight: 700; line-height: 1.35; color: var(--ink-3); text-align: center; white-space: nowrap; }
+@media (max-width: 420px) {
+  .sharebox__inner { gap: 8px 10px; padding: 13px 12px; }
+  .sharebox__title { font-size: 15.5px; }
+  .sharebox__btn { padding: 9px 10px; }
+  .sharebox__qrsvg { width: 84px; height: 84px; }
+  .sharebox__qrbox { padding: 9px; }
+}
+@media (max-width: 340px) {
+  .sharebox__inner { grid-template-columns: minmax(0, 1fr); }
+  .sharebox__qr { flex-direction: row; justify-content: flex-start; gap: 8px; }
+}

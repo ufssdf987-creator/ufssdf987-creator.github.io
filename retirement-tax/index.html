@@ -531,12 +531,16 @@
      결과 영역이 없으면 아무것도 그리지 않습니다.
    · 버튼은 결과 영역 바로 아래 '흐름 안'에 놓여 기존 버튼·입력을 가리지 않습니다.
    · 결과가 나중에 나타나는 계산기에서도, 입력·클릭 뒤 다시 찾아 붙입니다.
+   · 공유·복사 문구(공통 1곳) 끝에 파이업 정리 페이지 링크 1줄을 담백하게 붙입니다.
    · 클릭 계측(pk-cta/v1): data-ga-cta·제휴(link.coupang.com)·promo-item·pk-profit-row·
      관련 계산기 클릭을 GA4 이벤트 cta_click(position·kind·item·link_url·target)으로 보냅니다. */
 (function () {
   'use strict';
 
   var TOAST_COPY = '복사 완료 — 붙여넣기 하세요';
+  /* 공유 루프(2026-12-25): 76개 앱 공통 공유·복사 문구에 붙는 파이업 정리 페이지 1줄.
+     앱별 문구를 따로 쓰지 않고 이 한 곳에서만 관리합니다. (숫자·날짜 없는 고정 문구) */
+  var PIEUP_LINE = '파이업 실제 적립 기록 정리: https://ufssdf987-creator.github.io/skin-pieup/';
   var PAGE_SLUG = (function () {
     var p = (location.pathname || '/').replace(/\/+$/, '');
     return p.split('/').pop() || 'hub';
@@ -638,6 +642,7 @@
     var out = ['📋 ' + pageTitle()];
     lines.slice(0, 5).forEach(function (l) { out.push('· ' + l); });
     out.push(location.origin + location.pathname);
+    out.push(PIEUP_LINE);
     return out.join('\n');
   }
 
