@@ -3285,3 +3285,70 @@ body { line-height: 1.7; }
   .sharebox__inner { grid-template-columns: minmax(0, 1fr); }
   .sharebox__qr { flex-direction: row; justify-content: flex-start; gap: 8px; }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   v2.0.9 — 히어로 두 버튼 동일 크기 · 색만 한 톤 차분하게 (2026-12-25)
+   · 카톡 메인 버튼(금색 그라데이션)과 바로 가입 보조 버튼의
+     너비·높이·모서리 반경·패딩·글자 크기/굵기·정렬을 똑같이 맞춥니다.
+   · 색은 같은 브랜드 톤(다크: 샴페인 브라스 / 라이트: 딥 브라스)에서
+     한 톤 차분한 반투명 틴트 배경 + 1px 헤어라인 링.
+   · pk-luxury.css 가 뒤에 로드되므로 !important 와 높은 특이도로 덮습니다.
+   ══════════════════════════════════════════════════════════════ */
+:root,
+html[data-theme="dark"] {
+  --hero-alt-bg: linear-gradient(135deg, rgba(197, 164, 109, .17) 0%, rgba(197, 164, 109, .07) 100%);
+  --hero-alt-bg-hi: linear-gradient(135deg, rgba(197, 164, 109, .26) 0%, rgba(197, 164, 109, .12) 100%);
+  --hero-alt-fg: #e4cda0;
+  --hero-alt-ring: rgba(197, 164, 109, .58);
+  --hero-alt-ring-hi: #d9bc87;
+}
+html[data-theme="light"] {
+  --hero-alt-bg: linear-gradient(135deg, rgba(154, 116, 72, .11) 0%, rgba(154, 116, 72, .05) 100%);
+  --hero-alt-bg-hi: linear-gradient(135deg, rgba(154, 116, 72, .18) 0%, rgba(154, 116, 72, .09) 100%);
+  --hero-alt-fg: #7a5836;
+  --hero-alt-ring: rgba(154, 116, 72, .48);
+  --hero-alt-ring-hi: #9a7448;
+}
+
+html .hero-cta .hero-cta__primary,
+html .hero__after a {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  margin: 0;
+  padding: 16px 22px;
+  border: 0 !important;
+  border-radius: 14px;
+  font-size: 15.5px;
+  font-weight: 700 !important;
+  line-height: 1.7;
+  letter-spacing: -.02em;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* 보조 버튼 — 금색 메인과 같은 크기, 색만 한 톤 차분한 딥 브론즈 틴트 */
+html .hero__after a {
+  background: var(--hero-alt-bg);
+  color: var(--hero-alt-fg);
+  box-shadow: inset 0 0 0 1px var(--hero-alt-ring);
+  transition: background .16s, box-shadow .16s, color .16s, transform .16s;
+}
+html .hero__after a:hover,
+html .hero__after a:focus-visible {
+  background: var(--hero-alt-bg-hi);
+  color: var(--hero-alt-fg);
+  box-shadow: inset 0 0 0 1px var(--hero-alt-ring-hi);
+  transform: translateY(-1px);
+}
+html .hero__after a:focus-visible { outline: 2px solid var(--hero-alt-ring-hi); outline-offset: 2px; }
+
+/* 아주 좁은 폰(360px 미만)에서도 두 버튼을 같은 크기로 한 줄 유지 */
+@media (max-width: 359px) {
+  html .hero-cta .hero-cta__primary,
+  html .hero__after a { padding: 15px 12px; font-size: 13.5px; }
+}

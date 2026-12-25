@@ -11,7 +11,7 @@
  */
 'use strict';
 
-var VERSION = '2.0.9';
+var VERSION = '2.0.10';
 var CACHE_NAME = 'sp-v' + VERSION;
 
 var CORE_ASSETS = [
