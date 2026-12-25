@@ -336,6 +336,7 @@ a:hover { text-decoration: underline; }
 .tag-tax { background: var(--mint-soft); color: var(--mint-ink); }
 .tag-electric { background: var(--gold-soft); color: var(--gold-ink); }
 .tag-extra { background: var(--violet-soft); color: var(--violet-ink); }
+.tag-service { background: var(--card-3); color: var(--text-soft); border: 1px solid var(--line-strong); }
 .tag-status { border: 1px solid transparent; }
 .tag-sale { background: var(--mint); color: #fff; }
 [data-theme="dark"] .tag-sale { color: #05261c; }
@@ -451,6 +452,37 @@ a:hover { text-decoration: underline; }
   text-align: center;
   font-size: 13px;
   color: var(--muted);
+}
+
+/* ── 7b. 크몽 제작 서비스 (전자책과 분리된 섹션) ───────────── */
+.services { margin-top: 26px; }
+.services-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 2px 12px;
+}
+.services-head h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+.services-count { font-size: 12px; font-weight: 700; color: var(--muted); }
+.services-lead { font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+.book.service {
+  border-color: var(--line-strong);
+  border-style: dashed;
+  background: var(--card-2);
+}
+.book.service h3 { margin-top: 8px; font-size: 15px; }
+.service-cat {
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted-2);
 }
 
 /* ── 8. 안내 · 푸터 ──────────────────────────────────────── */

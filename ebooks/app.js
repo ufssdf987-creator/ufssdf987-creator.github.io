@@ -6,13 +6,16 @@
   var STATUS_LABEL = { sale: '판매 중', review: '크몽 심사 중', store: '서점 준비' };
   /* 목록 정렬 — 판매 중(sale)을 맨 위로, 그다음 심사 중(review), 서점 준비(store) */
   var STATUS_ORDER = { sale: 0, review: 1, store: 2 };
-  var state = { cat: 'all', q: '', books: [], cats: [] };
+  var state = { cat: 'all', q: '', books: [], cats: [], services: [] };
 
   var grid = document.getElementById('bookGrid');
   var chips = document.getElementById('filterChips');
   var meta = document.getElementById('listMeta');
   var empty = document.getElementById('emptyState');
   var search = document.getElementById('searchInput');
+  var serviceGrid = document.getElementById('serviceGrid');
+  var serviceCount = document.getElementById('serviceCount');
+  var servicesSection = document.getElementById('servicesSection');
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -61,6 +64,40 @@
         note +
         '<div class="book-cta">' + cta + '</div>' +
       '</li>';
+  }
+
+  /* 크몽 제작 서비스 — 전자책 그리드·카테고리 필터와 섞지 않고 별도 섹션에만 그린다 */
+  function serviceCard(s) {
+    var points = (s.points || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
+    var catLine = s.kmongCat ? '<p class="service-cat">' + esc(s.kmongCat) + '</p>' : '';
+    var price = won(s.price) + esc(s.priceNote || '');
+    var cta = s.kmong
+      ? '<a class="cta-kmong" href="' + esc(s.kmong) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(s.title) + ' — 크몽에서 보기">크몽에서 보기 →</a>'
+      : '';
+    return '' +
+      '<li class="book service">' +
+        '<div class="book-top"><span class="tag tag-service">' + esc(s.serviceTag || '제작 서비스') + '</span>' +
+          '<span class="book-price">' + price + '</span>' +
+        '</div>' +
+        '<h3>' + esc(s.title) + '</h3>' +
+        catLine +
+        '<p class="blurb">' + esc(s.blurb) + '</p>' +
+        '<ul class="points">' + points + '</ul>' +
+        '<div class="book-cta">' + cta + '</div>' +
+      '</li>';
+  }
+
+  function renderServices() {
+    var list = state.services || [];
+    if (!serviceGrid) return;
+    if (!list.length) {
+      if (servicesSection) servicesSection.hidden = true;
+      return;
+    }
+    serviceGrid.innerHTML = list.map(serviceCard).join('');
+    if (serviceCount) serviceCount.textContent = list.length + '건';
+    var stat = document.getElementById('statService');
+    if (stat) stat.textContent = list.length;
   }
 
   function renderChips() {
@@ -129,6 +166,7 @@
     .then(function (data) {
       state.books = (data.books || []).slice().sort(byStatus);
       state.cats = data.categories || [{ key: 'all', label: '전체' }];
+      state.services = data.services || [];
       var total = document.getElementById('statTotal');
       if (total) total.textContent = state.books.length;
       var counts = { sale: 0, review: 0, store: 0 };
@@ -143,6 +181,7 @@
       }
       renderChips();
       render();
+      renderServices();
     })
     .catch(function () {
       grid.innerHTML = '<li class="loading">목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</li>';
