@@ -1488,3 +1488,22 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
   .promo-name, .promo-meta { word-break: keep-all; overflow-wrap: break-word; }
   .promo-cta { padding-left: 8px; padding-right: 8px; }
 }
+
+/* ── 20. 좁은 화면 결과 표 — 390px에서 마지막 열이 잘리지 않게 ───────
+   ‘어디서 얼마나 깎였나’(6열)·‘구분별 공제율·한도’(4열)·‘4·5세대 비급여 5단계’(4열)
+   표는 390px에서 내용 폭이 카드(326px)보다 넓어 마지막 열이 가려졌습니다.
+   계산 수치는 그대로 두고, 좁은 화면에서만 셀 여백·글자 크기를 줄이고
+   긴 첫 열 라벨(본인·고령·장애 등)만 줄바꿈을 허용합니다. */
+@media (max-width: 430px) {
+  #bsBreakTable, #bsRuleTable, #inTierTable { font-size: 11px; }
+  #bsBreakTable th, #bsBreakTable td,
+  #bsRuleTable th, #bsRuleTable td,
+  #inTierTable th, #inTierTable td { padding: 8px 4px; }
+  #bsBreakTable thead th, #bsRuleTable thead th, #inTierTable thead th { font-size: 10px; }
+  #bsBreakTable tbody th, #bsRuleTable tbody th {
+    font-size: 10.5px;
+    line-height: 1.35;
+    white-space: normal;
+    max-width: 86px;
+  }
+}
