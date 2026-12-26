@@ -6,4 +6,3 @@ User-agent: Mediapartners-Google
 Allow: /
 
 Sitemap: https://ufssdf987-creator.github.io/sitemap.xml
-Sitemap: https://ufssdf987-creator.github.io/sitemap_index.xml
