@@ -1160,7 +1160,7 @@
 
   /* ── 허브 추천 동선: 오늘의 특가(/deals/) · 추천템(/picks/) · 전자책(/ebooks/) ── */
   .boost { margin: 18px 0 0; }
-  .boost-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .boost-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
   @media (min-width: 760px) { .boost-grid { gap: 12px; } }
   .boost .spot-card { padding: 10px 10px 9px; }
   .boost .spot-card__title { font-size: 12.5px; }
@@ -1456,15 +1456,10 @@
 
   <section class="boost" aria-labelledby="boostTitle">
     <div class="spot__head">
-      <h2 id="boostTitle">🧾 오늘의 특가 · 추천템 · 전자책</h2>
+      <h2 id="boostTitle">🧾 추천템 · 전자책</h2>
       <span class="spot__note">계산기 말고 더 볼 것</span>
     </div>
     <div class="boost-grid">
-      <a class="spot-card spot-card--hot" href="./deals/" data-ga-cta="1" data-ga-pos="hub-boost" data-ga-kind="deals" data-ga-name="오늘의 특가">
-        <span class="spot-card__label">오늘의 특가</span>
-        <span class="spot-card__title">쿠팡 핫딜</span>
-        <span class="spot-card__meta">매일 아침 갱신</span>
-      </a>
       <a class="spot-card" href="./picks/" data-ga-cta="1" data-ga-pos="hub-boost" data-ga-kind="picks" data-ga-name="추천템">
         <span class="spot-card__label">추천템</span>
         <span class="spot-card__title">살림·꿀템 픽</span>
@@ -2589,7 +2584,6 @@
 
   <footer>
     <div class="foot-links">
-      <a href="./deals/" data-ga-cta="1" data-ga-pos="hub-footer" data-ga-kind="deals" data-ga-name="오늘의 특가">오늘의 특가 (쿠팡 핫딜)</a>
       <a href="./picks/" data-ga-cta="1" data-ga-pos="hub-footer" data-ga-kind="picks" data-ga-name="추천템">릴스·클립 추천템 픽</a>
       <a href="./ebooks/" data-ga-cta="1" data-ga-pos="hub-footer" data-ga-kind="ebooks" data-ga-name="전자책">전자책 서재 (부업·절세 PDF)</a>
       <a href="./winter-power/">겨울 전기요금 계산기</a>
