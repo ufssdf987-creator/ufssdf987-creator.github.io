@@ -62,6 +62,7 @@
 | [증여세 계산기](https://ufssdf987-creator.github.io/gift-tax/) | 관계별 증여재산공제(10년 통산), 혼인·출산 공제 1억 원 추가, 10년 이내 동일인 합산, 부담부증여 채무 인수, 세대생략 할증 30%(미성년 20억 초과 40%), 10~50% 누진세율, 신고세액공제 3% |
 | [ISA 절세 계산기](https://ufssdf987-creator.github.io/isa-tax/) | 생산적금융 ISA 이자·배당 전액 비과세(연 2,000만·총 2억), 일반 ISA 일반형 200만·서민형 400만 비과세·초과분 9.9%, 청년 소득공제 10%·연 200만 |
 | [주식 매매일지·승률 복기 계산기](https://ufssdf987-creator.github.io/trade-journal/) | 실현손익·수익률·보유일·R배수 자동 계산, 승률·손익비(PF)·최대 연속 승패·최대 낙폭, 전략·감정 태그별 복기, 1% 리스크 비중 계산기, 증권거래세 2026 반영, JSON·CSV 백업 |
+| [무이자 할부 vs 마이너스통장 계산기](https://ufssdf987-creator.github.io/overdraft-payoff/) | 일할 365일 이자로 선결제(A) vs 현금 마통 예치(B) 월별 잔액·이자 차익·하루 절약 이자 비교, 눈덩이 vs 눈사태 다중 부채 완납 개월·총 이자·스케줄 |
 | [임대사업자 월세 장부](https://ufssdf987-creator.github.io/rental-ledger/) | 물건별 입금 대기·완료 체크, 연간 순수익, 분리과세 14% vs 종합과세, 간주임대료·상가 부가세·건보료, 단기임대 가동률 달력 |
 | [상속세 계산기](https://ufssdf987-creator.github.io/inheritance-tax/) | 일괄공제 5억·배우자공제·10년 내 사전증여 합산 |
 
