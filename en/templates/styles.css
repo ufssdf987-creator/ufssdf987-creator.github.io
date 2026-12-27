@@ -558,6 +558,14 @@ p { margin: 0 0 14px; }
   .kit--lead .kit__body { padding: 22px 24px; }
   .kit--lead h3 { font-size: 24px; }
 }
+.kit-sub {
+  margin: 40px 0 0;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  font-size: clamp(21px, 2.9vw, 26px);
+  line-height: 1.25;
+  color: var(--ink);
+}
 
 /* ── Data table (Schedule C) ─────────────────────────── */
 .dt { width: 100%; border-collapse: collapse; font-size: 13px; }
