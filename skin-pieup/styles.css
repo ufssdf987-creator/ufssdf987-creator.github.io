@@ -3352,3 +3352,21 @@ html .hero__after a:focus-visible { outline: 2px solid var(--hero-alt-ring-hi); 
   html .hero-cta .hero-cta__primary,
   html .hero__after a { padding: 15px 12px; font-size: 13.5px; }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   v2.1.0 (2026-12-27) — 12-25~27 연휴 3일 합산 등급 장려금표
+   · 12-24 하루 실측(.table--g24)과 섞지 않도록 별도 표 클래스 .table--ghd
+   ══════════════════════════════════════════════════════════════ */
+.ghd { margin: 14px 0 0; }
+.ghd .table-wrap { border-radius: 12px; }
+.table--ghd { min-width: 0; }
+.table--ghd thead th small { display: block; margin-top: 1px; font-size: 10px; font-weight: 700; color: var(--ink-3); }
+.table--ghd tbody th { font-size: 13.5px; }
+.table--ghd tbody th small { display: block; margin-top: 2px; font-size: 11px; font-weight: 700; color: var(--ink-3); }
+.table--ghd tbody td:nth-child(2) { font-weight: 800; color: var(--rose-deep); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table--ghd tbody tr.is-me { background: var(--rose-soft); }
+.table--ghd tbody tr.is-me th { color: var(--rose-deep); }
+.ghday .myacct__figure + .myacct__figure { margin-top: 10px; }
+@media (max-width: 600px) {
+  .table--ghd tbody td:nth-child(2) { font-size: 13.5px; white-space: normal; }
+}
