@@ -1,0 +1,33 @@
+{
+  "name": "2027 실업급여 계산기 | 하한 68,480원·상한·소정급여일수 | 이안이아빠 생활 계산기",
+  "short_name": "실업급여 계산기",
+  "description": "2026·2027 이직일 기준으로 1일 구직급여(평균임금 60%, 상한·하한), 30일 환산, 소정급여일수(나이·피보험기간), 총 예상 수령액을 계산하고 2026년·2027년 현행·개정안을 비교합니다. 입력값은 이 기기에만 저장됩니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
