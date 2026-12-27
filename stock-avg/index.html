@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html data-pk-app="stock-avg" lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) — pk-ga-guard/v1: QA·테스트 접속은 GA4 전송 제외 -->
+<script>
+(function(){
+  var GA4_ID = 'G-VT5ZN84FWQ';
+  var GA4_SRC = 'https://www.googletagmanager.com/gtag/js?id=G-VT5ZN84FWQ';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ window.dataLayer.push(arguments); };
+  var qa = false;
+  try { qa = navigator.webdriver === true || /HeadlessChrome/.test(navigator.userAgent || '') || /[?&]qa=1(?:&|$)/.test(location.search); } catch (e) {}
+  if (!qa) { try { qa = localStorage.getItem('pk_qa') === '1'; } catch (e) {} }
+  if (qa) {
+    window['ga-disable-' + GA4_ID] = true;
+    window.__pkQA = true;
+    window.gtag = function(){};
+    return;
+  }
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = GA4_SRC;
+  document.head.appendChild(s);
+  gtag('js', new Date());
+  gtag('config', 'G-VT5ZN84FWQ');
+})();
+</script>
+<script>/*pk-theme-boot*/try{var t=localStorage.getItem("pickle-theme")||localStorage.getItem("hub-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>물린 계좌 물타기·평단가 계산기 — 본전 상승률·손절 비교</title>
+<meta name="description" content="물타기 전에 새 평단가와 본전 상승률, 목표가 손익을 계산합니다. 3단계 분할 시나리오와 차트, 손절·갈아타기 필요 수익률까지 한 화면에. 2026 거래세 0.20% 반영.">
+<meta name="keywords" content="물타기 계산기, 물린 계좌, 평단가 계산, 평균단가 낮추기, 새 평단가, 본전 상승률, 본전까지 몇 퍼센트, 주식 물타기 시뮬레이터, 추가 매수 계산, 3단계 분할 매수, 손절 계산기, 갈아타기, 손절 후 본전 복구 수익률, 증권거래세 2026, 코스피 거래세 0.20%, 코넥스 0.10%, 미국주식 수수료 0.25%, 해외주식 환율, 손익분기, 투자 회복 계산">
+<meta name="author" content="이안이 아빠의 공간">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ufssdf987-creator.github.io/stock-avg/">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="물타기 계산기">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이안이아빠 생활 계산기">
+<meta property="og:title" content="물린 계좌 물타기·평단가 계산기 — 본전 상승률·손절 비교">
+<meta property="og:description" content="평단가·현재가로 본전 상승률과 평가손익을 계산하고, 추가 투입금에 따른 새 평단가·목표가 손익, 3단계 분할 물타기, 손절·갈아타기 필요 수익률까지 한 화면에.">
+<meta property="og:url" content="https://ufssdf987-creator.github.io/stock-avg/">
+<meta property="og:image" content="https://ufssdf987-creator.github.io/stock-avg/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="물린 계좌 물타기·평단가·탈출 시나리오 계산기 — 새 평단가·본전 상승률·3단계 분할·손절 비교">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="물린 계좌 물타기·평단가 계산기 — 본전 상승률·손절 비교">
+<meta name="twitter:description" content="물타기 후 새 평단가·본전 상승률·목표가 손익(수수료·거래세 반영), 3단계 분할 시나리오 차트, 손절·갈아타기 필요 수익률까지.">
+<meta name="twitter:image" content="https://ufssdf987-creator.github.io/stock-avg/icons/og-image.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('pickle-theme');
+      var dark = !window.matchMedia || window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light'));
+    } catch (e) { /* 기본 다크 */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "물린 계좌 물타기·평단가·탈출 시나리오 계산기",
+  "url": "https://ufssdf987-creator.github.io/stock-avg/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "보유 수량·평균단가·현재가로 평가손익·수익률·본전까지 필요한 상승률을 계산하고, 추가 투입금 또는 추가 수량에 따른 새 평단가·총 투입금·새 본전 상승률·목표가 도달 순손익(수수료·거래세 반영)을 보여주는 물타기 시뮬레이터입니다. 3단계 분할 물타기 시나리오 표와 가격별 평가손익 곡선, 지금 손절 후 재투자할 때 본전 회복에 필요한 수익률 비교, JSON 백업을 포함합니다. 입력값은 브라우저에만 저장됩니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "국내(KRW)·해외(USD + 환율 직접 입력) 시장 선택 — 코스피·코스닥 0.20%, 코넥스 0.10%, 미국 0.25% 수수료·거래세 토글",
+    "보유 수량·평균단가·현재가로 평가손익·수익률·원금 회복 필요 상승률·실질 본전가 자동 계산",
+    "물타기 시뮬레이터 — 추가 투입금 또는 추가 수량 입력으로 새 평단가·총 투입금·새 본전 상승률·목표가 도달 순손익 계산",
+    "수수료·거래세 반영 — 2026년 국내 매도 거래세 코스피·코스닥 0.20%, 코넥스 0.10%, 미국 거래세 0%·해외주식 수수료 0.25%",
+    "분할 물타기 3단계 시나리오 표(기본 -10%/-20%/-30%, 가격 직접 입력)와 SVG 가격별 평가손익 곡선",
+    "손절·갈아타기 비교 — 지금 손절 후 재투입금으로 확정 손실을 회복하는 데 필요한 수익률과 버티기 필요 상승률 비교",
+    "예시 채우기·JSON 백업·불러오기·전체 초기화, 요약 복사·공유",
+    "서버 전송 없음 — 모든 입력값은 브라우저 localStorage에만 저장"
+  ],
+  "author": { "@type": "Person", "name": "이안이아빠", "url": "https://ufssdf987-creator.github.io/about/" },
+  "publisher": { "@type": "Person", "name": "이안이아빠", "url": "https://ufssdf987-creator.github.io/about/" },
+  "isPartOf": { "@type": "WebSite", "name": "이안이아빠 생활 계산기", "url": "https://ufssdf987-creator.github.io/" },
+  "dateModified": "2026-12-27"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "본전 상승률은 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "본전 상승률 = (평균단가 ÷ 현재가 − 1) × 100입니다. 평단 72,000원·현재가 58,400원이면 72,000 ÷ 58,400 − 1 = 23.29%로, 지금 가격에서 23.29% 올라야 본전입니다. 가격이 20% 빠지면 +25%, 30% 빠지면 +42.86%, 50% 빠지면 +100%가 필요합니다. 이 앱은 매도 수수료와 거래세까지 감안한 실질 본전가(평단 ÷ (1 − 수수료율 − 거래세율))와 그 가격까지의 상승률도 함께 보여줍니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "물타기 후 새 평단가는 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "새 평단가 = (기존 평단 × 보유 수량 + 추가 매수금액 + 매수 수수료) ÷ (기존 수량 + 추가 매수 수량)입니다. 예를 들어 72,000원에 120주를 가지고 있고 현재가 58,400원일 때 1,000,000원을 더 넣으면 17.1232주(수수료 150원)를 더해 총 137.1232주, 총 투입금 9,640,150원이 되고 새 평단가는 70,303원입니다. 본전 상승률은 23.29%에서 20.38%로 2.91%p 내려갑니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "수수료와 거래세는 얼마를 반영하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 1월 2일 시행된 증권거래세법 시행령 제5조에 따라 국내 매도 거래세는 코스피 0.05%+농어촌특별세 0.15%=0.20%, 코스닥·K-OTC 0.20%, 코넥스 0.10%이며 매도금액 전체에 붙습니다. 국내 온라인 수수료 0.015%(매수·매도 각각)를 함께 반영합니다. 미국 주식은 거래세 0%이고 해외주식 수수료 0.25%(매수·매도 각각)를 적용하며, 해외주식 양도소득세(연 250만 원 공제 후 22%)는 다음 해 5월 신고라 이 계산에는 들어가지 않습니다. 수수료·거래세는 원(센트) 미만을 절사합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "3단계 분할 물타기의 -10%/-20%/-30% 가격은 어떻게 정해지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "현재가 기준 -10%, -20%, -30% 가격을 기본값으로 제안하고, 가격 칸을 직접 고칠 수 있습니다. 단계별 투입금도 직접 정합니다. 예시(현재가 58,400원, 3단계 52,560원·46,720원·40,880원에 각 1,000,000원)에서는 누적 수량 184.8917주, 총 투입금 11,640,450원, 평단 62,958원이 되고 마지막 단계 가격에서 본전 상승률은 54.01%입니다. 표와 손익 곡선에서 단계별 새 평단과 그 가격에서의 평가손익을 견줘 볼 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "지금 손절하고 갈아탈 때 필요한 수익률은 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "필요 수익률 = 확정 손실 ÷ 재투입금입니다. 확정 손실은 매입원금 − 매도 실수령금(평가금액 − 매도 수수료 − 거래세)이고, 재투입금을 비우면 매도 실수령금 전액을 새 종목에 넣는다고 봅니다. 예시에서 손실은 1,647,067원, 전액 재투입 시 +23.55%가 필요하며 이는 실질 본전 상승률(+23.55%)과 같습니다. 5,000,000원만 재투입하면 +32.94%가 필요해 버티기보다 9.65%p 높아집니다. 해외주식 손실을 확정하면 같은 해 다른 해외주식 양도차익과 통산해 양도소득세를 줄일 수 있습니다(연 250만 원 공제)." }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 값은 어디에 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "모든 입력값은 이 브라우저의 localStorage에만 저장되며 서버로 보내지 않습니다. ‘백업·공유’ 탭에서 JSON으로 내려받아 새 기기에서 불러오면 그대로 이어서 쓸 수 있고, ‘전체 초기화’를 누르면 저장된 값이 모두 지워집니다." }
+    }
+  ]
+}
+</script>
+<!-- pk-luxury/v1 — 공통 럭셔리 테마(웜 옵시디언 · 샴페인 브라스) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="../pk-luxury.css">
+<style id="pkNextStyle">
+.pk-next{max-width:960px;margin:28px auto 0;padding:18px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:12px}
+.pk-next-kicker{margin:0 0 4px;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand, #C5A46D)}
+.pk-next h2{margin:0 0 6px;font-size:18.5px;line-height:1.35;letter-spacing:-.02em}
+.pk-next-sub{margin:0 0 14px;font-size:13.5px;line-height:1.6;opacity:.72}
+.pk-next-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:520px){.pk-next-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.pk-next-card{display:block;padding:14px 16px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:10px;background:var(--brand-soft, rgba(197,164,109,.08));text-decoration:none;color:inherit}
+.pk-next-card:hover,.pk-next-card:focus-visible{border-color:var(--brand, #C5A46D)}
+.pk-next-card strong{display:block;font-size:14.5px;line-height:1.4}
+.pk-next-card span{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;opacity:.72}
+</style>
+<style id="pkProfitStyle">
+.pk-profit{width:100%;max-width:960px;margin:20px auto 0;padding:0 16px;box-sizing:border-box}
+.pk-profit-inner{display:flex;flex-direction:column;gap:9px;padding:14px 16px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:12px;background:linear-gradient(135deg, rgba(197,164,109,.07), rgba(217,119,87,.06))}
+.pk-profit-row{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.55;font-weight:700;color:inherit;text-decoration:none}
+.pk-profit-row:hover .pk-profit-text,.pk-profit-row:focus-visible .pk-profit-text{text-decoration:underline}
+.pk-profit-tag{flex:0 0 auto;margin-top:2px;padding:2px 7px;border-radius:4px;background:var(--brand, #C5A46D);color:var(--on-brand, #141311);font-size:10.5px;font-weight:800;letter-spacing:.02em}
+.pk-profit-pieup .pk-profit-tag{background:var(--coral, #D97757);color:#141311}
+.pk-profit-note{margin:0;font-size:11px;line-height:1.5;opacity:.62}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="app-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true">📉</span>
+      <span class="brand-text">
+        <strong>이안이아빠 생활 계산기</strong>
+        <span>물린 계좌 물타기 · 평단가 · 탈출 시나리오</span>
+      </span>
+    </a>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="화면 밝기 바꾸기" title="라이트 / 다크">
+      <span id="themeIcon" aria-hidden="true">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <p class="eyebrow">물타기 계산기 · 평단가 · 본전 상승률 · 손절 비교</p>
+    <h1>물타기 전에,<br>새 평단과 본전 상승률부터</h1>
+    <p class="lede">평단 72,000원에 산 주식이 58,400원이면 본전까지 <b>+23.29%</b>가 필요합니다. 1,000,000원을 더 넣으면 평단이 <b>70,303원</b>으로 내려가 필요 상승률이 <b>+20.38%</b>로 줄지만, 총 투입금은 9,640,150원이 됩니다. 이 계산기는 물타기 전후의 <b>새 평단가·본전 상승률·목표가 순손익</b>(수수료·거래세 반영), <b>-10%/-20%/-30% 3단계 분할 시나리오</b>, <b>지금 손절 후 갈아탈 때 필요한 수익률</b>을 숫자로 비교합니다. 설치·로그인 없이 <b>입력값은 이 기기에만</b> 저장됩니다.</p>
+    <ul class="facts">
+      <li><b>0.20%</b><span>2026년 국내 매도 거래세<br>코스피·코스닥 · 코넥스 0.10%</span></li>
+      <li><b>3단계 분할</b><span>-10%/-20%/-30% 또는<br>가격 직접 입력</span></li>
+      <li><b>손절 비교</b><span>지금 손절 후 재투자<br>필요 수익률 즉시</span></li>
+      <li><b>로컬 저장</b><span>JSON 백업<br>기기를 바꿔도 이어서</span></li>
+    </ul>
+  </section>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="화면 선택">
+    <button type="button" role="tab" id="tab-pos" class="tab is-active" data-tab="pos" aria-selected="true" aria-controls="panel-pos">보유 현황</button>
+    <button type="button" role="tab" id="tab-water" class="tab" data-tab="water" aria-selected="false" aria-controls="panel-water">물타기</button>
+    <button type="button" role="tab" id="tab-ladder" class="tab" data-tab="ladder" aria-selected="false" aria-controls="panel-ladder">분할 3단계</button>
+    <button type="button" role="tab" id="tab-switch" class="tab" data-tab="switch" aria-selected="false" aria-controls="panel-switch">손절 비교</button>
+    <button type="button" role="tab" id="tab-backup" class="tab" data-tab="backup" aria-selected="false" aria-controls="panel-backup">백업·공유</button>
+  </nav>
+
+  <!-- ══════════════════ 1. 보유 현황 ══════════════════ -->
+  <section class="panel" id="panel-pos" role="tabpanel" aria-labelledby="tab-pos" tabindex="0">
+    <section class="card" aria-labelledby="posInputTitle">
+      <div class="card-head">
+        <h2 id="posInputTitle">내 보유 종목</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="sampleBtnTop" data-ga-cta="1" data-ga-pos="pos-sample" data-ga-kind="button" data-ga-name="예시 채우기">예시 채우기</button>
+      </div>
+      <p class="card-sub">증권사 앱에 보이는 <b>보유 수량·평균단가·현재가</b>를 그대로 넣으세요. 시장을 고르면 2026년 매도 거래세와 수수료가 자동으로 붙습니다. 종목명은 받지 않습니다.</p>
+
+      <p class="section-label">시장 · 수수료·세금</p>
+      <div class="chips chips--preset" role="group" aria-label="시장과 수수료·세금 선택" id="presetChips">
+        <button class="chip" type="button" data-preset="kospi" aria-pressed="true">코스피 0.20%<small>거래세 0.05%+농특세 0.15%</small></button>
+        <button class="chip" type="button" data-preset="kosdaq" aria-pressed="false">코스닥 0.20%<small>거래세 0.20%</small></button>
+        <button class="chip" type="button" data-preset="konex" aria-pressed="false">코넥스 0.10%<small>거래세 0.10%</small></button>
+        <button class="chip" type="button" data-preset="us" aria-pressed="false">미국 0.25%<small>거래세 0% · 수수료</small></button>
+      </div>
+      <p class="sub" id="presetNote">코스피 매도 거래세 = 증권거래세 0.05% + 농어촌특별세 0.15% = 0.20%. 국내 매수·매도 수수료 0.015%를 함께 반영합니다.</p>
+
+      <div class="fields" style="margin-top:12px">
+        <div class="field">
+          <label for="posQty">보유 수량</label>
+          <div class="input-wrap"><input id="posQty" type="number" inputmode="decimal" min="0" step="any" placeholder="120" autocomplete="off"><span class="unit">주</span></div>
+        </div>
+        <div class="field">
+          <label for="posAvg">평균단가</label>
+          <div class="input-wrap"><input id="posAvg" type="number" inputmode="decimal" min="0" step="any" placeholder="72000" autocomplete="off"><span class="unit" id="posAvgUnit">원</span></div>
+        </div>
+        <div class="field">
+          <label for="posPrice">현재가</label>
+          <div class="input-wrap"><input id="posPrice" type="number" inputmode="decimal" min="0" step="any" placeholder="58400" autocomplete="off"><span class="unit" id="posPriceUnit">원</span></div>
+        </div>
+        <div class="field" id="posFxField" hidden>
+          <label for="posFx">환율 (원/달러)</label>
+          <div class="input-wrap"><input id="posFx" type="number" inputmode="decimal" min="0" step="any" placeholder="1450" autocomplete="off"><span class="unit">원</span></div>
+          <span class="sub">해외 종목은 이 환율로 원화 환산 금액을 함께 보여줍니다.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="card result" id="posResultCard">
+      <p class="result-label" id="posHeadLabel">본전까지 필요한 상승률</p>
+      <p class="result-amount" id="posBreakeven">—</p>
+      <p class="result-sub" id="posSub">보유 수량·평균단가·현재가를 입력하면 바로 계산됩니다.</p>
+      <div class="kpi-grid cols-3">
+        <div class="kpi"><span>평가손익</span><b id="posPnl">—</b></div>
+        <div class="kpi"><span>수익률</span><b id="posReturn">—</b></div>
+        <div class="kpi"><span>매입원금</span><b id="posCost">—</b></div>
+        <div class="kpi"><span>평가금액</span><b id="posValue">—</b></div>
+        <div class="kpi"><span>실질 본전가 <small>수수료·거래세 반영</small></span><b id="posNetBe">—</b></div>
+        <div class="kpi"><span>실질 본전 상승률</span><b id="posNetUp">—</b></div>
+      </div>
+      <p class="insight" id="posInsight" hidden></p>
+      <ul class="warn-list" id="posWarnings" hidden></ul>
+      <div class="result-actions" id="posActions">
+        <button type="button" class="btn btn-primary" id="posToWater" data-ga-cta="1" data-ga-pos="pos-to-water" data-ga-kind="button" data-ga-name="물타기 계산기로">이 평단으로 물타기 계산하기 →</button>
+      </div>
+      <p class="fine">매입원금 = 평균단가 × 수량, 평가금액 = 현재가 × 수량. 본전 상승률 = (평균단가 ÷ 현재가 − 1) × 100. 실질 본전가는 매도 수수료와 거래세를 감안해 평단 ÷ (1 − 수수료율 − 거래세율)을 주당 올림한 값입니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 2. 물타기 시뮬레이터 ══════════════════ -->
+  <section class="panel" id="panel-water" role="tabpanel" aria-labelledby="tab-water" tabindex="0" hidden>
+    <section class="card" aria-labelledby="waterInputTitle">
+      <div class="card-head">
+        <h2 id="waterInputTitle">추가 투입 물타기</h2>
+        <span class="hint">1번 탭 기준</span>
+      </div>
+      <p class="card-sub" id="waterBaseSummary">보유 현황 탭에 수량·평단·현재가를 먼저 입력하세요.</p>
+
+      <p class="section-label">입력 방식</p>
+      <div class="chips chips--tight" role="group" aria-label="물타기 입력 방식">
+        <button class="chip" type="button" data-water-mode="cash" aria-pressed="true">추가 투입금으로<small>금액을 넣고 수량 자동</small></button>
+        <button class="chip" type="button" data-water-mode="qty" aria-pressed="false">추가 수량으로<small>주수를 넣고 금액 자동</small></button>
+      </div>
+
+      <div class="fields" style="margin-top:12px">
+        <div class="field" id="waterCashField">
+          <label for="waterAddCash">추가 투입금</label>
+          <div class="input-wrap"><input id="waterAddCash" type="number" inputmode="decimal" min="0" step="any" placeholder="1000000" autocomplete="off"><span class="unit" id="waterCashUnit">원</span></div>
+          <span class="sub">현재가로 바로 매수한다고 보고, 매수 수수료를 함께 더합니다.</span>
+        </div>
+        <div class="field" id="waterQtyField" hidden>
+          <label for="waterAddQty">추가 매수 수량</label>
+          <div class="input-wrap"><input id="waterAddQty" type="number" inputmode="decimal" min="0" step="any" placeholder="20" autocomplete="off"><span class="unit">주</span></div>
+          <span class="sub">현재가 × 수량 + 매수 수수료를 추가 투입금으로 계산합니다.</span>
+        </div>
+        <div class="field">
+          <label for="waterTarget">목표가 <span class="opt">(선택)</span></label>
+          <div class="input-wrap"><input id="waterTarget" type="number" inputmode="decimal" min="0" step="any" placeholder="65000" autocomplete="off"><span class="unit" id="waterTargetUnit">원</span></div>
+          <span class="sub">비우면 기존 평단가(본전) 도달 시 손익을 보여줍니다.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="card result" id="waterResultCard">
+      <p class="result-label">물타기 후 새 평단가</p>
+      <p class="result-amount" id="waterAvgMain">—</p>
+      <p class="result-sub" id="waterSub">추가 투입금을 입력하면 새 평단가와 본전 상승률이 바로 계산됩니다.</p>
+      <div class="kpi-grid cols-3">
+        <div class="kpi"><span>총 보유 수량</span><b id="wQty">—</b><small id="wQtySub">—</small></div>
+        <div class="kpi"><span>총 투입금</span><b id="wCost">—</b><small id="wCostSub">—</small></div>
+        <div class="kpi"><span>평단 하락</span><b id="wCut">—</b><small id="wCutSub">—</small></div>
+        <div class="kpi"><span>새 본전 상승률</span><b id="wUp">—</b><small id="wUpSub">—</small></div>
+        <div class="kpi"><span>새 실질 본전가</span><b id="wNetBe">—</b><small>수수료·거래세 반영</small></div>
+        <div class="kpi"><span>목표가 도달 순손익</span><b id="wTargetPnl">—</b><small id="wTargetSub">목표가 미입력</small></div>
+      </div>
+      <ul class="warn-list" id="waterWarnings" hidden></ul>
+      <div class="table-wrap" id="waterCompare"></div>
+      <div class="result-actions" id="waterActions">
+        <button type="button" class="btn btn-primary" id="waterToLadder" data-ga-cta="1" data-ga-pos="water-to-ladder" data-ga-kind="button" data-ga-name="3단계 시나리오로">3단계 분할 시나리오로 넘기기 →</button>
+      </div>
+      <p class="fine">새 평단가 = (기존 평단 × 수량 + 추가 매수금액 + 매수 수수료) ÷ (기존 수량 + 추가 수량). 목표가 순손익은 목표가 × 총 수량에서 매도 수수료·거래세를 뺀 실수령금 − 총 투입금입니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 3. 분할 물타기 3단계 ══════════════════ -->
+  <section class="panel" id="panel-ladder" role="tabpanel" aria-labelledby="tab-ladder" tabindex="0" hidden>
+    <section class="card" aria-labelledby="ladInputTitle">
+      <div class="card-head">
+        <h2 id="ladInputTitle">3단계 분할 물타기</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="ladAuto" data-ga-cta="1" data-ga-pos="lad-auto" data-ga-kind="button" data-ga-name="가격 자동 채우기">가격 자동 채우기</button>
+      </div>
+      <p class="card-sub" id="ladBaseSummary">보유 현황 탭에 수량·평단·현재가를 먼저 입력하세요.</p>
+
+      <div class="ladder-inputs" id="ladInputs">
+        <div class="ladder-row">
+          <span class="ladder-step">1단계</span>
+          <div class="field"><label for="ladPx1">가격</label><div class="input-wrap"><input id="ladPx1" type="number" inputmode="decimal" min="0" step="any" placeholder="52560" autocomplete="off"><span class="unit lad-px-unit">원</span></div></div>
+          <div class="field"><label for="ladAmt1">투입금</label><div class="input-wrap"><input id="ladAmt1" type="number" inputmode="decimal" min="0" step="any" placeholder="1000000" autocomplete="off"><span class="unit lad-amt-unit">원</span></div></div>
+        </div>
+        <div class="ladder-row">
+          <span class="ladder-step">2단계</span>
+          <div class="field"><label for="ladPx2">가격</label><div class="input-wrap"><input id="ladPx2" type="number" inputmode="decimal" min="0" step="any" placeholder="46720" autocomplete="off"><span class="unit lad-px-unit">원</span></div></div>
+          <div class="field"><label for="ladAmt2">투입금</label><div class="input-wrap"><input id="ladAmt2" type="number" inputmode="decimal" min="0" step="any" placeholder="1000000" autocomplete="off"><span class="unit lad-amt-unit">원</span></div></div>
+        </div>
+        <div class="ladder-row">
+          <span class="ladder-step">3단계</span>
+          <div class="field"><label for="ladPx3">가격</label><div class="input-wrap"><input id="ladPx3" type="number" inputmode="decimal" min="0" step="any" placeholder="40880" autocomplete="off"><span class="unit lad-px-unit">원</span></div></div>
+          <div class="field"><label for="ladAmt3">투입금</label><div class="input-wrap"><input id="ladAmt3" type="number" inputmode="decimal" min="0" step="any" placeholder="1000000" autocomplete="off"><span class="unit lad-amt-unit">원</span></div></div>
+        </div>
+      </div>
+      <p class="sub">기본값은 현재가 기준 <b>-10%, -20%, -30%</b> 가격입니다. 각 단계 가격에서 그 금액만큼 매수한다고 보고, 그 단계까지 누적한 새 평단·본전 상승률·그 가격에서의 평가손익을 아래 표에 쌓습니다.</p>
+    </section>
+
+    <div class="card result" id="ladResultCard">
+      <p class="result-label">3단계 모두 물탄 뒤 평단가</p>
+      <p class="result-amount" id="ladAvgMain">—</p>
+      <p class="result-sub" id="ladSub">3개 단계 가격과 투입금을 입력하면 표와 손익 곡선이 그려집니다.</p>
+      <div class="table-wrap" id="ladTable"></div>
+      <div class="card-head chart-head">
+        <h3 class="chart-title" id="plChartTitle">가격별 평가손익 곡선</h3>
+        <span class="hint">현재가 부근 · 원</span>
+      </div>
+      <div class="chart-legend" id="plLegend"></div>
+      <div class="chart-wrap" id="plChart"></div>
+      <ul class="warn-list" id="ladWarnings" hidden></ul>
+      <div class="result-actions" id="ladActions"></div>
+      <p class="fine">평가손익 = 가격 × 누적 수량 − 누적 투입금. 그 가격에 도달했을 때의 평가 기준이며(매도 수수료·거래세 미반영), 누적 투입금에는 매수 수수료만 들어갑니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 4. 손절·갈아타기 비교 ══════════════════ -->
+  <section class="panel" id="panel-switch" role="tabpanel" aria-labelledby="tab-switch" tabindex="0" hidden>
+    <section class="card" aria-labelledby="swInputTitle">
+      <div class="card-head">
+        <h2 id="swInputTitle">지금 손절하면?</h2>
+        <span class="hint">확정 손실 ÷ 재투입금</span>
+      </div>
+      <p class="card-sub" id="swBaseSummary">보유 현황 탭에 수량·평단·현재가를 먼저 입력하세요.</p>
+      <div class="fields" style="margin-top:4px">
+        <div class="field field--full">
+          <label for="swReinvest">손절 후 새 종목에 재투입할 금액 <span class="opt">(비우면 매도 실수령금 전액)</span></label>
+          <div class="input-wrap"><input id="swReinvest" type="number" inputmode="decimal" min="0" step="any" placeholder="비우면 전액 재투입" autocomplete="off"><span class="unit" id="swReinvestUnit">원</span></div>
+          <span class="sub">매도 실수령금 = 평가금액 − 매도 수수료 − 거래세. 일부만 넣으면 필요 수익률이 그만큼 높아집니다.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="card result" id="swResultCard">
+      <p class="result-label">갈아탈 때 필요한 수익률</p>
+      <p class="result-amount" id="swReqMain">—</p>
+      <p class="result-sub" id="swSub">보유 현황 탭에 수량·평단·현재가를 입력하면 바로 계산됩니다.</p>
+      <div class="kpi-grid cols-3">
+        <div class="kpi"><span>확정 손실</span><b id="swLoss" class="is-loss">—</b><small id="swLossSub">—</small></div>
+        <div class="kpi"><span>매도 실수령금</span><b id="swNet">—</b><small>수수료·거래세 차감 후</small></div>
+        <div class="kpi"><span>재투입 금액</span><b id="swReinvestKpi">—</b><small id="swReinvestSub">—</small></div>
+        <div class="kpi"><span>버티기 필요 상승률</span><b id="swHold">—</b><small>평단 회복 기준</small></div>
+        <div class="kpi"><span>갈아타기 필요 수익률</span><b id="swReq">—</b><small>확정 손실 회복 기준</small></div>
+        <div class="kpi"><span>차이</span><b id="swDiff">—</b><small>+면 갈아타기가 더 어렵다</small></div>
+      </div>
+      <p class="insight" id="swInsight" hidden></p>
+      <ul class="warn-list" id="swWarnings" hidden></ul>
+      <div class="table-wrap" id="swTable"></div>
+      <div class="result-actions" id="swActions"></div>
+      <p class="fine">확정 손실 = 매입원금 − 매도 실수령금. 필요 수익률 = 확정 손실 ÷ 재투입금 × 100. 전액 재투입하면 필요 수익률은 실질 본전 상승률과 같아지고, 일부만 재투입하면 그만큼 높아집니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 5. 백업·공유 ══════════════════ -->
+  <section class="panel" id="panel-backup" role="tabpanel" aria-labelledby="tab-backup" tabindex="0" hidden>
+    <div class="card result" id="shareSummary">
+      <p class="result-label">지금 내 물린 계좌</p>
+      <p class="result-amount" id="shareAmount">—</p>
+      <p class="result-sub" id="shareSub">보유 현황 탭에 수량·평단·현재가를 입력하면 요약이 여기에 나옵니다.</p>
+      <div class="kpi-grid cols-2">
+        <div class="kpi"><span>평가손익</span><b id="sharePnl">—</b><small id="sharePnlSub">—</small></div>
+        <div class="kpi"><span>1회 물타기 후 필요 상승률</span><b id="shareWaterUp">—</b><small id="shareWaterSub">2번 탭 값 기준</small></div>
+      </div>
+      <pre class="share-text" id="shareText">요약이 여기에 표시됩니다.</pre>
+      <div class="result-actions" id="shareActions">
+        <button type="button" class="btn btn-secondary" id="shareCopyBtn" data-ga-cta="1" data-ga-pos="share-copy" data-ga-kind="copy" data-ga-name="물린 계좌 요약">요약 복사</button>
+        <button type="button" class="btn btn-primary" id="shareBtn" data-ga-cta="1" data-ga-pos="share" data-ga-kind="share" data-ga-name="물린 계좌 요약">공유하기</button>
+      </div>
+    </div>
+
+    <div class="card" aria-labelledby="backupTitle">
+      <div class="card-head">
+        <h2 id="backupTitle">기기 백업 · 불러오기</h2>
+        <span class="hint">JSON</span>
+      </div>
+      <p class="card-sub">모든 입력값은 이 브라우저의 localStorage에만 있습니다. <b>JSON</b>으로 내려받아 두면 기기를 바꿔도 그대로 옮길 수 있습니다. 불러오기는 입력값을 통째로 바꿉니다.</p>
+      <div class="backup-grid">
+        <button type="button" class="btn btn-secondary" id="exportJsonBtn">JSON 내보내기</button>
+        <label class="btn btn-secondary file-btn">JSON 불러오기<input id="importJsonInput" type="file" accept=".json,application/json"></label>
+        <button type="button" class="btn btn-secondary" id="sampleBtn">예시 채워 보기</button>
+        <button type="button" class="btn btn-secondary btn-danger" id="clearAllBtn">전체 초기화</button>
+      </div>
+      <p class="fine">마지막 저장 <span id="backupSaved">—</span> · 서버 전송 없음</p>
+    </div>
+
+    <div class="card" aria-labelledby="resetTitle">
+      <div class="card-head"><h2 id="resetTitle">초기화 범위</h2></div>
+      <p class="card-sub">‘전체 초기화’는 이 기기에 저장된 입력값(시장, 수량·평단·현재가·환율, 물타기 입력, 3단계 가격·투입금, 재투입 금액)을 모두 지웁니다. 어떤 값도 서버로 전송되지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 실전 해설 ══════════════════ -->
+  <section class="card guide" aria-labelledby="guideTitle">
+    <h2 id="guideTitle">물타기는 평단을 낮추는 일이지, 손실을 줄이는 일이 아닙니다</h2>
+    <p>물타기를 하면 평균단가는 내려가지만 <b>이미 잃은 금액은 그대로</b>이고, 손실률(%)만 낮아 보입니다. 8,640,000원이 7,008,000원이 된 계좌(평가손익 −1,632,000원, −18.89%)에 1,000,000원을 더 넣으면 새 평단은 70,303원, 손실률은 −16.93%로 낮아 보이지만 평가손익은 <b>−1,632,155원</b>(매수 수수료 150원만큼 늘어남) 그대로입니다. 이후 주가가 더 내리면 손실 금액은 오히려 커집니다. 그래서 물타기는 “얼마나 더 넣을 것인가”가 아니라 <b>“새 평단까지 몇 %가 필요한가, 그 상승률이 현실적인가”</b>를 먼저 계산해 보고 결정해야 합니다.</p>
+
+    <h3>1. 본전 상승률 — 20% 하락은 25% 상승이 필요합니다</h3>
+    <p>주가가 20% 빠지면 같은 돈으로 돌아오려면 (1 ÷ 0.8 − 1) = <b>+25%</b>가 필요합니다. 30% 빠지면 +42.86%, 50% 빠지면 <b>+100%</b>입니다. 손실률과 회복률은 대칭이 아니고, 손실이 커질수록 요구되는 상승률은 가속해서 커집니다.</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <caption class="sr-only">하락률별 본전 회복에 필요한 상승률</caption>
+        <thead>
+          <tr><th scope="col">현재가 하락률</th><th scope="col">본전까지 필요한 상승률</th><th scope="col">평단 72,000원이면 현재가</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>−10%</td><td><b>+11.11%</b></td><td>64,800원</td></tr>
+          <tr><td>−18.89%</td><td><b>+23.29%</b></td><td>58,400원 <span class="cell-sub">아래 예시의 계좌</span></td></tr>
+          <tr><td>−30%</td><td><b>+42.86%</b></td><td>50,400원</td></tr>
+          <tr><td>−50%</td><td><b>+100.00%</b></td><td>36,000원</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>2. 새 평단가 — 무게중심이 내려가는 공식</h3>
+    <p><b>새 평단가 = (기존 평단 × 수량 + 추가 매수금액 + 매수 수수료) ÷ (기존 수량 + 추가 매수 수량)</b>. 평단 72,000원에 120주, 현재가 58,400원일 때 1,000,000원을 더 넣으면 17.1232주(수수료 150원)가 붙어 총 137.1232주, 총 투입금 9,640,150원, 새 평단가는 <b>70,303원</b>입니다. 평단은 2.36%(1,697원) 내려가고, 본전 상승률은 +23.29%에서 <b>+20.38%</b>로 2.91%p 줄어듭니다. 100만 원을 더 넣어서 필요한 상승률을 3%p 낮춘 셈입니다.</p>
+    <p>기존 평단가 72,000원까지 다시 오면, 물타기 전에는 수수료·거래세 18,576원만큼 손실이지만, 물타기 후에는 실수령 9,851,645원 − 총 투입금 9,640,150원 = <b>+211,495원</b>이 됩니다. 대신 그 가격에 오기까지 1,000,000원을 더 묶어 두게 됩니다.</p>
+
+    <h3>3. 수수료와 2026년 거래세</h3>
+    <p>증권거래세법 시행령 제5조 개정(2026-01-02 시행, 2025-12-29 체결분부터)으로 국내 매도 거래세는 코스피 0.05%+농어촌특별세 0.15%=<b>0.20%</b>, 코스닥·K-OTC <b>0.20%</b>, 코넥스 <b>0.10%</b>입니다. 거래세는 이익·손실과 무관하게 매도금액 전체에 붙고 매수에는 없습니다. 국내 온라인 수수료 0.015%는 매수·매도 각각 붙습니다. 미국 주식은 거래세가 0%이고 해외주식 수수료 0.25%(매수·매도 각각)를 적용합니다.</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <caption class="sr-only">2026년 시장별 매도 거래세와 수수료</caption>
+        <thead>
+          <tr><th scope="col">시장</th><th scope="col">거래세(매도)</th><th scope="col">수수료(매수·매도 각각)</th><th scope="col">비고</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>코스피</td><td><b>0.20%</b></td><td>0.015%</td><td class="cell-sub">거래세 0.05% + 농특세 0.15%</td></tr>
+          <tr><td>코스닥·K-OTC</td><td><b>0.20%</b></td><td>0.015%</td><td class="cell-sub">농특세 없음</td></tr>
+          <tr><td>코넥스</td><td><b>0.10%</b></td><td>0.015%</td><td class="cell-sub">변경 없음</td></tr>
+          <tr><td>미국 주식</td><td><b>0%</b></td><td>0.25%</td><td class="cell-sub">양도소득세 22%는 5월 신고</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:12px">그래서 “본전”은 평단가가 아니라 <b>평단 ÷ (1 − 수수료율 − 거래세율)</b>입니다. 평단 72,000원이면 실질 본전가는 72,156원(+23.55%)으로, 평단만 보는 것보다 0.26%p 더 올라야 합니다.</p>
+
+    <h3>4. 3단계 분할 — 한 번에 넣지 않는 이유</h3>
+    <p>현재가 58,400원에서 −10%·−20%·−30% 가격(52,560원·46,720원·40,880원)에 각 1,000,000원을 나눠 넣으면, 1단계에서 평단 69,341원(그 가격에서 본전 +31.93%), 2단계까지 66,324원(+41.96%), 3단계까지 <b>62,958원</b>이 됩니다. 마지막 단계 가격에서 본전 상승률은 <b>+54.01%</b>로, 물타기 전 +23.29%보다 30.72%p 낮아지지만 그때는 이미 11,640,450원이 들어가 있습니다. 단계별로 얼마를 넣을지, 몇 % 하락에서 멈출지를 미리 정해 두고 표로 확인하세요.</p>
+
+    <h3>5. 손절·갈아타기 — 필요한 수익률로 비교합니다</h3>
+    <p>지금 팔면 그 순간 손실이 확정됩니다. 예시에서 매도 실수령금은 6,992,933원(평가 7,008,000원 − 수수료 1,051원 − 거래세 14,016원), 확정 손실은 <b>1,647,067원</b>입니다. 이 돈 전액을 새 종목에 넣으면 +23.55%가 필요하고, 이는 실질 본전 상승률(+23.55%)과 같습니다. 5,000,000원만 넣으면 <b>+32.94%</b>가 필요해 버티기보다 9.65%p 높아집니다. 숫자가 낮다면 버티는 편이 낫고, 새 종목이 그보다 더 벌 자신이 있다면 갈아타는 편이 낫습니다.</p>
+    <p>해외주식은 손실을 확정하면 같은 해 다른 해외주식 양도차익과 통산할 수 있어 양도소득세(연 250만 원 공제 후 22%)를 줄이는 효과가 있습니다. 국내 주식 손실은 양도소득세 통산 대상이 아니지만, 배당소득과 금융투자소득 과세 대상 상품은 손익통산 여부를 확인하세요.</p>
+    <p class="fine">이 서비스는 투자 자문이 아닌 개인 계산 도구입니다. 수익을 보장하지 않으며, 실제 세액·수수료는 증권사 정산 내역과 세무 신고로 확인하세요.</p>
+  </section>
+
+  <!-- ══════════════════ FAQ ══════════════════ -->
+  
+    <!-- pk-profit/v1 — 오늘의 1등 특가 + 파이업 1줄 수익 배관 -->
+    <aside class="pk-profit" aria-label="오늘의 특가와 부업 정보">
+      <div class="pk-profit-inner">
+        <a class="pk-profit-row pk-profit-deal" href="https://link.coupang.com/a/jOaEDTeGTk" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta="1" data-ga-pos="profit-deal" data-ga-kind="coupang" data-ga-name="필립스 보풀제거기 GC-026 블루">
+          <span class="pk-profit-tag">오늘 1등</span>
+          <span class="pk-profit-text">🔥 오늘 쿠팡 최대 60% 특가: 필립스 보풀제거기 GC-026 블루 보러 가기 →</span>
+        </a>
+        <a class="pk-profit-row pk-profit-pieup" href="https://ufssdf987-creator.github.io/skin-pieup/" data-ga-cta="1" data-ga-pos="profit-pieup" data-ga-kind="pieup" data-ga-name="파이업">
+          <span class="pk-profit-tag">부업</span>
+          <span class="pk-profit-text">💡 문의 없이 읽고 바로 시작하는 파이업 구조 보기 →</span>
+        </a>
+        <p class="pk-profit-note">쿠팡 파트너스 링크로 구매하면 일정액의 수수료를 받습니다. 가격·재고는 쿠팡에서 확인하세요.</p>
+      </div>
+    </aside>
+    <!-- pk-next/v1 — 내부 순환: 다음에 볼 계산기 -->
+    <section class="pk-next" aria-labelledby="pkNextTitle">
+      <p class="pk-next-kicker">Next step</p>
+      <h2 id="pkNextTitle">이거 확인하셨다면 같이 챙기세요</h2>
+      <p class="pk-next-sub">지금 계산한 것과 이어지는 계산기입니다. 숫자만 바꾸면 30초면 끝납니다.</p>
+      <div class="pk-next-grid">
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/trade-journal/" data-ga-cta="1" data-ga-pos="next-1" data-ga-kind="related" data-ga-name="주식 매매일지·승률 복기 계산기">
+          <strong>주식 매매일지·승률 복기 계산기</strong>
+          <span>손절·R배수·승률로 다음 매매 점검</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/stock-tax/" data-ga-cta="1" data-ga-pos="next-2" data-ga-kind="related" data-ga-name="해외주식 양도소득세 계산기">
+          <strong>해외주식 양도소득세 계산기</strong>
+          <span>250만 원 공제·22%·손익통산</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/dividend-tax/" data-ga-cta="1" data-ga-pos="next-3" data-ga-kind="related" data-ga-name="배당소득세·건보료 계산기">
+          <strong>배당소득세·건보료 계산기</strong>
+          <span>15.4% 원천징수·2,000만 원 문턱</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/isa-tax/" data-ga-cta="1" data-ga-pos="next-4" data-ga-kind="related" data-ga-name="ISA 절세 계산기">
+          <strong>ISA 절세 계산기</strong>
+          <span>생산적금융 ISA 비과세 비교</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/" data-ga-cta="1" data-ga-pos="next-hub" data-ga-kind="hub" data-ga-name="전체 계산기">
+          <strong>전체 계산기</strong>
+          <span>생활 계산기 모아 보기</span>
+        </a>
+      </div>
+    </section>
+<section class="card faq" id="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">자주 묻는 질문</h2>
+    <details open>
+      <summary>본전 상승률은 어떻게 계산하나요?</summary>
+      <p>본전 상승률 = (평균단가 ÷ 현재가 − 1) × 100입니다. 평단 72,000원·현재가 58,400원이면 72,000 ÷ 58,400 − 1 = 23.29%로, 지금 가격에서 23.29% 올라야 본전입니다. 가격이 20% 빠지면 +25%, 30% 빠지면 +42.86%, 50% 빠지면 +100%가 필요합니다. 이 앱은 매도 수수료와 거래세까지 감안한 실질 본전가(평단 ÷ (1 − 수수료율 − 거래세율))와 그 가격까지의 상승률도 함께 보여줍니다.</p>
+    </details>
+    <details>
+      <summary>물타기 후 새 평단가는 어떻게 계산하나요?</summary>
+      <p>새 평단가 = (기존 평단 × 보유 수량 + 추가 매수금액 + 매수 수수료) ÷ (기존 수량 + 추가 매수 수량)입니다. 예를 들어 72,000원에 120주를 가지고 있고 현재가 58,400원일 때 1,000,000원을 더 넣으면 17.1232주(수수료 150원)를 더해 총 137.1232주, 총 투입금 9,640,150원이 되고 새 평단가는 70,303원입니다. 본전 상승률은 23.29%에서 20.38%로 2.91%p 내려갑니다.</p>
+    </details>
+    <details>
+      <summary>수수료와 거래세는 얼마를 반영하나요?</summary>
+      <p>2026년 1월 2일 시행된 증권거래세법 시행령 제5조에 따라 국내 매도 거래세는 코스피 0.05%+농어촌특별세 0.15%=0.20%, 코스닥·K-OTC 0.20%, 코넥스 0.10%이며 매도금액 전체에 붙습니다. 국내 온라인 수수료 0.015%(매수·매도 각각)를 함께 반영합니다. 미국 주식은 거래세 0%이고 해외주식 수수료 0.25%(매수·매도 각각)를 적용하며, 해외주식 양도소득세(연 250만 원 공제 후 22%)는 다음 해 5월 신고라 이 계산에는 들어가지 않습니다. 수수료·거래세는 원(센트) 미만을 절사합니다.</p>
+    </details>
+    <details>
+      <summary>3단계 분할 물타기의 -10%/-20%/-30% 가격은 어떻게 정해지나요?</summary>
+      <p>현재가 기준 -10%, -20%, -30% 가격을 기본값으로 제안하고, 가격 칸을 직접 고칠 수 있습니다. 단계별 투입금도 직접 정합니다. 예시(현재가 58,400원, 3단계 52,560원·46,720원·40,880원에 각 1,000,000원)에서는 누적 수량 184.8917주, 총 투입금 11,640,450원, 평단 62,958원이 되고 마지막 단계 가격에서 본전 상승률은 54.01%입니다. 표와 손익 곡선에서 단계별 새 평단과 그 가격에서의 평가손익을 견줘 볼 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>지금 손절하고 갈아탈 때 필요한 수익률은 얼마인가요?</summary>
+      <p>필요 수익률 = 확정 손실 ÷ 재투입금입니다. 확정 손실은 매입원금 − 매도 실수령금(평가금액 − 매도 수수료 − 거래세)이고, 재투입금을 비우면 매도 실수령금 전액을 새 종목에 넣는다고 봅니다. 예시에서 손실은 1,647,067원, 전액 재투입 시 +23.55%가 필요하며 이는 실질 본전 상승률(+23.55%)과 같습니다. 5,000,000원만 재투입하면 +32.94%가 필요해 버티기보다 9.65%p 높아집니다. 해외주식 손실을 확정하면 같은 해 다른 해외주식 양도차익과 통산해 양도소득세를 줄일 수 있습니다(연 250만 원 공제).</p>
+    </details>
+    <details>
+      <summary>입력한 값은 어디에 저장되나요?</summary>
+      <p>모든 입력값은 이 브라우저의 localStorage에만 저장되며 서버로 보내지 않습니다. ‘백업·공유’ 탭에서 JSON으로 내려받아 새 기기에서 불러오면 그대로 이어서 쓸 수 있고, ‘전체 초기화’를 누르면 저장된 값이 모두 지워집니다.</p>
+    </details>
+  </section>
+
+  <!-- ══════════════════ 수익 연결 카드 ══════════════════ -->
+  <section class="card ref-card" id="refCard" aria-labelledby="refTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="refTitle">물린 계좌 탈출, 다음에 챙길 것</h2>
+        <p class="card-sub">평단·손절 기준을 정했다면 전자책 서재와 오늘의 특가도 함께 보세요.</p>
+      </div>
+    </div>
+    <a class="ref-row" href="../ebooks/" data-ga-cta="1" data-ga-pos="ref-ebooks" data-ga-kind="ebooks" data-ga-name="전자책 서재">
+      <span class="ref-row__icon" aria-hidden="true">📚</span>
+      <span class="ref-row__text"><b>전자책 서재 — 주식 실전·심화 기준표 시리즈</b><small>손절·물타기 금지 3원칙 포지션 사이징, 매물대 POC, 거래대금·호가 잔량 5개 숫자 필터, 증권거래세 손익분기까지</small></span>
+      <span class="ref-row__go" aria-hidden="true">→</span>
+    </a>
+    <div class="promo-grid">
+      <div class="promo-item" data-ga-cta="1" data-ga-pos="promo-1" data-ga-kind="coupang" data-ga-name="LG전자 2026 그램 AI 15 라이젠 AI 400 15Z95U">
+        <span class="promo-thumb" aria-hidden="true">💻</span>
+        <div class="promo-body">
+          <p class="promo-name">LG전자 2026 그램 AI 15 라이젠 AI 400 15Z95U</p>
+          <p class="promo-meta">16GB · 256GB · 2,057,000원 · 로켓배송</p>
+        </div>
+        <a class="promo-cta" data-ga-cta="1" data-ga-pos="promo-1" data-ga-kind="coupang" data-ga-name="LG전자 2026 그램 AI 15 라이젠 AI 400 15Z95U" href="https://link.coupang.com/a/jEa6Fwi0ES" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a>
+      </div>
+      <div class="promo-item" data-ga-cta="1" data-ga-pos="promo-2" data-ga-kind="coupang" data-ga-name="평창수 무라벨 생수 2L × 30개">
+        <span class="promo-thumb" aria-hidden="true">💧</span>
+        <div class="promo-body">
+          <p class="promo-name">평창수 무라벨 생수 2L × 30개</p>
+          <p class="promo-meta">2L × 30개 · 20,210원 · 로켓배송</p>
+        </div>
+        <a class="promo-cta" data-ga-cta="1" data-ga-pos="promo-2" data-ga-kind="coupang" data-ga-name="평창수 무라벨 생수 2L × 30개" href="https://link.coupang.com/a/jEawTkIRum" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a>
+      </div>
+    </div>
+    <p class="ad-disclosure">쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 쿠팡에서 확인하세요.</p>
+  </section>
+
+  <!-- ══════════════════ 관련 계산기 ══════════════════ -->
+  <section class="related-apps" aria-labelledby="relatedTitle">
+    <h2 id="relatedTitle">함께 많이 쓰는 계산기</h2>
+    <div class="related-grid">
+      <a class="related-app" data-ga-cta="1" data-ga-pos="related-1" data-ga-kind="related" data-ga-name="가상자산 양도소득세 계산기" href="../coin-tax/">
+        <strong>가상자산 양도소득세 계산기</strong>
+        <span>250만 원 공제 · 22%</span>
+      </a>
+      <a class="related-app" data-ga-cta="1" data-ga-pos="related-2" data-ga-kind="related" data-ga-name="ETF 복리 계산기" href="../compound-etf/">
+        <strong>ETF 복리 계산기</strong>
+        <span>월 적립 · 배당 재투자</span>
+      </a>
+      </div>
+  </section>
+
+  <footer class="app-footer">
+    <p class="footer-links">
+      <a href="../trade-journal/">주식 매매일지</a>
+      <a href="../stock-tax/">해외주식 양도소득세</a>
+      <a href="../dividend-tax/">배당소득세</a>
+      <a href="../coin-tax/">코인 양도세</a>
+      <a href="../">전체 계산기</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </p>
+    <p class="disclaimer">기준일 <time id="dataDate" datetime="2026-12-27">2026-12-27</time> · 근거: 증권거래세법 시행령 제5조(2026-01-02 시행). 평가손익·본전가는 수수료와 국내 거래세만 반영한 참고값이며, 해외주식 양도소득세·배당소득세 등은 별도로 신고·납부해야 합니다. 이 앱은 투자 자문이 아닌 개인 계산 도구이며 수익을 보장하지 않습니다.</p>
+    <p class="disclaimer">버전 <span id="appVersion">1.0.0</span> · 모든 입력값은 이 기기에만 저장</p>
+  
+      <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
+    
+      <p class="pk-legal" style="margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line,rgba(148,163,184,.28));font-size:12.5px;line-height:1.8;color:var(--ink-3,#A39A8E)"><!-- pk-legal/v1 --><a href="/about/" style="color:inherit">소개</a> <span aria-hidden="true">·</span> <a href="/privacy/" style="color:inherit">개인정보처리방침</a> <span aria-hidden="true">·</span> <a href="/contact/" style="color:inherit">문의</a></p>
+    </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="wrap"><p>이 물타기 계산기는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></div>
+</noscript>
+
+<script src="config.js" defer></script>
+<script src="calc.js" defer></script>
+<script src="app.js" defer></script>
+<script src="../pk-theme.js" defer></script>
+<script>
+/* pk-enhance/v4 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치 · GA4 cta_click 공통 계측
+   · 결과 영역(.result / [id*="result"] / 결과 카드)이 화면에 보일 때만 버튼을 붙입니다.
+     결과 영역이 없으면 아무것도 그리지 않습니다.
+   · 버튼은 결과 영역 바로 아래 '흐름 안'에 놓여 기존 버튼·입력을 가리지 않습니다.
+   · 결과가 나중에 나타나는 계산기에서도, 입력·클릭 뒤 다시 찾아 붙입니다.
+   · 공유·복사 문구(공통 1곳) 끝에 파이업 정리 페이지 링크 1줄을 담백하게 붙입니다.
+   · 클릭 계측(pk-cta/v1): data-ga-cta·제휴(link.coupang.com)·promo-item·pk-profit-row·
+     관련 계산기 클릭을 GA4 이벤트 cta_click(position·kind·item·link_url·target)으로 보냅니다. */
+(function () {
+  'use strict';
+
+  var TOAST_COPY = '복사 완료 — 붙여넣기 하세요';
+  /* 공유 루프(2026-12-25): 76개 앱 공통 공유·복사 문구에 붙는 파이업 정리 페이지 1줄.
+     앱별 문구를 따로 쓰지 않고 이 한 곳에서만 관리합니다. (숫자·날짜 없는 고정 문구) */
+  var PIEUP_LINE = '파이업 실제 적립 기록 정리: https://ufssdf987-creator.github.io/skin-pieup/';
+  var PAGE_SLUG = (function () {
+    var p = (location.pathname || '/').replace(/\/+$/, '');
+    return p.split('/').pop() || 'hub';
+  })();
+
+  function toast(msg) {
+    var t = document.createElement('div');
+    t.textContent = msg;
+    t.style.cssText = 'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#23201B;color:#F2EDE4;border:1px solid #3A352E;padding:10px 16px;border-radius:8px;font-size:13px;line-height:1.4;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .18s;max-width:88vw;text-align:center;pointer-events:none';
+    document.body.appendChild(t);
+    requestAnimationFrame(function () { t.style.opacity = '1'; });
+    setTimeout(function () { t.style.opacity = '0'; setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 220); }, 1800);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      document.execCommand('copy'); ta.parentNode.removeChild(ta);
+      toast(TOAST_COPY);
+    } catch (e) { toast('복사가 안 되면 결과를 길게 눌러 복사하세요.'); }
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(TOAST_COPY); }, function () { legacyCopy(text); });
+      return;
+    }
+    legacyCopy(text);
+  }
+
+  function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function short(s, n) { s = clean(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+
+  var AMOUNT_SEL = ['.result-amount', '.result-title', '.result-value', '.result__value', '.result-big',
+    '.result-number', '.result-total', '.result-main', '.big-amount', '[data-result-amount]',
+    '.annual-sum strong', '.kpi strong', '.total-amount'];
+  var LABEL_SEL = ['.result-label', '.result-head .eyebrow', '.result-kicker', '.kpi-label', '.annual-sum > span'];
+  var SUB_SEL = ['.result-sub', '.result-foot', '.result-note', '.result-desc', '.annual-sum small', '.kpi-sub'];
+
+  function pick(scope, sels, needDigit) {
+    for (var i = 0; i < sels.length; i++) {
+      var els;
+      try { els = scope.querySelectorAll(sels[i]); } catch (e) { continue; }
+      for (var j = 0; j < els.length; j++) {
+        var el = els[j];
+        if (el.offsetParent === null) continue;
+        var t = clean(el.textContent);
+        if (!t || t.length > 120) continue;
+        if (needDigit && !/[0-9]/.test(t)) continue;
+        return t;
+      }
+    }
+    return '';
+  }
+
+  function pairLines(scope, max) {
+    var out = [];
+    var dls = scope.querySelectorAll('dl');
+    for (var i = 0; i < dls.length && out.length < max; i++) {
+      var dts = dls[i].querySelectorAll('dt');
+      var dds = dls[i].querySelectorAll('dd');
+      for (var j = 0; j < dts.length && j < dds.length && out.length < max; j++) {
+        var k = short(dts[j].textContent, 22);
+        var v = short(dds[j].textContent, 30);
+        if (k && v && /[0-9]/.test(v)) out.push(k + ' ' + v);
+      }
+    }
+    return out;
+  }
+
+  function pageTitle() {
+    var t = clean((document.title || '').split('|')[0].split(' · ')[0].split(' — ')[0]);
+    var h1 = document.querySelector('h1');
+    if (h1) {
+      var h = short(h1.textContent, 40);
+      if (h && h.length > 3 && t.indexOf(h) === -1 && h.indexOf(t) === -1) t = h;
+    }
+    return short(t || '계산 결과', 46);
+  }
+
+  function summary(scope) {
+    var label = pick(scope, LABEL_SEL, false);
+    var amount = pick(scope, AMOUNT_SEL, true);
+    var sub = pick(scope, SUB_SEL, false);
+    var lines = [];
+    var head = clean([label, amount].filter(Boolean).join(' '));
+    if (head) lines.push(head);
+    if (sub && lines.indexOf(sub) === -1) lines.push(sub);
+    if (lines.length < 2) {
+      pairLines(scope, 3).forEach(function (p) { if (lines.indexOf(p) === -1) lines.push(p); });
+    }
+    if (!lines.length) {
+      var t = short(scope.textContent, 150);
+      if (t) lines.push(t);
+    }
+    var out = ['📋 ' + pageTitle()];
+    lines.slice(0, 5).forEach(function (l) { out.push('· ' + l); });
+    out.push(location.origin + location.pathname);
+    out.push(PIEUP_LINE);
+    return out.join('\n');
+  }
+
+  function doShare(scope) {
+    var text = summary(scope);
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: text, url: location.href }).catch(function () {});
+      return;
+    }
+    copy(text);
+  }
+
+  var BTN = 'margin:6px 8px 0 0;padding:11px 16px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer';
+  function makeBtn(text, primary, handler) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = primary ? 'btn btn-primary' : 'btn btn-secondary';
+    b.setAttribute(primary ? 'data-pk-share' : 'data-pk-copy', '1');
+    b.setAttribute('data-ga-cta', '1');
+    b.setAttribute('data-ga-pos', primary ? 'result-share' : 'result-copy');
+    b.setAttribute('data-ga-kind', primary ? 'share' : 'copy');
+    b.setAttribute('data-ga-name', PAGE_SLUG);
+    b.textContent = text;
+    b.style.cssText = primary ? BTN + ';border:0;background:var(--brand,#C5A46D);color:var(--on-brand,#141311)' : BTN + ';border:1px solid var(--line-strong,#3A352E);background:transparent;color:var(--ink,#F2EDE4)';
+    b.addEventListener('click', function (e) { e.preventDefault(); handler(e.currentTarget); });
+    return b;
+  }
+
+  function scopeOf(node) { return (node && node.closest('section, article, .card')) || document.body; }
+
+  /* 앱이 이미 자기 복사·공유 버튼을 두었는지 — 본문 안의 '복사'라는 글자가 아니라
+     버튼·링크만 보고 판단합니다. */
+  function hasBtn(host, word) {
+    if (!host || !host.querySelectorAll) return false;
+    var els = host.querySelectorAll('button, a, [role="button"]');
+    for (var i = 0; i < els.length; i++) {
+      if (word.test(els[i].textContent || '')) return true;
+    }
+    return false;
+  }
+
+  function fill(host, scopeGetter) {
+    if (host.getAttribute('data-pk')) return;
+    host.setAttribute('data-pk', '1');
+    if (!hasBtn(host, /복사/) && !host.getAttribute('data-pk-copy-near')) {
+      host.appendChild(makeBtn('📋 결과 요약 복사', false, function (b) { copy(summary(scopeGetter(b))); }));
+    }
+    if (!hasBtn(host, /공유/)) {
+      host.appendChild(makeBtn('💬 친구에게 공유', true, function (b) { doShare(scopeGetter(b)); }));
+    }
+  }
+
+  function addButtons() {
+    var acts = document.querySelectorAll('.result-actions');
+    var filled = 0;
+    for (var i = 0; i < acts.length; i++) {
+      if (acts[i].offsetParent === null) continue;
+      fill(acts[i], function (b) { return scopeOf(b); });
+      filled++;
+    }
+    if (filled) return;
+    if (document.querySelector('[data-pk-row]')) return;
+    var anchor = anchorFor(pickResult());
+    if (!anchor) return;
+    if (hasBtn(scopeOf(anchor), /복사/)) return;   // 결과 카드에 이미 복사 버튼이 있음
+    var host = anchor.parentNode;
+    if (!host) return;
+    var row = document.createElement('div');
+    row.setAttribute('data-pk-row', '1');
+    row.style.cssText = 'margin-top:10px;display:flex;flex-wrap:wrap';
+    host.insertBefore(row, anchor.nextSibling);
+    fill(row, function () { return scopeOf(anchor); });
+  }
+
+  /* 숫자만 감싸는 작은 묶음(요약 헤더·금액 줄)이면 버튼이 그 묶음을 갈라놓지 않도록
+     결과 카드 전체 아래로 내립니다. */
+  function anchorFor(anchor) {
+    if (!anchor) return null;
+    var host = anchor.closest('section, article, .card');
+    if (!host || host === anchor || host.offsetParent === null) return anchor;
+    var parent = anchor.parentNode;
+    if (parent && parent !== host && parent.nodeType === 1 && /sum|head|kpi|amount|figure|big|value/i.test(parent.className || '')) {
+      return host;
+    }
+    return anchor;
+  }
+
+  function pickResult() {
+    var sels = ['.result-amount', '.card--result', '[class*="--result"]', '[id$="-result"]', '[id$="Result"]',
+      '[id*="result" i]', '[id$="-total"]', '[id$="Total"]', '.result', '.result-card'];
+    for (var i = 0; i < sels.length; i++) {
+      var els;
+      try { els = document.querySelectorAll(sels[i]); } catch (e) { continue; }
+      for (var j = 0; j < els.length; j++) {
+        if (els[j].offsetParent !== null) return els[j];
+      }
+    }
+    return null;
+  }
+
+  function placePromo() {
+    var promo = document.getElementById('promoSection') || document.querySelector('.promo-card');
+    if (!promo || promo.getAttribute('data-pk-placed')) return;
+    var target = pickResult();
+    if (!target) return;
+    var scope = target.closest('section, article, .card');
+    if (!scope || scope === promo || scope.contains(promo) || promo.contains(scope)) return;
+    var after = scope;
+    if (scope.nextElementSibling && scope.nextElementSibling.getAttribute('data-pk-row')) after = scope.nextElementSibling;
+    if (after.nextElementSibling === promo) { promo.setAttribute('data-pk-placed', '1'); return; }
+    if (!scope.parentNode) return;
+    scope.parentNode.insertBefore(promo, after.nextSibling);
+    promo.setAttribute('data-pk-placed', '1');
+  }
+
+  function boot() { try { addButtons(); placePromo(); } catch (e) { /* 앱 구조가 달라도 조용히 넘어갑니다 */ } }
+  function reposition() {
+    var promo = document.getElementById('promoSection') || document.querySelector('.promo-card');
+    if (promo) promo.removeAttribute('data-pk-placed');
+    try { placePromo(); } catch (e) { }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 200); });
+  else setTimeout(boot, 200);
+  window.addEventListener('load', function () { setTimeout(boot, 500); });
+
+  var timer = null;
+  function later() {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(boot, 380);
+  }
+  ['input', 'change'].forEach(function (ev) { document.addEventListener(ev, later, true); });
+  document.addEventListener('click', function () { later(); setTimeout(reposition, 350); }, true);
+  window.addEventListener('hashchange', function () { setTimeout(reposition, 350); });
+
+  /* ── GA4 cta_click 공통 계측 (pk-cta/v1) ───────────────────────────
+     앱마다 다른 제휴 카드·수익 배관·관련 계산기·공유 버튼 클릭을
+     같은 이벤트(cta_click)와 같은 파라미터(position·kind·item·link_url·target)로 보냅니다.
+     GA4 에 이미 있는 이벤트 범위 맞춤 측정기준 6개(item·kind·link_url·popup·position·target)와
+     이름을 맞췄습니다. /skin-pieup/ 은 자체 cta_click(app.js)이 있어 중복 전송을 막습니다. */
+  function gaIndexIn(el) {
+    var parent = el && el.parentNode;
+    if (!parent || !parent.children) return 0;
+    for (var i = 0; i < parent.children.length; i++) {
+      if (parent.children[i] === el) return i + 1;
+    }
+    return 0;
+  }
+
+  document.addEventListener('click', function (e) {
+    try {
+      if (document.documentElement.getAttribute('data-pk-app') === 'skin-pieup') return;
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var el = t.closest('a[data-ga-cta],a[href*="link.coupang.com"],a.promo-item,a.pk-profit-row,a.coupang-deal');
+      if (!el) el = t.closest('[data-ga-cta],.promo-item,.promo-cta');
+      if (!el) return;
+      var link = el.tagName === 'A' ? el : (el.closest('a') || el.querySelector('a[href]'));
+      var href = (link && link.href) || el.getAttribute('href') || '';
+      var kind = el.getAttribute('data-ga-kind') || '';
+      var pos = el.getAttribute('data-ga-pos') || '';
+      if (!pos) {
+        if (el.classList && el.classList.contains('promo-item')) {
+          var idx = gaIndexIn(el);
+          pos = idx ? 'promo-' + idx : 'promo';
+        } else if (/promo-cta/.test(el.className || '')) {
+          pos = 'promo-cta';
+        } else if (/pk-profit-pieup/.test(el.className || '')) {
+          pos = 'profit-pieup';
+        } else if (/pk-profit/.test(el.className || '')) {
+          pos = 'profit-deal';
+        } else {
+          pos = 'link';
+        }
+      }
+      if (!kind) {
+        if (/link\.coupang\.com/.test(href)) kind = 'coupang';
+        else if (/\/deals\/(?:$|[?#])/.test(href)) kind = 'deals';
+        else if (/\/picks\/(?:$|[?#])/.test(href)) kind = 'picks';
+        else if (/\/ebooks\/(?:$|[?#])/.test(href)) kind = 'ebooks';
+        else if (/\/skin-pieup\/(?:$|[?#])/.test(href)) kind = 'pieup';
+        else if (el.tagName === 'BUTTON' || el.getAttribute('role') === 'button') kind = 'button';
+        else kind = 'internal';
+      }
+      var item = el.getAttribute('data-ga-name') || '';
+      if (!item) {
+        var nm = el.querySelector('.promo-name, .pk-profit-text, strong');
+        item = short(nm ? nm.textContent : el.textContent, 80);
+      }
+      var target = (link && link.getAttribute && link.getAttribute('target')) || el.getAttribute('target') || '_self';
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event', 'cta_click', {
+        position: pos,
+        kind: kind,
+        item: item,
+        link_url: href || location.href,
+        target: target
+      });
+    } catch (err) { /* 계측 실패가 화면 동작을 막지 않게 */ }
+  }, true);
+})();
+</script>
+<!-- pk-cta/v1 — 제휴 카드·관련 계산기 클릭 추적 속성 -->
+</body>
+
+</html>

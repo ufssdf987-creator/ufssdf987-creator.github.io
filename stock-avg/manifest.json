@@ -1,0 +1,33 @@
+{
+  "name": "물린 계좌 물타기·평단가 계산기 | 본전 상승률·탈출 시나리오 | 이안이아빠 생활 계산기",
+  "short_name": "물타기 계산기",
+  "description": "평단가·현재가로 본전 상승률과 평가손익을 계산하고, 추가 투입금에 따른 새 평단가·목표가 손익(수수료·거래세 반영), 3단계 분할 물타기 시나리오, 손절·갈아타기 필요 수익률까지 한 화면에서 보여줍니다. 입력값은 이 기기에만 저장됩니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
