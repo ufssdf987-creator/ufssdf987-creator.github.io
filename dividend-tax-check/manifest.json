@@ -1,0 +1,33 @@
+{
+  "name": "금융소득종합과세 2,000만 원·배당 세금 계산기 (2027) | 이안이아빠 생활 계산기",
+  "short_name": "배당 세금 체크",
+  "description": "국내·해외 배당금과 예적금 이자 합계가 금융소득종합과세 기준 2,000만 원을 넘는지 확인하고, 15.4% 원천징수와 초과분 종합과세 누진세율을 간이 비교하며, 건강보험 피부양자 탈락 위험 신호를 보여줍니다. 입력값은 이 기기에만 저장됩니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "부업 건보료 계산기 | 연 2,000만 원 소득월액·2027 | 이안이아빠 생활 계산기",
+  "short_name": "부업 건보료",
+  "description": "부업·이자·배당 등 보수 외 소득이 연 2,000만 원을 넘을 때 붙는 소득월액보험료를 2026·2027년 요율로 계산하고, 직장인·지역가입자·일용직 본업 차이와 월 80만 원 오해를 정리합니다. 입력값은 이 기기에만 저장됩니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
