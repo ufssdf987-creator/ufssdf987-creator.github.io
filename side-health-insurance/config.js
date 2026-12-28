@@ -3,7 +3,7 @@
  * 요율·기준은 calc.js 가 단일 출처입니다. 이 파일은 버전·검증일·링크만 둡니다.
  */
 window.SIDE_HEALTH_CONFIG = {
-  version: '1.0.1',
+  version: '1.0.2',
   verifiedAt: '2026-12-28',
   siteUrl: 'https://ufssdf987-creator.github.io/side-health-insurance/',
   storageKey: 'sideHealthInsurance.v1',

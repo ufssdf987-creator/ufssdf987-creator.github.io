@@ -120,7 +120,12 @@
     dayGross: 0,
     sideMonthly: 0,
     sideMonths: 12,
-    expenseRate: 60,
+    expenseMode: 'zero',
+    customUnit: 'won',
+    expenseAmount: 0,
+    expenseRate: 10,
+    standardRatePct: 0,
+    majorExpense: 0,
     dep: 0,
     kid: 0,
     dayWithheld: 0,
@@ -131,6 +136,7 @@
   var MAX = {
     hourly: 1000000, weekly: 80, days: 7, overtime: 200, night: 200, holidayWork: 100,
     dayGross: 200000000, sideMonthly: 20000000, sideMonths: 12, expenseRate: 100,
+    expenseAmount: 2000000000, standardRatePct: 100, majorExpense: 2000000000,
     dep: 10, kid: 10, dayWithheld: 100000000
   };
 
@@ -149,6 +155,12 @@
     if (TABS.indexOf(raw.tab) >= 0) state.tab = raw.tab;
     state.year = Number(raw.year) === 2027 ? 2027 : 2026;
     state.withholdingException = !!raw.withholdingException;
+    /* 경비 처리 방식 — 예전 저장값(expenseMode 없음)은 입력한 경비율(%)을 그대로 이어 씁니다 */
+    var EXP_MODES = ['zero', 'custom', 'simple', 'standard'];
+    if (EXP_MODES.indexOf(raw.expenseMode) >= 0) state.expenseMode = raw.expenseMode;
+    else if (raw.expenseRate !== undefined && parseFloat(raw.expenseRate) > 0) { state.expenseMode = 'custom'; state.customUnit = 'pct'; }
+    else state.expenseMode = 'zero';
+    if (raw.customUnit === 'pct' || raw.customUnit === 'won') state.customUnit = raw.customUnit;
   }
 
   var saveTimer = null;
@@ -195,6 +207,9 @@
     el.sideMonthly = $('#inSideMonthly');
     el.sideMonths = $('#inSideMonths');
     el.expenseRate = $('#inExpenseRate');
+    el.expenseAmount = $('#inExpenseAmount');
+    el.standardRate = $('#inStandardRate');
+    el.majorExpense = $('#inMajorExpense');
     el.depValue = $('#depValue');
     el.kidValue = $('#kidValue');
     el.dayWithheld = $('#inDayWithheld');
@@ -232,6 +247,10 @@
     el.sideMonthly.value = state.sideMonthly || '';
     el.sideMonths.value = state.sideMonths || '';
     el.expenseRate.value = state.expenseRate;
+    if (el.expenseAmount) el.expenseAmount.value = state.expenseAmount || '';
+    if (el.standardRate) el.standardRate.value = state.standardRatePct || '';
+    if (el.majorExpense) el.majorExpense.value = state.majorExpense || '';
+    paintExpenseUi();
     el.depValue.textContent = state.dep;
     el.kidValue.textContent = state.kid;
     el.dayWithheld.value = state.dayWithheld || '';
@@ -239,6 +258,25 @@
     $$('[data-paytype]').forEach(function (b) {
       b.classList.toggle('is-active', b.getAttribute('data-paytype') === state.payType);
     });
+  }
+
+  function paintExpenseUi() {
+    $$('#expenseModeChips button[data-exp-mode]').forEach(function (b) {
+      var on = b.getAttribute('data-exp-mode') === state.expenseMode;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    $$('#expUnitChips button[data-exp-unit]').forEach(function (b) {
+      var on = b.getAttribute('data-exp-unit') === state.customUnit;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var pc = $('#expCustomPanel'); if (pc) pc.hidden = state.expenseMode !== 'custom';
+    var ps = $('#expStandardPanel'); if (ps) ps.hidden = state.expenseMode !== 'standard';
+    var sn = $('#expSimpleNote'); if (sn) sn.hidden = state.expenseMode !== 'simple';
+    var aw = $('#expAmountWrap'); if (aw) aw.hidden = state.customUnit !== 'won';
+    var rw = $('#expRateWrap'); if (rw) rw.hidden = state.customUnit !== 'pct';
+    var warn = $('#expOver36Warn'); if (warn) warn.hidden = !((state.sideMonthly * state.sideMonths) > 36000000);
   }
 
   function rows(items) {
@@ -399,7 +437,12 @@
       dayGross: state.dayGross,
       sideMonthly: state.sideMonthly,
       sideMonths: state.sideMonths,
+      expenseMode: state.expenseMode,
+      customUnit: state.customUnit,
+      expenseAmount: state.expenseAmount,
       expenseRate: state.expenseRate / 100,
+      standardRatePct: state.standardRatePct,
+      majorExpense: state.majorExpense,
       dependents: state.dep,
       children: state.kid,
       dayWithheld: state.dayWithheld,
@@ -491,7 +534,7 @@
 
     el.sideRows.innerHTML = rows([
       { label: '부업 수입', note: state.sideMonths + '개월', value: won(s.sideRevenue) + '원' },
-      { label: '필요경비', note: state.expenseRate + '%', value: '-' + won(s.sideRevenue - s.sideIncome) + '원' },
+      { label: '필요경비', note: s.expenseTag, value: (s.expense > 0 ? '-' : '') + won(s.expense) + '원' },
       { label: '부업 소득금액', value: won(s.sideIncome) + '원' },
       { label: '본업 근로소득금액', value: won(s.laborIncome) + '원' },
       { label: '소득공제', note: '기본공제 + 4대보험료', value: '-' + won(s.basic + s.socialAnnual) + '원' },
@@ -516,6 +559,46 @@
     el.healthInsight.textContent = s.dependentRisk
       ? '부업 소득금액 ' + wonShort(s.sideIncome) + '이 2,000만원을 넘어 건강보험료 ' + wonShort(s.healthTotalExtra) + '이 추가되고, 피부양자 자격을 잃을 수 있습니다.'
       : '부업 소득금액이 ' + wonShort(s.sideIncome) + '으로 2,000만원 이하라 추가 건강보험료는 없습니다.';
+
+    renderSideTip(s);
+  }
+
+  /* ── 💡 세금 줄이는 방법 — 경비 방식 3가지 비교와 절약액 ── */
+  function sideTaxWithMode(mode) {
+    var inp = sideInput();
+    inp.expenseMode = mode;
+    return C.sideTax(inp);
+  }
+
+  function renderSideTip(s) {
+    var tbody = $('#sideTipTableBody');
+    if (!tbody) return;
+    var z = sideTaxWithMode('zero');
+    var si = sideTaxWithMode('simple');
+    var st = sideTaxWithMode('standard');
+    var hasStd = Number(state.standardRatePct) > 0 || Number(state.majorExpense) > 0;
+    var list = [
+      { key: 'zero', label: '경비 0원 (기본)', tax: z.totalTax, exp: z.expense, ok: true },
+      { key: 'standard', label: '기준경비율', tax: st.totalTax, exp: st.expense, ok: hasStd },
+      { key: 'simple', label: '단순경비율', tax: si.totalTax, exp: si.expense, ok: true }
+    ];
+    tbody.innerHTML = list.map(function (r) {
+      var cur = state.expenseMode === r.key;
+      return '<tr' + (cur ? ' class="is-current"' : '') + '><th scope="row">' + r.label + (cur ? ' <span class="tip-cur">지금</span>' : '') + '</th>' +
+        '<td>' + (r.ok ? won(r.exp) + '원' : '—') + '</td>' +
+        '<td>' + (r.ok ? won(r.tax) + '원' : '미입력') + '</td></tr>';
+    }).join('');
+    var savingEl = $('#sideTipSaving');
+    if (!savingEl) return;
+    if (!(s.sideRevenue > 0)) {
+      savingEl.textContent = '부업 수입을 넣으면 절약액이 계산돼요';
+      return;
+    }
+    var saving = s.totalTax - si.totalTax;
+    if (saving > 0) savingEl.textContent = '예상 세금 ' + won(saving) + '원 절약!';
+    else if (state.expenseMode === 'simple') savingEl.textContent = '이미 단순경비율을 적용 중이에요';
+    else if (saving < 0) savingEl.textContent = '지금 입력한 경비가 단순경비율보다 커서 더 아끼고 있어요';
+    else savingEl.textContent = '단순경비율과 같은 세금이에요';
   }
 
   function promoItem(it, rel) {
@@ -591,6 +674,7 @@
     var sRatePct = pct(s.withholdingRate, 1);
     return ['[' + state.year + ' 투잡 세금 정산]',
       '부업 수입 ' + won(s.sideRevenue) + '원 → 소득금액 ' + won(s.sideIncome) + '원',
+      '필요경비 ' + won(s.expense) + '원 (' + s.expenseNote + ')',
       sRatePct + ' 원천징수 ' + won(s.sideWithheld) + '원',
       '최종 세금 ' + won(s.totalTax) + '원',
       (s.settle >= 0 ? '5월 추가 납부 ' : '5월 환급 ') + won(Math.abs(s.settle)) + '원',
@@ -626,12 +710,15 @@
   }
 
   function updateBadges() {
+    var expBadge = state.expenseMode === 'zero' ? '경비 0원'
+      : state.expenseMode === 'custom' ? (state.customUnit === 'pct' ? '직접 입력 ' + state.expenseRate + '%' : '직접 입력')
+      : state.expenseMode === 'simple' ? '단순경비율 64.1%' : '기준경비율';
     var map = [
       ['hourlyBadge', state.hourly > 0 ? won(state.hourly) + '원' : '0원'],
       ['weeklyBadge', state.weekly > 0 ? state.weekly + '시간' : '0시간'],
       ['daysBadge', state.days + '일'],
       ['dayBadge', state.dayGross > 0 ? wonShort(state.dayGross) : '0원'],
-      ['expenseBadge', state.expenseRate + '%']
+      ['expenseBadge', expBadge]
     ];
     map.forEach(function (m) {
       var n = document.getElementById(m[0]);
@@ -644,7 +731,25 @@
     renderAlba();
     renderSide();
     updateBadges();
+    paintExpenseUi();
     saveState();
+  }
+
+  function initExpenseChips() {
+    var mc = $('#expenseModeChips');
+    if (mc) mc.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('button[data-exp-mode]') : null;
+      if (!b) return;
+      state.expenseMode = b.getAttribute('data-exp-mode');
+      update();
+    });
+    var uc = $('#expUnitChips');
+    if (uc) uc.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('button[data-exp-unit]') : null;
+      if (!b) return;
+      state.customUnit = b.getAttribute('data-exp-unit') === 'pct' ? 'pct' : 'won';
+      update();
+    });
   }
 
   function initTabs() {
@@ -804,8 +909,12 @@
     bindNumber(el.dayGross, 'dayGross');
     bindNumber(el.sideMonthly, 'sideMonthly');
     bindNumber(el.sideMonths, 'sideMonths');
-    bindNumber(el.expenseRate, 'expenseRate');
+    bindNumber(el.expenseRate, 'expenseRate', function () { state.expenseMode = 'custom'; state.customUnit = 'pct'; });
+    bindNumber(el.expenseAmount, 'expenseAmount', function () { state.expenseMode = 'custom'; state.customUnit = 'won'; });
+    bindNumber(el.standardRate, 'standardRatePct', function () { state.expenseMode = 'standard'; });
+    bindNumber(el.majorExpense, 'majorExpense', function () { state.expenseMode = 'standard'; });
     bindNumber(el.dayWithheld, 'dayWithheld');
+    initExpenseChips();
     initSteppers();
     initYear();
     paintYear();

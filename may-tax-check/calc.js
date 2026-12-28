@@ -64,7 +64,7 @@
     /* 기타소득: 필요경비 60%, 과세최저한 5만 원(건별 기타소득금액 5만 원 이하 비과세·초과 시 전액 과세),
        기타소득금액 연 300만 원 이하 분리과세 선택 가능(초과 시 종합합산 의무) */
     otherIncome: { expenseRateE5: 60000, minimumTaxable: 50000, separateTaxLimit: 3000000 },
-    simpleExpense: { revenueThreshold: 40000000, bookkeepingRevenue: 75000000 },
+    simpleExpense: { revenueThreshold: 40000000, bookkeepingRevenue: 75000000, eligibilityThreshold: 36000000 },
     /* 직장가입자 보수 외 소득 건강보험료 추가 부과 기준(건강보험법 시행령 제41조) — 종합소득세 신고 기준과 별개 */
     healthSideIncomeLimit: 20000000,
     /* 금융소득(이자·배당) 종합과세 기준 — 연 2,000만 원 이하 분리과세, 초과 시 종합과세 */
@@ -174,10 +174,19 @@
     var revenue = Math.min(Math.max(0, Math.floor(toNum(raw.revenue))), 100000000000);
     var withheldPct = raw.withheldPct == null || raw.withheldPct === '' ? defaultWithheldPct(type) : Math.max(0, Math.min(100, toNum(raw.withheldPct)));
     var industryId = str(raw.industryId, 20) || (type === 'other' ? 'etc' : 'etc');
-    var mode = raw.expenseMode === 'standard' || raw.expenseMode === 'actual' ? raw.expenseMode : 'simple';
+    /* 경비 방식 — zero(기본: 경비 0원) | custom(직접 입력: 금액 원 / 경비율 %) | simple(단순경비율) | standard(기준경비율).
+       예전 저장값 호환: actual(실제경비) → custom(원), 값 없음 → zero */
+    var rawMode = raw.expenseMode;
+    var mode;
+    if (rawMode === 'simple' || rawMode === 'standard' || rawMode === 'custom') mode = rawMode;
+    else if (rawMode === 'actual') mode = 'custom';
+    else mode = 'zero';
+    var customUnit = raw.customUnit === 'pct' ? 'pct' : 'won';
+    if (rawMode === 'actual') customUnit = 'won';
+    var customAmount = Math.max(0, Math.floor(toNum(raw.customAmount != null ? raw.customAmount : (rawMode === 'actual' ? raw.actualExpense : 0))));
+    var customPct = Math.max(0, Math.min(100, toNum(raw.customPct)));
     var standardRatePct = Math.max(0, Math.min(100, toNum(raw.standardRatePct)));
     var majorExpense = Math.max(0, Math.floor(toNum(raw.majorExpense)));
-    var actualExpense = Math.max(0, Math.floor(toNum(raw.actualExpense)));
     return {
       id: str(raw.id, 40) || rid('i'),
       name: str(raw.name, 40) || (type === 'other' ? '기타소득' : '사업소득'),
@@ -186,9 +195,13 @@
       withheldE5: pctToE5(withheldPct),
       industryId: industryOf(industryId).id,
       expenseMode: type === 'other' ? 'other' : mode,
-      standardRatePct: standardRatePct, majorExpense: majorExpense, actualExpense: actualExpense
+      customUnit: customUnit, customAmount: customAmount, customPct: customPct,
+      standardRatePct: standardRatePct, majorExpense: majorExpense
     };
   }
+
+  function pctText(v) { return String(Math.round(toNum(v) * 100) / 100) + '%'; }
+  function effPctText(e5) { return (Math.round(e5 / 100) / 10) + '%'; }
 
   // 필요경비·소득금액 (정수)
   function expenseOf(item) {
@@ -201,29 +214,41 @@
       var taxable = gross > RULES.otherIncome.minimumTaxable;
       var income = taxable ? gross : 0;
       var noteText = rev <= 0
-        ? '필요경비 60% · 건별 기타소득금액 5만 원 이하 비과세, 초과 시 전액 과세'
+        ? '필요경비 60% (법정) · 기타소득'
         : taxable
-          ? '필요경비 60% · 건별 기타소득금액 5만 원 초과 → 전액 과세(연 합계 입력 기준)'
-          : '필요경비 60% · 기타소득금액 5만 원 이하 비과세(0원)'; 
-      return { expense: exp, income: income, gross: gross, taxable: taxable, rateE5: RULES.otherIncome.expenseRateE5, note: noteText };
+          ? '필요경비 60% (법정) · 건별 기타소득금액 5만 원 초과 → 전액 과세(연 합계 입력 기준)'
+          : '필요경비 60% (법정) · 기타소득금액 5만 원 이하 비과세(0원)';
+      return { expense: exp, income: income, gross: gross, taxable: taxable, rateE5: RULES.otherIncome.expenseRateE5, note: noteText, tag: '법정 필요경비 60%' };
     }
     var ind = industryOf(item.industryId);
     var T = RULES.simpleExpense.revenueThreshold;
-    if (item.expenseMode === 'actual') {
-      var act = Math.min(rev, item.actualExpense);
-      return { expense: act, income: rev - act, rateE5: rev > 0 ? mulDivRound(act, 100000, rev) : 0, note: '실제경비(장부)' };
+    if (item.expenseMode === 'zero') {
+      return { expense: 0, income: rev, rateE5: 0, note: '0원 (직접 입력 · 번 돈 그대로)', tag: '직접 입력 · 번 돈 그대로' };
+    }
+    if (item.expenseMode === 'custom') {
+      var act = item.customUnit === 'pct'
+        ? Math.min(rev, mulDivFloor(rev, pctToE5(item.customPct), 100000))
+        : Math.min(rev, item.customAmount);
+      var noteC = item.customUnit === 'pct'
+        ? pctText(item.customPct) + ' · ' + fmtInt(act) + '원 (직접 입력)'
+        : fmtInt(act) + '원 (직접 입력)';
+      var tagC = item.customUnit === 'pct' ? pctText(item.customPct) + ' · 직접 입력' : '직접 입력';
+      return { expense: act, income: rev - act, rateE5: rev > 0 ? mulDivRound(act, 100000, rev) : 0, note: noteC, tag: tagC };
     }
     if (item.expenseMode === 'standard') {
       var stdRateE5 = pctToE5(item.standardRatePct);
       var major = Math.min(rev, item.majorExpense);
       var stdPart = mulDivFloor(rev, stdRateE5, 100000);
       var expS = Math.min(rev, major + stdPart);
-      return { expense: expS, income: rev - expS, rateE5: stdRateE5, majorExpense: major, note: '기준경비율 ' + item.standardRatePct + '% + 주요경비' };
+      var noteS = '기준경비율 ' + pctText(item.standardRatePct) + (major > 0 ? ' + 주요경비 ' + fmtInt(major) + '원' : '') + ' · 작년 3,600만 이상';
+      return { expense: expS, income: rev - expS, rateE5: stdRateE5, majorExpense: major, note: noteS, tag: noteS };
     }
     var basic = Math.min(rev, T), over = Math.max(0, rev - T);
     var expB = mulDivFloor(basic, ind.basicE5, 100000) + mulDivFloor(over, ind.excessE5, 100000);
     expB = Math.min(rev, expB);
-    return { expense: expB, income: rev - expB, rateE5: rev > 0 ? mulDivRound(expB, 100000, rev) : 0, note: '단순경비율 ' + (ind.basicE5 / 1000) + '%' + (over > 0 ? ' · 초과분 ' + (ind.excessE5 / 1000) + '%' : '') };
+    var effE5 = rev > 0 ? mulDivRound(expB, 100000, rev) : 0;
+    var noteB = '단순경비율 ' + effPctText(effE5) + ' · 작년 3,600만 미만 조건';
+    return { expense: expB, income: rev - expB, rateE5: effE5, note: noteB, tag: noteB };
   }
 
   /* 항목별 원천징수세액 (10원 절사). 기타소득금액이 5만 원 이하(비과세)면 원천징수도 0원 */
@@ -236,31 +261,33 @@
     return floorTo(mulDivFloor(item.revenue, item.withheldE5, 100000), 10);
   }
 
-  // 대체 경비 방식 비교 (사업소득 항목만): 단순 / 기준 / 실제
+  // 대체 경비 방식 비교 (사업소득 항목만): 경비 0원 / 단순 / 기준 / 직접 입력
   function expenseCompare(items) {
     var biz = items.filter(function (it) { return it.type === 'biz' && it.revenue > 0; });
     if (!biz.length) return null;
-    var simple = 0, standard = 0, actual = 0, standardOk = true, actualOk = true;
+    var zero = 0, simple = 0, standard = 0, custom = 0, standardOk = true, customOk = true;
     biz.forEach(function (it) {
+      zero += expenseOf(Object.assign({}, it, { expenseMode: 'zero' })).income;
       var s = expenseOf(Object.assign({}, it, { expenseMode: 'simple' }));
       simple += s.income;
       var st = expenseOf(Object.assign({}, it, { expenseMode: 'standard' }));
       if (!(it.standardRatePct > 0 || it.majorExpense > 0)) standardOk = false;
       standard += st.income;
-      var ac = expenseOf(Object.assign({}, it, { expenseMode: 'actual' }));
-      if (!(it.actualExpense > 0)) actualOk = false;
-      actual += ac.income;
+      var cu = expenseOf(Object.assign({}, it, { expenseMode: 'custom' }));
+      if (!(it.customAmount > 0 || it.customPct > 0)) customOk = false;
+      custom += cu.income;
     });
     var revTotal = 0;
     biz.forEach(function (it) { revTotal += it.revenue; });
     var best = 'simple', bestIncome = simple;
     if (standardOk && standard < bestIncome) { best = 'standard'; bestIncome = standard; }
-    if (actualOk && actual < bestIncome) { best = 'actual'; bestIncome = actual; }
+    if (customOk && custom < bestIncome) { best = 'custom'; bestIncome = custom; }
     return {
       revenue: revTotal,
+      zero: { income: zero, expense: revTotal - zero },
       simple: { income: simple, expense: revTotal - simple },
       standard: standardOk ? { income: standard, expense: revTotal - standard } : null,
-      actual: actualOk ? { income: actual, expense: revTotal - actual } : null,
+      custom: customOk ? { income: custom, expense: revTotal - custom } : null,
       best: best, bestIncome: bestIncome, savingIncome: simple - bestIncome
     };
   }
@@ -448,18 +475,18 @@
     });
     var booksDesc, booksSaving = 0, booksBadge = '단순경비율 적용 중';
     if (!cmp) {
-      booksDesc = '사업소득이 있으면 단순경비율·기준경비율·실제경비(장부) 중 유리한 방식을 비교합니다.';
+      booksDesc = '사업소득이 있으면 경비 0원·단순경비율·기준경비율·직접 입력(경비) 중 유리한 방식을 비교합니다.';
     } else {
       if (cmp.best !== 'simple' && cmp.savingIncome > 0) {
         booksSaving = benefitOf(cmp.savingIncome);
-        booksBadge = cmp.best === 'actual' ? '실제경비가 유리' : '기준경비율이 유리';
-        booksDesc = (cmp.best === 'actual' ? '실제경비(장부)' : '기준경비율') + '로 신고하면 단순경비율보다 사업소득금액이 ' + fmtInt(cmp.savingIncome) + '원 줄어 약 ' + fmtInt(booksSaving) + '원 절세합니다.';
+        booksBadge = cmp.best === 'custom' ? '직접 입력 경비가 유리' : '기준경비율이 유리';
+        booksDesc = (cmp.best === 'custom' ? '직접 입력한 경비' : '기준경비율') + '로 신고하면 단순경비율보다 사업소득금액이 ' + fmtInt(cmp.savingIncome) + '원 줄어 약 ' + fmtInt(booksSaving) + '원 절세합니다.';
       } else {
         booksBadge = '단순경비율이 유리';
-        booksDesc = '입력된 기준경비율·실제경비가 단순경비율보다 작아 지금은 단순경비율이 유리합니다. 장부에 경비를 꼼꼼히 쌓으면 실제경비로 바꿀 수 있습니다.' + (cmp.revenue >= RULES.simpleExpense.bookkeepingRevenue ? ' 수입금액 ' + fmtInt(cmp.revenue) + '원(7,500만 원 이상)은 간편장부 대상입니다.' : '');
+        booksDesc = '입력된 기준경비율·직접 입력 경비가 단순경비율보다 작아 지금은 단순경비율이 유리합니다. 장부에 경비를 꼼꼼히 쌓으면 직접 입력 경비로 바꿀 수 있습니다.' + (cmp.revenue >= RULES.simpleExpense.bookkeepingRevenue ? ' 수입금액 ' + fmtInt(cmp.revenue) + '원(7,500만 원 이상)은 간편장부 대상입니다.' : '');
       }
     }
-    checklist.push({ key: 'books', title: '단순경비율 vs 실제경비(장부)', saving: booksSaving, badge: booksBadge, desc: booksDesc });
+    checklist.push({ key: 'books', title: '단순경비율 vs 기준경비율·직접 입력(경비)', saving: booksSaving, badge: booksBadge, desc: booksDesc });
     checklist.push({
       key: 'family', title: '부양가족 기본공제 (1인당 150만 원)',
       saving: benefitOf(RULES.basicDeductionPerPerson),
@@ -586,7 +613,7 @@
       app: 'may-tax-check', v: 1, exportedAt: new Date().toISOString(),
       jobType: c.jobType, salary: c.salary, salaryPrepaid: c.salaryPrepaid, dependents: c.dependents,
       items: c.items.map(function (it) {
-        return { id: it.id, name: it.name, type: it.type, revenue: it.revenue, withheldPct: it.withheldPct, industryId: it.industryId, expenseMode: it.expenseMode, standardRatePct: it.standardRatePct, majorExpense: it.majorExpense, actualExpense: it.actualExpense };
+        return { id: it.id, name: it.name, type: it.type, revenue: it.revenue, withheldPct: it.withheldPct, industryId: it.industryId, expenseMode: it.expenseMode, customUnit: it.customUnit, customAmount: it.customAmount, customPct: it.customPct, standardRatePct: it.standardRatePct, majorExpense: it.majorExpense };
       })
     };
   }
@@ -600,14 +627,14 @@
     return { ok: true, error: '', state: sanitizeState(data) };
   }
 
-  /* 일반적인 예시 (일용근로소득 + 부업 3항목) */
+  /* 일반적인 예시 (일용근로소득 + 부업 3항목 · 기본 경비 0원) */
   function sampleState() {
     return {
       jobType: 'daily', salary: 0, salaryPrepaid: 0, dependents: 1,
       items: [
-        { id: 'i1', name: '블로그·콘텐츠 인적용역', type: 'biz', revenue: 12000000, withheldPct: 3.3, industryId: 'content', expenseMode: 'simple', standardRatePct: 0, majorExpense: 0, actualExpense: 0 },
-        { id: 'i2', name: '제휴·전자책 판매', type: 'biz', revenue: 3000000, withheldPct: 3.3, industryId: 'etc', expenseMode: 'simple', standardRatePct: 0, majorExpense: 0, actualExpense: 0 },
-        { id: 'i3', name: '기타소득(강연·원고)', type: 'other', revenue: 1000000, withheldPct: 8.8, industryId: 'etc', expenseMode: 'simple', standardRatePct: 0, majorExpense: 0, actualExpense: 0 }
+        { id: 'i1', name: '블로그·콘텐츠 인적용역', type: 'biz', revenue: 12000000, withheldPct: 3.3, industryId: 'content', expenseMode: 'zero', customUnit: 'won', customAmount: 0, customPct: 0, standardRatePct: 0, majorExpense: 0 },
+        { id: 'i2', name: '제휴·전자책 판매', type: 'biz', revenue: 3000000, withheldPct: 3.3, industryId: 'etc', expenseMode: 'zero', customUnit: 'won', customAmount: 0, customPct: 0, standardRatePct: 0, majorExpense: 0 },
+        { id: 'i3', name: '기타소득(강연·원고)', type: 'other', revenue: 1000000, withheldPct: 8.8, industryId: 'etc', expenseMode: 'zero', customUnit: 'won', customAmount: 0, customPct: 0, standardRatePct: 0, majorExpense: 0 }
       ]
     };
   }

@@ -123,7 +123,8 @@
     },
     simpleExpense: {
       revenueThreshold: 40000000, // 단순경비율 기본율 적용 한도(초과분은 초과율)
-      bookkeepingRevenue: 75000000
+      bookkeepingRevenue: 75000000,
+      eligibilityThreshold: 36000000 // 직전 연도 수입 기준 — 이 미만이면 단순경비율 적용
     }
   };
 
@@ -190,37 +191,88 @@
     return { gross: g, deduction: ded, income: g - ded };
   }
 
+  /** 경비율 퍼센트 표기 — 뒤의 0을 떼어 짧게(10% · 10.5% · 64.1%) */
+  function pctShort(pct) {
+    var v = Math.round(num(pct) * 100) / 100;
+    return String(v) + "%";
+  }
+
   /**
-   * 단순경비율 사업소득.
-   * 수입금액 4,000만원 이하분은 기본율, 초과분은 초과율을 적용합니다.
+   * 사업소득 필요경비·소득금액.
+   * expenseMode:
+   *  - "zero"  : 경비 0원 (기본 — 번 돈 그대로 계산)
+   *  - "custom": 직접 입력 (customUnit "won" → customAmount 원, "pct" → customRate 경비율 0~0.98)
+   *  - "simple": 단순경비율 (4,000만원 이하분 기본율 + 초과분 초과율)
+   *  - "standard": 기준경비율 (standardRatePct % + majorExpense 주요경비 원)
+   *  - "none" → zero, "rate" → custom(pct) 별칭
    */
   function businessIncome(input) {
     input = input || {};
     var revenue = Math.max(0, num(input.revenue));
-    var mode = input.expenseMode || "simple";
+    var rawMode = input.expenseMode || "simple";
+    var mode = rawMode === "none" ? "zero" : (rawMode === "rate" ? "custom" : rawMode);
+    if (mode !== "zero" && mode !== "custom" && mode !== "standard") mode = "simple";
     var preset = presetOf(input.industryId);
     var basic = input.basicRate != null ? num(input.basicRate) : preset.basic;
     var excess = input.excessRate != null ? num(input.excessRate) : preset.excess;
-    if (mode === "rate" || mode === "custom") {
-      // 직접 입력한 단일 경비율
-      var r = clamp(num(input.customRate != null ? input.customRate : basic), 0, 0.98);
-      basic = r;
-      excess = r;
-    }
+    var customUnit = input.customUnit === "won" ? "won" : "pct";
+    var customRate = clamp(num(input.customRate != null ? input.customRate : basic), 0, 0.98);
+    var customAmount = Math.max(0, num(input.customAmount));
+    var standardRatePct = clamp(num(input.standardRatePct), 0, 98);
+    var majorExpense = Math.max(0, num(input.majorExpense));
     var threshold = RULES.simpleExpense.revenueThreshold;
     var base = Math.min(revenue, threshold);
     var over = Math.max(0, revenue - threshold);
-    var expense = base * basic + over * excess;
-    if (mode === "none") {
+    var expense;
+    if (mode === "zero") {
       expense = 0;
+    } else if (mode === "custom") {
+      expense = customUnit === "won" ? customAmount : revenue * customRate;
+    } else if (mode === "standard") {
+      expense = majorExpense + revenue * (standardRatePct / 100);
+    } else {
+      expense = base * basic + over * excess;
     }
-    expense = Math.min(expense, revenue);
+    expense = Math.min(Math.max(0, expense), revenue);
+    var expenseRate = revenue > 0 ? expense / revenue : 0;
+    var expenseTag, expenseNote;
+    if (mode === "zero") {
+      expenseTag = "직접 입력 · 번 돈 그대로";
+      expenseNote = "0원 (" + expenseTag + ")";
+    } else if (mode === "custom") {
+      if (customUnit === "won") {
+        expenseTag = "직접 입력";
+        expenseNote = comma(expense) + "원 (직접 입력)";
+      } else {
+        expenseTag = pctShort(customRate * 100) + " · 직접 입력";
+        expenseNote = pctShort(customRate * 100) + " · " + comma(expense) + "원 (직접 입력)";
+      }
+    } else if (mode === "standard") {
+      expenseTag = "기준경비율 " + pctShort(standardRatePct)
+        + (majorExpense > 0 ? " + 주요경비 " + comma(majorExpense) + "원" : "")
+        + " · 작년 3,600만 이상";
+      expenseNote = expenseTag;
+    } else {
+      expenseTag = "단순경비율 " + percent(expenseRate, 1) + " · 작년 3,600만 미만 조건";
+      expenseNote = expenseTag;
+    }
     return {
       revenue: revenue,
       expense: expense,
       income: revenue - expense,
-      expenseRate: revenue > 0 ? expense / revenue : 0,
-      needsBookkeeping: revenue >= RULES.simpleExpense.bookkeepingRevenue
+      expenseRate: expenseRate,
+      needsBookkeeping: revenue >= RULES.simpleExpense.bookkeepingRevenue,
+      mode: mode,
+      customUnit: customUnit,
+      customRate: customRate,
+      customAmount: customAmount,
+      standardRatePct: standardRatePct,
+      majorExpense: majorExpense,
+      basicRate: basic,
+      excessRate: excess,
+      over36M: revenue > RULES.simpleExpense.eligibilityThreshold,
+      expenseNote: expenseNote,
+      expenseTag: expenseTag
     };
   }
 
@@ -240,7 +292,10 @@
       gross: gross,
       income: income,
       taxable: taxable,
-      expenseRate: rate
+      expenseRate: rate,
+      mode: "other",
+      expenseNote: "필요경비 " + pctShort(rate * 100) + " (법정) · 기타소득",
+      expenseTag: "법정 필요경비 " + pctShort(rate * 100)
     };
   }
 
@@ -421,7 +476,11 @@
         expenseMode: input.expenseMode || "simple",
         basicRate: input.basicRate != null ? input.basicRate : preset.basic,
         excessRate: input.excessRate != null ? input.excessRate : preset.excess,
-        customRate: input.customRate
+        customUnit: input.customUnit,
+        customAmount: input.customAmount,
+        customRate: input.customRate,
+        standardRatePct: input.standardRatePct,
+        majorExpense: input.majorExpense
       });
     } else {
       raw = otherIncome({ revenue: revenue, expenseRate: input.otherExpenseRate });
@@ -555,6 +614,10 @@
         gross: raw.gross != null ? raw.gross : raw.income,
         taxable: raw.taxable !== false,
         expenseRate: raw.expenseRate,
+        expenseMode: raw.mode,
+        expenseNote: raw.expenseNote,
+        expenseTag: raw.expenseTag,
+        over36M: !!raw.over36M,
         needsBookkeeping: !!raw.needsBookkeeping,
         withheld: withheldNational + withheldLocal,
         withheldNational: withheldNational,
@@ -719,12 +782,21 @@
       return t / (1 - rate);
     }
     var preset = presetOf(input.industryId);
+    var mode = input.expenseMode === "none" ? "zero" : (input.expenseMode === "rate" ? "custom" : (input.expenseMode || "simple"));
+    if (mode === "zero") return t;
+    if (mode === "custom") {
+      if (input.customUnit === "won") return t + Math.max(0, num(input.customAmount));
+      var cr = clamp(num(input.customRate != null ? input.customRate : preset.basic), 0, 0.98);
+      return t / (1 - cr || 1);
+    }
+    if (mode === "standard") {
+      var sr = clamp(num(input.standardRatePct), 0, 98) / 100;
+      var major = Math.max(0, num(input.majorExpense));
+      if (sr >= 1) return Infinity;
+      return Math.max(0, (t + major) / (1 - sr));
+    }
     var basic = input.basicRate != null ? num(input.basicRate) : preset.basic;
     var excess = input.excessRate != null ? num(input.excessRate) : preset.excess;
-    if (input.expenseMode === "rate" || input.expenseMode === "custom") {
-      basic = excess = clamp(num(input.customRate != null ? input.customRate : basic), 0, 0.98);
-    }
-    if (input.expenseMode === "none") { basic = excess = 0; }
     var th = RULES.simpleExpense.revenueThreshold;
     var atThreshold = th * (1 - basic);
     if (t <= atThreshold) return t / (1 - basic || 1);

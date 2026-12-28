@@ -33,6 +33,13 @@
 
   /* 원화 금액 입력칸: 천 단위 콤마 표시 (40,000,000) · 상태에는 콤마 없는 숫자 문자열만 저장 */
   function digitsOf(s) { return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
+  function decDigits(s, maxLen) {
+    var t = String(s == null ? '' : s).replace(/[^0-9.]/g, '');
+    var i = t.indexOf('.');
+    if (i >= 0) t = t.slice(0, i + 1) + t.slice(i + 1).replace(/\./g, '');
+    if (maxLen && t.length > maxLen) t = t.slice(0, maxLen);
+    return t.replace(/^0+(?=\d)/, '');
+  }
   function commaDigits(v) {
     var d = digitsOf(v).replace(/^0+(?=\d)/, '');
     return d ? d.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '';
@@ -158,13 +165,18 @@
   /* ── 입력 ↔ 상태 ─────────────────────────────────────────── */
   var INPUT_MAP = {
     sideRevenue: 'sideRevenue', sideIncome: 'sideIncome', interestDividend: 'interestDividend',
-    rentEtc: 'rentEtc', pensionOther: 'pensionOther', monthlySide: 'monthlySide'
+    rentEtc: 'rentEtc', pensionOther: 'pensionOther', monthlySide: 'monthlySide',
+    expenseAmount: 'expenseAmount', majorExpense: 'majorExpense'
   };
   function paintInputs() {
     Object.keys(INPUT_MAP).forEach(function (id) {
       var el = $(id);
       if (el) el.value = commaDigits(state.calc[INPUT_MAP[id]]);
     });
+    var pctEl = $('expensePct');
+    if (pctEl) pctEl.value = state.calc.expensePct || '';
+    var stdEl = $('standardRatePct');
+    if (stdEl) stdEl.value = state.calc.standardRatePct || '';
   }
   function calcInput() { return SH.toInput(state); }
 
@@ -179,11 +191,15 @@
     $$('#expenseChips .chip').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-expense') === c.expenseMode));
     });
+    $$('#expUnitChips .chip').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-exp-unit') === (c.customUnit === 'pct' ? 'pct' : 'won')));
+    });
     var note = $('expenseNote');
     if (note) {
-      note.textContent = c.expenseMode === 'direct'
-        ? '국세청에 신고한 사업소득금액(필요경비를 뺀 금액)을 그대로 넣으세요. 5월 종합소득세 신고서의 사업소득금액 칸 숫자입니다.'
-        : '단순경비율 64.1%(수입 4,000만 원 초과분은 초과율 49.7%) — 블로그·유튜브·콘텐츠(940306)와 쿠팡파트너스·크몽·파이업 등 그 밖의 인적용역(940909) 기준입니다(국세청 고시 제2026-14호).';
+      if (c.expenseMode === 'custom') note.textContent = '실제로 쓴 경비를 금액(원) 또는 수입의 경비율(%)로 넣으세요. 5월 신고서의 사업소득금액을 안다면 경비 = 수입 − 소득금액으로 넣으면 됩니다.';
+      else if (c.expenseMode === 'simple') note.textContent = '단순경비율 64.1%(수입 4,000만 원 초과분은 초과율 49.7%) — 블로그·유튜브·콘텐츠(940306)와 쿠팡파트너스·크몽·파이업 등 그 밖의 인적용역(940909) 기준입니다(국세청 고시 제2026-14호). 작년 수입 3,600만 원 미만일 때만 쓸 수 있어요.';
+      else if (c.expenseMode === 'standard') note.textContent = '국세청 경비율 고시에서 내 업종의 기준경비율(%)을 확인해 넣고, 매입·임차·인건비 같은 주요경비(원)를 더하세요.';
+      else note.textContent = '기본은 경비 0원 — 번 돈 그대로(수입 = 소득금액)로 최대 보험료를 계산합니다. 실제 쓴 경비를 알면 직접 입력하거나 단순·기준경비율로 바꿔 보세요.';
     }
     var dn = $('dailyNote');
     if (dn) dn.hidden = c.mode !== 'daily';
@@ -191,10 +207,15 @@
     if (rn) rn.hidden = c.mode !== 'regional';
   }
   function paintModeFields() {
-    var direct = state.calc.expenseMode === 'direct';
+    var c = state.calc;
     var rf = $('sideRevenueField'), df = $('sideIncomeField');
-    if (rf) rf.hidden = direct;
-    if (df) df.hidden = !direct;
+    if (rf) rf.hidden = c.expenseMode === 'direct';
+    if (df) df.hidden = c.expenseMode !== 'direct';
+    var cp = $('expCustomPanel'); if (cp) cp.hidden = c.expenseMode !== 'custom';
+    var sp = $('expStandardPanel'); if (sp) sp.hidden = c.expenseMode !== 'standard';
+    var af = $('expAmountField'); if (af) af.hidden = c.customUnit === 'pct';
+    var pf = $('expPctField'); if (pf) pf.hidden = c.customUnit !== 'pct';
+    var w36 = $('expOver36Warn'); if (w36) w36.hidden = !(SH.toInt(c.sideRevenue) > 36000000);
   }
   function setText(id, text, cls) {
     var el = $(id);
@@ -262,6 +283,16 @@
     setText('calcLabel', modeLabel(r.mode) + ' · ' + r.year + '년 · ' + (r.mode === 'regional' ? '소득분 월 보험료' : '월 소득월액보험료'));
     setText('monthlyAdd', r.ok ? fmtKrw(r.monthly) : '—');
     setText('calcSub', resultSentence(r));
+    var lineEl = $('expenseLine');
+    if (lineEl) {
+      if (r.ok && p.revenue > 0) {
+        lineEl.hidden = false;
+        lineEl.innerHTML = '부업 수입 ' + fmtKrw(p.revenue) + ' − 필요경비 ' + fmtKrw(p.expense) + ' <span class="exp-note">(' + esc(p.expenseTag) + ')</span> = <strong>소득금액 ' + fmtKrw(p.businessIncome) + '</strong>';
+      } else {
+        lineEl.hidden = true;
+        lineEl.innerHTML = '';
+      }
+    }
 
     setText('annualTotal', r.ok ? fmtKrw(r.annual) : '—', 'is-brand');
     setText('annualTotalSub', r.ok ? '월 ' + fmtInt(r.monthly) + '원 × 12' : '월 보험료 × 12');
@@ -291,10 +322,6 @@
         parts.push('지역가입자는 2,000만 원 문턱 없이 소득월액 전체에 보험료가 붙습니다. 여기에는 소득분만 계산했고 재산(재산세 과세표준·자동차) 보험료는 빠져 있습니다.');
         if (p.financeExcluded) parts.push('이자·배당 ' + fmtKrw(p.finance) + '은 합계 1,000만 원 이하라 반영되지 않았습니다(1,000만 원을 넘으면 전액 반영).');
       } else {
-        if (p.expenseMode === 'rate' && p.revenue > 0) {
-          parts.push('부업 수입 ' + fmtKrw(p.revenue) + '에서 단순경비율 64.1%를 뺀 소득금액은 <strong>' + fmtKrw(p.businessIncome) +
-            '</strong>입니다 — 기준은 수입이 아니라 소득금액입니다.');
-        }
         if (p.financeExcluded) {
           parts.push('이자·배당 ' + fmtKrw(p.finance) + '은 합계 1,000만 원 이하라 아직 보수 외 소득에 합산되지 않았습니다(1,000만 원을 넘으면 전액 합산).');
         }
@@ -320,6 +347,51 @@
     }
     paintInsight('calcInsight', parts.join(' '));
     paintWarn('calcWarnings', r.errors);
+  }
+
+  /* ── 5. 💡 세금 줄이는 방법 — 경비 방식 3가지 비교와 절약액 ── */
+  function calcWithExpenseMode(mode) {
+    var inp = calcInput();
+    inp.expenseMode = mode;
+    return SH.calc(inp);
+  }
+
+  function renderTip(r) {
+    var tbody = $('healthTipTableBody');
+    if (!tbody) return;
+    var savingEl = $('healthTipSaving');
+    if (!r || !r.ok) {
+      tbody.innerHTML = '<tr><td colspan="3" class="tip-empty">부업 수입을 입력하면 경비 방식별 보험료를 나란히 비교합니다.</td></tr>';
+      if (savingEl) savingEl.textContent = '부업 수입을 넣으면 절약액이 계산돼요';
+      return;
+    }
+    var z = calcWithExpenseMode('zero');
+    var si = calcWithExpenseMode('simple');
+    var st = calcWithExpenseMode('standard');
+    var hasStd = SH.toNum(state.calc.standardRatePct) > 0 || SH.toNum(state.calc.majorExpense) > 0;
+    var list = [
+      { key: 'zero', label: '경비 0원 (기본)', o: z, ok: z.ok },
+      { key: 'standard', label: '기준경비율', o: st, ok: st.ok && hasStd },
+      { key: 'simple', label: '단순경비율', o: si, ok: si.ok }
+    ];
+    tbody.innerHTML = list.map(function (x) {
+      var cur = state.calc.expenseMode === x.key;
+      var p = x.o.parts || {};
+      return '<tr' + (cur ? ' class="is-current"' : '') + '><th scope="row">' + x.label + (cur ? ' <span class="tip-cur">지금</span>' : '') + '</th>' +
+        '<td>' + (x.ok ? fmtKrw(p.expense) : '—') + '</td>' +
+        '<td>' + (x.ok ? fmtKrw(x.o.annual) : '미입력') + '</td></tr>';
+    }).join('');
+    if (!savingEl) return;
+    var p0 = r.parts || {};
+    if (!(p0.revenue > 0)) {
+      savingEl.textContent = '부업 수입을 넣으면 절약액이 계산돼요';
+      return;
+    }
+    var save = r.annual - si.annual;
+    if (save > 0) savingEl.textContent = '예상 건보료 ' + fmtKrw(save) + ' 절약!';
+    else if (state.calc.expenseMode === 'simple') savingEl.textContent = '이미 단순경비율을 적용 중이에요';
+    else if (save < 0) savingEl.textContent = '지금 입력한 경비가 단순경비율보다 커서 더 아끼고 있어요';
+    else savingEl.textContent = '단순경비율과 같은 보험료예요';
   }
 
   /* ── 2. 월 80만 원 오해 바로잡기 ──────────────────────────── */
@@ -407,6 +479,7 @@
     lines.push('🩺 부업 건보료 예상 (' + (CFG.verifiedAt || '2026-12-28') + ' 기준)');
     lines.push('· ' + r.year + '년 · ' + modeLabel(r.mode));
     if (r.mode !== 'regional') {
+      lines.push('· 부업 수입 ' + fmtKrw(p.revenue) + ' − 필요경비 ' + fmtKrw(p.expense) + ' (' + p.expenseTag + ') = 소득금액 ' + fmtKrw(p.businessIncome));
       lines.push('· 보수 외 소득 ' + fmtKrw(r.external) + ' (부업 소득금액 ' + fmtKrw(p.businessIncome) +
         (p.financeIncluded > 0 ? ' + 이자·배당 ' + fmtKrw(p.financeIncluded) : '') +
         (p.rentEtc > 0 ? ' + 임대·기타 ' + fmtKrw(p.rentEtc) : '') +
@@ -508,7 +581,7 @@
     applyState(SH.sampleState());
     save();
     renderAll();
-    toast('예시 값을 채웠습니다 — 2027년 · 직장가입자 · 부업 수입 4,000만 원 · 이자·배당 1,200만 원');
+    toast('예시 값을 채웠습니다 — 2027년 · 직장가입자 · 부업 수입 4,000만 원(단순경비율) · 이자·배당 1,200만 원');
   }
 
   function clearAll() {
@@ -535,8 +608,18 @@
     if (!main) return;
     main.addEventListener('input', function (e) {
       var id = e.target && e.target.id;
-      if (!id || !INPUT_MAP[id]) return;
+      if (!id) return;
+      if (id === 'expensePct' || id === 'standardRatePct') {
+        var v = decDigits(e.target.value, 6);
+        if (e.target.value !== v) e.target.value = v;
+        state.calc[id] = v;
+        save();
+        renderAll();
+        return;
+      }
+      if (!INPUT_MAP[id]) return;
       state.calc[INPUT_MAP[id]] = formatMoneyInput(e.target);
+      paintModeFields();
       save();
       renderAll();
     });
@@ -560,7 +643,17 @@
     });
     $$('#expenseChips .chip').forEach(function (b) {
       b.addEventListener('click', function () {
-        state.calc.expenseMode = b.getAttribute('data-expense') === 'direct' ? 'direct' : 'rate';
+        var m = b.getAttribute('data-expense');
+        state.calc.expenseMode = (m === 'custom' || m === 'simple' || m === 'standard' || m === 'zero') ? m : 'zero';
+        paintChips();
+        paintModeFields();
+        save();
+        renderAll();
+      });
+    });
+    $$('#expUnitChips .chip').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.calc.customUnit = b.getAttribute('data-exp-unit') === 'pct' ? 'pct' : 'won';
         paintChips();
         paintModeFields();
         save();
@@ -613,6 +706,7 @@
 
   function renderAll() {
     renderCalc();
+    renderTip(lastCalc);
     renderCompare();
     renderRates();
     renderBackup();

@@ -3,7 +3,7 @@
  * 계산 규칙은 calc.js 가 단일 출처입니다. 이 파일은 버전·검증일·제휴 설정만 둡니다.
  */
 window.MAY_TAX_CONFIG = {
-  version: '1.1.2',
+  version: '1.1.3',
   verifiedAt: '2026-12-28',
   siteUrl: 'https://ufssdf987-creator.github.io/may-tax-check/',
   storageKey: 'mayTaxCheck.v1',

@@ -217,20 +217,57 @@
     <div class="slider-scale" aria-hidden="true"><span>0</span><span>2,000만</span><span>4,000만</span><span>8,000만</span></div>
 
     <div id="industry-wrap">
-      <label class="field-label" for="industry-chips">업종 (단순경비율)</label>
-      <div class="chips chips-wrap" id="industry-chips" role="group" aria-label="업종 선택"></div>
-      <div class="rate-row">
-        <p class="fine" id="rate-note">인정 경비율 64.1% 적용</p>
-        <button type="button" class="link-btn" id="rate-toggle" aria-expanded="false">경비율 직접 입력</button>
+      <label class="field-label">경비 (필요경비) 처리</label>
+      <div class="chips chips-wrap exp-chips" id="expense-mode-chips" role="group" aria-label="경비 처리 방식">
+        <button type="button" data-exp="zero" class="is-active" aria-pressed="true">경비 0원 <small>기본 · 번 돈 그대로</small></button>
+        <button type="button" data-exp="custom" aria-pressed="false">직접 입력 <small>금액·경비율</small></button>
+        <button type="button" data-exp="simple" aria-pressed="false">단순경비율 <small>작년 3,600만 미만</small></button>
+        <button type="button" data-exp="standard" aria-pressed="false">기준경비율 <small>작년 3,600만 이상</small></button>
       </div>
-      <div class="rate-custom" id="rate-custom" hidden>
-        <label class="field-label" for="rate-input">경비율 (%)</label>
-        <div class="money-field">
-          <input id="rate-input" class="money-input" type="text" inputmode="decimal" value="64.1">
+
+      <div class="exp-panel" id="exp-custom" hidden>
+        <div class="segmented segmented-sm" id="exp-unit-chips" role="group" aria-label="직접 입력 단위">
+          <button type="button" class="seg is-active" data-exp-unit="won" aria-pressed="true">금액 (원)</button>
+          <button type="button" class="seg" data-exp-unit="pct" aria-pressed="false">경비율 (%)</button>
+        </div>
+        <label class="field-label" for="expense-amount-input">경비 금액 (원)</label>
+        <div class="money-field" id="exp-won-field">
+          <input id="expense-amount-input" class="money-input" type="text" inputmode="numeric" autocomplete="off"
+                 value="0" placeholder="0">
+          <span class="unit">원</span>
+        </div>
+        <label class="field-label" for="expense-pct-input">경비율 (%)</label>
+        <div class="money-field" id="exp-pct-field" hidden>
+          <input id="expense-pct-input" class="money-input" type="text" inputmode="decimal" autocomplete="off"
+                 value="10" placeholder="10">
           <span class="unit">%</span>
         </div>
-        <p class="fine">장부를 쓰지 않는 프리랜서라면 홈택스의 내 업종코드 단순경비율을 넣으세요.</p>
+        <p class="fine" id="exp-custom-hint">실제로 쓴 경비를 금액(원) 또는 수입의 경비율(%)로 넣으세요. 안 쓰면 0원.</p>
       </div>
+
+      <div class="exp-panel" id="exp-simple" hidden>
+        <label class="field-label" for="industry-chips">업종 (단순경비율)</label>
+        <div class="chips chips-wrap" id="industry-chips" role="group" aria-label="업종 선택"></div>
+      </div>
+
+      <div class="exp-panel" id="exp-standard" hidden>
+        <label class="field-label" for="standard-rate-input">기준경비율 (%)</label>
+        <div class="money-field">
+          <input id="standard-rate-input" class="money-input" type="text" inputmode="decimal" autocomplete="off"
+                 value="0" placeholder="예: 15">
+          <span class="unit">%</span>
+        </div>
+        <label class="field-label" for="major-expense-input">주요경비 (매입·임차·인건비, 원)</label>
+        <div class="money-field">
+          <input id="major-expense-input" class="money-input" type="text" inputmode="numeric" autocomplete="off"
+                 value="0" placeholder="0">
+          <span class="unit">원</span>
+        </div>
+        <p class="fine">국세청 경비율 고시에서 내 업종의 기준경비율(%)을 확인해 넣으세요.</p>
+      </div>
+
+      <p class="fine" id="rate-note">경비 0원 · 번 돈 그대로 계산합니다.</p>
+      <p class="exp-warn" id="exp-warn" hidden>작년 수입이 3,600만 원 넘으면 단순경비율이 안 돼요. 영수증 안 챙기면 세금이 크게 나올 수 있어요.</p>
     </div>
   </section>
 
@@ -341,6 +378,26 @@
       <p class="fine">본업 세금은 회사 연말정산으로 이미 정산된 것으로 보고, 부업 소득을 합산했을 때 늘어나는 세금만 비교합니다.</p>
     </div>
   </details>
+
+  <section class="card tip-card" id="tax-tip-card" aria-labelledby="tax-tip-title">
+    <div class="card-head">
+      <h2 id="tax-tip-title">💡 세금 줄이는 방법</h2>
+      <span class="card-hint">짧게 3줄</span>
+    </div>
+    <ul class="tip-list">
+      <li><b>영수증 없어도 자동 인정</b> — 작년 부업 수입이 <b>3,600만 원 미만</b>이면 단순경비율이 자동으로 빠져요. 지금 입력액 기준 <b id="tip-saving">—</b></li>
+      <li><b>부업 전용 카드 등록</b> — 홈택스에 <b>사업용 신용카드</b>를 등록하면 장비·구독료·통신비가 5월에 자동으로 잡혀요.</li>
+      <li><b>3,600만 원 넘기면</b> — 영수증 없이 가면 세금이 확 뛰어요. 세무사 기장 상담을 권해요.</li>
+    </ul>
+    <div class="table-wrap" id="tax-tip-table-wrap">
+      <table class="data-table tip-table" id="tax-tip-table">
+        <caption class="sr-only">경비 방식 3가지 비교</caption>
+        <thead><tr><th scope="col">방식</th><th scope="col">필요경비</th><th scope="col">부업으로 늘어난 세금</th></tr></thead>
+        <tbody id="tax-tip-table-body"></tbody>
+      </table>
+    </div>
+    <p class="fine">경비 0원은 번 돈을 그대로 계산하는 최대 세금 기준이에요. 단순경비율은 업종별 국세청 고시율(인적용역 64.1%·초과분 49.7%)이고, 기준경비율은 위에 입력한 기준경비율(%)·주요경비로 계산합니다.</p>
+  </section>
 
   <!-- ── 광고 슬롯 ② (중단) ─────────────────────────────────── -->
   <aside class="ad-slot" id="ad-mid" data-ad-slot="" aria-label="광고 영역">

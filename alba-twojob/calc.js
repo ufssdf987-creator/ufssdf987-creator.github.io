@@ -105,7 +105,9 @@
     healthRateTotal: 0.0719,
     ltcRateTotal: 0.009448,
     healthRateTotalByYear: { 2026: 0.0719, 2027: 0.0719 },
-    ltcRateTotalByYear: { 2026: 0.009448, 2027: 0.009994 }
+    ltcRateTotalByYear: { 2026: 0.009448, 2027: 0.009994 },
+    /* 단순경비율 — 블로그·유튜브·콘텐츠(940306)·그 밖의 인적용역(940909), 국세청 고시 제2026-14호 */
+    simpleExpense: { basic: 0.641, excess: 0.497, revenueThreshold: 40000000, eligibilityThreshold: 36000000 }
   };
 
   function yearOf(v) { return Number(v) === 2027 ? 2027 : 2026; }
@@ -117,6 +119,7 @@
   }
 
   function floorTo(n, unit) { return isFinite(n) ? Math.floor((n + 1e-6) / unit) * unit : 0; }
+  function commaNum(n) { return String(Math.round(num(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
   function clamp(n, lo, hi) { return Math.min(Math.max(n, lo), hi); }
   function num(v) {
     var n = typeof v === "number" ? v : parseFloat(String(v == null ? 0 : v).replace(/[^0-9.\-]/g, ""));
@@ -281,7 +284,9 @@
 
   /* ── 3. 부업(투잡) 종합소득세 정산 ─────────────────────── */
   /**
-   * input = { dayGross, sideMonthly, sideMonths, expenseRate(0~1), dependents, children, dayWithheld, year, withholdingException }
+   * input = { dayGross, sideMonthly, sideMonths, expenseRate(0~1), dependents, children, dayWithheld, year, withholdingException,
+   *           expenseMode('zero'|'custom'|'simple'|'standard'), customUnit('won'|'pct'), expenseAmount(원), standardRatePct(%), majorExpense(원) }
+   *  expenseMode 가 없으면 예전처럼 expenseRate(0~1)만으로 계산합니다(하위 호환).
    */
   function sideTax(input) {
     input = input || {};
@@ -296,7 +301,47 @@
     var W = withholdingOf(year, exception);
 
     var sideRevenue = sideMonthly * sideMonths;
-    var sideIncome = sideRevenue * (1 - expenseRate);
+    var expMode = (input.expenseMode === 'zero' || input.expenseMode === 'custom' || input.expenseMode === 'simple' || input.expenseMode === 'standard') ? input.expenseMode : null;
+    var expense, sideIncome, expenseNote, expenseTag;
+    if (expMode) {
+      var SE = RULES.simpleExpense;
+      var base = Math.min(sideRevenue, SE.revenueThreshold);
+      var over = Math.max(0, sideRevenue - SE.revenueThreshold);
+      if (expMode === 'zero') {
+        expense = 0;
+        expenseTag = '직접 입력 · 번 돈 그대로';
+        expenseNote = '0원 (' + expenseTag + ')';
+      } else if (expMode === 'simple') {
+        expense = base * SE.basic + over * SE.excess;
+        var eff = sideRevenue > 0 ? Math.round((expense / sideRevenue) * 1000) / 10 : 0;
+        expenseTag = '단순경비율 ' + eff + '% · 작년 3,600만 미만 조건';
+        expenseNote = expenseTag;
+      } else if (expMode === 'standard') {
+        var stdPct = clamp(num(input.standardRatePct), 0, 98);
+        var major = Math.max(0, num(input.majorExpense));
+        expense = major + sideRevenue * stdPct / 100;
+        expenseTag = '기준경비율 ' + (Math.round(stdPct * 100) / 100) + '%' + (major > 0 ? ' + 주요경비 ' + commaNum(major) + '원' : '') + ' · 작년 3,600만 이상';
+        expenseNote = expenseTag;
+      } else {
+        if (input.customUnit === 'pct') {
+          expense = sideRevenue * expenseRate;
+          var cPct = Math.round(expenseRate * 10000) / 100;
+          expenseTag = cPct + '% · 직접 입력';
+          expenseNote = cPct + '% · ' + commaNum(Math.min(expense, sideRevenue)) + '원 (직접 입력)';
+        } else {
+          expense = Math.max(0, num(input.expenseAmount));
+          expenseTag = '직접 입력';
+          expenseNote = commaNum(Math.min(expense, sideRevenue)) + '원 (직접 입력)';
+        }
+      }
+      expense = Math.min(Math.max(0, expense), sideRevenue);
+      sideIncome = sideRevenue - expense;
+    } else {
+      expense = sideRevenue * expenseRate;
+      sideIncome = sideRevenue * (1 - expenseRate);
+      expenseNote = Math.round(expenseRate * 100) + '%';
+      expenseTag = expenseNote;
+    }
     var sideWithheld = floorTo(sideRevenue * W.total, 10);
 
     var laborIncome = Math.max(0, dayGross - earnedDeduction(dayGross));
@@ -330,6 +375,12 @@
     return {
       sideRevenue: sideRevenue,
       sideIncome: sideIncome,
+      expense: expense,
+      expenseRateEffective: sideRevenue > 0 ? expense / sideRevenue : 0,
+      expenseMode: expMode || 'pct',
+      expenseNote: expenseNote,
+      expenseTag: expenseTag,
+      over36M: sideRevenue > RULES.simpleExpense.eligibilityThreshold,
       sideWithheld: sideWithheld,
       withholdingRate: W.total,
       withholdingNationalRate: W.income,

@@ -44,7 +44,7 @@
     premiumMin: 20160,            // 월 보험료 하한
     premiumMax: 4591740,          // 월 보험료 상한
     healthPctBp: 719,             // 건강보험료율 7.19% (100분의 1% 단위: 719 = 7.19%)
-    simpleExpense: { threshold: 40000000, basic: 641, excess: 497, unit: 1000 }, // 64.1% / 49.7%
+    simpleExpense: { threshold: 40000000, basic: 641, excess: 497, unit: 1000, eligibilityThreshold: 36000000 }, // 64.1% / 49.7% · 작년 수입 3,600만 미만 기준
     platform: { monthlyThreshold: 800000, workerBp: 90, employerBp: 90 },        // 0.9% + 0.9% = 1.8%
     withheldBizBp: 330,           // 3.3% = 330/10000
     years: {
@@ -69,6 +69,12 @@
     var n = parseFloat(s);
     return isFinite(n) ? Math.round(n) : 0;
   }
+  function toNum(v) {
+    if (v === null || v === undefined) return 0;
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    var n = parseFloat(String(v).replace(/,/g, '').replace(/[^0-9.\-]/g, ''));
+    return isFinite(n) ? n : 0;
+  }
   function nonNegInt(v) {
     var n = toInt(v);
     if (n < 0) return 0;
@@ -89,8 +95,14 @@
   function modeOf(v) {
     return v === 'regional' || v === 'daily' ? v : 'employee';
   }
+  /* 경비 방식 — zero(기본: 경비 0원) | custom(직접 입력: 금액 원/경비율 %) | simple(단순경비율) | standard(기준경비율).
+     예전 저장값 호환: rate → simple, direct(소득금액 직접 입력)는 그대로 direct로 계산합니다. */
   function expenseModeOf(v) {
-    return v === 'direct' ? 'direct' : 'rate';
+    if (v === 'custom') return 'custom';
+    if (v === 'standard') return 'standard';
+    if (v === 'simple' || v === 'rate') return 'simple';
+    if (v === 'direct') return 'direct';
+    return 'zero';
   }
   function digits(v, maxLen) {
     var s = String(v == null ? '' : v).replace(/[^0-9]/g, '');
@@ -115,7 +127,51 @@
     var expMode = expenseModeOf(o.expenseMode);
     var revenue = nonNegInt(o.sideRevenue);
     var direct = nonNegInt(o.sideIncome);
-    var biz = expMode === 'direct' ? direct : businessIncomeOf(revenue);
+    var E = RULES.simpleExpense;
+    var expense = 0, biz = 0, stdPct = 0, major = 0, pctVal = 0;
+    if (expMode === 'direct') {
+      biz = direct;
+      expense = Math.max(0, revenue - biz);
+    } else if (expMode === 'zero') {
+      biz = revenue;
+      expense = 0;
+    } else if (expMode === 'custom') {
+      if (o.customUnit === 'pct') {
+        pctVal = Math.max(0, Math.min(100, toNum(o.expensePct)));
+        expense = Math.min(revenue, Math.floor(revenue * pctVal / 100));
+      } else {
+        expense = Math.min(revenue, nonNegInt(o.expenseAmount));
+      }
+      biz = revenue - expense;
+    } else if (expMode === 'standard') {
+      stdPct = Math.max(0, Math.min(100, toNum(o.standardRatePct)));
+      major = nonNegInt(o.majorExpense);
+      expense = Math.min(revenue, major + Math.floor(revenue * stdPct / 100));
+      biz = revenue - expense;
+    } else {
+      biz = businessIncomeOf(revenue);
+      expense = Math.max(0, revenue - biz);
+    }
+    var expenseNote, expenseTag;
+    if (expMode === 'zero') { expenseTag = '직접 입력 · 번 돈 그대로'; expenseNote = '0원 (' + expenseTag + ')'; }
+    else if (expMode === 'direct') { expenseTag = '소득금액 직접 입력'; expenseNote = expenseTag; }
+    else if (expMode === 'custom') {
+      if (o.customUnit === 'pct') {
+        var pctT = (Math.round(pctVal * 100) / 100) + '%';
+        expenseTag = pctT + ' · 직접 입력';
+        expenseNote = pctT + ' · ' + fmtInt(expense) + '원 (직접 입력)';
+      } else {
+        expenseTag = '직접 입력';
+        expenseNote = fmtInt(expense) + '원 (직접 입력)';
+      }
+    } else if (expMode === 'standard') {
+      expenseTag = '기준경비율 ' + (Math.round(stdPct * 100) / 100) + '%' + (major > 0 ? ' + 주요경비 ' + fmtInt(major) + '원' : '') + ' · 작년 3,600만 이상';
+      expenseNote = expenseTag;
+    } else {
+      var eff = revenue > 0 ? Math.round((expense / revenue) * 1000) / 10 : 0;
+      expenseTag = '단순경비율 ' + eff + '% · 작년 3,600만 미만 조건';
+      expenseNote = expenseTag;
+    }
     var fin = nonNegInt(o.interestDividend);
     var finIncluded = fin > RULES.finIncludeThreshold ? fin : 0;
     var rent = nonNegInt(o.rentEtc);
@@ -124,6 +180,8 @@
     var external = biz + finIncluded + rent + penHalf;
     return {
       expenseMode: expMode, revenue: revenue, directSideIncome: direct,
+      expense: expense, expenseNote: expenseNote, expenseTag: expenseTag, over36M: revenue > E.eligibilityThreshold,
+      customUnit: o.customUnit === 'pct' ? 'pct' : 'won',
       businessIncome: biz,
       finance: fin, financeIncluded: finIncluded, financeExcluded: fin > 0 && finIncluded === 0,
       rentEtc: rent, pensionOther: pen, pensionHalf: penHalf,
@@ -258,7 +316,8 @@
   /* ── 7. 저장·백업 ────────────────────────────────────────── */
   function blankCalc() {
     return {
-      mode: 'employee', year: '2027', expenseMode: 'rate',
+      mode: 'employee', year: '2027', expenseMode: 'zero',
+      customUnit: 'won', expenseAmount: '', expensePct: '', standardRatePct: '', majorExpense: '',
       sideRevenue: '', sideIncome: '', interestDividend: '', rentEtc: '', pensionOther: '',
       monthlySide: ''
     };
@@ -267,12 +326,20 @@
     return {
       v: 1,
       calc: {
-        mode: 'employee', year: '2027', expenseMode: 'rate',
+        mode: 'employee', year: '2027', expenseMode: 'simple',
+        customUnit: 'won', expenseAmount: '', expensePct: '', standardRatePct: '', majorExpense: '',
         sideRevenue: '40000000', sideIncome: '', interestDividend: '12000000',
         rentEtc: '', pensionOther: '', monthlySide: '3000000'
       },
       savedAt: 0
     };
+  }
+  function decStr(v, maxLen) {
+    var s = String(v == null ? '' : v).replace(/[^0-9.]/g, '');
+    var i = s.indexOf('.');
+    if (i >= 0) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, '');
+    if (maxLen && s.length > maxLen) s = s.slice(0, maxLen);
+    return s.replace(/^0+(?=\d)/, '');
   }
   function sanitizeCalc(src) {
     var s = src && typeof src === 'object' ? src : {};
@@ -286,12 +353,26 @@
     out.rentEtc = digits(s.rentEtc, 12);
     out.pensionOther = digits(s.pensionOther, 12);
     out.monthlySide = digits(s.monthlySide, 12);
+    out.customUnit = s.customUnit === 'pct' ? 'pct' : 'won';
+    out.expenseAmount = digits(s.expenseAmount, 12);
+    out.expensePct = decStr(s.expensePct, 6);
+    out.standardRatePct = decStr(s.standardRatePct, 6);
+    out.majorExpense = digits(s.majorExpense, 12);
+    if (s.expenseMode === 'direct') {
+      /* 예전 '소득금액 직접 입력' 저장값 → 직접 입력(경비 금액 = 수입 − 소득금액)으로 변환 */
+      out.expenseMode = 'custom';
+      out.customUnit = 'won';
+      out.expenseAmount = String(Math.max(0, toInt(out.sideRevenue) - toInt(out.sideIncome)));
+    }
     return out;
   }
   function toInput(state) {
     var c = state && state.calc ? state.calc : (state || {});
     return {
       mode: modeOf(c.mode), year: yearKeyOf(c.year), expenseMode: expenseModeOf(c.expenseMode),
+      customUnit: c.customUnit === 'pct' ? 'pct' : 'won',
+      expenseAmount: c.expenseAmount, expensePct: c.expensePct,
+      standardRatePct: c.standardRatePct, majorExpense: c.majorExpense,
       sideRevenue: c.sideRevenue, sideIncome: c.sideIncome,
       interestDividend: c.interestDividend, rentEtc: c.rentEtc, pensionOther: c.pensionOther,
       monthlySide: c.monthlySide
@@ -345,6 +426,7 @@
     RULES: RULES,
     toInt: toInt, nonNegInt: nonNegInt, roundDiv: roundDiv,
     yearKeyOf: yearKeyOf, modeOf: modeOf, expenseModeOf: expenseModeOf,
+    toNum: toNum,
     businessIncomeOf: businessIncomeOf, incomeParts: incomeParts,
     calc: calc, compareYears: compareYears, platformCompare: platformCompare, gridRows: gridRows,
     blankCalc: blankCalc, sampleState: sampleState, sanitizeCalc: sanitizeCalc,

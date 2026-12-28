@@ -29,8 +29,12 @@
     sideType: "business",
     sideRevenue: 15000000,
     industryId: "etc",
-    expenseMode: "simple",
-    customRate: 64.1,
+    expenseMode: "zero",
+    customUnit: "won",
+    customAmount: 0,
+    customRate: 10,
+    standardRatePct: 0,
+    majorExpense: 0,
     dependents: 0,
     children: 0,
     role: "employee",
@@ -88,6 +92,11 @@
     var el = $(id);
     if (el) el.textContent = txt;
   }
+  function escHtml(s) {
+    return String(s == null ? "" : s).replace(/[&<>\"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c];
+    });
+  }
   function show(el, yes) {
     if (!el) return;
     if (yes) el.removeAttribute("hidden");
@@ -103,6 +112,12 @@
     if (state.sideType !== "other") state.sideType = "business";
     if (state.role !== "dependent") state.role = "employee";
     if (!C.presetOf(state.industryId)) state.industryId = "etc";
+    if (["zero", "custom", "simple", "standard"].indexOf(state.expenseMode) < 0) state.expenseMode = "zero";
+    if (state.customUnit !== "pct") state.customUnit = "won";
+    state.customAmount = Math.max(0, Math.min(2000000000, Number(state.customAmount) || 0));
+    state.customRate = Math.max(0, Math.min(100, Number(state.customRate) || 0));
+    state.standardRatePct = Math.max(0, Math.min(100, Number(state.standardRatePct) || 0));
+    state.majorExpense = Math.max(0, Math.min(2000000000, Number(state.majorExpense) || 0));
   }
 
   /* ── 저장 ────────────────────────────────────────────────── */
@@ -119,6 +134,10 @@
       Object.keys(state).forEach(function (k) {
         if (saved[k] !== undefined) state[k] = saved[k];
       });
+      /* 예전 저장값 호환: none→zero, rate→custom(pct), customUnit 없던 custom→pct */
+      if (saved.expenseMode === "none") state.expenseMode = "zero";
+      else if (saved.expenseMode === "rate") { state.expenseMode = "custom"; state.customUnit = "pct"; }
+      else if (saved.expenseMode === "custom" && saved.customUnit === undefined) state.customUnit = "pct";
     } catch (e) { /* 무시 */ }
   }
 
@@ -176,7 +195,11 @@
       sideRevenue: state.sideRevenue,
       industryId: state.industryId,
       expenseMode: state.expenseMode,
+      customUnit: state.customUnit,
+      customAmount: state.customAmount,
       customRate: Math.max(0, Math.min(98, Number(state.customRate) || 0)) / 100,
+      standardRatePct: Math.max(0, Math.min(98, Number(state.standardRatePct) || 0)),
+      majorExpense: Math.max(0, Number(state.majorExpense) || 0),
       otherExpenseRate: 0.6,
       dependents: state.dependents,
       children: state.children,
@@ -285,6 +308,7 @@
 
     renderBreakdown(res);
     renderJudge(res);
+    renderTip(res);
     // 힌트
     setText("salary-won", "= " + won(res.labor.gross));
     setText("side-won", "= " + won(res.revenue) + " · 원천징수 " + won(res.side.withheld));
@@ -294,12 +318,58 @@
   function rateNote(res) {
     if (state.sideType === "other") {
       if (res.revenue > 0 && res.side.taxable === false) {
-        return "필요경비 60% 인정 · 기타소득금액 " + short(res.side.gross) + " → 5만원 이하 비과세";
+        return "필요경비 60% (법정) · 기타소득금액 " + short(res.side.gross) + " → 5만원 이하 비과세";
       }
-      return "필요경비 60% 인정 · 기타소득금액 " + short(res.side.income);
+      return "필요경비 60% (법정) · 기타소득금액 " + short(res.side.income);
     }
-    if (state.expenseMode === "none") return "경비 미적용 · 소득금액 " + short(res.side.income);
-    return "인정 경비 " + C.percent(res.side.expenseRate, 1) + " · 소득금액 " + short(res.side.income);
+    return res.side.expenseNote + " · 소득금액 " + short(res.side.income);
+  }
+
+  /* ── 💡 세금 줄이는 방법 — 경비 방식 3가지 비교와 절약액 ── */
+  function compareWithExpense(thMode) {
+    var inp = taxInput();
+    inp.expenseMode = thMode;
+    return C.compareSideIncome(inp);
+  }
+
+  function renderTip(res) {
+    var tbody = $("tax-tip-table-body");
+    if (!tbody) return;
+    var wrapEl = $("tax-tip-table-wrap");
+    var savingEl = $("tip-saving");
+    if (res.sideType === "other") {
+      show(wrapEl, false);
+      if (savingEl) savingEl.textContent = "기타소득은 법정 필요경비 60%가 자동으로 적용돼요";
+      return;
+    }
+    show(wrapEl, true);
+    var z = compareWithExpense("zero");
+    var s = compareWithExpense("simple");
+    var st = compareWithExpense("standard");
+    var hasStd = Number(state.standardRatePct) > 0 || Number(state.majorExpense) > 0;
+    var rows = [
+      { key: "zero", label: "경비 0원 (기본)", exp: z.side.expense, tax: z.delta.total, ok: true },
+      { key: "standard", label: "기준경비율", exp: st.side.expense, tax: st.delta.total, ok: hasStd },
+      { key: "simple", label: "단순경비율", exp: s.side.expense, tax: s.delta.total, ok: true }
+    ];
+    tbody.innerHTML = rows.map(function (r) {
+      var cur = state.expenseMode === r.key;
+      return '<tr' + (cur ? ' class="is-current"' : '') + '><th scope="row">' + r.label + (cur ? ' <span class="tip-cur">지금</span>' : '') + '</th>' +
+        '<td>' + (r.ok ? won(r.exp) : "—") + '</td>' +
+        '<td>' + (r.ok ? won(r.tax) : "미입력") + '</td></tr>';
+    }).join("");
+    var saving = res.delta.total - s.delta.total;
+    if (res.revenue <= 0) {
+      if (savingEl) savingEl.textContent = "부업 수입을 넣으면 절약액이 계산돼요";
+    } else if (saving > 0) {
+      if (savingEl) savingEl.textContent = "예상 세금 " + won(saving) + " 절약!";
+    } else if (state.expenseMode === "simple") {
+      if (savingEl) savingEl.textContent = "이미 단순경비율을 적용 중이에요";
+    } else if (saving < 0) {
+      if (savingEl) savingEl.textContent = "지금 입력한 경비가 단순경비율보다 커서 더 아끼고 있어요";
+    } else {
+      if (savingEl) savingEl.textContent = "단순경비율과 같은 세금이에요";
+    }
   }
 
   function row(label, value, cls) {
@@ -317,7 +387,7 @@
       html += row("근로소득금액", won(res.labor.income), "sum");
     }
     html += row(res.sideType === "other" ? "기타소득 수입" : "사업소득 수입", won(res.side.revenue));
-    html += row("− 필요경비", won(res.side.expense));
+    html += row("− 필요경비", won(res.side.expense) + ' <span class="exp-note">(' + escHtml(res.side.expenseTag) + ")</span>");
     html += row(res.sideType === "other" ? "기타소득금액" : "사업소득금액", won(res.side.income), "sum");
     html += row("종합소득금액", won(c.totalIncome), "sum");
     html += row("− 기본공제(본인" + (state.dependents ? "·가족 " + state.dependents + "명" : "") + ")", won(c.basicDeduction));
@@ -454,7 +524,11 @@
       sideType: state.sideType,
       industryId: state.industryId,
       expenseMode: state.expenseMode,
+      customUnit: state.customUnit,
+      customAmount: state.customAmount,
       customRate: Math.max(0, Math.min(98, Number(state.customRate) || 0)) / 100,
+      standardRatePct: Math.max(0, Math.min(98, Number(state.standardRatePct) || 0)),
+      majorExpense: Math.max(0, Number(state.majorExpense) || 0),
       otherExpenseRate: 0.6
     });
     setText("limit-biz", short(Math.max(0, Math.floor(t.businessDependentLimit / 10000) * 10000)));
@@ -466,7 +540,7 @@
     }
     setText("limit-note", state.sideType === "other"
       ? "기타소득은 필요경비 60%를 뺀 소득금액 기준입니다. 사업소득 500만원 기준은 사업소득에만 적용됩니다."
-      : "경비율 " + C.percent(tax.side.expenseRate, 1) + " 기준으로 역산한 수입금액입니다. 실제 판정은 공단이 국세청 자료로 합니다.");
+      : (state.expenseMode === "zero" ? "경비 0원(수입 그대로) 기준으로 역산한 수입금액입니다." : "경비율 " + C.percent(tax.side.expenseRate, 1) + " 기준으로 역산한 수입금액입니다.") + " 실제 판정은 공단이 국세청 자료로 합니다.");
   }
 
   function renderTotal(tax, h) {
@@ -502,8 +576,14 @@
     if (extraEl) extraEl.value = commaText(Math.round(state.extraIncome));
     var ptsEl = $("property-points");
     if (ptsEl) ptsEl.value = commaText(Math.round(state.propertyPoints));
-    var rateEl = $("rate-input");
-    if (rateEl && document.activeElement !== rateEl) rateEl.value = String(state.customRate);
+    var amtEl = $("expense-amount-input");
+    if (amtEl && document.activeElement !== amtEl) amtEl.value = commaText(Math.round(state.customAmount));
+    var pctEl = $("expense-pct-input");
+    if (pctEl && document.activeElement !== pctEl) pctEl.value = String(state.customRate);
+    var stdEl = $("standard-rate-input");
+    if (stdEl && document.activeElement !== stdEl) stdEl.value = String(state.standardRatePct);
+    var majEl = $("major-expense-input");
+    if (majEl && document.activeElement !== majEl) majEl.value = commaText(Math.round(state.majorExpense));
     var dep = $("dependents-value");
     if (dep) dep.textContent = state.dependents + "명";
     var chi = $("children-value");
@@ -530,14 +610,22 @@
     });
     show($("industry-wrap"), state.sideType === "business");
     show($("dependent-only"), state.role === "dependent");
-    var custom = $("rate-custom");
-    var toggle = $("rate-toggle");
-    if (custom && toggle) {
-      var open = state.expenseMode === "custom";
-      show(custom, open);
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.textContent = open ? "업종 경비율로 되돌리기" : "경비율 직접 입력";
-    }
+    all("#expense-mode-chips button").forEach(function (b) {
+      var active = b.dataset.exp === state.expenseMode;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    all("#exp-unit-chips .seg").forEach(function (b) {
+      var active = b.dataset.expUnit === state.customUnit;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    show($("exp-custom"), state.expenseMode === "custom");
+    show($("exp-simple"), state.expenseMode === "simple");
+    show($("exp-standard"), state.expenseMode === "standard");
+    show($("exp-won-field"), state.customUnit === "won");
+    show($("exp-pct-field"), state.customUnit === "pct");
+    show($("exp-warn"), state.sideType === "business" && state.sideRevenue > 36000000);
     var noSalary = $("salary-input");
     if (noSalary) noSalary.disabled = !state.hasSalary;
   }
@@ -636,25 +724,61 @@
       if (!b) return;
       state.industryId = b.dataset.industry;
       state.expenseMode = "simple";
-      state.customRate = Math.round(C.presetOf(state.industryId).basic * 1000) / 10;
       update();
     });
 
-    on($("rate-toggle"), "click", function () {
-      state.expenseMode = state.expenseMode === "custom" ? "simple" : "custom";
-      if (state.expenseMode === "custom") {
-        state.customRate = Math.round(C.presetOf(state.industryId).basic * 1000) / 10;
-      }
+    on($("expense-mode-chips"), "click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("button[data-exp]") : null;
+      if (!b) return;
+      state.expenseMode = b.dataset.exp;
       update();
     });
 
-    on($("rate-input"), "input", function (e) {
+    on($("exp-unit-chips"), "click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("button[data-exp-unit]") : null;
+      if (!b) return;
+      state.customUnit = b.dataset.expUnit === "pct" ? "pct" : "won";
+      update();
+    });
+
+    on($("expense-amount-input"), "input", function (e) {
       var v = parseFloat(digits(e.target.value));
       if (!isFinite(v)) v = 0;
-      state.customRate = Math.min(98, Math.max(0, v));
+      state.customAmount = Math.max(0, Math.round(v));
+      formatMoneyInput(e.target);
       state.expenseMode = "custom";
+      state.customUnit = "won";
       update();
     });
+    on($("expense-amount-input"), "focus", function () { try { $("expense-amount-input").select(); } catch (e) { /* 무시 */ } });
+    on($("expense-amount-input"), "blur", function () { syncInputs(); });
+
+    on($("expense-pct-input"), "input", function (e) {
+      var v = parseFloat(digits(e.target.value));
+      if (!isFinite(v)) v = 0;
+      state.customRate = Math.min(100, Math.max(0, v));
+      state.expenseMode = "custom";
+      state.customUnit = "pct";
+      update();
+    });
+
+    on($("standard-rate-input"), "input", function (e) {
+      var v = parseFloat(digits(e.target.value));
+      if (!isFinite(v)) v = 0;
+      state.standardRatePct = Math.min(100, Math.max(0, v));
+      state.expenseMode = "standard";
+      update();
+    });
+
+    on($("major-expense-input"), "input", function (e) {
+      var v = parseFloat(digits(e.target.value));
+      if (!isFinite(v)) v = 0;
+      state.majorExpense = Math.max(0, Math.round(v));
+      formatMoneyInput(e.target);
+      state.expenseMode = "standard";
+      update();
+    });
+    on($("major-expense-input"), "blur", function () { syncInputs(); });
 
     all(".stepper").forEach(function (box) {
       on(box, "click", function (e) {
@@ -709,6 +833,7 @@
     lines.push("[N잡 세금 계산기 · " + t.rulesYear + "년 기준]");
     if (t.hasSalary) lines.push("본업 연봉 " + short(t.labor.gross));
     lines.push("부업 " + (t.sideType === "other" ? "기타소득(8.8%)" : "사업소득(" + C.percent(t.side.withholdingRate, 1) + ")") + " 수입 " + short(t.revenue) + " → 소득금액 " + short(t.side.income));
+    lines.push("· 필요경비: " + won(t.side.expense) + " (" + t.side.expenseNote + ")");
     lines.push("· 부업으로 늘어난 세금: " + won(t.delta.total));
     lines.push("· 이미 원천징수: " + won(t.side.withheld));
     lines.push("· 5월 정산: " + (t.balance.isRefund ? "환급 " : "추가 납부 ") + won(Math.abs(t.balance.total)));

@@ -1312,3 +1312,26 @@ a { color: var(--brand); }
 .taxable-verdict.is-optional { border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); color: var(--brand-hi); }
 .taxable-verdict.is-none { color: var(--muted); }
 #taxableList .filing-box { overflow-wrap: anywhere; word-break: keep-all; }
+
+/* ── 2026-12-28 경비 0원 기본 · 직접 입력(원/%) · 💡 세금 줄이는 방법 ── */
+.row-mode { flex-wrap: wrap; }
+.row-mode .chip { min-width: 0; flex: 1 1 0; font-size: 10.8px; padding: 6px 3px; white-space: nowrap; }
+.row-unit { grid-column: 1 / -1; display: flex; gap: 6px; margin-top: 2px; }
+.row-unit .chip { min-width: 0; flex: 1 1 0; font-size: 11px; padding: 6px 4px; }
+.row-calc-line .exp-note { color: var(--muted-2); }
+.tip-card .tip-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.tip-card .tip-list li {
+  position: relative; padding: 10px 12px 10px 30px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--card-2); font-size: 12.4px; line-height: 1.6;
+  color: var(--text-soft); word-break: keep-all;
+}
+.tip-card .tip-list li::before {
+  content: ""; position: absolute; left: 13px; top: 17px; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--brand);
+}
+.tip-card .tip-list li b { color: var(--ink); }
+.tip-card .tip-list li strong, .tip-card #tipSaving { color: var(--brand); font-weight: 800; }
+.data-table.tip-table { font-size: 11.8px; }
+.data-table.tip-table th, .data-table.tip-table td { padding: 7px 4px; }
+.data-table.tip-table thead th { font-size: 10.8px; }
+.data-table.tip-table tbody th { text-align: left; font-weight: 700; color: var(--text-soft); white-space: nowrap; }

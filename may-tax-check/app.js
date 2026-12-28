@@ -88,8 +88,8 @@
   function blankItem(type) {
     return {
       id: uid('i'), name: '', type: type === 'other' ? 'other' : 'biz', revenue: 0,
-      withheldPct: type === 'other' ? 8.8 : 3.3, industryId: 'etc', expenseMode: 'simple',
-      standardRatePct: 0, majorExpense: 0, actualExpense: 0
+      withheldPct: type === 'other' ? 8.8 : 3.3, industryId: 'etc', expenseMode: 'zero',
+      customUnit: 'won', customAmount: 0, customPct: 0, standardRatePct: 0, majorExpense: 0
     };
   }
   function blankState() {
@@ -185,14 +185,15 @@
   function calcLineHtml(item) {
     var e = MT.expenseOf(item);
     var wh = MT.withheldOf(item);
-    return '필요경비 <b>' + MT.fmtInt(e.expense) + '원</b> · 소득금액 <b>' + MT.fmtInt(e.income) + '원</b> · 원천징수 <b>' + MT.fmtInt(wh) + '원</b>' +
-      '<small>' + esc(e.note) + ' · 원천징수율 ' + esc(numText(item.withheldPct)) + '%</small>';
+    return '필요경비 <b>' + MT.fmtInt(e.expense) + '원</b> <span class="exp-note">(' + esc(e.tag) + ')</span> · 소득금액 <b>' + MT.fmtInt(e.income) + '원</b> · 원천징수 <b>' + MT.fmtInt(wh) + '원</b>' +
+      '<small>원천징수율 ' + esc(numText(item.withheldPct)) + '%</small>';
   }
 
   function itemRowHtml(raw) {
     var item = MT.parseItem(raw);
     var isOther = item.type === 'other';
     var mode = item.expenseMode;
+    var unit = item.customUnit === 'pct' ? 'pct' : 'won';
     var indOptions = MT.INDUSTRIES.map(function (i) {
       return '<option value="' + i.id + '"' + (i.id === item.industryId ? ' selected' : '') + '>' + esc(i.name) + '</option>';
     }).join('');
@@ -208,21 +209,29 @@
     h += '<option value="other"' + (isOther ? ' selected' : '') + '>기타소득 (8.8%)</option>';
     h += '</select></label>';
     var indLabel = mode === 'standard' ? '업종 (단순경비율 비교용)' : '업종 (단순경비율)';
-    h += '<label data-ind-wrap' + (isOther || mode === 'actual' ? ' hidden' : '') + '><span data-ind-label>' + indLabel + '</span><select data-field="industryId">' + indOptions + '</select></label>';
+    h += '<label data-ind-wrap' + (isOther || mode === 'zero' || mode === 'custom' ? ' hidden' : '') + '><span data-ind-label>' + indLabel + '</span><select data-field="industryId">' + indOptions + '</select></label>';
     h += '</div>';
     if (!isOther) {
       h += '<div class="row-mode" role="group" aria-label="경비 방식">';
+      h += '<button type="button" class="chip" data-mode="zero" aria-pressed="' + (mode === 'zero') + '">경비 0원</button>';
+      h += '<button type="button" class="chip" data-mode="custom" aria-pressed="' + (mode === 'custom') + '">직접 입력</button>';
       h += '<button type="button" class="chip" data-mode="simple" aria-pressed="' + (mode === 'simple') + '">단순경비율</button>';
       h += '<button type="button" class="chip" data-mode="standard" aria-pressed="' + (mode === 'standard') + '">기준경비율</button>';
-      h += '<button type="button" class="chip" data-mode="actual" aria-pressed="' + (mode === 'actual') + '">실제경비</button>';
       h += '</div>';
     }
     h += '<div class="row-grid row-grid--4">';
     h += '<label>수입금액 (원)<input type="text" inputmode="numeric" autocomplete="off" data-field="revenue" placeholder="12,000,000" value="' + wonVal(item.revenue) + '"></label>';
     h += '<label>원천징수율 (%)<input type="number" inputmode="decimal" min="0" max="100" step="0.1" data-field="withheldPct" value="' + esc(numText(item.withheldPct)) + '"></label>';
-    h += '<label data-extra="standard"' + (mode === 'standard' && !isOther ? '' : ' hidden') + '>기준경비율 (%)<input type="number" inputmode="decimal" min="0" max="100" step="0.1" data-field="standardRatePct" placeholder="15" value="' + val(item.standardRatePct) + '"></label>';
-    h += '<label data-extra="standard"' + (mode === 'standard' && !isOther ? '' : ' hidden') + '>주요경비 (원)<input type="text" inputmode="numeric" autocomplete="off" data-field="majorExpense" placeholder="0" value="' + wonVal(item.majorExpense) + '"></label>';
-    h += '<label data-extra="actual"' + (mode === 'actual' && !isOther ? '' : ' hidden') + '>실제경비 (원)<input type="text" inputmode="numeric" autocomplete="off" data-field="actualExpense" placeholder="6,000,000" value="' + wonVal(item.actualExpense) + '"></label>';
+    if (!isOther) {
+      h += '<div class="row-unit" data-extra="custom"' + (mode === 'custom' ? '' : ' hidden') + ' role="group" aria-label="직접 입력 단위">';
+      h += '<button type="button" class="chip" data-unit="won" aria-pressed="' + (unit === 'won') + '">금액 (원)</button>';
+      h += '<button type="button" class="chip" data-unit="pct" aria-pressed="' + (unit === 'pct') + '">경비율 (%)</button>';
+      h += '</div>';
+      h += '<label data-extra="custom" data-custom="won"' + (mode === 'custom' && unit === 'won' ? '' : ' hidden') + '>경비 금액 (원)<input type="text" inputmode="numeric" autocomplete="off" data-field="customAmount" placeholder="5,000,000" value="' + wonVal(item.customAmount) + '"></label>';
+      h += '<label data-extra="custom" data-custom="pct"' + (mode === 'custom' && unit === 'pct' ? '' : ' hidden') + '>경비율 (%)<input type="number" inputmode="decimal" min="0" max="100" step="0.1" data-field="customPct" placeholder="10" value="' + val(item.customPct) + '"></label>';
+      h += '<label data-extra="standard"' + (mode === 'standard' ? '' : ' hidden') + '>기준경비율 (%)<input type="number" inputmode="decimal" min="0" max="100" step="0.1" data-field="standardRatePct" placeholder="15" value="' + val(item.standardRatePct) + '"></label>';
+      h += '<label data-extra="standard"' + (mode === 'standard' ? '' : ' hidden') + '>주요경비 (원)<input type="text" inputmode="numeric" autocomplete="off" data-field="majorExpense" placeholder="0" value="' + wonVal(item.majorExpense) + '"></label>';
+    }
     h += '</div>';
     h += '<span class="row-calc-line" data-calc>' + calcLineHtml(item) + '</span>';
     if (!isOther) h += '<p class="row-hint" style="margin:6px 0 0;font-size:11px;line-height:1.55;color:var(--muted-2);">원천징수 3.3%는 2026년 귀속 기본값입니다. 2027년 1월 1일 이후 지급분 인적용역은 2.2%(국세 2%+지방 0.2%)이므로 원천징수율을 2.2로 직접 입력하세요. 의료보건·보험모집인·방문판매·후원방문판매원·음료품 계약배달 판매원은 3.3% 예외입니다.</p>';
@@ -249,6 +258,25 @@
     var item = MT.parseItem(raw);
     var calc = row.querySelector('[data-calc]');
     if (calc) calc.innerHTML = calcLineHtml(item);
+  }
+
+  /* 경비 방식 버튼·입력칸 표시를 항목 상태에 맞춥니다 */
+  function applyModeUi(row) {
+    var it = findItem(row.getAttribute('data-id'));
+    if (!it) return;
+    var item = MT.parseItem(it);
+    var mode = item.expenseMode;
+    var unit = item.customUnit === 'pct' ? 'pct' : 'won';
+    $$('.row-mode .chip', row).forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-mode') === mode)); });
+    $$('[data-extra]', row).forEach(function (el) {
+      if (el.getAttribute('data-extra') !== mode) { el.hidden = true; return; }
+      if (el.hasAttribute('data-custom')) el.hidden = el.getAttribute('data-custom') !== unit;
+      else el.hidden = false;
+    });
+    var indWrap = row.querySelector('[data-ind-wrap]');
+    var indLbl = row.querySelector('[data-ind-label]');
+    if (indWrap) indWrap.hidden = (mode === 'zero' || mode === 'custom');
+    if (indLbl) indLbl.textContent = mode === 'standard' ? '업종 (단순경비율 비교용)' : '업종 (단순경비율)';
   }
 
   function initItems() {
@@ -285,7 +313,8 @@
       else if (field === 'withheldPct') it.withheldPct = Math.max(0, Math.min(100, MT.toNum(e.target.value)));
       else if (field === 'standardRatePct') it.standardRatePct = Math.max(0, Math.min(100, MT.toNum(e.target.value)));
       else if (field === 'majorExpense') it.majorExpense = formatMoneyInput(e.target);
-      else if (field === 'actualExpense') it.actualExpense = formatMoneyInput(e.target);
+      else if (field === 'customAmount') it.customAmount = formatMoneyInput(e.target);
+      else if (field === 'customPct') it.customPct = Math.max(0, Math.min(100, MT.toNum(e.target.value)));
       refreshItemRow(row, it);
       save();
       compute();
@@ -331,15 +360,17 @@
       var modeBtn = e.target.closest ? e.target.closest('[data-mode]') : null;
       if (modeBtn) {
         it.expenseMode = modeBtn.getAttribute('data-mode');
-        var parsed = MT.parseItem(it);
-        $$('.row-mode .chip', row).forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-mode') === it.expenseMode)); });
-        $$('[data-extra]', row).forEach(function (el) { el.hidden = el.getAttribute('data-extra') !== it.expenseMode; });
-        // 업종(단순경비율) 입력은 단순경비율에서만 계산에 쓰이므로 실제경비에서는 숨기고, 기준경비율에서는 비교용임을 밝힌다
-        var indWrap = row.querySelector('[data-ind-wrap]');
-        var indLbl = row.querySelector('[data-ind-label]');
-        if (indWrap) indWrap.hidden = it.expenseMode === 'actual';
-        if (indLbl) indLbl.textContent = it.expenseMode === 'standard' ? '업종 (단순경비율 비교용)' : '업종 (단순경비율)';
-        refreshItemRow(row, parsed);
+        applyModeUi(row);
+        refreshItemRow(row, it);
+        save();
+        compute();
+        return;
+      }
+      var unitBtn = e.target.closest ? e.target.closest('[data-unit]') : null;
+      if (unitBtn) {
+        it.customUnit = unitBtn.getAttribute('data-unit') === 'pct' ? 'pct' : 'won';
+        applyModeUi(row);
+        refreshItemRow(row, it);
         save();
         compute();
       }
@@ -377,24 +408,53 @@
     note.innerHTML = t;
   }
 
+  /* 사업소득 항목 전체를 같은 경비 방식으로 바꾼 뒤 전체 세액 계산 (비교표·절약액용) */
+  function totalTaxWithBizMode(mode) {
+    var items = state.items.map(function (it) {
+      if (it.type === 'other') return it;
+      return Object.assign({}, it, { expenseMode: mode });
+    });
+    var res = MT.computeAll({
+      jobType: state.jobType, salary: state.salary, salaryPrepaid: state.salaryPrepaid,
+      dependents: state.dependents, items: items
+    });
+    return res.ok ? res.combined.totalTax : null;
+  }
+
   function renderExpenseCompare(r) {
-    var host = $('expenseCompare');
+    var host = $('expenseCompare'), savingEl = $('tipSaving');
     if (!host) return;
-    if (!r || !r.ok) { host.innerHTML = '<div class="chart-empty">입력값을 고치면 경비 방식 비교가 나옵니다.</div>'; return; }
+    if (!r || !r.ok) { host.innerHTML = '<div class="chart-empty">입력값을 고치면 경비 방식 비교가 나옵니다.</div>'; if (savingEl) savingEl.textContent = '—'; return; }
     var c = r.expenseCompare;
-    if (!c) { host.innerHTML = '<div class="chart-empty">사업소득 항목을 추가하면 단순경비율·기준경비율·실제경비를 나란히 비교합니다.</div>'; return; }
-    function row(key, label) {
-      var o = c[key];
-      if (!o) return '<tr><td><b>' + label + '</b></td><td>—</td><td>—</td><td>—</td></tr>';
-      var diff = o.income - c.simple.income;
-      var diffText = c[key] === c.simple ? '기준' : (diff > 0 ? '+' + MT.fmtInt(diff) + '원 (불리)' : diff < 0 ? MT.fmtInt(diff) + '원 (절약)' : '0원');
-      var cls = c.best === key ? ' class="is-win"' : (diff > 0 ? ' class="is-loss"' : '');
-      var mark = c.best === key ? ' ★' : '';
-      return '<tr' + cls + '><td><b>' + label + mark + '</b></td><td>' + MT.fmtInt(o.expense) + '</td><td>' + MT.fmtInt(o.income) + '</td><td>' + diffText + '</td></tr>';
+    if (!c) {
+      host.innerHTML = '<div class="chart-empty">사업소득 항목을 추가하면 경비 0원·기준경비율·단순경비율을 나란히 비교합니다.</div>';
+      if (savingEl) savingEl.textContent = '사업소득을 넣으면 절약액이 계산돼요';
+      return;
     }
-    host.innerHTML = '<table class="data-table cmp-table"><thead><tr><th scope="col">방식</th><th scope="col">필요경비</th><th scope="col">사업소득금액</th><th scope="col">단순 대비</th></tr></thead><tbody>' +
-      row('simple', '단순경비율') + row('standard', '기준경비율') + row('actual', '실제경비') +
+    var zeroTax = totalTaxWithBizMode('zero');
+    var simpleTax = totalTaxWithBizMode('simple');
+    var stdTax = c.standard ? totalTaxWithBizMode('standard') : null;
+    var bizItems = state.items.filter(function (it) { return it.type === 'biz' && MT.toNum(it.revenue) > 0; });
+    var allSimple = bizItems.length > 0 && bizItems.every(function (it) { return (MT.parseItem(it).expenseMode) === 'simple'; });
+    function rowT(label, exp, tax, ok) {
+      return '<tr><th scope="row">' + label + '</th><td>' + (ok ? MT.fmtInt(exp) + '원' : '—') + '</td><td>' + (ok && tax != null ? MT.fmtInt(tax) + '원' : '미입력') + '</td></tr>';
+    }
+    host.innerHTML = '<table class="data-table cmp-table tip-table"><thead><tr><th scope="col">방식</th><th scope="col">필요경비</th><th scope="col">예상 세금 (국세+지방)</th></tr></thead><tbody>' +
+      rowT('경비 0원 (기본)', 0, zeroTax, true) +
+      rowT('기준경비율', c.standard ? c.standard.expense : 0, stdTax, !!c.standard) +
+      rowT('단순경비율', c.simple.expense, simpleTax, true) +
       '</tbody></table>';
+    if (savingEl) {
+      if (simpleTax == null || r.totals.bizRevenue <= 0) {
+        savingEl.textContent = '부업 수입을 넣으면 절약액이 계산돼요';
+      } else {
+        var save = r.combined.totalTax - simpleTax;
+        if (save > 0) savingEl.textContent = '예상 세금 ' + MT.fmtKrw(save) + ' 절약!';
+        else if (allSimple) savingEl.textContent = '이미 단순경비율을 적용 중이에요';
+        else if (save < 0) savingEl.textContent = '지금 입력한 경비가 단순경비율보다 커서 더 아끼고 있어요';
+        else savingEl.textContent = '단순경비율과 같은 세금이에요';
+      }
+    }
   }
 
   function renderTaxability(r) {
@@ -456,9 +516,13 @@
       kpiIds.forEach(function (id) { $(id).textContent = '—'; });
       if (wl) { wl.innerHTML = r.errors.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join(''); wl.hidden = !r.errors.length; }
       if (box) { box.className = 'filing-box'; box.hidden = true; }
+      var w36e = $('bizOver36Warn'); if (w36e) w36e.hidden = true;
       renderBracket(null); renderExpenseCompare(r); renderChecklist(r); renderTaxability(r);
       return;
     }
+
+    var w36 = $('bizOver36Warn');
+    if (w36) w36.hidden = !(r.totals.bizRevenue > 36000000);
 
     var zero = r.combined.totalIncome <= 0;
     if (zero) {
