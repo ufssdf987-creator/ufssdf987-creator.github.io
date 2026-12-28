@@ -1297,3 +1297,28 @@ body.has-sticky::after {
 .year-switch { display: inline-flex; gap: 4px; padding: 3px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--field); }
 .year-switch button { padding: 6px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-3); font-size: 12px; font-weight: 800; cursor: pointer; }
 .year-switch button.is-active { background: var(--brand); color: var(--on-brand); }
+
+/* 2027년 원천징수 3.3% 예외 업종 토글 */
+.exc-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card-2);
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  cursor: pointer;
+}
+.exc-row[hidden] { display: none !important; }
+.exc-row input {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0;
+  accent-color: var(--brand);
+}
+.exc-row strong { color: var(--text-soft); font-weight: 800; }

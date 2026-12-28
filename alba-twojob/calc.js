@@ -5,11 +5,15 @@
  * 3.3% 프리랜서와 4대보험 근로자의 실수령액을 비교합니다.
  * 부업 소득을 더했을 때 5월 종합소득세 추가납부액과 건강보험료도 계산합니다.
  *
- * 기준 확인일: 2026-12-20 (2026·2027년 선택)
+ * 기준 확인일: 2026-12-28 (2026·2027년 선택)
  *  - 최저임금: 2026년 시급 10,320원(월 209시간 2,156,880원) → 2027년 시급 10,700원
  *    (월 209시간 2,236,300원, 고용노동부 고시 제2026-60호, 2026.8.5)
  *  - 2027년 1월분부터 4대보험: 국민연금 10%(근로자 5.0%), 건강보험 7.19%(3.595%) 동결,
  *    장기요양 0.9994%(0.4997%, 건강보험료의 13.90%), 고용보험 0.9%(1.8% 동결·1.0% 인상안은 시행령 공포 전)
+ *  - 원천징수(소득세법 제129조 제1항 제3호, 법률 제22151호, 2026-12-22 공포):
+ *    2026년 귀속 사업소득 3.3%(국세 3% + 지방 0.3%)
+ *    2027-01-01 지급분부터 인적용역 사업소득 2.2%(국세 2% + 지방 0.2%)
+ *    단, 대통령령 예외(의료보건 용역·보험모집인·방문판매·후원방문판매원·음료품 계약배달 판매원)는 3.3% 유지
  *  - 근로기준법 제55조(주휴수당: 주 15시간 이상, 1주 소정근로일 개근),
  *    제56조(연장·야간·휴일 가산수당), 제60조(연차)
  *  - 근로자퇴직급여 보장법 제8조(퇴직금: 1년 이상, 1개월분 이상)
@@ -32,7 +36,7 @@
 
   var RULES = {
     year: 2026,
-    verifiedAt: "2026-12-07",
+    verifiedAt: "2026-12-28",
     minWage: 10320,
     monthWeeks: 365 / 7 / 12,      // 4.3452주
     holidayMinWeeklyHours: 15,
@@ -40,7 +44,14 @@
     overtimeRate: 1.5,
     nightPremium: 0.5,
     holidayRate: 1.5,
+    /* 2026년 귀속 사업소득 원천징수: 국세 3% + 지방 0.3% = 3.3% */
     withholding: { income: 0.03, local: 0.003, total: 0.033 },
+    /* 2027-01-01 지급분부터 인적용역 사업소득: 국세 2% + 지방 0.2% = 2.2%(법률 제22151호, 2026-12-22 공포).
+       단, 의료보건 용역·보험모집인·방문판매·후원방문판매원·음료품 계약배달 판매원은 3.3% 예외 유지 */
+    withholdingByYear: {
+      2026: { income: 0.03, local: 0.003, total: 0.033 },
+      2027: { income: 0.02, local: 0.002, total: 0.022 }
+    },
     severanceMinDays: 365,
 
     taxBrackets: [
@@ -98,6 +109,12 @@
   };
 
   function yearOf(v) { return Number(v) === 2027 ? 2027 : 2026; }
+
+  /* 연도별 원천징수율 — 2027년 지급분부터 인적용역 2.2%, 예외 업종(의료보건·보험모집인·방문판매·음료품 계약배달)은 3.3% */
+  function withholdingOf(year, exception) {
+    if (Number(year) === 2027 && !exception) return RULES.withholdingByYear[2027];
+    return RULES.withholding;
+  }
 
   function floorTo(n, unit) { return isFinite(n) ? Math.floor((n + 1e-6) / unit) * unit : 0; }
   function clamp(n, lo, hi) { return Math.min(Math.max(n, lo), hi); }
@@ -214,15 +231,17 @@
     };
   }
 
-  /* ── 2. 실수령 비교 (3.3% 프리랜서 vs 4대보험 근로자) ──── */
+  /* ── 2. 실수령 비교 (프리랜서 원천징수 vs 4대보험 근로자) ──── */
   function albaNet(input) {
     input = input || {};
     var year = yearOf(input.year);
     var pay = albaPay(input);
     var dependents = clamp(Math.floor(num(input.dependents)), 0, 10);
     var children = clamp(Math.floor(num(input.children)), 0, 10);
+    var exception = !!input.withholdingException;
+    var W = withholdingOf(year, exception);
 
-    var freelanceTax = floorTo(pay.monthlyGross * RULES.withholding.total, 10);
+    var freelanceTax = floorTo(pay.monthlyGross * W.total, 10);
     var freelanceNet = pay.monthlyGross - freelanceTax;
 
     var social = employeeSocialMonthly(pay.monthlyGross, year);
@@ -240,7 +259,10 @@
 
     return {
       pay: pay,
-      freelance: { tax: freelanceTax, net: freelanceNet, annualNet: freelanceNet * 12, annualTax: freelanceTax * 12 },
+      freelance: {
+        tax: freelanceTax, net: freelanceNet, annualNet: freelanceNet * 12, annualTax: freelanceTax * 12,
+        rate: W.total, nationalRate: W.income, localRate: W.local, exception: year === 2027 && exception
+      },
       employee: {
         social: social,
         taxMonthly: employeeTaxMonthly,
@@ -259,7 +281,7 @@
 
   /* ── 3. 부업(투잡) 종합소득세 정산 ─────────────────────── */
   /**
-   * input = { dayGross, sideMonthly, sideMonths, expenseRate(0~1), dependents, children, dayWithheld }
+   * input = { dayGross, sideMonthly, sideMonths, expenseRate(0~1), dependents, children, dayWithheld, year, withholdingException }
    */
   function sideTax(input) {
     input = input || {};
@@ -270,10 +292,12 @@
     var expenseRate = clamp(num(input.expenseRate), 0, 1);
     var dependents = clamp(Math.floor(num(input.dependents)), 0, 10);
     var children = clamp(Math.floor(num(input.children)), 0, 10);
+    var exception = !!input.withholdingException;
+    var W = withholdingOf(year, exception);
 
     var sideRevenue = sideMonthly * sideMonths;
     var sideIncome = sideRevenue * (1 - expenseRate);
-    var sideWithheld = floorTo(sideRevenue * RULES.withholding.total, 10);
+    var sideWithheld = floorTo(sideRevenue * W.total, 10);
 
     var laborIncome = Math.max(0, dayGross - earnedDeduction(dayGross));
     var socialAnnual = dayGross > 0 ? employeeSocialMonthly(dayGross / 12, year).total * 12 : 0;
@@ -307,6 +331,10 @@
       sideRevenue: sideRevenue,
       sideIncome: sideIncome,
       sideWithheld: sideWithheld,
+      withholdingRate: W.total,
+      withholdingNationalRate: W.income,
+      withholdingLocalRate: W.local,
+      withholdingException: year === 2027 && exception,
       laborIncome: laborIncome,
       socialAnnual: socialAnnual,
       basic: basic,
@@ -375,6 +403,7 @@
   return {
     RULES: RULES,
     yearOf: yearOf,
+    withholdingOf: withholdingOf,
     earnedDeduction: earnedDeduction,
     applyBrackets: applyBrackets,
     laborTaxCredit: laborTaxCredit,

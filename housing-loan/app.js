@@ -28,12 +28,13 @@
     if (n >= 100000000) {
       var eok = Math.floor(n / 100000000);
       var man = Math.round((n % 100000000) / 10000);
+      if (man >= 10000) { eok += 1; man = 0; }
       if (man === 0) return sign + eok + '억원';
       return sign + eok + '억 ' + nf.format(man) + '만원';
     }
     if (n >= 10000) {
       var m = Math.round(n / 10000);
-      if (m >= 10000) return wonShort(n);
+      if (m >= 10000) return sign + '1억원';
       return sign + nf.format(m) + '만원';
     }
     return sign + nf.format(n) + '원';

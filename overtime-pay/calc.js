@@ -3,7 +3,7 @@
  * ---------------------------------------------------------------
  * DOM에 의존하지 않아 브라우저(app.js)와 테스트(QuickJS)가 같은 코드를 씁니다.
  *
- * 기준 확인일: 2026-12-07
+ * 기준 확인일: 2026-12-28
  *  - 최저임금: 고용노동부 고시 제2025-47호 — 2026.1.1.~12.31. 시간급 10,320원
  *      월 환산 2,156,880원(주 40시간, 유급주휴 8시간 포함 · 월 209시간)
  *  - 주휴수당: 근로기준법 제18조 제3항·제55조, 시행령 제30조·별표 2
@@ -26,7 +26,9 @@
  *      자녀세액공제(2026년 귀속): 1명 25만·2명 55만·3명 이상 55만+2명 초과 1명당 40만
  *        대상은 기본공제대상 자녀·손자녀 중 9세 이상(2006~2016년생, 2017년생은 부칙으로 제외)
  *      2026.12.2. 통과한 세법개정안은 2027.1.1. 이후분부터 적용되므로 이 계산에는 반영하지 않음
- *  - 3.3%: 사업소득 원천징수(소득세 3% + 지방소득세 0.3%)
+ *  - 3.3%: 사업소득 원천징수(소득세 3% + 지방소득세 0.3%) — 2026년 귀속
+ *  - 2027-01-01 지급분부터 인적용역 사업소득 원천징수 2.2%(국세 2% + 지방 0.2%) — 법률 제22151호(2026-12-22 공포).
+ *    단, 대통령령 예외(의료보건 용역·보험모집인·방문판매·후원방문판매원·음료품 계약배달 판매원)는 3.3% 유지
  *
  * 모든 결과는 참고용 모의 계산입니다. 실제 금액은 근로계약·회사 급여 규정·세무 처리로 정해집니다.
  */
@@ -42,7 +44,7 @@
    * ──────────────────────────────────────────────────────────── */
   var RULES = {
     year: 2026,
-    verifiedAt: "2026-12-07",
+    verifiedAt: "2026-12-28",
 
     minWage: 10320,
     minWageMonthlyHours: 209,
@@ -73,7 +75,12 @@
     nightWindow: { startHour: 22, endHour: 6 },
 
     deduction: {
-      freelanceRate: 0.033       // 소득세 3% + 지방소득세 0.3%
+      freelanceRate: 0.033,      // 2026년 귀속 소득세 3% + 지방소득세 0.3%
+      /* 2027-01-01 지급분부터 인적용역 2.2%(국세 2%+지방 0.2%) — 법률 제22151호. 예외 업종(의료보건·보험모집인·
+         방문판매·후원방문판매원·음료품 계약배달 판매원)은 3.3% 유지 → withholdingException=true */
+      freelanceRateByYear: { 2026: 0.033, 2027: 0.022 },
+      freelanceNationalByYear: { 2026: 0.03, 2027: 0.02 },
+      freelanceLocalByYear: { 2026: 0.003, 2027: 0.002 }
     },
 
     social: {
@@ -401,9 +408,16 @@
     /* 공제 */
     var deductionResult = { mode: deduction, label: DEDUCTION_LABEL[deduction], total: 0, social: null, tax: null };
     if (deduction === "freelance") {
-      deductionResult.total = floorTo(monthlyGross * RULES.deduction.freelanceRate, 10);
+      var frException = year === 2027 && !!input.withholdingException;
+      var frRate = (year === 2027 && !frException) ? RULES.deduction.freelanceRateByYear[2027] : RULES.deduction.freelanceRate;
+      var frNational = (year === 2027 && !frException) ? RULES.deduction.freelanceNationalByYear[2027] : RULES.deduction.freelanceNationalByYear[2026];
+      var frLocal = (year === 2027 && !frException) ? RULES.deduction.freelanceLocalByYear[2027] : RULES.deduction.freelanceLocalByYear[2026];
+      deductionResult.total = floorTo(monthlyGross * frRate, 10);
+      deductionResult.rate = frRate;
+      deductionResult.withholdingException = frException;
+      deductionResult.label = ratePct(frRate) + "%";
       deductionResult.detail = [
-        { key: "withholding", label: "소득세 3% + 지방소득세 0.3%", amount: deductionResult.total }
+        { key: "withholding", label: "소득세 " + ratePct(frNational) + "% + 지방소득세 " + ratePct(frLocal) + "%", amount: deductionResult.total }
       ];
     } else if (deduction === "social") {
       var social = employeeSocial(monthlyGross, year);

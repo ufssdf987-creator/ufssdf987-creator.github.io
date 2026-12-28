@@ -8,8 +8,8 @@
 
   var VERSION = '1.1.2';
   var KEY = 'sideLedger.v1';
-  // 원천징수 세율 세 가지 — 0%(비공제) · 3.3%(사업소득) · 8.8%(기타소득)
-  var RATES = [0, 3.3, 8.8];
+  // 원천징수 세율 네 가지 — 0%(비공제) · 2.2%(2027년~ 인적용역) · 3.3%(사업소득) · 8.8%(기타소득)
+  var RATES = [0, 2.2, 3.3, 8.8];
   var KINDS = { cash: '현금', gift: '제품협찬' };
   var DEFAULT_RATE = 3.3;      // 예전 기록(taxRate 없음)은 3.3%로 계산해 왔으므로 그대로 이어 갑니다.
   var ADPOST_LIMIT = 125000;   // 애드포스트 연 지급 합계 12.5만 원
@@ -51,7 +51,7 @@
     return CUSTOM_COLORS[h % CUSTOM_COLORS.length];
   }
 
-  /* ── 세율 (0 · 3.3 · 8.8%) ───────────────────────── */
+  /* ── 세율 (0 · 2.2 · 3.3 · 8.8%) ─────────────────── */
   function normRate(v) {
     var n = Number(v);
     if (!isFinite(n)) return DEFAULT_RATE;
@@ -70,6 +70,7 @@
 
   function rateChipLabel(r) {
     if (r === 0) return '0% 비공제';
+    if (r === 2.2) return '2.2% (2027~)';
     if (r === 8.8) return '8.8% 기타';
     return '3.3% 사업';
   }
@@ -727,7 +728,7 @@
     }
   }
 
-  /* ‘출금액 그대로 / 3.3% 공제 / 8.8% 공제’ 빠른 버튼 */
+  /* ‘출금액 그대로 / 2.2% 공제 / 3.3% 공제 / 8.8% 공제’ 빠른 버튼 */
   function fillNetFromChip(btn) {
     var form = btn.closest('form');
     if (!form || !form.elements.net) return;
@@ -739,7 +740,7 @@
     }
     var mode = btn.getAttribute('data-net-fill');
     var net = cut;
-    if (mode === '3.3' || mode === '8.8') net = cut - Math.round(cut * Number(mode) / 100);
+    if (mode === '2.2' || mode === '3.3' || mode === '8.8') net = cut - Math.round(cut * Number(mode) / 100);
     form.elements.net.value = formatAmount(net);
     try { form.elements.net.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) { /* 무시 */ }
     paintNetDiff(form);
@@ -887,6 +888,7 @@
           + '</div>'
           + '<div class="ch-pf-quick">'
           + '<button type="button" class="ch-pf-chip" data-net-fill="same">출금액 그대로</button>'
+          + '<button type="button" class="ch-pf-chip" data-net-fill="2.2">2.2% 공제</button>'
           + '<button type="button" class="ch-pf-chip" data-net-fill="3.3">3.3% 공제</button>'
           + '<button type="button" class="ch-pf-chip" data-net-fill="8.8">8.8% 공제</button>'
           + '<span class="ch-pf-diff" data-net-diff aria-live="polite"></span>'
@@ -999,6 +1001,7 @@
           + '</div>'
           + '<div class="ch-pf-quick">'
           + '<button type="button" class="ch-pf-chip" data-net-fill="same">출금액 그대로</button>'
+          + '<button type="button" class="ch-pf-chip" data-net-fill="2.2">2.2% 공제</button>'
           + '<button type="button" class="ch-pf-chip" data-net-fill="3.3">3.3% 공제</button>'
           + '<button type="button" class="ch-pf-chip" data-net-fill="8.8">8.8% 공제</button>'
           + '<span class="ch-pf-diff" data-net-diff aria-live="polite"></span>'
@@ -1198,7 +1201,7 @@
       + rateChipsHtml('data-er-rate', kindOf(e) === 'gift' ? 0 : rateOf(e), kindOf(e) === 'gift')
       + '<input type="hidden" name="rate" value="' + (kindOf(e) === 'gift' ? 0 : rateOf(e)) + '">'
       + '</div>'
-      + '<p class="full rate-guide">예) 쿠팡파트너스·네이버커넥트 3.3% · 애드포스트(연 12.5만 원 초과 시) 8.8% · 크몽·체험단 0%</p>'
+      + '<p class="full rate-guide">예) 쿠팡파트너스·네이버커넥트 3.3% · 2027년 1월 1일 이후 지급분 인적용역 2.2%(소득세 2%+지방소득세 0.2%, 법률 제22151호 · 의료보건·보험모집인·방문판매·음료배달 예외 업종은 3.3%) · 애드포스트(연 12.5만 원 초과 시) 8.8% · 크몽·체험단 0%</p>'
       + '<label class="field"><span>정산 상태</span><select name="status">' + stOptions + '</select></label>'
       + '<label class="field"><span>실제 입금일 (선택)</span><input type="date" name="paidDate" value="' + (e.paidDate || '') + '"></label>'
       + '<label class="field"><span class="field-head"><span>실제 입금액 (선택)</span><button type="button" class="calc-btn" data-calc-btn aria-label="실제 입금액 계산기">계산</button></span><span class="money-field"><input type="text" name="paidAmount" inputmode="numeric" autocomplete="off" value="' + (Number(e.paidAmount) > 0 ? formatAmount(e.paidAmount) : '') + '" placeholder="비우면 세후 계산액"><span class="money-unit" aria-hidden="true">원</span></span></label>'
@@ -1722,6 +1725,9 @@
     }
     if (inputKind !== 'gift' && inputRate === 8.8 && ch !== 'adpost') {
       msgs.push('8.8%는 기타소득(소득세 8% + 지방소득세 0.8%) 원천징수입니다.');
+    }
+    if (inputKind !== 'gift' && inputRate === 2.2) {
+      msgs.push('2.2%는 2027년 1월 1일 이후 지급분 인적용역 사업소득 원천징수(소득세 2% + 지방소득세 0.2%, 법률 제22151호)입니다. 의료보건·보험모집인·방문판매·음료배달 예외 업종은 3.3%입니다.');
     }
     hint.hidden = msgs.length === 0;
     hint.textContent = msgs.join(' ');

@@ -74,7 +74,8 @@
     attended: true,
     deduction: 'social',
     dependents: 1,
-    children: 0
+    children: 0,
+    withholdingException: false
   };
 
   function loadState() {
@@ -99,6 +100,7 @@
     if (isFinite(v) && v >= 0) state.dependents = clamp(v, 0, 10);
     v = parseInt(raw.children, 10);
     if (isFinite(v) && v >= 0) state.children = clamp(v, 0, 10);
+    state.withholdingException = !!raw.withholdingException;
   }
 
   var saveTimer = null;
@@ -166,6 +168,9 @@
     el.promoDisclosure = $('#promoDisclosure');
     el.footerDisclosure = $('#footerDisclosure');
     el.appVersion = $('#appVersion');
+    el.excInput = $('#inWithholdingException');
+    el.excRow = $('#withholdingExceptionRow');
+    el.freelanceBtnLabel = $('#freelanceBtnLabel');
   }
 
   function inputs() {
@@ -181,7 +186,8 @@
       attended: state.attended,
       deduction: state.deduction,
       dependents: state.dependents,
-      children: state.children
+      children: state.children,
+      withholdingException: state.withholdingException
     };
   }
 
@@ -209,6 +215,14 @@
     });
   }
 
+  function syncWithholdingUi() {
+    var y27 = state.year === 2027;
+    if (el.freelanceBtnLabel) el.freelanceBtnLabel.textContent = y27 ? '2.2%' : '3.3%';
+    var showExc = y27 && state.deduction === 'freelance';
+    if (el.excRow) el.excRow.hidden = !showExc;
+    if (el.excInput) el.excInput.checked = showExc && !!state.withholdingException;
+  }
+
   function syncForm() {
     if (document.activeElement !== el.wage) el.wage.value = moneyText(state.wage);
     if (document.activeElement !== el.hoursPerDay) el.hoursPerDay.value = state.hoursPerDay;
@@ -220,6 +234,7 @@
 
     setSegment('size', state.businessSize);
     setSegment('deduction', state.deduction);
+    syncWithholdingUi();
 
     el.dependentsOut.textContent = state.dependents;
     el.childrenOut.textContent = state.children;
@@ -251,7 +266,11 @@
     el.deductHelp.textContent = state.deduction === 'social'
       ? '직장 근로소득: 4대보험 근로자 부담분과 근로소득세를 뺍니다.'
       : (state.deduction === 'freelance'
-        ? '프리랜서·사업소득 3.3% 원천징수(소득세 3% + 지방소득세 0.3%)를 뺍니다.'
+        ? (state.year === 2027
+          ? (state.withholdingException
+            ? '2027년 3.3% 예외 업종: 소득세 3% + 지방소득세 0.3% 원천징수(의료보건·보험모집인·방문판매·음료배달).'
+            : '2027년 인적용역 원천징수 2.2%(소득세 2% + 지방소득세 0.2%)를 뺍니다. 의료보건·보험모집인·방문판매·음료배달은 3.3% 예외입니다.')
+          : '프리랜서·사업소득 3.3% 원천징수(소득세 3% + 지방소득세 0.3%)를 뺍니다.')
         : '세전 금액 그대로 받는 경우입니다. 일용·단기·현금 지급에 씁니다.');
 
     $$('.chips [data-wage]').forEach(function (b) {
@@ -338,7 +357,7 @@
   function renderDeduction(dt) {
     var ded = dt.deduction;
     el.deductTitle.textContent = ded.mode === 'none' ? '공제 없음 (세전 그대로)'
-      : (ded.mode === 'freelance' ? '3.3% 원천징수' : '4대보험·소득세 공제');
+      : (ded.mode === 'freelance' ? (ded.label || '3.3%') + ' 원천징수' : '4대보험·소득세 공제');
 
     if (ded.mode === 'none') {
       el.deductTotal.textContent = '0원';
@@ -407,7 +426,7 @@
     if (note) {
       var W = D.wageCfg(state.year);
       note.innerHTML = state.year === 2027
-        ? '2027년 적용 최저임금 <strong>' + nf.format(W.minWage) + '원</strong>(월 209시간 ' + nf.format(W.monthly) + '원) · 수습 감액 ' + nf.format(W.probation) + '원. 1월분부터 국민연금 10%·장기요양 0.9994%도 함께 반영됩니다.'
+        ? '2027년 적용 최저임금 <strong>' + nf.format(W.minWage) + '원</strong>(월 209시간 ' + nf.format(W.monthly) + '원) · 수습 감액 ' + nf.format(W.probation) + '원. 1월분부터 국민연금 10%·장기요양 0.9994%, 인적용역 원천징수 2.2%(예외 3.3%)도 함께 반영됩니다.'
         : '2026년 적용 최저임금 <strong>' + nf.format(W.minWage) + '원</strong>(월 209시간 ' + nf.format(W.monthly) + '원) 기준입니다. 2027년은 <strong>10,700원</strong>으로, 위 연도를 2027로 바꾸면 바로 계산됩니다.';
     }
   }
@@ -688,6 +707,13 @@
         });
       });
     })();
+
+    if (el.excInput) {
+      el.excInput.addEventListener('change', function () {
+        state.withholdingException = !!el.excInput.checked;
+        renderResult();
+      });
+    }
 
     $$('.segmented').forEach(function (seg) {
       seg.addEventListener('click', function (e) {

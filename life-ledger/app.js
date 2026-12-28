@@ -1005,7 +1005,7 @@
   }
   function normRate(v) {
     var n = Number(v);
-    if (n === 0 || n === 3.3 || n === 8.8) return n;
+    if (n === 0 || n === 2.2 || n === 3.3 || n === 8.8) return n;
     return 3.3;
   }
   /* 부업 가계부의 채널 이름 — 저장값의 ch/chName·직접 추가한 채널까지 살펴봅니다. */

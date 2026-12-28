@@ -425,7 +425,7 @@
       else filing = { required: false, level: 'optional', reason: '일용근로소득은 분리과세라 5월 합산에서 빠지고, 기타소득금액 ' + fmtInt(otherIncome) + '원은 연 300만 원 이하라 분리과세(원천징수 8.8%로 종결)를 선택할 수 있습니다.' };
     } else {
       if (sideIncome <= 0) filing = { required: false, level: 'none', reason: '신고할 종합소득이 없습니다.' };
-      else if (bizIncome > 0) filing = { required: true, level: 'required', reason: '종합소득이 있으므로 5월 1~31일 종합소득세 확정신고 대상입니다. 사업소득이 적고 단순경비율 대상이면 신고 의무가 면제될 수 있지만, 원천징수로 낸 세금을 돌려받으려면 신고하세요.' };
+      else if (bizIncome > 0) filing = { required: true, level: 'required', reason: '종합소득이 있으므로 5월 1~31일 종합소득세 확정신고 대상입니다. 사업소득은 금액과 무관하게 1원이라도 있으면 신고해야 합니다. 다만 보험모집인·방문판매원(후원방문판매원)·음료품 계약배달 판매원이 소속 회사의 연말정산 등 시행령 제137조 요건을 갖추면 신고하지 않을 수 있습니다(소득세법 제73조 제1항 제4호). 원천징수로 낸 세금을 돌려받으려면 신고하세요.' };
       else if (otherIncome > RULES.otherIncome.separateTaxLimit) filing = { required: true, level: 'required', reason: '기타소득금액 ' + fmtInt(otherIncome) + '원이 연 300만 원을 초과해 종합합산 대상이므로 5월 1~31일 종합소득세 확정신고 대상입니다.' };
       else filing = { required: false, level: 'optional', reason: '기타소득금액 ' + fmtInt(otherIncome) + '원은 연 300만 원 이하라 분리과세(원천징수 8.8%로 종결)를 선택할 수 있습니다. 종합합산하면 세금이 줄거나 원천징수로 더 낸 세금을 돌려받을 수 있습니다.' };
     }

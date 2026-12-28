@@ -32,6 +32,35 @@
   function fmtSigned(n) { return DC.fmtSignedKrw(n); }
   function fmtPct(x, d) { return DC.fmtPct(x, d); }
 
+  /* 원화 금액 입력칸: 천 단위 콤마 표시 (15,000,000) · 상태에는 콤마 없는 숫자 문자열만 저장 */
+  function digitsOf(s) { return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
+  function commaDigits(v) {
+    var d = digitsOf(v).replace(/^0+(?=\d)/, '');
+    return d ? d.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '';
+  }
+  /* 입력칸 값을 콤마 형식으로 다시 쓰고, 캐럿은 '앞의 숫자 개수' 기준으로 유지한다(끝으로 튀지 않게). */
+  function formatMoneyInput(el) {
+    var oldVal = el.value == null ? '' : String(el.value);
+    var caret = null;
+    try { if (typeof el.selectionStart === 'number' && document.activeElement === el) caret = el.selectionStart; } catch (e) { /* ignore */ }
+    var digitsBefore = caret == null ? null : digitsOf(oldVal.slice(0, caret)).length;
+    var digits = digitsOf(oldVal).replace(/^0+(?=\d)/, '');
+    var formatted = digits ? digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '';
+    if (formatted !== oldVal) {
+      el.value = formatted;
+      if (caret != null) {
+        var pos = 0, seen = 0;
+        while (pos < formatted.length && seen < digitsBefore) {
+          var ch = formatted.charAt(pos);
+          if (ch >= '0' && ch <= '9') seen++;
+          pos++;
+        }
+        try { el.setSelectionRange(pos, pos); } catch (e) { /* ignore */ }
+      }
+    }
+    return digits;
+  }
+
   /* ── 상태 ─────────────────────────────────────────────────── */
   function blankState() {
     return { v: 1, calc: DC.blankCalc(), savedAt: 0 };
@@ -132,7 +161,7 @@
   function paintInputs() {
     Object.keys(INPUT_MAP).forEach(function (id) {
       var el = $(id);
-      if (el) el.value = state.calc[INPUT_MAP[id]] || '';
+      if (el) el.value = commaDigits(state.calc[INPUT_MAP[id]]);
     });
   }
   function calcInput() { return DC.toInput(state); }
@@ -552,7 +581,7 @@
     main.addEventListener('input', function (e) {
       var id = e.target && e.target.id;
       if (!id || !INPUT_MAP[id]) return;
-      state.calc[INPUT_MAP[id]] = e.target.value;
+      state.calc[INPUT_MAP[id]] = formatMoneyInput(e.target);
       save();
       renderAll();
     });

@@ -50,7 +50,7 @@
 (function (root) {
   'use strict';
 
-  var DATA_DATE = '2026-11-27';
+  var DATA_DATE = '2026-12-28';
 
   var LIMITS = {
     price: { min: 0, max: 50000000000 },       // 500억원

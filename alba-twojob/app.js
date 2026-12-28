@@ -59,7 +59,8 @@
     dep: 0,
     kid: 0,
     dayWithheld: 0,
-    year: 2026
+    year: 2026,
+    withholdingException: false
   };
 
   var MAX = {
@@ -82,6 +83,7 @@
     if (raw.payType === 'employee' || raw.payType === 'freelance') state.payType = raw.payType;
     if (TABS.indexOf(raw.tab) >= 0) state.tab = raw.tab;
     state.year = Number(raw.year) === 2027 ? 2027 : 2026;
+    state.withholdingException = !!raw.withholdingException;
   }
 
   var saveTimer = null;
@@ -104,6 +106,13 @@
     el.qsGross = $('#qsGross');
     el.qsHoliday = $('#qsHoliday');
     el.qsNet = $('#qsNet');
+    el.qsNetLabel = $('#qsNetLabel');
+    el.paytypeFreelanceLabel = $('#paytypeFreelanceLabel');
+    el.cmpHeadFreelance = $('#cmpHeadFreelance');
+    el.sideCardSub = $('#sideCardSub');
+    el.sideWithholdingNote = $('#sideWithholdingNote');
+    el.sideStatWithheldLabel = $('#sideStatWithheldLabel');
+    el.excInput = $('#inWithholdingException');
     el.totalLabel = $('#totalLabel');
     el.totalAmount = $('#totalAmount');
     el.totalSub = $('#totalSub');
@@ -161,6 +170,7 @@
     el.depValue.textContent = state.dep;
     el.kidValue.textContent = state.kid;
     el.dayWithheld.value = state.dayWithheld || '';
+    if (el.excInput) el.excInput.checked = !!state.withholdingException;
     $$('[data-paytype]').forEach(function (b) {
       b.classList.toggle('is-active', b.getAttribute('data-paytype') === state.payType);
     });
@@ -184,7 +194,8 @@
       holiday: state.holidayWork,
       dependents: state.dependents,
       children: state.children,
-      year: state.year
+      year: state.year,
+      withholdingException: state.withholdingException
     };
   }
 
@@ -196,13 +207,19 @@
     var pay = r.pay;
     var isEmployee = state.payType === 'employee';
     var net = isEmployee ? r.employee.net : r.freelance.net;
+    var fr = r.freelance;
+    var frPct = pct(fr.rate, 1);
+    var frTag = frPct + (fr.exception ? ' 예외' : '');
+    if (el.paytypeFreelanceLabel) el.paytypeFreelanceLabel.textContent = frPct + ' 프리랜서';
+    if (el.qsNetLabel) el.qsNetLabel.textContent = '월 실수령(' + frPct + ')';
+    if (el.cmpHeadFreelance) el.cmpHeadFreelance.textContent = frPct + ' 프리랜서' + (fr.exception ? ' (예외 업종)' : '');
 
     el.qsGross.textContent = pay.monthlyGross > 0 ? wonShort(pay.monthlyGross) : '—';
     el.qsHoliday.textContent = pay.holidayPay > 0 ? wonShort(pay.holidayPay) : '0원';
     el.qsNet.textContent = pay.monthlyGross > 0 ? wonShort(net) : '—';
 
     if (!(pay.monthlyGross > 0)) {
-      el.totalLabel.textContent = isEmployee ? '월 실수령액 (4대보험)' : '월 실수령액 (3.3%)';
+      el.totalLabel.textContent = isEmployee ? '월 실수령액 (4대보험)' : '월 실수령액 (' + frPct + ')';
       el.totalAmount.textContent = '0';
       el.totalSub.textContent = '시급과 주 근무시간을 넣으면 바로 계산됩니다.';
       el.netBadge.textContent = '입력 대기';
@@ -216,7 +233,7 @@
       el.statDeduct.textContent = '—';
       el.statAnnual.textContent = '—';
       el.statEffective.textContent = '—';
-      el.insight.textContent = '시급과 주 근무시간을 넣으면 3.3%와 4대보험 실수령액을 함께 비교합니다.';
+      el.insight.textContent = '시급과 주 근무시간을 넣으면 ' + frPct + '와 4대보험 실수령액을 함께 비교합니다.';
       el.payRows.innerHTML = '';
       el.holidayNote.textContent = '';
       renderCompare(r);
@@ -224,10 +241,10 @@
     }
 
     var deduct = pay.monthlyGross - net;
-    el.totalLabel.textContent = isEmployee ? '월 실수령액 · 4대보험 근로자' : '월 실수령액 · 3.3% 프리랜서';
+    el.totalLabel.textContent = isEmployee ? '월 실수령액 · 4대보험 근로자' : '월 실수령액 · ' + frTag + ' 프리랜서';
     el.totalAmount.textContent = won(net);
     el.totalSub.textContent = '세전 ' + won(pay.monthlyGross) + '원 · 공제 ' + won(deduct) + '원 · 연 ' + wonShort(net * 12);
-    el.netBadge.textContent = isEmployee ? '4대보험' : '3.3%';
+    el.netBadge.textContent = isEmployee ? '4대보험' : frPct;
     el.netBadge.setAttribute('data-tier', isEmployee ? '1' : '2');
 
     var items = [
@@ -246,8 +263,8 @@
       items.push({ label: '고용보험', note: '0.9%', value: '-' + won(r.employee.social.employment) + '원' });
       items.push({ label: '소득세·지방소득세', note: r.employee.taxMonthly > 0 ? '연간 결정세액 ÷ 12' : '소득이 낮아 0원', value: '-' + won(r.employee.taxMonthly) + '원' });
     } else {
-      items.push({ label: '소득세 3%', value: '-' + won(pay.monthlyGross * 0.03) + '원' });
-      items.push({ label: '지방소득세 0.3%', value: '-' + won(pay.monthlyGross * 0.003) + '원' });
+      items.push({ label: '소득세 ' + pct(fr.nationalRate, 0), value: '-' + won(pay.monthlyGross * fr.nationalRate) + '원' });
+      items.push({ label: '지방소득세 ' + pct(fr.localRate, 1), value: '-' + won(pay.monthlyGross * fr.localRate) + '원' });
     }
     items.push({ label: '월 실수령', value: won(net) + '원', strong: true });
     el.breakRows.innerHTML = rows(items);
@@ -276,13 +293,14 @@
   }
 
   function insight(pay, r, isEmployee) {
+    var frPct = pct(r.freelance.rate, 1);
     if (pay.weeklyHours < C.RULES.holidayMinWeeklyHours) {
       return '주 15시간 미만이라 주휴수당이 없습니다. 주 15시간 이상으로 계약하면 월 ' + wonShort(pay.hourly * Math.min(8, pay.weeklyHours / 40 * 8) * C.RULES.monthWeeks) + ' 정도가 더 붙습니다.';
     }
     if (isEmployee) {
-      return '4대보험으로 월 ' + wonShort(r.employee.social.total) + '을 내지만, 1년 근속하면 퇴직금 ' + wonShort(r.severancePerYear) + '이 쌓이고 실업급여·산재 대상이 됩니다. 3.3%보다 월 ' + wonShort(Math.abs(r.diffMonthly)) + ' 적게 받는 셈입니다.';
+      return '4대보험으로 월 ' + wonShort(r.employee.social.total) + '을 내지만, 1년 근속하면 퇴직금 ' + wonShort(r.severancePerYear) + '이 쌓이고 실업급여·산재 대상이 됩니다. ' + frPct + '보다 월 ' + wonShort(Math.abs(r.diffMonthly)) + ' 적게 받는 셈입니다.';
     }
-    return '3.3%는 월 ' + wonShort(r.freelance.tax) + '만 떼서 4대보험보다 월 ' + wonShort(Math.abs(r.diffMonthly)) + ' 더 받습니다. 다만 퇴직금·실업급여가 없고, 5월 종합소득세와 건강보험료로 다시 나올 수 있습니다.';
+    return frPct + '는 월 ' + wonShort(r.freelance.tax) + '만 떼서 4대보험보다 월 ' + wonShort(Math.abs(r.diffMonthly)) + ' 더 받습니다. 다만 퇴직금·실업급여가 없고, 5월 종합소득세와 건강보험료로 다시 나올 수 있습니다.';
   }
 
   function renderCompare(r) {
@@ -303,9 +321,10 @@
       return;
     }
     var diff = r.employee.net - r.freelance.net;
+    var frPct = pct(r.freelance.rate, 1);
     el.compareInsight.textContent = diff >= 0
       ? '이 조건에서는 4대보험 근로자가 월 ' + won(diff) + '원 더 받습니다. 소득이 낮아 소득세가 0원이기 때문입니다. 여기에 퇴직금 ' + wonShort(r.severancePerYear) + '이 더해집니다.'
-      : '3.3%가 월 ' + won(-diff) + '원 더 받지만, 4대보험 근로자는 1년에 퇴직금 ' + wonShort(r.severancePerYear) + '과 실업급여 자격이 붙습니다. 1년 이상 일할 계획이면 4대보험이 유리할 수 있습니다.';
+      : frPct + '가 월 ' + won(-diff) + '원 더 받지만, 4대보험 근로자는 1년에 퇴직금 ' + wonShort(r.severancePerYear) + '과 실업급여 자격이 붙습니다. 1년 이상 일할 계획이면 4대보험이 유리할 수 있습니다.';
   }
 
   var sideRes = null;
@@ -319,7 +338,8 @@
       dependents: state.dep,
       children: state.kid,
       dayWithheld: state.dayWithheld,
-      year: state.year
+      year: state.year,
+      withholdingException: state.withholdingException
     };
   }
 
@@ -345,9 +365,12 @@
     var yNote = $('#yearNote');
     if (yNote) {
       yNote.innerHTML = y === 2027
-        ? '<strong>2027년 기준</strong>입니다. 최저임금 <strong>10,700원</strong>, 국민연금 <strong>5.0%</strong>(총 10%), 건강보험 3.595%(7.19% 동결), 장기요양 <strong>0.4997%</strong>(0.9994%·건보료의 13.90%), 고용보험 0.9%(1.8% 동결)를 적용합니다.'
-        : '<strong>2026년 기준</strong>입니다. 2027년 1월분부터 국민연금 <strong>5.0%</strong>(총 10%)·장기요양 <strong>0.4997%</strong>(건보료의 13.90%)·최저임금 <strong>10,700원</strong>이 적용됩니다 — 위 기준 연도를 2027로 바꿔 보세요.';
+        ? '<strong>2027년 기준</strong>입니다. 최저임금 <strong>10,700원</strong>, 국민연금 <strong>5.0%</strong>(총 10%), 건강보험 3.595%(7.19% 동결), 장기요양 <strong>0.4997%</strong>(0.9994%·건보료의 13.90%), 고용보험 0.9%(1.8% 동결), 인적용역 원천징수 <strong>2.2%</strong>(예외 업종 3.3%)를 적용합니다.'
+        : '<strong>2026년 기준</strong>입니다. 2027년 1월분부터 국민연금 <strong>5.0%</strong>(총 10%)·장기요양 <strong>0.4997%</strong>(건보료의 13.90%)·최저임금 <strong>10,700원</strong>, 인적용역 원천징수 <strong>2.2%</strong>(예외 3.3%)가 적용됩니다 — 위 기준 연도를 2027로 바꿔 보세요.';
     }
+    var excRow = $('#withholdingExceptionRow');
+    if (excRow) excRow.hidden = y !== 2027;
+    if (el.excInput) el.excInput.checked = !!state.withholdingException;
     var rateNote = $('#rateNote');
     if (rateNote) {
       rateNote.textContent = '근로자 부담: 국민연금 ' + pct(S.npsRate, 2) + '(총 ' + pct(S.npsRate * 2, 1) + ') · 건강보험 ' + pct(S.healthRate, 3) + '(7.19% 동결) · 장기요양 ' + pct(S.ltcRate, 4) + '(건보료의 ' + (y === 2027 ? '13.90%' : '13.14%') + ') · 고용보험 0.9%';
@@ -357,6 +380,19 @@
   function renderSide() {
     var s = C.sideTax(sideInput());
     sideRes = s;
+    var sRatePct = pct(s.withholdingRate, 1);
+    if (el.sideStatWithheldLabel) el.sideStatWithheldLabel.textContent = sRatePct + ' 원천징수';
+    if (el.sideCardSub) el.sideCardSub.innerHTML = sRatePct + '만 떼고 받은 부업 소득은 <strong>본업과 합산</strong>해 종합소득세를 냅니다.';
+    if (el.sideWithholdingNote) {
+      if (state.year === 2027) {
+        el.sideWithholdingNote.hidden = false;
+        el.sideWithholdingNote.innerHTML = state.withholdingException
+          ? '2027년 지급분 — 3.3% 예외 업종을 켜서 <strong>3.3%</strong>로 계산합니다. 일반 인적용역은 2.2%입니다.'
+          : '2027년 지급분 인적용역 원천징수 <strong>2.2%</strong>(국세 2% + 지방 0.2%)를 적용했습니다. 의료보건·보험모집인·방문판매·음료배달 예외 업종은 ‘알바 실수령’ 탭의 <strong>2027년 3.3% 예외 업종</strong>을 켜세요.';
+      } else {
+        el.sideWithholdingNote.hidden = true;
+      }
+    }
     el.qsSideRevenue.textContent = s.sideRevenue > 0 ? wonShort(s.sideRevenue) : '—';
     el.qsSettle.textContent = s.sideRevenue > 0 ? wonShort(s.settle) : '—';
     el.qsHealth.textContent = s.healthTotalExtra > 0 ? wonShort(s.healthTotalExtra) : '0원';
@@ -369,7 +405,7 @@
       el.sideBadge.removeAttribute('data-tier');
       el.sideRows.innerHTML = rows([
         { label: '부업 수입', value: '0원' },
-        { label: '3.3% 원천징수', value: '0원' },
+        { label: sRatePct + ' 원천징수', value: '0원' },
         { label: '최종 세금', value: '0원' }
       ]);
       el.sideStatTax.textContent = '—';
@@ -399,7 +435,7 @@
       { label: '세액공제', note: '근로·자녀·표준', value: '-' + won(s.credit) + '원' },
       { label: '결정세액', value: won(s.determined) + '원', strong: true },
       { label: '지방소득세 10%', value: won(s.localTax) + '원' },
-      { label: '미리 낸 세금', note: (s.dayWithheldEstimated ? '본업 추정 ' : '본업 ') + won(s.dayWithheld) + ' + 3.3% ' + won(s.sideWithheld), value: '-' + won(s.prepaid) + '원' },
+      { label: '미리 낸 세금', note: (s.dayWithheldEstimated ? '본업 추정 ' : '본업 ') + won(s.dayWithheld) + ' + ' + sRatePct + ' ' + won(s.sideWithheld), value: '-' + won(s.prepaid) + '원' },
       { label: refund ? '환급액' : '추가 납부액', value: won(Math.abs(s.settle)) + '원', strong: true }
     ]);
 
@@ -409,8 +445,8 @@
     el.sideStatHealth.textContent = s.healthTotalExtra > 0 ? wonShort(s.healthTotalExtra) : '0원';
 
     el.sideInsight.textContent = refund
-      ? '부업에서 3.3%로 뗀 ' + wonShort(s.sideWithheld) + '보다 최종 세금이 적어 ' + wonShort(-s.settle) + '을 돌려받습니다. 5월에 홈택스에서 신고하면 됩니다.'
-      : '부업에서 3.3%(' + wonShort(s.sideWithheld) + ')만 냈지만, 본업과 합치면 ' + s.ratePercent + '% 구간이라 최종 세금이 ' + wonShort(s.totalTax) + '입니다. 5월에 ' + wonShort(s.settle) + '을 더 냅니다.';
+      ? '부업에서 ' + sRatePct + '로 뗀 ' + wonShort(s.sideWithheld) + '보다 최종 세금이 적어 ' + wonShort(-s.settle) + '을 돌려받습니다. 5월에 홈택스에서 신고하면 됩니다.'
+      : '부업에서 ' + sRatePct + '(' + wonShort(s.sideWithheld) + ')만 냈지만, 본업과 합치면 ' + s.ratePercent + '% 구간이라 최종 세금이 ' + wonShort(s.totalTax) + '입니다. 5월에 ' + wonShort(s.settle) + '을 더 냅니다.';
 
     el.healthInsight.textContent = s.dependentRisk
       ? '부업 소득금액 ' + wonShort(s.sideIncome) + '이 2,000만원을 넘어 건강보험료 ' + wonShort(s.healthTotalExtra) + '이 추가되고, 피부양자 자격을 잃을 수 있습니다.'
@@ -475,10 +511,11 @@
     var p = albaRes.pay;
     var isEmployee = state.payType === 'employee';
     var net = isEmployee ? albaRes.employee.net : albaRes.freelance.net;
-    return ['[2026 알바 실수령 계산]',
+    var frPct = pct(albaRes.freelance.rate, 1);
+    return ['[' + state.year + ' 알바 실수령 계산]',
       '시급 ' + won(p.hourly) + '원 · 주 ' + p.weeklyHours + '시간',
       '월 급여 ' + won(p.monthlyGross) + '원 (주휴 ' + won(p.holidayPay) + '원 포함)',
-      '월 실수령 ' + won(net) + '원 (' + (isEmployee ? '4대보험' : '3.3%') + ')',
+      '월 실수령 ' + won(net) + '원 (' + (isEmployee ? '4대보험' : frPct) + ')',
       '연 실수령 ' + won(net * 12) + '원',
       CFG.siteUrl || 'https://ufssdf987-creator.github.io/alba-twojob/'].join('\n');
   }
@@ -486,9 +523,10 @@
   function sideShare() {
     if (!sideRes || !(sideRes.sideRevenue > 0)) return '부업 수입을 먼저 넣어 주세요.';
     var s = sideRes;
-    return ['[2026 투잡 세금 정산]',
+    var sRatePct = pct(s.withholdingRate, 1);
+    return ['[' + state.year + ' 투잡 세금 정산]',
       '부업 수입 ' + won(s.sideRevenue) + '원 → 소득금액 ' + won(s.sideIncome) + '원',
-      '3.3% 원천징수 ' + won(s.sideWithheld) + '원',
+      sRatePct + ' 원천징수 ' + won(s.sideWithheld) + '원',
       '최종 세금 ' + won(s.totalTax) + '원',
       (s.settle >= 0 ? '5월 추가 납부 ' : '5월 환급 ') + won(Math.abs(s.settle)) + '원',
       '건보 추가 ' + won(s.healthTotalExtra) + '원',
@@ -641,6 +679,12 @@
         update();
       });
     });
+    if (el.excInput) {
+      el.excInput.addEventListener('change', function () {
+        state.withholdingException = !!el.excInput.checked;
+        update();
+      });
+    }
   }
 
   function initChips() {
