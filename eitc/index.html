@@ -69,7 +69,7 @@
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any",
   "inLanguage": "ko",
-  "description": "2026년 귀속 근로장려금과 자녀장려금을 조세특례제한법 제100조의5·제100조의29와 시행령 별표 11·11의2 산정표로 계산합니다. 단독·홑벌이·맞벌이 가구유형과 부부합산 총급여액 등, 재산 합계액, 18세 미만 부양자녀 수를 넣으면 점증·평탄·점감 구간 판정과 함께 산정액, 재산 1.7억원 이상 50% 감액, 최소지급 보정, 기한 후 신청 95%, 반기신청 35% 지급액을 구합니다. 2027년 귀속 개정안(단독 180만·홑벌이 310만·맞벌이 360만원)과 비교도 함께 보여 줍니다.",
+  "description": "2026년 귀속 근로장려금과 자녀장려금을 조세특례제한법 제100조의5·제100조의29와 시행령 별표 11·11의2 산정표로 계산합니다. 단독·홑벌이·맞벌이 가구유형과 총급여액 등(맞벌이는 부부합산), 재산 합계액, 18세 미만 부양자녀 수를 넣으면 점증·평탄·점감 구간 판정과 함께 산정액, 재산 1.7억원 이상 50% 감액, 최소지급 보정, 기한 후 신청 95%, 반기신청 35% 지급액을 구합니다. 2027년 귀속 개정안(단독 180만·홑벌이 310만·맞벌이 360만원)과 비교도 함께 보여 줍니다.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "featureList": [
     "가구유형(단독·홑벌이·맞벌이)별 총소득 기준과 최대지급액 판정",
@@ -190,14 +190,14 @@
     <p class="section-label">1. 소득</p>
     <div class="fields">
       <div class="field">
-        <label for="income">총급여액 등 (부부합산)</label>
+        <label for="income" id="incomeLabel">총급여액 등</label>
         <div class="input-wrap">
           <input id="income" name="income" type="text" inputmode="numeric" autocomplete="off" placeholder="근로소득 + 사업소득(조정률)">
           <span class="unit">원</span>
         </div>
         <span class="sub" id="incomeNote">지급액을 정하는 금액입니다. 근로소득만 있으면 원천징수영수증 총급여액입니다.</span>
       </div>
-      <div class="field">
+      <div class="field" id="childrenField">
         <label for="children">부양자녀 수 (18세 미만)</label>
         <select id="children" name="children">
           <option value="0">없음</option>
@@ -233,7 +233,7 @@
     </div>
 
     <details class="advanced" id="extraBox">
-      <summary>이자·배당·연금 소득과 자녀세액공제 넣기 (자격 판정·차감)</summary>
+      <summary id="extraSummary">이자·배당·연금 소득과 자녀세액공제 넣기 (자격 판정·차감)</summary>
       <div class="fields">
         <div class="field">
           <label for="extraIncome">이자·배당·연금·기타소득 (연)</label>
@@ -243,7 +243,7 @@
           </div>
           <span class="sub">총소득 = 총급여액 등 + 이 금액. 자격 판정에만 쓰고 지급액 계산에는 넣지 않습니다.</span>
         </div>
-        <div class="field">
+        <div class="field" id="childCreditField">
           <label for="childCredit">연말정산 자녀세액공제 받은 금액</label>
           <div class="input-wrap">
             <input id="childCredit" name="childCredit" type="text" inputmode="numeric" autocomplete="off" placeholder="중복이면 차감됩니다">
@@ -276,7 +276,7 @@
     </div>
 
     <dl class="breakdown" id="breakdown">
-      <div class="row"><dt>부부합산 총급여액 등</dt><dd id="rowIncome">0원</dd></div>
+      <div class="row"><dt id="rowIncomeLabel">총급여액 등</dt><dd id="rowIncome">0원</dd></div>
       <div class="row" id="rowTotalIncomeWrap"><dt>연간 총소득 <small>자격 판정</small></dt><dd id="rowTotalIncome">0원</dd></div>
       <div class="row"><dt>근로장려금 산정액 <small>산정표</small></dt><dd id="rowEitcRaw">0원</dd></div>
       <div class="row" id="rowEitcAssetWrap"><dt>재산 1.7억 이상 <small>50% 감액</small></dt><dd id="rowEitcAsset">0원</dd></div>

@@ -37,6 +37,7 @@
 
   function cache() {
     ['income', 'children', 'assets', 'timing', 'extraIncome', 'childCredit', 'incomeNote', 'assetsNote',
+      'incomeLabel', 'rowIncomeLabel', 'childrenField', 'childCreditField', 'extraSummary',
       'resultBadge', 'totalAmount', 'totalSub', 'statEitc', 'statCtc', 'statPhase', 'statAsset',
       'rowIncome', 'rowTotalIncome', 'rowTotalIncomeWrap', 'rowEitcRaw', 'rowEitcAsset', 'rowEitcAssetWrap',
       'rowEitcMin', 'rowEitcMinWrap', 'rowEitcRate', 'rowEitcRateWrap', 'rowEitcPaid',
@@ -90,14 +91,15 @@
   }
 
   function payload() {
+    var solo = state.type === 'solo';
     return {
       type: state.type,
       income: state.income,
-      children: Number(state.children || 0),
+      children: solo ? 0 : Number(state.children || 0),
       assets: state.assets,
       timing: state.timing,
       extraIncome: state.extraIncome,
-      childCredit: state.childCredit
+      childCredit: solo ? 0 : state.childCredit
     };
   }
 
@@ -109,6 +111,17 @@
     var r = M.compute(payload());
     var t = M.RULES.types[r.type];
     var hasIncome = r.income > 0;
+    var dual = r.type === 'dual_earner';
+    var solo = r.type === 'solo';
+
+    /* 가구유형별 라벨·입력칸 */
+    if (el.incomeLabel) el.incomeLabel.textContent = dual ? '총급여액 등 (부부합산)' : '총급여액 등';
+    if (el.rowIncomeLabel) el.rowIncomeLabel.textContent = dual ? '부부합산 총급여액 등' : '총급여액 등';
+    if (el.childrenField) el.childrenField.hidden = solo;
+    if (el.childCreditField) el.childCreditField.hidden = solo;
+    if (el.extraSummary) el.extraSummary.textContent = solo
+      ? '이자·배당·연금·기타소득 넣기 (자격 판정)'
+      : '이자·배당·연금 소득과 자녀세액공제 넣기 (자격 판정·차감)';
 
     /* 배지 */
     if (!hasIncome) {

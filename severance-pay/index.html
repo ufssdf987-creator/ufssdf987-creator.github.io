@@ -150,6 +150,7 @@
   <!-- ══════════════════ 탭 1 · 퇴직금 ══════════════════ -->
   <section class="panel is-active" id="panel-pay" role="tabpanel" aria-labelledby="tab-btn-pay" tabindex="0">
     <p class="lead">입사일과 퇴사일, <strong>퇴직 전 3개월 급여</strong>만 넣으면 예상 퇴직금과 퇴직소득세를 계산합니다. 상여금과 연차수당은 3/12만 반영해요.</p>
+    <p class="fine" id="pay-year-note" hidden>퇴직금은 기준 연도(2026/2027)와 상관없이 같은 금액이에요. 헤더의 연도 토글은 실업급여·주휴수당 계산에만 적용됩니다.</p>
 
     <section class="card">
       <div class="card-head">
@@ -290,7 +291,7 @@
 
   <!-- ══════════════════ 탭 2 · 실업급여 ══════════════════ -->
   <section class="panel" id="panel-job" role="tabpanel" aria-labelledby="tab-btn-job" tabindex="0">
-    <p class="lead">퇴직 전 평균임금의 <strong>60%</strong>를 받되, 2026년에는 <strong>하루 66,048원 ~ 68,100원</strong> 사이로 정해져요. 나이와 고용보험 가입기간으로 받는 날수가 달라집니다.</p>
+    <p class="lead" id="job-lead">퇴직 전 평균임금의 <strong>60%</strong>를 받되, 2026년에는 <strong>하루 66,048원 ~ 68,100원</strong> 사이로 정해져요. 나이와 고용보험 가입기간으로 받는 날수가 달라집니다.</p>
 
     <section class="card">
       <div class="card-head">
@@ -395,7 +396,7 @@
           <table class="breakdown-table">
             <tbody id="job-breakdown"></tbody>
           </table>
-          <p class="fine">2026년 1월 1일 이후 이직자 기준이에요. 신청 후 <b>7일 대기기간</b>이 지나야 지급이 시작되지만, 받는 날수(소정급여일수)에서 빠지지는 않습니다.</p>
+          <p class="fine" id="job-fine">2026년 1월 1일 이후 이직자 기준이에요. 신청 후 <b>7일 대기기간</b>이 지나야 지급이 시작되지만, 받는 날수(소정급여일수)에서 빠지지는 않습니다.</p>
         </div>
       </details>
 
@@ -409,7 +410,7 @@
     <section class="card why-card">
       <h2>실업급여, 이것만 확인하세요</h2>
       <p><strong>받으려면 조건이 있어요.</strong> 이직일 전 18개월 중 고용보험 가입기간이 180일 이상이고, 권고사직·계약만료·정년 같은 비자발적 사유여야 합니다. 자발적 퇴사는 원칙적으로 어려워요.</p>
-      <p><strong>상한액과 하한액 차이가 작아요.</strong> 2026년은 하한이 66,048원, 상한이 68,100원이라 대부분 이 사이에서 정해집니다. 월급이 340만원을 넘으면 상한, 330만원 아래면 하한이 적용돼요.</p>
+      <p id="job-why-minmax"><strong>상한액과 하한액 차이가 작아요.</strong> 2026년은 하한이 66,048원, 상한이 68,100원이라 대부분 이 사이에서 정해집니다. 월급이 340만원을 넘으면 상한, 330만원 아래면 하한이 적용돼요.</p>
       <p><strong>신청은 고용24에서.</strong> 퇴직 후 지체 없이(수급자격 신청은 이직일 다음 날부터 12개월 안) 거주지 관할 고용센터나 고용24 온라인으로 신청합니다.</p>
     </section>
 

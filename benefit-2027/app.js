@@ -217,7 +217,8 @@
     });
     if (when !== 'none') state.birthMonth = clampMonth(state.birthMonth, when);
     el.birthMonth.value = state.birthMonth;
-    if (el.birthMonthField) el.birthMonthField.hidden = when === 'none';
+    var noBirth = when === 'none' || state.birthOrder === 'none';
+    if (el.birthMonthField) el.birthMonthField.hidden = noBirth;
   }
 
   function paintInputs() {

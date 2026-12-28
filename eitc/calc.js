@@ -194,7 +194,7 @@
 
     var checks = [
       {
-        name: '소득요건 — 부부합산 연간 총소득 ' + fmtMan(t.incomeLimit) + '원 미만',
+        name: '소득요건 — ' + (typeKey === 'dual_earner' ? '부부합산 ' : '') + '연간 총소득 ' + fmtMan(t.incomeLimit) + '원 미만',
         detail: '내 총소득 ' + (totalIncome > 0 ? fmtWon(totalIncome) : '—')
           + (income > 0 && extra > 0 ? ' (총급여액 등 ' + fmtWon(income) + ' + 이자·배당·연금·기타 ' + fmtWon(extra) + ')' : ''),
         ok: income > 0 ? incomeOk : 'warn'

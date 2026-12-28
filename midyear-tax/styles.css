@@ -643,3 +643,6 @@ input:focus, select:focus {
 @media print {
   .app-header, .form-actions, .promo-card, .pk-theme-fab { display: none !important; }
 }
+
+/* hidden 속성이 display 규칙(.field label·.sub 등)보다 우선하도록 */
+[hidden] { display: none !important; }

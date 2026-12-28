@@ -146,7 +146,7 @@
       </span>
       <div class="brand-text">
         <h1>주휴·연장수당</h1>
-        <p>2026 최저시급 10,320원 · 주휴·야간·휴일</p>
+        <p id="headerSub">2026 최저시급 10,320원 · 주휴·야간·휴일</p>
       </div>
     </div>
     <div class="header-actions">
@@ -160,9 +160,9 @@
   <main id="main">
     <div class="ad-slot" data-ad-slot="top" aria-hidden="true" hidden></div>
 
-    <div class="rule-strip" role="note" aria-label="2026년 기준 요약">
-      <span class="rule-chip">2026</span>
-      <span class="rule-item">최저 <b>10,320원</b></span>
+    <div class="rule-strip" role="note" aria-label="2026년 기준 요약" id="ruleStrip">
+      <span class="rule-chip" id="ruleYear">2026</span>
+      <span class="rule-item">최저 <b id="ruleMinWage">10,320원</b></span>
       <span class="rule-dot" aria-hidden="true">·</span>
       <span class="rule-item">주휴 <b>15시간</b></span>
       <span class="rule-dot" aria-hidden="true">·</span>
@@ -192,7 +192,7 @@
           <span class="unit">원</span>
         </div>
         <div class="chips" role="group" aria-label="시급 빠른 선택">
-          <button type="button" data-wage="10320" class="is-active">최저 10,320</button>
+          <button type="button" data-wage="10320" class="is-active" id="minWageChip">최저 10,320</button>
           <button type="button" data-wage="12000">12,000</button>
           <button type="button" data-wage="15000">15,000</button>
           <button type="button" data-wage="20000">20,000</button>
@@ -389,11 +389,11 @@
       <details class="breakdown-box" open id="holidayTableBox">
         <summary>
           <span>주 소정근로시간별 주휴수당</span>
-          <span class="summary-hint">2026 최저시급</span>
+          <span class="summary-hint" id="holidayTableHint">2026 최저시급</span>
         </summary>
         <div class="table-wrap">
           <table class="data-table data-table--num" id="holidayTable">
-            <caption class="sr-only">2026년 최저시급 10,320원 기준 주휴수당</caption>
+            <caption class="sr-only" id="holidayTableCaption">2026년 최저시급 10,320원 기준 주휴수당</caption>
             <thead>
               <tr><th scope="col">주 소정근로</th><th scope="col">주휴시간</th><th scope="col">주휴수당</th><th scope="col">한 달(4.345주)</th></tr>
             </thead>
@@ -409,25 +409,25 @@
     <!-- ══════════ 기준 설명 ══════════ -->
     <section class="card">
       <div class="card-head">
-        <h2>2026년 최저임금과 주휴수당</h2>
-        <p class="card-sub">고용노동부 고시 제2025-47호 · 2026년 1월 1일~12월 31일 적용</p>
+        <h2 id="minWageCardTitle">2026년 최저임금과 주휴수당</h2>
+        <p class="card-sub" id="minWageCardSub">고용노동부 고시 제2025-47호 · 2026년 1월 1일~12월 31일 적용</p>
       </div>
       <div class="table-wrap">
         <table class="data-table">
-          <caption class="sr-only">2026년 최저임금</caption>
+          <caption class="sr-only" id="minWageCardCaption">2026년 최저임금</caption>
           <thead>
             <tr><th scope="col">구분</th><th scope="col">금액과 기준</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">시간급</th><td class="cell-wrap"><b>10,320원</b><small>모든 업종 동일하게 적용</small></td></tr>
-            <tr><th scope="row">일급</th><td class="cell-wrap"><b>82,560원</b><small>1일 8시간 기준</small></td></tr>
-            <tr><th scope="row">월급</th><td class="cell-wrap"><b>2,156,880원</b><small>주 40시간 · 월 209시간(유급주휴 8시간 포함)</small></td></tr>
-            <tr><th scope="row">수습 감액</th><td class="cell-wrap"><b>9,288원</b><small>1년 이상 계약 + 수습 3개월 이내, 최저임금의 10% 감액</small></td></tr>
+            <tr><th scope="row">시간급</th><td class="cell-wrap"><b id="mwHourly">10,320원</b><small>모든 업종 동일하게 적용</small></td></tr>
+            <tr><th scope="row">일급</th><td class="cell-wrap"><b id="mwDaily">82,560원</b><small>1일 8시간 기준</small></td></tr>
+            <tr><th scope="row">월급</th><td class="cell-wrap"><b id="mwMonthly">2,156,880원</b><small>주 40시간 · 월 209시간(유급주휴 8시간 포함)</small></td></tr>
+            <tr><th scope="row">수습 감액</th><td class="cell-wrap"><b id="mwProbation">9,288원</b><small>1년 이상 계약 + 수습 3개월 이내, 최저임금의 10% 감액</small></td></tr>
           </tbody>
         </table>
       </div>
       <ul class="tips">
-        <li><strong>주휴수당은 최저임금 비교에서 빠집니다.</strong> 유급휴일에 대한 임금이라 소정근로 시급과 따로 봅니다. 시급이 10,320원이면 주휴수당은 더 받아야 하고, ‘주휴 포함 시급 12,384원’처럼 적은 계약은 12,384원을 1.2로 나눈 기본시급이 10,320원 이상이면 적법합니다.</li>
+        <li id="minWageTip1"><strong>주휴수당은 최저임금 비교에서 빠집니다.</strong> 유급휴일에 대한 임금이라 소정근로 시급과 따로 봅니다. 시급이 10,320원이면 주휴수당은 더 받아야 하고, ‘주휴 포함 시급 12,384원’처럼 적은 계약은 12,384원을 1.2로 나눈 기본시급이 10,320원 이상이면 적법합니다.</li>
         <li><strong>주휴수당 조건은 두 가지</strong>입니다. 4주 평균 1주 소정근로시간 15시간 이상, 그리고 그 주 소정근로일 개근. 지각·조퇴·연차는 결근이 아닙니다.</li>
         <li><strong>5인 미만 사업장도 주휴수당은 줍니다.</strong> 근로기준법 시행령 별표 1에 제55조 제1항이 들어 있어 가산수당만 빠집니다.</li>
       </ul>

@@ -52,7 +52,7 @@
       'grossTotal', 'monthsNow', 'decisionTax', 'effectiveRate', 'rowLabor', 'rowPersonal',
       'rowNational', 'rowCard', 'rowBase', 'rowGrossTax', 'rowEarned', 'rowCredit', 'rowDecision',
       'creditKind', 'cmpA', 'cmpB', 'cmpAKicker', 'cmpABig', 'cmpABody', 'cmpBKicker', 'cmpBBig',
-      'cmpBBody', 'diffStrip', 'compareHint', 'scopeBody', 'spendLabel', 'appVersion'];
+      'cmpBBody', 'diffStrip', 'compareHint', 'scopeBody', 'spendLabel', 'appVersion', 'joinEndNote'];
     ids.forEach(function (id) { el[id] = $(id); });
   }
 
@@ -109,6 +109,11 @@
       chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-scenario') === state.scenario ? 'true' : 'false');
     }
     el.prevBlock.hidden = state.scenario !== 'move';
+    var join = state.scenario === 'join';
+    if (el.endMonth) el.endMonth.hidden = join;
+    var endLbl = document.querySelector('label[for="endMonth"]');
+    if (endLbl) endLbl.hidden = join;
+    if (el.joinEndNote) el.joinEndNote.hidden = !join;
     el.spendLabel.textContent = state.scenario === 'leave'
       ? '2. 근무기간에 쓴 돈 (1월~퇴사월)'
       : state.scenario === 'move'
@@ -135,7 +140,7 @@
     return {
       scenario: state.scenario,
       startMonth: Number(state.startMonth || 1),
-      endMonth: Number(state.endMonth || 12),
+      endMonth: state.scenario === 'join' ? 12 : Number(state.endMonth || 12),
       monthlyPay: state.monthlyPay,
       dependents: Number(state.dependents || 0),
       paidTax: paid,

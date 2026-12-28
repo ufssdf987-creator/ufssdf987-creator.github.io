@@ -169,7 +169,7 @@
 
 <main id="main" class="wrap">
   <section class="hero">
-    <p class="eyebrow">2026년 기준 · 소득세법 제47조·제134조</p>
+    <p class="eyebrow" id="eyebrow">2026년 기준 · 소득세법 제47조·제134조</p>
     <h1>일용직 일당<br>실수령 계산</h1>
     <p class="lede">일당과 근무일수만 넣으세요. 하루 <b>15만원을 빼고 남은 금액의 6%</b>에서 다시 <b>55%를 깎기 때문에 실제 소득세는 2.7%</b>(지방세까지 2.97%)입니다. 여기에 고용보험 0.9%와, 한 달을 넘겨 일했다면 국민연금·건강보험까지 빼고, 사장님이 쌓아 주는 <b>퇴직공제 8,700원</b>이 며칠치인지 함께 보여 줍니다.</p>
     <ul class="facts">
@@ -319,21 +319,21 @@
   <section class="card" aria-labelledby="insTitle">
     <div class="card-head">
       <h2 id="insTitle">4대보험과 퇴직공제, 누가 얼마</h2>
-      <span class="hint">2026년 요율 · 일용근로자 기준</span>
+      <span class="hint" id="insHint">2026년 요율 · 일용근로자 기준</span>
     </div>
     <div class="table-wrap">
       <table class="scope-table">
         <thead>
-          <tr><th scope="col">항목</th><th scope="col">2026년 요율</th><th scope="col">내 부담</th><th scope="col">1개월 미만</th></tr>
+          <tr><th scope="col">항목</th><th scope="col" id="rateColHead">2026년 요율</th><th scope="col">내 부담</th><th scope="col">1개월 미만</th></tr>
         </thead>
         <tbody>
           <tr><td>소득세</td><td>초과분 2.7%</td><td>공제</td><td>적용</td></tr>
           <tr><td>지방소득세</td><td>소득세의 10%</td><td>공제</td><td>적용</td></tr>
           <tr><td>고용보험</td><td>1.8% 중 0.9%</td><td>공제</td><td>적용(하루도)</td></tr>
           <tr><td>산재보험</td><td>업종별(건설 별도)</td><td>없음</td><td>적용(사업주 전액)</td></tr>
-          <tr><td>국민연금</td><td>9.5% 중 4.75% → 2027년 10% 중 5.0%</td><td>공제</td><td>제외</td></tr>
+          <tr><td>국민연금</td><td id="tbPension">9.5% 중 4.75% → 2027년 10% 중 5.0%</td><td>공제</td><td>제외</td></tr>
           <tr><td>건강보험</td><td>7.19% 중 3.595%</td><td>공제</td><td>제외</td></tr>
-          <tr><td>장기요양</td><td>건보료의 13.14%</td><td>공제</td><td>제외</td></tr>
+          <tr><td>장기요양</td><td id="tbLtc">건보료의 13.14%</td><td>공제</td><td>제외</td></tr>
           <tr><td>퇴직공제부금</td><td>1일 8,700원</td><td>없음</td><td>적립(사업주)</td></tr>
         </tbody>
       </table>

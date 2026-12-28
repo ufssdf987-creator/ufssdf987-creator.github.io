@@ -307,6 +307,7 @@
     el.exCount = $('#exCount');
     el.exReset = $('#exReset');
 
+    el.yearToggle = $('#yearToggle');
     el.themeBtn = $('#themeBtn');
     el.themeIcon = $('#themeIcon');
     el.installBtn = $('#installBtn');
@@ -342,6 +343,8 @@
       if (active) panel.removeAttribute('hidden');
       else panel.setAttribute('hidden', '');
     });
+    // 부부 몰아주기·제외·FAQ 탭은 기준 연도 선택의 영향을 받지 않으므로 연도 토글을 숨긴다
+    if (el.yearToggle) el.yearToggle.hidden = (name === 'couple' || name === 'guide');
     if (focus) map[name][0].focus();
     try {
       if (history.replaceState) history.replaceState(null, '', '#' + name);

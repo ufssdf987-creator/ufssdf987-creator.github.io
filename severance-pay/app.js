@@ -156,6 +156,8 @@
       }
       if (panel) panel.classList.toggle("is-active", onTab);
     });
+    var payYearNote = $("pay-year-note");
+    if (payYearNote) payYearNote.hidden = state.tab !== "pay";
     if (window.history && window.history.replaceState) {
       try { window.history.replaceState(null, "", "#" + state.tab); } catch (e) { /* 무시 */ }
     }
@@ -376,7 +378,7 @@
       return "";
     }
     lines.push("");
-    lines.push("2026년 기준 참고용 · 퇴직금·실업급여·주휴수당 계산기");
+    lines.push((state.year === 2027 ? "2027" : "2026") + "년 기준 참고용 · 퇴직금·실업급여·주휴수당 계산기");
     return lines.join("\n");
   }
 
@@ -458,6 +460,23 @@
     setText("year-note", y === 2027
       ? "2027년 기준: 최저임금 10,700원 · 2027.1.1 이후 이직자 구직급여 하한 68,480원(현행 상한 68,100원보다 높아 하한 우선 — 제46조 제2항)"
       : "2026년 기준: 최저임금 10,320원 · 구직급여 하한 66,048원 · 상한 68,100원");
+    var lead = $("job-lead");
+    if (lead) {
+      lead.innerHTML = y === 2027
+        ? "퇴직 전 평균임금의 <strong>60%</strong>를 받되, 2027년에는 하한이 <strong>68,480원</strong>으로 올라 현행 상한(68,100원)보다 높아 <strong>하루 68,480원</strong>이 기준이 돼요(제46조 제2항). 나이와 고용보험 가입기간으로 받는 날수가 달라집니다."
+        : "퇴직 전 평균임금의 <strong>60%</strong>를 받되, 2026년에는 <strong>하루 66,048원 ~ 68,100원</strong> 사이로 정해져요. 나이와 고용보험 가입기간으로 받는 날수가 달라집니다.";
+    }
+    var jFine = $("job-fine");
+    if (jFine) {
+      jFine.innerHTML = (y === 2027 ? "2027년 1월 1일 이후 이직자" : "2026년 1월 1일 이후 이직자") +
+        " 기준이에요. 신청 후 <b>7일 대기기간</b>이 지나야 지급이 시작되지만, 받는 날수(소정급여일수)에서 빠지지는 않습니다.";
+    }
+    var jWhy = $("job-why-minmax");
+    if (jWhy) {
+      jWhy.innerHTML = y === 2027
+        ? "<strong>2027년은 하한이 상한보다 높아요.</strong> 하한이 최저임금 10,700원 기준 68,480원으로 올라 현행 상한 68,100원을 넘습니다. 그래서 2027년 1월 1일 이후 이직자는 하루 8시간 기준 <b>68,480원</b>이 기준이 돼요(제46조 제2항)."
+        : "<strong>상한액과 하한액 차이가 작아요.</strong> 2026년은 하한이 66,048원, 상한이 68,100원이라 대부분 이 사이에서 정해집니다. 월급이 340만원을 넘으면 상한, 330만원 아래면 하한이 적용돼요.";
+    }
     var wkHelp = $("wk-hourly-help");
     if (wkHelp) wkHelp.textContent = y === 2027 ? "2027년 최저임금은 10,700원이에요." : "2026년 최저임금은 10,320원이에요.";
     var chip = $("wk-min-chip");

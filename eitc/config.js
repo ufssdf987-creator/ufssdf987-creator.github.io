@@ -3,7 +3,7 @@
  * 세법 수치는 calc.js 의 EITC.RULES 가 단일 출처입니다.
  */
 window.EITC_CONFIG = {
-  version: '1.0.0',
+  version: '1.0.1',
   verifiedAt: '2026-12-10',
   examples: {
     one_earner: {

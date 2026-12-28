@@ -121,6 +121,51 @@
     el.statDday.textContent = '—';
     el.warnList.hidden = true;
     el.warnList.innerHTML = '';
+    if (el.notApplicableNote) el.notApplicableNote.hidden = true;
+    lockInputs(false);
+  }
+
+  function lockInputs(disabled) {
+    if (!el.lockInputs) return;
+    el.lockInputs.forEach(function (i) { if (i) i.disabled = disabled; });
+  }
+
+  function renderNotApplicable(r) {
+    if (el.notApplicableNote) {
+      el.notApplicableNote.hidden = false;
+      el.notApplicableNote.innerHTML = '<b>근로기준법 제60조(연차유급휴가) 적용 대상이 아닙니다.</b> ' + r.reason
+        + '이라 발생 연차 0일 · 연차수당 0원으로 계산합니다. 연차는 근로계약이나 취업규칙에 따라 회사가 따로 줄 수 있습니다.';
+    }
+    el.payAmount.textContent = '0원';
+    el.paySub.textContent = '근로기준법 제60조 적용 대상 아님';
+    el.resultBadge.textContent = '연차 규정 미적용';
+    el.statAccrue.textContent = '0일';
+    el.statUsed.textContent = '0일';
+    el.statRemain.textContent = '0일';
+    el.statDday.textContent = '—';
+    el.insight.innerHTML = r.reason + '은 <strong>근로기준법 제60조(연차유급휴가) 적용 대상이 아닙니다</strong>. '
+      + '발생 연차 0일, 예상 연차수당 <strong>0원</strong>입니다. 연차·수당은 근로계약이나 취업규칙에서 정한 바에 따르므로 회사 규정을 확인하세요.';
+
+    if (r.warnings && r.warnings.length) {
+      el.warnList.hidden = false;
+      el.warnList.innerHTML = r.warnings.map(function (w) {
+        return '<li>' + w.replace(/^‍?/, '') + '</li>';
+      }).join('');
+    } else {
+      el.warnList.hidden = true;
+      el.warnList.innerHTML = '';
+    }
+
+    el.calcTable.innerHTML = r.rows.map(function (row) {
+      var cls = row[0] === '연차수당' ? ' class="is-total"' : '';
+      var note = row[2] ? '<span class="cell-note">' + row[2] + '</span>' : '';
+      return '<tr' + cls + '><th scope="row">' + row[0] + '</th><td><b>' + row[1] + '</b>' + note + '</td></tr>';
+    }).join('');
+    el.periodLine.textContent = '—';
+    el.nextLine.textContent = '—';
+    el.expiryLine.textContent = '—';
+    el.tenureLine.textContent = r.tenureYears + '년 ' + r.tenureMonths + '개월';
+    lockInputs(true);
   }
 
   function render(r) {
@@ -128,6 +173,13 @@
       renderEmpty((r && r.error) || '입사일을 넣으면 바로 계산됩니다.');
       return;
     }
+
+    if (r.applicable === false) {
+      renderNotApplicable(r);
+      return;
+    }
+    if (el.notApplicableNote) el.notApplicableNote.hidden = true;
+    lockInputs(false);
 
     el.payAmount.textContent = num(r.pay) + '원';
     if (r.remainingDays > 0) {
@@ -314,6 +366,8 @@
     el.insight = document.getElementById('insight');
     el.warnList = document.getElementById('warnList');
     el.calcTable = document.getElementById('calcTable');
+    el.notApplicableNote = document.getElementById('notApplicableNote');
+    el.lockInputs = [el.joinDate, el.baseDate, el.monthlyPay, el.monthlyHours, el.dailyHours, el.hourlyWage, el.usedDays, el.carryDays, el.retireDate];
     el.periodLine = document.getElementById('periodLine');
     el.nextLine = document.getElementById('nextLine');
     el.expiryLine = document.getElementById('expiryLine');

@@ -207,7 +207,8 @@
     h += '<option value="biz"' + (!isOther ? ' selected' : '') + '>사업소득 (3.3%)</option>';
     h += '<option value="other"' + (isOther ? ' selected' : '') + '>기타소득 (8.8%)</option>';
     h += '</select></label>';
-    h += '<label data-ind-wrap' + (isOther ? ' hidden' : '') + '>업종 (단순경비율)<select data-field="industryId">' + indOptions + '</select></label>';
+    var indLabel = mode === 'standard' ? '업종 (단순경비율 비교용)' : '업종 (단순경비율)';
+    h += '<label data-ind-wrap' + (isOther || mode === 'actual' ? ' hidden' : '') + '><span data-ind-label>' + indLabel + '</span><select data-field="industryId">' + indOptions + '</select></label>';
     h += '</div>';
     if (!isOther) {
       h += '<div class="row-mode" role="group" aria-label="경비 방식">';
@@ -333,6 +334,11 @@
         var parsed = MT.parseItem(it);
         $$('.row-mode .chip', row).forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-mode') === it.expenseMode)); });
         $$('[data-extra]', row).forEach(function (el) { el.hidden = el.getAttribute('data-extra') !== it.expenseMode; });
+        // 업종(단순경비율) 입력은 단순경비율에서만 계산에 쓰이므로 실제경비에서는 숨기고, 기준경비율에서는 비교용임을 밝힌다
+        var indWrap = row.querySelector('[data-ind-wrap]');
+        var indLbl = row.querySelector('[data-ind-label]');
+        if (indWrap) indWrap.hidden = it.expenseMode === 'actual';
+        if (indLbl) indLbl.textContent = it.expenseMode === 'standard' ? '업종 (단순경비율 비교용)' : '업종 (단순경비율)';
         refreshItemRow(row, parsed);
         save();
         compute();

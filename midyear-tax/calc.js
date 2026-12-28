@@ -150,7 +150,9 @@
   function compute(input) {
     input = input || {};
     var scenario = input.scenario === 'leave' || input.scenario === 'move' ? input.scenario : 'join';
-    var months = clampMonth(input.months || workMonths(input.startMonth || 1, input.endMonth || 12));
+    // 중도입사(join)는 입사한 해 12월까지 근무한 것으로 본다(종료 월 입력 없음).
+    var endMonth = scenario === 'join' ? 12 : (input.endMonth || 12);
+    var months = clampMonth(input.months || workMonths(input.startMonth || 1, endMonth));
     var monthlyPay = n(input.monthlyPay);
     var currentGross = monthlyPay * months;
     var prevGross = scenario === 'move' ? n(input.prevGross) : 0;

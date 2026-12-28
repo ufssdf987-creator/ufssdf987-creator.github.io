@@ -215,10 +215,14 @@
     var usedDays = Math.max(0, Number(inp.usedDays) || 0);
     var carryDays = Math.max(0, Number(inp.carryDays) || 0);
 
-    if (wageMode === 'monthly' && monthlyPay <= 0) {
+    var over5 = inp.over5 !== false;
+    var over15 = inp.over15 !== false;
+    var applicable = over5 && over15;
+
+    if (applicable && wageMode === 'monthly' && monthlyPay <= 0) {
       return { ok: false, error: '월 통상임금을 넣어 주세요. 기본급과 매달 고정으로 나오는 수당을 더한 금액입니다.' };
     }
-    if (wageMode === 'hourly' && hourlyWage <= 0) {
+    if (applicable && wageMode === 'hourly' && hourlyWage <= 0) {
       return { ok: false, error: '통상시급을 넣어 주세요. 급여명세서의 기본시급이 아니라 통상시급입니다.' };
     }
 
@@ -249,26 +253,79 @@
     var dday = retired ? null : diffDays(base, acc.periodEnd);
 
     // ── 경고·안내 ──
-    if (inp.over5 === false) {
+    if (!over5) {
       warnings.push('상시 근로자 5명 미만 사업장은 근로기준법 제60조가 적용되지 않습니다. 연차·수당은 근로계약이나 취업규칙에 따르므로 이 계산은 참고용입니다.');
     }
-    if (inp.over15 === false) {
+    if (!over15) {
       warnings.push('4주 동안을 평균해 1주 소정근로시간이 15시간 미만이면 연차유급휴가 규정이 적용되지 않습니다.');
     }
     if (timeWage > 0 && timeWage < minHourly) {
       warnings.push('통상시급 ' + fmtNum(timeWage) + '원은 ' + asOfYear + '년 최저임금 ' + fmtNum(minHourly) + '원보다 낮습니다. 통상임금에 고정수당이 빠지지 않았는지 확인하세요.');
     }
-    if (retired && inp.promote === 'done') {
-      warnings.push('퇴직으로 정산하는 미사용 연차에는 사용촉진(제61조)이 적용되지 않습니다. 남은 일수 전부가 수당 대상입니다.');
+    if (applicable) {
+      if (retired && inp.promote === 'done') {
+        warnings.push('퇴직으로 정산하는 미사용 연차에는 사용촉진(제61조)이 적용되지 않습니다. 남은 일수 전부가 수당 대상입니다.');
+      }
+      if (!retired && inp.promote === 'done') {
+        warnings.push('회사가 제61조에 따른 서면 사용촉진을 적법하게 마쳤다면, 사용기간이 끝난 연차는 수당을 청구하기 어렵습니다. 촉구서를 받은 날짜와 내용을 확인하세요.');
+      }
+      if (acc.mode === 'under1') {
+        warnings.push('입사 1년 미만은 1개월 개근마다 1일(최대 11일)이 발생하고, 입사일부터 1년이 지나면 남은 일수는 수당으로 정산됩니다.');
+      }
+      if (basis === 'fiscal') {
+        warnings.push('회계연도(1월 1일) 기준은 회사 취업규칙에 따라 첫해 일수를 비례 지급합니다. 부여일수가 다르면 회사 규정을 기준으로 삼으세요.');
+      }
     }
-    if (!retired && inp.promote === 'done') {
-      warnings.push('회사가 제61조에 따른 서면 사용촉진을 적법하게 마쳤다면, 사용기간이 끝난 연차는 수당을 청구하기 어렵습니다. 촉구서를 받은 날짜와 내용을 확인하세요.');
-    }
-    if (acc.mode === 'under1') {
-      warnings.push('입사 1년 미만은 1개월 개근마다 1일(최대 11일)이 발생하고, 입사일부터 1년이 지나면 남은 일수는 수당으로 정산됩니다.');
-    }
-    if (basis === 'fiscal') {
-      warnings.push('회계연도(1월 1일) 기준은 회사 취업규칙에 따라 첫해 일수를 비례 지급합니다. 부여일수가 다르면 회사 규정을 기준으로 삼으세요.');
+
+    // 근로기준법 제60조 적용 대상이 아니면 연차 0일 · 수당 0원
+    if (!applicable) {
+      var why = !over5 ? '상시 근로자 5명 미만 사업장' : '4주 평균 1주 소정근로시간 15시간 미만';
+      return {
+        ok: true,
+        applicable: false,
+        reason: why,
+        asOf: fmtDate(asOf),
+        joinDate: fmtDate(join),
+        retireDate: retired ? fmtDate(retire) : '',
+        retired: retired,
+        basis: basis,
+        promote: inp.promote === 'done' ? 'done' : 'none',
+        mode: acc.mode,
+        tenureYears: acc.years,
+        tenureMonths: acc.months % 12,
+        accrueDays: 0,
+        usedDays: 0,
+        carryDays: 0,
+        remainingDays: 0,
+        periodStart: '',
+        periodEnd: '',
+        periodStartKr: '',
+        periodEndKr: '',
+        nextAccrueDate: '',
+        nextAccrueDateKr: '',
+        dday: null,
+        wageMode: wageMode,
+        monthlyPay: monthlyPay,
+        monthlyHours: monthlyHours,
+        hourlyWage: hourlyWage,
+        dailyHours: dailyHours,
+        timeWage: timeWage,
+        dayWage: dayWage,
+        pay: 0,
+        expiryDate: '',
+        expiryDateKr: '',
+        warnings: warnings,
+        rows: [
+          ['적용 여부', '근로기준법 제60조 적용 대상 아님', why],
+          ['발생 연차일수', '0일', '연차유급휴가 규정 미적용'],
+          ['남은 연차', '0일', '정산 대상 아님'],
+          ['연차수당', '0원', '정산 대상 아님']
+        ],
+        yearTable: [],
+        minWageYear: asOfYear >= 2027 ? 2027 : 2026,
+        minHourly: minHourly,
+        minMonthly: minMonthly
+      };
     }
 
     var rows = [
@@ -304,6 +361,7 @@
 
     return {
       ok: true,
+      applicable: true,
       asOf: fmtDate(asOf),
       joinDate: fmtDate(join),
       retireDate: retired ? fmtDate(retire) : '',

@@ -39,7 +39,8 @@
       'rowWage', 'rowDays', 'rowGross', 'rowDeduction', 'rowBase', 'rowGrossTax', 'rowCredit',
       'rowIncomeTax', 'incomeTaxSmall', 'rowLocalTax', 'rowEmployment', 'rowPension', 'rowHealth',
       'rowTotal', 'rowNet', 'resultNote', 'smallNote', 'fundNote', 'appVersion',
-      'yearNote', 'rowPensionRate', 'rowHealthRate', 'minWageHint'].forEach(function (id) { el[id] = $(id); });
+      'yearNote', 'rowPensionRate', 'rowHealthRate', 'minWageHint',
+      'eyebrow', 'insHint', 'rateColHead', 'tbPension', 'tbLtc'].forEach(function (id) { el[id] = $(id); });
   }
 
   function load() {
@@ -107,6 +108,16 @@
     }
     if (el.rowPensionRate) el.rowPensionRate.textContent = y === '2027' ? '5.0%' : '4.75%';
     if (el.rowHealthRate) el.rowHealthRate.textContent = y === '2027' ? '3.595% · 장기요양 13.90%' : '3.595% · 장기요양 13.14%';
+    // 상단 eyebrow · 요율표 머리글·행도 기준 연도에 맞춰 바꾼다
+    if (el.eyebrow) el.eyebrow.textContent = y + '년 기준 · 소득세법 제47조·제134조';
+    if (el.insHint) el.insHint.textContent = y + '년 요율 · 일용근로자 기준';
+    if (el.rateColHead) el.rateColHead.textContent = y + '년 요율';
+    if (el.tbPension) {
+      el.tbPension.textContent = y === '2027'
+        ? '10% 중 5.0% (2026년 9.5% 중 4.75%)'
+        : '9.5% 중 4.75% → 2027년 10% 중 5.0%';
+    }
+    if (el.tbLtc) el.tbLtc.textContent = y === '2027' ? '건보료의 13.90%' : '건보료의 13.14%';
   }
 
   function render() {
