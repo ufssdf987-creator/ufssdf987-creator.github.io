@@ -225,15 +225,15 @@
         </div>
         <div class="field">
           <label for="posAvg">평균단가</label>
-          <div class="input-wrap"><input id="posAvg" type="number" inputmode="decimal" min="0" step="any" placeholder="72000" autocomplete="off"><span class="unit" id="posAvgUnit">원</span></div>
+          <div class="input-wrap"><input id="posAvg" type="text" inputmode="decimal" data-pk-money="dec" placeholder="72,000" autocomplete="off"><span class="unit" id="posAvgUnit">원</span></div>
         </div>
         <div class="field">
           <label for="posPrice">현재가</label>
-          <div class="input-wrap"><input id="posPrice" type="number" inputmode="decimal" min="0" step="any" placeholder="58400" autocomplete="off"><span class="unit" id="posPriceUnit">원</span></div>
+          <div class="input-wrap"><input id="posPrice" type="text" inputmode="decimal" data-pk-money="dec" placeholder="58,400" autocomplete="off"><span class="unit" id="posPriceUnit">원</span></div>
         </div>
         <div class="field" id="posFxField" hidden>
           <label for="posFx">환율 (원/달러)</label>
-          <div class="input-wrap"><input id="posFx" type="number" inputmode="decimal" min="0" step="any" placeholder="1450" autocomplete="off"><span class="unit">원</span></div>
+          <div class="input-wrap"><input id="posFx" type="text" inputmode="decimal" data-pk-money="dec" placeholder="1,450" autocomplete="off"><span class="unit">원</span></div>
           <span class="sub">해외 종목은 이 환율로 원화 환산 금액을 함께 보여줍니다.</span>
         </div>
       </div>
@@ -278,7 +278,7 @@
       <div class="fields" style="margin-top:12px">
         <div class="field" id="waterCashField">
           <label for="waterAddCash">추가 투입금</label>
-          <div class="input-wrap"><input id="waterAddCash" type="number" inputmode="decimal" min="0" step="any" placeholder="1000000" autocomplete="off"><span class="unit" id="waterCashUnit">원</span></div>
+          <div class="input-wrap"><input id="waterAddCash" type="text" inputmode="decimal" data-pk-money="dec" placeholder="1,000,000" autocomplete="off"><span class="unit" id="waterCashUnit">원</span></div>
           <span class="sub">현재가로 바로 매수한다고 보고, 매수 수수료를 함께 더합니다.</span>
         </div>
         <div class="field" id="waterQtyField" hidden>
@@ -288,7 +288,7 @@
         </div>
         <div class="field">
           <label for="waterTarget">목표가 <span class="opt">(선택)</span></label>
-          <div class="input-wrap"><input id="waterTarget" type="number" inputmode="decimal" min="0" step="any" placeholder="65000" autocomplete="off"><span class="unit" id="waterTargetUnit">원</span></div>
+          <div class="input-wrap"><input id="waterTarget" type="text" inputmode="decimal" data-pk-money="dec" placeholder="65,000" autocomplete="off"><span class="unit" id="waterTargetUnit">원</span></div>
           <span class="sub">비우면 기존 평단가(본전) 도달 시 손익을 보여줍니다.</span>
         </div>
       </div>
@@ -327,18 +327,18 @@
       <div class="ladder-inputs" id="ladInputs">
         <div class="ladder-row">
           <span class="ladder-step">1단계</span>
-          <div class="field"><label for="ladPx1">가격</label><div class="input-wrap"><input id="ladPx1" type="number" inputmode="decimal" min="0" step="any" placeholder="52560" autocomplete="off"><span class="unit lad-px-unit">원</span></div></div>
-          <div class="field"><label for="ladAmt1">투입금</label><div class="input-wrap"><input id="ladAmt1" type="number" inputmode="decimal" min="0" step="any" placeholder="1000000" autocomplete="off"><span class="unit lad-amt-unit">원</span></div></div>
+          <div class="field"><label for="ladPx1">가격</label><div class="input-wrap"><input id="ladPx1" type="text" inputmode="decimal" data-pk-money="dec" placeholder="52,560" autocomplete="off"><span class="unit lad-px-unit">원</span></div></div>
+          <div class="field"><label for="ladAmt1">투입금</label><div class="input-wrap"><input id="ladAmt1" type="text" inputmode="decimal" data-pk-money="dec" placeholder="1,000,000" autocomplete="off"><span class="unit lad-amt-unit">원</span></div></div>
         </div>
         <div class="ladder-row">
           <span class="ladder-step">2단계</span>
-          <div class="field"><label for="ladPx2">가격</label><div class="input-wrap"><input id="ladPx2" type="number" inputmode="decimal" min="0" step="any" placeholder="46720" autocomplete="off"><span class="unit lad-px-unit">원</span></div></div>
-          <div class="field"><label for="ladAmt2">투입금</label><div class="input-wrap"><input id="ladAmt2" type="number" inputmode="decimal" min="0" step="any" placeholder="1000000" autocomplete="off"><span class="unit lad-amt-unit">원</span></div></div>
+          <div class="field"><label for="ladPx2">가격</label><div class="input-wrap"><input id="ladPx2" type="text" inputmode="decimal" data-pk-money="dec" placeholder="46,720" autocomplete="off"><span class="unit lad-px-unit">원</span></div></div>
+          <div class="field"><label for="ladAmt2">투입금</label><div class="input-wrap"><input id="ladAmt2" type="text" inputmode="decimal" data-pk-money="dec" placeholder="1,000,000" autocomplete="off"><span class="unit lad-amt-unit">원</span></div></div>
         </div>
         <div class="ladder-row">
           <span class="ladder-step">3단계</span>
-          <div class="field"><label for="ladPx3">가격</label><div class="input-wrap"><input id="ladPx3" type="number" inputmode="decimal" min="0" step="any" placeholder="40880" autocomplete="off"><span class="unit lad-px-unit">원</span></div></div>
-          <div class="field"><label for="ladAmt3">투입금</label><div class="input-wrap"><input id="ladAmt3" type="number" inputmode="decimal" min="0" step="any" placeholder="1000000" autocomplete="off"><span class="unit lad-amt-unit">원</span></div></div>
+          <div class="field"><label for="ladPx3">가격</label><div class="input-wrap"><input id="ladPx3" type="text" inputmode="decimal" data-pk-money="dec" placeholder="40,880" autocomplete="off"><span class="unit lad-px-unit">원</span></div></div>
+          <div class="field"><label for="ladAmt3">투입금</label><div class="input-wrap"><input id="ladAmt3" type="text" inputmode="decimal" data-pk-money="dec" placeholder="1,000,000" autocomplete="off"><span class="unit lad-amt-unit">원</span></div></div>
         </div>
       </div>
       <p class="sub">기본값은 현재가 기준 <b>-10%, -20%, -30%</b> 가격입니다. 각 단계 가격에서 그 금액만큼 매수한다고 보고, 그 단계까지 누적한 새 평단·본전 상승률·그 가격에서의 평가손익을 아래 표에 쌓습니다.</p>
@@ -372,7 +372,7 @@
       <div class="fields" style="margin-top:4px">
         <div class="field field--full">
           <label for="swReinvest">손절 후 새 종목에 재투입할 금액 <span class="opt">(비우면 매도 실수령금 전액)</span></label>
-          <div class="input-wrap"><input id="swReinvest" type="number" inputmode="decimal" min="0" step="any" placeholder="비우면 전액 재투입" autocomplete="off"><span class="unit" id="swReinvestUnit">원</span></div>
+          <div class="input-wrap"><input id="swReinvest" type="text" inputmode="decimal" data-pk-money="dec" placeholder="비우면 전액 재투입" autocomplete="off"><span class="unit" id="swReinvestUnit">원</span></div>
           <span class="sub">매도 실수령금 = 평가금액 − 매도 수수료 − 거래세. 일부만 넣으면 필요 수익률이 그만큼 높아집니다.</span>
         </div>
       </div>

@@ -239,7 +239,7 @@
             <span class="badge-soft" id="grossBadge">0원</span>
           </div>
           <div class="input-wrap">
-            <input id="inGross" type="number" inputmode="numeric" min="0" max="200000000" step="1000000" value="" placeholder="예: 40,000,000" autocomplete="off">
+            <input id="inGross" type="text" inputmode="numeric" data-pk-money="int" value="" placeholder="예: 40,000,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="총급여 빠른 선택">
@@ -290,7 +290,7 @@
             <label class="field-label" for="inWithheld">기납부세액 <small>소득세 + 지방소득세</small></label>
           </div>
           <div class="input-wrap">
-            <input id="inWithheld" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="" placeholder="예: 1,200,000" autocomplete="off">
+            <input id="inWithheld" type="text" inputmode="numeric" data-pk-money="int" value="" placeholder="예: 1,200,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips chips-3" role="group" aria-label="기납부세액 도우미">
@@ -312,7 +312,7 @@
             <span class="badge-soft" id="cardCreditBadge">0원</span>
           </div>
           <div class="input-wrap">
-            <input id="inCardCredit" type="number" inputmode="numeric" min="0" max="100000000" step="100000" value="" placeholder="0" autocomplete="off">
+            <input id="inCardCredit" type="text" inputmode="numeric" data-pk-money="int" value="" placeholder="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="신용카드 사용액 빠른 선택">
@@ -329,7 +329,7 @@
             <span class="badge-soft" id="cardCheckBadge">0원</span>
           </div>
           <div class="input-wrap">
-            <input id="inCardCheck" type="number" inputmode="numeric" min="0" max="100000000" step="100000" value="" placeholder="0" autocomplete="off">
+            <input id="inCardCheck" type="text" inputmode="numeric" data-pk-money="int" value="" placeholder="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="체크카드 사용액 빠른 선택">
@@ -347,7 +347,7 @@
             <span class="badge-soft" id="rentBadge">0원</span>
           </div>
           <div class="input-wrap">
-            <input id="inRent" type="number" inputmode="numeric" min="0" max="20000000" step="100000" value="" placeholder="0" autocomplete="off">
+            <input id="inRent" type="text" inputmode="numeric" data-pk-money="int" value="" placeholder="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="월세 빠른 선택">
@@ -365,7 +365,7 @@
             <span class="badge-soft" id="pensionBadge">0원</span>
           </div>
           <div class="input-wrap">
-            <input id="inPension" type="number" inputmode="numeric" min="0" max="9000000" step="100000" value="" placeholder="0" autocomplete="off">
+            <input id="inPension" type="text" inputmode="numeric" data-pk-money="int" value="" placeholder="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="연금저축 납입액 빠른 선택">
@@ -383,7 +383,7 @@
             <span class="badge-soft" id="donationBadge">0원</span>
           </div>
           <div class="input-wrap">
-            <input id="inDonation" type="number" inputmode="numeric" min="0" max="20000000" step="100000" value="" placeholder="0" autocomplete="off">
+            <input id="inDonation" type="text" inputmode="numeric" data-pk-money="int" value="" placeholder="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="고향사랑기부금 빠른 선택">
@@ -402,7 +402,7 @@
             <span>총급여로 자동 계산 (국민연금 4.75%·건강 3.595%·장기요양 0.4724%·고용 0.9%)</span>
           </label>
           <div class="input-wrap input-wrap-sm" id="insuranceWrap" hidden>
-            <input id="inInsurance" type="number" inputmode="numeric" min="0" max="20000000" step="10000" value="" placeholder="0" autocomplete="off" aria-label="4대보험료 근로자 부담 연간">
+            <input id="inInsurance" type="text" inputmode="numeric" data-pk-money="int" value="" placeholder="0" autocomplete="off" aria-label="4대보험료 근로자 부담 연간">
             <span class="unit">원 / 연</span>
           </div>
           <p class="field-help">급여명세서의 국민연금·건강보험·장기요양·고용보험 근로자 부담분을 12개월 더한 금액입니다. 자동 계산은 과세급여를 기준으로 한 추정치입니다.</p>
@@ -561,7 +561,7 @@
             <span class="badge-soft" id="simPensionBadge">0원</span>
           </div>
           <div class="input-wrap">
-            <input id="inSimPension" type="number" inputmode="numeric" min="0" max="9000000" step="100000" value="" placeholder="0" autocomplete="off">
+            <input id="inSimPension" type="text" inputmode="numeric" data-pk-money="int" value="" placeholder="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="연금 추가 납입 빠른 선택">
@@ -578,7 +578,7 @@
             <span class="badge-soft" id="simDonationBadge">0원</span>
           </div>
           <div class="input-wrap">
-            <input id="inSimDonation" type="number" inputmode="numeric" min="0" max="20000000" step="100000" value="" placeholder="0" autocomplete="off">
+            <input id="inSimDonation" type="text" inputmode="numeric" data-pk-money="int" value="" placeholder="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="고향사랑 추가 기부 빠른 선택">

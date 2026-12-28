@@ -263,7 +263,7 @@
             <span class="badge-soft" id="hourlyBadge">0원</span>
           </div>
           <div class="input-wrap">
-            <input id="inHourly" type="number" inputmode="numeric" min="0" max="1000000" step="10" value="" placeholder="예: 10,320" autocomplete="off">
+            <input id="inHourly" type="text" inputmode="numeric" data-pk-money="int" value="" placeholder="예: 10,320" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="시급 빠른 선택">
@@ -504,7 +504,7 @@
             <span class="badge-soft" id="dayBadge">0원</span>
           </div>
           <div class="input-wrap">
-            <input id="inDayGross" type="number" inputmode="numeric" min="0" max="200000000" step="1000000" value="" placeholder="예: 40,000,000" autocomplete="off">
+            <input id="inDayGross" type="text" inputmode="numeric" data-pk-money="int" value="" placeholder="예: 40,000,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="본업 총급여 빠른 선택">
@@ -521,7 +521,7 @@
               <label class="field-label" for="inSideMonthly">부업 월 수입</label>
             </div>
             <div class="input-wrap">
-              <input id="inSideMonthly" type="number" inputmode="numeric" min="0" max="20000000" step="100000" value="" placeholder="예: 1,000,000" autocomplete="off">
+              <input id="inSideMonthly" type="text" inputmode="numeric" data-pk-money="int" value="" placeholder="예: 1,000,000" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
@@ -587,7 +587,7 @@
         <details class="mini-box">
           <summary>본업에서 미리 낸 세금 직접 입력 <span class="summary-hint" id="dayWithheldHint">자동 추정</span></summary>
           <div class="input-wrap input-wrap-sm">
-            <input id="inDayWithheld" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="" placeholder="0" autocomplete="off" aria-label="본업 기납부세액">
+            <input id="inDayWithheld" type="text" inputmode="numeric" data-pk-money="int" value="" placeholder="0" autocomplete="off" aria-label="본업 기납부세액">
             <span class="unit">원 / 연</span>
           </div>
           <p class="field-help">급여명세서의 소득세+지방소득세를 12개월 더한 금액입니다. 비우면 같은 조건 근로자의 세금으로 추정합니다.</p>

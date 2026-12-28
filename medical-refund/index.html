@@ -230,14 +230,14 @@
           <div class="field">
             <label class="field-label" for="benefitInpatient">급여 입원 본인부담금</label>
             <div class="input-wrap">
-              <input id="benefitInpatient" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="5200000" autocomplete="off">
+              <input id="benefitInpatient" type="text" inputmode="numeric" data-pk-money="int" value="5,200,000" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
           <div class="field">
             <label class="field-label" for="benefitOutpatient">급여 외래 본인부담금</label>
             <div class="input-wrap">
-              <input id="benefitOutpatient" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="800000" autocomplete="off">
+              <input id="benefitOutpatient" type="text" inputmode="numeric" data-pk-money="int" value="800,000" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
@@ -248,14 +248,14 @@
           <div class="field">
             <label class="field-label" for="nbInpatient">비급여 입원</label>
             <div class="input-wrap">
-              <input id="nbInpatient" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="1200000" autocomplete="off">
+              <input id="nbInpatient" type="text" inputmode="numeric" data-pk-money="int" value="1,200,000" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
           <div class="field">
             <label class="field-label" for="nbOutpatient">비급여 외래</label>
             <div class="input-wrap">
-              <input id="nbOutpatient" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="600000" autocomplete="off">
+              <input id="nbOutpatient" type="text" inputmode="numeric" data-pk-money="int" value="600,000" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
@@ -268,7 +268,7 @@
             <span class="badge-soft" id="excludedBadge">0원</span>
           </div>
           <div class="input-wrap input-wrap-sm">
-            <input id="excluded" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="0" autocomplete="off" aria-describedby="excludedHelp">
+            <input id="excluded" type="text" inputmode="numeric" data-pk-money="int" value="0" autocomplete="off" aria-describedby="excludedHelp">
             <span class="unit">원</span>
           </div>
           <p class="field-help" id="excludedHelp">위 급여 본인부담금 안에 <strong>2·3인실 상급병실료, 선별급여, 추나요법</strong>처럼 상한제에서 빠지는 금액이 섞여 있으면 여기에 넣으세요. 모르면 0원으로 두세요.</p>
@@ -315,7 +315,7 @@
                 <span class="badge-soft" id="prepaidBadge">0원</span>
               </div>
               <div class="input-wrap input-wrap-sm">
-                <input id="prepaid" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="0" autocomplete="off">
+                <input id="prepaid" type="text" inputmode="numeric" data-pk-money="int" value="0" autocomplete="off">
                 <span class="unit">원</span>
               </div>
               <p class="field-help">한 병원에서 낸 본인부담금이 그해 최고상한액(843만원)을 넘어 <strong>병원이 공단에 청구해 준 금액</strong>입니다. 요양병원은 사전급여 대상이 아니며, 120일 초과로 상한액이 올라가면 이 돈을 환수당할 수 있습니다.</p>
@@ -447,7 +447,7 @@
             <span class="badge-soft" id="refPremiumBadge">142,000원</span>
           </div>
           <div class="input-wrap">
-            <input id="refPremium" type="number" inputmode="numeric" min="0" max="1000000" step="1000" value="142000" autocomplete="off">
+            <input id="refPremium" type="text" inputmode="numeric" data-pk-money="int" value="142,000" autocomplete="off">
             <span class="unit">원 / 월</span>
           </div>
           <div class="chips" role="group" aria-label="월 보험료 빠른 선택">

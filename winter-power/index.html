@@ -284,7 +284,7 @@
         <div class="field" id="billField" hidden>
           <label class="field-label" for="billInput">이번 달 청구 금액</label>
           <div class="input-wrap">
-            <input id="billInput" type="number" inputmode="numeric" min="0" max="9999999" step="10" value="70640" autocomplete="off" aria-describedby="billHelp">
+            <input id="billInput" type="text" inputmode="numeric" data-pk-money="int" value="70,640" autocomplete="off" aria-describedby="billHelp">
             <span class="unit">원</span>
           </div>
           <p class="field-help" id="billHelp">부가세·전력기금이 포함된 결제 금액을 넣으면 사용량을 거꾸로 계산해요.</p>

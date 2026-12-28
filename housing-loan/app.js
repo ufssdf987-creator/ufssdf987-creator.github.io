@@ -5,6 +5,71 @@
 (function () {
   'use strict';
 
+  /* ── PK-COMMA v1 (2026-12-28): 금액 입력칸 천 단위 콤마 ─────────────
+     · HTML: input[data-pk-money="int|dec"] — int는 정수만, dec는 소수점 보존
+     · 화면 표시만 콤마(1,234,567) · 상태·계산에는 콤마 없는 숫자만 넘긴다
+     · .value 대입(초기·예시·복원·초기화)은 자동으로 콤마 표시
+     · 캐럿은 '앞의 숫자(소수점 포함) 개수' 기준으로 유지한다 */
+  function pkCommaFormat(v, allowDec) {
+    var s = String(v == null ? '' : v);
+    if (allowDec) {
+      s = s.replace(/[^0-9.]/g, '');
+      var dot = s.indexOf('.');
+      var head = (dot < 0 ? s : s.slice(0, dot)).replace(/^0+(?=\d)/, '');
+      var frac = dot < 0 ? null : s.slice(dot + 1).replace(/\./g, '');
+      if (head) head = head.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      if (frac != null) return (head || '0') + '.' + frac;
+      return head;
+    }
+    var d = s.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '');
+    return d ? d.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '';
+  }
+  function pkRawNum(v) { return String(v == null ? '' : v).replace(/,/g, ''); }
+  function pkFormatInput(el) {
+    var mode = el && el.getAttribute ? el.getAttribute('data-pk-money') : null;
+    if (!mode) return el ? String(el.value == null ? '' : el.value) : '';
+    var allowDec = mode === 'dec';
+    var oldVal = String(el.value == null ? '' : el.value);
+    var caret = null;
+    try { if (typeof el.selectionStart === 'number' && document.activeElement === el) caret = el.selectionStart; } catch (e) { /* ignore */ }
+    var sigOf = function (t) { return allowDec ? String(t).replace(/[^0-9.]/g, '').length : String(t).replace(/[^0-9]/g, '').length; };
+    var sigBefore = caret == null ? null : sigOf(oldVal.slice(0, caret));
+    var formatted = pkCommaFormat(oldVal, allowDec);
+    if (formatted !== oldVal) {
+      el.value = formatted;
+      if (caret != null) {
+        var pos = 0, seen = 0;
+        while (pos < formatted.length && seen < sigBefore) {
+          var ch = formatted.charAt(pos);
+          if (allowDec ? ((ch >= '0' && ch <= '9') || ch === '.') : (ch >= '0' && ch <= '9')) seen++;
+          pos++;
+        }
+        try { el.setSelectionRange(pos, pos); } catch (e) { /* ignore */ }
+      }
+    }
+    return pkRawNum(formatted);
+  }
+  (function pkInstallCommaInputs() {
+    if (typeof HTMLInputElement === 'undefined' || typeof document === 'undefined') return;
+    try {
+      var desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+      if (!desc || !desc.set || !desc.get || desc.set.__pkComma) return;
+      var pkSetter = function (v) {
+        var mode = this.getAttribute && this.getAttribute('data-pk-money');
+        if (mode) v = pkCommaFormat(v, mode === 'dec');
+        desc.set.call(this, v);
+      };
+      pkSetter.__pkComma = true;
+      Object.defineProperty(HTMLInputElement.prototype, 'value', {
+        configurable: true, enumerable: desc.enumerable, get: desc.get, set: pkSetter
+      });
+      document.addEventListener('input', function (e) {
+        var t = e.target;
+        if (t && t.getAttribute && t.getAttribute('data-pk-money')) pkFormatInput(t);
+      }, true);
+    } catch (e) { /* 구형 브라우저는 콤마 없이 동작 */ }
+  })();
+
   var H = window.HousingCalc;
   var CFG = window.APP_CONFIG || {};
   if (!H) {
@@ -42,7 +107,7 @@
 
   function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
   function readNum(input, fallback, min, max) {
-    var v = parseFloat(input.value);
+    var v = parseFloat(pkRawNum(input.value));
     if (!isFinite(v)) return fallback;
     return clamp(v, min, max);
   }
@@ -263,7 +328,7 @@
   function updateRangeFill(range) {
     if (!range) return;
     var min = Number(range.min || 0), max = Number(range.max || 100);
-    var p = max > min ? ((Number(range.value) - min) / (max - min)) * 100 : 0;
+    var p = max > min ? ((Number(pkRawNum(range.value)) - min) / (max - min)) * 100 : 0;
     range.style.setProperty('--fill', p + '%');
   }
 
@@ -849,14 +914,14 @@
   /* ── 이벤트 ───────────────────────────────────────────── */
   function bindScoreEvents() {
     el.houseYears.addEventListener('input', function () {
-      var v = parseFloat(el.houseYears.value);
+      var v = parseFloat(pkRawNum(el.houseYears.value));
       state.score.houseYears = isFinite(v) ? clamp(v, 0, 40) : 0;
       el.houseRange.value = String(clamp(state.score.houseYears, 0, 20));
       updateRangeFill(el.houseRange);
       refresh();
     });
     el.houseRange.addEventListener('input', function () {
-      state.score.houseYears = Number(el.houseRange.value);
+      state.score.houseYears = Number(pkRawNum(el.houseRange.value));
       el.houseYears.value = String(state.score.houseYears);
       updateRangeFill(el.houseRange);
       refresh();
@@ -889,14 +954,14 @@
       refresh();
     });
     el.accountYears.addEventListener('input', function () {
-      var v = parseFloat(el.accountYears.value);
+      var v = parseFloat(pkRawNum(el.accountYears.value));
       state.score.accountYears = isFinite(v) ? clamp(v, 0, 40) : 0;
       el.accountRange.value = String(clamp(state.score.accountYears, 0, 20));
       updateRangeFill(el.accountRange);
       refresh();
     });
     el.accountRange.addEventListener('input', function () {
-      state.score.accountYears = Number(el.accountRange.value);
+      state.score.accountYears = Number(pkRawNum(el.accountRange.value));
       el.accountYears.value = String(state.score.accountYears);
       updateRangeFill(el.accountRange);
       refresh();
@@ -916,7 +981,7 @@
       refresh();
     });
     el.spouseYears.addEventListener('input', function () {
-      var v = parseFloat(el.spouseYears.value);
+      var v = parseFloat(pkRawNum(el.spouseYears.value));
       state.score.spouseYears = isFinite(v) ? clamp(v, 0, 40) : 0;
       refresh();
     });
@@ -959,7 +1024,7 @@
       refresh();
     });
     el.income.addEventListener('input', function () {
-      var v = parseFloat(el.income.value);
+      var v = parseFloat(pkRawNum(el.income.value));
       state.loan.income = isFinite(v) ? clamp(v, 0, 300000000) : 0;
       $$('.chips [data-income]').forEach(function (b) {
         b.classList.toggle('is-active', Number(b.getAttribute('data-income')) === state.loan.income);
@@ -974,17 +1039,17 @@
       });
     });
     el.spouseIncome.addEventListener('input', function () {
-      var v = parseFloat(el.spouseIncome.value);
+      var v = parseFloat(pkRawNum(el.spouseIncome.value));
       state.loan.spouseIncome = isFinite(v) ? clamp(v, 0, 300000000) : 0;
       refresh();
     });
     el.netAssets.addEventListener('input', function () {
-      var v = parseFloat(el.netAssets.value);
+      var v = parseFloat(pkRawNum(el.netAssets.value));
       state.loan.netAssets = isFinite(v) ? clamp(v, 0, 2000000000) : 0;
       refresh();
     });
     el.price.addEventListener('input', function () {
-      var v = parseFloat(el.price.value);
+      var v = parseFloat(pkRawNum(el.price.value));
       state.loan.price = isFinite(v) ? clamp(v, 0, 3000000000) : 0;
       refresh();
     });
@@ -993,7 +1058,7 @@
       refresh();
     });
     el.loanAmount.addEventListener('input', function () {
-      var v = parseFloat(el.loanAmount.value);
+      var v = parseFloat(pkRawNum(el.loanAmount.value));
       state.loan.amount = isFinite(v) ? clamp(v, 0, 500000000) : 0;
       refresh();
     });
@@ -1010,7 +1075,7 @@
       toast('한도 ' + wonShort(cap.cap) + '을 넣었어요.');
     });
     el.termSel.addEventListener('change', function () {
-      state.loan.term = parseInt(el.termSel.value, 10) || 30;
+      state.loan.term = parseInt(pkRawNum(el.termSel.value), 10) || 30;
       refresh();
     });
     el.manualRate.addEventListener('change', function () {
@@ -1020,7 +1085,7 @@
       refresh();
     });
     el.rateInput.addEventListener('input', function () {
-      var v = parseFloat(el.rateInput.value);
+      var v = parseFloat(pkRawNum(el.rateInput.value));
       state.loan.manualRateValue = isFinite(v) ? clamp(v, 0.5, 15) : 2.65;
       refresh();
     });

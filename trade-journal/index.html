@@ -246,7 +246,7 @@
       <div class="fields" style="margin-top:12px">
         <div class="field">
           <label for="riskSeed">총 계좌 시드</label>
-          <div class="input-wrap"><input id="riskSeed" type="number" inputmode="numeric" min="0" step="1" placeholder="10000000" autocomplete="off"><span class="unit">원</span></div>
+          <div class="input-wrap"><input id="riskSeed" type="text" inputmode="numeric" data-pk-money="int" placeholder="10,000,000" autocomplete="off"><span class="unit">원</span></div>
         </div>
         <div class="field">
           <label for="riskPct">1회 최대 허용 손실</label>
@@ -260,21 +260,21 @@
         </div>
         <div class="field">
           <label for="riskEntry">진입가 (매수가)</label>
-          <div class="input-wrap"><input id="riskEntry" type="number" inputmode="decimal" min="0" step="any" placeholder="10000" autocomplete="off"><span class="unit" id="riskEntryUnit">원</span></div>
+          <div class="input-wrap"><input id="riskEntry" type="text" inputmode="decimal" data-pk-money="dec" placeholder="10,000" autocomplete="off"><span class="unit" id="riskEntryUnit">원</span></div>
         </div>
         <div class="field">
           <label for="riskStop">손절가</label>
-          <div class="input-wrap"><input id="riskStop" type="number" inputmode="decimal" min="0" step="any" placeholder="9500" autocomplete="off"><span class="unit" id="riskStopUnit">원</span></div>
+          <div class="input-wrap"><input id="riskStop" type="text" inputmode="decimal" data-pk-money="dec" placeholder="9,500" autocomplete="off"><span class="unit" id="riskStopUnit">원</span></div>
           <span class="sub">진입가보다 낮아야 합니다.</span>
         </div>
         <div class="field">
           <label for="riskTarget">목표가</label>
-          <div class="input-wrap"><input id="riskTarget" type="number" inputmode="decimal" min="0" step="any" placeholder="11000" autocomplete="off"><span class="unit" id="riskTargetUnit">원</span></div>
+          <div class="input-wrap"><input id="riskTarget" type="text" inputmode="decimal" data-pk-money="dec" placeholder="11,000" autocomplete="off"><span class="unit" id="riskTargetUnit">원</span></div>
           <span class="sub">진입가보다 높아야 손익비(R:R)가 나옵니다.</span>
         </div>
         <div class="field" id="riskFxField" hidden>
           <label for="riskFx">환율 (원/달러)</label>
-          <div class="input-wrap"><input id="riskFx" type="number" inputmode="decimal" min="0" step="any" placeholder="1450" autocomplete="off"><span class="unit">원</span></div>
+          <div class="input-wrap"><input id="riskFx" type="text" inputmode="decimal" data-pk-money="dec" placeholder="1,450" autocomplete="off"><span class="unit">원</span></div>
           <span class="sub">해외 종목은 이 환율로 원화 환산해 비중을 계산합니다.</span>
         </div>
       </div>
@@ -634,11 +634,11 @@
           </div>
           <div class="field">
             <label for="tfEntry">매수가</label>
-            <div class="input-wrap"><input id="tfEntry" type="number" inputmode="decimal" min="0" step="any" placeholder="0" autocomplete="off"><span class="unit" id="tfEntryUnit">원</span></div>
+            <div class="input-wrap"><input id="tfEntry" type="text" inputmode="decimal" data-pk-money="dec" placeholder="0" autocomplete="off"><span class="unit" id="tfEntryUnit">원</span></div>
           </div>
           <div class="field">
             <label for="tfExit">매도가</label>
-            <div class="input-wrap"><input id="tfExit" type="number" inputmode="decimal" min="0" step="any" placeholder="0" autocomplete="off"><span class="unit" id="tfExitUnit">원</span></div>
+            <div class="input-wrap"><input id="tfExit" type="text" inputmode="decimal" data-pk-money="dec" placeholder="0" autocomplete="off"><span class="unit" id="tfExitUnit">원</span></div>
           </div>
           <div class="field">
             <label for="tfQty">수량</label>
@@ -646,11 +646,11 @@
           </div>
           <div class="field">
             <label for="tfStop">손절가 <span class="opt">(선택 · R배수 계산)</span></label>
-            <div class="input-wrap"><input id="tfStop" type="number" inputmode="decimal" min="0" step="any" placeholder="비우면 R배수 없음" autocomplete="off"><span class="unit" id="tfStopUnit">원</span></div>
+            <div class="input-wrap"><input id="tfStop" type="text" inputmode="decimal" data-pk-money="dec" placeholder="비우면 R배수 없음" autocomplete="off"><span class="unit" id="tfStopUnit">원</span></div>
           </div>
           <div class="field" id="tfFxField" hidden>
             <label for="tfFx">환율 (원/달러)</label>
-            <div class="input-wrap"><input id="tfFx" type="number" inputmode="decimal" min="0" step="any" placeholder="1450" autocomplete="off"><span class="unit">원</span></div>
+            <div class="input-wrap"><input id="tfFx" type="text" inputmode="decimal" data-pk-money="dec" placeholder="1,450" autocomplete="off"><span class="unit">원</span></div>
             <span class="sub">해외 종목은 이 환율로 원화 손익을 계산합니다.</span>
           </div>
         </div>
@@ -685,11 +685,11 @@
             <div class="fields" style="margin-top:10px">
               <div class="field">
                 <label for="tfFeeManual">실제 수수료 <span class="opt">(매수+매도 합계)</span></label>
-                <div class="input-wrap"><input id="tfFeeManual" type="number" inputmode="decimal" min="0" step="any" placeholder="0" autocomplete="off"><span class="unit" id="tfFeeManualUnit">원</span></div>
+                <div class="input-wrap"><input id="tfFeeManual" type="text" inputmode="decimal" data-pk-money="dec" placeholder="0" autocomplete="off"><span class="unit" id="tfFeeManualUnit">원</span></div>
               </div>
               <div class="field">
                 <label for="tfTaxManual">실제 세금 <span class="opt">(매도 거래세 등)</span></label>
-                <div class="input-wrap"><input id="tfTaxManual" type="number" inputmode="decimal" min="0" step="any" placeholder="0" autocomplete="off"><span class="unit" id="tfTaxManualUnit">원</span></div>
+                <div class="input-wrap"><input id="tfTaxManual" type="text" inputmode="decimal" data-pk-money="dec" placeholder="0" autocomplete="off"><span class="unit" id="tfTaxManualUnit">원</span></div>
               </div>
             </div>
           </div>

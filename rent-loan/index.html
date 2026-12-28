@@ -199,7 +199,7 @@
             <span class="badge-soft" id="cvDiffBadge">전환 대상 2억 7,000만원</span>
           </div>
           <div class="input-wrap">
-            <input id="cvJeonse" type="number" inputmode="numeric" min="0" max="3000000000" step="1000000" value="300000000" autocomplete="off" aria-describedby="cvHelp">
+            <input id="cvJeonse" type="text" inputmode="numeric" data-pk-money="int" value="300,000,000" autocomplete="off" aria-describedby="cvHelp">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="전세보증금 빠른 선택">
@@ -217,7 +217,7 @@
             <span class="badge-soft" id="cvDiffAmount">2억 7,000만원 전환</span>
           </div>
           <div class="input-wrap input-wrap-sm">
-            <input id="cvDeposit" type="number" inputmode="numeric" min="0" max="3000000000" step="1000000" value="30000000" autocomplete="off">
+            <input id="cvDeposit" type="text" inputmode="numeric" data-pk-money="int" value="30,000,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="남길 보증금 빠른 선택">
@@ -233,7 +233,7 @@
         <div class="field" id="cvMonthlyField" hidden>
           <label class="field-label" for="cvMonthly">현재 월세</label>
           <div class="input-wrap input-wrap-sm">
-            <input id="cvMonthly" type="number" inputmode="numeric" min="0" max="20000000" step="10000" value="950000" autocomplete="off">
+            <input id="cvMonthly" type="text" inputmode="numeric" data-pk-money="int" value="950,000" autocomplete="off">
             <span class="unit">원 / 월</span>
           </div>
           <p class="field-help">월세에서 전세로 바꿀 때는 위 전세보증금은 결과로 계산됩니다.</p>
@@ -420,7 +420,7 @@
             <span class="badge-soft" id="cmpGapBadge">월세와 2억 7,000만원 차이</span>
           </div>
           <div class="input-wrap">
-            <input id="cmpJeonse" type="number" inputmode="numeric" min="0" max="3000000000" step="1000000" value="300000000" autocomplete="off">
+            <input id="cmpJeonse" type="text" inputmode="numeric" data-pk-money="int" value="300,000,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="전세보증금 빠른 선택">
@@ -438,7 +438,7 @@
             <button type="button" class="link-btn" id="fillButimok">버팀목 한도로 채우기</button>
           </div>
           <div class="input-wrap">
-            <input id="cmpLoan" type="number" inputmode="numeric" min="0" max="3000000000" step="1000000" value="120000000" autocomplete="off">
+            <input id="cmpLoan" type="text" inputmode="numeric" data-pk-money="int" value="120,000,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <p class="field-help" id="cmpLoanHelp">전세대출은 이자만 내고 만기에 보증금으로 원금을 돌려받는 구조로 계산합니다.</p>
@@ -471,7 +471,7 @@
             <div class="field" style="margin-top:0">
               <label class="field-label" for="cmpIncome">부부합산 연소득</label>
               <div class="input-wrap input-wrap-sm">
-                <input id="cmpIncome" type="number" inputmode="numeric" min="0" max="200000000" step="1000000" value="45000000" autocomplete="off">
+                <input id="cmpIncome" type="text" inputmode="numeric" data-pk-money="int" value="45,000,000" autocomplete="off">
                 <span class="unit">원</span>
               </div>
               <div class="chips" role="group" aria-label="연소득 빠른 선택">
@@ -511,14 +511,14 @@
           <div class="field">
             <label class="field-label" for="cmpDeposit">월세보증금</label>
             <div class="input-wrap input-wrap-sm">
-              <input id="cmpDeposit" type="number" inputmode="numeric" min="0" max="3000000000" step="1000000" value="30000000" autocomplete="off">
+              <input id="cmpDeposit" type="text" inputmode="numeric" data-pk-money="int" value="30,000,000" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
           <div class="field">
             <label class="field-label" for="cmpRent">월세</label>
             <div class="input-wrap input-wrap-sm">
-              <input id="cmpRent" type="number" inputmode="numeric" min="0" max="20000000" step="10000" value="950000" autocomplete="off">
+              <input id="cmpRent" type="text" inputmode="numeric" data-pk-money="int" value="950,000" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
@@ -671,7 +671,7 @@
         <div class="field">
           <label class="field-label" for="lnPrincipal">대출금</label>
           <div class="input-wrap">
-            <input id="lnPrincipal" type="number" inputmode="numeric" min="0" max="3000000000" step="1000000" value="300000000" autocomplete="off">
+            <input id="lnPrincipal" type="text" inputmode="numeric" data-pk-money="int" value="300,000,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="대출금 빠른 선택">
@@ -719,7 +719,7 @@
         <div class="field">
           <label class="field-label" for="lnIncome">연소득 <small>DSR 참고용</small></label>
           <div class="input-wrap input-wrap-sm">
-            <input id="lnIncome" type="number" inputmode="numeric" min="0" max="500000000" step="1000000" value="60000000" autocomplete="off">
+            <input id="lnIncome" type="text" inputmode="numeric" data-pk-money="int" value="60,000,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <p class="field-help">첫해 원리금 상환액을 연소득으로 나눈 DSR(참고)을 함께 보여 드립니다. 실제 심사는 모든 대출을 합산합니다.</p>

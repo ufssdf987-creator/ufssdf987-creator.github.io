@@ -287,7 +287,7 @@
             <span class="badge-soft" id="lpMonthlyBadge">총 납입 3,000만원</span>
           </div>
           <div class="input-wrap">
-            <input id="lpMonthly" type="number" inputmode="numeric" min="1000" max="700000" step="10000" value="500000" autocomplete="off" aria-describedby="lpMonthlyHelp">
+            <input id="lpMonthly" type="text" inputmode="numeric" data-pk-money="int" value="500,000" autocomplete="off" aria-describedby="lpMonthlyHelp">
             <span class="unit">원 / 월</span>
           </div>
           <div class="chips" id="lpChips" role="group" aria-label="월 납입액 빠른 선택">
@@ -454,7 +454,7 @@
           <div>
             <label class="field-label" for="lpHouseIncome">가구 월소득</label>
             <div class="input-wrap input-wrap-sm">
-              <input id="lpHouseIncome" type="number" inputmode="numeric" min="0" max="100000000" step="100000" value="6000000" autocomplete="off">
+              <input id="lpHouseIncome" type="text" inputmode="numeric" data-pk-money="int" value="6,000,000" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
@@ -672,7 +672,7 @@
             <span class="badge-soft" id="hdMonthlyBadge">5년 총 3,000만원</span>
           </div>
           <div class="input-wrap">
-            <input id="hdMonthly" type="number" inputmode="numeric" min="20000" max="700000" step="10000" value="500000" autocomplete="off">
+            <input id="hdMonthly" type="text" inputmode="numeric" data-pk-money="int" value="500,000" autocomplete="off">
             <span class="unit">원 / 월</span>
           </div>
           <div class="chips" role="group" aria-label="월 납입액 빠른 선택">

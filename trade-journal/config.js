@@ -3,7 +3,7 @@
  * 법령·세율은 calc.js 가 단일 출처입니다. 이 파일은 버전·검증일·제휴 설정만 둡니다.
  */
 window.TRADE_JOURNAL_CONFIG = {
-  version: '1.0.0',
+  version: '1.0.1',
   verifiedAt: '2026-12-27',
   siteUrl: 'https://ufssdf987-creator.github.io/trade-journal/',
   storageKey: 'tradeJournal.v1',

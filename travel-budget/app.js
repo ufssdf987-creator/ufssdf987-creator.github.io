@@ -5,6 +5,71 @@
 (function () {
   'use strict';
 
+  /* ── PK-COMMA v1 (2026-12-28): 금액 입력칸 천 단위 콤마 ─────────────
+     · HTML: input[data-pk-money="int|dec"] — int는 정수만, dec는 소수점 보존
+     · 화면 표시만 콤마(1,234,567) · 상태·계산에는 콤마 없는 숫자만 넘긴다
+     · .value 대입(초기·예시·복원·초기화)은 자동으로 콤마 표시
+     · 캐럿은 '앞의 숫자(소수점 포함) 개수' 기준으로 유지한다 */
+  function pkCommaFormat(v, allowDec) {
+    var s = String(v == null ? '' : v);
+    if (allowDec) {
+      s = s.replace(/[^0-9.]/g, '');
+      var dot = s.indexOf('.');
+      var head = (dot < 0 ? s : s.slice(0, dot)).replace(/^0+(?=\d)/, '');
+      var frac = dot < 0 ? null : s.slice(dot + 1).replace(/\./g, '');
+      if (head) head = head.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      if (frac != null) return (head || '0') + '.' + frac;
+      return head;
+    }
+    var d = s.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '');
+    return d ? d.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '';
+  }
+  function pkRawNum(v) { return String(v == null ? '' : v).replace(/,/g, ''); }
+  function pkFormatInput(el) {
+    var mode = el && el.getAttribute ? el.getAttribute('data-pk-money') : null;
+    if (!mode) return el ? String(el.value == null ? '' : el.value) : '';
+    var allowDec = mode === 'dec';
+    var oldVal = String(el.value == null ? '' : el.value);
+    var caret = null;
+    try { if (typeof el.selectionStart === 'number' && document.activeElement === el) caret = el.selectionStart; } catch (e) { /* ignore */ }
+    var sigOf = function (t) { return allowDec ? String(t).replace(/[^0-9.]/g, '').length : String(t).replace(/[^0-9]/g, '').length; };
+    var sigBefore = caret == null ? null : sigOf(oldVal.slice(0, caret));
+    var formatted = pkCommaFormat(oldVal, allowDec);
+    if (formatted !== oldVal) {
+      el.value = formatted;
+      if (caret != null) {
+        var pos = 0, seen = 0;
+        while (pos < formatted.length && seen < sigBefore) {
+          var ch = formatted.charAt(pos);
+          if (allowDec ? ((ch >= '0' && ch <= '9') || ch === '.') : (ch >= '0' && ch <= '9')) seen++;
+          pos++;
+        }
+        try { el.setSelectionRange(pos, pos); } catch (e) { /* ignore */ }
+      }
+    }
+    return pkRawNum(formatted);
+  }
+  (function pkInstallCommaInputs() {
+    if (typeof HTMLInputElement === 'undefined' || typeof document === 'undefined') return;
+    try {
+      var desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+      if (!desc || !desc.set || !desc.get || desc.set.__pkComma) return;
+      var pkSetter = function (v) {
+        var mode = this.getAttribute && this.getAttribute('data-pk-money');
+        if (mode) v = pkCommaFormat(v, mode === 'dec');
+        desc.set.call(this, v);
+      };
+      pkSetter.__pkComma = true;
+      Object.defineProperty(HTMLInputElement.prototype, 'value', {
+        configurable: true, enumerable: desc.enumerable, get: desc.get, set: pkSetter
+      });
+      document.addEventListener('input', function (e) {
+        var t = e.target;
+        if (t && t.getAttribute && t.getAttribute('data-pk-money')) pkFormatInput(t);
+      }, true);
+    } catch (e) { /* 구형 브라우저는 콤마 없이 동작 */ }
+  })();
+
   var C = window.TravelBudgetCalc;
   var CFG = window.APP_CONFIG || {};
   if (!C) {
@@ -51,7 +116,7 @@
   }
 
   function readNum(input, fallback, min, max) {
-    var v = parseFloat(input.value);
+    var v = parseFloat(pkRawNum(input.value));
     if (!isFinite(v)) return fallback;
     return clamp(v, min, max);
   }
@@ -894,7 +959,7 @@
       var key = pair[0], input = pair[1];
       input.addEventListener('input', function () {
         if (key === 'childRate') {
-          state.childRate = clamp(parseFloat(input.value) || 0, 0, 200);
+          state.childRate = clamp(parseFloat(pkRawNum(input.value)) || 0, 0, 200);
         } else {
           state[key] = readNum(input, 0, 0, MAX[key] || 100000000);
         }
@@ -903,7 +968,7 @@
     });
 
     el.inFx.addEventListener('input', function () {
-      var v = parseFloat(el.inFx.value);
+      var v = parseFloat(pkRawNum(el.inFx.value));
       if (isFinite(v) && v > 0) { state.fxKrw = clamp(v, 0.0001, 100000); state.fxAuto = false; }
       refresh();
     });
@@ -925,7 +990,7 @@
       });
     });
     el.inCashShare.addEventListener('input', function () {
-      var v = parseFloat(el.inCashShare.value);
+      var v = parseFloat(pkRawNum(el.inCashShare.value));
       if (!isFinite(v)) return;
       state.cashShare = clamp(Math.round(v), 0, 100);
       refresh();
@@ -933,7 +998,7 @@
     [['airportRate', el.inAirportRate], ['bankRate', el.inBankRate], ['privateRate', el.inPrivateRate]].forEach(function (pair) {
       var key = pair[0], input = pair[1];
       input.addEventListener('input', function () {
-        state[key] = clamp(parseFloat(input.value) || 0, 0, 100);
+        state[key] = clamp(parseFloat(pkRawNum(input.value)) || 0, 0, 100);
         refresh();
       });
     });

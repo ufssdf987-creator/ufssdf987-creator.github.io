@@ -310,7 +310,7 @@
             <span class="badge-soft" id="crIncomeBadge">4,800만원</span>
           </div>
           <div class="input-wrap">
-            <input id="crIncome" type="number" inputmode="numeric" min="0" max="1000000000" step="1000000" value="48000000" autocomplete="off">
+            <input id="crIncome" type="text" inputmode="numeric" data-pk-money="int" value="48,000,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="소득 빠른 선택">
@@ -329,7 +329,7 @@
             <span class="badge-soft" id="crPensionBadge">600만원</span>
           </div>
           <div class="input-wrap">
-            <input id="crPension" type="number" inputmode="numeric" min="0" max="100000000000" step="100000" value="6000000" autocomplete="off">
+            <input id="crPension" type="text" inputmode="numeric" data-pk-money="int" value="6,000,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="연금저축 납입액 빠른 선택">
@@ -347,7 +347,7 @@
             <span class="badge-soft" id="crIrpBadge">300만원</span>
           </div>
           <div class="input-wrap">
-            <input id="crIrp" type="number" inputmode="numeric" min="0" max="100000000000" step="100000" value="3000000" autocomplete="off">
+            <input id="crIrp" type="text" inputmode="numeric" data-pk-money="int" value="3,000,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="IRP 납입액 빠른 선택">
@@ -365,7 +365,7 @@
             <span class="badge-soft" id="crIsaBadge">없음</span>
           </div>
           <div class="input-wrap">
-            <input id="crIsa" type="number" inputmode="numeric" min="0" max="100000000000" step="1000000" value="0" autocomplete="off">
+            <input id="crIsa" type="text" inputmode="numeric" data-pk-money="int" value="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="ISA 전환금액 빠른 선택">
@@ -383,7 +383,7 @@
             <span class="badge-soft" id="crTaxBeforeBadge">모름</span>
           </div>
           <div class="input-wrap">
-            <input id="crTaxBefore" type="number" inputmode="numeric" min="0" max="1000000000" step="10000" value="0" autocomplete="off">
+            <input id="crTaxBefore" type="text" inputmode="numeric" data-pk-money="int" value="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <p class="field-help">연말정산에서 다른 공제를 다 받은 뒤 <strong>남은 소득세</strong>입니다. 넣으면 이 금액을 넘는 세액공제는 잘려 나가는 것까지 반영합니다. 모르면 비워 두세요.</p>
@@ -534,7 +534,7 @@
             <span class="badge-soft" id="cbBudgetBadge">900만원</span>
           </div>
           <div class="input-wrap">
-            <input id="cbBudget" type="number" inputmode="numeric" min="0" max="100000000000" step="100000" value="9000000" autocomplete="off">
+            <input id="cbBudget" type="text" inputmode="numeric" data-pk-money="int" value="9,000,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="연 납입 가능액 빠른 선택">
@@ -685,7 +685,7 @@
             <span class="badge-soft" id="pnBalanceBadge">1억원</span>
           </div>
           <div class="input-wrap">
-            <input id="pnBalance" type="number" inputmode="numeric" min="0" max="100000000000" step="1000000" value="100000000" autocomplete="off">
+            <input id="pnBalance" type="text" inputmode="numeric" data-pk-money="int" value="100,000,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="연초 평가액 빠른 선택">
@@ -735,7 +735,7 @@
             <span class="badge-soft" id="pnWithdrawBadge">1,200만원</span>
           </div>
           <div class="input-wrap">
-            <input id="pnWithdraw" type="number" inputmode="numeric" min="0" max="100000000000" step="1000000" value="12000000" autocomplete="off">
+            <input id="pnWithdraw" type="text" inputmode="numeric" data-pk-money="int" value="12,000,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="인출액 빠른 선택">
@@ -753,7 +753,7 @@
             <span class="badge-soft" id="pnNonTaxableBadge">없음</span>
           </div>
           <div class="input-wrap">
-            <input id="pnNonTaxable" type="number" inputmode="numeric" min="0" max="100000000000" step="1000000" value="0" autocomplete="off">
+            <input id="pnNonTaxable" type="text" inputmode="numeric" data-pk-money="int" value="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <p class="field-help">세액공제를 받지 않은 납입액(한도 초과분 등)은 꺼낼 때 세금이 없고, <strong>가장 먼저</strong> 나간 것으로 봅니다.</p>
@@ -765,7 +765,7 @@
             <span class="badge-soft" id="pnOtherBadge">없음</span>
           </div>
           <div class="input-wrap">
-            <input id="pnOther" type="number" inputmode="numeric" min="0" max="100000000000" step="1000000" value="0" autocomplete="off">
+            <input id="pnOther" type="text" inputmode="numeric" data-pk-money="int" value="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <p class="field-help">다른 연금저축·IRP에서 올해 받는 연금입니다. <strong>1,500만원</strong> 기준을 판단할 때 합산합니다(퇴직금 연금은 제외).</p>

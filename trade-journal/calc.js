@@ -54,7 +54,7 @@
 
   /* ── 정수 도우미 ─────────────────────────────────────────── */
   function toNum(v) {
-    var n = Number(v);
+    var n = Number(String(v == null ? '' : v).replace(/,/g, ''));
     return isFinite(n) ? n : 0;
   }
   function toInt(v) {

@@ -292,7 +292,7 @@
             <span class="badge-soft" id="flightBadge">45만원</span>
           </div>
           <div class="input-wrap">
-            <input id="inFlight" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="450000" autocomplete="off">
+            <input id="inFlight" type="text" inputmode="numeric" data-pk-money="int" value="450,000" autocomplete="off">
             <span class="unit">원 / 1인</span>
           </div>
           <div class="chips" role="group" aria-label="항공권 빠른 선택">
@@ -318,7 +318,7 @@
               <span class="badge-soft" id="hotelBadge">16만원</span>
             </div>
             <div class="input-wrap">
-              <input id="inHotelNight" type="number" inputmode="numeric" min="0" max="10000000" step="10000" value="160000" autocomplete="off">
+              <input id="inHotelNight" type="text" inputmode="numeric" data-pk-money="int" value="160,000" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
@@ -363,7 +363,7 @@
           </div>
           <div class="input-wrap">
             <span class="unit unit-prefix" id="fxUnitLabel">100엔 =</span>
-            <input id="inFx" type="number" inputmode="decimal" min="0.0001" max="100000" step="0.1" value="818.6" autocomplete="off">
+            <input id="inFx" type="text" inputmode="decimal" data-pk-money="dec" value="818.6" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips chips-3" role="group" aria-label="현지 통화 선택" id="currencyChips">
@@ -387,7 +387,7 @@
             <span class="badge-soft" id="foodBadge">4.5만원</span>
           </div>
           <div class="input-wrap">
-            <input id="inFood" type="number" inputmode="numeric" min="0" max="1000000" step="1000" value="45000" autocomplete="off">
+            <input id="inFood" type="text" inputmode="numeric" data-pk-money="int" value="45,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="식비 빠른 선택">
@@ -404,7 +404,7 @@
             <span class="badge-soft" id="transitBadge">1.2만원</span>
           </div>
           <div class="input-wrap">
-            <input id="inTransit" type="number" inputmode="numeric" min="0" max="1000000" step="1000" value="12000" autocomplete="off">
+            <input id="inTransit" type="text" inputmode="numeric" data-pk-money="int" value="12,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="교통비 빠른 선택">
@@ -421,7 +421,7 @@
             <span class="badge-soft" id="sightBadge">1.2만원</span>
           </div>
           <div class="input-wrap">
-            <input id="inSight" type="number" inputmode="numeric" min="0" max="1000000" step="1000" value="12000" autocomplete="off">
+            <input id="inSight" type="text" inputmode="numeric" data-pk-money="int" value="12,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <p class="field-help">테마파크·미술관처럼 하루에 몰아 쓰는 날은 그날 기준으로 넣고, 안 가는 날은 0원으로 두면 정확해집니다.</p>
@@ -433,7 +433,7 @@
               <label class="field-label" for="inShopping">쇼핑·기념품 <small>1인 총액</small></label>
             </div>
             <div class="input-wrap">
-              <input id="inShopping" type="number" inputmode="numeric" min="0" max="10000000" step="10000" value="0" autocomplete="off">
+              <input id="inShopping" type="text" inputmode="numeric" data-pk-money="int" value="0" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
@@ -442,7 +442,7 @@
               <label class="field-label" for="inBuffer">예비비 <small>전체 총액</small></label>
             </div>
             <div class="input-wrap">
-              <input id="inBuffer" type="number" inputmode="numeric" min="0" max="10000000" step="10000" value="0" autocomplete="off">
+              <input id="inBuffer" type="text" inputmode="numeric" data-pk-money="int" value="0" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
@@ -667,7 +667,7 @@
           </div>
           <div class="input-wrap">
             <span class="unit unit-prefix">$</span>
-            <input id="inDutyUsd" type="number" inputmode="numeric" min="0" max="100000" step="50" value="600" autocomplete="off">
+            <input id="inDutyUsd" type="text" inputmode="numeric" data-pk-money="int" value="600" autocomplete="off">
             <span class="unit">USD</span>
           </div>
           <div class="chips" role="group" aria-label="면세 구매액 빠른 선택">
@@ -685,7 +685,7 @@
           </div>
           <div class="input-wrap">
             <span class="unit unit-prefix">$1 =</span>
-            <input id="inUsdKrw" type="number" inputmode="numeric" min="500" max="3000" step="10" value="1450" autocomplete="off">
+            <input id="inUsdKrw" type="text" inputmode="numeric" data-pk-money="int" value="1,450" autocomplete="off">
             <span class="unit">원</span>
           </div>
         </div>

@@ -3,7 +3,7 @@
  * AdSense slot IDs stay empty until the site is approved; empty slots stay hidden.
  */
 window.APP_CONFIG = {
-  version: '1.0.0',
+  version: '1.0.1',
   siteName: 'Compound Interest & FIRE Calculator',
   siteUrl: 'https://ufssdf987-creator.github.io/en/compound/',
 

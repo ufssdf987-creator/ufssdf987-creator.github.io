@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.3',
+  version: '1.0.4',
   siteName: '2026 알바·투잡 실수령 & N잡 세금 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/alba-twojob/',
 

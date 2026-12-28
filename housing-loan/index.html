@@ -389,14 +389,14 @@
           <div class="field">
             <label class="field-label" for="income" id="incomeLabel">본인 연소득</label>
             <div class="input-wrap input-wrap-sm">
-              <input id="income" type="number" inputmode="numeric" min="0" max="300000000" step="1000000" value="60000000" autocomplete="off">
+              <input id="income" type="text" inputmode="numeric" data-pk-money="int" value="60,000,000" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
           <div class="field">
             <label class="field-label" for="netAssets">부부 순자산</label>
             <div class="input-wrap input-wrap-sm">
-              <input id="netAssets" type="number" inputmode="numeric" min="0" max="2000000000" step="10000000" value="250000000" autocomplete="off">
+              <input id="netAssets" type="text" inputmode="numeric" data-pk-money="int" value="250,000,000" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
@@ -415,7 +415,7 @@
           <span class="toggle-text">맞벌이 (부부 모두 소득)<small>합산 2억원, 각자 1억 3,000만원 이하</small></span>
         </label>
         <div class="input-wrap input-wrap-sm" id="spouseField" hidden>
-          <input id="spouseIncome" type="number" inputmode="numeric" min="0" max="300000000" step="1000000" value="40000000" autocomplete="off" aria-label="배우자 연소득">
+          <input id="spouseIncome" type="text" inputmode="numeric" data-pk-money="int" value="40,000,000" autocomplete="off" aria-label="배우자 연소득">
           <span class="unit">원</span>
         </div>
 
@@ -423,7 +423,7 @@
           <div class="field">
             <label class="field-label" for="price" id="priceLabel">집값(평가액)</label>
             <div class="input-wrap input-wrap-sm">
-              <input id="price" type="number" inputmode="numeric" min="0" max="3000000000" step="10000000" value="500000000" autocomplete="off">
+              <input id="price" type="text" inputmode="numeric" data-pk-money="int" value="500,000,000" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
@@ -449,7 +449,7 @@
             <button type="button" class="link-btn" id="fillMax">최대 한도로 채우기</button>
           </div>
           <div class="input-wrap">
-            <input id="loanAmount" type="number" inputmode="numeric" min="0" max="500000000" step="1000000" value="350000000" autocomplete="off" aria-describedby="loanHelp">
+            <input id="loanAmount" type="text" inputmode="numeric" data-pk-money="int" value="350,000,000" autocomplete="off" aria-describedby="loanHelp">
             <span class="unit">원</span>
           </div>
           <p class="field-help" id="loanHelp">한도를 넘으면 실제 심사 금액으로 줄어들 수 있습니다.</p>

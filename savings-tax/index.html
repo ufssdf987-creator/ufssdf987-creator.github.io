@@ -199,7 +199,7 @@
             <span class="badge-soft" id="mtAmountBadge">총 납입 360만원</span>
           </div>
           <div class="input-wrap">
-            <input id="mtAmount" type="number" inputmode="numeric" min="0" max="10000000000" step="10000" value="300000" autocomplete="off" aria-describedby="mtAmountHelp">
+            <input id="mtAmount" type="text" inputmode="numeric" data-pk-money="int" value="300,000" autocomplete="off" aria-describedby="mtAmountHelp">
             <span class="unit" id="mtAmountUnit">원 / 월</span>
           </div>
           <div class="chips" id="mtChipsInst" role="group" aria-label="월 납입액 빠른 선택">
@@ -396,7 +396,7 @@
             <span class="badge-soft" id="cmpTotalBadge">월 100만원 × 12개월</span>
           </div>
           <div class="input-wrap">
-            <input id="cmpTotal" type="number" inputmode="numeric" min="0" max="10000000000" step="1000000" value="12000000" autocomplete="off">
+            <input id="cmpTotal" type="text" inputmode="numeric" data-pk-money="int" value="12,000,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="총납입액 빠른 선택">
@@ -569,7 +569,7 @@
             <span class="badge-soft" id="glTargetBadge">1,000만원</span>
           </div>
           <div class="input-wrap">
-            <input id="glTarget" type="number" inputmode="numeric" min="0" max="100000000000" step="1000000" value="10000000" autocomplete="off">
+            <input id="glTarget" type="text" inputmode="numeric" data-pk-money="int" value="10,000,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="목표 금액 빠른 선택">

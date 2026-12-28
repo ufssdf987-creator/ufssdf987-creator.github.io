@@ -199,7 +199,7 @@
             <span class="badge-soft" id="hsAmountBadge">10만원</span>
           </div>
           <div class="input-wrap">
-            <input id="hsAmount" type="number" inputmode="numeric" min="0" max="20000000" step="10000" value="100000" autocomplete="off">
+            <input id="hsAmount" type="text" inputmode="numeric" data-pk-money="int" value="100,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="기부 금액 빠른 선택">
@@ -219,7 +219,7 @@
             <span class="badge-soft" id="hsPriorBadge">0원</span>
           </div>
           <div class="input-wrap">
-            <input id="hsPrior" type="number" inputmode="numeric" min="0" max="20000000" step="10000" value="0" autocomplete="off">
+            <input id="hsPrior" type="text" inputmode="numeric" data-pk-money="int" value="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <p class="field-help">여러 지자체에 나눠 기부해도 합산합니다. 10만원 구간은 1년에 한 번만 적용되므로, 이미 10만원을 냈다면 이번 기부는 다음 구간(40%)부터 계산됩니다.</p>
@@ -231,7 +231,7 @@
             <span class="badge-soft" id="hsIncomeTaxBadge">150만원</span>
           </div>
           <div class="input-wrap">
-            <input id="hsIncomeTax" type="number" inputmode="numeric" min="0" max="200000000" step="100000" value="1500000" autocomplete="off">
+            <input id="hsIncomeTax" type="text" inputmode="numeric" data-pk-money="int" value="1,500,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="산출세액 빠른 선택">
@@ -362,7 +362,7 @@
             <span class="badge-soft" id="alSalaryBadge">5,000만원</span>
           </div>
           <div class="input-wrap">
-            <input id="alSalary" type="number" inputmode="numeric" min="0" max="300000000" step="1000000" value="50000000" autocomplete="off">
+            <input id="alSalary" type="text" inputmode="numeric" data-pk-money="int" value="50,000,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="총급여 빠른 선택">
@@ -381,7 +381,7 @@
             <span class="badge-soft" id="alPoliticalBadge">0원</span>
           </div>
           <div class="input-wrap">
-            <input id="alPolitical" type="number" inputmode="numeric" min="0" max="50000000" step="10000" value="0" autocomplete="off">
+            <input id="alPolitical" type="text" inputmode="numeric" data-pk-money="int" value="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <p class="field-help">10만원까지 100/110, 10만원 초과 3,000만원까지 15%, 3,000만원 초과분 25%. <strong>본인이 낸 것만</strong> 공제되고 한도는 근로소득금액입니다.</p>
@@ -393,7 +393,7 @@
             <span class="badge-soft" id="alHometownBadge">0원</span>
           </div>
           <div class="input-wrap">
-            <input id="alHometown" type="number" inputmode="numeric" min="0" max="20000000" step="10000" value="0" autocomplete="off">
+            <input id="alHometown" type="text" inputmode="numeric" data-pk-money="int" value="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <p class="field-help">10만원까지 100/110, 10만~20만원 40%, 20만원 초과 15%(특별재난지역 30%). 이월공제가 없습니다.</p>
@@ -406,7 +406,7 @@
               <span class="badge-soft" id="alSpecialBadge">0원</span>
             </div>
             <div class="input-wrap">
-              <input id="alSpecial" type="number" inputmode="numeric" min="0" max="50000000" step="10000" value="0" autocomplete="off">
+              <input id="alSpecial" type="text" inputmode="numeric" data-pk-money="int" value="0" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
@@ -416,7 +416,7 @@
               <span class="badge-soft" id="alGeneralBadge">0원</span>
             </div>
             <div class="input-wrap">
-              <input id="alGeneral" type="number" inputmode="numeric" min="0" max="50000000" step="10000" value="3000000" autocomplete="off">
+              <input id="alGeneral" type="text" inputmode="numeric" data-pk-money="int" value="3,000,000" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
@@ -428,7 +428,7 @@
             <span class="badge-soft" id="alReligionBadge">0원</span>
           </div>
           <div class="input-wrap">
-            <input id="alReligion" type="number" inputmode="numeric" min="0" max="50000000" step="10000" value="0" autocomplete="off">
+            <input id="alReligion" type="text" inputmode="numeric" data-pk-money="int" value="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <p class="field-help">종교단체 기부가 있으면 일반기부금 한도가 <strong>소득금액의 10% + min(20%, 종교단체 외 기부금)</strong>으로 바뀝니다. 종교단체에만 냈다면 사실상 10%가 한도입니다.</p>
@@ -543,7 +543,7 @@
             <span class="badge-soft" id="ztIncomeTaxBadge">150만원</span>
           </div>
           <div class="input-wrap">
-            <input id="ztIncomeTax" type="number" inputmode="numeric" min="0" max="200000000" step="100000" value="1500000" autocomplete="off">
+            <input id="ztIncomeTax" type="text" inputmode="numeric" data-pk-money="int" value="1,500,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="산출세액 빠른 선택">
@@ -561,7 +561,7 @@
             <span class="badge-soft" id="ztOtherBadge">80만원</span>
           </div>
           <div class="input-wrap">
-            <input id="ztOther" type="number" inputmode="numeric" min="0" max="200000000" step="100000" value="800000" autocomplete="off">
+            <input id="ztOther" type="text" inputmode="numeric" data-pk-money="int" value="800,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <p class="field-help">근로소득세액공제, 자녀세액공제, 연금계좌세액공제, 특별세액공제(보험료·의료비·교육비·월세)를 합친 금액입니다. 홈택스 <strong>연말정산 미리보기</strong>에서 확인할 수 있습니다.</p>
@@ -574,7 +574,7 @@
               <span class="badge-soft" id="ztHometownBadge">10만원</span>
             </div>
             <div class="input-wrap">
-              <input id="ztHometown" type="number" inputmode="numeric" min="0" max="20000000" step="10000" value="100000" autocomplete="off">
+              <input id="ztHometown" type="text" inputmode="numeric" data-pk-money="int" value="100,000" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
@@ -584,7 +584,7 @@
               <span class="badge-soft" id="ztPoliticalBadge">0원</span>
             </div>
             <div class="input-wrap">
-              <input id="ztPolitical" type="number" inputmode="numeric" min="0" max="50000000" step="10000" value="0" autocomplete="off">
+              <input id="ztPolitical" type="text" inputmode="numeric" data-pk-money="int" value="0" autocomplete="off">
               <span class="unit">원</span>
             </div>
           </div>
@@ -596,7 +596,7 @@
             <span class="badge-soft" id="ztGeneralBadge">0원</span>
           </div>
           <div class="input-wrap">
-            <input id="ztGeneral" type="number" inputmode="numeric" min="0" max="50000000" step="10000" value="0" autocomplete="off">
+            <input id="ztGeneral" type="text" inputmode="numeric" data-pk-money="int" value="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <p class="field-help">한도 초과분과 세액이 모자라 못 받은 몫은 <strong>10년 이월</strong>됩니다. 고향사랑·정치자금과 달리 다음 해로 넘길 수 있습니다.</p>

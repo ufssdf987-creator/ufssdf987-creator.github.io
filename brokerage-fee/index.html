@@ -207,7 +207,7 @@
             <span class="badge-soft" id="saPriceBadge">5억원</span>
           </div>
           <div class="input-wrap">
-            <input id="saPrice" type="number" inputmode="numeric" min="0" max="100000000000" step="1000000" value="500000000" autocomplete="off">
+            <input id="saPrice" type="text" inputmode="numeric" data-pk-money="int" value="500,000,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="매매가 빠른 선택">
@@ -227,7 +227,7 @@
               <span class="badge-soft" id="saPaidBadge">3억원</span>
             </div>
             <div class="input-wrap">
-              <input id="saPaid" type="number" inputmode="numeric" min="0" max="100000000000" step="1000000" value="300000000" autocomplete="off">
+              <input id="saPaid" type="text" inputmode="numeric" data-pk-money="int" value="300,000,000" autocomplete="off">
               <span class="unit">원</span>
             </div>
             <p class="field-help">계약금·중도금까지 실제로 납입한 금액입니다. 대출로 낸 돈도 포함합니다.</p>
@@ -238,7 +238,7 @@
               <span class="badge-soft" id="saPremiumBadge">5,000만원</span>
             </div>
             <div class="input-wrap">
-              <input id="saPremium" type="number" inputmode="numeric" min="0" max="100000000000" step="1000000" value="50000000" autocomplete="off">
+              <input id="saPremium" type="text" inputmode="numeric" data-pk-money="int" value="50,000,000" autocomplete="off">
               <span class="unit">원</span>
             </div>
             <p class="field-help">분양권에 붙은 웃돈입니다. <strong>납입액 + 프리미엄</strong>이 거래금액이 되어 매매 요율표를 적용합니다.</p>
@@ -451,7 +451,7 @@
             <span class="badge-soft" id="lsDepositBadge">3억원</span>
           </div>
           <div class="input-wrap">
-            <input id="lsDeposit" type="number" inputmode="numeric" min="0" max="100000000000" step="1000000" value="300000000" autocomplete="off">
+            <input id="lsDeposit" type="text" inputmode="numeric" data-pk-money="int" value="300,000,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="보증금 빠른 선택">
@@ -469,7 +469,7 @@
             <span class="badge-soft" id="lsMonthlyBadge">50만원</span>
           </div>
           <div class="input-wrap">
-            <input id="lsMonthly" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="500000" autocomplete="off">
+            <input id="lsMonthly" type="text" inputmode="numeric" data-pk-money="int" value="500,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
           <div class="chips" role="group" aria-label="월세 빠른 선택">
@@ -692,7 +692,7 @@
             <span class="badge-soft" id="mvPriceBadge">5억원</span>
           </div>
           <div class="input-wrap">
-            <input id="mvPrice" type="number" inputmode="numeric" min="0" max="100000000000" step="1000000" value="500000000" autocomplete="off">
+            <input id="mvPrice" type="text" inputmode="numeric" data-pk-money="int" value="500,000,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
         </div>
@@ -703,7 +703,7 @@
             <span class="badge-soft" id="mvDepositBadge">3억원</span>
           </div>
           <div class="input-wrap">
-            <input id="mvDeposit" type="number" inputmode="numeric" min="0" max="100000000000" step="1000000" value="300000000" autocomplete="off">
+            <input id="mvDeposit" type="text" inputmode="numeric" data-pk-money="int" value="300,000,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
         </div>
@@ -714,7 +714,7 @@
             <span class="badge-soft" id="mvMonthlyBadge">50만원</span>
           </div>
           <div class="input-wrap">
-            <input id="mvMonthly" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="500000" autocomplete="off">
+            <input id="mvMonthly" type="text" inputmode="numeric" data-pk-money="int" value="500,000" autocomplete="off">
             <span class="unit">원</span>
           </div>
         </div>
@@ -779,7 +779,7 @@
             <span class="badge-soft">0원 = 시세로 계산</span>
           </div>
           <div class="input-wrap">
-            <input id="mvMoveQuote" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="0" autocomplete="off">
+            <input id="mvMoveQuote" type="text" inputmode="numeric" data-pk-money="int" value="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
         </div>
@@ -799,7 +799,7 @@
             <span class="badge-soft">0원 = 시세로 계산</span>
           </div>
           <div class="input-wrap">
-            <input id="mvCleanQuote" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="0" autocomplete="off">
+            <input id="mvCleanQuote" type="text" inputmode="numeric" data-pk-money="int" value="0" autocomplete="off">
             <span class="unit">원</span>
           </div>
         </div>
@@ -846,7 +846,7 @@
               <span class="badge-soft">0원 = 셀프 등기</span>
             </div>
             <div class="input-wrap">
-              <input id="mvLawyer" type="number" inputmode="numeric" min="0" max="10000000" step="10000" value="0" autocomplete="off">
+              <input id="mvLawyer" type="text" inputmode="numeric" data-pk-money="int" value="0" autocomplete="off">
               <span class="unit">원</span>
             </div>
             <p class="field-help">법정 요금이 없어 사무소마다 다릅니다. 견적을 받았다면 넣으세요. 국민주택채권 매입·즉시매도 손실은 포함하지 않았습니다.</p>

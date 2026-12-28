@@ -241,7 +241,7 @@
       <div class="fields" style="margin-top:12px">
         <div class="field" id="wageMonthlyField">
           <label for="wageMonthly">이직 전 월 평균임금</label>
-          <div class="input-wrap"><input id="wageMonthly" type="number" inputmode="numeric" min="0" step="1000" placeholder="3000000" autocomplete="off"><span class="unit">원</span></div>
+          <div class="input-wrap"><input id="wageMonthly" type="text" inputmode="numeric" data-pk-money="int" placeholder="3,000,000" autocomplete="off"><span class="unit">원</span></div>
           <span class="sub">이직 전 3개월 임금총액을 3으로 나눈 월 평균</span>
         </div>
         <div class="field" id="periodDaysField">
@@ -251,7 +251,7 @@
         </div>
         <div class="field field--full" id="wageDailyField" hidden>
           <label for="wageDaily">1일 평균임금(기초일액)</label>
-          <div class="input-wrap"><input id="wageDaily" type="number" inputmode="numeric" min="0" step="100" placeholder="97826" autocomplete="off"><span class="unit">원</span></div>
+          <div class="input-wrap"><input id="wageDaily" type="text" inputmode="numeric" data-pk-money="int" placeholder="97,826" autocomplete="off"><span class="unit">원</span></div>
           <span class="sub">이직 전 3개월 임금총액 ÷ 그 기간의 총일수 = 1일 평균임금. 이 금액의 60%가 기본입니다.</span>
         </div>
       </div>
