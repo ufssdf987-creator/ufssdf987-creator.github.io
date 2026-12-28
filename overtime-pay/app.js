@@ -364,7 +364,7 @@
     }
     rows.push('<tr class="is-total"><th scope="row">주급 합계</th><td>' + hoursText(dt.weeklyHours) +
       '</td><td>—</td><td><b>' + won(dt.weekly.total) + '</b></td></tr>');
-    rows.push('<tr><th scope="row">월 환산<small>× 4.345주</small></th><td>—</td><td>—</td><td><b>' +
+    rows.push('<tr><th scope="row">월 환산<small>× 4.3452주</small></th><td>—</td><td>—</td><td><b>' +
       won(dt.monthlyGross) + '</b></td></tr>');
     el.breakTable.tBodies[0].innerHTML = rows.join('');
     el.breakHint.textContent = '시급 ' + won(dt.input.hourlyWage) + '원';
@@ -493,7 +493,7 @@
     var amountNode = el.payMain.parentNode;
     if (amountNode) amountNode.classList.toggle('is-long', parts.main.length >= 7);
     el.resultLabel.textContent = '월 예상 급여 (세전)';
-    el.paySub.textContent = '주 ' + hoursText(dt.weeklyScheduled) + ' · 시급 ' + won(dt.input.hourlyWage) + '원 · 월 4.345주';
+    el.paySub.textContent = '주 ' + hoursText(dt.weeklyScheduled) + ' · 시급 ' + won(dt.input.hourlyWage) + '원 · 월 4.3452주';
     el.payBadge.textContent = dt.eligibility.eligible ? '주휴 포함' : '주휴 없음';
     el.payBadge.setAttribute('data-tier', dt.eligibility.eligible ? '1' : '3');
 

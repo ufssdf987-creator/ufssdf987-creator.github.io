@@ -14,7 +14,7 @@
   'use strict';
 
   var RULES = {
-    verifiedAt: '2026-12-10',
+    verifiedAt: '2026-12-28',
     year: 2026,
     basicDeduction: 1500000,     // 기본공제 1명당
     standardCredit: 130000,      // 표준세액공제

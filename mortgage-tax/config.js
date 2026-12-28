@@ -3,8 +3,8 @@
  * 세법 수치는 calc.js 의 MortgageTax.RULES 가 단일 출처입니다.
  */
 window.MORTGAGE_CONFIG = {
-  version: '1.0.2',
-  verifiedAt: '2026-12-10',
+  version: '1.0.3',
+  verifiedAt: '2026-12-28',
   examples: {
     basic: {
       acquire: 'y2024', price: '450000000', household: 'none', liveIn: 'true',

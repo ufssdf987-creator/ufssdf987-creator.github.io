@@ -255,16 +255,21 @@
     var extra = Math.max(0, delta);
     var refund = Math.max(0, -delta);
 
-    /* 한계세율 — 마지막 1,000만 원(또는 total 전액)에 붙는 세율(지방세 포함) */
-    var step = Math.min(10000000, total);
+    /* 한계세율 — 금융소득이 1원 더 늘 때 붙는 세율(지방세 포함)
+     *   · 비교과세 ① 합산 과세(초과분을 다른 종합소득에 얹음): 다음 1원이 속하는 구간세율 × 1.1
+     *     (예: 과세표준 5,375만 원 → 5,000만~8,800만 원 구간 24% → 26.4%)
+     *   · 비합산(2,000만 원 이하 원천징수 또는 비교과세 ② 분리 14%): 14% × 1.1 = 15.4%
+     *   · 비교과세는 ①·② 중 큰 금액이므로, 합산 구간세율이 14%보다 낮아 ②가 더 큰 경우는 15.4% */
     var marginalRate = 0;
-    if (total > 0 && step > 0) {
-      var lowerTotal = total - step;
-      var aLower = assess(other.incomeAmount, other.deduction, lowerTotal);
-      var aLowerNo = assess(other.incomeAmount, other.deduction, 0);
-      var burLower = roundDiv(aLower.national * (100 + RULES.localRatePct), 100)
-        - roundDiv(aLowerNo.national * (100 + RULES.localRatePct), 100);
-      marginalRate = (burden - burLower) / step * 100;
+    var marginalBracket = null;
+    if (total > 0) {
+      var nextBracket = (a.method === 'combined') ? bracketOf(a.base1 + 1) : null;
+      if (nextBracket && nextBracket.ratePct > RULES.incomeTaxPct) {
+        marginalBracket = nextBracket;
+        marginalRate = nextBracket.ratePct * (100 + RULES.localRatePct) / 100;
+      } else {
+        marginalRate = RULES.incomeTaxPct * (100 + RULES.localRatePct) / 100;
+      }
     }
 
     var health = healthSignal(total, o.healthStatus);
@@ -291,6 +296,7 @@
       delta: delta, extra: extra, refund: refund,
       effectiveRate: total > 0 ? burden / total * 100 : 0,
       marginalRate: marginalRate,
+      marginalBracket: marginalBracket,
       bracketRate: a.bracket.ratePct,
       bracketLabel: a.bracket.label,
       method: a.method,

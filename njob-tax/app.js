@@ -392,11 +392,11 @@
     html += row("종합소득금액", won(c.totalIncome), "sum");
     html += row("− 기본공제(본인" + (state.dependents ? "·가족 " + state.dependents + "명" : "") + ")", won(c.basicDeduction));
     if (c.pensionDeduction) html += row("− 국민연금보험료", won(c.pensionDeduction));
-    if (c.healthDeduction) html += row("− 건강·장기요양보험료", won(c.healthDeduction));
+    if (c.healthDeduction) html += row("− 건강·장기요양·고용보험료", won(c.healthDeduction));
     html += row("과세표준", won(c.taxBase), "sum");
     html += row("적용 세율", Math.round(c.bracket.rate * 100) + "% (" + c.bracket.label + ")");
     html += row("산출세액", won(c.calculatedTax));
-    html += row("적용 공제", c.creditLabel || "건강보험료 특별소득공제");
+    html += row("적용 공제", c.creditLabel || "건강보험료·고용보험료 특별소득공제");
     if (c.credits.labor) html += row("− 근로소득세액공제", won(c.credits.labor));
     if (c.credits.standard) html += row("− 표준세액공제", won(c.credits.standard));
     if (c.credits.child) html += row("− 자녀세액공제", won(c.credits.child));

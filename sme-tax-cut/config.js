@@ -3,8 +3,8 @@
  * 세법 수치는 calc.js 의 RULES 가 단일 출처입니다.
  */
 window.SME_CONFIG = {
-  version: '1.0.0',
-  verifiedAt: '2026-12-15',
+  version: '1.0.1',
+  verifiedAt: '2026-12-28',
   examples: {
     youth: {
       type: 'youth', startYear: '2023', startMonth: '3', gross: '36000000', months: '12',

@@ -269,7 +269,13 @@
     setText('effRateOut', r.ok && r.parts.total > 0 ? fmtPct(r.effectiveRate, 2) : '—');
     setText('effRateSub', '금융소득 총부담 ÷ 합계');
     setText('marginalOut', r.ok && r.parts.total > 0 ? fmtPct(r.marginalRate, 1) : '—');
-    setText('marginalSub', r.ok ? ('지방세 포함 · ' + r.bracketLabel + ' 구간') : '지방세 포함 · 구간');
+    var marginalSub = '지방세 포함 · 구간';
+    if (r.ok && r.parts.total > 0) {
+      marginalSub = r.marginalBracket
+        ? '지방세 포함 · ' + r.marginalBracket.label + ' 구간(' + r.marginalBracket.ratePct + '%)'
+        : '지방세 포함 · 원천징수 14% + 지방세 10%';
+    }
+    setText('marginalSub', marginalSub);
 
     /* 인사이트 */
     var ins = [];
@@ -416,7 +422,7 @@
     html += tr('① 금융소득 합산 과세 — 과세표준', fmtKrw(a.base1) + ' <small class="cell-sub">' + (r.comprehensive ? '다른 소득 + 초과분 − 공제' : '대상 아님') + '</small>');
     html += tr('① 산출세액 (국세)', fmtKrw(a.tax1) + ' <small class="cell-sub">= 구간세율 + 2,000만 × 14%</small>');
     html += tr('② 분리 14% + 다른 소득세 (국세)', fmtKrw(a.tax2) + ' <small class="cell-sub">= 금융소득 × 14% + 다른 소득세</small>');
-    html += tr('<b>적용 산출세액 (국세) — ①·② 중 큰 금액</b>', '<b>' + fmtKrw(a.national) + '</b> <small class="cell-sub">' + methodName(r.method) + ' · ' + r.bracketRate + '% 구간</small>');
+    html += tr('<b>적용 산출세액 (국세) — ①·② 중 큰 금액</b>', '<b>' + fmtKrw(a.national) + '</b> <small class="cell-sub">' + methodName(r.method) + ' · ' + (r.method === 'combined' ? r.bracketRate + '% 구간' : (r.method === 'separate' ? '14% 분리' : '14% 원천징수')) + '</small>');
     html += tr('지방소득세 포함 금융소득 총부담', '<b>' + fmtKrw(r.burden) + '</b>');
     html += tr('원천징수 기납부', fmtKrw(r.withheldTotal));
     html += tr('<b>' + (r.delta >= 0 ? '추가 납부' : '환급 예정') + '</b>', '<b class="' + (r.delta > 0 ? 'is-loss' : (r.delta < 0 ? 'is-win' : '')) + '">' + (r.delta === 0 ? '0원' : fmtSigned(r.delta)) + '</b>');

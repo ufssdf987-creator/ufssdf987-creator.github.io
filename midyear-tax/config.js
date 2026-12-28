@@ -3,8 +3,8 @@
  * 세법 수치는 calc.js 의 MidyearTax.RULES 가 단일 출처입니다.
  */
 window.MIDYEAR_CONFIG = {
-  version: '1.0.2',
-  verifiedAt: '2026-12-10',
+  version: '1.0.3',
+  verifiedAt: '2026-12-28',
   examples: {
     join: {
       scenario: 'join', startMonth: '7', endMonth: '12', monthlyPay: '3000000', dependents: '0',

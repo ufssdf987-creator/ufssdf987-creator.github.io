@@ -73,12 +73,13 @@
       npsMonthlyCap: 6590000,   // 2026.7~2027.6 기준소득월액 상한
       npsMonthlyFloor: 410000,
       healthRate: 0.03595,      // 건강보험 7.19%의 근로자 50%
-      ltcRate: 0.004724         // 장기요양 0.9448%의 근로자 50%
+      ltcRate: 0.004724,        // 장기요양 0.9448%의 근로자 50%
+      employmentRate: 0.009     // 고용보험 1.8%(실업급여)의 근로자 50% — 소득세법 제51조① 특별소득공제 대상
     },
-    /* 연도별 4대보험 근로자 부담률 — 2027년 1월분부터 국민연금 10%·장기요양 0.9994% */
+    /* 연도별 4대보험 근로자 부담률 — 2027년 1월분부터 국민연금 10%·장기요양 0.9994% (고용보험 0.9%는 2026·2027 동일) */
     socialByYear: {
-      2026: { npsRate: 0.0475, healthRate: 0.03595, ltcRate: 0.004724 },
-      2027: { npsRate: 0.05, healthRate: 0.03595, ltcRate: 0.004997 }
+      2026: { npsRate: 0.0475, healthRate: 0.03595, ltcRate: 0.004724, employmentRate: 0.009 },
+      2027: { npsRate: 0.05, healthRate: 0.03595, ltcRate: 0.004997, employmentRate: 0.009 }
     },
 
     /* 건강보험 */
@@ -324,23 +325,27 @@
   /**
    * 4대보험 근로자 부담 (연간, 소득공제용)
    * 월 보험료를 10원 미만 버림한 뒤 12개월로 환산합니다.
+   * 소득세법 제51조 제1항 — 국민연금(제51조의3)과 별도로 건강보험료·고용보험료(본인 부담)는 특별소득공제 대상.
+   * 고용보험 근로자 부담은 1.8%의 50% = 0.9%(2026·2027 동일).
    */
   function employeeSocialInsurance(grossSalary, year) {
     var g = Math.max(0, num(grossSalary));
     var S = RULES.socialByYear[yearOf(year)] || RULES.social;
-    if (g <= 0) return { nps: 0, health: 0, ltc: 0, total: 0, monthlyBase: 0, monthly: {} };
+    if (g <= 0) return { nps: 0, health: 0, ltc: 0, emp: 0, total: 0, monthlyBase: 0, monthly: {} };
     var monthlyPay = g / 12;
     var npsBase = Math.min(monthlyPay, RULES.social.npsMonthlyCap);
     var npsM = floorTo(npsBase * S.npsRate, 10);
     var healthM = floorTo(monthlyPay * S.healthRate, 10);
     var ltcM = floorTo(monthlyPay * S.ltcRate, 1);
+    var empM = floorTo(monthlyPay * (S.employmentRate != null ? S.employmentRate : RULES.social.employmentRate), 10);
     var nps = npsM * 12;
     var health = healthM * 12;
     var ltc = ltcM * 12;
+    var emp = empM * 12;
     return {
-      nps: nps, health: health, ltc: ltc, total: nps + health + ltc,
+      nps: nps, health: health, ltc: ltc, emp: emp, total: nps + health + ltc + emp,
       monthlyBase: npsBase,
-      monthly: { nps: npsM, health: healthM, ltc: ltcM }
+      monthly: { nps: npsM, health: healthM, ltc: ltcM, emp: empM }
     };
   }
 
@@ -396,7 +401,7 @@
     var childCredit = childTaxCredit(children);
 
     function build(mode) {
-      var special = mode === "special" && hasLabor ? si.health + si.ltc : 0;
+      var special = mode === "special" && hasLabor ? si.health + si.ltc + si.emp : 0;
       var deductionTotal = basic + pension + special;
       var bracket = applyBrackets(Math.max(0, totalIncome - deductionTotal));
       var laborShare = totalIncome > 0 ? labor / totalIncome : 0;
@@ -438,12 +443,12 @@
     var chosen = standardOnly.determinedTax < specialOnly.determinedTax ? standardOnly : specialOnly;
     chosen.creditMode = chosen.mode;
     chosen.creditLabel = chosen.mode === "special"
-      ? "건강보험료 특별소득공제"
+      ? "건강보험료·고용보험료 특별소득공제"
       : (hasLabor ? "표준세액공제 13만원" : "표준세액공제 7만원");
     chosen.creditNote = chosen.mode === "special"
-      ? "표준세액공제 대신 건강보험료·장기요양보험료 소득공제를 적용했습니다."
+      ? "표준세액공제 대신 건강보험료·장기요양보험료·고용보험료 소득공제를 적용했습니다."
       : (hasLabor
-        ? "건강보험료 소득공제보다 표준세액공제가 유리해 표준세액공제를 적용했습니다."
+        ? "건강보험료·고용보험료 소득공제보다 표준세액공제가 유리해 표준세액공제를 적용했습니다."
         : "근로소득이 없어 종합소득자 표준세액공제 7만원을 적용했습니다.");
     chosen.alternativeTax = specialOnly === chosen ? standardOnly.determinedTax : specialOnly.determinedTax;
     return chosen;

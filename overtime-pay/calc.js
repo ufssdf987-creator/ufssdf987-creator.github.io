@@ -62,7 +62,7 @@
       thresholdHours: 15,        // 4주 평균 1주 소정근로시간
       fullWeekHours: 40,
       holidayHoursFullWeek: 8,   // 주휴시간 상한
-      weeksPerMonth: 4.345       // 365 ÷ 12 ÷ 7
+      weeksPerMonth: 365 / 12 / 7  // 1년 평균 주 수 = 4.345238…주 (365일 ÷ 12개월 ÷ 7일)
     },
 
     premium: {

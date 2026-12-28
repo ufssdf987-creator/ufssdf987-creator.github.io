@@ -19,6 +19,7 @@
  *    대통령령 예외로 3.3% 유지. 2026년 귀속분(2027년 5월 신고)은 3.3% 정산 유지 — 이 계산기의 원천징수 기본율은 3.3%.
  *  - 건강보험료율 2026·2027년 7.19%(근로자 3.595%) 동결, 장기요양보험료율 2026년 0.9448%(건보료의 13.14%) →
  *    2027년 1월분부터 0.9994%(건보료의 13.90%, 2026-12-22 국무회의 의결). 2026년 귀속 소득공제에는 2026년 요율 적용.
+ *  - 고용보험료 1.8%의 근로자 부담 0.9% — 소득세법 제51조 제1항 특별소득공제(건강보험료와 함께 공제, 일용근로소득 분리과세는 별도)
  *
  * 정수 연산: 금액은 원 단위 정수, 경비율·세율은 0.001% 단위 정수(rateE5)로 계산하고 10원·1,000원 단위 절사.
  */
@@ -28,7 +29,7 @@
   var RULES = {
     year: 2026,
     filingYear: 2027,
-    verifiedAt: '2026-12-27',
+    verifiedAt: '2026-12-28',
     /* 종합소득세 기본세율 8구간 — 소득세법 제55조 */
     taxBrackets: [
       { from: 0, upTo: 14000000, rateE5: 6000, progressive: 0, label: '1,400만 원 이하', rateText: '6%' },
@@ -55,8 +56,8 @@
     standardTaxCredit: 130000,        // 근로소득자 표준세액공제
     standardTaxCreditNoLabor: 70000,  // 종합소득자(근로소득 없음) 표준세액공제
     laborCredit: { threshold: 1300000, rateLowE5: 55000, baseHigh: 715000, rateHighE5: 30000 },
-    /* 4대보험 근로자 부담 (2026년 귀속) — 소득공제용: 건강보험 7.19%(근로자 3.595%)·장기요양 0.9448%(건보료의 13.14%) */
-    social: { npsRateE5: 4750, npsMonthlyCap: 6590000, healthRateE5: 3595, ltcRateE5: 472.4 },
+    /* 4대보험 근로자 부담 (2026년 귀속) — 소득공제용: 건강보험 7.19%(근로자 3.595%)·장기요양 0.9448%(건보료의 13.14%)·고용보험 1.8%(근로자 0.9%) */
+    social: { npsRateE5: 4750, npsMonthlyCap: 6590000, healthRateE5: 3595, ltcRateE5: 472.4, employmentRateE5: 900 },
     withholding: {
       bizPct: 3.3,      // 2026년 귀속 사업소득 3% + 지방 0.3% (2027-01-01 지급분부터 인적용역은 2.2%)
       otherPct: 8.8     // 기타소득 20% × (1−60%) × 1.1
@@ -156,13 +157,15 @@
   }
   function employeeSocialInsurance(grossSalary) {
     var g = Math.max(0, toNum(grossSalary));
-    if (g <= 0) return { nps: 0, health: 0, ltc: 0, total: 0 };
+    if (g <= 0) return { nps: 0, health: 0, ltc: 0, emp: 0, total: 0 };
     var monthlyPay = g / 12;
     var npsBase = Math.min(monthlyPay, RULES.social.npsMonthlyCap);
     var npsM = floorTo(npsBase * RULES.social.npsRateE5 / 100000, 10);
     var healthM = floorTo(monthlyPay * RULES.social.healthRateE5 / 100000, 10);
     var ltcM = floorTo(monthlyPay * RULES.social.ltcRateE5 / 100000, 1);
-    return { nps: npsM * 12, health: healthM * 12, ltc: ltcM * 12, total: (npsM + healthM + ltcM) * 12 };
+    var empM = floorTo(monthlyPay * RULES.social.employmentRateE5 / 100000, 10);
+    /* 고용보험 근로자 본인 부담 0.9%도 건강보험료와 함께 특별소득공제 대상(소득세법 제51조 제1항) */
+    return { nps: npsM * 12, health: healthM * 12, ltc: ltcM * 12, emp: empM * 12, total: (npsM + healthM + ltcM + empM) * 12 };
   }
 
   /* ── 부업 항목 한 건 ──────────────────────────────────────── */
@@ -333,11 +336,11 @@
     var dependents = Math.max(0, Math.floor(toNum(opts.dependents)));
     var totalIncome = labor + biz + etc;
     var basic = totalIncome > 0 ? RULES.basicDeductionPerPerson * (1 + dependents) : 0;
-    var si = hasSalary ? employeeSocialInsurance(grossSalary) : { nps: 0, health: 0, ltc: 0 };
+    var si = hasSalary ? employeeSocialInsurance(grossSalary) : { nps: 0, health: 0, ltc: 0, emp: 0 };
     var pension = hasSalary ? si.nps : 0;
 
     function build(mode) {
-      var special = (mode === 'special' && hasSalary) ? si.health + si.ltc : 0;
+      var special = (mode === 'special' && hasSalary) ? si.health + si.ltc + si.emp : 0;
       var deductionTotal = basic + pension + special;
       var bracket = applyBrackets(Math.max(0, totalIncome - deductionTotal));
       var laborShareTax = totalIncome > 0 ? Math.floor(bracket.tax * labor / totalIncome) : 0;
@@ -361,7 +364,7 @@
     var standardOnly = build(hasSalary ? 'standard' : 'none');
     var chosen = standardOnly.determinedTax < specialOnly.determinedTax ? standardOnly : specialOnly;
     chosen.creditMode = chosen.mode;
-    chosen.creditLabel = chosen.mode === 'special' ? '건강보험료·장기요양보험료 소득공제'
+    chosen.creditLabel = chosen.mode === 'special' ? '건강보험료·고용보험료 소득공제'
       : (hasSalary ? '표준세액공제 13만 원' : '표준세액공제 7만 원(종합소득자)');
     return chosen;
   }

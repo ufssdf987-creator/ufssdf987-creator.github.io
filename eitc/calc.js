@@ -13,7 +13,7 @@
   'use strict';
 
   var RULES = {
-    verifiedAt: '2026-12-10',
+    verifiedAt: '2026-12-28',
     year: 2026,
     /* 가구원 재산 합계액 (시행령 제100조의4, 과세기간 종료일이 속한 해 6.1 기준) */
     assets: {
@@ -65,7 +65,7 @@
       one_earner: { fullUntil: 21000000, denom: 49000000 },
       dual_earner: { fullUntil: 25000000, denom: 45000000 }
     },
-    /* 2027년 귀속 개정분 — 2026년 세제개편안, 2026.12.2 국회 본회의 의결 · 공포 전 */
+    /* 2027년 귀속 개정분 — 조세특례제한법 개정(법률 제22152호, 2026.12.22 공포) · 2027년 귀속부터 시행 */
     next: {
       label: '2027년 귀속(개정)',
       types: {
@@ -114,7 +114,8 @@
   function earnTable(typeKey, income, rules) {
     var t = (rules || RULES.types)[typeKey] || RULES.types.solo;
     var x = num(income);
-    if (x <= 0 || x >= t.incomeLimit) return 0;
+    /* 시행령 별표 11 산정표는 총급여액 등 40,000원부터 시작한다. 그 미만은 산정액 없음(0원) → 최소지급 보정 대상도 아님 */
+    if (x < 40000 || x >= t.incomeLimit) return 0;
     var width = x < 100000 ? 30000 : 100000;
     var start = Math.floor(x / width) * width;
     var end = Math.min(start + width, t.incomeLimit);

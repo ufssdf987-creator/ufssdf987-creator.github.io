@@ -3,8 +3,8 @@
  * 세법 수치는 calc.js 의 EITC.RULES 가 단일 출처입니다.
  */
 window.EITC_CONFIG = {
-  version: '1.0.1',
-  verifiedAt: '2026-12-10',
+  version: '1.0.2',
+  verifiedAt: '2026-12-28',
   examples: {
     one_earner: {
       type: 'one_earner', income: '12000000', children: '2', assets: '120000000',

@@ -298,7 +298,7 @@
     } else if (r.reason === 'before-type-start') {
       el.periodNote.innerHTML = r.typeLabel + '은(는) <b>' + t.startFrom + '년 1월 1일 이후</b> 취업분부터 감면 대상입니다.';
     } else if (r.reason === 'after-deadline') {
-      el.periodNote.innerHTML = '현행 조문의 취업 기한은 <b>2026년 12월 31일</b>입니다. 2027년 이후 취업은 개정안(국회 통과·공포 전)이 적용됩니다.';
+      el.periodNote.innerHTML = '현행 조문의 취업 기한은 <b>2026년 12월 31일</b>입니다. 2027년 이후 취업은 개정법(2026.12.22 공포, 2027.1.1 시행)이 적용됩니다.';
     } else if (r.reason === 'after-period') {
       el.periodNote.innerHTML = '감면 기간이 <b>' + r.endYear + '년 ' + r.endMonth + '월</b>에 끝났습니다. 올해는 감면 대상이 아닙니다.';
     } else {
