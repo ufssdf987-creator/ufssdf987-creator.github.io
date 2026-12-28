@@ -1322,3 +1322,45 @@ a { color: var(--brand); }
   .promo-name, .promo-meta { word-break: keep-all; overflow-wrap: break-word; }
   .promo-cta { padding-left: 8px; padding-right: 8px; }
 }
+
+/* 과세 대상·5월 신고 의무 판정 카드 (결과 최상단) */
+.judge-card { border-left: 4px solid var(--brand); }
+.judge-verdict {
+  margin: 4px 0 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.judge-verdict.is-required { background: #fdeee6; color: #a8411a; }
+.judge-verdict.is-optional { background: #fff6dd; color: #7d5205; }
+.judge-list { display: grid; gap: 8px; margin-top: 8px; }
+.judge-item {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--card);
+  font-size: 12.2px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.judge-item b { display: block; margin-bottom: 2px; font-size: 12.6px; color: var(--ink); }
+.judge-item.is-required { border-color: #e6b79f; }
+.judge-item.is-optional { border-color: #e3c98a; }
+@media (prefers-color-scheme: dark) {
+  .judge-verdict { color: #b7f0df; }
+  .judge-verdict.is-required { background: rgba(240, 120, 60, .16); color: #ffc2a3; }
+  .judge-verdict.is-optional { background: rgba(240, 190, 80, .16); color: #ffe2a1; }
+  .judge-item.is-required { border-color: rgba(240, 120, 60, .5); }
+  .judge-item.is-optional { border-color: rgba(240, 190, 80, .5); }
+}
+
+/* hidden 속성은 switch-row 같은 flex 라벨에서도 확실히 숨깁니다 */
+.switch-row[hidden] { display: none !important; }

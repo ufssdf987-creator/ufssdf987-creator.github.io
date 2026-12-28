@@ -36,11 +36,12 @@
 | 계산기 | 무엇을 계산하나 |
 |---|---|
 | [2026 연봉 실수령액 계산기](https://ufssdf987-creator.github.io/salary-net/) | 4대보험·소득세 떼고 월 실수령액, 식대 비과세 20만원 반영 |
-| [N잡 세금 계산기](https://ufssdf987-creator.github.io/njob-tax/) | 부업 3.3%(사업소득)·8.8%(기타소득)와 5월 종합소득세 |
+| [N잡 세금 계산기](https://ufssdf987-creator.github.io/njob-tax/) | 과세 대상·5월 신고 의무 판정(사업소득 1원부터 신고, 기타소득 건별 5만 원 이하 비과세·연 300만 원 이하 분리과세), 부업 3.3%·8.8% 원천징수, 2027년 지급분 2.2%(법률 제22151호) 토글, 5월 종합소득세·건강보험료 |
 | [알바·투잡 실수령액 계산기](https://ufssdf987-creator.github.io/alba-twojob/) | 2026 최저임금 10,320원, 주휴수당, 3.3% vs 4대보험 비교 |
 | [주휴·야간·연장수당 계산기](https://ufssdf987-creator.github.io/overtime-pay/) | 가산수당과 주급·월급(4.345주) 세후 실수령액 |
 | [퇴직금·실업급여·주휴수당 계산기](https://ufssdf987-creator.github.io/severance-pay/) | 퇴직금·퇴직소득세, 구직급여 1일액·소정급여일수 |
 | [건강보험료 계산기](https://ufssdf987-creator.github.io/health-insurance/) | 직장 vs 지역 7.19%, 피부양자 자격, 임의계속가입 |
+| [부업 건보료·연 2,000만 원 계산기](https://ufssdf987-creator.github.io/side-health-insurance/) | 직장가입자 보수 외 소득 2,000만 원 초과분 소득월액보험료(7.19% + 장기요양 13.90%), 지역가입자, 일용직 본업, 노무제공자 80만 원 vs 3.3% 사업소득 |
 | [국민연금 계산기](https://ufssdf987-creator.github.io/national-pension/) | 예상 수령액, 조기·연기 손익분기, 기초연금 |
 
 ## 부동산 · 전세 · 대출
@@ -63,7 +64,7 @@
 | [ISA 절세 계산기](https://ufssdf987-creator.github.io/isa-tax/) | 생산적금융 ISA 이자·배당 전액 비과세(연 2,000만·총 2억), 일반 ISA 일반형 200만·서민형 400만 비과세·초과분 9.9%, 청년 소득공제 10%·연 200만 |
 | [주식 매매일지·승률 복기 계산기](https://ufssdf987-creator.github.io/trade-journal/) | 실현손익·수익률·보유일·R배수 자동 계산, 승률·손익비(PF)·최대 연속 승패·최대 낙폭, 전략·감정 태그별 복기, 1% 리스크 비중 계산기, 증권거래세 2026 반영, JSON·CSV 백업 |
 | [무이자 할부 vs 마이너스통장 계산기](https://ufssdf987-creator.github.io/overdraft-payoff/) | 일할 365일 이자로 선결제(A) vs 현금 마통 예치(B) 월별 잔액·이자 차익·하루 절약 이자 비교, 눈덩이 vs 눈사태 다중 부채 완납 개월·총 이자·스케줄 |
-| [5월 종합소득세 합산 계산기](https://ufssdf987-creator.github.io/may-tax-check/) | 일용근로소득 분리과세·근로+부업 합산, 단순·기준·실제경비 비교, 과세표준 8구간, 원천징수 차감 추가 납부·환급액, 절세 체크리스트 |
+| [5월 종합소득세 합산 계산기](https://ufssdf987-creator.github.io/may-tax-check/) | 과세 대상·5월 신고 의무 판정 카드(일용 분리과세, 사업소득 1원부터 신고, 기타소득 300만 원 이하 분리과세·5만 원 과세최저한, 금융소득 2,000만 원), 단순·기준·실제경비 비교, 과세표준 8구간, 원천징수 차감 추가 납부·환급액, 절세 체크리스트, 천 단위 콤마 입력 |
 | [물린 계좌 물타기·평단가 계산기](https://ufssdf987-creator.github.io/stock-avg/) | 본전까지 필요한 상승률, 추가 투입금별 새 평단가·총 투입금·목표가 순손익(코스피·코스닥 0.20%, 코넥스 0.10%, 미국 0.25% 반영), 3단계 분할 시나리오 표·손익 곡선, 손절·갈아타기 필요 수익률, JSON 백업 |
 | [2027 실업급여 계산기](https://ufssdf987-creator.github.io/unemployment-pay/) | 2026/2027 이직일 하한(66,048원→68,480원)·현행 상한 68,100원 vs 개정안 70,568원(공포 전), 평균임금 60%·소정근로시간별 하한, 소정급여일수 별표 1(120~270일), 총 예상 수령액·2026년 비교 |
 | [임대사업자 월세 장부](https://ufssdf987-creator.github.io/rental-ledger/) | 물건별 입금 대기·완료 체크, 연간 순수익, 분리과세 14% vs 종합과세, 간주임대료·상가 부가세·건보료, 단기임대 가동률 달력 |
@@ -109,6 +110,7 @@
 | [ETF 적립식 복리 계산기](https://ufssdf987-creator.github.io/compound-etf/) | 월 적립·배당 재투자로 10~40년 뒤 세후 자산 |
 | [청년도약계좌 계산기](https://ufssdf987-creator.github.io/youth-savings/) | 정부기여금, 5년 만기와 3년 중도해지 손익 |
 | [배당소득세 계산기](https://ufssdf987-creator.github.io/dividend-tax/) | 15.4% 원천징수, 금융소득 2,000만원 종합과세, 건보료 |
+| [금융소득종합과세 2,000만 원·배당 세금 계산기](https://ufssdf987-creator.github.io/dividend-tax-check/) | 국내·해외 배당+예적금 이자 합계, 15.4% 원천징수 vs 비교과세 ①·② 누진세율 간이 비교, 추가 납부·환급, 피부양자 탈락 위험 신호 |
 | [월배당 목표 계산기](https://ufssdf987-creator.github.io/dividend-goal/) | 목표 세후 월배당까지 필요 투자금, ISA·연금 절세, 건보료 2,000만원 |
 | [해외주식 양도소득세 계산기](https://ufssdf987-creator.github.io/stock-tax/) | 22%, 250만원 공제, 손익통산 |
 | [가상자산(코인) 양도소득세 계산기](https://ufssdf987-creator.github.io/coin-tax/) | 2029년 시행 가상자산 과세: 연 250만원 공제 후 소득세 20%+지방세 2%(22%), 2028-12-31 시가 의제취득가액, 취득가액 확인 곤란 50% 의제, 코인별 손익통산, 3년 이월결손금, 코인 교환 양도금액 |

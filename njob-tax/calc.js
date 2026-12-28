@@ -4,15 +4,17 @@
  * DOM에 의존하지 않는 순수 계산 모듈입니다. 브라우저(app.js)와
  * 테스트(tests/test_calc.py, QuickJS)에서 같은 코드를 그대로 씁니다.
  *
- * 기준 확인일: 2026-12-07
+ * 기준 확인일: 2026-12-28
  *  - 소득세법 제55조 기본세율 8구간 / 제47조 근로소득공제(한도 2,000만원)
  *  - 소득세법 제59조 근로소득세액공제, 제59조의4 제9항 표준세액공제(13만원)
  *  - 소득세법 제59조의2(자녀세액공제, 2026년 귀속): 1명 25만·2명 55만·3명 이상 55만+2명 초과 1명당 40만
  *      대상은 기본공제대상 자녀·손자녀 중 9세 이상(2006~2016년생, 2017년생은 부칙으로 제외)
- *  - 2026.12.2. 국회 본회의를 통과한 세법개정안은 2027.1.1. 이후분부터 적용되므로 이 계산에는 반영하지 않음
- *  - 소득세법 제129조 원천징수세율(사업소득 3%, 기타소득 20%)
- *  - 2026년 건강보험료율 7.19%, 장기요양보험료율 0.9448%(건강보험료의 13.14%)
- *  - 2026년 국민연금 보험료율 9.5%(근로자 4.75%), 기준소득월액 상한 659만원
+ *  - 소득세법 제129조 원천징수세율(사업소득 3%, 기타소득 20%) — 2026년 귀속(2027년 5월 신고)은 3.3% 정산 유지
+ *  - 2026-12-22 공포된 소득세법 개정(법률 제22151호): 인적용역 사업소득 원천징수 2027-01-01 이후 지급분부터
+ *      2.2%(국세 2%+지방 0.2%). 대통령령 예외(의료보건 용역·보험모집인·방문판매·후원방문판매원·음료품 계약배달 판매원)는 3.3% 유지
+ *  - 소득세법 제84조 과세최저한: 건별 기타소득금액 5만원 이하 비과세, 5만원 초과 시 전액 과세
+ *  - 2026년 건강보험료율 7.19%, 장기요양보험료율 0.9448%(건강보험료의 13.14%) / 2027년 1월분부터 장기요양 0.9994%(13.90%), 건강보험 7.19% 동결(2026-12-22 국무회의 의결)
+ *  - 2026년 국민연금 보험료율 9.5%(근로자 4.75%), 기준소득월액 상한 659만원 — 2027년 1월분부터 10%(근로자 5.0%)
  *  - 국민건강보험법 시행령 제41조(보수 외 소득 2,000만원), 시행규칙 별표 1의2
  *  - 국세청 고시 제2026-14호(2025년 귀속 경비율)
  */
@@ -30,7 +32,7 @@
    * ──────────────────────────────────────────────────────────── */
   var RULES = {
     year: 2026,
-    verifiedAt: "2026-12-07",
+    verifiedAt: "2026-12-28",
 
     /* 종합소득세 기본세율 8구간 — 소득세법 제55조 */
     taxBrackets: [
@@ -93,13 +95,16 @@
       dependentPropertyIncomeLimit: 10000000,
       propertyPointValue: 211.5            // 재산보험료부과점수당 금액
     },
-    /* 연도별 건강·장기요양보험료율 — 2027년 건강보험 7.19% 동결, 장기요양 0.9994%(건보료의 13.90%) */
+    /* 연도별 건강·장기요양보험료율 — 2027년 건강보험 7.19% 동결(지역 재산점수 211.5원 동결),
+       장기요양 0.9994%(건보료의 13.90%) 확정(2026-12-22 국무회의 의결) */
     healthByYear: {
       2026: { totalRate: 0.0719, ltcTotalRate: 0.009448, ltcOfHealth: 0.1314 },
       2027: { totalRate: 0.0719, ltcTotalRate: 0.009994, ltcOfHealth: 0.1390 }
     },
 
-    /* 원천징수 */
+    /* 원천징수 — 2026년 귀속: 사업소득 3.3%(국세 3%+지방 0.3%), 기타소득 8.8%
+       2027-01-01 이후 지급분부터 인적용역 사업소득은 2.2%(국세 2%+지방 0.2%) — 2026-12-22 공포(법률 제22151호).
+       대통령령 예외(의료보건 용역·보험모집인·방문판매·후원방문판매원·음료품 계약배달 판매원)는 3.3% 유지 */
     withholding: {
       business: 0.033,       // 사업소득 3% + 지방소득세 0.3%
       businessNational: 0.03,
@@ -108,9 +113,13 @@
       otherNational: 0.08,
       otherLocal: 0.008
     },
+    withholdingByYear: {
+      2026: { business: 0.033, businessNational: 0.03, businessLocal: 0.003, other: 0.088, otherNational: 0.08, otherLocal: 0.008 },
+      2027: { business: 0.022, businessNational: 0.02, businessLocal: 0.002, other: 0.088, otherNational: 0.08, otherLocal: 0.008 }
+    },
     otherIncome: {
       expenseRate: 0.60,     // 인적용역 기타소득 필요경비율
-      minimumTaxable: 50000  // 과세최저한(건별)
+      minimumTaxable: 50000  // 과세최저한(건별 기타소득금액 5만원 이하 비과세, 초과 시 전액 과세)
     },
     simpleExpense: {
       revenueThreshold: 40000000, // 단순경비율 기본율 적용 한도(초과분은 초과율)
@@ -215,18 +224,22 @@
     };
   }
 
-  /** 기타소득(인적용역): 필요경비 60%, 과세최저한 5만원 */
+  /** 기타소득(인적용역): 필요경비 60%, 과세최저한 5만원
+   *  소득세법 제84조 — 건별 기타소득금액이 5만원 이하이면 과세하지 않고(0원), 5만원을 초과하면 전액 과세합니다. */
   function otherIncome(input) {
     input = input || {};
     var revenue = Math.max(0, num(input.revenue));
     var rate = clamp(num(input.expenseRate != null ? input.expenseRate : RULES.otherIncome.expenseRate), 0, 0.98);
-    var expense = revenue * rate;
+    var expense = Math.floor(revenue * rate); // 1원 미만 절사(수입·경비를 원 단위 정수로 맞춤)
     var gross = revenue - expense;
-    var income = Math.max(0, gross - RULES.otherIncome.minimumTaxable);
+    var taxable = gross > RULES.otherIncome.minimumTaxable;
+    var income = taxable ? gross : 0;
     return {
       revenue: revenue,
       expense: expense,
+      gross: gross,
       income: income,
+      taxable: taxable,
       expenseRate: rate
     };
   }
@@ -438,12 +451,19 @@
       grossSalary: salary
     }));
 
-    /* ③ 원천징수된 세금 */
-    var wRate = sideType === "business" ? RULES.withholding.business : RULES.withholding.other;
-    var wNational = sideType === "business" ? RULES.withholding.businessNational : RULES.withholding.otherNational;
-    var wLocal = sideType === "business" ? RULES.withholding.businessLocal : RULES.withholding.otherLocal;
-    var withheldNational = floorTo(revenue * wNational, 10);
-    var withheldLocal = floorTo(revenue * wLocal, 10);
+    /* ③ 원천징수된 세금 — 2026년 귀속은 3.3%, 2027년 지급분부터 인적용역 사업소득 2.2%(법률 제22151호).
+       대통령령 예외 업종(의료보건·보험모집인·방문판매·후원방문판매원·음료품 계약배달 판매원)은 3.3% 유지 */
+    var wYear = yearOf(input.year);
+    var exception = !!input.withholdingException;
+    var rateYear = (wYear === 2027 && sideType === "business" && exception) ? 2026 : wYear;
+    var W = RULES.withholdingByYear[rateYear] || RULES.withholding;
+    var wRate = sideType === "business" ? W.business : W.other;
+    var wNational = sideType === "business" ? W.businessNational : W.otherNational;
+    var wLocal = sideType === "business" ? W.businessLocal : W.otherLocal;
+    /* 기타소득금액이 5만원 이하(비과세)면 원천징수도 없다 */
+    var taxableRevenue = (sideType === "other" && raw.taxable === false) ? 0 : revenue;
+    var withheldNational = floorTo(taxableRevenue * wNational, 10);
+    var withheldLocal = floorTo(taxableRevenue * wLocal, 10);
 
     /* ④ 부업 때문에 늘어난 세금과의 차액 */
     var incNational = combined.determinedTax - salaryOnly.determinedTax;
@@ -457,16 +477,83 @@
     var sideIncomeAmount = raw.income;
     var netSide = revenue - incTotal; // 부업 세금까지 반영한 실수령(경비 제외 전, 원천징수 포함 기준)
 
+    /* ⑤ 과세 대상·5월 신고 의무 판정 (소득 종류별 기준) */
+    var filing;
+    if (revenue <= 0) {
+      filing = { required: false, level: "none", label: "신고 불필요", reason: "부업 수입을 입력하면 과세 대상·신고 의무를 판정합니다." };
+    } else if (sideType === "business") {
+      filing = {
+        required: true, level: "required", label: "5월 종합소득세 신고 의무 있음",
+        reason: "사업소득금액 " + shortWon(raw.income) + " — 사업소득(인적용역·제휴·애드센스·크몽·파이업 등)은 금액과 무관하게(1원이라도) 5월 종합소득세 확정신고·합산 대상입니다."
+      };
+    } else if (raw.taxable === false) {
+      filing = {
+        required: false, level: "none", label: "신고 불필요",
+        reason: "기타소득금액 " + shortWon(raw.gross) + "이 건별 5만 원 이하라 비과세(0원)입니다. 원천징수도 없고 5월 신고 대상이 아닙니다."
+      };
+    } else if (raw.income > 3000000) {
+      filing = {
+        required: true, level: "required", label: "5월 종합소득세 신고 의무 있음",
+        reason: "기타소득금액 " + shortWon(raw.income) + "이 연 300만 원을 초과해 종합합산 의무가 생깁니다."
+      };
+    } else {
+      filing = {
+        required: false, level: "optional", label: "선택적 분리과세 가능(환급 유리 시 신고)",
+        reason: "기타소득금액 " + shortWon(raw.income) + "은 연 300만 원 이하라 분리과세(원천징수 8.8%로 종결)를 선택할 수 있습니다. 종합합산 시 환급이 유리하면 신고하세요."
+      };
+    }
+
+    var taxability = [];
+    taxability.push({
+      key: "salary", label: "본업",
+      status: hasSalary ? "근로소득(연말정산) → 본업+부업 종합합산" : "본업 없음 → 부업 소득만 과세",
+      tone: "none",
+      detail: hasSalary
+        ? "일반 근로소득은 회사 연말정산으로 정산한 뒤, 5월에 부업 소득과 종합합산해 다시 계산하고 연말정산 기납부세액을 차감합니다."
+        : "본업 소득이 없으면 부업 소득만으로 종합소득세를 계산합니다. 기본공제(본인 150만 원)와 종합소득자 표준세액공제 7만 원을 적용합니다."
+    });
+    taxability.push({
+      key: "biz", label: "사업소득 (인적용역·제휴·애드센스·크몽·파이업 등)",
+      status: sideType === "business" && revenue > 0 ? "과세 · 5월 합산 대상" : "해당 없음",
+      tone: sideType === "business" && revenue > 0 ? "required" : "none",
+      detail: "사업소득은 금액과 무관하게(1원이라도) 5월 종합소득세 확정신고·합산 대상입니다." +
+        (sideType === "business" && revenue > 0 ? " 현재 사업소득금액 " + shortWon(raw.income) + "." : "")
+    });
+    taxability.push({
+      key: "other", label: "기타소득 (강의·원고 등)",
+      status: sideType === "other" && revenue > 0
+        ? (raw.taxable === false ? "비과세 (과세최저한)" : raw.income > 3000000 ? "과세 · 종합합산 의무" : "분리과세 선택 가능")
+        : "해당 없음",
+      tone: sideType === "other" && revenue > 0
+        ? (raw.taxable === false ? "none" : raw.income > 3000000 ? "required" : "optional")
+        : "none",
+      detail: "기타소득은 건별 기타소득금액 5만 원 이하 비과세, 연 기타소득금액 300만 원(필요경비 60% 시 수입 750만 원) 이하 분리과세 선택, 초과 시 종합합산 의무입니다." +
+        (sideType === "other" && revenue > 0 && raw.taxable !== false ? " 현재 기타소득금액 " + shortWon(raw.income) + "." : "")
+    });
+    taxability.push({
+      key: "financial", label: "금융소득 (이자·배당)",
+      status: "연 2,000만 원 이하 분리과세 / 초과 시 종합과세", tone: "none",
+      detail: "이자·배당 등 금융소득은 연 2,000만 원 이하이면 15.4% 분리과세, 초과하면 종합과세(6~45%)됩니다. 이 계산기에는 금융소득 입력칸이 없습니다."
+    });
+    taxability.push({
+      key: "daily", label: "일용근로소득",
+      status: "해당 없음", tone: "none",
+      detail: "일용근로소득은 금액과 무관하게 분리과세(소득세법 제14조 제3항 제2호)라 5월 합산에서 빠집니다. 이 계산기는 본업이 근로소득이거나 없는 경우를 다룹니다."
+    });
+
     return {
       rulesYear: yearOf(input.year),
       year: yearOf(input.year),
       hasSalary: hasSalary,
       sideType: sideType,
       revenue: revenue,
+      withholdingException: exception,
       side: {
         revenue: revenue,
         expense: raw.expense,
         income: raw.income,
+        gross: raw.gross != null ? raw.gross : raw.income,
+        taxable: raw.taxable !== false,
         expenseRate: raw.expenseRate,
         needsBookkeeping: !!raw.needsBookkeeping,
         withheld: withheldNational + withheldLocal,
@@ -498,7 +585,9 @@
       net: {
         sideAfterTax: netSide,
         monthly: netSide / 12
-      }
+      },
+      filing: filing,
+      taxability: taxability
     };
   }
 
@@ -624,8 +713,10 @@
     var t = Math.max(0, num(targetIncome));
     if (input.sideType === "other") {
       var rate = clamp(num(input.otherExpenseRate != null ? input.otherExpenseRate : 0.6), 0, 0.98);
-      // income = revenue*(1-rate) - 5만  ⇒ revenue = (t + 5만) / (1-rate)
-      return (t + RULES.otherIncome.minimumTaxable) / (1 - rate);
+      /* 기타소득금액이 5만원을 넘을 때만 과세(전액 과세) ⇒ 수입 = 목표 소득금액 / (1-rate).
+         목표가 0 이하면 비과세 한도인 기타소득금액 5만원에 해당하는 수입을 돌려준다. */
+      if (t <= 0) return RULES.otherIncome.minimumTaxable / (1 - rate);
+      return t / (1 - rate);
     }
     var preset = presetOf(input.industryId);
     var basic = input.basicRate != null ? num(input.basicRate) : preset.basic;

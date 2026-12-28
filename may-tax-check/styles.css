@@ -1293,3 +1293,22 @@ a { color: var(--brand); }
 /* 결과 금액 색 — 환급(이득) 민트, 추가 납부(손실) 코랄 (주입된 pk-luxury !important 보다 우선) */
 .result .result-amount.is-win { color: var(--mint) !important; }
 .result .result-amount.is-loss { color: var(--coral) !important; }
+
+/* 과세 대상·5월 신고 의무 판정 카드 (결과 최상단) */
+.taxable-verdict {
+  margin: 4px 0 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+.taxable-verdict.is-required { border-color: color-mix(in srgb, var(--coral) 55%, var(--line)); color: var(--coral); }
+.taxable-verdict.is-optional { border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); color: var(--brand-hi); }
+.taxable-verdict.is-none { color: var(--muted); }
+#taxableList .filing-box { overflow-wrap: anywhere; word-break: keep-all; }

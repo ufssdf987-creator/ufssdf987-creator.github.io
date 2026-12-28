@@ -36,6 +36,35 @@
     var v = Number(n);
     return (!isFinite(v) || v === 0) ? '' : String(v);
   }
+  /* 원화 금액 입력칸: 천 단위 콤마 표시 (1,000,000) */
+  function digitsOf(s) { return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
+  function wonVal(n) {
+    var v = Math.floor(Number(n));
+    if (!isFinite(v) || v <= 0) return '';
+    return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  /* 입력칸 값을 콤마 형식으로 다시 쓰고, 캐럿은 '앞의 숫자 개수' 기준으로 유지한다(끝으로 튀지 않게). */
+  function formatMoneyInput(el) {
+    var oldVal = el.value == null ? '' : String(el.value);
+    var caret = null;
+    try { if (typeof el.selectionStart === 'number' && document.activeElement === el) caret = el.selectionStart; } catch (e) { /* ignore */ }
+    var digitsBefore = caret == null ? null : digitsOf(oldVal.slice(0, caret)).length;
+    var digits = digitsOf(oldVal).replace(/^0+(?=\d)/, '');
+    var formatted = digits ? digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '';
+    if (formatted !== oldVal) {
+      el.value = formatted;
+      if (caret != null) {
+        var pos = 0, seen = 0;
+        while (pos < formatted.length && seen < digitsBefore) {
+          var ch = formatted.charAt(pos);
+          if (ch >= '0' && ch <= '9') seen++;
+          pos++;
+        }
+        try { el.setSelectionRange(pos, pos); } catch (e) { /* ignore */ }
+      }
+    }
+    return digits ? parseInt(digits, 10) : 0;
+  }
   function numText(n) {
     var v = Number(n);
     if (!isFinite(v)) return '0';
@@ -45,9 +74,14 @@
     var n = Math.round(Number(v) || 0);
     var sign = n < 0 ? '-' : '';
     var a = Math.abs(n);
-    if (a >= 100000000) return sign + (a / 100000000).toFixed(a % 100000000 === 0 ? 0 : 1) + '억';
-    if (a >= 10000) return sign + Math.round(a / 10000) + '만';
-    return sign + MT.fmtInt(a);
+    if (a >= 100000000) {
+      var eok = Math.floor(a / 100000000);
+      var man = Math.round((a % 100000000) / 10000);
+      if (man === 10000) { eok += 1; man = 0; }
+      return sign + MT.fmtInt(eok) + '억' + (man ? ' ' + MT.fmtInt(man) + '만' : '');
+    }
+    if (a >= 10000) return sign + MT.fmtInt(Math.round(a / 10000)) + '만';
+    return sign + MT.fmtInt(a) + '원';
   }
 
   /* ── 상태 ─────────────────────────────────────────────────── */
@@ -134,7 +168,7 @@
   /* ── 본업 유형 ────────────────────────────────────────────── */
   var JOB_NOTE = {
     daily: '<b>일용근로소득은 분리과세</b> — 소득세법 제14조 제3항 제2호에 따라 5월 종합소득세 합산에서 제외됩니다. 일급 15만 원 공제 후 6%×55%(실효 2.7%)로 이미 원천징수되어 끝납니다. 5월에는 <b>부업 소득만</b> 합산해 신고합니다.',
-    salary: '<b>근로소득은 회사 연말정산으로 정산</b>됩니다. 5월에는 본업+부업 전체 소득으로 다시 계산하고, <b>연말정산으로 낸 세액을 기납부로 차감</b>합니다. 부업 소득금액이 연 2,000만 원을 넘으면 신고 대상입니다.',
+    salary: '<b>근로소득은 회사 연말정산으로 정산</b>됩니다. 5월에는 본업+부업 전체 소득으로 다시 계산하고, <b>연말정산으로 낸 세액을 기납부로 차감</b>합니다. <b>사업소득(3.3% 인적용역·제휴·전자책 등)이 1원이라도 있으면 금액과 무관하게 신고 의무</b>이고, 기타소득은 기타소득금액이 연 300만 원을 넘을 때 종합합산합니다.',
     none: '<b>본업 소득이 없습니다</b> — 부업 소득만으로 종합소득세를 계산합니다. 기본공제(본인 150만 원)와 종합소득자 표준세액공제 7만 원이 적용됩니다.'
   };
   function paintJob() {
@@ -150,7 +184,7 @@
   /* ── 부업 항목 편집 ───────────────────────────────────────── */
   function calcLineHtml(item) {
     var e = MT.expenseOf(item);
-    var wh = MT.floorTo(MT.mulDivFloor(item.revenue, item.withheldE5, 100000), 10);
+    var wh = MT.withheldOf(item);
     return '필요경비 <b>' + MT.fmtInt(e.expense) + '원</b> · 소득금액 <b>' + MT.fmtInt(e.income) + '원</b> · 원천징수 <b>' + MT.fmtInt(wh) + '원</b>' +
       '<small>' + esc(e.note) + ' · 원천징수율 ' + esc(numText(item.withheldPct)) + '%</small>';
   }
@@ -183,13 +217,14 @@
       h += '</div>';
     }
     h += '<div class="row-grid row-grid--4">';
-    h += '<label>수입금액 (원)<input type="number" inputmode="numeric" min="0" step="1" data-field="revenue" placeholder="12000000" value="' + val(item.revenue) + '"></label>';
+    h += '<label>수입금액 (원)<input type="text" inputmode="numeric" autocomplete="off" data-field="revenue" placeholder="12,000,000" value="' + wonVal(item.revenue) + '"></label>';
     h += '<label>원천징수율 (%)<input type="number" inputmode="decimal" min="0" max="100" step="0.1" data-field="withheldPct" value="' + esc(numText(item.withheldPct)) + '"></label>';
     h += '<label data-extra="standard"' + (mode === 'standard' && !isOther ? '' : ' hidden') + '>기준경비율 (%)<input type="number" inputmode="decimal" min="0" max="100" step="0.1" data-field="standardRatePct" placeholder="15" value="' + val(item.standardRatePct) + '"></label>';
-    h += '<label data-extra="standard"' + (mode === 'standard' && !isOther ? '' : ' hidden') + '>주요경비 (원)<input type="number" inputmode="numeric" min="0" step="1" data-field="majorExpense" placeholder="0" value="' + val(item.majorExpense) + '"></label>';
-    h += '<label data-extra="actual"' + (mode === 'actual' && !isOther ? '' : ' hidden') + '>실제경비 (원)<input type="number" inputmode="numeric" min="0" step="1" data-field="actualExpense" placeholder="6000000" value="' + val(item.actualExpense) + '"></label>';
+    h += '<label data-extra="standard"' + (mode === 'standard' && !isOther ? '' : ' hidden') + '>주요경비 (원)<input type="text" inputmode="numeric" autocomplete="off" data-field="majorExpense" placeholder="0" value="' + wonVal(item.majorExpense) + '"></label>';
+    h += '<label data-extra="actual"' + (mode === 'actual' && !isOther ? '' : ' hidden') + '>실제경비 (원)<input type="text" inputmode="numeric" autocomplete="off" data-field="actualExpense" placeholder="6,000,000" value="' + wonVal(item.actualExpense) + '"></label>';
     h += '</div>';
     h += '<span class="row-calc-line" data-calc>' + calcLineHtml(item) + '</span>';
+    if (!isOther) h += '<p class="row-hint" style="margin:6px 0 0;font-size:11px;line-height:1.55;color:var(--muted-2);">원천징수 3.3%는 2026년 귀속 기본값입니다. 2027년 1월 1일 이후 지급분 인적용역은 2.2%(국세 2%+지방 0.2%)이므로 원천징수율을 2.2로 직접 입력하세요. 의료보건·보험모집인·방문판매·후원방문판매원·음료품 계약배달 판매원은 3.3% 예외입니다.</p>';
     h += '</div>';
     return h;
   }
@@ -245,11 +280,11 @@
       var it = findItem(id);
       if (!it || !field || e.target.tagName === 'SELECT') return;
       if (field === 'name') it.name = e.target.value.slice(0, 40);
-      else if (field === 'revenue') it.revenue = Math.max(0, Math.floor(MT.toNum(e.target.value)));
+      else if (field === 'revenue') it.revenue = formatMoneyInput(e.target);
       else if (field === 'withheldPct') it.withheldPct = Math.max(0, Math.min(100, MT.toNum(e.target.value)));
       else if (field === 'standardRatePct') it.standardRatePct = Math.max(0, Math.min(100, MT.toNum(e.target.value)));
-      else if (field === 'majorExpense') it.majorExpense = Math.max(0, Math.floor(MT.toNum(e.target.value)));
-      else if (field === 'actualExpense') it.actualExpense = Math.max(0, Math.floor(MT.toNum(e.target.value)));
+      else if (field === 'majorExpense') it.majorExpense = formatMoneyInput(e.target);
+      else if (field === 'actualExpense') it.actualExpense = formatMoneyInput(e.target);
       refreshItemRow(row, it);
       save();
       compute();
@@ -356,6 +391,25 @@
       '</tbody></table>';
   }
 
+  function renderTaxability(r) {
+    var host = $('taxableList'), verdict = $('taxableVerdict'), reason = $('taxableReason');
+    if (!host) return;
+    if (!r || !r.ok) {
+      if (verdict) { verdict.textContent = '신고 불필요'; verdict.className = 'taxable-verdict is-none'; }
+      if (reason) reason.textContent = '입력값을 고치면 과세 대상·신고 의무를 판정합니다.';
+      host.innerHTML = '<div class="chart-empty">입력값을 고치면 소득 종류별 과세 대상·신고 의무 판정이 표시됩니다.</div>';
+      return;
+    }
+    var labels = { required: '5월 종합소득세 신고 의무 있음', optional: '선택적 분리과세 가능(환급 유리 시 신고)', none: '신고 불필요' };
+    var level = r.filing && labels[r.filing.level] ? r.filing.level : 'none';
+    if (verdict) { verdict.textContent = labels[level]; verdict.className = 'taxable-verdict is-' + level; }
+    if (reason) reason.textContent = r.filing ? r.filing.reason : '';
+    host.innerHTML = (r.taxability || []).map(function (t) {
+      var cls = 'filing-box' + (t.tone === 'required' ? ' is-required' : t.tone === 'optional' ? ' is-optional' : '');
+      return '<div class="' + cls + '" data-key="' + esc(t.key) + '"><b>' + esc(t.label) + ' — ' + esc(t.status) + '</b><span>' + esc(t.detail) + '</span></div>';
+    }).join('');
+  }
+
   function renderChecklist(r) {
     var host = $('checkList'), totalEl = $('saveSum');
     if (!host) return;
@@ -377,11 +431,12 @@
   }
 
   function compute() {
+    /* 입력칸은 천 단위 콤마를 표시하므로(예: 45,000,000) 계산에는 콤마 없는 숫자 상태값을 넘긴다. */
     var r = MT.computeAll({
       jobType: state.jobType,
-      salary: $('tSalary').value,
-      salaryPrepaid: $('tPrepaid').value,
-      dependents: $('tDependents').value,
+      salary: state.salary,
+      salaryPrepaid: state.salaryPrepaid,
+      dependents: state.dependents,
       items: state.items
     });
     var bal = $('rBalance'), sub = $('rSub'), wl = $('rWarnings'), box = $('rFiling');
@@ -395,7 +450,7 @@
       kpiIds.forEach(function (id) { $(id).textContent = '—'; });
       if (wl) { wl.innerHTML = r.errors.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join(''); wl.hidden = !r.errors.length; }
       if (box) { box.className = 'filing-box'; box.hidden = true; }
-      renderBracket(null); renderExpenseCompare(r); renderChecklist(r);
+      renderBracket(null); renderExpenseCompare(r); renderChecklist(r); renderTaxability(r);
       return;
     }
 
@@ -445,12 +500,13 @@
     renderBracket(r);
     renderExpenseCompare(r);
     renderChecklist(r);
+    renderTaxability(r);
   }
 
   /* ── 공통 입력 ────────────────────────────────────────────── */
   function syncInputs() {
-    $('tSalary').value = val(state.salary);
-    $('tPrepaid').value = val(state.salaryPrepaid);
+    $('tSalary').value = wonVal(state.salary);
+    $('tPrepaid').value = wonVal(state.salaryPrepaid);
     $('tDependents').value = state.dependents ? String(state.dependents) : '';
     paintJob();
     renderItems();
@@ -464,8 +520,8 @@
         compute();
       });
     });
-    $('tSalary').addEventListener('input', function (e) { state.salary = Math.max(0, Math.floor(MT.toNum(e.target.value))); save(); compute(); });
-    $('tPrepaid').addEventListener('input', function (e) { state.salaryPrepaid = Math.max(0, Math.floor(MT.toNum(e.target.value))); save(); compute(); });
+    $('tSalary').addEventListener('input', function (e) { state.salary = formatMoneyInput(e.target); save(); compute(); });
+    $('tPrepaid').addEventListener('input', function (e) { state.salaryPrepaid = formatMoneyInput(e.target); save(); compute(); });
     $('tDependents').addEventListener('input', function (e) { state.dependents = Math.max(0, Math.min(20, Math.floor(MT.toNum(e.target.value)))); save(); compute(); });
   }
 

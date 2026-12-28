@@ -3,14 +3,22 @@
  *   일용근로소득(분리과세) · 근로소득(연말정산) · 본업 없음 + 부업 소득(사업소득 3.3%, 기타소득 8.8% 등)을 합산해
  *   결정세액·기납부(원천징수)·추가 납부/환급액, 과세표준 구간, 경비 방식 비교, 절세 체크리스트를 계산합니다.
  *
- * 기준 확인일: 2026-12-27 (2026년 귀속 소득, 2027년 5월 신고 기준)
+ * 기준 확인일: 2026-12-28 (2026년 귀속 소득, 2027년 5월 신고 기준)
  *  - 소득세법 제55조 기본세율 8구간 (1,400만 6% ~ 10억 초과 45%), 개인지방소득세 = 소득세의 10%
- *  - 소득세법 제47조 근로소득공제(한도 2,000만 원), 제14조 제3항 제2호 일용근로소득 분리과세
+ *  - 소득세법 제47조 근로소득공제(한도 2,000만 원), 제14조 제3항 제2호 일용근로소득 분리과세(금액 무관)
+ *  - 5월 종합소득세 신고 의무(소득세법 제70조): 근로소득자는 사업소득(3.3%·2.2% 인적용역·제휴·전자책 등)이 1원이라도 있으면 금액과 무관하게 확정신고 의무.
+ *    기타소득은 기타소득금액 연 300만 원 이하이면 분리과세 선택 가능(초과 시 종합합산 의무, 소득세법 제14조 제3항 제7호).
+ *    금융소득(이자·배당)은 연 2,000만 원 이하 분리과세, 초과 시 종합과세(소득세법 제14조·제62조).
+ *  - 소득세법 제84조 과세최저한: 건별 기타소득금액 5만 원 이하 비과세, 5만 원 초과 시 전액 과세(연간 합계 입력 시 합계 기준)
  *  - 소득세법 제59조 근로소득세액공제, 제59조의4 제9항 표준세액공제(근로 13만 / 종합 7만)
  *  - 소득세법 제129조 원천징수세율(사업소득 3%, 기타소득 20% → 인적용역 외 기타소득 필요경비 60% 반영 시 실효 8.8%)
  *  - 국세청 고시 제2026-14호(2025년 귀속 경비율) 업종별 단순경비율(기본율·초과율), 기준 4,000만 원
  *  - 소득세법 제59조의3 연금계좌 세액공제(연금저축 600만 + IRP 300만, 15%/12%), 제86조의2 노란우산공제 한도
- *  - 2026.12.2. 통과한 세법개정안은 2027.1.1. 이후분부터 적용되므로 2026년 귀속 계산에는 반영하지 않음
+ *  - 2026-12-22 공포된 소득세법 개정(법률 제22151호): 인적용역 사업소득 원천징수세율이 2027-01-01 이후 지급분부터
+ *    2.2%(국세 2%+지방 0.2%)로 인하. 의료보건 용역·보험모집인·방문판매·후원방문판매원·음료품 계약배달 판매원은
+ *    대통령령 예외로 3.3% 유지. 2026년 귀속분(2027년 5월 신고)은 3.3% 정산 유지 — 이 계산기의 원천징수 기본율은 3.3%.
+ *  - 건강보험료율 2026·2027년 7.19%(근로자 3.595%) 동결, 장기요양보험료율 2026년 0.9448%(건보료의 13.14%) →
+ *    2027년 1월분부터 0.9994%(건보료의 13.90%, 2026-12-22 국무회의 의결). 2026년 귀속 소득공제에는 2026년 요율 적용.
  *
  * 정수 연산: 금액은 원 단위 정수, 경비율·세율은 0.001% 단위 정수(rateE5)로 계산하고 10원·1,000원 단위 절사.
  */
@@ -47,16 +55,20 @@
     standardTaxCredit: 130000,        // 근로소득자 표준세액공제
     standardTaxCreditNoLabor: 70000,  // 종합소득자(근로소득 없음) 표준세액공제
     laborCredit: { threshold: 1300000, rateLowE5: 55000, baseHigh: 715000, rateHighE5: 30000 },
-    /* 4대보험 근로자 부담 (2026년) — 소득공제용 */
+    /* 4대보험 근로자 부담 (2026년 귀속) — 소득공제용: 건강보험 7.19%(근로자 3.595%)·장기요양 0.9448%(건보료의 13.14%) */
     social: { npsRateE5: 4750, npsMonthlyCap: 6590000, healthRateE5: 3595, ltcRateE5: 472.4 },
     withholding: {
-      bizPct: 3.3,      // 사업소득 3% + 지방 0.3%
+      bizPct: 3.3,      // 2026년 귀속 사업소득 3% + 지방 0.3% (2027-01-01 지급분부터 인적용역은 2.2%)
       otherPct: 8.8     // 기타소득 20% × (1−60%) × 1.1
     },
-    otherIncome: { expenseRateE5: 60000, minimumTaxable: 50000 },
+    /* 기타소득: 필요경비 60%, 과세최저한 5만 원(건별 기타소득금액 5만 원 이하 비과세·초과 시 전액 과세),
+       기타소득금액 연 300만 원 이하 분리과세 선택 가능(초과 시 종합합산 의무) */
+    otherIncome: { expenseRateE5: 60000, minimumTaxable: 50000, separateTaxLimit: 3000000 },
     simpleExpense: { revenueThreshold: 40000000, bookkeepingRevenue: 75000000 },
-    /* 근로소득자가 5월 확정신고를 해야 하는 부업 소득금액 기준 */
-    sideFilingLimit: 20000000,
+    /* 직장가입자 보수 외 소득 건강보험료 추가 부과 기준(건강보험법 시행령 제41조) — 종합소득세 신고 기준과 별개 */
+    healthSideIncomeLimit: 20000000,
+    /* 금융소득(이자·배당) 종합과세 기준 — 연 2,000만 원 이하 분리과세, 초과 시 종합과세 */
+    financialIncomeLimit: 20000000,
     /* 노란우산공제 소득공제 한도 — 사업소득금액 기준 */
     yellowUmbrella: [
       { upTo: 40000000, limit: 5000000 },
@@ -184,8 +196,16 @@
     if (item.type === 'other') {
       var exp = floorTo(mulDivFloor(rev, RULES.otherIncome.expenseRateE5, 100000), 1);
       var gross = rev - exp;
-      var income = Math.max(0, gross - RULES.otherIncome.minimumTaxable);
-      return { expense: exp, income: income, rateE5: RULES.otherIncome.expenseRateE5, note: '필요경비 60% · 과세최저한 5만 원' };
+      /* 소득세법 제84조 과세최저한: 건별 기타소득금액 5만 원 이하이면 과세하지 않고, 5만 원을 초과하면 전액 과세한다.
+         화면은 연간 합계로 입력받으므로 합계 기타소득금액이 5만 원을 넘을 때만 전액 과세한다. */
+      var taxable = gross > RULES.otherIncome.minimumTaxable;
+      var income = taxable ? gross : 0;
+      var noteText = rev <= 0
+        ? '필요경비 60% · 건별 기타소득금액 5만 원 이하 비과세, 초과 시 전액 과세'
+        : taxable
+          ? '필요경비 60% · 건별 기타소득금액 5만 원 초과 → 전액 과세(연 합계 입력 기준)'
+          : '필요경비 60% · 기타소득금액 5만 원 이하 비과세(0원)'; 
+      return { expense: exp, income: income, gross: gross, taxable: taxable, rateE5: RULES.otherIncome.expenseRateE5, note: noteText };
     }
     var ind = industryOf(item.industryId);
     var T = RULES.simpleExpense.revenueThreshold;
@@ -204,6 +224,16 @@
     var expB = mulDivFloor(basic, ind.basicE5, 100000) + mulDivFloor(over, ind.excessE5, 100000);
     expB = Math.min(rev, expB);
     return { expense: expB, income: rev - expB, rateE5: rev > 0 ? mulDivRound(expB, 100000, rev) : 0, note: '단순경비율 ' + (ind.basicE5 / 1000) + '%' + (over > 0 ? ' · 초과분 ' + (ind.excessE5 / 1000) + '%' : '') };
+  }
+
+  /* 항목별 원천징수세액 (10원 절사). 기타소득금액이 5만 원 이하(비과세)면 원천징수도 0원 */
+  function withheldOf(raw) {
+    var item = raw && raw.withheldE5 != null && raw.revenue != null && raw.type ? raw : parseItem(raw);
+    if (item.type === 'other') {
+      var eo = expenseOf(item);
+      if (!eo.taxable) return 0;
+    }
+    return floorTo(mulDivFloor(item.revenue, item.withheldE5, 100000), 10);
   }
 
   // 대체 경비 방식 비교 (사업소득 항목만): 단순 / 기준 / 실제
@@ -334,11 +364,12 @@
     var items = rawItems.map(parseItem);
     var itemRows = items.map(function (it) {
       var e = expenseOf(it);
-      var withheld = floorTo(mulDivFloor(it.revenue, it.withheldE5, 100000), 10);
+      var withheld = withheldOf(it);
       return {
         id: it.id, name: it.name, type: it.type, revenue: it.revenue,
         industryId: it.industryId, industryName: it.type === 'biz' ? industryOf(it.industryId).name : '기타소득(인적용역 외)',
         expenseMode: it.expenseMode, expense: e.expense, income: e.income, note: e.note,
+        taxable: it.type === 'other' ? !!e.taxable : true,
         withheldPct: it.withheldPct, withheld: withheld
       };
     });
@@ -375,21 +406,28 @@
       ? RULES.pensionSaving.rateLowE5 : RULES.pensionSaving.rateHighE5;
     var pensionMaxBenefit = floorTo(mulDivFloor(RULES.pensionSaving.maxCredit, Math.round(pensionRateE5 * 1.1), 100000), 10);
 
-    // 신고 의무 판정
+    // 신고 의무 판정 — 소득 종류별 기준이 다릅니다.
+    //  · 사업소득(3.3%·2.2% 인적용역·제휴·전자책·쇼핑몰 등): 근로소득자는 금액과 무관하게(1원이라도) 5월 확정신고 의무
+    //  · 기타소득: 기타소득금액 연 300만 원 이하 분리과세 선택 가능, 초과 시 종합합산 의무
+    //  · 금융소득(이자·배당): 연 2,000만 원 이하 분리과세, 초과 시 종합과세(입력 항목 아님 — 안내만)
+    //  · 일용근로소득: 금액 무관 분리과세(5월 합산 제외, 소득세법 제14조 제3항 제2호)
     var sideIncome = bizIncome + otherIncome;
     var filing;
     if (jobType === 'salary') {
       if (sideIncome <= 0) filing = { required: false, level: 'none', reason: '부업 소득이 없으면 5월에 추가로 신고할 종합소득이 없습니다. 회사 연말정산으로 끝납니다.' };
-      else if (sideIncome > RULES.sideFilingLimit) filing = { required: true, level: 'required', reason: '근로소득 외 부업 소득금액 ' + fmtInt(sideIncome) + '원이 2,000만 원을 초과해 5월 종합소득세 확정신고 대상입니다(5월 1~31일).' };
-      else filing = { required: false, level: 'optional', reason: '부업 소득금액 ' + fmtInt(sideIncome) + '원은 2,000만 원 이하라 신고 의무는 없습니다. 다만 원천징수로 더 낸 세금이 있으면 신고(경정청구)로 돌려받을 수 있습니다.' };
+      else if (bizIncome > 0) filing = { required: true, level: 'required', reason: '사업소득금액 ' + fmtInt(bizIncome) + '원이 있어 5월 종합소득세 확정신고 대상입니다. 연말정산 근로소득자는 사업소득이 1원이라도 있으면 금액과 무관하게 신고해야 합니다(5월 1~31일).' };
+      else if (otherIncome > RULES.otherIncome.separateTaxLimit) filing = { required: true, level: 'required', reason: '기타소득금액 ' + fmtInt(otherIncome) + '원이 연 300만 원을 초과해 종합합산 대상입니다. 5월 종합소득세 확정신고 대상입니다(5월 1~31일).' };
+      else filing = { required: false, level: 'optional', reason: '기타소득금액 ' + fmtInt(otherIncome) + '원은 연 300만 원 이하라 분리과세(원천징수 8.8%로 종결)를 선택할 수 있습니다. 다만 종합합산하면 세금이 줄거나 원천징수로 더 낸 세금을 돌려받을 수 있으니 신고해 보세요.' };
     } else if (jobType === 'daily') {
-      filing = sideIncome > 0
-        ? { required: true, level: 'required', reason: '일용근로소득은 분리과세(소득세법 제14조 제3항 제2호)라 5월 합산에서 빠집니다. 부업 소득만으로 5월 종합소득세 신고를 합니다.' }
-        : { required: false, level: 'none', reason: '일용근로소득은 분리과세라 5월 종합소득세 합산·신고 대상이 아닙니다. 일급에서 이미 원천징수(실효 2.7%)로 끝납니다.' };
+      if (sideIncome <= 0) filing = { required: false, level: 'none', reason: '일용근로소득은 분리과세라 5월 종합소득세 합산·신고 대상이 아닙니다. 일급에서 이미 원천징수(실효 2.7%)로 끝납니다.' };
+      else if (bizIncome > 0) filing = { required: true, level: 'required', reason: '일용근로소득은 분리과세(소득세법 제14조 제3항 제2호)라 5월 합산에서 빠집니다. 사업소득이 있으므로 부업 소득만으로 5월 종합소득세 신고를 합니다.' };
+      else if (otherIncome > RULES.otherIncome.separateTaxLimit) filing = { required: true, level: 'required', reason: '일용근로소득은 분리과세라 5월 합산에서 빠집니다. 기타소득금액 ' + fmtInt(otherIncome) + '원이 연 300만 원을 초과해 종합합산 대상이므로 5월 종합소득세 신고를 합니다.' };
+      else filing = { required: false, level: 'optional', reason: '일용근로소득은 분리과세라 5월 합산에서 빠지고, 기타소득금액 ' + fmtInt(otherIncome) + '원은 연 300만 원 이하라 분리과세(원천징수 8.8%로 종결)를 선택할 수 있습니다.' };
     } else {
-      filing = sideIncome > 0
-        ? { required: true, level: 'required', reason: '종합소득이 있으므로 5월 1~31일 종합소득세 확정신고 대상입니다. 사업소득이 적고 단순경비율 대상이면 신고 의무가 면제될 수 있지만, 원천징수로 낸 세금을 돌려받으려면 신고하세요.' }
-        : { required: false, level: 'none', reason: '신고할 종합소득이 없습니다.' };
+      if (sideIncome <= 0) filing = { required: false, level: 'none', reason: '신고할 종합소득이 없습니다.' };
+      else if (bizIncome > 0) filing = { required: true, level: 'required', reason: '종합소득이 있으므로 5월 1~31일 종합소득세 확정신고 대상입니다. 사업소득이 적고 단순경비율 대상이면 신고 의무가 면제될 수 있지만, 원천징수로 낸 세금을 돌려받으려면 신고하세요.' };
+      else if (otherIncome > RULES.otherIncome.separateTaxLimit) filing = { required: true, level: 'required', reason: '기타소득금액 ' + fmtInt(otherIncome) + '원이 연 300만 원을 초과해 종합합산 대상이므로 5월 1~31일 종합소득세 확정신고 대상입니다.' };
+      else filing = { required: false, level: 'optional', reason: '기타소득금액 ' + fmtInt(otherIncome) + '원은 연 300만 원 이하라 분리과세(원천징수 8.8%로 종결)를 선택할 수 있습니다. 종합합산하면 세금이 줄거나 원천징수로 더 낸 세금을 돌려받을 수 있습니다.' };
     }
 
     // 절세 체크리스트
@@ -437,12 +475,18 @@
         : '부업 수입에서 원천징수된 세금이 없습니다. 원천징수를 뗀 수입(3.3%·8.8%)이 있다면 각 항목의 원천징수율을 확인하세요.'
     });
     checklist.push({ key: 'filing', title: '5월 종합소득세 신고', saving: 0, badge: filing.required ? '신고 대상' : '신고 의무 없음', desc: filing.reason });
+    checklist.push({
+      key: 'financial', title: '금융소득 (이자·배당) 2,000만 원 기준',
+      saving: 0,
+      badge: '연 2,000만 원 이하 분리과세',
+      desc: '이자·배당 등 금융소득은 연 2,000만 원 이하이면 분리과세로 끝나고, 초과하면 그 금액을 종합소득에 합산해 누진세율(6~45%)로 다시 계산합니다. 이 계산기에는 금융소득 입력칸이 없으니 이자·배당이 연 2,000만 원을 넘는다면 홈택스에서 함께 확인하세요.'
+    });
     if (jobType === 'salary') {
       checklist.push({
         key: 'health', title: '건강보험료 (보수 외 소득)',
         saving: 0,
-        badge: sideIncome > RULES.sideFilingLimit ? '추가 부과 가능' : '현재 기준 이하',
-        desc: '직장가입자의 보수 외 소득(부업 소득) 합계가 연 2,000만 원을 초과하면 다음 해에 건강보험료가 추가 부과됩니다. 현재 부업 소득금액 ' + fmtInt(sideIncome) + '원으로 기준 ' + (sideIncome > RULES.sideFilingLimit ? '초과' : '이하') + '입니다.'
+        badge: sideIncome > RULES.healthSideIncomeLimit ? '추가 부과 가능' : '현재 기준 이하',
+        desc: '직장가입자의 보수 외 소득(부업 소득) 합계가 연 2,000만 원을 초과하면 다음 해에 건강보험료가 추가 부과됩니다(건강보험법 시행령 제41조 — 종합소득세 신고 기준과 다릅니다). 현재 부업 소득금액 ' + fmtInt(sideIncome) + '원으로 건강보험료 기준 ' + (sideIncome > RULES.healthSideIncomeLimit ? '초과' : '이하') + '입니다. 2026·2027년 건강보험료율은 7.19% 동결, 장기요양보험료율은 2026년 0.9448%(건보료의 13.14%) → 2027년 1월분부터 0.9994%(13.90%)입니다.'
       });
     } else {
       checklist.push({
@@ -458,6 +502,48 @@
     }
     if (jobType === 'daily' && salary > 0) warnings.push('일용근로소득은 합산하지 않으므로 총급여 입력값은 사용하지 않습니다.');
     if (hasStandard && !hasActual) { /* noop */ }
+
+    // 과세 대상·신고 의무 판정 (소득 종류별 기준)
+    var taxability = [];
+    taxability.push({
+      key: 'biz', label: '사업소득 (인적용역·제휴·애드센스·크몽·파이업 등)',
+      status: bizIncome > 0 ? '과세 · 5월 합산 대상' : '해당 없음',
+      tone: bizIncome > 0 ? 'required' : 'none',
+      detail: bizIncome > 0
+        ? '사업소득금액 ' + fmtInt(bizIncome) + '원 — 인적용역·제휴·애드센스·크몽·쇼핑몰 같은 사업소득은 금액과 무관하게(1원이라도) 5월 종합소득세 확정신고·합산 대상입니다.'
+        : '사업소득 항목을 넣으면 금액과 무관하게(1원이라도) 5월 확정신고·합산 대상으로 판정됩니다.'
+    });
+    var otherStatus = '해당 없음', otherTone = 'none', otherDetail;
+    if (otherIncome > 0) {
+      if (otherIncome > RULES.otherIncome.separateTaxLimit) {
+        otherStatus = '과세 · 종합합산 의무'; otherTone = 'required';
+        otherDetail = '기타소득금액 ' + fmtInt(otherIncome) + '원이 연 300만 원을 초과해 종합합산 의무가 생깁니다.';
+      } else {
+        otherStatus = '분리과세 선택 가능'; otherTone = 'optional';
+        otherDetail = '기타소득금액 ' + fmtInt(otherIncome) + '원은 연 300만 원 이하라 분리과세(원천징수 8.8%로 종결)를 선택할 수 있습니다. 종합합산하면 더 낼 수도, 돌려받을 수도 있습니다.';
+      }
+    } else if (otherRevenue > 0) {
+      otherStatus = '비과세 (과세최저한)'; otherTone = 'none';
+      otherDetail = '기타소득금액이 건별 5만 원 이하(수입 ' + fmtInt(otherRevenue) + '원)라 과세하지 않고 원천징수도 없습니다(소득세법 제84조).';
+    } else {
+      otherDetail = '기타소득은 건별 기타소득금액 5만 원 이하 비과세(과세최저한), 연 기타소득금액 300만 원(필요경비 60% 시 수입 750만 원) 이하 분리과세 선택, 초과 시 종합합산 의무입니다.';
+    }
+    taxability.push({ key: 'other', label: '기타소득', status: otherStatus, tone: otherTone, detail: otherDetail });
+    taxability.push({
+      key: 'financial', label: '금융소득 (이자·배당)',
+      status: '연 2,000만 원 이하 분리과세 / 초과 시 종합과세', tone: 'none',
+      detail: '이자·배당 등 금융소득은 연 2,000만 원 이하이면 15.4% 분리과세로 끝나고, 연 2,000만 원을 초과하면 종합소득에 합산해 종합과세(6~45%)됩니다. 이 계산기에는 금융소득 입력칸이 없습니다.'
+    });
+    taxability.push({
+      key: 'daily', label: '일용근로소득',
+      status: jobType === 'daily' ? '분리과세 (5월 합산 제외)' : '해당 없음', tone: 'none',
+      detail: '일용근로소득은 금액과 무관하게 분리과세(소득세법 제14조 제3항 제2호)라 5월 종합소득세 합산에서 빠집니다. 일급 15만 원 공제 후 6%×55%(실효 2.7%)로 이미 원천징수됩니다.'
+    });
+    taxability.push({
+      key: 'salary', label: '근로소득 (연말정산)',
+      status: jobType === 'salary' ? '본업+부업 종합합산' : '해당 없음', tone: 'none',
+      detail: '근로소득(연말정산)은 부업 소득과 종합합산해 다시 계산하고, 연말정산으로 낸 세액을 기납부세액으로 차감합니다.'
+    });
 
     var bracket = combined.bracket;
     return {
@@ -476,6 +562,7 @@
       balance: balance, isRefund: balance < 0, refundAmount: balance < 0 ? -balance : 0, dueAmount: balance > 0 ? balance : 0,
       bracket: bracket, marginalE5: marginalE5,
       filing: filing,
+      taxability: taxability,
       expenseCompare: cmp,
       limits: { yellowLimit: yellowLimit, yellowBenefit: bizIncome > 0 ? benefitOf(yellowLimit) : 0, pensionRateE5: pensionRateE5, pensionMaxBenefit: pensionMaxBenefit },
       checklist: checklist
@@ -542,7 +629,7 @@
     industryOf: industryOf, defaultWithheldPct: defaultWithheldPct,
     earnedDeductionAmount: earnedDeductionAmount, laborIncomeOf: laborIncomeOf,
     employeeSocialInsurance: employeeSocialInsurance,
-    parseItem: parseItem, expenseOf: expenseOf, expenseCompare: expenseCompare,
+    parseItem: parseItem, expenseOf: expenseOf, withheldOf: withheldOf, expenseCompare: expenseCompare,
     applyBrackets: applyBrackets, laborTaxCredit: laborTaxCredit, taxOn: taxOn,
     computeAll: computeAll,
     sanitizeState: sanitizeState, toBackup: toBackup, parseBackup: parseBackup, sampleState: sampleState,

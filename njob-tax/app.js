@@ -38,7 +38,8 @@
     propertyBase: 0,
     extraIncome: 0,
     propertyPoints: 0,
-    year: "2026"
+    year: "2026",
+    withholdingException: false
   };
 
   var last = { tax: null, health: null, shareBlob: null };
@@ -56,6 +57,32 @@
     var parts = s.split(".");
     parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     return parts.join(".");
+  }
+  /* 금액 입력칸을 천 단위 콤마로 다시 쓰고, 캐럿은 '앞의 숫자 개수' 기준으로 유지한다(끝으로 튀지 않게). */
+  function formatMoneyInput(el) {
+    var oldVal = el.value == null ? "" : String(el.value);
+    var caret = null;
+    try { if (typeof el.selectionStart === "number" && document.activeElement === el) caret = el.selectionStart; } catch (e) { /* 무시 */ }
+    var digitsBefore = caret == null ? null : oldVal.slice(0, caret).replace(/[^0-9.]/g, "").length;
+    var clean = oldVal.replace(/[^0-9.]/g, "").replace(/^0+(?=\d)/, "");
+    var parts = clean.split(".");
+    if (parts.length > 2) clean = parts[0] + "." + parts.slice(1).join("");
+    parts = clean.split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    var formatted = parts.join(".");
+    if (formatted !== oldVal) {
+      el.value = formatted;
+      if (caret != null) {
+        var pos = 0, seen = 0;
+        while (pos < formatted.length && seen < digitsBefore) {
+          var ch = formatted.charAt(pos);
+          if ((ch >= "0" && ch <= "9") || ch === ".") seen++;
+          pos++;
+        }
+        try { el.setSelectionRange(pos, pos); } catch (e) { /* 무시 */ }
+      }
+    }
+    return formatted;
   }
   function setText(id, txt) {
     var el = $(id);
@@ -153,8 +180,16 @@
       otherExpenseRate: 0.6,
       dependents: state.dependents,
       children: state.children,
-      year: state.year
+      year: state.year,
+      withholdingException: !!state.withholdingException
     };
+  }
+
+  function paintWithholdingException() {
+    var wrap = $("withholding-exception-wrap");
+    show(wrap, state.year === "2027" && state.sideType === "business");
+    var cb = $("withholding-exception");
+    if (cb) cb.checked = !!state.withholdingException;
   }
 
   function paintYear() {
@@ -167,9 +202,31 @@
     var note = $("year-note");
     if (note) {
       note.textContent = y === "2027"
-        ? "2027년 기준: 국민연금 10%(근로자 5.0%) · 건강보험 7.19% 동결(3.595%) · 장기요양 0.9994%(건보료의 13.90% → 근로자 0.4997%) · 고용보험 0.9%"
-        : "2026년 기준: 국민연금 9.5%(근로자 4.75%) · 건강보험 7.19%(3.595%) · 장기요양 0.9448%(건보료의 13.14%) · 고용보험 0.9%. 2027년 1월분부터 국민연금 5.0%·장기요양 0.4997%가 적용됩니다.";
+        ? "2027년 기준: 국민연금 10%(근로자 5.0%) · 건강보험 7.19% 동결(3.595%) · 장기요양 0.9994%(건보료의 13.90% → 근로자 0.4997%) · 고용보험 0.9% · 인적용역 원천징수 2.2%(국세 2%+지방 0.2%, 의료보건·보험모집인 등 예외 3.3%)"
+        : "2026년 기준: 국민연금 9.5%(근로자 4.75%) · 건강보험 7.19%(3.595%) · 장기요양 0.9448%(건보료의 13.14%) · 고용보험 0.9% · 인적용역 원천징수 3.3%. 2027년 1월분부터 국민연금 5.0%·장기요양 0.4997%·인적용역 원천징수 2.2%가 적용됩니다.";
     }
+    setText("seg-business-rate", y === "2027" ? "프리랜서 2.2%" : "프리랜서 3.3%");
+    setText("stat-withheld-label", "이미 뗀 세금 (" + (y === "2027" ? "2.2%" : "3.3%") + ")");
+    paintWithholdingException();
+  }
+
+  /* ── 과세 대상·5월 신고 의무 판정 카드 ──────────────────── */
+  function renderJudge(res) {
+    var v = $("judge-verdict");
+    if (v) {
+      v.textContent = res.filing.label;
+      v.classList.remove("is-required", "is-optional", "is-none");
+      v.classList.add("is-" + res.filing.level);
+    }
+    setText("judge-reason", res.filing.reason);
+    var host = $("judge-list");
+    if (host) {
+      host.innerHTML = (res.taxability || []).map(function (t) {
+        var cls = "judge-item" + (t.tone === "required" ? " is-required" : t.tone === "optional" ? " is-optional" : "");
+        return '<div class="' + cls + '" data-key="' + t.key + '"><b>' + t.label + " — " + t.status + "</b><span>" + t.detail + "</span></div>";
+      }).join("");
+    }
+    setText("judge-rate-note", "원천징수 " + C.percent(res.side.withholdingRate, 1) + (res.sideType === "business" && res.rulesYear === 2027 && res.side.withholdingRate === 0.022 ? " (2027년 지급분 인적용역 2.2%, 법률 제22151호)" : res.sideType === "business" && res.rulesYear === 2027 ? " (3.3% 예외 업종)" : ""));
   }
 
   /* ── 탭1 렌더 ────────────────────────────────────────────── */
@@ -227,6 +284,7 @@
     }
 
     renderBreakdown(res);
+    renderJudge(res);
     // 힌트
     setText("salary-won", "= " + won(res.labor.gross));
     setText("side-won", "= " + won(res.revenue) + " · 원천징수 " + won(res.side.withheld));
@@ -235,6 +293,9 @@
 
   function rateNote(res) {
     if (state.sideType === "other") {
+      if (res.revenue > 0 && res.side.taxable === false) {
+        return "필요경비 60% 인정 · 기타소득금액 " + short(res.side.gross) + " → 5만원 이하 비과세";
+      }
       return "필요경비 60% 인정 · 기타소득금액 " + short(res.side.income);
     }
     if (state.expenseMode === "none") return "경비 미적용 · 소득금액 " + short(res.side.income);
@@ -449,6 +510,7 @@
     if (chi) chi.textContent = state.children + "명";
     var reg = $("biz-registered");
     if (reg) reg.checked = !!state.bizRegistered;
+    paintWithholdingException();
 
     all(".seg[data-side]").forEach(function (b) {
       var active = b.dataset.side === state.sideType;
@@ -507,7 +569,7 @@
     on(el, "input", function () {
       var man = toMan(el.value);
       state[key] = isMan === false ? man : Math.round(man * 10000);
-      el.value = commaText(el.value.replace(/,/g, ""));
+      formatMoneyInput(el);
       update();
     });
     on(el, "focus", function () { try { el.select(); } catch (e) { /* 무시 */ } });
@@ -610,6 +672,11 @@
       update();
     });
 
+    on($("withholding-exception"), "change", function (e) {
+      state.withholdingException = e.target.checked;
+      update();
+    });
+
     on($("share-copy"), "click", function () { copySummary(); });
     on($("share-image"), "click", function () { makeShareImage(); });
     on($("sheet-close"), "click", closeSheet);
@@ -639,9 +706,9 @@
     var t = last.tax || C.compareSideIncome(taxInput());
     var h = last.health;
     var lines = [];
-    lines.push("[N잡 세금 계산기 · 2026년 기준]");
+    lines.push("[N잡 세금 계산기 · " + t.rulesYear + "년 기준]");
     if (t.hasSalary) lines.push("본업 연봉 " + short(t.labor.gross));
-    lines.push("부업 " + (t.sideType === "other" ? "기타소득(8.8%)" : "사업소득(3.3%)") + " 수입 " + short(t.revenue) + " → 소득금액 " + short(t.side.income));
+    lines.push("부업 " + (t.sideType === "other" ? "기타소득(8.8%)" : "사업소득(" + C.percent(t.side.withholdingRate, 1) + ")") + " 수입 " + short(t.revenue) + " → 소득금액 " + short(t.side.income));
     lines.push("· 부업으로 늘어난 세금: " + won(t.delta.total));
     lines.push("· 이미 원천징수: " + won(t.side.withheld));
     lines.push("· 5월 정산: " + (t.balance.isRefund ? "환급 " : "추가 납부 ") + won(Math.abs(t.balance.total)));
@@ -718,7 +785,7 @@
     ctx.fillText("N잡 세금 계산기", 84, 128);
     ctx.font = '24px ' + font;
     ctx.fillStyle = "rgba(207,232,223,0.7)";
-    ctx.fillText("2026년 귀속 기준", 84, 168);
+    ctx.fillText((t.rulesYear || 2026) + "년 귀속 기준", 84, 168);
 
     var headline = t.balance.isZero ? "정산 없음" : (t.balance.isRefund ? "환급" : "5월에 더 낼 세금");
     ctx.fillStyle = "#ffffff";
