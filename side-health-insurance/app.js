@@ -347,13 +347,12 @@
         '<td>' + fmtInt(x.health) + '원</td>' +
         '<td>' + fmtInt(x.ltc) + '원</td>' +
         '<td><b>' + fmtInt(x.monthly) + '원</b></td>' +
-        '<td>' + fmtInt(x.annual) + '원</td>' +
         '</tr>';
     }).join('');
     return '<table class="data-table data-table--grid">' +
       '<caption class="sr-only">보수 외 소득 구간별 소득월액보험료</caption>' +
       '<thead><tr><th scope="col">보수 외 소득</th><th scope="col">소득월액</th>' +
-      '<th scope="col">건강보험</th><th scope="col">장기요양</th><th scope="col">월 합계</th><th scope="col">연간</th></tr></thead>' +
+      '<th scope="col">건강보험</th><th scope="col">장기요양</th><th scope="col">월 합계</th></tr></thead>' +
       '<tbody>' + body + '</tbody></table>';
   }
 

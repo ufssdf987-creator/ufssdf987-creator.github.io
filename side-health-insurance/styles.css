@@ -801,10 +801,11 @@ a { color: var(--brand); }
 .grid-title:first-of-type { margin-top: 4px; }
 .grid-title small { font-weight: 500; color: var(--muted); margin-left: 4px; }
 .data-table--grid { font-size: 11.5px; table-layout: auto; }
-.data-table--grid th, .data-table--grid td { padding: 8px 4px; white-space: nowrap; }
+.data-table--grid th { padding: 8px 3px; white-space: normal; line-height: 1.3; }
+.data-table--grid td { padding: 8px 3px; white-space: nowrap; }
 .data-table--grid th:first-child, .data-table--grid td:first-child { text-align: left; }
 @media (max-width: 560px) {
   .method-grid { grid-template-columns: 1fr; }
   .data-table--grid { font-size: 10.6px; }
-  .data-table--grid th, .data-table--grid td { padding: 7px 3px; }
+  .data-table--grid th, .data-table--grid td { padding: 7px 2px; }
 }
