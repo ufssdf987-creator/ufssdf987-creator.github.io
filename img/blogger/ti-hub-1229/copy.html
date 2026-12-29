@@ -1,0 +1,17 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>ti-hub copy helper</title>
+<body style="font:16px sans-serif;padding:24px">
+<p id="st">불러오는 중…</p>
+<button id="b" style="font-size:20px;padding:12px 24px">본문 전체 복사</button>
+<pre id="pv" hidden></pre>
+<script>
+const f = new URLSearchParams(location.search).get('f') || '45.txt';
+fetch(f).then(r=>r.text()).then(t=>{
+  document.getElementById('pv').textContent = t;
+  document.getElementById('st').textContent = f + ' 준비됨 (' + t.length + '자)';
+});
+document.getElementById('b').onclick = async () => {
+  const t = document.getElementById('pv').textContent;
+  try { await navigator.clipboard.writeText(t); document.getElementById('st').textContent = f + ' 클립보드 복사 완료 (' + t.length + '자)'; }
+  catch (e) { document.getElementById('st').textContent = '복사 실패: ' + e; }
+};
+</script></body></html>
