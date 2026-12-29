@@ -3394,3 +3394,30 @@ html .hero__after a:focus-visible { outline: 2px solid var(--hero-alt-ring-hi); 
 @media (max-width: 600px) {
   .table--ghd tbody td:nth-child(2) { font-size: 13.5px; white-space: normal; }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   v2.1.4 (2026-12-29) — 히어로 CTA 위계 재배치
+   · 1차(골드) 추천 가입 링크 → 추천 링크 고지 한 줄 → 2차 실제 캡처 → 3차 카톡 상담
+   · 390px에서 긴 1차 문구는 두 줄로 균형 있게 줄바꿈, 나머지 두 버튼은 한 줄 유지
+   ══════════════════════════════════════════════════════════════ */
+html .hero-cta { margin: 18px 0 8px; }
+html .hero-cta .hero-cta__primary {
+  padding: 18px 18px;
+  line-height: 1.45;
+  white-space: normal;
+}
+.hero-cta__txt { display: block; text-align: center; }
+@media (max-width: 599px) {
+  .hero-cta__txt > span { display: block; }
+}
+.hero__disc {
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-3);
+  text-align: center;
+}
+html .hero__capture { margin: 0 0 8px; font-weight: 700; }
+@media (max-width: 359px) {
+  html .hero-cta .hero-cta__primary { padding: 17px 12px; font-size: 13.5px; }
+}
