@@ -1,0 +1,108 @@
+<div style="font-size: 16.5px; line-height: 1.9; letter-spacing: -.01em; color: #221e1a; word-break: keep-all;">
+<p data-ke-size="size16" style="margin: 0 0 22px; padding: 12px 14px; background: #f7f4ef; border: 1px solid #e8e1d6; border-radius: 8px; font-size: 12.5px; line-height: 1.7; color: #6b6257;">※ 이 글은 파이업 크리에이터 활동의 일환으로 작성했으며, 링크를 통한 가입·구매 시 회사 기준에 따라 적립이 제공될 수 있습니다. 아래 금액은 2026년 12월 29일 04:08(KST) 제 계정 화면 기준이고, 적립 금액은 매일 달라지며 회사가 금액을 약속하지 않습니다.</p>
+<p data-ke-size="size16">파이업을 시작한 2026년 11월 3일부터 57일째, 제 계정에 찍힌 총 수익은 1,590,105원입니다.</p>
+<p data-ke-size="size16">이 중 확정된 수익은 1,275,088원, 확정 대기는 315,017원이고, 지금 출금할 수 있는 금액은 905,088원입니다.</p>
+<p data-ke-size="size16">이 글은 57일 동안 직접 확인한 적립 화면과 파이업 글 12편을 한곳에 모은 파이업 후기·수익 구조 아카이브입니다.</p>
+<h2 data-ke-size="size26" style="border-bottom: 2px solid #ff7357; font-size: 21px; line-height: 1.45; margin: 34px 0 16px; padding: 0 0 8px;">❝ 1. 57일 실측 기준 — 2026-12-29 04:08 KST</h2>
+<p data-ke-size="size16">2026년 11월 3일 시작해 2026년 12월 29일까지 57일째입니다.</p>
+<p data-ke-size="size16">아래 숫자는 모두 그날 새벽 4시 8분에 제 파이업 계정 화면에서 확인한 값입니다.</p>
+<p data-ke-size="size16">확정된 수익과 확정 대기를 나눠 봐야 실제로 손에 들어오는 돈을 착각하지 않습니다.</p>
+<table data-ke-align="alignLeft" style="border-collapse: collapse; font-size: 13px; margin: 10px 0 20px; table-layout: fixed; width: 100%; word-break: keep-all;">
+<tbody>
+<tr>
+<td style="background: #ff7357; border: 1px solid #ff7357; color: #111111; font-weight: bold; padding: 9px 7px; width: 42%;">항목</td>
+<td style="background: #ff7357; border: 1px solid #ff7357; color: #111111; font-weight: bold; padding: 9px 7px; width: 58%;">2026-12-29 04:08 기준</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dddddd; color: #374151; padding: 9px 7px;">시작일 · 기간</td>
+<td style="border: 1px solid #dddddd; color: #374151; padding: 9px 7px;">2026-11-03 ~ 2026-12-29 · <b>57일째</b></td>
+</tr>
+<tr>
+<td style="border: 1px solid #dddddd; color: #374151; padding: 9px 7px;"><b>총 수익</b></td>
+<td style="border: 1px solid #dddddd; color: #374151; padding: 9px 7px;"><b>1,590,105원</b></td>
+</tr>
+<tr>
+<td style="border: 1px solid #dddddd; color: #374151; padding: 9px 7px;">확정된 수익</td>
+<td style="border: 1px solid #dddddd; color: #374151; padding: 9px 7px;">1,275,088원</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dddddd; color: #374151; padding: 9px 7px;">확정 대기</td>
+<td style="border: 1px solid #dddddd; color: #374151; padding: 9px 7px;">315,017원</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dddddd; color: #374151; padding: 9px 7px;"><b>출금 가능</b></td>
+<td style="border: 1px solid #dddddd; color: #374151; padding: 9px 7px;"><b>905,088원</b> (화면 지급일 2027-01-08)</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dddddd; color: #374151; padding: 9px 7px;">실제 적립 화면</td>
+<td style="border: 1px solid #dddddd; color: #374151; padding: 9px 7px;">캡처 71장</td>
+</tr>
+</tbody>
+</table>
+<p data-ke-size="size16">1,590,105원은 이렇게 나뉩니다. 등급·기여 장려금 누계 924,625원(확정 661,508원 + 확정 대기 263,117원), 추천·링크 적립 615,480원, 회사 별도 포상금 50,000원입니다.</p>
+<p data-ke-size="size16">924,625 + 615,480 + 50,000 = 1,590,105원으로 1원까지 맞습니다. 1,275,088 + 315,017 = 1,590,105원도 같습니다.</p>
+<p><img alt="12-24(목) 등급별 적립 화면 — 등급당 풀 2,588,768원, 세미마스터즈 내 적립 320,290원" src="https://ufssdf987-creator.github.io/skin-pieup/assets/proof/grade-1224-semimaster.jpg" style="border-radius: 12px; display: block; height: auto; margin: 14px 0 6px; max-width: 100%;" /></p>
+<p data-ke-size="size16" style="color: #6b7280; font-size: 12px; line-height: 1.6; margin: 0 0 22px;">2026년 12월 25일에 촬영한 세미마스터즈 보너스 화면입니다. 12-24(Thu) 행 등급당 풀 2,588,768원, 내 적립 320,290원입니다. 등급별 적립 예시이고, 제 계정의 등급은 이와 다릅니다.</p>
+<p><img alt="12-27(연휴) 행 등급당 풀 2,700,323원, 내 적립 87,588원, 01-02 확정 예정" src="https://ufssdf987-creator.github.io/skin-pieup/assets/proof/holiday-1227-row.jpg" style="border-radius: 12px; display: block; height: auto; margin: 14px 0 6px; max-width: 100%;" /></p>
+<p data-ke-size="size16" style="color: #6b7280; font-size: 12px; line-height: 1.6; margin: 0 0 22px;">12월 27일 23:12에 촬영한 제 등급 장려금 내역의 12-27(연휴) 행입니다. 12월 25일부터 27일까지 연휴 3일 합산으로 등급당 풀 2,700,323원, 내 적립 87,588원, 01-02 확정 예정입니다. 하루치가 아닙니다.</p>
+<h2 data-ke-size="size26" style="border-bottom: 2px solid #ff7357; font-size: 21px; line-height: 1.45; margin: 34px 0 16px; padding: 0 0 8px;">❝ 2. 아래 12편 — 제목·실제 URL·한 줄 요약</h2>
+<p data-ke-size="size16">57일 동안 쓴 파이업 글 12편을 한곳에 모았습니다.</p>
+<p data-ke-size="size16">모두 티스토리(electricdad.tistory.com)에 공개된 실제 글이고, 제목을 누르면 바로 열립니다.</p>
+<p data-ke-size="size16" style="margin: 0 0 14px;"><b>1.</b> <a href="https://electricdad.tistory.com/entry/side-income-settlement-oct-dec-2026" style="color: #b91c1c; text-decoration: underline;">3개월 부업 15개 결산, 1,783,201원의 주인공은 5개</a><br/><span style="color: #6b7280; font-size: 14px;">10~12월 부업 15개를 0원 채널까지 전부 공개 — 3개월 1,783,201원 중 돈이 찍힌 5개 채널 대조표</span></p>
+<p data-ke-size="size16" style="margin: 0 0 14px;"><b>2.</b> <a href="https://electricdad.tistory.com/entry/pieup-grade-11levels-1224-amounts-2026" style="color: #b91c1c; text-decoration: underline;">파이업 등급 11단계 한눈에｜12-24 실측 9단계, 프레지덴셜·퀸은 미확보</a><br/><span style="color: #6b7280; font-size: 14px;">베이직부터 퀸까지 11단계 등급표와 12-24 화면에서 확인한 9단계 하루 적립·필요 소개 세트</span></p>
+<p data-ke-size="size16" style="margin: 0 0 14px;"><b>3.</b> <a href="https://electricdad.tistory.com/entry/pieup-why-4income-structure-55days-1463876-2026" style="color: #b91c1c; text-decoration: underline;">글 안 쓰면 0원인 부업 그만두세요｜파이업 4갈래 수익 구조·55일째 146만 원</a><br/><span style="color: #6b7280; font-size: 14px;">모집·판매·등급유지 실적 0이어도 붙는 4갈래 수익 구조를 55일째 실적으로 설명</span></p>
+<p data-ke-size="size16" style="margin: 0 0 14px;"><b>4.</b> <a href="https://electricdad.tistory.com/entry/pieup-53days-1463937-86068-grade-table-2026" style="color: #b91c1c; text-decoration: underline;">53일 만에 146만 원｜하루 86,068원 찍힌 날, 등급별 적립표를 다 풀었다</a><br/><span style="color: #6b7280; font-size: 14px;">53일째 1,463,937원, 하루 86,068원이 찍힌 날의 등급별 적립표와 확정·대기 구분</span></p>
+<p data-ke-size="size16" style="margin: 0 0 14px;"><b>5.</b> <a href="https://electricdad.tistory.com/entry/pieup-30121-set365000-mlm-2026" style="color: #b91c1c; text-decoration: underline;">가입만 하면 0원입니다｜파이업에서 하루 30,121원이 찍히기까지 — 세트 365,000원·승인 조건과 다단계 아닌 이유</a><br/><span style="color: #6b7280; font-size: 14px;">가입만 하면 0원인 이유, 세트 365,000원·크리에이터 승인 조건과 다단계가 아닌 구조</span></p>
+<p data-ke-size="size16" style="margin: 0 0 14px;"><b>6.</b> <a href="https://electricdad.tistory.com/entry/pieup-amateur-28106-monthly-840k-5steps" style="color: #b91c1c; text-decoration: underline;">하루 28,106원을 한 달로 늘리면 84만 원입니다｜파이업 수익 4갈래와 첫 입금까지 5단계</a><br/><span style="color: #6b7280; font-size: 14px;">하루 28,106원을 30일 기준으로 계산한 84만 원, 첫 입금까지 5단계 순서</span></p>
+<p data-ke-size="size16" style="margin: 0 0 14px;"><b>7.</b> <a href="https://electricdad.tistory.com/entry/pieup-5min-25468-amateur-2026" style="color: #b91c1c; text-decoration: underline;">퇴근 후 5분으로 25,468원｜모집·판매·등급유지 실적 0인 부업의 계산</a><br/><span style="color: #6b7280; font-size: 14px;">모집·판매·등급유지 실적 0인 계정에서 퇴근 후 5분으로 25,468원이 계산되는 방식</span></p>
+<p data-ke-size="size16" style="margin: 0 0 14px;"><b>8.</b> <a href="https://electricdad.tistory.com/entry/sidejob-4-criteria-tax-pieup-2026" style="color: #b91c1c; text-decoration: underline;">12월 부업 고르는 기준 4개｜하루 5분·세트 365,000원·매일 확정·3.3% 원천징수, 42일 609,574원으로 확인</a><br/><span style="color: #6b7280; font-size: 14px;">부업 고르는 기준 4개 — 하루 5분·세트 365,000원·매일 확정·3.3% 원천징수</span></p>
+<p data-ke-size="size16" style="margin: 0 0 14px;"><b>9.</b> <a href="https://electricdad.tistory.com/entry/pieup-amateur-side-effect-daily-5min-2026" style="color: #b91c1c; text-decoration: underline;">하루 5분 부업 41일 59만 원｜파이업 아마추어 승급하고 애드포스트를 접을 뻔한 이유</a><br/><span style="color: #6b7280; font-size: 14px;">41일 59만 원 기록과 아마추어 승급, 애드포스트를 접을 뻔한 이유</span></p>
+<p data-ke-size="size16" style="margin: 0 0 14px;"><b>10.</b> <a href="https://electricdad.tistory.com/entry/pieup-link-open-5step" style="color: #b91c1c; text-decoration: underline;">39일 580,001원 찍힌 파이업, 가입·구매확정·신청 순서</a><br/><span style="color: #6b7280; font-size: 14px;">39일 580,001원 — 가입·구매확정·크리에이터 신청 순서 5단계</span></p>
+<p data-ke-size="size16" style="margin: 0 0 14px;"><b>11.</b> <a href="https://electricdad.tistory.com/entry/pieup-392009-11wol" style="color: #b91c1c; text-decoration: underline;">카톡·DM 문의 0건｜페이지 하나만 따라 했더니 누적 392,009원이 찍혔습니다</a><br/><span style="color: #6b7280; font-size: 14px;">11월 한 달 기록 — 카톡·DM 문의 0건에서 페이지 하나만 따라 해 누적 392,009원</span></p>
+<p data-ke-size="size16" style="margin: 0 0 14px;"><b>12.</b> <a href="https://electricdad.tistory.com/entry/pieup-vs-lecture-365000-11wol" style="color: #b91c1c; text-decoration: underline;">수백만 원 부업 강의는 결제하면서 365,000원 파이업은 왜 망설였을까｜아파트 현장 내선전기공의 솔직 비교</a><br/><span style="color: #6b7280; font-size: 14px;">수백만 원 부업 강의와 365,000원 파이업을 아파트 현장 내선전기공의 기준으로 비교</span></p>
+<h2 data-ke-size="size26" style="border-bottom: 2px solid #ff7357; font-size: 21px; line-height: 1.45; margin: 34px 0 16px; padding: 0 0 8px;">❝ 3. 가장 먼저 볼 글 3편</h2>
+<p data-ke-size="size16">처음 보시면 12편을 다 읽기 전에 이 3편부터 보시면 됩니다.</p>
+<p data-ke-size="size16" style="margin: 0 0 14px;"><b>① 파이업이 뭔지, 돈이 되는 시점부터</b> → <a href="https://electricdad.tistory.com/entry/pieup-30121-set365000-mlm-2026" style="color: #b91c1c; text-decoration: underline;">가입만 하면 0원입니다｜파이업에서 하루 30,121원이 찍히기까지 — 세트 365,000원·승인 조건과 다단계 아닌 이유</a><br/><span style="color: #6b7280; font-size: 14px;">가입만 하면 0원이고, 세트 365,000원을 결제하고 크리에이터 신청을 완료한 시점부터 적립이 시작됩니다. 다단계가 아닌 이유도 같이 정리했습니다.</span></p>
+<p data-ke-size="size16" style="margin: 0 0 14px;"><b>② 등급과 하루 적립이 궁금하면</b> → <a href="https://electricdad.tistory.com/entry/pieup-grade-11levels-1224-amounts-2026" style="color: #b91c1c; text-decoration: underline;">파이업 등급 11단계 한눈에｜12-24 실측 9단계, 프레지덴셜·퀸은 미확보</a><br/><span style="color: #6b7280; font-size: 14px;">베이직부터 퀸까지 11단계 등급표와 12-24 화면에서 확인한 9단계 하루 적립을 숫자 그대로 옮겼습니다.</span></p>
+<p data-ke-size="size16" style="margin: 0 0 14px;"><b>③ 57일 전체 흐름은</b> → <a href="https://electricdad.tistory.com/entry/pieup-why-4income-structure-55days-1463876-2026" style="color: #b91c1c; text-decoration: underline;">글 안 쓰면 0원인 부업 그만두세요｜파이업 4갈래 수익 구조·55일째 146만 원</a><br/><span style="color: #6b7280; font-size: 14px;">모집·판매·등급유지 실적이 0이어도 붙는 4갈래 수익 구조를 55일째 기록으로 풀었습니다. 12월 28일에 올린 최신 글입니다.</span></p>
+<h2 data-ke-size="size26" style="border-bottom: 2px solid #ff7357; font-size: 21px; line-height: 1.45; margin: 34px 0 16px; padding: 0 0 8px;">❝ 4. 파이업 3단계 조건 — 가입 무료, 세트 365,000원, 신청 완료부터 수익</h2>
+<p data-ke-size="size16">파이업은 가입만 한다고 수익이 나오지 않습니다.</p>
+<p data-ke-size="size16">아래 3단계를 다 거친 계정부터 적립이 찍힙니다.</p>
+<table data-ke-align="alignLeft" style="border-collapse: collapse; font-size: 13px; margin: 10px 0 20px; table-layout: fixed; width: 100%; word-break: keep-all;">
+<tbody>
+<tr>
+<td style="background: #ff7357; border: 1px solid #ff7357; color: #111111; font-weight: bold; padding: 9px 7px; width: 26%;">단계</td>
+<td style="background: #ff7357; border: 1px solid #ff7357; color: #111111; font-weight: bold; padding: 9px 7px; width: 74%;">내용</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dddddd; color: #374151; padding: 9px 7px;"><b>1. 가입</b></td>
+<td style="border: 1px solid #dddddd; color: #374151; padding: 9px 7px;">무료입니다. 계정만 만들면 적립은 0원입니다.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dddddd; color: #374151; padding: 9px 7px;"><b>2. 크리에이터 세트</b></td>
+<td style="border: 1px solid #dddddd; color: #374151; padding: 9px 7px;"><b>365,000원</b> 결제. 화장품과 프로그램 2종·1,000P가 들어 있는 상품이고 1인 1회입니다.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #dddddd; color: #374151; padding: 9px 7px;"><b>3. 크리에이터 신청</b></td>
+<td style="border: 1px solid #dddddd; color: #374151; padding: 9px 7px;">세트 결제 뒤 <b>크리에이터 신청 완료·승인 시점부터</b> 적립이 시작됩니다.</td>
+</tr>
+</tbody>
+</table>
+<p data-ke-size="size16">장려금은 그날 회사 매출과 등급 인원에 따라 매일 달라지고, 회사가 금액을 약속하지 않습니다.</p>
+<p data-ke-size="size16">출금할 때는 원천징수를 뗀 금액이 입금됩니다. 2026년 지급분 기준 3.3%이고, 2027년 1월 1일 지급분부터 2.2%로 낮아집니다.</p>
+<p data-ke-size="size16">베이직 35만 원 한도는 10등급 베이직 장려금에만 적용됩니다. 9등급 스타터부터는 한도가 없고, 대신 매일 찍히는 금액은 달라집니다.</p>
+<h2 data-ke-size="size26" style="border-bottom: 2px solid #ff7357; font-size: 21px; line-height: 1.45; margin: 34px 0 16px; padding: 0 0 8px;">❝ 5. 정리 — 숫자 다섯 줄</h2>
+<p data-ke-size="size16">1. 2026년 11월 3일 시작, 57일째(2026-12-29 04:08 KST) 총 수익은 1,590,105원입니다.</p>
+<p data-ke-size="size16">2. 확정된 수익 1,275,088원, 확정 대기 315,017원, 출금 가능 905,088원(화면 지급일 2027-01-08)입니다.</p>
+<p data-ke-size="size16">3. 57일 동안 모은 실제 적립 화면은 캡처 71장입니다.</p>
+<p data-ke-size="size16">4. 가입은 무료지만, 세트 365,000원을 결제하고 크리에이터 신청을 완료한 시점부터 적립이 시작됩니다.</p>
+<p data-ke-size="size16">5. 장려금은 매일 달라지고 회사가 금액을 약속하지 않으며, 2026년 지급분 기준 출금 시 3.3% 원천징수됩니다. 베이직 35만 원 한도는 베이직에만 적용됩니다.</p>
+<div style="border-top: 1px solid #dddddd; margin-top: 30px; padding-top: 18px;">
+<p data-ke-size="size16" style="color: #6b7280; font-size: 13px; margin: 0 0 8px;">같이 보면 좋은 글</p>
+<p data-ke-size="size16" style="font-size: 14px; line-height: 1.9; margin: 0;"><a href="https://electricdad.tistory.com/entry/pieup-30121-set365000-mlm-2026" style="color: #b91c1c; text-decoration: underline;">가입만 하면 0원입니다｜파이업에서 하루 30,121원이 찍히기까지 — 세트 365,000원·승인 조건과 다단계 아닌 이유</a><br/><a href="https://electricdad.tistory.com/entry/pieup-grade-11levels-1224-amounts-2026" style="color: #b91c1c; text-decoration: underline;">파이업 등급 11단계 한눈에｜12-24 실측 9단계, 프레지덴셜·퀸은 미확보</a><br/><a href="https://electricdad.tistory.com/entry/pieup-why-4income-structure-55days-1463876-2026" style="color: #b91c1c; text-decoration: underline;">글 안 쓰면 0원인 부업 그만두세요｜파이업 4갈래 수익 구조·55일째 146만 원</a><br/><a href="https://electricdad.tistory.com/entry/side-income-settlement-oct-dec-2026" style="color: #b91c1c; text-decoration: underline;">3개월 부업 15개 결산, 1,783,201원의 주인공은 5개</a></p>
+</div>
+<hr data-ke-style="style1" style="border: 0; border-top: 1px solid #dddddd; margin: 30px 0 14px;" />
+<p data-ke-size="size16" style="font-size: 14px; line-height: 1.8; margin: 0 0 10px;">파이업 등급표와 실제 적립 화면 71장은 정리 페이지에 모아 뒀습니다 → <a href="https://ufssdf987-creator.github.io/skin-pieup/" rel="sponsored noopener noreferrer" style="color: #b91c1c; font-weight: bold; text-decoration: underline;" target="_blank">파이업 조건·수익 구조 정리 페이지</a></p>
+<p data-ke-size="size16" style="font-size: 14px; line-height: 1.8; margin: 0 0 10px;">가입(무료) → 크리에이터 세트(365,000원) → 크리에이터 신청 완료 시점부터 적립 시작 → <a href="https://pie-up.com/signup?ref=BTETPK9Z" rel="sponsored noopener noreferrer" style="color: #b91c1c; font-weight: bold; text-decoration: underline;" target="_blank">파이업 가입 링크 (추천 코드 BTETPK9Z 자동 입력)</a></p>
+<blockquote data-ke-style="style1" style="border-left: 3px solid #dddddd; color: #6b7280; font-size: 11px; line-height: 1.7; margin: 0; padding: 2px 0 2px 12px;">이 글은 파이업 크리에이터 활동의 일환으로 작성했으며, 위 링크를 통한 가입·구매 시 회사 기준에 따라 적립이 제공될 수 있습니다. 적립 금액은 매일 달라지고 회사가 금액을 약속하지 않습니다.</blockquote>
+</div>
