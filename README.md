@@ -111,6 +111,8 @@
 | [청년도약계좌 계산기](https://ufssdf987-creator.github.io/youth-savings/) | 정부기여금, 5년 만기와 3년 중도해지 손익 |
 | [배당소득세 계산기](https://ufssdf987-creator.github.io/dividend-tax/) | 15.4% 원천징수, 금융소득 2,000만원 종합과세, 건보료 |
 | [금융소득종합과세 2,000만 원·배당 세금 계산기](https://ufssdf987-creator.github.io/dividend-tax-check/) | 국내·해외 배당+예적금 이자 합계, 15.4% 원천징수 vs 비교과세 ①·② 누진세율 간이 비교, 추가 납부·환급, 피부양자 탈락 위험 신호 |
+| [대출 상환방식 비교 계산기](https://ufssdf987-creator.github.io/repayment-compare/) | 원리금균등·원금균등·만기일시 첫 달 상환액·총이자·절약액 비교, 거치 기간, 중도상환 절약 이자 − 수수료 = 순이익·손익분기, 기간 단축형/감액형·수수료 3년 체감/고정, 월별 상환 스케줄 |
+| [기타소득세 계산기](https://ufssdf987-creator.github.io/other-income-tax/) | 강연·자문·원고료 60%·공모전 상금 80%·경품 0%·복권·슬롯 200만 원 무조건 분리과세, 과세최저한 5만 원, 원천징수 22%, 연 300만 원 분리과세 vs 종합과세, 절세 해결방안 |
 | [월배당 목표 계산기](https://ufssdf987-creator.github.io/dividend-goal/) | 목표 세후 월배당까지 필요 투자금, ISA·연금 절세, 건보료 2,000만원 |
 | [해외주식 양도소득세 계산기](https://ufssdf987-creator.github.io/stock-tax/) | 22%, 250만원 공제, 손익통산 |
 | [가상자산(코인) 양도소득세 계산기](https://ufssdf987-creator.github.io/coin-tax/) | 2029년 시행 가상자산 과세: 연 250만원 공제 후 소득세 20%+지방세 2%(22%), 2028-12-31 시가 의제취득가액, 취득가액 확인 곤란 50% 의제, 코인별 손익통산, 3년 이월결손금, 코인 교환 양도금액 |

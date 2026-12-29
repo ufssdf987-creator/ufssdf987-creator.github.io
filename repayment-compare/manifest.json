@@ -1,0 +1,33 @@
+{
+  "name": "대출 상환방식 비교 계산기 | 원리금균등·원금균등·만기일시·중도상환 | 이안이아빠 생활 계산기",
+  "short_name": "상환방식 비교",
+  "description": "대출 원금·금리·기간을 넣으면 원리금균등·원금균등·만기일시의 첫 달 상환액·총이자를 비교하고, 중도상환 시 절약 이자 − 수수료 = 순이익과 손익분기를 계산합니다. 입력값은 이 기기에만 저장됩니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
