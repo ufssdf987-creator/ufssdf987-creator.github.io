@@ -315,15 +315,32 @@
 
   /* ── 이벤트 ─────────────────────────────────────────────────────── */
   function initEvents() {
-    /* 모든 가입·제품 CTA 클릭을 위치(position)와 함께 기록 */
+    /* 모든 가입·제품 CTA 클릭을 위치(position)와 종류(kind)로 기록.
+       data-ga-pos/kind 가 빠진 새 버튼이 생겨도 링크로 종류·위치를 유추해 (not set)을 막습니다. */
     document.addEventListener('click', function (e) {
       var el = e.target && e.target.closest ? e.target.closest('[data-ga-cta]') : null;
       if (!el) return;
+      var href = el.href || el.getAttribute('data-ga-url') || '';
+      var kind = el.getAttribute('data-ga-kind') || '';
+      if (!kind) {
+        if (/open\.kakao\.com/.test(href)) kind = 'kakao';
+        else if (/pie-up\.com\/signup/.test(href)) kind = 'signup';
+        else if (/pie-up\.com\/pack/.test(href)) kind = 'pack';
+        else if (/pie-up\.com\/partner/.test(href)) kind = 'partner';
+        else if (el.tagName === 'A' && href.indexOf('#') > 0) kind = 'proof';
+        else if (el.tagName === 'BUTTON') kind = 'button';
+        else kind = 'link';
+      }
+      var pos = el.getAttribute('data-ga-pos') || el.id ||
+        String(el.className || '').trim().split(/\s+/)[0] || 'cta';
+      var item = el.getAttribute('data-ga-name') ||
+        (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
       track('cta_click', {
-        position: el.getAttribute('data-ga-pos') || 'unknown',
-        kind: el.getAttribute('data-ga-kind') || 'unknown',
-        item: el.getAttribute('data-ga-name') || '',
-        link_url: el.href || el.getAttribute('data-ga-url') || ''
+        position: pos,
+        kind: kind,
+        item: item,
+        link_url: href,
+        target: el.getAttribute('target') || '_self'
       });
     });
 
