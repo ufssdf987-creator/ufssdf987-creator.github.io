@@ -3421,3 +3421,166 @@ html .hero__capture { margin: 0 0 8px; font-weight: 700; }
 @media (max-width: 359px) {
   html .hero-cta .hero-cta__primary { padding: 17px 12px; font-size: 13.5px; }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   v3.0.0 (2026-12-30) — 전면 리뉴얼: 3줄 요약 · 큰 숫자 3개 · 숫자 다이어트 · 접힘 구조
+   · 첫 화면: 헤드라인 → 파이업 3줄 요약 → 큰 숫자 3개 → 1차 CTA(추천 가입 링크)
+   · 세부 내역·갤러리·등급표·9단계·체크리스트·FAQ 는 <details class="fold"> 로 접힘
+   ══════════════════════════════════════════════════════════════ */
+html .hero--v3 { padding: 6px 2px 14px; }
+.hero--v3 h1 { margin: 0 0 8px; font-size: clamp(26px, 6vw, 42px); line-height: 1.18; }
+.hero--v3 .hero__sub { margin: 0 0 12px; font-size: 14.5px; line-height: 1.66; }
+
+/* 파이업 3줄 요약 */
+.tldr-box {
+  margin: 12px 0 12px;
+  padding: 13px 13px 14px;
+  border: 1px solid color-mix(in srgb, var(--rose) 28%, var(--line));
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 130% at 100% 0%, var(--rose-soft), transparent 58%),
+    linear-gradient(180deg, var(--surface), var(--surface-2));
+  box-shadow: var(--shadow-m);
+}
+.tldr-box__kicker {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  color: var(--rose-deep);
+}
+.tldr-box__title {
+  margin: 2px 0 9px;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -.03em;
+  color: var(--plum);
+}
+.tldr-box .tldr { margin: 0; gap: 6px; }
+.tldr-box .tldr li {
+  padding: 10px 11px;
+  font-size: 13.2px;
+  line-height: 1.6;
+  background: var(--surface);
+}
+.tldr-box .tldr li b {
+  flex: none;
+  min-width: 52px;
+  padding-top: 1px;
+  font-size: 12px;
+  color: var(--rose-deep);
+  white-space: nowrap;
+}
+.tldr-box .tldr li p { flex: 1 1 auto; margin: 0; min-width: 0; }
+.tldr-box .tldr li strong { color: var(--ink); font-weight: 800; }
+
+/* 큰 숫자 3개 */
+.big3__cap {
+  margin: 10px 0 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: var(--ink-3);
+}
+.big3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 6px;
+}
+.big3__card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 12px 11px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-s);
+}
+.big3__card--total {
+  border-color: color-mix(in srgb, var(--rose) 42%, var(--line));
+  background: linear-gradient(180deg, var(--surface), var(--rose-soft));
+}
+.big3__label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+}
+.big3__num {
+  font-size: clamp(17px, 4.9vw, 24px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  color: var(--plum);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.big3__card--total .big3__num { color: var(--rose-deep); }
+.big3__sub {
+  font-size: 10.3px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.big3__join {
+  margin: 4px 0 10px;
+  font-size: 11.8px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-align: center;
+}
+.big3__join b { color: var(--rose-deep); font-weight: 800; }
+.big3__detail { margin: 0 0 14px; }
+.big3__detail .fold__body > .myacct__stats:first-child { margin-top: 12px; }
+
+@media (max-width: 520px) {
+  .big3 { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .big3__card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 10px;
+    row-gap: 0;
+    padding: 9px 13px 8px;
+  }
+  .big3__label { grid-column: 1; font-size: 11px; }
+  .big3__num { grid-column: 2; text-align: right; font-size: 22px; }
+  .big3__sub { grid-column: 2; text-align: right; font-size: 10.3px; }
+  .big3__card--days .big3__num { color: var(--plum); }
+}
+
+/* 접힘(아코디언) — v3 기본 화면 다이어트 */
+html .fold { margin: 0 0 8px; }
+html .fold > summary {
+  gap: 10px;
+  padding: 13px 14px;
+  font-size: 13.8px;
+  line-height: 1.45;
+  letter-spacing: -.015em;
+}
+html .fold__body > .toptier:first-child,
+html .fold__body > section:first-child { margin-top: 12px; }
+html .fold__body > .toptier:last-child,
+html .fold__body > section:last-child { margin-bottom: 0; }
+.fold--gallery > .fold__body { padding: 0 10px 12px; }
+.fold--gallery .proof__switch { margin-top: 12px; }
+.fold--gallery .proof__note { margin: 10px 4px 0; }
+.fold--grades .toptier { margin-bottom: 10px; }
+.fold--steps > .fold__body { padding: 0 12px 12px; }
+.fold--steps .steps { margin: 0; }
+.fold--check > .fold__body,
+.fold--faq > .fold__body,
+.fold--refs > .fold__body { padding: 0 12px 12px; }
+.fold--check .check,
+.fold--faq .faq,
+.fold--refs .refs { margin: 12px 0 0; padding: 0; border: 0; box-shadow: none; background: transparent; }
+.fold--check .section-head,
+.fold--faq .section-head,
+.fold--refs .section-head { display: none; }
+.fold--myacct .myacct__figure:first-of-type { margin-top: 10px; }
+.fold--myacct .fold__note,
+.big3__detail .fold__note { margin: 0; }

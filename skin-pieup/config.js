@@ -7,8 +7,8 @@
  * disclosure : 대가성 고지 문구(카드·푸터에 그대로 노출).
  */
 window.APP_CONFIG = {
-  version: '2.1.5',
-  siteName: '파이업 부업 가이드 · 실제 적립 71장',
+  version: '3.0.0',
+  siteName: '파이업 부업 가이드 · 3줄 요약',
   siteUrl: 'https://ufssdf987-creator.github.io/skin-pieup/',
 
   pieup: {

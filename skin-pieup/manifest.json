@@ -1,8 +1,8 @@
 {
   "id": "/skin-pieup/",
-  "name": "파이업 부업 가이드 · 적립·입금 인증",
+  "name": "파이업 부업 가이드 · 3줄 요약",
   "short_name": "파이업 부업",
-  "description": "매일 회사 매출에서 잡히는 등급·기여 장려금을 회원들이 나눠 받는 파이업 부업 구조, 실제 적립·통장 입금 인증, 크리에이터 시작 8단계와 피부 타입별 룰루뷰 루틴.",
+  "description": "파이업(PIE-UP) 부업 수익 구조 3줄 요약 — 추천 링크 적립과 등급·기여 장려금, 실제 적립·출금 인증, 무료 가입→크리에이터 세트 365,000원→크리에이터 신청 3단계와 시작 9단계. 게시물 홍보기여는 주 1회만 인정(안 쓴 횟수 이월), 나머지 4가지 활동기여는 날마다 인정됩니다.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -43,9 +43,9 @@
   ],
   "shortcuts": [
     {
-      "name": "피부 루틴",
-      "short_name": "루틴",
-      "url": "./index.html#routine",
+      "name": "파이업 3줄 요약",
+      "short_name": "3줄 요약",
+      "url": "./index.html#system",
       "icons": [
         {
           "src": "icons/icon-192.png",
@@ -54,9 +54,9 @@
       ]
     },
     {
-      "name": "파이업 구조",
-      "short_name": "파이업",
-      "url": "./index.html#system",
+      "name": "실제 적립 인증",
+      "short_name": "수익 인증",
+      "url": "./index.html#proof",
       "icons": [
         {
           "src": "icons/icon-192.png",
