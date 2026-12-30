@@ -114,6 +114,7 @@
 | [여행·캠핑·출장 짐싸기 체크리스트](https://ufssdf987-creator.github.io/pack-checklist/) | 여행 유형 프리셋 5종, 조건별 자동 추가, 진행률·남은 짐 카톡 복사 |
 | [카페 vs 홈카페 본전 계산기](https://ufssdf987-creator.github.io/coffee-breakeven/) | 커피 머신·구독료 포함 본전 개월·잔 수, 1년·3년 절약액, 36개월 누적 비용 그래프 |
 | [약·영양제 복용 체크·재고 D-Day 트래커](https://ufssdf987-creator.github.io/pill-care/) | 아침·점심·저녁·취침 전 원탭 체크, 연속 복용일·주간·월간 달력, 소진 D-Day·D-7 재구매 배지, 유통기한 관리 |
+| [구독료 총지출 계산기·해지 D-Day 트래커](https://ufssdf987-creator.github.io/subscription-tracker/) | 구독 프리셋 42종 원탭, 월·연 혼합 환산 총지출·5년 누수액, 해지 검토 절약액, 카테고리 비중, 결제일 D-Day·무료체험 D-3 알림 |
 
 ## 생활비 · 금융 · 노후
 
