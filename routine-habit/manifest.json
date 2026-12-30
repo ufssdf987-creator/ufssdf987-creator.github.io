@@ -1,0 +1,57 @@
+{
+  "id": "/routine-habit/",
+  "name": "습관·루틴 체크 캘린더 — 2027 연속 달성 스트릭",
+  "short_name": "루틴 캘린더",
+  "description": "매일 원탭으로 습관을 체크하고 연속 달성일(스트릭)·최근 12주 잔디 히트맵·월간 달력·이번 달 달성률을 쌓는 무료 습관·루틴 캘린더.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "categories": [
+    "lifestyle",
+    "health",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "prefer_related_applications": false
+}

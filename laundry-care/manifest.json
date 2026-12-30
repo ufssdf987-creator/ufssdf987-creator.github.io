@@ -1,0 +1,57 @@
+{
+  "id": "/laundry-care/",
+  "name": "세탁 기호 해독 · 얼룩 제거 처방 가이드",
+  "short_name": "세탁 기호·얼룩 처방",
+  "description": "옷 안쪽 세탁 택 기호 30종(KS K ISO 3758)을 눌러 뜻·주의사항·추천 코스를 읽고 여러 기호를 담아 조합 요약을 만드는 세탁 기호 해독기와, 얼룩 18종 × 소재 4종의 골든타임·절대 금지·단계별 처방, 세탁량·세제 투입량 계산기.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "categories": [
+    "lifestyle",
+    "utilities",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "prefer_related_applications": false
+}

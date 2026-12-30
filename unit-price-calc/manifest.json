@@ -1,0 +1,33 @@
+{
+  "name": "용량별 단가 비교기 | 100g·100ml·1매·10m당 최저가 | 이안이아빠 생활 계산기",
+  "short_name": "단가 비교기",
+  "description": "가격과 용량·개수·매수를 넣으면 100g·100ml·1개·1매·10m당 단가를 자동 계산해 최저가 상품과 절약률, 1회·월 예상 절약액을 보여 줍니다. 휴지 롤×미터, 물티슈 매×겹까지. 입력값은 이 기기에만 저장됩니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

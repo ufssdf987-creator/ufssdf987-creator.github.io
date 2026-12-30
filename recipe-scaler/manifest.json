@@ -1,0 +1,57 @@
+{
+  "id": "/recipe-scaler/",
+  "name": "요리 인분·양념 계량 변환기 (큰술↔g↔ml)",
+  "short_name": "요리 계량 변환",
+  "description": "레시피 인분·배율(0.5~4배)을 바꾸면 재료와 양념을 자동 환산하고, 큰술·작은술·종이컵·계량컵·ml·g을 재료별 밀도로 서로 바꿔 주는 무료 요리 계량 계산기. 한식 프리셋 5종, 내 레시피 저장·카톡 복사, °C↔°F 오븐 변환.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "categories": [
+    "food",
+    "lifestyle",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "prefer_related_applications": false
+}

@@ -1,0 +1,33 @@
+{
+  "name": "카페 vs 홈카페 본전 계산기 | 커피 머신·구독료 포함 | 이안이아빠 생활 계산기",
+  "short_name": "홈카페 본전",
+  "description": "카페 한 잔 값과 커피 머신·그라인더·원두·캡슐 값, 카페 구독·패스권 월 정액까지 넣어 홈카페 본전 기간(개월·잔 수)과 1년·3년 누적 절약액을 계산하고 0~36개월 누적 비용 교차 그래프로 손익분기를 보여 줍니다. 입력값은 이 기기에만 저장됩니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

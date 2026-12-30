@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html data-pk-app="appliance-pyeong" lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) — pk-ga-guard/v1: QA·테스트 접속은 GA4 전송 제외 -->
+<script>
+(function(){
+  var GA4_ID = 'G-VT5ZN84FWQ';
+  var GA4_SRC = 'https://www.googletagmanager.com/gtag/js?id=G-VT5ZN84FWQ';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ window.dataLayer.push(arguments); };
+  var qa = false;
+  try { qa = navigator.webdriver === true || /HeadlessChrome/.test(navigator.userAgent || '') || /[?&]qa=1(?:&|$)/.test(location.search); } catch (e) {}
+  if (!qa) { try { qa = localStorage.getItem('pk_qa') === '1'; } catch (e) {} }
+  if (qa) {
+    window['ga-disable-' + GA4_ID] = true;
+    window.__pkQA = true;
+    window.gtag = function(){};
+    return;
+  }
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = GA4_SRC;
+  document.head.appendChild(s);
+  gtag('js', new Date());
+  gtag('config', 'G-VT5ZN84FWQ');
+})();
+</script>
+<script>/*pk-theme-boot*/try{var t=localStorage.getItem("pickle-theme")||localStorage.getItem("hub-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>가전 평수·전기료 계산기 — 에어컨·공기청정기·제습기</title>
+<meta name="description" content="에어컨·공기청정기·제습기 적정 평형(용량)과 하루 N시간 월 전기료를 한 번에 계산합니다. 평↔㎡ 자동 변환, 누진제 1·2·3구간 비교, 기존 사용량 기준 청구서 추가분, 인버터 교체 절약액까지.">
+<meta name="keywords" content="가전 평수 계산, 에어컨 평수, 에어컨 적정 평형, 에어컨 몇 평형, 벽걸이 에어컨 평수, 스탠드 에어컨 평수, 투인원 에어컨, 공기청정기 평수, 공기청정기 사용면적, CA 인증 평형, 제습기 용량, 제습기 평수, 제습기 전기세, 에어컨 전기요금 계산, 에어컨 전기료, 누진제 계산, 주택용 누진세, 1구간 2구간 3구간, 평수 계산, ㎡ 평 변환, 평을 제곱미터로, 인버터 에어컨 전기료, 공기청정기 소비전력, 제습기 소비전력, 가전 전기료 계산기, 냉방면적 계산, 공급면적 전용면적">
+<meta name="author" content="이안이 아빠의 공간">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ufssdf987-creator.github.io/appliance-pyeong/">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="가전 평수·전기료">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이안이아빠 생활 계산기">
+<meta property="og:title" content="가전 평수·전기료 계산기 — 에어컨·공기청정기·제습기">
+<meta property="og:description" content="에어컨·공기청정기·제습기 몇 평형 사야 할까? 적정 용량과 하루 N시간 월 전기료를 누진 1·2·3구간 비교로 한 번에 확인하세요.">
+<meta property="og:url" content="https://ufssdf987-creator.github.io/appliance-pyeong/">
+<meta property="og:image" content="https://ufssdf987-creator.github.io/appliance-pyeong/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="가전 평수·전기료 계산기 — 에어컨·공기청정기·제습기 적정 평형과 월 전기료">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="가전 평수·전기료 계산기 — 에어컨·공기청정기·제습기">
+<meta name="twitter:description" content="적정 평형 + 월 전기료 + 인버터 교체 절약액. 평↔㎡ 자동 변환, 누진 1·2·3구간 비교까지.">
+<meta name="twitter:image" content="https://ufssdf987-creator.github.io/appliance-pyeong/icons/og-image.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('pickle-theme');
+      var dark = !window.matchMedia || window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light'));
+    } catch (e) { /* 기본 다크 */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "가전 평수·전기료 계산기 (에어컨·공기청정기·제습기 적정 평형·월 전기료·누진제)",
+  "url": "https://ufssdf987-creator.github.io/appliance-pyeong/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "에어컨·공기청정기·제습기의 적정 평형(용량)과 하루 N시간 월 전기료를 계산합니다. 평↔㎡ 자동 변환, 공간 조건 보정, 한국전력 주택용 누진제 1·2·3구간 비교, 기존 월 사용량 기준 청구서 추가분, 인버터·고효율 교체 시 연간 예상 절약액을 보여 줍니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "에어컨 냉방면적(㎡) 기준 적정 평형 추천 — 벽걸이·스탠드·투인원",
+    "공기청정기 CA 사용면적(㎡) 기준 추천과 1.3배 여유 기준",
+    "제습기 일일제습량(L/일) 기준 추천",
+    "평 ↔ ㎡ 자동 변환, 아파트 공급면적 → 전용면적 환산",
+    "공간 조건 보정 — 서향·탑층·주방 연결·천고·반려동물·요리·장마·빨래 건조 등",
+    "소비전력(W)·하루 사용 시간·월 가동 일수로 월 사용량(kWh)과 월 예상 전기료 계산",
+    "인버터 평균 부하(정격의 40~60%) 선택지와 에너지등급별 실제 모델 프리셋",
+    "한국전력 주택용 누진제 1·2·3구간 비교 막대와 계절별 구간(일반 200/400, 여름 300/450)",
+    "기존 월 사용량을 넣으면 청구서 추가분(기본요금 점프 포함) 계산",
+    "인버터·고효율 교체 시 연간 예상 절약액",
+    "순수 SVG 평수별 적정 용량 게이지와 누진 구간 비교 막대, JSON 백업·요약 공유"
+  ],
+  "author": { "@type": "Person", "name": "이안이아빠", "url": "https://ufssdf987-creator.github.io/about/" },
+  "publisher": { "@type": "Person", "name": "이안이아빠", "url": "https://ufssdf987-creator.github.io/about/" },
+  "isPartOf": { "@type": "WebSite", "name": "이안이아빠 생활 계산기", "url": "https://ufssdf987-creator.github.io/" },
+  "dateModified": "2026-12-30"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "에어컨은 몇 평형을 사야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "표기 평형이 아니라 냉방면적(㎡)으로 고르는 게 정확합니다. 실사용(전용) 18평(59.5㎡)이면 냉방면적 65.9㎡ 이상인 스탠드 20평형, 침실도 따로 켜려면 투인원(스탠드 15평형 + 벽걸이 5.7평형)이 기준입니다. 서향·탑층·큰 창, 주방 연결, 천고 2.6m 이상은 각각 10%씩 필요 냉방면적이 커집니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "제습기 전기세는 한 달에 얼마나 나오나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "16L 제습기(274W)를 하루 8시간, 월 30일 쓰면 월 65.8kWh입니다. 주택용 저압 기준으로 1구간 단가는 약 9,920원, 2구간 단가는 약 16,930원, 3구간 단가는 약 23,810원입니다. 실제 추가 요금은 기존 월 사용량에 따라 누진 구간이 올라가며 달라지므로 계산기의 ‘내 월 사용량 입력’으로 확인하세요."}
+    },
+    {
+      "@type": "Question",
+      "name": "공기청정기 사용면적(㎡)은 어떻게 고르나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "제품에 표시된 청정 사용면적(CA 인증)이 실제 공간보다 넉넉해야 합니다. 실사용 19평(62.8㎡)이면 표시 사용면적 66㎡급, 한국소비자원·제조사가 권장하는 거실 면적의 1.3배 기준으로는 86㎡급이 여유롭습니다. 반려동물(20%), 요리·오픈 주방(15%), 새집·리모델링(20%), 흡연(20%)을 켜면 필요 면적이 커집니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "에어컨 전기요금은 누진제로 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "월 사용량(kWh) = 소비전력(W) ÷ 1000 × 하루 사용 시간 × 사용 일수이고, 여기에 한국전력 주택용 누진 구간을 적용합니다. 일반 계절은 200kWh·400kWh, 여름(7·8월)은 300kWh·450kWh가 구간 경계입니다. 전기요금은 전력량요금에 기후환경요금 9원, 연료비조정단가 5원을 더한 뒤 부가세 10%와 전력산업기반기금 2.7%를 붙입니다. 예를 들어 주택용 저압·일반 계절 300kWh는 57,760원, 400kWh는 83,530원입니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "인버터 에어컨은 정격 소비전력으로 계산해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "정격 소비전력은 가장 세게 돌 때의 상한 값이라 인버터 에어컨은 실제 평균의 40~60% 정도로 보는 게 현실적입니다. 예를 들어 정격 2,100W 스탠드 18평형을 하루 8시간·30일 쓰면 100% 정격으로는 504kWh지만, 평균 부하 50%면 252kWh입니다. 구형 정속형은 정격 그대로(100%)로 계산하세요."}
+    }
+  ]
+}
+</script>
+<!-- pk-luxury/v1 — 공통 럭셔리 테마(웜 옵시디언 · 샴페인 브라스) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="../pk-luxury.css">
+<style id="pkNextStyle">
+.pk-next{max-width:960px;margin:28px auto 0;padding:18px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:12px}
+.pk-next-kicker{margin:0 0 4px;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand, #C5A46D)}
+.pk-next h2{margin:0 0 6px;font-size:18.5px;line-height:1.35;letter-spacing:-.02em}
+.pk-next-sub{margin:0 0 14px;font-size:13.5px;line-height:1.6;opacity:.72}
+.pk-next-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:520px){.pk-next-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.pk-next-card{display:block;padding:14px 16px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:10px;background:var(--brand-soft, rgba(197,164,109,.08));text-decoration:none;color:inherit}
+.pk-next-card:hover,.pk-next-card:focus-visible{border-color:var(--brand, #C5A46D)}
+.pk-next-card strong{display:block;font-size:14.5px;line-height:1.4}
+.pk-next-card span{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;opacity:.72}
+</style>
+<style id="pkProfitStyle">
+.pk-profit{width:100%;max-width:960px;margin:20px auto 0;padding:0 16px;box-sizing:border-box}
+.pk-profit-inner{display:flex;flex-direction:column;gap:9px;padding:14px 16px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:12px;background:linear-gradient(135deg, rgba(197,164,109,.07), rgba(217,119,87,.06))}
+.pk-profit-row{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.55;font-weight:700;color:inherit;text-decoration:none}
+.pk-profit-row:hover .pk-profit-text,.pk-profit-row:focus-visible .pk-profit-text{text-decoration:underline}
+.pk-profit-tag{flex:0 0 auto;margin-top:2px;padding:2px 7px;border-radius:4px;background:var(--brand, #C5A46D);color:var(--on-brand, #141311);font-size:10.5px;font-weight:800;letter-spacing:.02em}
+.pk-profit-pieup .pk-profit-tag{background:var(--coral, #D97757);color:#141311}
+.pk-profit-note{margin:0;font-size:11px;line-height:1.5;opacity:.62}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="app-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true">❄️</span>
+      <span class="brand-text">
+        <strong>이안이아빠 생활 계산기</strong>
+        <span>가전 평수·전기료 · 누진제 계산</span>
+      </span>
+    </a>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="화면 밝기 바꾸기" title="라이트 / 다크">
+      <span id="themeIcon" aria-hidden="true">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <p class="eyebrow">가전 평수·월 전기료 계산기 · 에어컨 · 공기청정기 · 제습기 · 2026</p>
+    <h1>에어컨·공기청정기·제습기,<br>몇 평형 사야 하고 전기료는?</h1>
+    <p class="lede">가전을 사기 전에 가장 궁금한 두 가지 — <b>적정 평형(용량)</b>과 <b>하루 N시간 쓸 때 월 전기료</b> — 를 한 화면에서 계산합니다. <b>평↔㎡ 자동 변환</b>, 서향·탑층·주방 연결·반려동물 같은 <b>공간 조건 보정</b>, 한국전력 <b>누진 1·2·3구간 비교</b>, 내 월 사용량을 넣으면 <b>청구서 추가분</b>까지 보여 주고 <b>인버터 교체 시 연간 절약액</b>도 알려 줍니다. 설치·로그인 없이 <b>입력값은 이 기기에만</b> 저장됩니다.</p>
+    <ul class="facts">
+      <li><b>적정 평형</b><span>냉방면적·사용면적·제습량<br>기준으로 용량 추천</span></li>
+      <li><b>월 전기료</b><span>소비전력 × 시간 × 일수<br>누진 구간 반영</span></li>
+      <li><b>1·2·3구간</b><span>같은 사용량이라도<br>구간별 요금 비교</span></li>
+      <li><b>교체 절약액</b><span>인버터·고효율로 바꾸면<br>연간 얼마 아끼나</span></li>
+    </ul>
+  </section>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="화면 선택">
+    <button type="button" role="tab" id="tab-calc" class="tab is-active" data-tab="calc" aria-selected="true" aria-controls="panel-calc">평수·전기료 계산</button>
+    <button type="button" role="tab" id="tab-guide" class="tab" data-tab="guide" aria-selected="false" aria-controls="panel-guide">평수별 가이드</button>
+    <button type="button" role="tab" id="tab-rate" class="tab" data-tab="rate" aria-selected="false" aria-controls="panel-rate">전기요금 구조</button>
+    <button type="button" role="tab" id="tab-backup" class="tab" data-tab="backup" aria-selected="false" aria-controls="panel-backup">백업·공유</button>
+  </nav>
+
+  <!-- ══════════════════ 1. 평수·전기료 계산 ══════════════════ -->
+  <section class="panel" id="panel-calc" role="tabpanel" aria-labelledby="tab-calc" tabindex="0">
+
+    <section class="card" aria-labelledby="appTitle">
+      <div class="card-head">
+        <h2 id="appTitle">어떤 가전을 살까요?</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="sampleBtnTop" data-ga-cta="1" data-ga-pos="calc-sample" data-ga-kind="button" data-ga-name="예시 채우기">예시 채우기</button>
+      </div>
+      <p class="card-sub">가전을 고르면 용량 기준(냉방면적·사용면적·일일제습량)과 소비전력 예시가 바뀝니다.</p>
+      <div class="chips chips--app" role="group" aria-label="가전 종류" id="applianceChips">
+        <button class="chip" type="button" data-appliance="aircon" aria-pressed="true">❄️ 에어컨<small>냉방면적 기준</small></button>
+        <button class="chip" type="button" data-appliance="purifier" aria-pressed="false">💨 공기청정기<small>사용면적(CA) 기준</small></button>
+        <button class="chip" type="button" data-appliance="dehumidifier" aria-pressed="false">💧 제습기<small>일일제습량 L 기준</small></button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="areaTitle">
+      <div class="card-head"><h2 id="areaTitle">1. 공간 면적</h2></div>
+      <p class="card-sub">에어컨·공기청정기·제습기는 <b>실사용(전용) 면적</b> 기준입니다. 아파트 공급면적만 알면 아래 ‘공급면적 → 전용면적 환산’을 펼쳐 보세요.</p>
+      <div class="fields">
+        <div class="field field--full">
+          <label for="area">실사용 면적 <span class="opt">(가전을 쓸 공간의 바닥 면적)</span></label>
+          <div class="chips chips--tight" role="group" aria-label="면적 단위" id="areaUnitChips" style="margin-bottom:8px">
+            <button class="chip" type="button" data-unit="pyeong" aria-pressed="true">평으로 입력<small>1평 = 3.3058㎡</small></button>
+            <button class="chip" type="button" data-unit="m2" aria-pressed="false">㎡로 입력<small>1㎡ = 0.3025평</small></button>
+          </div>
+          <div class="input-wrap"><input id="area" type="text" inputmode="decimal" data-pk-money="dec" placeholder="17" autocomplete="off"><span class="unit" id="areaUnitLabel">평</span></div>
+          <span class="sub" id="areaConvert">평이나 ㎡를 입력하면 다른 단위로 바로 바뀝니다. 예: 17평 = 56.2㎡</span>
+        </div>
+      </div>
+      <details class="more-box" id="supplyDetails">
+        <summary>공급면적만 안다면 — 전용(실사용) 면적으로 바꾸기</summary>
+        <div class="fields" style="margin-top:10px">
+          <div class="field">
+            <label for="supplyArea">아파트 공급면적 <span class="opt">(평)</span></label>
+            <div class="input-wrap"><input id="supplyArea" type="text" inputmode="decimal" data-pk-money="dec" placeholder="25" autocomplete="off"><span class="unit">평</span></div>
+          </div>
+          <div class="field">
+            <label>전용률 <span class="opt">(공급면적 대비 전용면적)</span></label>
+            <div class="chips chips--tight" role="group" aria-label="전용률" id="supplyRateChips">
+              <button class="chip" type="button" data-rate="70" aria-pressed="false">70%</button>
+              <button class="chip" type="button" data-rate="75" aria-pressed="true">75%</button>
+              <button class="chip" type="button" data-rate="80" aria-pressed="false">80%</button>
+            </div>
+          </div>
+        </div>
+        <p class="expense-line" id="supplyResult">공급면적을 입력하면 전용(실사용) 면적을 계산합니다. 예: 공급 25평 × 전용률 75% = 18.8평(62.0㎡)</p>
+        <button type="button" class="btn btn-secondary btn-sm" id="supplyApplyBtn" style="margin-top:8px">이 값을 실사용 면적에 넣기</button>
+        <p class="sub">전용률은 단지마다 달라요(보통 70~80%). 관리비 명세서나 부동산 앱의 ‘전용면적’을 보면 정확합니다. 여기서는 참고용 근사값입니다.</p>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="optTitle">
+      <div class="card-head"><h2 id="optTitle">2. 공간 조건 보정 <span class="opt">(해당하면 눌러 켜기)</span></h2></div>
+      <p class="card-sub" id="optSub">환경이 가혹할수록 필요 용량이 커집니다. 켜면 필요 면적에 아래 비율이 더해집니다.</p>
+      <div class="chips chips--opt" role="group" aria-label="공간 조건 보정" id="optChips">
+        <button class="chip" type="button" data-for="aircon" data-opt="west" aria-pressed="false">서향·탑층·큰 창<small>+10%</small></button>
+        <button class="chip" type="button" data-for="aircon" data-opt="kitchen" aria-pressed="false">주방 연결(오픈 주방)<small>+10%</small></button>
+        <button class="chip" type="button" data-for="aircon" data-opt="high" aria-pressed="false">천고 2.6m 이상<small>+10%</small></button>
+        <button class="chip" type="button" data-for="aircon" data-opt="bedroom" aria-pressed="false">침실도 따로 냉방<small>투인원 추천</small></button>
+        <button class="chip" type="button" data-for="purifier" data-opt="pet" aria-pressed="false">반려동물<small>+20%</small></button>
+        <button class="chip" type="button" data-for="purifier" data-opt="cook" aria-pressed="false">요리·오픈 주방<small>+15%</small></button>
+        <button class="chip" type="button" data-for="purifier" data-opt="newhome" aria-pressed="false">새집·리모델링<small>+20%</small></button>
+        <button class="chip" type="button" data-for="purifier" data-opt="smoke" aria-pressed="false">흡연<small>+20%</small></button>
+        <button class="chip" type="button" data-for="dehumidifier" data-opt="monsoon" aria-pressed="false">장마철·고습도<small>+15%</small></button>
+        <button class="chip" type="button" data-for="dehumidifier" data-opt="laundry" aria-pressed="false">실내 빨래 건조<small>+20%</small></button>
+        <button class="chip" type="button" data-for="dehumidifier" data-opt="basement" aria-pressed="false">지하·반지하<small>+20%</small></button>
+      </div>
+      <p class="expense-line" id="needLine">면적을 입력하면 보정 후 필요 용량이 여기에 표시됩니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="elecTitle">
+      <div class="card-head"><h2 id="elecTitle">3. 전기 사용 조건</h2></div>
+      <div class="fields">
+        <div class="field field--full">
+          <label for="watt">소비전력 <span class="opt">(W · 제품 라벨·사양표의 정격 소비전력)</span></label>
+          <div class="input-wrap"><input id="watt" type="text" inputmode="numeric" data-pk-money="int" placeholder="2100" autocomplete="off"><span class="unit">W</span></div>
+        </div>
+        <div class="field">
+          <label for="hours">하루 사용 시간</label>
+          <div class="input-wrap"><input id="hours" type="text" inputmode="numeric" data-pk-money="int" placeholder="8" autocomplete="off"><span class="unit">시간</span></div>
+        </div>
+        <div class="field">
+          <label for="days">월 가동 일수</label>
+          <div class="input-wrap"><input id="days" type="text" inputmode="numeric" data-pk-money="int" placeholder="30" autocomplete="off"><span class="unit">일</span></div>
+        </div>
+      </div>
+      <p class="section-label">소비전력 참고 예시 <span class="opt">(제조사 공개 사양 · 눌러서 넣고 내 제품 W로 바꿔 보세요)</span></p>
+      <div class="chips chips--preset" role="group" aria-label="소비전력 참고 예시" id="presetChips">
+        <button class="chip" type="button" data-for="aircon" data-watt="765" aria-pressed="false">벽걸이 5.7평 · 765W<small>LG SQ06GZ1WCN · 5등급</small></button>
+        <button class="chip" type="button" data-for="aircon" data-watt="2100" aria-pressed="false">스탠드 18평 · 2,100W<small>LG FQ18GV3EL2 · 2등급</small></button>
+        <button class="chip" type="button" data-for="aircon" data-watt="2250" aria-pressed="false">스탠드 18평 · 2,250W<small>LG FQ18VCKWT1 · 3등급</small></button>
+        <button class="chip" type="button" data-for="aircon" data-watt="2530" aria-pressed="false">스탠드 20평 · 2,530W<small>LG FQ20GW2HA1 · 3등급</small></button>
+        <button class="chip" type="button" data-for="purifier" data-watt="20" aria-pressed="false">21.5㎡ · 20W<small>LG AS076MWHC · 2등급</small></button>
+        <button class="chip" type="button" data-for="purifier" data-watt="15" aria-pressed="false">33㎡ · 15W<small>삼성 AP90H03163 · 1등급</small></button>
+        <button class="chip" type="button" data-for="purifier" data-watt="41" aria-pressed="false">62㎡ · 41W<small>LG AS186HWWA · 2등급</small></button>
+        <button class="chip" type="button" data-for="purifier" data-watt="70" aria-pressed="false">100㎡ · 70W<small>LG AS305DWWL · 2등급</small></button>
+        <button class="chip" type="button" data-for="dehumidifier" data-watt="165" aria-pressed="false">10L · 165W<small>대성쎌틱 DSD-6210W · 1등급</small></button>
+        <button class="chip" type="button" data-for="dehumidifier" data-watt="172" aria-pressed="false">13L · 172W<small>LG DQ132PWXC · 인버터</small></button>
+        <button class="chip" type="button" data-for="dehumidifier" data-watt="274" aria-pressed="false">16L · 274W<small>위닉스 뽀송 16L · 1등급</small></button>
+        <button class="chip" type="button" data-for="dehumidifier" data-watt="320" aria-pressed="false">20L · 320W<small>LG DQ205PEGA · 1등급</small></button>
+      </div>
+
+      <div id="loadBox">
+        <p class="section-label">인버터 평균 부하 <span class="opt">(에어컨 · 실제 평균 소비전력 ÷ 정격)</span></p>
+        <div class="chips chips--tight" role="group" aria-label="인버터 평균 부하" id="loadChips">
+          <button class="chip" type="button" data-load="40" aria-pressed="false">40%<small>아주 절전</small></button>
+          <button class="chip" type="button" data-load="50" aria-pressed="true">50%<small>일반 인버터</small></button>
+          <button class="chip" type="button" data-load="60" aria-pressed="false">60%<small>오래 가동</small></button>
+          <button class="chip" type="button" data-load="100" aria-pressed="false">100%<small>정격·정속형</small></button>
+        </div>
+        <p class="sub">인버터 에어컨은 설정 온도에 도달하면 출력을 줄여 실제 평균이 <b>정격의 40~60%</b> 수준입니다. 구형 정속형은 <b>100%</b>로 두세요.</p>
+      </div>
+
+      <p class="section-label">고효율(인버터·1등급) 교체 시 절약률 <span class="opt">(결과가 달라지는 선택지)</span></p>
+      <div class="chips chips--tight" role="group" aria-label="교체 절약률" id="saveChips">
+        <button class="chip" type="button" data-rate="20" aria-pressed="false">20%<small>보수적</small></button>
+        <button class="chip" type="button" data-rate="30" aria-pressed="true">30%<small>기본</small></button>
+        <button class="chip" type="button" data-rate="40" aria-pressed="false">40%<small>1등급 vs 5등급</small></button>
+        <button class="chip" type="button" data-rate="50" aria-pressed="false">50%<small>정속형→인버터</small></button>
+      </div>
+      <p class="sub">에너지 1등급은 5등급 대비 약 30~40%, 인버터 에어컨은 정속형 대비 통상 30~50% 절감으로 안내됩니다. 이미 인버터·1등급이면 절약액은 0원으로 보시면 됩니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="rateTitle">
+      <div class="card-head"><h2 id="rateTitle">4. 전기요금 조건</h2></div>
+      <p class="section-label">계약 종류 <span class="opt">(고지서·관리비 명세서에 표시)</span></p>
+      <div class="chips chips--tight" role="group" aria-label="계약 종류" id="contractChips">
+        <button class="chip" type="button" data-contract="low" aria-pressed="true">주택용 저압<small>단독·빌라·오피스텔</small></button>
+        <button class="chip" type="button" data-contract="high" aria-pressed="false">주택용 고압<small>아파트 단지</small></button>
+      </div>
+      <p class="section-label">계절 <span class="opt">(누진 구간이 달라집니다)</span></p>
+      <div class="chips chips--tight" role="group" aria-label="계절" id="seasonChips">
+        <button class="chip" type="button" data-season="springfall" aria-pressed="false">봄·가을<small>200 / 400 kWh</small></button>
+        <button class="chip" type="button" data-season="summer" aria-pressed="true">여름 7·8월<small>300 / 450 kWh</small></button>
+        <button class="chip" type="button" data-season="winter" aria-pressed="false">겨울 12~2월<small>200 / 400 kWh</small></button>
+      </div>
+      <p class="section-label">계산 방식 <span class="opt">(결과가 달라지는 선택지)</span></p>
+      <div class="chips chips--tight" role="group" aria-label="전기요금 계산 방식" id="elecModeChips">
+        <button class="chip" type="button" data-mode="tier" aria-pressed="true">구간 선택<small>내 누진 구간의 단가</small></button>
+        <button class="chip" type="button" data-mode="usage" aria-pressed="false">내 월 사용량 입력<small>청구서 추가분 계산</small></button>
+      </div>
+
+      <div id="tierBox">
+        <div class="fields" style="margin-top:10px">
+          <div class="field field--full">
+            <label>내 누진 구간 <span class="opt">(평소 우리 집 월 전기요금 구간)</span></label>
+            <div class="chips chips--tight" role="group" aria-label="누진 구간" id="tierChips">
+              <button class="chip" type="button" data-tier="1" aria-pressed="false">1구간<small>0~300 kWh</small></button>
+              <button class="chip" type="button" data-tier="2" aria-pressed="true">2구간<small>300~450 kWh</small></button>
+              <button class="chip" type="button" data-tier="3" aria-pressed="false">3구간<small>450 kWh 초과</small></button>
+            </div>
+            <span class="sub">고른 구간의 단가를 전체 사용량에 적용한 참고값입니다(기본요금 제외). 청구서에 실제로 더해지는 금액은 ‘내 월 사용량 입력’이 더 정확합니다.</span>
+          </div>
+        </div>
+      </div>
+      <div id="baseUsageBox" hidden>
+        <div class="fields" style="margin-top:10px">
+          <div class="field field--full">
+            <label for="baseUsage">기존 월 사용량 <span class="opt">(가전을 빼고 평소 쓰는 kWh)</span></label>
+            <div class="input-wrap"><input id="baseUsage" type="text" inputmode="numeric" data-pk-money="int" placeholder="250" autocomplete="off"><span class="unit">kWh</span></div>
+            <span class="sub">고지서의 ‘사용량’ 또는 관리비 명세서의 전기 사용량. 여기에 가전 사용량을 더한 청구액에서 기존 청구액을 빼서 <b>실제 추가분</b>을 계산합니다.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 큰 숫자 결과 3개 -->
+    <div class="card result" id="summaryCard">
+      <div class="triple">
+        <div class="triple-item">
+          <p class="result-label" id="recLabel">추천 적정 용량 · 평형</p>
+          <p class="triple-value" id="recName">—</p>
+          <p class="result-sub" id="recSub">공간 면적을 입력하면 적정 용량/평형이 여기에 나옵니다.</p>
+        </div>
+        <div class="triple-item">
+          <p class="result-label" id="monthLabel">월 예상 전기료</p>
+          <p class="result-amount triple-value triple-value--money" id="monthCost">—</p>
+          <p class="result-sub" id="monthSub">소비전력·사용 시간을 입력하면 월 예상 전기료가 여기에 나옵니다.</p>
+        </div>
+        <div class="triple-item">
+          <p class="result-label" id="saveLabel">인버터·고효율 교체 시 연간 절약</p>
+          <p class="triple-value triple-value--save" id="saveYear">—</p>
+          <p class="result-sub" id="saveSub">절약률을 고르면 연간 예상 절약액이 여기에 나옵니다.</p>
+        </div>
+      </div>
+      <div class="kpi-grid cols-3">
+        <div class="kpi"><span>월 사용량</span><b id="kpiKwh">—</b><small id="kpiKwhSub">하루 사용량</small></div>
+        <div class="kpi"><span>하루 전기료</span><b id="kpiDay">—</b><small>월 전기료 ÷ 가동일</small></div>
+        <div class="kpi"><span>연간 전기료</span><b id="kpiYear">—</b><small>같은 조건 12개월</small></div>
+        <div class="kpi"><span>평균 1kWh당</span><b id="kpiUnit">—</b><small id="kpiUnitSub">추가분 기준</small></div>
+        <div class="kpi"><span>보정 후 필요</span><b id="kpiNeed">—</b><small id="kpiNeedSub">보정 0%</small></div>
+        <div class="kpi"><span>여유 있게</span><b id="kpiNext">—</b><small>한 단계 위</small></div>
+      </div>
+      <p class="insight" id="summaryInsight" hidden></p>
+      <ul class="warn-list" id="summaryWarnings" hidden></ul>
+      <p class="callout">⚠️ <b>참고용 추정치 · 실제 청구서는 한전 기준입니다.</b> 전기요금은 한국전력 주택용 요금표(2026-12-30 확인)로 계산한 추정값이며, 실제 청구액은 검침·복지할인·계약 조건에 따라 달라집니다. 적정 평형은 제조사 표시(냉방면적·청정 사용면적·일일제습량)와 설치 환경에 따라 달라질 수 있습니다.</p>
+      <p class="fine" id="formulaFine">계산식: 월 사용량(kWh) = 소비전력(W) ÷ 1000 × 인버터 부하율 × 하루 사용 시간 × 월 가동 일수. 1평 = 3.3058㎡. 구간 단가 = (전력량요금 + 기후환경요금 9원 + 연료비조정 5원) × (1 + 부가세 10% + 기금 2.7%).</p>
+    </div>
+
+    <!-- 평수별 적정 용량 게이지 -->
+    <section class="card" aria-labelledby="gaugeTitle" id="gaugeCard">
+      <div class="card-head"><h2 id="gaugeTitle">평수별 적정 용량 게이지</h2></div>
+      <p class="card-sub" id="gaugeSub">면적을 입력하면 보정 후 필요 용량의 위치와 추천 구간을 막대로 보여 줍니다.</p>
+      <div class="chart-box" id="gaugeBox"><p class="bars-empty">공간 면적을 입력하면 적정 용량 게이지가 그려집니다.</p></div>
+      <div class="chart-legend" aria-hidden="true">
+        <span class="lg lg-need"><i></i>내 필요 용량(보정 후)</span>
+        <span class="lg lg-pick"><i></i>추천 구간</span>
+      </div>
+      <p class="sub" id="gaugeNote"></p>
+    </section>
+
+    <!-- 누진 구간별 월 전기료 비교 -->
+    <section class="card" aria-labelledby="tierChartTitle" id="tierChartCard">
+      <div class="card-head"><h2 id="tierChartTitle">누진 1·2·3구간 월 전기료 비교</h2></div>
+      <p class="card-sub">같은 월 사용량이라도 어느 누진 구간에 얹히느냐에 따라 전기료가 달라집니다. 세 막대는 각 구간의 단가를 전체 사용량에 적용한 참고값입니다.</p>
+      <div class="chart-box" id="tierBarBox"><p class="bars-empty">소비전력과 사용 시간을 입력하면 구간별 비교 막대가 그려집니다.</p></div>
+      <p class="sub" id="tierChartNote"></p>
+      <details class="chart-details" id="tierDetails">
+        <summary>표로 보기 (구간별 단가·월 전기료·차이)</summary>
+        <div class="table-wrap" id="tierTable"></div>
+      </details>
+    </section>
+  </section>
+
+  <!-- ══════════════════ 2. 평수별 가이드 ══════════════════ -->
+  <section class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" tabindex="0" hidden>
+    <section class="card" aria-labelledby="gAirTitle">
+      <div class="card-head"><h2 id="gAirTitle">❄️ 에어컨 — 냉방면적(㎡)으로 고르기</h2></div>
+      <p class="card-sub">표기 평형은 브랜드마다 달라서(18평형 58.5㎡, 20평형 65.9㎡ 등) <b>냉방면적 ㎡</b>로 비교합니다. 아래는 보정 없음 기준 평수별 추천입니다.</p>
+      <div class="table-wrap" id="guideAirconTable"></div>
+      <p class="table-note">보정(서향·탑층 +10%, 주방 연결 +10%, 천고 2.6m↑ +10%)을 켜면 더 큰 용량이 나옵니다. 계산기 탭에서 켜 보세요.</p>
+    </section>
+    <section class="card" aria-labelledby="gAirModelTitle">
+      <h2 id="gAirModelTitle" class="h3-like">에어컨 실제 모델 사양 <span class="opt">(2026-12-30 제조사 공개)</span></h2>
+      <div class="table-wrap">
+        <table class="data-table data-table--cmp">
+          <caption class="sr-only">에어컨 실제 모델 냉방면적·소비전력·등급</caption>
+          <thead><tr><th scope="col">모델</th><th scope="col">냉방면적</th><th scope="col">정격 소비전력</th><th scope="col">등급</th></tr></thead>
+          <tbody>
+            <tr><td><b>LG 휘센 SQ06GZ1WCN</b><span class="cell-sub">벽걸이 · 최소 174W</span></td><td>18.7㎡<span class="cell-sub">5.7평</span></td><td>765W</td><td>5등급</td></tr>
+            <tr><td><b>LG 휘센 FQ18GV3EL2</b><span class="cell-sub">스탠드 · 최소 310W</span></td><td>58.5㎡<span class="cell-sub">18평</span></td><td>2,100W</td><td>2등급</td></tr>
+            <tr><td><b>LG 휘센 FQ18VCKWT1</b><span class="cell-sub">스탠드 · 최소 320W</span></td><td>58.5㎡<span class="cell-sub">18평</span></td><td>2,250W</td><td>3등급</td></tr>
+            <tr><td><b>LG 휘센 FQ20GW2HA1</b><span class="cell-sub">스탠드 · 최소 320W</span></td><td>65.9㎡<span class="cell-sub">20평</span></td><td>2,530W</td><td>3등급</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">정격 소비전력은 ‘가장 세게 돌 때’ 기준입니다. 인버터 에어컨은 평균 부하(정격의 40~60%)를 골라 계산하세요.</p>
+    </section>
+
+    <section class="card" aria-labelledby="gPurTitle">
+      <div class="card-head"><h2 id="gPurTitle">💨 공기청정기 — CA 사용면적(㎡)으로 고르기</h2></div>
+      <p class="card-sub">‘표시 사용면적’은 시험 조건의 최대치예요. 한국소비자원·제조사는 <b>거실 면적의 1.3배</b> 용량을 권장합니다. 아래는 보정 없음 기준입니다.</p>
+      <div class="table-wrap" id="guidePurifierTable"></div>
+      <p class="table-note">반려동물(+20%)·요리(+15%)·새집(+20%)·흡연(+20%)을 켜면 필요 면적이 커집니다.</p>
+    </section>
+    <section class="card" aria-labelledby="gPurModelTitle">
+      <h2 id="gPurModelTitle" class="h3-like">공기청정기 실제 모델 사양 <span class="opt">(2026-12-30 확인)</span></h2>
+      <div class="table-wrap">
+        <table class="data-table data-table--cmp">
+          <caption class="sr-only">공기청정기 실제 모델 사용면적·소비전력·등급</caption>
+          <thead><tr><th scope="col">모델</th><th scope="col">사용면적</th><th scope="col">소비전력</th><th scope="col">등급</th></tr></thead>
+          <tbody>
+            <tr><td><b>LG 퓨리케어 에어로미니 AS076MWHC</b></td><td>21.5㎡</td><td>20W</td><td>2등급</td></tr>
+            <tr><td><b>삼성 Infinite AI 33㎡ AP90H03163</b></td><td>33㎡</td><td>15W</td><td>1등급</td></tr>
+            <tr><td><b>LG 퓨리케어 360 Hit AS186HWWA</b></td><td>62㎡<span class="cell-sub">약 19평</span></td><td>41W</td><td>2등급</td></tr>
+            <tr><td><b>LG 퓨리케어 AI 360 플러스 AS305DWWL</b></td><td>100㎡</td><td>70W</td><td>2등급</td></tr>
+            <tr><td><b>LG 퓨리케어 AI 360 M7 AS356</b></td><td>114㎡</td><td>80W</td><td>2등급</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="gDehuTitle">
+      <div class="card-head"><h2 id="gDehuTitle">💧 제습기 — 일일제습량(L/일)으로 고르기</h2></div>
+      <p class="card-sub">일일제습량은 20℃·상대습도 60% 시험 기준입니다. 기본 필요량 = 0.5 × 평수 + 5 L/일. 아래는 보정 없음 기준입니다.</p>
+      <div class="table-wrap" id="guideDehumidifierTable"></div>
+      <p class="table-note">장마철·고습도(+15%)·실내 빨래 건조(+20%)·지하·반지하(+20%)를 켜면 필요한 제습량이 커집니다.</p>
+    </section>
+    <section class="card" aria-labelledby="gDehuModelTitle">
+      <h2 id="gDehuModelTitle" class="h3-like">제습기 실제 모델 사양 <span class="opt">(2026-12-30 확인)</span></h2>
+      <div class="table-wrap">
+        <table class="data-table data-table--cmp">
+          <caption class="sr-only">제습기 실제 모델 일일제습량·소비전력·등급</caption>
+          <thead><tr><th scope="col">모델</th><th scope="col">일일제습량</th><th scope="col">소비전력</th><th scope="col">등급</th></tr></thead>
+          <tbody>
+            <tr><td><b>대성쎌틱 케어온1 DSD-6210W</b></td><td>10L</td><td>165W</td><td>1등급</td></tr>
+            <tr><td><b>LG 휘센 DQ132PWXC</b><span class="cell-sub">인버터</span></td><td>13L</td><td>172W</td><td>—</td></tr>
+            <tr><td><b>위닉스 뽀송 16L</b><span class="cell-sub">제습전용면적 70.7㎡(21평)</span></td><td>16L</td><td>274W</td><td>1등급</td></tr>
+            <tr><td><b>LG 휘센 DQ205PEGA</b><span class="cell-sub">인버터</span></td><td>20L</td><td>320W</td><td>1등급</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="gConvTitle">
+      <div class="card-head"><h2 id="gConvTitle">평 ↔ ㎡ 바로 보기</h2></div>
+      <p class="card-sub">1평 = 3.3058㎡, 1㎡ = 0.3025평. 아파트 평형 표기는 ‘공급면적’ 기준이 많고, 가전 용량은 ‘전용(실사용) 면적’ 기준입니다.</p>
+      <div class="table-wrap" id="conversionTable"></div>
+    </section>
+  </section>
+
+  <!-- ══════════════════ 3. 전기요금 구조 ══════════════════ -->
+  <section class="panel" id="panel-rate" role="tabpanel" aria-labelledby="tab-rate" tabindex="0" hidden>
+    <section class="card" aria-labelledby="tariffTitle">
+      <div class="card-head"><h2 id="tariffTitle">한국전력 주택용 전기요금표</h2></div>
+      <p class="card-sub">2023-11-09 시행 요금표가 2026년 4분기와 2027년 1분기까지 그대로 적용됩니다(기본요금·전력량요금 인상 없음).</p>
+      <div class="table-wrap">
+        <table class="data-table data-table--cmp">
+          <caption class="sr-only">한국전력 주택용 전기요금표 (저압·고압)</caption>
+          <thead><tr><th scope="col">구분</th><th scope="col">1구간</th><th scope="col">2구간</th><th scope="col">3구간</th><th scope="col">슈퍼유저</th></tr></thead>
+          <tbody>
+            <tr><td><b>저압</b> 기본요금</td><td>910원</td><td>1,600원</td><td>7,300원</td><td rowspan="2">736.2원/kWh</td></tr>
+            <tr><td><b>저압</b> 전력량</td><td>120.0원</td><td>214.6원</td><td>307.3원</td></tr>
+            <tr><td><b>고압</b> 기본요금</td><td>730원</td><td>1,260원</td><td>6,060원</td><td rowspan="2">593.3원/kWh</td></tr>
+            <tr><td><b>고압</b> 전력량</td><td>105.0원</td><td>174.0원</td><td>242.3원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">전력량요금 단위: 원/kWh. 저압은 단독·빌라·오피스텔 등, 고압은 아파트 단지 등에 적용됩니다(계약 종류는 고지서·관리비 명세서에서 확인).</p>
+    </section>
+
+    <section class="card" aria-labelledby="boundsTitle">
+      <div class="card-head"><h2 id="boundsTitle">누진 구간 — 계절마다 다릅니다</h2></div>
+      <div class="table-wrap">
+        <table class="data-table data-table--cmp">
+          <caption class="sr-only">계절별 주택용 누진 구간</caption>
+          <thead><tr><th scope="col">계절</th><th scope="col">1구간</th><th scope="col">2구간</th><th scope="col">3구간</th><th scope="col">슈퍼유저</th></tr></thead>
+          <tbody>
+            <tr><td><b>봄·가을</b><span class="cell-sub">3~6·9~11월</span></td><td>200kWh 이하</td><td>200~400</td><td>400 초과</td><td>—</td></tr>
+            <tr><td><b>여름</b><span class="cell-sub">7·8월</span></td><td>300kWh 이하</td><td>300~450</td><td>450 초과</td><td>1,000 초과</td></tr>
+            <tr><td><b>겨울</b><span class="cell-sub">12~2월</span></td><td>200kWh 이하</td><td>200~400</td><td>400 초과</td><td>1,000 초과</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">여름철(7·8월)에는 1구간이 200→300kWh, 2구간이 400→450kWh로 넓어집니다. 1,000kWh를 넘으면 초과분에 슈퍼유저 단가가 적용됩니다(여름·겨울).</p>
+    </section>
+
+    <section class="card" aria-labelledby="composeTitle">
+      <div class="card-head"><h2 id="composeTitle">청구액은 이렇게 구성됩니다</h2></div>
+      <div class="table-wrap">
+        <table class="data-table data-table--left">
+          <caption class="sr-only">전기요금 구성 항목</caption>
+          <thead><tr><th scope="col">항목</th><th scope="col">기준 (2026-12-30 확인)</th></tr></thead>
+          <tbody>
+            <tr><td><b>기본요금</b></td><td>사용량 구간(1·2·3)에 따라 월 910 / 1,600 / 7,300원 (저압)</td></tr>
+            <tr><td><b>전력량요금</b></td><td>구간별 120.0 / 214.6 / 307.3원/kWh (저압) — 사용량을 구간별로 나눠 계산</td></tr>
+            <tr><td><b>기후환경요금</b></td><td>9.0원/kWh</td></tr>
+            <tr><td><b>연료비조정요금</b></td><td>+5.0원/kWh — 2027년 1~3월분도 동결(한전 2026-12-21 발표, 19분기 연속 상한)</td></tr>
+            <tr><td><b>부가가치세</b></td><td>위 합계의 10% (사사오입)</td></tr>
+            <tr><td><b>전력산업기반기금</b></td><td>위 합계의 2.7% (10원 미만 버림)</td></tr>
+            <tr><td><b>청구액</b></td><td>(기본 + 전력량 + 기후환경 + 연료비조정) + 부가세 + 기금 → 10원 미만 버림</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">복지할인(대가족·다자녀·출산가구·생명유지장치 등)은 이 계산에 넣지 않았습니다. 해당되면 실제 청구액이 더 낮습니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="exampleTitle">
+      <div class="card-head"><h2 id="exampleTitle">계산 예시 — 검증된 값</h2></div>
+      <p class="card-sub">주택용 저압·일반 계절 기준. 가전을 더하기 전 ‘내 집 전체’ 청구액입니다.</p>
+      <div class="table-wrap">
+        <table class="data-table data-table--cmp">
+          <caption class="sr-only">월 사용량별 주택용 저압 예상 청구액</caption>
+          <thead><tr><th scope="col">월 사용량</th><th scope="col">일반 계절</th><th scope="col">여름(7·8월)</th></tr></thead>
+          <tbody>
+            <tr><td>200 kWh</td><td>31,220원</td><td>31,220원</td></tr>
+            <tr><td>300 kWh</td><td>57,760원</td><td>46,320원</td></tr>
+            <tr><td>400 kWh</td><td>83,530원</td><td>72,860원</td></tr>
+            <tr><td>500 kWh</td><td>126,160원</td><td>110,280원</td></tr>
+            <tr><td>600 kWh</td><td>162,370원</td><td>146,480원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">같은 400kWh라도 여름에는 72,860원으로 약 1만 670원 낮습니다(구간 완화 덕분). 고압(아파트)은 400kWh 일반 70,610원·여름 62,830원입니다. 실제 청구서와는 10원 단위로 다를 수 있습니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="tipTitle">
+      <div class="card-head"><h2 id="tipTitle">전기요금 줄이는 체크리스트</h2></div>
+      <details class="check-item">
+        <summary>① 에어컨 — 설정 26℃ + 서큘레이터, 인버터는 끄지 않기</summary>
+        <ul class="check-list">
+          <li><b>26℃ 유지 + 서큘레이터</b> — 설정 온도를 1℃ 올리면 냉방 부하가 줄어듭니다. 선풍기·서큘레이터를 함께 쓰면 체감 온도가 내려가요.</li>
+          <li><b>인버터는 자주 끄지 않기</b> — 시원해진 뒤 저전력으로 유지하는 게 인버터의 장점입니다. 짧은 외출은 켜 두는 편이 유리할 수 있습니다.</li>
+          <li><b>정속형(구형)은 필요할 때만</b> — 정속형은 켜져 있는 동안 정격에 가깝게 전기를 씁니다.</li>
+          <li><b>필터 청소 2주에 한 번, 실외기 통풍</b> — 막힌 필터와 갇힌 실외기는 효율을 떨어뜨립니다.</li>
+          <li><b>여름 450kWh 방어</b> — 하계 3구간(450kWh 초과)에 들어가면 단가가 307.3원/kWh로 올라갑니다. 계산기에서 ‘내 월 사용량 입력’으로 미리 확인하세요.</li>
+        </ul>
+      </details>
+      <details class="check-item">
+        <summary>② 공기청정기·제습기 — 소비전력과 필터·물통 관리</summary>
+        <ul class="check-list">
+          <li><b>공기청정기</b> — 소비전력은 15~80W로 작지만 24시간 가동하면 월 10~60kWh 됩니다. 자동 모드·취침 모드를 쓰면 더 줄어요. 필터가 막히면 풍량이 떨어지고 소음·전력이 늘어납니다.</li>
+          <li><b>제습기</b> — 목표 습도 50~60%로 두고 자동 제습 모드가 효율적입니다. 16L(274W) 8시간이면 월 약 66kWh.</li>
+          <li><b>문·창 닫고 밀폐</b> — 제습기는 문을 닫은 공간에서 쓰는 게 가장 빠릅니다. 연속 배수 호스를 쓰면 물통 비우는 번거로움도 없어요.</li>
+        </ul>
+      </details>
+      <details class="check-item">
+        <summary>③ 고효율 가전으로 바꾸면 얼마 아끼나</summary>
+        <ul class="check-list">
+          <li><b>에너지 1등급 vs 5등급</b> — 제조사·판매처 안내 기준 약 30~40% 전력 절감.</li>
+          <li><b>정속형 → 인버터 에어컨</b> — 통상 30~50% 절감으로 안내됩니다(사용 시간이 길수록 유리).</li>
+          <li><b>인버터 제습기</b> — 동급 대비 약 20~25% 절전(예: 위닉스 뽀송 인버터 16L 270W).</li>
+          <li><b>계산기에서</b> 절약률(20·30·40·50%)을 골라 ‘연간 예상 절약액’을 확인하세요.</li>
+        </ul>
+      </details>
+    </section>
+  </section>
+
+  <!-- ══════════════════ 4. 백업·공유 ══════════════════ -->
+  <section class="panel" id="panel-backup" role="tabpanel" aria-labelledby="tab-backup" tabindex="0" hidden>
+    <div class="card result" id="shareSummary">
+      <p class="result-label">요약 공유 — 가전 평수·월 전기료 계산</p>
+      <p class="result-amount" id="shareAmount">—</p>
+      <p class="result-sub" id="shareSub">면적과 소비전력을 입력하면 요약이 여기에 나옵니다.</p>
+      <div class="kpi-grid cols-3">
+        <div class="kpi"><span>추천 용량</span><b id="shareRec" class="is-brand is-big">—</b><small>적정 평형·용량</small></div>
+        <div class="kpi"><span>월 전기료</span><b id="shareMonth">—</b><small>추정</small></div>
+        <div class="kpi"><span>연간 절약</span><b id="shareSave">—</b><small>교체 시</small></div>
+      </div>
+      <pre class="share-text" id="shareText">요약이 여기에 표시됩니다.</pre>
+      <div class="result-actions" id="shareActions">
+        <button type="button" class="btn btn-secondary" id="shareCopyBtn" data-ga-cta="1" data-ga-pos="share-copy" data-ga-kind="copy" data-ga-name="가전 평수·전기료 요약">요약 복사</button>
+        <button type="button" class="btn btn-primary" id="shareBtn" data-ga-cta="1" data-ga-pos="share" data-ga-kind="share" data-ga-name="가전 평수·전기료 요약">공유하기</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2 id="backupTitle">기기 백업 · 불러오기</h2></div>
+      <p class="card-sub">모든 값은 이 브라우저(localStorage)에만 저장됩니다. 서버로 보내지 않습니다.</p>
+      <div class="backup-grid">
+        <button type="button" class="btn btn-secondary" id="exportJsonBtn">JSON 내보내기</button>
+        <label class="btn btn-secondary file-btn">JSON 불러오기<input id="importJsonInput" type="file" accept=".json,application/json"></label>
+        <button type="button" class="btn btn-secondary" id="sampleBtn">예시 채워 보기</button>
+        <button type="button" class="btn btn-secondary btn-danger" id="clearAllBtn">전체 초기화</button>
+      </div>
+      <p class="fine">마지막 저장 <span id="backupSaved">—</span> · 서버 전송 없음</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 실전 해설 ══════════════════ -->
+  <section class="card guide" aria-labelledby="guideTitle">
+    <h2 id="guideTitle">에어컨·공기청정기·제습기 평수와 전기료, 이렇게 고릅니다</h2>
+
+    <h3>1. 먼저 ‘실사용(전용) 면적’부터 — 공급면적이 아닙니다</h3>
+    <p>가전 용량은 실제로 냉방·청정·제습할 <b>바닥 면적(전용면적)</b> 기준입니다. 아파트 ‘24평형’은 공급면적 24평(79.3㎡)이고 전용면적은 보통 18평(59.5㎡) 안팎입니다. 공급면적만 안다면 전용률 70~80%를 곱하세요(계산기 1번 카드의 ‘공급면적 → 전용면적 환산’).</p>
+    <p><b>1평 = 3.3058㎡</b>(정확히 400/121㎡), 1㎡ = 0.3025평입니다. 계산기에서는 ‘평으로 입력/㎡로 입력’을 누르면 값이 자동으로 바뀝니다.</p>
+
+    <h3>2. 에어컨 — 표기 평형이 아니라 냉방면적(㎡)으로</h3>
+    <p>같은 ‘18평형’이라도 브랜드마다 냉방면적이 조금씩 다릅니다(예: LG 휘센 18평형 58.5㎡, 20평형 65.9㎡, 5.7평형 벽걸이 18.7㎡). 그래서 이 계산기는 <b>냉방면적 ㎡</b>로 비교합니다. 실사용 18평(59.5㎡)이면 냉방면적 <b>65.9㎡ 이상(스탠드 20평형)</b>, 침실까지 따로 켜려면 <b>투인원(스탠드 15평형 + 벽걸이 5.7평형)</b>이 기준입니다.</p>
+    <p>환경이 가혹하면 필요 용량이 커집니다. <b>서향·탑층·큰 창 +10%</b>, <b>주방 연결(오픈 주방) +10%</b>, <b>천고 2.6m 이상 +10%</b>를 켜면 필요 냉방면적에 더해집니다. 33.1㎡(10평) 이하는 벽걸이, 82.6㎡(25평)까지는 스탠드, 그보다 넓거나 침실을 따로 켜면 투인원을 추천합니다. 116㎡(약 35평)를 넘으면 투인원 2세트나 시스템 에어컨을 검토하세요.</p>
+
+    <h3>3. 공기청정기 — ‘표시 사용면적’과 1.3배 여유 기준</h3>
+    <p>제품에 적힌 <b>청정 사용면적(CA 인증)</b>은 시험 조건의 최대치라, 실제로는 표시면적의 70~80% 공간에서 여유롭게 쓰는 게 좋습니다. 한국소비자원·제조사는 <b>거실 면적의 1.3배</b> 용량을 권장합니다. 실사용 19평(62.8㎡)이면 66㎡급이 최소, 1.3배 기준으로는 86㎡급이 여유롭습니다.</p>
+    <p><b>반려동물 +20%</b>, <b>요리·오픈 주방 +15%</b>, <b>새집·리모델링 +20%</b>, <b>흡연 +20%</b>를 켜면 필요 면적이 커집니다. 소비전력은 15~80W로 작지만 24시간 돌리면 차이가 납니다.</p>
+
+    <h3>4. 제습기 — 일일제습량(L)으로, 필요량 = 0.5 × 평수 + 5</h3>
+    <p>일일제습량은 20℃·상대습도 60% 시험 기준입니다. <b>필요 제습량(L/일) = 0.5 × 실사용 평수 + 5</b>로 잡으면 원룸(5~8평)은 10L, 20평은 16L, 30평은 20L입니다(예: 위닉스 뽀송 16L는 제습전용면적 70.7㎡(21평) → 21평 × 0.5 + 5 = 15.5L → 16L와 일치).</p>
+    <p>장마철·고습도는 <b>+15%</b>, 실내 빨래 건조는 <b>+20%</b>, 지하·반지하는 <b>+20%</b>를 더합니다. 20평에서 장마+빨래 건조를 켜면 20.3L/일 → 22L급이 필요합니다.</p>
+
+    <h3>5. 월 전기료 — kWh를 구하고 누진 구간에 얹기</h3>
+    <p><b>월 사용량(kWh) = 소비전력(W) ÷ 1000 × 인버터 부하율 × 하루 사용 시간 × 월 가동 일수</b>입니다. 인버터 에어컨은 실사용 평균이 <b>정격의 40~60%</b> 수준이라 50%를 기본으로 두었습니다. 정격 2,100W 스탠드 18평형을 하루 8시간·30일 쓰면 100%로는 504kWh, 50%면 252kWh입니다. 구형 정속형은 100%로 두세요.</p>
+    <p>한국전력 주택용 요금은 <b>누진제</b>(일반 200/400kWh, 여름 300/450kWh)에 <b>기후환경요금 9원</b>과 <b>연료비조정단가 5원</b>(2027년 1분기도 동결), <b>부가세 10%</b>, <b>전력산업기반기금 2.7%</b>가 붙습니다. 그래서 1kWh당 실제 부담은 1구간 약 151.0원, 2구간 약 257.6원, 3구간 약 362.1원입니다. 예를 들어 주택용 저압·일반 계절 300kWh는 57,760원, 400kWh는 83,530원입니다.</p>
+    <p>에어컨 사용량은 이미 쓰고 있는 사용량 위에 얹히기 때문에, <b>기존 월 사용량을 입력</b>하면 기본요금 구간 점프까지 포함한 실제 추가분을 계산합니다. 예시(17평·주방 연결 → 스탠드 20평형, 2,100W·50%·하루 8시간·30일 = 252kWh, 기존 250kWh, 여름 저압)에서는 250→502kWh로 3구간에 들어가 월 <b>72,220원</b>이 더해집니다.</p>
+    <p class="fine">출처(2026-12-30 확인): 한국전력공사 주택용 전기요금표(2023-11-09 시행), 한전 2027년 1분기 연료비조정단가 안내(2026-12-21, +5.0원/kWh), LG전자·삼성전자 제품 사양 페이지(SQ06GZ1WCN·FQ18GV3EL2·FQ18VCKWT1·FQ20GW2HA1·AS186HWWA·AS305DWWL·AS356·AS076MWHC·AP90H03163 등), 위닉스·LG·대성쎌틱 제습기 사양, 한국소비자원·LG 안내(공기청정기 1.3배 기준). 이 계산기는 참고용 추정이며 실제 청구서·제품 사양은 한전 고지서와 제조사 표시로 확인하세요.</p>
+  </section>
+
+  <!-- ══════════════════ FAQ ══════════════════ -->
+  
+    <!-- pk-profit/v1 — 오늘의 1등 특가 + 파이업 1줄 수익 배관 -->
+    <aside class="pk-profit" aria-label="오늘의 특가와 부업 정보">
+      <div class="pk-profit-inner">
+        <a class="pk-profit-row pk-profit-deal" href="https://link.coupang.com/a/jS9Hi702Y8" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta="1" data-ga-pos="profit-deal" data-ga-kind="coupang" data-ga-name="퍼실 딥클린 라벤더젤 맥스 드럼용 리필 1.8L">
+          <span class="pk-profit-tag">오늘 1등</span>
+          <span class="pk-profit-text">🔥 오늘 쿠팡 최대 66% 특가: 퍼실 딥클린 라벤더젤 맥스 드럼용 리필 1.8L 보러 가기 →</span>
+        </a>
+        <a class="pk-profit-row pk-profit-pieup" href="https://ufssdf987-creator.github.io/skin-pieup/" data-ga-cta="1" data-ga-pos="profit-pieup" data-ga-kind="pieup" data-ga-name="파이업">
+          <span class="pk-profit-tag">부업</span>
+          <span class="pk-profit-text">💡 문의 없이 읽고 바로 시작하는 파이업 구조 보기 →</span>
+        </a>
+        <p class="pk-profit-note">쿠팡 파트너스 링크로 구매하면 일정액의 수수료를 받습니다. 가격·재고는 쿠팡에서 확인하세요.</p>
+      </div>
+    </aside>
+    <!-- pk-next/v1 — 내부 순환: 다음에 볼 계산기 -->
+    <section class="pk-next" aria-labelledby="pkNextTitle">
+      <p class="pk-next-kicker">Next step</p>
+      <h2 id="pkNextTitle">이거 확인하셨다면 같이 챙기세요</h2>
+      <p class="pk-next-sub">지금 계산한 것과 이어지는 계산기입니다. 숫자만 바꾸면 30초면 끝납니다.</p>
+      <div class="pk-next-grid">
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/utility-bill/" data-ga-cta="1" data-ga-pos="next-1" data-ga-kind="related" data-ga-name="전기요금·도시가스 계산기">
+          <strong>전기요금·도시가스 계산기</strong>
+          <span>집 전체 누진제 청구서 계산</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/winter-power/" data-ga-cta="1" data-ga-pos="next-2" data-ga-kind="related" data-ga-name="겨울 전기요금·누진세">
+          <strong>겨울 전기요금·누진세</strong>
+          <span>난방 가전 요금</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/unit-price-calc/" data-ga-cta="1" data-ga-pos="next-3" data-ga-kind="related" data-ga-name="용량별 단가 비교기">
+          <strong>용량별 단가 비교기</strong>
+          <span>100g·100ml·1매당 최저가</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/" data-ga-cta="1" data-ga-pos="next-hub" data-ga-kind="hub" data-ga-name="전체 계산기">
+          <strong>전체 계산기</strong>
+          <span>생활 계산기 모아 보기</span>
+        </a>
+      </div>
+    </section>
+<section class="card faq" id="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">자주 묻는 질문</h2>
+    <details open>
+      <summary>에어컨은 몇 평형을 사야 하나요?</summary>
+      <p>표기 평형이 아니라 냉방면적(㎡)으로 고르는 게 정확합니다. 실사용(전용) 18평(59.5㎡)이면 냉방면적 65.9㎡ 이상인 스탠드 20평형, 침실도 따로 켜려면 투인원(스탠드 15평형 + 벽걸이 5.7평형)이 기준입니다. 서향·탑층·큰 창, 주방 연결, 천고 2.6m 이상은 각각 10%씩 필요 냉방면적이 커집니다.</p>
+    </details>
+    <details>
+      <summary>제습기 전기세는 한 달에 얼마나 나오나요?</summary>
+      <p>16L 제습기(274W)를 하루 8시간, 월 30일 쓰면 월 65.8kWh입니다. 주택용 저압 기준으로 1구간 단가는 약 9,920원, 2구간 단가는 약 16,930원, 3구간 단가는 약 23,810원입니다. 실제 추가 요금은 기존 월 사용량에 따라 누진 구간이 올라가며 달라지므로 계산기의 '내 월 사용량 입력'으로 확인하세요.</p>
+    </details>
+    <details>
+      <summary>공기청정기 사용면적(㎡)은 어떻게 고르나요?</summary>
+      <p>제품에 표시된 청정 사용면적(CA 인증)이 실제 공간보다 넉넉해야 합니다. 실사용 19평(62.8㎡)이면 표시 사용면적 66㎡급, 한국소비자원·제조사가 권장하는 거실 면적의 1.3배 기준으로는 86㎡급이 여유롭습니다. 반려동물(20%), 요리·오픈 주방(15%), 새집·리모델링(20%), 흡연(20%)을 켜면 필요 면적이 커집니다.</p>
+    </details>
+    <details>
+      <summary>에어컨 전기요금은 누진제로 어떻게 계산하나요?</summary>
+      <p>월 사용량(kWh) = 소비전력(W) ÷ 1000 × 하루 사용 시간 × 사용 일수이고, 여기에 한국전력 주택용 누진 구간을 적용합니다. 일반 계절은 200kWh·400kWh, 여름(7·8월)은 300kWh·450kWh가 구간 경계입니다. 전기요금은 전력량요금에 기후환경요금 9원, 연료비조정단가 5원을 더한 뒤 부가세 10%와 전력산업기반기금 2.7%를 붙입니다. 예를 들어 주택용 저압·일반 계절 300kWh는 57,760원, 400kWh는 83,530원입니다.</p>
+    </details>
+    <details>
+      <summary>인버터 에어컨은 정격 소비전력으로 계산해야 하나요?</summary>
+      <p>정격 소비전력은 가장 세게 돌 때의 상한 값이라 인버터 에어컨은 실제 평균의 40~60% 정도로 보는 게 현실적입니다. 예를 들어 정격 2,100W 스탠드 18평형을 하루 8시간·30일 쓰면 100% 정격으로는 504kWh지만, 평균 부하 50%면 252kWh입니다. 구형 정속형은 정격 그대로(100%)로 계산하세요.</p>
+    </details>
+  </section>
+
+  <!-- ══════════════════ 수익 연결 카드 ══════════════════ -->
+  <section class="card ref-card" id="refCard" aria-labelledby="refTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="refTitle">적정 평형 골랐다면, 가전도 함께 챙기세요</h2>
+        <p class="card-sub">같은 크기라도 소비전력·등급을 비교해 고르면 매달 전기료가 달라집니다.</p>
+      </div>
+    </div>
+    <a class="ref-row" href="../ebooks/" data-ga-cta="1" data-ga-pos="ref-ebooks" data-ga-kind="ebooks" data-ga-name="전자책 서재">
+      <span class="ref-row__icon" aria-hidden="true">📚</span>
+      <span class="ref-row__text"><b>전자책 서재 — 부업·수익 파이프라인 실행서</b><small>돈 관리·절세·수익화 실행 가이드</small></span>
+      <span class="ref-row__go" aria-hidden="true">→</span>
+    </a>
+    <div class="promo-grid">
+      <div class="promo-item" data-ga-cta="1" data-ga-pos="promo-1" data-ga-kind="coupang" data-ga-name="LG전자 인버터 18.7㎡(5.7평형) 휘센 벽걸이 에어컨 SQ06GZ1WCN">
+        <span class="promo-thumb" aria-hidden="true">❄️</span>
+        <div class="promo-body">
+          <p class="promo-name">LG전자 인버터 18.7㎡(5.7평형) 휘센 벽걸이 에어컨 SQ06GZ1WCN</p>
+          <p class="promo-meta">5.7평형 · 정격 765W · 방문설치 · 539,000원</p>
+        </div>
+        <a class="promo-cta" data-ga-cta="1" data-ga-pos="promo-1" data-ga-kind="coupang" data-ga-name="LG전자 인버터 18.7㎡(5.7평형) 휘센 벽걸이 에어컨 SQ06GZ1WCN" href="https://link.coupang.com/a/jEa5cWu7Oe" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a>
+      </div>
+      <div class="promo-item" data-ga-cta="1" data-ga-pos="promo-2" data-ga-kind="coupang" data-ga-name="LG전자 퓨리케어 360도 Hit 공기청정기 62㎡ AS186HWWA">
+        <span class="promo-thumb" aria-hidden="true">💨</span>
+        <div class="promo-body">
+          <p class="promo-name">LG전자 퓨리케어 360도 Hit 공기청정기 62㎡ AS186HWWA</p>
+          <p class="promo-meta">62㎡(19평) · 41W · 2등급 · 로켓배송 · 336,840원</p>
+        </div>
+        <a class="promo-cta" data-ga-cta="1" data-ga-pos="promo-2" data-ga-kind="coupang" data-ga-name="LG전자 퓨리케어 360도 Hit 공기청정기 62㎡ AS186HWWA" href="https://link.coupang.com/a/jEa1J1a1G8" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a>
+      </div>
+      <div class="promo-item" data-ga-cta="1" data-ga-pos="promo-3" data-ga-kind="coupang" data-ga-name="LG전자 듀얼 인버터 히트펌프 트롬 건조기 10kg RH10WTA">
+        <span class="promo-thumb" aria-hidden="true">🌀</span>
+        <div class="promo-body">
+          <p class="promo-name">LG전자 듀얼 인버터 히트펌프 트롬 건조기 10kg RH10WTA</p>
+          <p class="promo-meta">10kg · 방문설치 · 891,700원 · 장마철 빨래 건조용</p>
+        </div>
+        <a class="promo-cta" data-ga-cta="1" data-ga-pos="promo-3" data-ga-kind="coupang" data-ga-name="LG전자 듀얼 인버터 히트펌프 트롬 건조기 10kg RH10WTA" href="https://link.coupang.com/a/jEaX9dLvPw" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a>
+      </div>
+    </div>
+    <p class="ad-disclosure">쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고·사양은 쿠팡에서 확인하세요.</p>
+  </section>
+
+  <!-- ══════════════════ 관련 계산기 ══════════════════ -->
+  <section class="related-apps" aria-labelledby="relatedTitle">
+    <h2 id="relatedTitle">함께 많이 쓰는 계산기</h2>
+    <div class="related-grid">
+      <a class="related-app" data-ga-cta="1" data-ga-pos="related-1" data-ga-kind="related" data-ga-name="고정비 체크기" href="../living-cost/"><strong>고정비 체크기</strong><span>새는 공과금·구독료 찾기</span></a>
+      </div>
+  </section>
+
+  <footer class="app-footer">
+    <p class="footer-links">
+      <a href="../utility-bill/">전기요금 계산기</a>
+      <a href="../winter-power/">겨울 전기요금 계산기</a>
+      <a href="../living-cost/">고정비 체크기</a>
+      <a href="../unit-price-calc/">단가 비교기</a>
+      <a href="../">전체 계산기</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </p>
+    <p class="disclaimer">기준일 <time id="dataDate" datetime="2026-12-30">2026-12-30</time> · 근거: 한국전력 주택용 전기요금표(2023-11-09 시행, 2026년 4분기·2027년 1분기 동결), 2027년 1분기 연료비조정단가 +5.0원/kWh(2026-12-21 발표), 제조사 공개 사양. 참고용 추정이며 실제 청구서는 한전 고지서·한전ON에서 확인하세요.</p>
+    <p class="disclaimer">버전 <span id="appVersion">1.0.0</span> · 모든 입력값은 이 기기에만 저장</p>
+  
+      <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
+    
+      <p class="pk-legal" style="margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line,rgba(148,163,184,.28));font-size:12.5px;line-height:1.8;color:var(--ink-3,#A39A8E)"><!-- pk-legal/v1 --><a href="/about/" style="color:inherit">소개</a> <span aria-hidden="true">·</span> <a href="/privacy/" style="color:inherit">개인정보처리방침</a> <span aria-hidden="true">·</span> <a href="/contact/" style="color:inherit">문의</a></p>
+    </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="wrap"><p>이 가전 평수·전기료 계산기는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></div>
+</noscript>
+
+<script src="config.js" defer></script>
+<script src="calc.js" defer></script>
+<script src="app.js" defer></script>
+<script src="../pk-theme.js" defer></script>
+<script>
+/* pk-enhance/v4 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치 · GA4 cta_click 공통 계측
+   · 결과 영역(.result / [id*="result"] / 결과 카드)이 화면에 보일 때만 버튼을 붙입니다.
+     결과 영역이 없으면 아무것도 그리지 않습니다.
+   · 버튼은 결과 영역 바로 아래 '흐름 안'에 놓여 기존 버튼·입력을 가리지 않습니다.
+   · 결과가 나중에 나타나는 계산기에서도, 입력·클릭 뒤 다시 찾아 붙입니다.
+   · 공유·복사 문구(공통 1곳) 끝에 파이업 정리 페이지 링크 1줄을 담백하게 붙입니다.
+   · 클릭 계측(pk-cta/v1): data-ga-cta·제휴(link.coupang.com)·promo-item·pk-profit-row·
+     관련 계산기 클릭을 GA4 이벤트 cta_click(position·kind·item·link_url·target)으로 보냅니다. */
+(function () {
+  'use strict';
+
+  var TOAST_COPY = '복사 완료 — 붙여넣기 하세요';
+  /* 공유 루프(2026-12-25): 76개 앱 공통 공유·복사 문구에 붙는 파이업 정리 페이지 1줄.
+     앱별 문구를 따로 쓰지 않고 이 한 곳에서만 관리합니다. (숫자·날짜 없는 고정 문구) */
+  var PIEUP_LINE = '파이업 실제 적립 기록 정리: https://ufssdf987-creator.github.io/skin-pieup/';
+  var PAGE_SLUG = (function () {
+    var p = (location.pathname || '/').replace(/\/+$/, '');
+    return p.split('/').pop() || 'hub';
+  })();
+
+  function toast(msg) {
+    var t = document.createElement('div');
+    t.textContent = msg;
+    t.style.cssText = 'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#23201B;color:#F2EDE4;border:1px solid #3A352E;padding:10px 16px;border-radius:8px;font-size:13px;line-height:1.4;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .18s;max-width:88vw;text-align:center;pointer-events:none';
+    document.body.appendChild(t);
+    requestAnimationFrame(function () { t.style.opacity = '1'; });
+    setTimeout(function () { t.style.opacity = '0'; setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 220); }, 1800);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      document.execCommand('copy'); ta.parentNode.removeChild(ta);
+      toast(TOAST_COPY);
+    } catch (e) { toast('복사가 안 되면 결과를 길게 눌러 복사하세요.'); }
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(TOAST_COPY); }, function () { legacyCopy(text); });
+      return;
+    }
+    legacyCopy(text);
+  }
+
+  function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function short(s, n) { s = clean(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+
+  var AMOUNT_SEL = ['.result-amount', '.result-title', '.result-value', '.result__value', '.result-big',
+    '.result-number', '.result-total', '.result-main', '.big-amount', '[data-result-amount]',
+    '.annual-sum strong', '.kpi strong', '.total-amount'];
+  var LABEL_SEL = ['.result-label', '.result-head .eyebrow', '.result-kicker', '.kpi-label', '.annual-sum > span'];
+  var SUB_SEL = ['.result-sub', '.result-foot', '.result-note', '.result-desc', '.annual-sum small', '.kpi-sub'];
+
+  function pick(scope, sels, needDigit) {
+    for (var i = 0; i < sels.length; i++) {
+      var els;
+      try { els = scope.querySelectorAll(sels[i]); } catch (e) { continue; }
+      for (var j = 0; j < els.length; j++) {
+        var el = els[j];
+        if (el.offsetParent === null) continue;
+        var t = clean(el.textContent);
+        if (!t || t.length > 120) continue;
+        if (needDigit && !/[0-9]/.test(t)) continue;
+        return t;
+      }
+    }
+    return '';
+  }
+
+  function pairLines(scope, max) {
+    var out = [];
+    var dls = scope.querySelectorAll('dl');
+    for (var i = 0; i < dls.length && out.length < max; i++) {
+      var dts = dls[i].querySelectorAll('dt');
+      var dds = dls[i].querySelectorAll('dd');
+      for (var j = 0; j < dts.length && j < dds.length && out.length < max; j++) {
+        var k = short(dts[j].textContent, 22);
+        var v = short(dds[j].textContent, 30);
+        if (k && v && /[0-9]/.test(v)) out.push(k + ' ' + v);
+      }
+    }
+    return out;
+  }
+
+  function pageTitle() {
+    var t = clean((document.title || '').split('|')[0].split(' · ')[0].split(' — ')[0]);
+    var h1 = document.querySelector('h1');
+    if (h1) {
+      var h = short(h1.textContent, 40);
+      if (h && h.length > 3 && t.indexOf(h) === -1 && h.indexOf(t) === -1) t = h;
+    }
+    return short(t || '계산 결과', 46);
+  }
+
+  function summary(scope) {
+    var label = pick(scope, LABEL_SEL, false);
+    var amount = pick(scope, AMOUNT_SEL, true);
+    var sub = pick(scope, SUB_SEL, false);
+    var lines = [];
+    var head = clean([label, amount].filter(Boolean).join(' '));
+    if (head) lines.push(head);
+    if (sub && lines.indexOf(sub) === -1) lines.push(sub);
+    if (lines.length < 2) {
+      pairLines(scope, 3).forEach(function (p) { if (lines.indexOf(p) === -1) lines.push(p); });
+    }
+    if (!lines.length) {
+      var t = short(scope.textContent, 150);
+      if (t) lines.push(t);
+    }
+    var out = ['📋 ' + pageTitle()];
+    lines.slice(0, 5).forEach(function (l) { out.push('· ' + l); });
+    out.push(location.origin + location.pathname);
+    out.push(PIEUP_LINE);
+    return out.join('\n');
+  }
+
+  function doShare(scope) {
+    var text = summary(scope);
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: text, url: location.href }).catch(function () {});
+      return;
+    }
+    copy(text);
+  }
+
+  var BTN = 'margin:6px 8px 0 0;padding:11px 16px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer';
+  function makeBtn(text, primary, handler) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = primary ? 'btn btn-primary' : 'btn btn-secondary';
+    b.setAttribute(primary ? 'data-pk-share' : 'data-pk-copy', '1');
+    b.setAttribute('data-ga-cta', '1');
+    b.setAttribute('data-ga-pos', primary ? 'result-share' : 'result-copy');
+    b.setAttribute('data-ga-kind', primary ? 'share' : 'copy');
+    b.setAttribute('data-ga-name', PAGE_SLUG);
+    b.textContent = text;
+    b.style.cssText = primary ? BTN + ';border:0;background:var(--brand,#C5A46D);color:var(--on-brand,#141311)' : BTN + ';border:1px solid var(--line-strong,#3A352E);background:transparent;color:var(--ink,#F2EDE4)';
+    b.addEventListener('click', function (e) { e.preventDefault(); handler(e.currentTarget); });
+    return b;
+  }
+
+  function scopeOf(node) { return (node && node.closest('section, article, .card')) || document.body; }
+
+  /* 앱이 이미 자기 복사·공유 버튼을 두었는지 — 본문 안의 '복사'라는 글자가 아니라
+     버튼·링크만 보고 판단합니다. */
+  function hasBtn(host, word) {
+    if (!host || !host.querySelectorAll) return false;
+    var els = host.querySelectorAll('button, a, [role="button"]');
+    for (var i = 0; i < els.length; i++) {
+      if (word.test(els[i].textContent || '')) return true;
+    }
+    return false;
+  }
+
+  function fill(host, scopeGetter) {
+    if (host.getAttribute('data-pk')) return;
+    host.setAttribute('data-pk', '1');
+    if (!hasBtn(host, /복사/) && !host.getAttribute('data-pk-copy-near')) {
+      host.appendChild(makeBtn('📋 결과 요약 복사', false, function (b) { copy(summary(scopeGetter(b))); }));
+    }
+    if (!hasBtn(host, /공유/)) {
+      host.appendChild(makeBtn('💬 친구에게 공유', true, function (b) { doShare(scopeGetter(b)); }));
+    }
+  }
+
+  function addButtons() {
+    var acts = document.querySelectorAll('.result-actions');
+    var filled = 0;
+    for (var i = 0; i < acts.length; i++) {
+      if (acts[i].offsetParent === null) continue;
+      fill(acts[i], function (b) { return scopeOf(b); });
+      filled++;
+    }
+    if (filled) return;
+    if (document.querySelector('[data-pk-row]')) return;
+    var anchor = anchorFor(pickResult());
+    if (!anchor) return;
+    if (hasBtn(scopeOf(anchor), /복사/)) return;   // 결과 카드에 이미 복사 버튼이 있음
+    var host = anchor.parentNode;
+    if (!host) return;
+    var row = document.createElement('div');
+    row.setAttribute('data-pk-row', '1');
+    row.style.cssText = 'margin-top:10px;display:flex;flex-wrap:wrap';
+    host.insertBefore(row, anchor.nextSibling);
+    fill(row, function () { return scopeOf(anchor); });
+  }
+
+  /* 숫자만 감싸는 작은 묶음(요약 헤더·금액 줄)이면 버튼이 그 묶음을 갈라놓지 않도록
+     결과 카드 전체 아래로 내립니다. */
+  function anchorFor(anchor) {
+    if (!anchor) return null;
+    var host = anchor.closest('section, article, .card');
+    if (!host || host === anchor || host.offsetParent === null) return anchor;
+    var parent = anchor.parentNode;
+    if (parent && parent !== host && parent.nodeType === 1 && /sum|head|kpi|amount|figure|big|value/i.test(parent.className || '')) {
+      return host;
+    }
+    return anchor;
+  }
+
+  function pickResult() {
+    var sels = ['.result-amount', '.card--result', '[class*="--result"]', '[id$="-result"]', '[id$="Result"]',
+      '[id*="result" i]', '[id$="-total"]', '[id$="Total"]', '.result', '.result-card'];
+    for (var i = 0; i < sels.length; i++) {
+      var els;
+      try { els = document.querySelectorAll(sels[i]); } catch (e) { continue; }
+      for (var j = 0; j < els.length; j++) {
+        if (els[j].offsetParent !== null) return els[j];
+      }
+    }
+    return null;
+  }
+
+  function placePromo() {
+    var promo = document.getElementById('promoSection') || document.querySelector('.promo-card');
+    if (!promo || promo.getAttribute('data-pk-placed')) return;
+    var target = pickResult();
+    if (!target) return;
+    var scope = target.closest('section, article, .card');
+    if (!scope || scope === promo || scope.contains(promo) || promo.contains(scope)) return;
+    var after = scope;
+    if (scope.nextElementSibling && scope.nextElementSibling.getAttribute('data-pk-row')) after = scope.nextElementSibling;
+    if (after.nextElementSibling === promo) { promo.setAttribute('data-pk-placed', '1'); return; }
+    if (!scope.parentNode) return;
+    scope.parentNode.insertBefore(promo, after.nextSibling);
+    promo.setAttribute('data-pk-placed', '1');
+  }
+
+  function boot() { try { addButtons(); placePromo(); } catch (e) { /* 앱 구조가 달라도 조용히 넘어갑니다 */ } }
+  function reposition() {
+    var promo = document.getElementById('promoSection') || document.querySelector('.promo-card');
+    if (promo) promo.removeAttribute('data-pk-placed');
+    try { placePromo(); } catch (e) { }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 200); });
+  else setTimeout(boot, 200);
+  window.addEventListener('load', function () { setTimeout(boot, 500); });
+
+  var timer = null;
+  function later() {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(boot, 380);
+  }
+  ['input', 'change'].forEach(function (ev) { document.addEventListener(ev, later, true); });
+  document.addEventListener('click', function () { later(); setTimeout(reposition, 350); }, true);
+  window.addEventListener('hashchange', function () { setTimeout(reposition, 350); });
+
+  /* ── GA4 cta_click 공통 계측 (pk-cta/v1) ───────────────────────────
+     앱마다 다른 제휴 카드·수익 배관·관련 계산기·공유 버튼 클릭을
+     같은 이벤트(cta_click)와 같은 파라미터(position·kind·item·link_url·target)로 보냅니다.
+     GA4 에 이미 있는 이벤트 범위 맞춤 측정기준 6개(item·kind·link_url·popup·position·target)와
+     이름을 맞췄습니다. /skin-pieup/ 은 자체 cta_click(app.js)이 있어 중복 전송을 막습니다. */
+  function gaIndexIn(el) {
+    var parent = el && el.parentNode;
+    if (!parent || !parent.children) return 0;
+    for (var i = 0; i < parent.children.length; i++) {
+      if (parent.children[i] === el) return i + 1;
+    }
+    return 0;
+  }
+
+  document.addEventListener('click', function (e) {
+    try {
+      if (document.documentElement.getAttribute('data-pk-app') === 'skin-pieup') return;
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var el = t.closest('a[data-ga-cta],a[href*="link.coupang.com"],a.promo-item,a.pk-profit-row,a.coupang-deal');
+      if (!el) el = t.closest('[data-ga-cta],.promo-item,.promo-cta');
+      if (!el) return;
+      var link = el.tagName === 'A' ? el : (el.closest('a') || el.querySelector('a[href]'));
+      var href = (link && link.href) || el.getAttribute('href') || '';
+      var kind = el.getAttribute('data-ga-kind') || '';
+      var pos = el.getAttribute('data-ga-pos') || '';
+      if (!pos) {
+        if (el.classList && el.classList.contains('promo-item')) {
+          var idx = gaIndexIn(el);
+          pos = idx ? 'promo-' + idx : 'promo';
+        } else if (/promo-cta/.test(el.className || '')) {
+          pos = 'promo-cta';
+        } else if (/pk-profit-pieup/.test(el.className || '')) {
+          pos = 'profit-pieup';
+        } else if (/pk-profit/.test(el.className || '')) {
+          pos = 'profit-deal';
+        } else {
+          pos = 'link';
+        }
+      }
+      if (!kind) {
+        if (/link\.coupang\.com/.test(href)) kind = 'coupang';
+        else if (/\/deals\/(?:$|[?#])/.test(href)) kind = 'deals';
+        else if (/\/picks\/(?:$|[?#])/.test(href)) kind = 'picks';
+        else if (/\/ebooks\/(?:$|[?#])/.test(href)) kind = 'ebooks';
+        else if (/\/skin-pieup\/(?:$|[?#])/.test(href)) kind = 'pieup';
+        else if (el.tagName === 'BUTTON' || el.getAttribute('role') === 'button') kind = 'button';
+        else kind = 'internal';
+      }
+      var item = el.getAttribute('data-ga-name') || '';
+      if (!item) {
+        var nm = el.querySelector('.promo-name, .pk-profit-text, strong');
+        item = short(nm ? nm.textContent : el.textContent, 80);
+      }
+      var target = (link && link.getAttribute && link.getAttribute('target')) || el.getAttribute('target') || '_self';
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event', 'cta_click', {
+        position: pos,
+        kind: kind,
+        item: item,
+        link_url: href || location.href,
+        target: target
+      });
+    } catch (err) { /* 계측 실패가 화면 동작을 막지 않게 */ }
+  }, true);
+})();
+</script>
+<!-- pk-cta/v1 — 제휴 카드·관련 계산기 클릭 추적 속성 -->
+</body>
+
+</html>

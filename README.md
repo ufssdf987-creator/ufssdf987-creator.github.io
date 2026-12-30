@@ -98,6 +98,18 @@
 | [결혼 비용 계산기](https://ufssdf987-creator.github.io/wedding-budget/) | 총 결혼 비용, 축의금 차감 실부담, 혼인 증여공제 |
 | [반려동물 양육비 계산기](https://ufssdf987-creator.github.io/pet-care-cost/) | 월·연 양육비, 병원비, 펫보험 손익분기 |
 | [기초대사량·탄단지 계산기](https://ufssdf987-creator.github.io/calorie-bmr/) | BMR·TDEE, 목표별 하루 칼로리와 탄단지 배분 |
+| [다이어트 캘린더·목표일 계산기](https://ufssdf987-creator.github.io/diet-tracker/) | 체중·식단·물·운동 날짜별 기록, 14·30일 추세 그래프, 목표 체중 D-Day |
+| [2027 생활 캘린더](https://ufssdf987-creator.github.io/life-calendar/) | 2027 공휴일·대체공휴일 24일 내장, 매주·매월·매년 반복 일정, D-Day 보드, .ics 내보내기 |
+| [용량별 단가 비교기](https://ufssdf987-creator.github.io/unit-price-calc/) | 100g·100ml·1매·10m당 단가, 최저가 1위·절약률, 휴지 롤×미터·물티슈 매×겹 |
+| [가전 평수·전기료 계산기](https://ufssdf987-creator.github.io/appliance-pyeong/) | 에어컨·공기청정기·제습기 적정 평형 추천, 소비전력·사용 시간 월 전기료 |
+| [냉장고 유통기한 D-Day·장보기 체크 메모](https://ufssdf987-creator.github.io/grocery-fridge/) | 식재료 소비기한 D-Day 4단계 색깔, 식재료 프리셋 12종, 장보기 목록·예상 금액 |
+| [물·수면·카페인 트래커](https://ufssdf987-creator.github.io/water-sleep/) | 원탭 물 마시기, 지난밤 수면·수면 부채, 남은 카페인과 마지막 커피 시간 |
+| [습관·루틴 체크 캘린더](https://ufssdf987-creator.github.io/routine-habit/) | 연속 달성 스트릭, 12주 잔디 히트맵, 새해 루틴 프리셋 10종 |
+| [N빵 정산기](https://ufssdf987-creator.github.io/split-bill/) | 회식·여행 모임 경비 부분 참여·가중치 반영, 최소 이체, 카톡 정산 텍스트 |
+| [요리 인분·양념 계량 변환기](https://ufssdf987-creator.github.io/recipe-scaler/) | 인분·배율 자동 환산, 큰술↔g↔ml 재료 20종 밀도, 한식 프리셋 5종 |
+| [세탁 기호 해독·얼룩 제거 처방 가이드](https://ufssdf987-creator.github.io/laundry-care/) | 세탁 기호 30종(KS K ISO 3758), 얼룩 18종×소재 4종 처방, 세제량 계산 |
+| [여행·캠핑·출장 짐싸기 체크리스트](https://ufssdf987-creator.github.io/pack-checklist/) | 여행 유형 프리셋 5종, 조건별 자동 추가, 진행률·남은 짐 카톡 복사 |
+| [카페 vs 홈카페 본전 계산기](https://ufssdf987-creator.github.io/coffee-breakeven/) | 커피 머신·구독료 포함 본전 개월·잔 수, 1년·3년 절약액, 36개월 누적 비용 그래프 |
 
 ## 생활비 · 금융 · 노후
 

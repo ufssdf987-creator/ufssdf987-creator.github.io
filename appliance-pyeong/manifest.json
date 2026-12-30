@@ -1,0 +1,33 @@
+{
+  "name": "가전 평수·전기료 계산기 | 에어컨·공기청정기·제습기 적정 평형·월 전기료 | 이안이아빠 생활 계산기",
+  "short_name": "가전 평수·전기료",
+  "description": "에어컨·공기청정기·제습기의 적정 평형(용량)과 하루 N시간 월 전기료를 한 번에 계산합니다. 평↔㎡ 자동 변환, 누진제 1·2·3구간 비교, 기존 사용량 기준 청구서 추가분, 인버터 교체 절약액까지. 입력값은 이 기기에만 저장됩니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
