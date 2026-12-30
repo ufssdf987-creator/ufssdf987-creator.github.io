@@ -3,8 +3,8 @@
   'use strict';
 
   var CAT_LABEL = { income: '부업·수익', tax: '주식·절세', electric: '전기·현장' };
-  var STATUS_LABEL = { sale: '판매 중', review: '크몽 심사 중', store: '서점 준비' };
-  /* 목록 정렬 — 판매 중(sale)을 맨 위로, 그다음 심사 중(review), 서점 준비(store) */
+  var STATUS_LABEL = { sale: '판매 중', review: '크몽 심사 중', store: '서점 유통' };
+  /* 목록 정렬 — 판매 중(sale)을 맨 위로, 그다음 심사 중(review), 서점 유통(store) */
   var STATUS_ORDER = { sale: 0, review: 1, store: 2 };
   var state = { cat: 'all', q: '', books: [], cats: [], services: [] };
 
@@ -49,7 +49,7 @@
     if (book.status === 'sale' && book.kmong) {
       cta = '<a class="cta-kmong" href="' + esc(book.kmong) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(book.title) + ' — 크몽에서 구매">크몽에서 구매 →</a>';
     } else if (book.status === 'store') {
-      cta = '<span class="cta-wait">서점 유통 준비 중</span>';
+      cta = '<span class="cta-wait">서점 유통 중</span>';
     } else {
       cta = '<span class="cta-wait">크몽 심사 중 · 곧 오픈</span>';
     }
