@@ -60,7 +60,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=3.1.0">
+<link rel="stylesheet" href="styles.css?v=3.1.1">
 <script>
   /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
   (function () {
@@ -92,7 +92,7 @@
     "2차 모집 불인정·180일 재구매 한정·승급 실적만 인정되는 구조 도식",
     "크리에이터 세트 8종 중 택 1 · 모두 365,000원(22만 원 상당 화장품 + AI 프로그램 2종+1,000P 포함)",
     "등급별 필요 소개 세트 표",
-    "12-24(목) 등급별 일일 적립표(예시 · 기여 포함)와 실측 화면 9장",
+    "12-24(목) 등급별 일일 적립표(예시 · 기여 포함 · 12월 26일 재계산 기준 5개 등급)와 실측 화면 9장",
     "12-25~27 연휴 3일 합산 등급 장려금표(기여·등급별 1인당 · 하루치 아님)와 실측 화면 2장",
     "크리에이터 신청 9단계·정산 7일 사이클·출금·세금 안내"
   ]
@@ -496,44 +496,65 @@
       <p class="toptier__note"><b>3일 합산 금액입니다.</b> 12-25(금)~12-27(일) 사흘 몫이라 하루 평균으로 나누면 달라지며, 장려금은 그날 회사 매출과 인원에 따라 매일 달라지고 회사는 금액을 보장하지 않습니다.</p>
     </section>
     <section class="toptier gsteps" aria-labelledby="gstepsTitle">
-      <span class="toptier__badge">등급별 실제 적립 · 12/25 촬영</span>
+      <span class="toptier__badge">등급별 실제 적립 · 12/26 재계산 기준</span>
       <p class="toptier__kicker">12-24(목) 하루 · 등급별 실제 화면</p>
       <h3 id="gstepsTitle">같은 날, 등급만 다르면 하루 적립이 <em>이렇게 달라집니다</em></h3>
       <p class="toptier__lead">아래 금액은 모두 <b>12-24(목) 매출일</b> 화면에서 확인한 하루 적립(기여 장려금 포함)입니다. 등급 장려금은 그날 회사 매출과 나눠 받는 인원에 따라 매일 달라집니다.</p>
-      <p class="toptier__lead"><b>12-24(목)은 등급당 풀이 2,588,768원으로 요근래 역대급 매출일</b>이었습니다. 전일(12-23) 1,478,899원 대비 <b>+75.0%</b>, 최근 7일 평균 1,646,684원 대비 <b>+57.2%</b>입니다.<br><b>금액은 12-24(목) 그날 하루의 예시</b>이고, 회사 매출에 따라 매일 달라집니다.</p>
+      <p class="toptier__lead"><b>12-24(목)은 등급당 풀이 2,588,243원으로 요근래 역대급 매출일</b>이었습니다. 전일(12-23) 1,478,374원 대비 <b>+75.1%</b>입니다. (12월 26일 04:00 재계산 반영)<br><b>금액은 12-24(목) 그날 하루의 예시</b>이고, 회사 매출에 따라 매일 달라집니다.</p>
 
       <div class="g24">
         <p class="g24__head"><b class="g24__title">12-24 등급별 일일 적립표</b><span class="g24__badge">12-24 예시 · 요근래 역대급 매출일 기준 · 회사 매출에 따라 매일 변동</span></p>
-        <p class="g24__cap">아래 금액은 기여 장려금을 포함한 12-24(목) 하루 적립입니다.</p>
+        <p class="g24__cap">아래 금액은 기여 장려금을 포함한 12-24(목) 하루 적립입니다. 12월 26일 04:00 재계산 후 화면 기준(베이직~세미 프로 5개 등급)입니다.</p>
         <div class="table-wrap">
           <table class="table table--g24">
-            <caption class="sr-only">12-24(목) 등급별 일일 적립표 — 12-24 예시(요근래 역대급 매출일 기준), 회사 매출에 따라 매일 변동. 기여 장려금 포함.</caption>
+            <caption class="sr-only">12-24(목) 등급별 일일 적립표 — 12-24 예시(요근래 역대급 매출일 기준), 회사 매출에 따라 매일 변동. 기여 장려금 포함. 12월 26일 04:00 재계산 기준.</caption>
             <thead>
               <tr><th scope="col">등급</th><th scope="col">12-24 일일 적립<small>기여 포함</small></th><th scope="col">근거</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">베이직 장려금</th><td data-label="12-24 적립">11,914원</td><td data-label="근거" class="g24__ev"><span class="g24__src">실측 화면</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-basic.jpg" data-cap="베이직 장려금 등급 장려금 내역 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 11,914원 · 12-25 촬영" aria-label="베이직 장려금 12-24 적립 11,914원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-basic.jpg" alt="파이업 베이직 장려금 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 11,914원" width="480" height="170" loading="lazy" decoding="async"></button></td></tr>
-              <tr><th scope="row">스타터 보너스</th><td data-label="12-24 적립">20,429원</td><td data-label="근거" class="g24__ev"><span class="g24__src">실측 화면</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-starter.jpg" data-cap="스타터 보너스 등급 장려금 내역 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 20,429원 · 12-25 촬영" aria-label="스타터 보너스 12-24 적립 20,429원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-starter.jpg" alt="파이업 스타터 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 20,429원" width="480" height="109" loading="lazy" decoding="async"></button></td></tr>
-              <tr><th scope="row">아마추어 보너스</th><td data-label="12-24 적립">32,904원</td><td data-label="근거" class="g24__ev"><span class="g24__src">실측 화면</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-amateur.jpg" data-cap="아마추어 보너스 등급 장려금 내역 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 32,904원 · 12-25 촬영" aria-label="아마추어 보너스 12-24 적립 32,904원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-amateur.jpg" alt="파이업 아마추어 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 32,904원" width="480" height="112" loading="lazy" decoding="async"></button></td></tr>
-              <tr><th scope="row">라이징 보너스</th><td data-label="12-24 적립">55,612원</td><td data-label="근거" class="g24__ev"><span class="g24__src">실측 화면</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-rising.jpg" data-cap="라이징 보너스 등급 장려금 내역 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 55,612원 · 12-25 촬영" aria-label="라이징 보너스 12-24 적립 55,612원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-rising.jpg" alt="파이업 라이징 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 55,612원" width="480" height="137" loading="lazy" decoding="async"></button></td></tr>
-              <tr class="is-me"><th scope="row">세미 프로 보너스</th><td data-label="12-24 적립">86,068원</td><td data-label="근거" class="g24__ev"><span class="g24__src">실측 화면 · 내 계정 일치</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-semi.jpg" data-cap="세미 프로 보너스 등급 장려금 내역 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 86,068원 · 12-25 촬영" aria-label="세미 프로 보너스 12-24 적립 86,068원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-semi.jpg" alt="파이업 세미 프로 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 86,068원" width="480" height="145" loading="lazy" decoding="async"></button></td></tr>
-              <tr><th scope="row">프로 보너스</th><td data-label="12-24 적립">147,705원</td><td data-label="근거" class="g24__ev"><span class="g24__src">실측 화면</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-pro.jpg" data-cap="프로 보너스 등급 장려금 내역 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 147,705원 · 12-25 촬영" aria-label="프로 보너스 12-24 적립 147,705원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-pro.jpg" alt="파이업 프로 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 147,705원" width="480" height="170" loading="lazy" decoding="async"></button></td></tr>
-              <tr><th scope="row">세미마스터즈 보너스</th><td data-label="12-24 적립">320,290원</td><td data-label="근거" class="g24__ev"><span class="g24__src">실측 화면</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-semimaster.jpg" data-cap="세미마스터즈 보너스 등급 장려금 내역 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 320,290원 · 12-25 촬영" aria-label="세미마스터즈 보너스 12-24 적립 320,290원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-semimaster.jpg" alt="파이업 세미마스터즈 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 320,290원" width="480" height="156" loading="lazy" decoding="async"></button></td></tr>
-              <tr><th scope="row">마스터즈 보너스</th><td data-label="12-24 적립">605,858원</td><td data-label="근거" class="g24__ev"><span class="g24__src">실측 화면</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-master.jpg" data-cap="마스터즈 보너스 등급 장려금 내역 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 605,858원 · 12-25 촬영" aria-label="마스터즈 보너스 12-24 적립 605,858원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-master.jpg" alt="파이업 마스터즈 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 605,858원" width="480" height="165" loading="lazy" decoding="async"></button></td></tr>
-              <tr><th scope="row">프로마스터즈 보너스</th><td data-label="12-24 적립">3,196,699원</td><td data-label="근거" class="g24__ev"><span class="g24__src">실측 화면</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-pm.jpg" data-cap="프로마스터즈 보너스 등급 장려금 내역 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 3,196,699원 · 12-25 촬영" aria-label="프로마스터즈 보너스 12-24 적립 3,196,699원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-pm.jpg" alt="파이업 프로마스터즈 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 3,196,699원" width="480" height="157" loading="lazy" decoding="async"></button></td></tr>
+              <tr><th scope="row">베이직 장려금</th><td data-label="12-24 적립">11,913원</td><td data-label="근거" class="g24__ev"><span class="g24__src">기여 7,614 + 베이직 4,299</span></td></tr>
+              <tr><th scope="row">스타터 보너스</th><td data-label="12-24 적립">20,455원</td><td data-label="근거" class="g24__ev"><span class="g24__src">11,913 + 스타터 8,542</span></td></tr>
+              <tr><th scope="row">아마추어 보너스</th><td data-label="12-24 적립">32,898원</td><td data-label="근거" class="g24__ev"><span class="g24__src">20,455 + 아마추어 12,443</span></td></tr>
+              <tr><th scope="row">라이징 보너스</th><td data-label="12-24 적립">55,602원</td><td data-label="근거" class="g24__ev"><span class="g24__src">32,898 + 라이징 22,703 · 화면 행 55,602</span></td></tr>
+              <tr class="is-me"><th scope="row">세미 프로 보너스</th><td data-label="12-24 적립">86,052원</td><td data-label="근거" class="g24__ev"><span class="g24__src">55,602 + 세미 프로 30,449 · 화면 행 86,052 · 내 계정 일치</span></td></tr>
             </tbody>
           </table>
         </div>
-        <p class="g24__note">표의 9개 등급 모두 12-24(목) 실측 화면에서 확인한 금액입니다.<br>베이직 11,914원은 실측 화면 값과 내 계정 12-24 분해(기여 7,614 + 베이직 4,300 = 11,914)가 1원까지 일치하고, 세미 프로 보너스 86,068원은 내 계정 12-24 적립과 같습니다.</p>
+        <p class="g24__note">12-24 세미 프로 86,052원은 기여 7,614원 + 베이직 4,299원 + 스타터 8,542원 + 아마추어 12,443원 + 라이징 22,703원 + 세미 프로 30,449원을 더한 금액입니다. 칸별 금액을 그대로 더하면 86,050원으로 화면 행과 2원 차이가 나는데 반올림 때문입니다.<br>위 5개 등급은 12월 26일 04:00 재계산 후 화면 기준이고, 12-24(목) 하루 예시입니다.</p>
+      </div>
+
+      <div class="g24 g24ref">
+        <p class="g24__head"><b class="g24__title">12/25 오전 촬영분(재계산 전) 참고 화면</b><span class="g24__badge">재계산 전 · 당시 등급당 풀 2,588,768원 기준</span></p>
+        <p class="g24__cap">12/25 오전에 촬영한 화면이라 12월 26일 04:00 재계산 전 금액이 찍혀 있습니다. 참고 기록으로만 둡니다 — 본인 실적 아님 · 회사가 금액을 약속하지 않음 · 3.3% 원천징수 전.</p>
+        <div class="table-wrap">
+          <table class="table table--g24">
+            <caption class="sr-only">12/25 오전 촬영분(재계산 전) 등급별 참고 화면 — 12-24(Thu) 등급당 풀 2,588,768원 표시 당시 화면</caption>
+            <thead>
+              <tr><th scope="col">등급</th><th scope="col">12/25 촬영 화면<small>재계산 전</small></th><th scope="col">근거</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">베이직 장려금</th><td data-label="재계산 전">11,914원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-basic.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 베이직 장려금 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 11,914원" aria-label="베이직 장려금 12-24 적립 11,914원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-basic.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 베이직 장려금 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 11,914원" width="480" height="170" loading="lazy" decoding="async"></button></td></tr>
+              <tr><th scope="row">스타터 보너스</th><td data-label="재계산 전">20,429원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-starter.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 스타터 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 20,429원" aria-label="스타터 보너스 12-24 적립 20,429원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-starter.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 스타터 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 20,429원" width="480" height="109" loading="lazy" decoding="async"></button></td></tr>
+              <tr><th scope="row">아마추어 보너스</th><td data-label="재계산 전">32,904원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-amateur.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 아마추어 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 32,904원" aria-label="아마추어 보너스 12-24 적립 32,904원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-amateur.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 아마추어 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 32,904원" width="480" height="112" loading="lazy" decoding="async"></button></td></tr>
+              <tr><th scope="row">라이징 보너스</th><td data-label="재계산 전">55,612원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-rising.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 라이징 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 55,612원" aria-label="라이징 보너스 12-24 적립 55,612원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-rising.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 라이징 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 55,612원" width="480" height="137" loading="lazy" decoding="async"></button></td></tr>
+              <tr class="is-me"><th scope="row">세미 프로 보너스</th><td data-label="재계산 전">86,068원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전 · 내 계정 일치</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-semi.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 세미 프로 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 86,068원" aria-label="세미 프로 보너스 12-24 적립 86,068원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-semi.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 세미 프로 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 86,068원" width="480" height="145" loading="lazy" decoding="async"></button></td></tr>
+              <tr><th scope="row">프로 보너스</th><td data-label="재계산 전">147,705원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-pro.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 프로 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 147,705원" aria-label="프로 보너스 12-24 적립 147,705원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-pro.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 프로 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 147,705원" width="480" height="170" loading="lazy" decoding="async"></button></td></tr>
+              <tr><th scope="row">세미마스터즈 보너스</th><td data-label="재계산 전">320,290원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-semimaster.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 세미마스터즈 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 320,290원" aria-label="세미마스터즈 보너스 12-24 적립 320,290원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-semimaster.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 세미마스터즈 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 320,290원" width="480" height="156" loading="lazy" decoding="async"></button></td></tr>
+              <tr><th scope="row">마스터즈 보너스</th><td data-label="재계산 전">605,858원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-master.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 마스터즈 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 605,858원" aria-label="마스터즈 보너스 12-24 적립 605,858원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-master.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 마스터즈 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 605,858원" width="480" height="165" loading="lazy" decoding="async"></button></td></tr>
+              <tr><th scope="row">프로마스터즈 보너스</th><td data-label="재계산 전">3,196,699원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-pm.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 프로마스터즈 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 3,196,699원" aria-label="프로마스터즈 보너스 12-24 적립 3,196,699원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-pm.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 프로마스터즈 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 3,196,699원" width="480" height="157" loading="lazy" decoding="async"></button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="g24__note">상위 4개 등급(프로 147,705원 · 세미마스터즈 320,290원 · 마스터즈 605,858원 · 프로마스터즈 3,196,699원)은 12/25 오전 촬영분(재계산 전, 당시 등급당 풀 2,588,768원 기준) 참고 사례입니다. 재계산 후 금액은 확인되지 않았습니다.<br>베이직~세미 프로 5개 등급도 같은 시각 촬영 화면이라 재계산 전 금액이 표시되어 있습니다. 12월 26일 04:00 재계산 후 금액은 위 표(11,913 · 20,455 · 32,898 · 55,602 · 86,052)입니다.</p>
       </div>
 
       <div class="gwhy">
         <p class="gwhy__q">사람이 늘어나면 내 몫이 줄어드는 거 아닌가요?</p>
         <p class="gwhy__lead">등급 장려금은 그날 회사 매출에서 잡힌 풀을 그 등급 인원이 나눠 받습니다. 그런데 <b>크리에이터가 늘어도 전체 매출(풀)이 함께 커지면 받는 몫이 줄지 않고, 오히려 수익도 같이 올라간 실제 흐름</b>이 있었습니다(12/23 → 12/24).</p>
         <ul class="gwhy__list">
-          <li><span>등급당 풀</span><b>1,478,899원 → 2,588,768원</b><em>+75.0%</em></li>
-          <li><span>세미 프로 기준 (기여 포함)</span><b>50,852원 → 86,068원</b><em>+69.3%</em></li>
-          <li><span>라이징 기준 (기여 포함)</span><b>32,817원 → 55,612원</b><em>+69.5%</em></li>
+          <li><span>등급당 풀</span><b>1,478,374원 → 2,588,243원</b><em>+75.1%</em></li>
+          <li><span>세미 프로 기준 (기여 포함)</span><b>50,836원 → 86,052원</b><em>+69.3%</em></li>
+          <li><span>라이징 기준 (기여 포함)</span><b>32,807원 → 55,602원</b><em>+69.5%</em></li>
         </ul>
         <p class="gwhy__note">12-23 → 12-24 하루 사이의 실제 변동입니다. 12-24는 요근래 역대급 매출일 예시이고, 장려금은 그날 회사 매출과 인원에 따라 매일 달라지며 회사는 금액을 보장하지 않습니다.</p>
       </div>
@@ -1468,7 +1489,7 @@
     <p class="footer-meta">
       <span>기준일 <time id="dataDate" datetime="2026-12-30">2026-12-30</time></span>
       <span aria-hidden="true">·</span>
-      <span>v<span id="appVersion">3.1.0</span></span>
+      <span>v<span id="appVersion">3.1.1</span></span>
       <span aria-hidden="true">·</span>
       <span>입력값은 기기 안에만 저장됩니다</span>
     </p>
@@ -1508,8 +1529,8 @@
   </div>
 </noscript>
 
-<script src="config.js?v=3.1.0"></script>
-<script src="app.js?v=3.1.0"></script>
+<script src="config.js?v=3.1.1"></script>
+<script src="app.js?v=3.1.1"></script>
 <script src="../pk-theme.js" defer></script>
 <script>
 /* pk-enhance/v3 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치
