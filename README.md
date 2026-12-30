@@ -76,6 +76,7 @@
 |---|---|
 | [2026 자동차세 연납 계산기](https://ufssdf987-creator.github.io/car-tax/) | 차령 경감, 1월 연납 4.58% 할인, 겨울 유류비 |
 | [출퇴근 유류비 계산기](https://ufssdf987-creator.github.io/fuel-cost/) | 왕복 거리·연비·유가로 월·연 기름값, 1km당 비용 |
+| [주유비·연비 계산기](https://ufssdf987-creator.github.io/car-fuel/) | 왕복·편도 주유비·통행료·동승자 N빵, 풀투풀 실연비·km당 비용·월간 유지비, 소모품 6종 교체 D-Day |
 | [전기차 보조금 계산기](https://ufssdf987-creator.github.io/electric-car/) | 국고·지방비 보조금, 충전비 vs 기름값 손익분기 |
 | [자동차 할부 계산기](https://ufssdf987-creator.github.io/car-installment/) | 월 할부금·총 이자, 일시불·장기렌트 비교 |
 | [K-패스 환급 계산기](https://ufssdf987-creator.github.io/kpass-transit/) | 일반 20%·청년 30%·저소득 53.3% 환급, 정액형 비교 |
@@ -110,6 +111,7 @@
 | [세탁 기호 해독·얼룩 제거 처방 가이드](https://ufssdf987-creator.github.io/laundry-care/) | 세탁 기호 30종(KS K ISO 3758), 얼룩 18종×소재 4종 처방, 세제량 계산 |
 | [여행·캠핑·출장 짐싸기 체크리스트](https://ufssdf987-creator.github.io/pack-checklist/) | 여행 유형 프리셋 5종, 조건별 자동 추가, 진행률·남은 짐 카톡 복사 |
 | [카페 vs 홈카페 본전 계산기](https://ufssdf987-creator.github.io/coffee-breakeven/) | 커피 머신·구독료 포함 본전 개월·잔 수, 1년·3년 절약액, 36개월 누적 비용 그래프 |
+| [약·영양제 복용 체크·재고 D-Day 트래커](https://ufssdf987-creator.github.io/pill-care/) | 아침·점심·저녁·취침 전 원탭 체크, 연속 복용일·주간·월간 달력, 소진 D-Day·D-7 재구매 배지, 유통기한 관리 |
 
 ## 생활비 · 금융 · 노후
 

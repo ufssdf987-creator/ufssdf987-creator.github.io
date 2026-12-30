@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html data-pk-app="pill-care" lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) — pk-ga-guard/v1: QA·테스트 접속은 GA4 전송 제외 -->
+<script>
+(function(){
+  var GA4_ID = 'G-VT5ZN84FWQ';
+  var GA4_SRC = 'https://www.googletagmanager.com/gtag/js?id=G-VT5ZN84FWQ';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ window.dataLayer.push(arguments); };
+  var qa = false;
+  try { qa = navigator.webdriver === true || /HeadlessChrome/.test(navigator.userAgent || '') || /[?&]qa=1(?:&|$)/.test(location.search); } catch (e) {}
+  if (!qa) { try { qa = localStorage.getItem('pk_qa') === '1'; } catch (e) {} }
+  if (qa) {
+    window['ga-disable-' + GA4_ID] = true;
+    window.__pkQA = true;
+    window.gtag = function(){};
+    return;
+  }
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = GA4_SRC;
+  document.head.appendChild(s);
+  gtag('js', new Date());
+  gtag('config', 'G-VT5ZN84FWQ');
+})();
+</script>
+<script>/*pk-theme-boot*/try{var t=localStorage.getItem("pickle-theme")||localStorage.getItem("hub-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>약·영양제 복용 체크·재고 D-Day 트래커 — 오늘 복용 캘린더</title>
+<meta name="description" content="매일 먹는 약·영양제를 한 번 누르는 체크로 기록하고 연속 복용일과 주간·월간 복용 달력을 쌓는 무료 복용 캘린더. 남은 수량 ÷ 1일 복용량으로 소진 예정일(D-Day)을 계산해 D-7 재구매 배지를 띄우고 유통기한·재고를 함께 관리합니다. 기록은 이 기기에만 저장됩니다.">
+<meta name="keywords" content="약 복용 체크, 영양제 체크, 복용 기록, 복용 캘린더, 재고 D-Day, 재구매 알림, 유통기한 관리, 약 정리, 영양제 재고, 복용 스트릭, 약 알림, 영양제 알림, 아침 점심 저녁 약, 비타민 체크, D-7 재구매, 오메가3 체크, 약 케이스, 약통, D-Day 계산, JSON 백업, 오프라인">
+<meta name="author" content="이안이 아빠의 공간">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ufssdf987-creator.github.io/pill-care/">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="복용 체크">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이안이아빠 생활 계산기">
+<meta property="og:title" content="약·영양제 복용 체크·재고 D-Day 트래커 — 오늘 복용 캘린더">
+<meta property="og:description" content="매일 먹는 약·영양제를 한 번 눌러 체크하고 연속 복용일, 소진 예정일(D-Day), D-7 재구매 배지, 유통기한을 함께 관리하는 무료 복용 기록 도구.">
+<meta property="og:url" content="https://ufssdf987-creator.github.io/pill-care/">
+<meta property="og:image" content="https://ufssdf987-creator.github.io/pill-care/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="약·영양제 복용 체크·재고 D-Day 트래커 — 오늘 복용 체크와 재구매 알림">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="약·영양제 복용 체크·재고 D-Day 트래커 — 오늘 복용 캘린더">
+<meta name="twitter:description" content="약·영양제를 한 번 눌러 체크하고 연속 복용일·복용 달력·소진 예정일(D-Day)·D-7 재구매 배지를 한 화면에서. 기록은 이 기기에만 저장.">
+<meta name="twitter:image" content="https://ufssdf987-creator.github.io/pill-care/icons/og-image.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('pickle-theme');
+      var dark = !window.matchMedia || window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light'));
+    } catch (e) { /* 기본 다크 */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "약·영양제 복용 체크·재고 D-Day 트래커 — 오늘 복용 캘린더",
+  "url": "https://ufssdf987-creator.github.io/pill-care/",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "매일 먹는 약·영양제를 시간대별로 원탭 체크하고 연속 복용일과 주간·월간 복용 달력을 쌓는 무료 복용 기록 도구입니다. 남은 수량과 1일 복용량으로 소진 예정일(D-Day)과 D-7 재구매 배지를 계산하고, 유통기한·구매일·메모·JSON 백업을 함께 관리합니다. 기록은 브라우저(localStorage)에만 저장되며 의학적 조언·처방을 대신하지 않습니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "상단 요약 3숫자 — 오늘 복용 N/M회, 연속 복용일(스트릭), 재구매 임박 개수",
+    "오늘의 복용 체크 리스트 — 아침·점심·저녁·취침 전 시간대별 진행률 바와 원탭 체크",
+    "자주 먹는 약·영양제 프리셋 12종(오메가3·비타민D·비타민C·종합비타민·유산균 등)과 직접 추가·수정·삭제·순서 변경",
+    "주간(일요일 시작 7일)·월간 복용 달력 — 날짜별 복용률 색상과 날짜를 눌러 그 날 복용 체크",
+    "재고 소진 예정일(D-Day) 계산기 — 남은 수량 ÷ 1일 복용량, 0.5정 소수·윤년·월말 경계 정확 처리",
+    "D-7 재구매 알림 배지와 재고 없음 표시, 유통기한 임박·경과·기한 내 소진 가능량 경고",
+    "공유용 요약 텍스트 복사, JSON 백업·복원, 전체 초기화(확인 대화상자)",
+    "다크·라이트 테마, 오프라인 홈 화면 설치(PWA), 서버 전송 없음"
+  ],
+  "author": { "@type": "Person", "name": "이안이아빠", "url": "https://ufssdf987-creator.github.io/about/" },
+  "publisher": { "@type": "Person", "name": "이안이아빠", "url": "https://ufssdf987-creator.github.io/about/" },
+  "isPartOf": { "@type": "WebSite", "name": "이안이아빠 생활 계산기", "url": "https://ufssdf987-creator.github.io/" },
+  "dateModified": "2026-12-30"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "약·영양제 복용 체크는 어떻게 쓰나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "‘자주 먹는 약·영양제 12종’에서 원하는 항목을 누르거나 ‘약·영양제 추가’로 이름·시간대·1회 정량·남은 수량을 직접 넣으면 오늘의 복용 목록이 생깁니다. 아침·점심·저녁·취침 전 시간대별로 한 번씩 누르면 체크가 채워지고, 상단의 오늘 복용 횟수·연속 복용일·재구매 임박 개수와 주간·월간 복용 달력이 바로 바뀝니다. 기록과 재고는 이 기기의 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "재고 소진 예정일(D-Day)과 D-7 재구매 배지는 어떻게 계산되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "1일 복용량은 ‘1회 정량 × 하루 시간대 개수’입니다. 예를 들어 1회 0.5정을 아침·점심·저녁 3번 먹으면 1.5정/일이고, 남은 10정이면 10 ÷ 1.5 = 6.67이라 오늘을 1일째로 7일째에 소진되어 D-7입니다. 남은 일수는 (남은 수량 ÷ 1일 복용량)의 나머지가 있으면 하루를 더 세는 올림으로 계산하고, 소진 예정일은 오늘부터 그 일수째(오늘을 1일째) 되는 날입니다. 남은 일수가 7일 이하이면 ‘D-N 재구매’ 배지가, 0이면 ‘재고 없음’이 표시됩니다. 재고는 직접 수정하며 복용 체크만으로 자동 차감되지 않고, 0.5정 같은 소수와 윤년·월말도 그대로 계산합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "연속 복용일과 복용률은 어떻게 세나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "그 날 예정된 복용을 모두 체크한 날만 ‘완료한 날’로 셉니다. 오늘은 아직 진행 중인 날이라 오늘을 다 체크하지 않아도 어제까지의 연속은 끊기지 않고, 오늘까지 다 체크하면 하루가 더해집니다. 지난 날에 한 번이라도 빠뜨린 복용이 있으면 그 날에서 연속이 끊깁니다. 복용률은 그 기간의 예정 복용 횟수 중 체크한 횟수의 비율(반올림 %)이며, 주간은 일요일 시작 7일, 월간은 1일부터 오늘까지 집계합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "유통기한은 어떻게 표시되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "유통기한을 입력하면 오늘 기준 남은 일수를 계산해 ‘유통기한 D-N’으로 표시하고, 30일 이내면 임박, 지났으면 ‘유통기한 지남’으로 표시합니다. 유통기한까지 남은 날 동안 다 먹을 수 있는 양보다 재고가 많으면 ‘유통기한까지 다 못 먹음’ 안내와 함께 하루에 더 필요한 양을 계산해 보여 줍니다. 유통기한이 지난 약·영양제의 복용 여부는 제품 표시와 약사·의사 안내를 따르세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "이 앱은 의사·약사의 복약 지도를 대신하나요? 기록은 어디에 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 앱은 개인이 먹은 약·영양제를 기록하고 재고와 유통기한을 계산하는 도구이며, 의학적 진단·처방·복약 지도를 대신하지 않습니다. 복용량 변경이나 중단은 처방전과 약사·의사의 안내를 따르세요. 모든 입력과 기록은 이 기기 브라우저의 localStorage에만 저장되고, ‘JSON 내보내기’로 백업해 다른 기기에서 ‘JSON 가져오기’로 불러올 수 있습니다." }
+    }
+  ]
+}
+</script>
+<!-- pk-luxury/v1 — 공통 럭셔리 테마(웜 옵시디언 · 샴페인 브라스) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="../pk-luxury.css">
+<style id="pkNextStyle">
+.pk-next{max-width:960px;margin:28px auto 0;padding:18px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:12px}
+.pk-next-kicker{margin:0 0 4px;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand, #C5A46D)}
+.pk-next h2{margin:0 0 6px;font-size:18.5px;line-height:1.35;letter-spacing:-.02em}
+.pk-next-sub{margin:0 0 14px;font-size:13.5px;line-height:1.6;opacity:.72}
+.pk-next-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:520px){.pk-next-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.pk-next-card{display:block;padding:14px 16px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:10px;background:var(--brand-soft, rgba(197,164,109,.08));text-decoration:none;color:inherit}
+.pk-next-card:hover,.pk-next-card:focus-visible{border-color:var(--brand, #C5A46D)}
+.pk-next-card strong{display:block;font-size:14.5px;line-height:1.4}
+.pk-next-card span{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;opacity:.72}
+</style>
+<style id="pkProfitStyle">
+.pk-profit{width:100%;max-width:960px;margin:20px auto 0;padding:0 16px;box-sizing:border-box}
+.pk-profit-inner{display:flex;flex-direction:column;gap:9px;padding:14px 16px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:12px;background:linear-gradient(135deg, rgba(197,164,109,.07), rgba(217,119,87,.06))}
+.pk-profit-row{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.55;font-weight:700;color:inherit;text-decoration:none}
+.pk-profit-row:hover .pk-profit-text,.pk-profit-row:focus-visible .pk-profit-text{text-decoration:underline}
+.pk-profit-tag{flex:0 0 auto;margin-top:2px;padding:2px 7px;border-radius:4px;background:var(--brand, #C5A46D);color:var(--on-brand, #141311);font-size:10.5px;font-weight:800;letter-spacing:.02em}
+.pk-profit-pieup .pk-profit-tag{background:var(--coral, #D97757);color:#141311}
+.pk-profit-note{margin:0;font-size:11px;line-height:1.5;opacity:.62}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="app-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true">💊</span>
+      <span class="brand-text">
+        <strong>이안이아빠 생활 계산기</strong>
+        <span>약·영양제 복용 체크 · 재고 D-Day</span>
+      </span>
+    </a>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="화면 밝기 바꾸기" title="라이트 / 다크">
+      <span id="themeIcon" aria-hidden="true">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <p class="eyebrow">약·영양제 복용 체크 · 재고 D-Day · 재구매 알림</p>
+    <h1>약과 영양제,<br>오늘 챙겨 먹었나요?</h1>
+    <p class="lede">아침·점심·저녁·취침 전 <b>한 번 누르면</b> 복용 체크가 채워지고 <b>연속 복용일</b>과 <b>주간·월간 복용 달력</b>이 쌓입니다. 남은 수량과 1일 복용량으로 <b>소진 예정일(D-Day)</b>을 계산해 <b>D-7 재구매 배지</b>를 띄우고, <b>유통기한</b>도 함께 확인하세요. 설치·로그인 없이 기록은 <b>이 기기에만</b> 저장됩니다.</p>
+    <ul class="facts">
+      <li><b>3숫자</b><span>오늘 복용 N/M회<br>연속 복용일 · 재구매 임박</span></li>
+      <li><b>4시간대</b><span>아침·점심·저녁·취침 전<br>시간대별 진행률 바</span></li>
+      <li><b>D-7</b><span>소진 예정일 D-Day<br>재구매 알림 배지</span></li>
+      <li><b>JSON</b><span>백업 · 복원 · 요약 복사<br>서버 전송 없음</span></li>
+    </ul>
+    <p class="notice" role="note"><span aria-hidden="true">ℹ️</span> 이 도구는 개인 복용 기록·재고 계산용이며, 의사·약사의 진단·처방·복약 지도를 대신하지 않습니다. 복용량 변경·중단은 처방과 약사 안내를 따르세요.</p>
+  </section>
+
+  <!-- ══════════════════ 상단 요약 3숫자 ══════════════════ -->
+  <section class="summary" id="summary" aria-label="오늘 복용 요약">
+    <div class="sum-item">
+      <span class="sum-label">오늘 복용</span>
+      <strong class="sum-big"><span id="sumToday">0 / 0</span></strong>
+      <span class="sum-sub" id="sumTodaySub">약·영양제를 먼저 추가하세요</span>
+    </div>
+    <div class="sum-item">
+      <span class="sum-label">연속 복용</span>
+      <strong class="sum-big"><span id="sumStreak">0</span><small>일</small></strong>
+      <span class="sum-sub" id="sumStreakSub">기록을 쌓으면 이어져요</span>
+    </div>
+    <div class="sum-item">
+      <span class="sum-label">재구매 임박</span>
+      <strong class="sum-big sum-big--restock"><span id="sumRestock">0</span><small>개</small></strong>
+      <span class="sum-sub" id="sumRestockSub">D-7 이내 알림</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 오늘의 복용 ══════════════════ -->
+  <section class="card today-card" id="todayCard" aria-labelledby="todayTitle">
+    <div class="card-head">
+      <h2 id="todayTitle">오늘의 복용</h2>
+      <div class="date-nav">
+        <button type="button" class="nav-btn" id="dayPrev" aria-label="이전 날">‹</button>
+        <span class="date-label" id="dayLabel">12월 30일 (수)</span>
+        <button type="button" class="nav-btn" id="dayNext" aria-label="다음 날">›</button>
+        <button type="button" class="btn btn-sm btn-secondary" id="todayBtn" hidden>오늘로</button>
+      </div>
+    </div>
+
+    <div class="today-progress">
+      <div class="bar-track" aria-hidden="true"><i class="bar-fill" id="todayBar"></i></div>
+      <p class="today-line" id="todayLine">아직 등록한 약·영양제가 없어요</p>
+    </div>
+
+    <div class="restock-banner" id="restockBanner" hidden></div>
+
+    <div class="slot-wrap" id="slotWrap" aria-label="시간대별 복용 목록"></div>
+
+    <div class="today-empty" id="todayEmpty">
+      <p class="empty-emoji" aria-hidden="true">💊</p>
+      <p class="empty-title">아직 등록한 약·영양제가 없어요</p>
+      <p class="empty-desc">아래 <b>자주 먹는 약·영양제 12종</b>에서 하나를 누르거나 <b>내 약·영양제</b>의 ‘약·영양제 추가’로 시작해 보세요. 누르는 즉시 오늘 목록에 생깁니다.</p>
+    </div>
+
+    <p class="saved-note">체크하는 대로 이 기기에 자동 저장됩니다 · <span id="saveState">저장됨</span></p>
+  </section>
+
+  <!-- ══════════════════ 자주 먹는 약·영양제 프리셋 ══════════════════ -->
+  <section class="card preset-card" id="presetCard" aria-labelledby="presetTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="presetTitle">자주 먹는 약·영양제 12종</h2>
+        <p class="card-sub">누르면 바로 오늘 목록에 추가됩니다 · 수량·시간은 예시이니 내 것으로 고쳐 쓰세요</p>
+      </div>
+    </div>
+    <div class="preset-grid" id="presetChips" role="group" aria-label="약·영양제 예시 프리셋"></div>
+  </section>
+
+  <!-- ══════════════════ 주간 · 월간 복용 달력 ══════════════════ -->
+  <section class="card cal-card" id="calCard" aria-labelledby="calTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="calTitle">복용 달력</h2>
+        <p class="card-sub">주간·월간으로 복용 기록을 보고, 날짜를 누르면 그 날의 복용을 위 ‘오늘의 복용’에서 체크합니다.</p>
+      </div>
+    </div>
+    <div class="seg" role="group" aria-label="달력 보기">
+      <button type="button" class="seg-btn" id="calViewWeek" data-mode="week" aria-pressed="true">주간</button>
+      <button type="button" class="seg-btn" id="calViewMonth" data-mode="month" aria-pressed="false">월간</button>
+    </div>
+
+    <div id="weekBox">
+      <div class="cal-nav">
+        <button type="button" class="nav-btn" id="weekPrev" aria-label="이전 주">‹</button>
+        <strong class="cal-month" id="weekLabel">12월 27일 ~ 1월 2일</strong>
+        <button type="button" class="nav-btn" id="weekNext" aria-label="다음 주">›</button>
+        <button type="button" class="btn btn-sm btn-secondary" id="weekThis" hidden>이번 주</button>
+      </div>
+      <div class="week-grid" id="weekGrid" role="group" aria-label="주간 복용 기록"></div>
+    </div>
+
+    <div id="monthBox" hidden>
+      <div class="cal-nav">
+        <button type="button" class="nav-btn" id="monthPrev" aria-label="이전 달">‹</button>
+        <strong class="cal-month" id="monthLabel">2026년 12월</strong>
+        <button type="button" class="nav-btn" id="monthNext" aria-label="다음 달">›</button>
+        <button type="button" class="btn btn-sm btn-secondary" id="monthThis" hidden>이번 달</button>
+      </div>
+      <div class="cal-weekdays" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div class="cal-grid" id="monthGrid" role="grid" aria-label="월간 복용 달력"></div>
+    </div>
+
+    <p class="cal-legend" id="calLegend"></p>
+    <p class="cal-summary" id="calSummary"></p>
+  </section>
+
+  <!-- ══════════════════ 재고 소진 예정일 · 재구매 알림 ══════════════════ -->
+  <section class="card stock-card" id="stockCard" aria-labelledby="stockTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="stockTitle">재고 소진 예정일 · 재구매 알림</h2>
+        <p class="card-sub">남은 수량 ÷ (1회 정량 × 1일 횟수) = 오늘 포함 며칠분(D-N). 7일 이내면 ‘재구매’ 배지가 붙어요.</p>
+      </div>
+    </div>
+    <div class="stock-alert" id="stockAlert"></div>
+    <ul class="stock-list" id="stockList" aria-label="재고 소진 예정 목록"></ul>
+    <div class="today-empty" id="stockEmpty">
+      <p class="empty-title">재고를 계산할 약·영양제가 없어요</p>
+      <p class="empty-desc">항목을 추가하면 남은 수량과 1일 복용량으로 소진 예정일과 D-Day 배지를 여기에 보여 줍니다.</p>
+    </div>
+    <p class="hint">계산: 남은 수량 ÷ 1일 복용량(1회 정량 × 하루 시간대 수)을 올림해 오늘 포함 일수(D-N)로 표시하고, 소진 예정일은 오늘부터 D-N째 되는 날(오늘 = 1일째)입니다. 재고는 직접 수정하며 복용 체크만으로 자동 차감되지 않습니다. 유통기한이 지난 제품의 복용 여부는 제품 표시와 약사·의사 안내를 따르세요.</p>
+  </section>
+
+  <!-- ══════════════════ 내 약·영양제 관리 ══════════════════ -->
+  <section class="card manage-card" id="manageCard" aria-labelledby="manageTitle">
+    <div class="card-head">
+      <h2 id="manageTitle">내 약·영양제</h2>
+      <button type="button" class="btn btn-sm btn-primary" id="addItemBtn">＋ 약·영양제 추가</button>
+    </div>
+    <ul class="mg-list" id="manageList"></ul>
+    <div class="today-empty" id="manageEmpty">
+      <p class="empty-title">등록한 약·영양제가 없어요</p>
+      <p class="empty-desc">‘약·영양제 추가’를 누르면 이름·이모지·색·시간대(아침·점심·저녁·취침 전)·1회 정량·남은 수량·구매일·유통기한·메모를 정해 만들 수 있어요.</p>
+    </div>
+    <p class="hint">↑ ↓ 로 순서를 바꾸고, ✎ 로 수정, ✕ 로 삭제합니다. 항목을 지우면 그 항목의 복용 기록도 함께 지워집니다.</p>
+  </section>
+
+  <!-- ══════════════════ 데이터 관리 · 공유 ══════════════════ -->
+  <section class="card data-card" id="dataCard" aria-labelledby="dataTitle">
+    <h2 id="dataTitle">데이터 관리 · 공유</h2>
+    <div class="backup-grid">
+      <button type="button" class="btn btn-primary" id="copySummaryBtn">📋 요약 텍스트 복사</button>
+      <button type="button" class="btn btn-secondary" id="exportBtn">⬇ JSON 내보내기</button>
+      <label class="btn btn-secondary file-btn">⬆ JSON 가져오기<input id="importFile" type="file" accept=".json,application/json"></label>
+      <button type="button" class="btn btn-danger" id="resetBtn">전체 초기화</button>
+    </div>
+    <pre class="summary-preview" id="summaryPreview" aria-label="공유용 요약 미리보기"></pre>
+    <p class="hint">약·영양제 정보, 복용 체크, 재고는 이 기기의 브라우저(localStorage)에만 저장됩니다. 기기를 바꾸기 전에 JSON으로 내보내 두세요. 가져오기를 하면 지금 기록을 덮어씁니다.</p>
+  </section>
+
+  <!-- ══════════════════ 쿠팡 파트너스 추천 카드 ══════════════════ -->
+  <section class="card ref-card" id="refCard" aria-labelledby="refTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="refTitle">복용 관리와 함께 챙기면 좋은 것</h2>
+        <p class="card-sub">약·영양제를 정리하고 담아 두는 생활 물건을 골라 두었습니다.</p>
+      </div>
+    </div>
+    <div class="promo-grid">
+      <div class="promo-item" data-ga-cta="1" data-ga-pos="promo-1" data-ga-kind="coupang" data-ga-name="큐리필 알약케이스 레인보우 일주일약통">
+        <span class="promo-thumb" aria-hidden="true">💊</span>
+        <div class="promo-body">
+          <p class="promo-name">큐리필 알약케이스 레인보우 일주일약통</p>
+          <p class="promo-meta">주간 정리함 7칸 · 로켓배송 · 약 13,960원</p>
+        </div>
+        <a class="promo-cta" data-ga-cta="1" data-ga-pos="promo-1" data-ga-kind="coupang" data-ga-name="큐리필 알약케이스 레인보우 일주일약통" href="https://link.coupang.com/re/AFFSDP?lptag=AF2135897&amp;pageKey=6143058052" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a>
+      </div>
+      <div class="promo-item" data-ga-cta="1" data-ga-pos="promo-2" data-ga-kind="coupang" data-ga-name="일주일 회전 약통 영양제 소분 케이스">
+        <span class="promo-thumb" aria-hidden="true">🔄</span>
+        <div class="promo-body">
+          <p class="promo-name">일주일 회전 약통 영양제 소분 케이스</p>
+          <p class="promo-meta">회전형 디스펜서 · 로켓배송 · 약 15,500원</p>
+        </div>
+        <a class="promo-cta" data-ga-cta="1" data-ga-pos="promo-2" data-ga-kind="coupang" data-ga-name="일주일 회전 약통 영양제 소분 케이스" href="https://link.coupang.com/re/AFFSDP?lptag=AF2135897&amp;pageKey=9217992344" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a>
+      </div>
+      <div class="promo-item" data-ga-cta="1" data-ga-pos="promo-3" data-ga-kind="coupang" data-ga-name="종근당건강 프로메가 오메가3 트리플 60정">
+        <span class="promo-thumb" aria-hidden="true">🐟</span>
+        <div class="promo-body">
+          <p class="promo-name">종근당건강 프로메가 오메가3 트리플 60정</p>
+          <p class="promo-meta">60정 1개 · 로켓배송 · 약 12,350원</p>
+        </div>
+        <a class="promo-cta" data-ga-cta="1" data-ga-pos="promo-3" data-ga-kind="coupang" data-ga-name="종근당건강 프로메가 오메가3 트리플 60정" href="https://link.coupang.com/re/AFFSDP?lptag=AF2135897&amp;pageKey=6586372374" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a>
+      </div>
+    </div>
+    <p class="ad-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 쿠팡에서 확인하세요.</p>
+    <p class="ad-disclosure">건강기능식품(영양제)은 질병의 예방·치료를 위한 의약품이 아닙니다. 제품 정보·섭취량·주의사항은 제품 표시와 약사·의사 안내를 확인하세요.</p>
+  </section>
+
+  <!-- ══════════════════ FAQ ══════════════════ -->
+  
+    <!-- pk-profit/v1 — 오늘의 1등 특가 + 파이업 1줄 수익 배관 -->
+    <aside class="pk-profit" aria-label="오늘의 특가와 부업 정보">
+      <div class="pk-profit-inner">
+        <a class="pk-profit-row pk-profit-deal" href="https://link.coupang.com/a/jS9Hi702Y8" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta="1" data-ga-pos="profit-deal" data-ga-kind="coupang" data-ga-name="퍼실 딥클린 라벤더젤 맥스 드럼용 리필 1.8L">
+          <span class="pk-profit-tag">오늘 1등</span>
+          <span class="pk-profit-text">🔥 오늘 쿠팡 최대 66% 특가: 퍼실 딥클린 라벤더젤 맥스 드럼용 리필 1.8L 보러 가기 →</span>
+        </a>
+        <a class="pk-profit-row pk-profit-pieup" href="https://ufssdf987-creator.github.io/skin-pieup/" data-ga-cta="1" data-ga-pos="profit-pieup" data-ga-kind="pieup" data-ga-name="파이업">
+          <span class="pk-profit-tag">부업</span>
+          <span class="pk-profit-text">💡 문의 없이 읽고 바로 시작하는 파이업 구조 보기 →</span>
+        </a>
+        <p class="pk-profit-note">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 쿠팡에서 확인하세요.</p>
+      </div>
+    </aside>
+    <!-- pk-next/v1 — 내부 순환: 다음에 볼 계산기 -->
+    <section class="pk-next" aria-labelledby="pkNextTitle">
+      <p class="pk-next-kicker">Next step</p>
+      <h2 id="pkNextTitle">이거 확인하셨다면 같이 챙기세요</h2>
+      <p class="pk-next-sub">지금 계산한 것과 이어지는 계산기입니다. 숫자만 바꾸면 30초면 끝납니다.</p>
+      <div class="pk-next-grid">
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/routine-habit/" data-ga-cta="1" data-ga-pos="next-1" data-ga-kind="related" data-ga-name="습관·루틴 체크 캘린더">
+          <strong>습관·루틴 체크 캘린더</strong>
+          <span>매일 원탭 체크·연속 달성 스트릭</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/grocery-fridge/" data-ga-cta="1" data-ga-pos="next-2" data-ga-kind="related" data-ga-name="냉장고 유통기한 D-Day">
+          <strong>냉장고 유통기한 D-Day</strong>
+          <span>남은 재료 관리와 장보기 목록</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/water-sleep/" data-ga-cta="1" data-ga-pos="next-3" data-ga-kind="related" data-ga-name="물·수면·카페인 트래커">
+          <strong>물·수면·카페인 트래커</strong>
+          <span>하루 물·수면·카페인 기록</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/" data-ga-cta="1" data-ga-pos="next-hub" data-ga-kind="hub" data-ga-name="전체 계산기">
+          <strong>전체 계산기</strong>
+          <span>생활 계산기 모아 보기</span>
+        </a>
+      </div>
+    </section>
+<section class="card faq" id="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">자주 묻는 질문</h2>
+    <details open>
+      <summary>약·영양제 복용 체크는 어떻게 쓰나요?</summary>
+      <p>‘자주 먹는 약·영양제 12종’에서 원하는 항목을 누르거나 ‘약·영양제 추가’로 이름·시간대·1회 정량·남은 수량을 직접 넣으면 오늘의 복용 목록이 생깁니다. 아침·점심·저녁·취침 전 시간대별로 한 번씩 누르면 체크가 채워지고, 상단의 오늘 복용 횟수·연속 복용일·재구매 임박 개수와 주간·월간 복용 달력이 바로 바뀝니다. 기록과 재고는 이 기기의 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다.</p>
+    </details>
+    <details>
+      <summary>재고 소진 예정일(D-Day)과 D-7 재구매 배지는 어떻게 계산되나요?</summary>
+      <p>1일 복용량은 ‘1회 정량 × 하루 시간대 개수’입니다. 예를 들어 1회 0.5정을 아침·점심·저녁 3번 먹으면 1.5정/일이고, 남은 10정이면 10 ÷ 1.5 = 6.67이라 오늘을 1일째로 7일째에 소진되어 D-7입니다. 남은 일수는 (남은 수량 ÷ 1일 복용량)의 나머지가 있으면 하루를 더 세는 올림으로 계산하고, 소진 예정일은 오늘부터 그 일수째(오늘을 1일째) 되는 날입니다. 남은 일수가 7일 이하이면 ‘D-N 재구매’ 배지가, 0이면 ‘재고 없음’이 표시됩니다. 재고는 직접 수정하며 복용 체크만으로 자동 차감되지 않고, 0.5정 같은 소수와 윤년·월말도 그대로 계산합니다.</p>
+    </details>
+    <details>
+      <summary>연속 복용일과 복용률은 어떻게 세나요?</summary>
+      <p>그 날 예정된 복용을 모두 체크한 날만 ‘완료한 날’로 셉니다. 오늘은 아직 진행 중인 날이라 오늘을 다 체크하지 않아도 어제까지의 연속은 끊기지 않고, 오늘까지 다 체크하면 하루가 더해집니다. 지난 날에 한 번이라도 빠뜨린 복용이 있으면 그 날에서 연속이 끊깁니다. 복용률은 그 기간의 예정 복용 횟수 중 체크한 횟수의 비율(반올림 %)이며, 주간은 일요일 시작 7일, 월간은 1일부터 오늘까지 집계합니다.</p>
+    </details>
+    <details>
+      <summary>유통기한은 어떻게 표시되나요?</summary>
+      <p>유통기한을 입력하면 오늘 기준 남은 일수를 계산해 ‘유통기한 D-N’으로 표시하고, 30일 이내면 임박, 지났으면 ‘유통기한 지남’으로 표시합니다. 유통기한까지 남은 날 동안 다 먹을 수 있는 양보다 재고가 많으면 ‘유통기한까지 다 못 먹음’ 안내와 함께 하루에 더 필요한 양을 계산해 보여 줍니다. 유통기한이 지난 약·영양제의 복용 여부는 제품 표시와 약사·의사 안내를 따르세요.</p>
+    </details>
+    <details>
+      <summary>이 앱은 의사·약사의 복약 지도를 대신하나요? 기록은 어디에 저장되나요?</summary>
+      <p>아니요. 이 앱은 개인이 먹은 약·영양제를 기록하고 재고와 유통기한을 계산하는 도구이며, 의학적 진단·처방·복약 지도를 대신하지 않습니다. 복용량 변경이나 중단은 처방전과 약사·의사의 안내를 따르세요. 모든 입력과 기록은 이 기기 브라우저의 localStorage에만 저장되고, ‘JSON 내보내기’로 백업해 다른 기기에서 ‘JSON 가져오기’로 불러올 수 있습니다.</p>
+    </details>
+  </section>
+
+  <!-- ══════════════════ 관련 계산기 ══════════════════ -->
+  <section class="related-apps" aria-labelledby="relatedTitle">
+    <h2 id="relatedTitle">함께 많이 쓰는 계산기</h2>
+    <div class="related-grid">
+      </div>
+  </section>
+
+  <footer class="app-footer">
+    <p class="footer-links">
+      <a href="../routine-habit/">습관·루틴 체크 캘린더</a>
+      <a href="../grocery-fridge/">냉장고 유통기한 D-Day</a>
+      <a href="../water-sleep/">물·수면·카페인 트래커</a>
+      <a href="../life-calendar/">2027 생활 캘린더</a>
+      <a href="../">전체 계산기</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </p>
+    <p class="disclaimer">기준일 <time id="dataDate" datetime="2026-12-30">2026-12-30</time> · 이 도구는 개인 복용 기록·재고 계산용이며 의사·약사의 진단·처방·복약 지도를 대신하지 않습니다. 복용량 변경·중단은 처방과 약사 안내를 따르세요.</p>
+    <p class="disclaimer">버전 <span id="appVersion">1.0.0</span> · 모든 기록은 이 기기에만 저장</p>
+  
+      <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
+    
+      <p class="pk-legal" style="margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line,rgba(148,163,184,.28));font-size:12.5px;line-height:1.8;color:var(--ink-3,#A39A8E)"><!-- pk-legal/v1 --><a href="/about/" style="color:inherit">소개</a> <span aria-hidden="true">·</span> <a href="/privacy/" style="color:inherit">개인정보처리방침</a> <span aria-hidden="true">·</span> <a href="/contact/" style="color:inherit">문의</a></p>
+    </footer>
+</main>
+
+<!-- ══════════════════ 약·영양제 추가·수정 대화상자 ══════════════════ -->
+<dialog id="itemDialog" class="sheet-dialog" aria-labelledby="itemDialogTitle">
+  <form id="itemForm" autocomplete="off" novalidate>
+    <h2 id="itemDialogTitle">약·영양제 추가</h2>
+
+    <label class="field-label" for="itemName">이름</label>
+    <div class="input-wrap"><input id="itemName" type="text" maxlength="24" placeholder="예: 오메가3" required></div>
+    <p class="field-err" id="itemNameErr" hidden>이름을 1~24자로 적어 주세요.</p>
+
+    <span class="field-label" id="emojiLabel">이모지</span>
+    <div class="emoji-grid" id="emojiGrid" role="group" aria-labelledby="emojiLabel"></div>
+
+    <span class="field-label" id="colorLabel">색상</span>
+    <div class="color-grid" id="colorGrid" role="group" aria-labelledby="colorLabel"></div>
+
+    <span class="field-label" id="slotsLabel">복용 시간대 (하나 이상)</span>
+    <div class="slot-pick" id="slotPick" role="group" aria-labelledby="slotsLabel">
+      <button type="button" class="chip slot-chip" data-slot="0" aria-pressed="false">☀️ 아침</button>
+      <button type="button" class="chip slot-chip" data-slot="1" aria-pressed="false">🍚 점심</button>
+      <button type="button" class="chip slot-chip" data-slot="2" aria-pressed="false">🌇 저녁</button>
+      <button type="button" class="chip slot-chip" data-slot="3" aria-pressed="false">🌙 취침 전</button>
+    </div>
+    <p class="field-err" id="itemSlotsErr" hidden>복용 시간대를 하나 이상 골라 주세요.</p>
+
+    <div class="field-row">
+      <div>
+        <label class="field-label" for="itemDose">1회 정량</label>
+        <div class="input-wrap"><input id="itemDose" type="number" inputmode="decimal" min="0.25" max="20" step="0.25" value="1"><span class="input-suffix" id="itemDoseUnit">정</span></div>
+      </div>
+      <div>
+        <label class="field-label" for="itemUnit">단위</label>
+        <div class="input-wrap input-wrap--select">
+          <select id="itemUnit"><option value="정">정</option><option value="포">포</option><option value="캡슐">캡슐</option></select>
+        </div>
+      </div>
+    </div>
+    <p class="field-err" id="itemDoseErr" hidden>1회 정량은 0.25~20 사이로 적어 주세요.</p>
+
+    <label class="field-label" for="itemStock">남은 수량</label>
+    <div class="input-wrap"><input id="itemStock" type="number" inputmode="decimal" min="0" max="99999" step="0.5" value="30"><span class="input-suffix" id="itemStockUnit">정</span></div>
+    <p class="field-err" id="itemStockErr" hidden>남은 수량은 0~99,999 사이로 적어 주세요.</p>
+    <p class="field-help" id="stockPreview">1일 1정 기준 · D-30</p>
+
+    <div class="field-row">
+      <div>
+        <label class="field-label" for="itemPurchase">구매일 (선택)</label>
+        <div class="input-wrap"><input id="itemPurchase" type="date"></div>
+      </div>
+      <div>
+        <label class="field-label" for="itemExpiry">유통기한 (선택)</label>
+        <div class="input-wrap"><input id="itemExpiry" type="date"></div>
+      </div>
+    </div>
+
+    <label class="field-label" for="itemMemo">짧은 메모 (선택)</label>
+    <div class="input-wrap"><input id="itemMemo" type="text" maxlength="40" placeholder="예: 아침 식사 후 챙기기"></div>
+
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-secondary" id="itemCancel">취소</button>
+      <button type="submit" class="btn btn-primary" id="itemSave">저장</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirmDialog" class="confirm-dialog" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">확인</h2>
+  <p id="confirmMsg"></p>
+  <div class="confirm-actions">
+    <button type="button" class="btn btn-secondary" id="confirmCancel">취소</button>
+    <button type="button" class="btn btn-primary" id="confirmOk">확인</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="wrap"><p>이 약·영양제 복용 체크 도구는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></div>
+</noscript>
+
+<script src="config.js" defer></script>
+<script src="calc.js" defer></script>
+<script src="app.js" defer></script>
+<script src="../pk-theme.js" defer></script>
+<script>
+/* pk-enhance/v4 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치 · GA4 cta_click 공통 계측
+   · 결과 영역(.result / [id*="result"] / 결과 카드)이 화면에 보일 때만 버튼을 붙입니다.
+     결과 영역이 없으면 아무것도 그리지 않습니다.
+   · 버튼은 결과 영역 바로 아래 '흐름 안'에 놓여 기존 버튼·입력을 가리지 않습니다.
+   · 결과가 나중에 나타나는 계산기에서도, 입력·클릭 뒤 다시 찾아 붙입니다.
+   · 공유·복사 문구(공통 1곳) 끝에 파이업 정리 페이지 링크 1줄을 담백하게 붙입니다.
+   · 클릭 계측(pk-cta/v1): data-ga-cta·제휴(link.coupang.com)·promo-item·pk-profit-row·
+     관련 계산기 클릭을 GA4 이벤트 cta_click(position·kind·item·link_url·target)으로 보냅니다. */
+(function () {
+  'use strict';
+
+  var TOAST_COPY = '복사 완료 — 붙여넣기 하세요';
+  /* 공유 루프(2026-12-25): 76개 앱 공통 공유·복사 문구에 붙는 파이업 정리 페이지 1줄.
+     앱별 문구를 따로 쓰지 않고 이 한 곳에서만 관리합니다. (숫자·날짜 없는 고정 문구) */
+  var PIEUP_LINE = '파이업 실제 적립 기록 정리: https://ufssdf987-creator.github.io/skin-pieup/';
+  var PAGE_SLUG = (function () {
+    var p = (location.pathname || '/').replace(/\/+$/, '');
+    return p.split('/').pop() || 'hub';
+  })();
+
+  function toast(msg) {
+    var t = document.createElement('div');
+    t.textContent = msg;
+    t.style.cssText = 'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#23201B;color:#F2EDE4;border:1px solid #3A352E;padding:10px 16px;border-radius:8px;font-size:13px;line-height:1.4;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .18s;max-width:88vw;text-align:center;pointer-events:none';
+    document.body.appendChild(t);
+    requestAnimationFrame(function () { t.style.opacity = '1'; });
+    setTimeout(function () { t.style.opacity = '0'; setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 220); }, 1800);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      document.execCommand('copy'); ta.parentNode.removeChild(ta);
+      toast(TOAST_COPY);
+    } catch (e) { toast('복사가 안 되면 결과를 길게 눌러 복사하세요.'); }
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(TOAST_COPY); }, function () { legacyCopy(text); });
+      return;
+    }
+    legacyCopy(text);
+  }
+
+  function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function short(s, n) { s = clean(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+
+  var AMOUNT_SEL = ['.result-amount', '.result-title', '.result-value', '.result__value', '.result-big',
+    '.result-number', '.result-total', '.result-main', '.big-amount', '[data-result-amount]',
+    '.annual-sum strong', '.kpi strong', '.total-amount'];
+  var LABEL_SEL = ['.result-label', '.result-head .eyebrow', '.result-kicker', '.kpi-label', '.annual-sum > span'];
+  var SUB_SEL = ['.result-sub', '.result-foot', '.result-note', '.result-desc', '.annual-sum small', '.kpi-sub'];
+
+  function pick(scope, sels, needDigit) {
+    for (var i = 0; i < sels.length; i++) {
+      var els;
+      try { els = scope.querySelectorAll(sels[i]); } catch (e) { continue; }
+      for (var j = 0; j < els.length; j++) {
+        var el = els[j];
+        if (el.offsetParent === null) continue;
+        var t = clean(el.textContent);
+        if (!t || t.length > 120) continue;
+        if (needDigit && !/[0-9]/.test(t)) continue;
+        return t;
+      }
+    }
+    return '';
+  }
+
+  function pairLines(scope, max) {
+    var out = [];
+    var dls = scope.querySelectorAll('dl');
+    for (var i = 0; i < dls.length && out.length < max; i++) {
+      var dts = dls[i].querySelectorAll('dt');
+      var dds = dls[i].querySelectorAll('dd');
+      for (var j = 0; j < dts.length && j < dds.length && out.length < max; j++) {
+        var k = short(dts[j].textContent, 22);
+        var v = short(dds[j].textContent, 30);
+        if (k && v && /[0-9]/.test(v)) out.push(k + ' ' + v);
+      }
+    }
+    return out;
+  }
+
+  function pageTitle() {
+    var t = clean((document.title || '').split('|')[0].split(' · ')[0].split(' — ')[0]);
+    var h1 = document.querySelector('h1');
+    if (h1) {
+      var h = short(h1.textContent, 40);
+      if (h && h.length > 3 && t.indexOf(h) === -1 && h.indexOf(t) === -1) t = h;
+    }
+    return short(t || '계산 결과', 46);
+  }
+
+  function summary(scope) {
+    var label = pick(scope, LABEL_SEL, false);
+    var amount = pick(scope, AMOUNT_SEL, true);
+    var sub = pick(scope, SUB_SEL, false);
+    var lines = [];
+    var head = clean([label, amount].filter(Boolean).join(' '));
+    if (head) lines.push(head);
+    if (sub && lines.indexOf(sub) === -1) lines.push(sub);
+    if (lines.length < 2) {
+      pairLines(scope, 3).forEach(function (p) { if (lines.indexOf(p) === -1) lines.push(p); });
+    }
+    if (!lines.length) {
+      var t = short(scope.textContent, 150);
+      if (t) lines.push(t);
+    }
+    var out = ['📋 ' + pageTitle()];
+    lines.slice(0, 5).forEach(function (l) { out.push('· ' + l); });
+    out.push(location.origin + location.pathname);
+    out.push(PIEUP_LINE);
+    return out.join('\n');
+  }
+
+  function doShare(scope) {
+    var text = summary(scope);
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: text, url: location.href }).catch(function () {});
+      return;
+    }
+    copy(text);
+  }
+
+  var BTN = 'margin:6px 8px 0 0;padding:11px 16px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer';
+  function makeBtn(text, primary, handler) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = primary ? 'btn btn-primary' : 'btn btn-secondary';
+    b.setAttribute(primary ? 'data-pk-share' : 'data-pk-copy', '1');
+    b.setAttribute('data-ga-cta', '1');
+    b.setAttribute('data-ga-pos', primary ? 'result-share' : 'result-copy');
+    b.setAttribute('data-ga-kind', primary ? 'share' : 'copy');
+    b.setAttribute('data-ga-name', PAGE_SLUG);
+    b.textContent = text;
+    b.style.cssText = primary ? BTN + ';border:0;background:var(--brand,#C5A46D);color:var(--on-brand,#141311)' : BTN + ';border:1px solid var(--line-strong,#3A352E);background:transparent;color:var(--ink,#F2EDE4)';
+    b.addEventListener('click', function (e) { e.preventDefault(); handler(e.currentTarget); });
+    return b;
+  }
+
+  function scopeOf(node) { return (node && node.closest('section, article, .card')) || document.body; }
+
+  /* 앱이 이미 자기 복사·공유 버튼을 두었는지 — 본문 안의 '복사'라는 글자가 아니라
+     버튼·링크만 보고 판단합니다. */
+  function hasBtn(host, word) {
+    if (!host || !host.querySelectorAll) return false;
+    var els = host.querySelectorAll('button, a, [role="button"]');
+    for (var i = 0; i < els.length; i++) {
+      if (word.test(els[i].textContent || '')) return true;
+    }
+    return false;
+  }
+
+  function fill(host, scopeGetter) {
+    if (host.getAttribute('data-pk')) return;
+    host.setAttribute('data-pk', '1');
+    if (!hasBtn(host, /복사/) && !host.getAttribute('data-pk-copy-near')) {
+      host.appendChild(makeBtn('📋 결과 요약 복사', false, function (b) { copy(summary(scopeGetter(b))); }));
+    }
+    if (!hasBtn(host, /공유/)) {
+      host.appendChild(makeBtn('💬 친구에게 공유', true, function (b) { doShare(scopeGetter(b)); }));
+    }
+  }
+
+  function addButtons() {
+    var acts = document.querySelectorAll('.result-actions');
+    var filled = 0;
+    for (var i = 0; i < acts.length; i++) {
+      if (acts[i].offsetParent === null) continue;
+      fill(acts[i], function (b) { return scopeOf(b); });
+      filled++;
+    }
+    if (filled) return;
+    if (document.querySelector('[data-pk-row]')) return;
+    var anchor = anchorFor(pickResult());
+    if (!anchor) return;
+    if (hasBtn(scopeOf(anchor), /복사/)) return;   // 결과 카드에 이미 복사 버튼이 있음
+    var host = anchor.parentNode;
+    if (!host) return;
+    var row = document.createElement('div');
+    row.setAttribute('data-pk-row', '1');
+    row.style.cssText = 'margin-top:10px;display:flex;flex-wrap:wrap';
+    host.insertBefore(row, anchor.nextSibling);
+    fill(row, function () { return scopeOf(anchor); });
+  }
+
+  /* 숫자만 감싸는 작은 묶음(요약 헤더·금액 줄)이면 버튼이 그 묶음을 갈라놓지 않도록
+     결과 카드 전체 아래로 내립니다. */
+  function anchorFor(anchor) {
+    if (!anchor) return null;
+    var host = anchor.closest('section, article, .card');
+    if (!host || host === anchor || host.offsetParent === null) return anchor;
+    var parent = anchor.parentNode;
+    if (parent && parent !== host && parent.nodeType === 1 && /sum|head|kpi|amount|figure|big|value/i.test(parent.className || '')) {
+      return host;
+    }
+    return anchor;
+  }
+
+  function pickResult() {
+    var sels = ['.result-amount', '.card--result', '[class*="--result"]', '[id$="-result"]', '[id$="Result"]',
+      '[id*="result" i]', '[id$="-total"]', '[id$="Total"]', '.result', '.result-card'];
+    for (var i = 0; i < sels.length; i++) {
+      var els;
+      try { els = document.querySelectorAll(sels[i]); } catch (e) { continue; }
+      for (var j = 0; j < els.length; j++) {
+        if (els[j].offsetParent !== null) return els[j];
+      }
+    }
+    return null;
+  }
+
+  function placePromo() {
+    var promo = document.getElementById('promoSection') || document.querySelector('.promo-card');
+    if (!promo || promo.getAttribute('data-pk-placed')) return;
+    var target = pickResult();
+    if (!target) return;
+    var scope = target.closest('section, article, .card');
+    if (!scope || scope === promo || scope.contains(promo) || promo.contains(scope)) return;
+    var after = scope;
+    if (scope.nextElementSibling && scope.nextElementSibling.getAttribute('data-pk-row')) after = scope.nextElementSibling;
+    if (after.nextElementSibling === promo) { promo.setAttribute('data-pk-placed', '1'); return; }
+    if (!scope.parentNode) return;
+    scope.parentNode.insertBefore(promo, after.nextSibling);
+    promo.setAttribute('data-pk-placed', '1');
+  }
+
+  function boot() { try { addButtons(); placePromo(); } catch (e) { /* 앱 구조가 달라도 조용히 넘어갑니다 */ } }
+  function reposition() {
+    var promo = document.getElementById('promoSection') || document.querySelector('.promo-card');
+    if (promo) promo.removeAttribute('data-pk-placed');
+    try { placePromo(); } catch (e) { }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 200); });
+  else setTimeout(boot, 200);
+  window.addEventListener('load', function () { setTimeout(boot, 500); });
+
+  var timer = null;
+  function later() {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(boot, 380);
+  }
+  ['input', 'change'].forEach(function (ev) { document.addEventListener(ev, later, true); });
+  document.addEventListener('click', function () { later(); setTimeout(reposition, 350); }, true);
+  window.addEventListener('hashchange', function () { setTimeout(reposition, 350); });
+
+  /* ── GA4 cta_click 공통 계측 (pk-cta/v1) ───────────────────────────
+     앱마다 다른 제휴 카드·수익 배관·관련 계산기·공유 버튼 클릭을
+     같은 이벤트(cta_click)와 같은 파라미터(position·kind·item·link_url·target)로 보냅니다.
+     GA4 에 이미 있는 이벤트 범위 맞춤 측정기준 6개(item·kind·link_url·popup·position·target)와
+     이름을 맞췄습니다. /skin-pieup/ 은 자체 cta_click(app.js)이 있어 중복 전송을 막습니다. */
+  function gaIndexIn(el) {
+    var parent = el && el.parentNode;
+    if (!parent || !parent.children) return 0;
+    for (var i = 0; i < parent.children.length; i++) {
+      if (parent.children[i] === el) return i + 1;
+    }
+    return 0;
+  }
+
+  document.addEventListener('click', function (e) {
+    try {
+      if (document.documentElement.getAttribute('data-pk-app') === 'skin-pieup') return;
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var el = t.closest('a[data-ga-cta],a[href*="link.coupang.com"],a.promo-item,a.pk-profit-row,a.coupang-deal');
+      if (!el) el = t.closest('[data-ga-cta],.promo-item,.promo-cta');
+      if (!el) return;
+      var link = el.tagName === 'A' ? el : (el.closest('a') || el.querySelector('a[href]'));
+      var href = (link && link.href) || el.getAttribute('href') || '';
+      var kind = el.getAttribute('data-ga-kind') || '';
+      var pos = el.getAttribute('data-ga-pos') || '';
+      if (!pos) {
+        if (el.classList && el.classList.contains('promo-item')) {
+          var idx = gaIndexIn(el);
+          pos = idx ? 'promo-' + idx : 'promo';
+        } else if (/promo-cta/.test(el.className || '')) {
+          pos = 'promo-cta';
+        } else if (/pk-profit-pieup/.test(el.className || '')) {
+          pos = 'profit-pieup';
+        } else if (/pk-profit/.test(el.className || '')) {
+          pos = 'profit-deal';
+        } else {
+          pos = 'link';
+        }
+      }
+      if (!kind) {
+        if (/link\.coupang\.com/.test(href)) kind = 'coupang';
+        else if (/\/deals\/(?:$|[?#])/.test(href)) kind = 'deals';
+        else if (/\/picks\/(?:$|[?#])/.test(href)) kind = 'picks';
+        else if (/\/ebooks\/(?:$|[?#])/.test(href)) kind = 'ebooks';
+        else if (/\/skin-pieup\/(?:$|[?#])/.test(href)) kind = 'pieup';
+        else if (el.tagName === 'BUTTON' || el.getAttribute('role') === 'button') kind = 'button';
+        else kind = 'internal';
+      }
+      var item = el.getAttribute('data-ga-name') || '';
+      if (!item) {
+        var nm = el.querySelector('.promo-name, .pk-profit-text, strong');
+        item = short(nm ? nm.textContent : el.textContent, 80);
+      }
+      var target = (link && link.getAttribute && link.getAttribute('target')) || el.getAttribute('target') || '_self';
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event', 'cta_click', {
+        position: pos,
+        kind: kind,
+        item: item,
+        link_url: href || location.href,
+        target: target
+      });
+    } catch (err) { /* 계측 실패가 화면 동작을 막지 않게 */ }
+  }, true);
+})();
+</script>
+<!-- pk-cta/v1 — 제휴 카드·관련 계산기 클릭 추적 속성 -->
+</body>
+
+</html>

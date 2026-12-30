@@ -1,0 +1,57 @@
+{
+  "id": "/pill-care/",
+  "name": "약·영양제 복용 체크·재고 D-Day 트래커 — 오늘 복용 캘린더",
+  "short_name": "복용 체크",
+  "description": "매일 먹는 약·영양제를 시간대별로 원탭 체크하고 연속 복용일·주간·월간 복용 달력을 쌓는 무료 복용 기록 도구. 남은 수량과 1일 복용량으로 소진 예정일(D-Day)과 D-7 재구매 배지를 계산하고 유통기한·재고를 함께 관리합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "categories": [
+    "health",
+    "lifestyle",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "prefer_related_applications": false
+}
