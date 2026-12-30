@@ -57,6 +57,7 @@
 | [전세보증보험 가입조건 계산기](https://ufssdf987-creator.github.io/jeonse-safety/) | HUG·HF·SGI 가입 가능 여부, 공시가 126% 룰, 전세가율 |
 | [복비·중개수수료 계산기](https://ufssdf987-creator.github.io/brokerage-fee/) | 매매·전세·월세 상한요율과 부가세, 이사 부대비용 |
 | [이사 비용 계산기](https://ufssdf987-creator.github.io/moving-budget/) | 포장이사·사다리차·입주청소·복비 총비용 |
+| [이사 비용·D-Day 체크리스트](https://ufssdf987-creator.github.io/moving-checklist/) | 이사 총비용 8항목·비중·예비비 10%, D-30~전입 후 체크리스트 28항목·D-Day |
 | [부동산 세금 계산기](https://ufssdf987-creator.github.io/property-tax/) | 취득세·1세대 1주택 양도소득세·증여세 |
 | [보유세 계산기](https://ufssdf987-creator.github.io/holding-tax/) | 재산세·종합부동산세·공동명의 비교 |
 | [1세대 1주택 양도소득세 계산기](https://ufssdf987-creator.github.io/capital-gains-home/) | 12억원 초과분 안분, 보유·거주 각 40%(최대 80%) 장기보유특별공제, 기본공제 250만원, 6~45% 누진세율+지방세 10%, 일시적 2주택 3년(조정지역끼리 2년) 처분기한 |

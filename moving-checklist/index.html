@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html data-pk-app="moving-checklist" lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) — pk-ga-guard/v1: QA·테스트 접속은 GA4 전송 제외 -->
+<script>
+(function(){
+  var GA4_ID = 'G-VT5ZN84FWQ';
+  var GA4_SRC = 'https://www.googletagmanager.com/gtag/js?id=G-VT5ZN84FWQ';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ window.dataLayer.push(arguments); };
+  var qa = false;
+  try { qa = navigator.webdriver === true || /HeadlessChrome/.test(navigator.userAgent || '') || /[?&]qa=1(?:&|$)/.test(location.search); } catch (e) {}
+  if (!qa) { try { qa = localStorage.getItem('pk_qa') === '1'; } catch (e) {} }
+  if (qa) {
+    window['ga-disable-' + GA4_ID] = true;
+    window.__pkQA = true;
+    window.gtag = function(){};
+    return;
+  }
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = GA4_SRC;
+  document.head.appendChild(s);
+  gtag('js', new Date());
+  gtag('config', 'G-VT5ZN84FWQ');
+})();
+</script>
+<script>/*pk-theme-boot*/try{var t=localStorage.getItem("pickle-theme")||localStorage.getItem("hub-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이사 비용 계산기 — 이사·입주 D-Day 체크리스트</title>
+<meta name="description" content="이사 유형·평수·거리 프리셋으로 이사 총비용과 항목별 비중, 예비비 10% 권장액을 계산하고, D-30부터 전입 후까지 28개 체크리스트로 전입신고·확정일자·공과금 정산을 챙기는 무료 이사 준비 도구.">
+<meta name="keywords" content="이사 비용 계산기, 이사 총비용 계산, 이사 비용 예산, 포장이사 비용, 반포장이사 비용, 용달이사 비용, 원룸 이사 비용, 사다리차 비용, 입주청소 비용, 에어컨 이전설치 비용, 중개보수, 이사 예비비, 이사 체크리스트, 이사 D-Day, 전입신고, 확정일자, 장기수선충당금 정산, 공과금 정산, 우편물 주소 이전, 도시가스 이전, 인터넷 이전, 이사 준비물, 이사 JSON 백업, 오프라인">
+<meta name="author" content="이안이 아빠의 공간">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ufssdf987-creator.github.io/moving-checklist/">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="이사 비용·체크리스트">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이안이아빠 생활 계산기">
+<meta property="og:title" content="이사 비용 계산기 — 이사·입주 D-Day 체크리스트">
+<meta property="og:description" content="이사 유형·평수·거리로 총비용과 항목별 비중, 예비비 10%를 계산하고 D-30부터 전입 후까지 28개 체크리스트로 전입신고·확정일자·공과금 정산을 챙기는 무료 이사 준비 도구.">
+<meta property="og:url" content="https://ufssdf987-creator.github.io/moving-checklist/">
+<meta property="og:image" content="https://ufssdf987-creator.github.io/moving-checklist/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="이사 비용 계산기 — 이사 총비용·항목별 비중·예비비 10%와 이사·입주 D-Day 체크리스트">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이사 비용 계산기 — 이사·입주 D-Day 체크리스트">
+<meta name="twitter:description" content="이사 유형·평수·거리 프리셋으로 이사 총비용·항목별 비중·예비비 10% 권장액을 계산하고, 전입신고·확정일자·공과금 정산까지 28개 체크리스트로 챙기세요.">
+<meta name="twitter:image" content="https://ufssdf987-creator.github.io/moving-checklist/icons/og-image.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('pickle-theme');
+      var dark = !window.matchMedia || window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light'));
+    } catch (e) { /* 기본 다크 */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "이사 비용 계산기 · 이사·입주 D-Day 체크리스트",
+  "url": "https://ufssdf987-creator.github.io/moving-checklist/",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "이사 유형(원룸·소형/용달·일반/반포장/포장)과 평수·거리 프리셋으로 이사비 참고 시작값을 보여 주고, 이사비·사다리차·입주청소·에어컨 이전설치·인터넷·TV 이전·정수기·비데 이전·중개보수·기타 8개 항목의 총 이사비, 항목별 비중 바, 예비비 10% 권장액과 권장 총예산을 계산합니다. D-30·D-7·D-1·D-DAY·전입 후 5단계 28개 체크리스트로 전입신고·확정일자·공과금 정산·우편물 주소 이전·도시가스·인터넷 이전·장기수선충당금 정산을 챙기고, 직접 추가·체크·초기화·진행률 %, 이사 날짜 D-Day, JSON 백업을 제공합니다. 기록은 브라우저(localStorage)에만 저장되며 실제 견적·계약·법률 자문을 대신하지 않습니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "이사 총비용 계산기 — 8개 항목 직접 입력 합계, 항목별 비중 바(소수 첫째 자리 %), 가장 큰 항목",
+    "예비비 10% 권장액(총 이사비 × 10% 반올림)과 권장 총예산(총 이사비 + 예비비)",
+    "이사 유형 4종(원룸·소형 / 용달·일반 / 반포장 / 포장) · 평수·짐량 프리셋 6종(8~40평, 5호 박스 수) · 이동 거리 배율 6종",
+    "견적 프리셋 참고 시작값 → '이사비에 넣기' 버튼으로만 반영(임의 평균 자동 합산 없음)",
+    "D-30·D-7·D-1·D-DAY·전입 후 5단계 기본 체크리스트 28항목",
+    "직접 항목 추가·삭제(최대 20개), 원탭 체크, 체크 초기화, 전체·단계별 진행률 %",
+    "이사 날짜를 넣으면 D-Day(D-N·D-DAY·D+N)와 지금 챙길 단계 강조",
+    "공유용 요약 텍스트 복사, JSON 백업·복원, 전체 초기화, 다크·라이트 테마, 오프라인 PWA"
+  ],
+  "author": { "@type": "Person", "name": "이안이아빠", "url": "https://ufssdf987-creator.github.io/about/" },
+  "publisher": { "@type": "Person", "name": "이안이아빠", "url": "https://ufssdf987-creator.github.io/about/" },
+  "isPartOf": { "@type": "WebSite", "name": "이안이아빠 생활 계산기", "url": "https://ufssdf987-creator.github.io/" },
+  "dateModified": "2026-12-31"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "이사 총비용은 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이사비·사다리차·입주청소·에어컨 이전설치·인터넷·TV 이전·정수기·비데 이전·중개보수·기타 8개 항목에 실제 견적이나 예상 금액을 원 단위로 넣으면 합계가 총 이사비가 됩니다. 예비비 10% 권장액은 총 이사비 × 10%를 원 단위로 반올림한 값이고(예: 1,250,000원 → 125,000원), 권장 총예산은 총 이사비 + 예비비입니다. 항목별 비중 바는 각 항목이 총 이사비에서 차지하는 비율을 소수 첫째 자리까지 보여 줍니다. 금액은 직접 입력한 값만 합산하며, 앱이 임의의 평균값을 몰래 더하지 않습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "견적 프리셋의 참고 시작값은 믿어도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요, 참고용 시작값입니다. 이사 유형(원룸·소형 / 용달·일반 / 반포장 / 포장)과 평수(8·12·18·24·32·40평 이상), 이동 거리 배율을 고르면 2026년 공개 시세 범위의 가운데값으로 '이사비' 참고 금액을 보여 주고, '이사비에 넣기'를 눌렀을 때만 이사비 칸에 들어갑니다. 실제 견적은 짐 양·층수·사다리차 필요 여부·이사 요일·성수기 할증에 따라 크게 달라지므로, 업체 2~3곳의 견적을 받아 그 금액으로 바꿔 넣으세요. 사다리차·입주청소·중개보수 등 다른 항목은 프리셋이 자동으로 채우지 않습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "체크리스트 항목과 진행률은 어떻게 쓰나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "기본 체크리스트는 D-30(한 달 전) 6개, D-7(일주일 전) 6개, D-1(하루 전) 5개, D-DAY(이사 당일) 5개, 전입 후(신고·정산) 6개로 모두 28개입니다. 항목 왼쪽 네모를 누르면 완료로 바뀌고 전체 진행률과 단계별 진행률이 바로 계산됩니다. 내 상황에 맞는 할 일은 '＋ 항목 추가'로 단계를 골라 최대 20개까지 더할 수 있고, 직접 추가한 항목은 ✕로 지울 수 있습니다. '체크 초기화'는 완료 표시만 모두 풀고 항목은 그대로 둡니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "이사 날짜를 넣으면 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이사 날짜를 넣으면 오늘 기준 D-Day(예: D-23, D-DAY, D+3)를 계산해 보여 주고, 지금 챙길 단계를 자동으로 표시합니다. 이사까지 15일 이상 남았으면 D-30, 2~14일이면 D-7, 하루 전이면 D-1, 당일이면 D-DAY, 지났으면 전입 후 단계가 '지금 단계'로 강조됩니다. 이사 날짜는 선택 입력이라 비워 두어도 체크리스트와 비용 계산은 그대로 쓸 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "이 앱은 실제 견적·법률 자문을 대신하나요? 기록은 어디에 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 앱은 입력한 금액으로 합계와 비중을 계산하고 준비 항목을 기록하는 참고용 도구이며, 실제 이사 견적·계약·법률·세무 자문을 대신하지 않습니다. 전입신고 기한(이사일부터 14일 이내)과 확정일자·장기수선충당금 같은 제도는 바뀔 수 있으니 정부24·주민센터·임대인·중개사 등 공식 안내를 확인하세요. 모든 입력과 체크는 이 기기 브라우저의 localStorage에만 저장되고 서버로 보내지 않으며, 'JSON 내보내기'로 백업해 다른 기기에서 'JSON 가져오기'로 불러올 수 있습니다." }
+    }
+  ]
+}
+</script>
+<!-- pk-luxury/v1 — 공통 럭셔리 테마(웜 옵시디언 · 샴페인 브라스) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="../pk-luxury.css">
+<style id="pkNextStyle">
+.pk-next{max-width:960px;margin:28px auto 0;padding:18px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:12px}
+.pk-next-kicker{margin:0 0 4px;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand, #C5A46D)}
+.pk-next h2{margin:0 0 6px;font-size:18.5px;line-height:1.35;letter-spacing:-.02em}
+.pk-next-sub{margin:0 0 14px;font-size:13.5px;line-height:1.6;opacity:.72}
+.pk-next-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:520px){.pk-next-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.pk-next-card{display:block;padding:14px 16px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:10px;background:var(--brand-soft, rgba(197,164,109,.08));text-decoration:none;color:inherit}
+.pk-next-card:hover,.pk-next-card:focus-visible{border-color:var(--brand, #C5A46D)}
+.pk-next-card strong{display:block;font-size:14.5px;line-height:1.4}
+.pk-next-card span{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;opacity:.72}
+</style>
+<style id="pkProfitStyle">
+.pk-profit{width:100%;max-width:960px;margin:20px auto 0;padding:0 16px;box-sizing:border-box}
+.pk-profit-inner{display:flex;flex-direction:column;gap:9px;padding:14px 16px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:12px;background:linear-gradient(135deg, rgba(197,164,109,.07), rgba(217,119,87,.06))}
+.pk-profit-row{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.55;font-weight:700;color:inherit;text-decoration:none}
+.pk-profit-row:hover .pk-profit-text,.pk-profit-row:focus-visible .pk-profit-text{text-decoration:underline}
+.pk-profit-tag{flex:0 0 auto;margin-top:2px;padding:2px 7px;border-radius:4px;background:var(--brand, #C5A46D);color:var(--on-brand, #141311);font-size:10.5px;font-weight:800;letter-spacing:.02em}
+.pk-profit-pieup .pk-profit-tag{background:var(--coral, #D97757);color:#141311}
+.pk-profit-note{margin:0;font-size:11px;line-height:1.5;opacity:.62}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="app-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true">🚚</span>
+      <span class="brand-text">
+        <strong>이안이아빠 생활 계산기</strong>
+        <span>이사 총비용 계산 · 이사·입주 D-Day 체크리스트</span>
+      </span>
+    </a>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="화면 밝기 바꾸기" title="라이트 / 다크">
+      <span id="themeIcon" aria-hidden="true">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <p class="eyebrow">이사 총비용 계산 · 항목별 비중 · D-30~전입 후 체크리스트</p>
+    <h1>이사, 얼마 들고<br>무엇을 챙겨야 할까?</h1>
+    <p class="lede">이사 유형과 평수·거리를 고르면 <b>참고 이사비 시작값</b>을 보여 주고, 실제 견적을 8개 항목에 넣으면 <b>총 이사비</b>·<b>항목별 비중 바</b>·<b>예비비 10% 권장액</b>을 바로 계산합니다. <b>이사 30일 전부터 전입 후까지 28개 체크리스트</b>로 전입신고·확정일자·공과금 정산·우편물 주소 이전·장기수선충당금 정산까지 빠뜨리지 않게 챙기세요. 설치·로그인 없이 입력값은 <b>이 기기에만</b> 저장됩니다.</p>
+    <ul class="facts">
+      <li><b>총 이사비</b><span>8개 항목 합계<br>항목별 비중 바</span></li>
+      <li><b>예비비 10%</b><span>권장 총예산 = 총액 + 예비비<br>예비비 = 총액 × 10%</span></li>
+      <li><b>28개</b><span>D-30 → D-7 → D-1 → 당일<br>→ 전입 후 체크리스트</span></li>
+      <li><b>D-Day</b><span>이사 날짜 넣으면 D-23·D-DAY<br>지금 단계 강조 · JSON 백업</span></li>
+    </ul>
+    <p class="notice" role="note"><span aria-hidden="true">ℹ️</span> 이 계산기의 <b>견적 프리셋은 참고 시작값</b>이며 실제 견적·계약 금액이 아닙니다. 실제 이사비는 업체 2~3곳의 견적을 받아 넣고, 전입신고·확정일자 등 제도는 정부24·주민센터·임대인·중개사의 최신 안내를 확인하세요.</p>
+  </section>
+
+  <!-- ══════════════════ 상단 요약 3숫자 ══════════════════ -->
+  <section class="summary" id="summary" aria-label="이사 비용·체크리스트 요약">
+    <div class="sum-item">
+      <span class="sum-label">총 이사비</span>
+      <strong class="sum-big sum-big--won"><span id="sumCost">0</span><small>원</small></strong>
+      <span class="sum-sub" id="sumCostSub">항목 0/8 입력</span>
+    </div>
+    <div class="sum-item">
+      <span class="sum-label">예비비 10%</span>
+      <strong class="sum-big sum-big--won"><span id="sumReserve">0</span><small>원</small></strong>
+      <span class="sum-sub" id="sumReserveSub">권장 총예산 0원</span>
+    </div>
+    <div class="sum-item">
+      <span class="sum-label">체크 진행률</span>
+      <strong class="sum-big sum-big--care"><span id="sumPct">0</span><small>%</small></strong>
+      <span class="sum-sub" id="sumPctSub">0/28 항목 완료</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 1. 이사 총비용 계산기 ══════════════════ -->
+  <section class="card calc-card" id="costCard" aria-labelledby="costTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="costTitle">이사 총비용 계산기</h2>
+        <p class="card-sub">실제 견적·예상 금액을 원 단위로 넣으세요. 프리셋은 참고 시작값만 보여 주고, 누를 때만 이사비 칸에 들어갑니다.</p>
+      </div>
+    </div>
+
+    <div class="preset-box" id="estBox">
+      <div class="field-row">
+        <div>
+          <label class="field-label" for="typeSelect">이사 유형</label>
+          <div class="input-wrap input-wrap--select"><select id="typeSelect"></select></div>
+        </div>
+        <div>
+          <label class="field-label" for="sizeSelect">평수 · 짐량 (공급면적)</label>
+          <div class="input-wrap input-wrap--select"><select id="sizeSelect"></select></div>
+        </div>
+      </div>
+      <label class="field-label" for="distSelect">이동 거리</label>
+      <div class="input-wrap input-wrap--select"><select id="distSelect"></select></div>
+      <div class="est-line">
+        <p class="est-main" id="estText">포장이사 · 24평 · 같은 시·구(10km 이내) → 참고 시작값 <b>1,000,000원</b></p>
+        <button type="button" class="btn btn-sm btn-primary" id="estApply">이사비에 넣기</button>
+      </div>
+      <p class="est-sub" id="estSub">5호 박스 약 22개 · 2026년 공개 시세 범위의 가운데값 · 수도권·비수기 평일·양쪽 엘리베이터 기준</p>
+    </div>
+
+    <p class="field-label field-label--section">항목별 금액 (원)</p>
+    <div class="cost-grid">
+      <div class="cost-field">
+        <label class="cost-label" for="amt_move"><span aria-hidden="true">🚚</span> 이사비</label>
+        <div class="input-wrap"><input id="amt_move" class="amt-input" type="number" inputmode="numeric" min="0" max="100000000" step="10000" placeholder="업체 견적" value="0"><span class="input-suffix">원</span></div>
+      </div>
+      <div class="cost-field">
+        <label class="cost-label" for="amt_ladder"><span aria-hidden="true">🪜</span> 사다리차</label>
+        <div class="input-wrap"><input id="amt_ladder" class="amt-input" type="number" inputmode="numeric" min="0" max="100000000" step="10000" placeholder="없으면 0" value="0"><span class="input-suffix">원</span></div>
+      </div>
+      <div class="cost-field">
+        <label class="cost-label" for="amt_clean"><span aria-hidden="true">🧽</span> 입주청소</label>
+        <div class="input-wrap"><input id="amt_clean" class="amt-input" type="number" inputmode="numeric" min="0" max="100000000" step="10000" placeholder="예: 260000" value="0"><span class="input-suffix">원</span></div>
+      </div>
+      <div class="cost-field">
+        <label class="cost-label" for="amt_ac"><span aria-hidden="true">❄️</span> 에어컨 이전설치</label>
+        <div class="input-wrap"><input id="amt_ac" class="amt-input" type="number" inputmode="numeric" min="0" max="100000000" step="10000" placeholder="예: 200000" value="0"><span class="input-suffix">원</span></div>
+      </div>
+      <div class="cost-field">
+        <label class="cost-label" for="amt_net"><span aria-hidden="true">📶</span> 인터넷·TV 이전</label>
+        <div class="input-wrap"><input id="amt_net" class="amt-input" type="number" inputmode="numeric" min="0" max="100000000" step="10000" placeholder="예: 20000" value="0"><span class="input-suffix">원</span></div>
+      </div>
+      <div class="cost-field">
+        <label class="cost-label" for="amt_water"><span aria-hidden="true">💧</span> 정수기·비데 이전</label>
+        <div class="input-wrap"><input id="amt_water" class="amt-input" type="number" inputmode="numeric" min="0" max="100000000" step="10000" placeholder="예: 30000" value="0"><span class="input-suffix">원</span></div>
+      </div>
+      <div class="cost-field">
+        <label class="cost-label" for="amt_broker"><span aria-hidden="true">🏠</span> 중개보수</label>
+        <div class="input-wrap"><input id="amt_broker" class="amt-input" type="number" inputmode="numeric" min="0" max="100000000" step="10000" placeholder="예: 400000" value="0"><span class="input-suffix">원</span></div>
+      </div>
+      <div class="cost-field">
+        <label class="cost-label" for="amt_etc"><span aria-hidden="true">📦</span> 기타</label>
+        <div class="input-wrap"><input id="amt_etc" class="amt-input" type="number" inputmode="numeric" min="0" max="100000000" step="10000" placeholder="예: 50000" value="0"><span class="input-suffix">원</span></div>
+      </div>
+    </div>
+
+    <div class="bag-chips ladder-chips" id="ladderChips" role="group" aria-label="사다리차 빠른 선택">
+      <span class="chips-label">사다리차</span>
+      <button type="button" class="chip ladder-chip" data-ladder="0">없음</button>
+      <button type="button" class="chip ladder-chip" data-ladder="150000">15만</button>
+      <button type="button" class="chip ladder-chip" data-ladder="200000">20만</button>
+      <button type="button" class="chip ladder-chip" data-ladder="280000">28만</button>
+    </div>
+
+    <p class="field-help">참고: 사다리차 15~28만(20층 약 28만) · 입주청소 24평 26만·32평 32만 · 에어컨 이전 벽걸이 15~25만·스탠드 25~40만 · 인터넷 이전 통신사별 무료~3만 · 정수기 이전 렌탈사별 무료~수만 · 중개보수는 계약 때 실제로 낸 복비 · 기타는 포장재·폐기물·보증금 인상분 등. 모두 참고 범위이니 실제 견적으로 바꿔 넣으세요.</p>
+
+    <p class="calc-error" id="costError" role="alert" hidden></p>
+
+    <div class="calc-out" id="calcOut" aria-live="polite">
+      <div class="out-grid">
+        <div class="out-main">
+          <span class="out-label">총 이사비</span>
+          <strong id="outCost">0원</strong>
+          <span class="out-sub" id="outCostSub">항목 0/8 입력 · 금액을 넣으면 바로 계산됩니다</span>
+        </div>
+        <div class="out-cell">
+          <span class="out-label">예비비 10% 권장</span>
+          <strong id="outReserve">0원</strong>
+          <span class="out-sub" id="outReserveSub">총 이사비의 10% (반올림)</span>
+        </div>
+        <div class="out-cell">
+          <span class="out-label">권장 총예산</span>
+          <strong id="outGrand">0원</strong>
+          <span class="out-sub" id="outGrandSub">총 이사비 + 예비비</span>
+        </div>
+        <div class="out-cell out-cell--wide">
+          <span class="out-label">가장 큰 항목</span>
+          <strong id="outTop">—</strong>
+          <span class="out-sub" id="outTopSub">금액을 넣으면 비중을 보여 줘요</span>
+        </div>
+      </div>
+
+      <div class="share-wrap" id="shareWrap">
+        <p class="share-title">항목별 비중</p>
+        <div class="share-bar" id="shareBar" role="img" aria-label="항목별 비중 막대"></div>
+        <ul class="share-list" id="shareList" aria-label="항목별 금액과 비중"></ul>
+        <p class="share-empty" id="shareEmpty">아직 입력한 금액이 없어요. 위 항목에 견적·예상 금액을 넣으면 비중 막대와 비율이 바로 나옵니다.</p>
+      </div>
+
+      <p class="out-tip" id="outTip">💡 예비비 10%는 사다리차·추가 인건비·자재비처럼 견적 뒤에 붙는 비용에 대비하는 몫이에요. 총 이사비를 넣으면 권장액을 계산해 드려요.</p>
+      <p class="out-formula" id="outFormula">총 이사비 = 8개 항목 합계 · 예비비 = round(총 이사비 × 10%) · 권장 총예산 = 총 이사비 + 예비비</p>
+    </div>
+
+    <p class="hint">비중 = 항목 금액 ÷ 총 이사비 (소수 첫째 자리 %로 반올림, 합이 100%가 아닐 수 있음) · 예비비 = 총 이사비 × 10% (원 단위 반올림, 0.5원은 올림). 견적 프리셋 참고 시작값은 2026년 공개 시세 범위의 가운데값(수도권·비수기 평일·양쪽 엘리베이터, 같은 시·구 기준)에 거리 배율을 곱해 만 원 단위로 반올림한 값이며, 실제 견적이 아닙니다. 정부·소비자원의 공식 이사비 통계는 없으니 업체 2~3곳의 견적을 비교하세요.</p>
+  </section>
+
+  <!-- ══════════════════ 2. 이사·입주 D-Day 체크리스트 ══════════════════ -->
+  <section class="card check-card" id="checkCard" aria-labelledby="checkTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="checkTitle">이사·입주 D-Day 체크리스트</h2>
+        <p class="card-sub">이사 날짜를 넣으면 지금 챙길 단계를 알려 드려요. 항목 왼쪽 네모를 누르면 완료로 바뀝니다.</p>
+      </div>
+      <button type="button" class="btn btn-sm btn-primary" id="addItemBtn">＋ 항목 추가</button>
+    </div>
+
+    <div class="dday-row">
+      <div class="dday-date">
+        <label class="field-label" for="moveDate">이사 날짜 (선택)</label>
+        <div class="input-wrap"><input id="moveDate" type="date"></div>
+      </div>
+      <div class="dday-chip" id="ddayChip" aria-live="polite">날짜 미입력</div>
+    </div>
+    <div class="care-banner" id="ddayBanner"></div>
+
+    <div class="chk-overall">
+      <div class="chk-overall-top">
+        <span class="chk-overall-label">전체 진행률</span>
+        <span class="chk-overall-count" id="checkCount">0/28</span>
+        <strong class="chk-overall-pct" id="checkPct">0%</strong>
+      </div>
+      <div class="chk-bar chk-bar--lg"><i id="checkBar" style="width:0%"></i></div>
+    </div>
+
+    <div class="chk-phases" id="checkList" aria-label="단계별 체크리스트"></div>
+
+    <div class="check-foot">
+      <button type="button" class="btn btn-sm btn-secondary" id="resetChecksBtn">체크 초기화</button>
+      <p class="saved-note">바꾸는 대로 이 기기에 자동 저장됩니다 · <span id="saveState">저장됨</span></p>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 데이터 관리 · 공유 ══════════════════ -->
+  <section class="card data-card" id="dataCard" aria-labelledby="dataTitle">
+    <h2 id="dataTitle">데이터 관리 · 공유</h2>
+    <div class="backup-grid">
+      <button type="button" class="btn btn-primary" id="copySummaryBtn">📋 요약 텍스트 복사</button>
+      <button type="button" class="btn btn-secondary" id="exportBtn">⬇ JSON 내보내기</button>
+      <label class="btn btn-secondary file-btn">⬆ JSON 가져오기<input id="importFile" type="file" accept=".json,application/json"></label>
+      <button type="button" class="btn btn-danger" id="resetBtn">전체 초기화</button>
+    </div>
+    <pre class="summary-preview" id="summaryPreview" aria-label="공유용 요약 미리보기"></pre>
+    <p class="hint">비용 입력값·체크리스트·직접 추가한 항목·이사 날짜는 이 기기의 브라우저(localStorage)에만 저장됩니다. 기기를 바꾸기 전에 JSON으로 내보내 두세요. 가져오기를 하면 지금 내용을 덮어씁니다.</p>
+  </section>
+
+  <!-- ══════════════════ 쿠팡 파트너스 추천 카드 ══════════════════ -->
+  <section class="card ref-card" id="refCard" aria-labelledby="refTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="refTitle">이사 전에 챙기면 좋은 것</h2>
+        <p class="card-sub">이삿짐 박스·청소용품·수납 정리함, 이사 준비하며 함께 사 두면 좋은 실속템입니다.</p>
+      </div>
+    </div>
+    <div class="promo-grid">
+      <div class="promo-item" data-ga-cta="1" data-ga-pos="promo-1" data-ga-kind="coupang" data-ga-name="코멧 두꺼운 이사박스 3T 5개입">
+        <span class="promo-thumb" aria-hidden="true">📦</span>
+        <div class="promo-body">
+          <p class="promo-name">코멧 두꺼운 이사박스 3T 5개입</p>
+          <p class="promo-meta">5개입 · 3T 두꺼운 골판지 · 로켓배송</p>
+        </div>
+        <a class="promo-cta" data-ga-cta="1" data-ga-pos="promo-1" data-ga-kind="coupang" data-ga-name="코멧 두꺼운 이사박스 3T 5개입" href="https://link.coupang.com/re/AFFSDP?lptag=AF2135897&amp;pageKey=4343139540" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a>
+      </div>
+      <div class="promo-item" data-ga-cta="1" data-ga-pos="promo-2" data-ga-kind="coupang" data-ga-name="코멧 사선컷팅 테이프 클리너 3단 핸들 + 거치대 + 리필 7개 (16cm x 12m)">
+        <span class="promo-thumb" aria-hidden="true">🧹</span>
+        <div class="promo-body">
+          <p class="promo-name">코멧 사선컷팅 테이프 클리너 3단 핸들 + 거치대 + 리필 7개 (16cm x 12m)</p>
+          <p class="promo-meta">3단 핸들 · 거치대 포함 · 리필 7개 · 로켓배송</p>
+        </div>
+        <a class="promo-cta" data-ga-cta="1" data-ga-pos="promo-2" data-ga-kind="coupang" data-ga-name="코멧 사선컷팅 테이프 클리너 3단 핸들 + 거치대 + 리필 7개 (16cm x 12m)" href="https://link.coupang.com/re/AFFSDP?lptag=AF2135897&amp;pageKey=7324769879" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a>
+      </div>
+      <div class="promo-item" data-ga-cta="1" data-ga-pos="promo-3" data-ga-kind="coupang" data-ga-name="코멧 대용량 패브릭 이불 의류 정리함 140L, 그레이, 2개">
+        <span class="promo-thumb" aria-hidden="true">🧺</span>
+        <div class="promo-body">
+          <p class="promo-name">코멧 대용량 패브릭 이불 의류 정리함 140L, 그레이, 2개</p>
+          <p class="promo-meta">140L 대용량 · 패브릭 · 2개 세트 · 로켓배송</p>
+        </div>
+        <a class="promo-cta" data-ga-cta="1" data-ga-pos="promo-3" data-ga-kind="coupang" data-ga-name="코멧 대용량 패브릭 이불 의류 정리함 140L, 그레이, 2개" href="https://link.coupang.com/re/AFFSDP?lptag=AF2135897&amp;pageKey=8675595775" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a>
+      </div>
+    </div>
+    <p class="ad-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 쿠팡에서 확인하세요. 이사 날짜·짐 양·집 구조에 맞는 상품을 골라 주세요.</p>
+  </section>
+
+  <!-- ══════════════════ FAQ ══════════════════ -->
+  
+    <!-- pk-profit/v1 — 오늘의 1등 특가 + 파이업 1줄 수익 배관 -->
+    <aside class="pk-profit" aria-label="오늘의 특가와 부업 정보">
+      <div class="pk-profit-inner">
+        <a class="pk-profit-row pk-profit-deal" href="https://ufssdf987-creator.github.io/deals/" data-ga-cta="1" data-ga-pos="profit-deal" data-ga-kind="deals" data-ga-name="오늘의 특가">
+          <span class="pk-profit-tag">오늘 1등</span>
+          <span class="pk-profit-text">🔥 오늘의 쿠팡 특가 8종 보러 가기 →</span>
+        </a>
+        <a class="pk-profit-row pk-profit-pieup" href="https://ufssdf987-creator.github.io/skin-pieup/" data-ga-cta="1" data-ga-pos="profit-pieup" data-ga-kind="pieup" data-ga-name="파이업">
+          <span class="pk-profit-tag">부업</span>
+          <span class="pk-profit-text">💡 문의 없이 읽고 바로 시작하는 파이업 구조 보기 →</span>
+        </a>
+        <p class="pk-profit-note">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 쿠팡에서 확인하세요.</p>
+      </div>
+    </aside>
+    <!-- pk-next/v1 — 내부 순환: 다음에 볼 계산기 -->
+    <section class="pk-next" aria-labelledby="pkNextTitle">
+      <p class="pk-next-kicker">Next step</p>
+      <h2 id="pkNextTitle">이거 확인하셨다면 같이 챙기세요</h2>
+      <p class="pk-next-sub">지금 계산한 것과 이어지는 계산기입니다. 숫자만 바꾸면 30초면 끝납니다.</p>
+      <div class="pk-next-grid">
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/moving-budget/" data-ga-cta="1" data-ga-pos="next-1" data-ga-kind="related" data-ga-name="이사·입주 총비용 계산기">
+          <strong>이사·입주 총비용 계산기</strong>
+          <span>포장이사·사다리차·입주청소 비용</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/brokerage-fee/" data-ga-cta="1" data-ga-pos="next-2" data-ga-kind="related" data-ga-name="복비·중개수수료 계산기">
+          <strong>복비·중개수수료 계산기</strong>
+          <span>중개보수 상한</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/life-calendar/" data-ga-cta="1" data-ga-pos="next-3" data-ga-kind="related" data-ga-name="2027 생활 캘린더">
+          <strong>2027 생활 캘린더</strong>
+          <span>공휴일·반복일정·D-Day·메모</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/" data-ga-cta="1" data-ga-pos="next-hub" data-ga-kind="hub" data-ga-name="전체 계산기">
+          <strong>전체 계산기</strong>
+          <span>생활 계산기 모아 보기</span>
+        </a>
+      </div>
+    </section>
+<section class="card faq" id="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">자주 묻는 질문</h2>
+    <details open>
+      <summary>이사 총비용은 어떻게 계산하나요?</summary>
+      <p>이사비·사다리차·입주청소·에어컨 이전설치·인터넷·TV 이전·정수기·비데 이전·중개보수·기타 8개 항목에 실제 견적이나 예상 금액을 원 단위로 넣으면 합계가 총 이사비가 됩니다. 예비비 10% 권장액은 총 이사비 × 10%를 원 단위로 반올림한 값이고(예: 1,250,000원 → 125,000원), 권장 총예산은 총 이사비 + 예비비입니다. 항목별 비중 바는 각 항목이 총 이사비에서 차지하는 비율을 소수 첫째 자리까지 보여 줍니다. 금액은 직접 입력한 값만 합산하며, 앱이 임의의 평균값을 몰래 더하지 않습니다.</p>
+    </details>
+    <details>
+      <summary>견적 프리셋의 참고 시작값은 믿어도 되나요?</summary>
+      <p>아니요, 참고용 시작값입니다. 이사 유형(원룸·소형 / 용달·일반 / 반포장 / 포장)과 평수(8·12·18·24·32·40평 이상), 이동 거리 배율을 고르면 2026년 공개 시세 범위의 가운데값으로 '이사비' 참고 금액을 보여 주고, '이사비에 넣기'를 눌렀을 때만 이사비 칸에 들어갑니다. 실제 견적은 짐 양·층수·사다리차 필요 여부·이사 요일·성수기 할증에 따라 크게 달라지므로, 업체 2~3곳의 견적을 받아 그 금액으로 바꿔 넣으세요. 사다리차·입주청소·중개보수 등 다른 항목은 프리셋이 자동으로 채우지 않습니다.</p>
+    </details>
+    <details>
+      <summary>체크리스트 항목과 진행률은 어떻게 쓰나요?</summary>
+      <p>기본 체크리스트는 D-30(한 달 전) 6개, D-7(일주일 전) 6개, D-1(하루 전) 5개, D-DAY(이사 당일) 5개, 전입 후(신고·정산) 6개로 모두 28개입니다. 항목 왼쪽 네모를 누르면 완료로 바뀌고 전체 진행률과 단계별 진행률이 바로 계산됩니다. 내 상황에 맞는 할 일은 '＋ 항목 추가'로 단계를 골라 최대 20개까지 더할 수 있고, 직접 추가한 항목은 ✕로 지울 수 있습니다. '체크 초기화'는 완료 표시만 모두 풀고 항목은 그대로 둡니다.</p>
+    </details>
+    <details>
+      <summary>이사 날짜를 넣으면 어떻게 되나요?</summary>
+      <p>이사 날짜를 넣으면 오늘 기준 D-Day(예: D-23, D-DAY, D+3)를 계산해 보여 주고, 지금 챙길 단계를 자동으로 표시합니다. 이사까지 15일 이상 남았으면 D-30, 2~14일이면 D-7, 하루 전이면 D-1, 당일이면 D-DAY, 지났으면 전입 후 단계가 '지금 단계'로 강조됩니다. 이사 날짜는 선택 입력이라 비워 두어도 체크리스트와 비용 계산은 그대로 쓸 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>이 앱은 실제 견적·법률 자문을 대신하나요? 기록은 어디에 저장되나요?</summary>
+      <p>아니요. 이 앱은 입력한 금액으로 합계와 비중을 계산하고 준비 항목을 기록하는 참고용 도구이며, 실제 이사 견적·계약·법률·세무 자문을 대신하지 않습니다. 전입신고 기한(이사일부터 14일 이내)과 확정일자·장기수선충당금 같은 제도는 바뀔 수 있으니 정부24·주민센터·임대인·중개사 등 공식 안내를 확인하세요. 모든 입력과 체크는 이 기기 브라우저의 localStorage에만 저장되고 서버로 보내지 않으며, 'JSON 내보내기'로 백업해 다른 기기에서 'JSON 가져오기'로 불러올 수 있습니다.</p>
+    </details>
+  </section>
+
+  <!-- ══════════════════ 관련 계산기 ══════════════════ -->
+  <section class="related-apps" aria-labelledby="relatedTitle">
+    <h2 id="relatedTitle">함께 많이 쓰는 계산기</h2>
+    <div class="related-grid">
+      </div>
+  </section>
+
+  <footer class="app-footer">
+    <p class="footer-links">
+      <a href="../moving-budget/">이사·입주 총비용 계산기</a>
+      <a href="../brokerage-fee/">복비·중개수수료 계산기</a>
+      <a href="../life-calendar/">2027 생활 캘린더</a>
+      <a href="../">전체 계산기</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </p>
+    <p class="disclaimer">기준일 <time id="dataDate" datetime="2026-12-31">2026-12-31</time> · 이 도구는 참고용 계산·기록 도구이며 실제 이사 견적·계약·법률·세무 자문을 대신하지 않습니다. 견적 프리셋 참고 시작값은 2026년 공개 시세 범위(수도권·비수기 평일 기준)를 바탕으로 한 시작값입니다.</p>
+    <p class="disclaimer">버전 <span id="appVersion">1.0.0</span> · 모든 기록은 이 기기에만 저장</p>
+  
+      <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
+    
+      <p class="pk-legal" style="margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line,rgba(148,163,184,.28));font-size:12.5px;line-height:1.8;color:var(--ink-3,#A39A8E)"><!-- pk-legal/v1 --><a href="/about/" style="color:inherit">소개</a> <span aria-hidden="true">·</span> <a href="/privacy/" style="color:inherit">개인정보처리방침</a> <span aria-hidden="true">·</span> <a href="/contact/" style="color:inherit">문의</a></p>
+    </footer>
+</main>
+
+<!-- ══════════════════ 체크 항목 추가 대화상자 ══════════════════ -->
+<dialog id="itemDialog" class="sheet-dialog" aria-labelledby="itemDialogTitle">
+  <form id="itemForm" autocomplete="off" novalidate>
+    <h2 id="itemDialogTitle">체크 항목 추가</h2>
+    <p class="field-help">내 상황에 맞는 할 일을 단계에 더해요. 직접 추가한 항목은 나중에 ✕로 지울 수 있습니다.</p>
+
+    <label class="field-label" for="itemPhase">단계</label>
+    <div class="input-wrap input-wrap--select"><select id="itemPhase"></select></div>
+
+    <label class="field-label" for="itemText">할 일</label>
+    <div class="input-wrap"><input id="itemText" type="text" maxlength="60" placeholder="예: 베란다 창틀 청소 예약하기" required></div>
+    <p class="field-err" id="itemTextErr" hidden>할 일을 1~60자로 적어 주세요.</p>
+    <p class="field-help" id="itemCount">0/60자 · 직접 추가 항목 0/20개</p>
+
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-secondary" id="itemCancel">취소</button>
+      <button type="submit" class="btn btn-primary" id="itemSave">저장</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirmDialog" class="confirm-dialog" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">확인</h2>
+  <p id="confirmMsg"></p>
+  <div class="confirm-actions">
+    <button type="button" class="btn btn-secondary" id="confirmCancel">취소</button>
+    <button type="button" class="btn btn-primary" id="confirmOk">확인</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="wrap"><p>이 이사 비용·체크리스트 도구는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></div>
+</noscript>
+
+<script src="config.js" defer></script>
+<script src="calc.js" defer></script>
+<script src="app.js" defer></script>
+<script src="../pk-theme.js" defer></script>
+<script>
+/* pk-enhance/v4 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치 · GA4 cta_click 공통 계측
+   · 결과 영역(.result / [id*="result"] / 결과 카드)이 화면에 보일 때만 버튼을 붙입니다.
+     결과 영역이 없으면 아무것도 그리지 않습니다.
+   · 버튼은 결과 영역 바로 아래 '흐름 안'에 놓여 기존 버튼·입력을 가리지 않습니다.
+   · 결과가 나중에 나타나는 계산기에서도, 입력·클릭 뒤 다시 찾아 붙입니다.
+   · 공유·복사 문구(공통 1곳) 끝에 파이업 정리 페이지 링크 1줄을 담백하게 붙입니다.
+   · 클릭 계측(pk-cta/v1): data-ga-cta·제휴(link.coupang.com)·promo-item·pk-profit-row·
+     관련 계산기 클릭을 GA4 이벤트 cta_click(position·kind·item·link_url·target)으로 보냅니다. */
+(function () {
+  'use strict';
+
+  var TOAST_COPY = '복사 완료 — 붙여넣기 하세요';
+  /* 공유 루프(2026-12-25): 76개 앱 공통 공유·복사 문구에 붙는 파이업 정리 페이지 1줄.
+     앱별 문구를 따로 쓰지 않고 이 한 곳에서만 관리합니다. (숫자·날짜 없는 고정 문구) */
+  var PIEUP_LINE = '파이업 실제 적립 기록 정리: https://ufssdf987-creator.github.io/skin-pieup/';
+  var PAGE_SLUG = (function () {
+    var p = (location.pathname || '/').replace(/\/+$/, '');
+    return p.split('/').pop() || 'hub';
+  })();
+
+  function toast(msg) {
+    var t = document.createElement('div');
+    t.textContent = msg;
+    t.style.cssText = 'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#23201B;color:#F2EDE4;border:1px solid #3A352E;padding:10px 16px;border-radius:8px;font-size:13px;line-height:1.4;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .18s;max-width:88vw;text-align:center;pointer-events:none';
+    document.body.appendChild(t);
+    requestAnimationFrame(function () { t.style.opacity = '1'; });
+    setTimeout(function () { t.style.opacity = '0'; setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 220); }, 1800);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      document.execCommand('copy'); ta.parentNode.removeChild(ta);
+      toast(TOAST_COPY);
+    } catch (e) { toast('복사가 안 되면 결과를 길게 눌러 복사하세요.'); }
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(TOAST_COPY); }, function () { legacyCopy(text); });
+      return;
+    }
+    legacyCopy(text);
+  }
+
+  function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function short(s, n) { s = clean(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+
+  var AMOUNT_SEL = ['.result-amount', '.result-title', '.result-value', '.result__value', '.result-big',
+    '.result-number', '.result-total', '.result-main', '.big-amount', '[data-result-amount]',
+    '.annual-sum strong', '.kpi strong', '.total-amount'];
+  var LABEL_SEL = ['.result-label', '.result-head .eyebrow', '.result-kicker', '.kpi-label', '.annual-sum > span'];
+  var SUB_SEL = ['.result-sub', '.result-foot', '.result-note', '.result-desc', '.annual-sum small', '.kpi-sub'];
+
+  function pick(scope, sels, needDigit) {
+    for (var i = 0; i < sels.length; i++) {
+      var els;
+      try { els = scope.querySelectorAll(sels[i]); } catch (e) { continue; }
+      for (var j = 0; j < els.length; j++) {
+        var el = els[j];
+        if (el.offsetParent === null) continue;
+        var t = clean(el.textContent);
+        if (!t || t.length > 120) continue;
+        if (needDigit && !/[0-9]/.test(t)) continue;
+        return t;
+      }
+    }
+    return '';
+  }
+
+  function pairLines(scope, max) {
+    var out = [];
+    var dls = scope.querySelectorAll('dl');
+    for (var i = 0; i < dls.length && out.length < max; i++) {
+      var dts = dls[i].querySelectorAll('dt');
+      var dds = dls[i].querySelectorAll('dd');
+      for (var j = 0; j < dts.length && j < dds.length && out.length < max; j++) {
+        var k = short(dts[j].textContent, 22);
+        var v = short(dds[j].textContent, 30);
+        if (k && v && /[0-9]/.test(v)) out.push(k + ' ' + v);
+      }
+    }
+    return out;
+  }
+
+  function pageTitle() {
+    var t = clean((document.title || '').split('|')[0].split(' · ')[0].split(' — ')[0]);
+    var h1 = document.querySelector('h1');
+    if (h1) {
+      var h = short(h1.textContent, 40);
+      if (h && h.length > 3 && t.indexOf(h) === -1 && h.indexOf(t) === -1) t = h;
+    }
+    return short(t || '계산 결과', 46);
+  }
+
+  function summary(scope) {
+    var label = pick(scope, LABEL_SEL, false);
+    var amount = pick(scope, AMOUNT_SEL, true);
+    var sub = pick(scope, SUB_SEL, false);
+    var lines = [];
+    var head = clean([label, amount].filter(Boolean).join(' '));
+    if (head) lines.push(head);
+    if (sub && lines.indexOf(sub) === -1) lines.push(sub);
+    if (lines.length < 2) {
+      pairLines(scope, 3).forEach(function (p) { if (lines.indexOf(p) === -1) lines.push(p); });
+    }
+    if (!lines.length) {
+      var t = short(scope.textContent, 150);
+      if (t) lines.push(t);
+    }
+    var out = ['📋 ' + pageTitle()];
+    lines.slice(0, 5).forEach(function (l) { out.push('· ' + l); });
+    out.push(location.origin + location.pathname);
+    out.push(PIEUP_LINE);
+    return out.join('\n');
+  }
+
+  function doShare(scope) {
+    var text = summary(scope);
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: text, url: location.href }).catch(function () {});
+      return;
+    }
+    copy(text);
+  }
+
+  var BTN = 'margin:6px 8px 0 0;padding:11px 16px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer';
+  function makeBtn(text, primary, handler) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = primary ? 'btn btn-primary' : 'btn btn-secondary';
+    b.setAttribute(primary ? 'data-pk-share' : 'data-pk-copy', '1');
+    b.setAttribute('data-ga-cta', '1');
+    b.setAttribute('data-ga-pos', primary ? 'result-share' : 'result-copy');
+    b.setAttribute('data-ga-kind', primary ? 'share' : 'copy');
+    b.setAttribute('data-ga-name', PAGE_SLUG);
+    b.textContent = text;
+    b.style.cssText = primary ? BTN + ';border:0;background:var(--brand,#C5A46D);color:var(--on-brand,#141311)' : BTN + ';border:1px solid var(--line-strong,#3A352E);background:transparent;color:var(--ink,#F2EDE4)';
+    b.addEventListener('click', function (e) { e.preventDefault(); handler(e.currentTarget); });
+    return b;
+  }
+
+  function scopeOf(node) { return (node && node.closest('section, article, .card')) || document.body; }
+
+  /* 앱이 이미 자기 복사·공유 버튼을 두었는지 — 본문 안의 '복사'라는 글자가 아니라
+     버튼·링크만 보고 판단합니다. */
+  function hasBtn(host, word) {
+    if (!host || !host.querySelectorAll) return false;
+    var els = host.querySelectorAll('button, a, [role="button"]');
+    for (var i = 0; i < els.length; i++) {
+      if (word.test(els[i].textContent || '')) return true;
+    }
+    return false;
+  }
+
+  function fill(host, scopeGetter) {
+    if (host.getAttribute('data-pk')) return;
+    host.setAttribute('data-pk', '1');
+    if (!hasBtn(host, /복사/) && !host.getAttribute('data-pk-copy-near')) {
+      host.appendChild(makeBtn('📋 결과 요약 복사', false, function (b) { copy(summary(scopeGetter(b))); }));
+    }
+    if (!hasBtn(host, /공유/)) {
+      host.appendChild(makeBtn('💬 친구에게 공유', true, function (b) { doShare(scopeGetter(b)); }));
+    }
+  }
+
+  function addButtons() {
+    var acts = document.querySelectorAll('.result-actions');
+    var filled = 0;
+    for (var i = 0; i < acts.length; i++) {
+      if (acts[i].offsetParent === null) continue;
+      fill(acts[i], function (b) { return scopeOf(b); });
+      filled++;
+    }
+    if (filled) return;
+    if (document.querySelector('[data-pk-row]')) return;
+    var anchor = anchorFor(pickResult());
+    if (!anchor) return;
+    if (hasBtn(scopeOf(anchor), /복사/)) return;   // 결과 카드에 이미 복사 버튼이 있음
+    var host = anchor.parentNode;
+    if (!host) return;
+    var row = document.createElement('div');
+    row.setAttribute('data-pk-row', '1');
+    row.style.cssText = 'margin-top:10px;display:flex;flex-wrap:wrap';
+    host.insertBefore(row, anchor.nextSibling);
+    fill(row, function () { return scopeOf(anchor); });
+  }
+
+  /* 숫자만 감싸는 작은 묶음(요약 헤더·금액 줄)이면 버튼이 그 묶음을 갈라놓지 않도록
+     결과 카드 전체 아래로 내립니다. */
+  function anchorFor(anchor) {
+    if (!anchor) return null;
+    var host = anchor.closest('section, article, .card');
+    if (!host || host === anchor || host.offsetParent === null) return anchor;
+    var parent = anchor.parentNode;
+    if (parent && parent !== host && parent.nodeType === 1 && /sum|head|kpi|amount|figure|big|value/i.test(parent.className || '')) {
+      return host;
+    }
+    return anchor;
+  }
+
+  function pickResult() {
+    var sels = ['.result-amount', '.card--result', '[class*="--result"]', '[id$="-result"]', '[id$="Result"]',
+      '[id*="result" i]', '[id$="-total"]', '[id$="Total"]', '.result', '.result-card'];
+    for (var i = 0; i < sels.length; i++) {
+      var els;
+      try { els = document.querySelectorAll(sels[i]); } catch (e) { continue; }
+      for (var j = 0; j < els.length; j++) {
+        if (els[j].offsetParent !== null) return els[j];
+      }
+    }
+    return null;
+  }
+
+  function placePromo() {
+    var promo = document.getElementById('promoSection') || document.querySelector('.promo-card');
+    if (!promo || promo.getAttribute('data-pk-placed')) return;
+    var target = pickResult();
+    if (!target) return;
+    var scope = target.closest('section, article, .card');
+    if (!scope || scope === promo || scope.contains(promo) || promo.contains(scope)) return;
+    var after = scope;
+    if (scope.nextElementSibling && scope.nextElementSibling.getAttribute('data-pk-row')) after = scope.nextElementSibling;
+    if (after.nextElementSibling === promo) { promo.setAttribute('data-pk-placed', '1'); return; }
+    if (!scope.parentNode) return;
+    scope.parentNode.insertBefore(promo, after.nextSibling);
+    promo.setAttribute('data-pk-placed', '1');
+  }
+
+  function boot() { try { addButtons(); placePromo(); } catch (e) { /* 앱 구조가 달라도 조용히 넘어갑니다 */ } }
+  function reposition() {
+    var promo = document.getElementById('promoSection') || document.querySelector('.promo-card');
+    if (promo) promo.removeAttribute('data-pk-placed');
+    try { placePromo(); } catch (e) { }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 200); });
+  else setTimeout(boot, 200);
+  window.addEventListener('load', function () { setTimeout(boot, 500); });
+
+  var timer = null;
+  function later() {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(boot, 380);
+  }
+  ['input', 'change'].forEach(function (ev) { document.addEventListener(ev, later, true); });
+  document.addEventListener('click', function () { later(); setTimeout(reposition, 350); }, true);
+  window.addEventListener('hashchange', function () { setTimeout(reposition, 350); });
+
+  /* ── GA4 cta_click 공통 계측 (pk-cta/v1) ───────────────────────────
+     앱마다 다른 제휴 카드·수익 배관·관련 계산기·공유 버튼 클릭을
+     같은 이벤트(cta_click)와 같은 파라미터(position·kind·item·link_url·target)로 보냅니다.
+     GA4 에 이미 있는 이벤트 범위 맞춤 측정기준 6개(item·kind·link_url·popup·position·target)와
+     이름을 맞췄습니다. /skin-pieup/ 은 자체 cta_click(app.js)이 있어 중복 전송을 막습니다. */
+  function gaIndexIn(el) {
+    var parent = el && el.parentNode;
+    if (!parent || !parent.children) return 0;
+    for (var i = 0; i < parent.children.length; i++) {
+      if (parent.children[i] === el) return i + 1;
+    }
+    return 0;
+  }
+
+  document.addEventListener('click', function (e) {
+    try {
+      if (document.documentElement.getAttribute('data-pk-app') === 'skin-pieup') return;
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var el = t.closest('a[data-ga-cta],a[href*="link.coupang.com"],a.promo-item,a.pk-profit-row,a.coupang-deal');
+      if (!el) el = t.closest('[data-ga-cta],.promo-item,.promo-cta');
+      if (!el) return;
+      var link = el.tagName === 'A' ? el : (el.closest('a') || el.querySelector('a[href]'));
+      var href = (link && link.href) || el.getAttribute('href') || '';
+      var kind = el.getAttribute('data-ga-kind') || '';
+      var pos = el.getAttribute('data-ga-pos') || '';
+      if (!pos) {
+        if (el.classList && el.classList.contains('promo-item')) {
+          var idx = gaIndexIn(el);
+          pos = idx ? 'promo-' + idx : 'promo';
+        } else if (/promo-cta/.test(el.className || '')) {
+          pos = 'promo-cta';
+        } else if (/pk-profit-pieup/.test(el.className || '')) {
+          pos = 'profit-pieup';
+        } else if (/pk-profit/.test(el.className || '')) {
+          pos = 'profit-deal';
+        } else {
+          pos = 'link';
+        }
+      }
+      if (!kind) {
+        if (/link\.coupang\.com/.test(href)) kind = 'coupang';
+        else if (/\/deals\/(?:$|[?#])/.test(href)) kind = 'deals';
+        else if (/\/picks\/(?:$|[?#])/.test(href)) kind = 'picks';
+        else if (/\/ebooks\/(?:$|[?#])/.test(href)) kind = 'ebooks';
+        else if (/\/skin-pieup\/(?:$|[?#])/.test(href)) kind = 'pieup';
+        else if (el.tagName === 'BUTTON' || el.getAttribute('role') === 'button') kind = 'button';
+        else kind = 'internal';
+      }
+      var item = el.getAttribute('data-ga-name') || '';
+      if (!item) {
+        var nm = el.querySelector('.promo-name, .pk-profit-text, strong');
+        item = short(nm ? nm.textContent : el.textContent, 80);
+      }
+      var target = (link && link.getAttribute && link.getAttribute('target')) || el.getAttribute('target') || '_self';
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event', 'cta_click', {
+        position: pos,
+        kind: kind,
+        item: item,
+        link_url: href || location.href,
+        target: target
+      });
+    } catch (err) { /* 계측 실패가 화면 동작을 막지 않게 */ }
+  }, true);
+})();
+</script>
+<!-- pk-cta/v1 — 제휴 카드·관련 계산기 클릭 추적 속성 -->
+</body>
+
+</html>
