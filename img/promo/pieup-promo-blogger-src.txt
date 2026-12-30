@@ -3,6 +3,7 @@
 라벨: 파이업, 부업, 부수입, 파이업 후기, 화장품 크리에이터
 기준일: 2026-12-30
 -->
+<style>body.item-view .Blog .post-body::first-letter{float:none;font-size:inherit;font-weight:inherit;line-height:inherit;margin-right:0;}</style>
 <p style="margin:0 0 20px; font-size:11px; line-height:1.7; color:#9aa3ad;">이 글은 파이업 크리에이터 활동의 일환으로 작성한 대가성 콘텐츠예요. 영상 끝의 QR은 제 추천 링크이고, 이 링크로 가입·구매하시면 회사 기준에 따라 저도 추천 적립을 받을 수 있어요. 수치는 2026-12-30 04:10 기준이며, 수익은 보장되지 않고 장려금은 매일 변동해요.</p>
 <p style="margin:0 0 18px; line-height:1.9; color:#f2f2f2;">지난번 글에 숫자를 빽빽하게 풀어 써 놨더니, 이해가 잘 안 된다고 하셨어요.</p>
 <p style="margin:0 0 18px; line-height:1.9; color:#f2f2f2;">그래서 30초짜리 영상 하나로 다시 만들어 왔어요.</p>
