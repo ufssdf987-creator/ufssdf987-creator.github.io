@@ -1,0 +1,57 @@
+{
+  "id": "/pet-care/",
+  "name": "반려동물 사료 급여량 계산기 · 케어 D-Day 트래커",
+  "short_name": "반려동물 급여·케어",
+  "description": "강아지·고양이 체중과 생애주기·중성화·활동량으로 하루 칼로리(RER·DER)와 사료 급여량(g), 1회 급여량, 한 포 소진 예상일을 계산하고 예방접종·심장사상충·구충·목욕·발톱 케어를 D-Day 뱃지로 챙기는 무료 반려동물 케어 트래커.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "categories": [
+    "utilities",
+    "lifestyle",
+    "health"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "prefer_related_applications": false
+}

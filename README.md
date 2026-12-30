@@ -98,6 +98,7 @@
 | [보육료·유아학비 계산기](https://ufssdf987-creator.github.io/childcare-edu/) | 어린이집·유치원 지원금, 4~5세 무상교육, 교육비 공제 |
 | [결혼 비용 계산기](https://ufssdf987-creator.github.io/wedding-budget/) | 총 결혼 비용, 축의금 차감 실부담, 혼인 증여공제 |
 | [반려동물 양육비 계산기](https://ufssdf987-creator.github.io/pet-care-cost/) | 월·연 양육비, 병원비, 펫보험 손익분기 |
+| [반려동물 사료 급여량·케어 D-Day 계산기](https://ufssdf987-creator.github.io/pet-care/) | RER·DER 하루 칼로리, 사료 급여량 g·한 포 소진일, 심장사상충·구충·광견병 등 케어 12종 D-Day |
 | [기초대사량·탄단지 계산기](https://ufssdf987-creator.github.io/calorie-bmr/) | BMR·TDEE, 목표별 하루 칼로리와 탄단지 배분 |
 | [다이어트 캘린더·목표일 계산기](https://ufssdf987-creator.github.io/diet-tracker/) | 체중·식단·물·운동 날짜별 기록, 14·30일 추세 그래프, 목표 체중 D-Day |
 | [2027 생활 캘린더](https://ufssdf987-creator.github.io/life-calendar/) | 2027 공휴일·대체공휴일 24일 내장, 매주·매월·매년 반복 일정, D-Day 보드, .ics 내보내기 |
