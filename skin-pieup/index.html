@@ -60,7 +60,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=3.0.0">
+<link rel="stylesheet" href="styles.css?v=3.0.1">
 <script>
   /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
   (function () {
@@ -216,7 +216,7 @@
 
   <main>
 
-  <!-- ══════════════════════ 1. 첫 화면 · 3줄 요약 + 큰 숫자 3개 + 1차 CTA (v3.0.0) ══════════════════════ -->
+  <!-- ══════════════════════ 1. 첫 화면 · 3줄 요약 + 큰 숫자 3개 + 1차 CTA (v3.0.0 · v3.0.1 진입 팝업 제거) ══════════════════════ -->
   <section class="sec hero-wrap" id="system">
 
     <div class="hero hero--v3">
@@ -295,6 +295,50 @@
       </a>
       <p class="hero__after"><a href="https://open.kakao.com/o/sr7rZGVi" target="_blank" rel="noopener noreferrer" data-ga-cta data-ga-kind="kakao" data-ga-pos="hero-signup">카톡 오픈채팅으로 상담하기 →</a></p>
       <p class="hero__note">가입은 무료(이메일·비밀번호 3칸) → 세트 365,000원 결제 → 크리에이터 신청 · 적립은 세트 결제·크리에이터 승인 뒤부터 · 추천 코드 <b>BTETPK9Z</b> 자동 입력</p>
+
+      <!-- ④ 시작 전 확인 4가지 — v3.0.1: 첫 방문 팝업을 없애고 접힌 안내로 이동 -->
+      <details class="fold fold--startcheck">
+        <summary>시작 전, 이 4가지만 먼저 보세요</summary>
+        <div class="fold__body">
+          <ul class="startcheck__list" id="startcheckList">
+            <li>
+              <span class="startcheck__no" aria-hidden="true">1</span>
+              <div class="startcheck__txt">
+                <strong>다단계 구조가 성립되지 않습니다</strong>
+                <span>1단 실적만 인정 · 월 의무 재구매 0원</span>
+              </div>
+            </li>
+            <li>
+              <span class="startcheck__no" aria-hidden="true">2</span>
+              <div class="startcheck__txt">
+                <strong>모집·판매를 잘 못하더라도 수익은 발생합니다</strong>
+                <span>등급 장려금은 매일 정산 · 기여 장려금 5% 풀</span>
+              </div>
+            </li>
+            <li>
+              <span class="startcheck__no" aria-hidden="true">3</span>
+              <div class="startcheck__txt">
+                <strong>365,000원은 가입비가 아닙니다</strong>
+                <span>22만 원 상당 화장품 + AI 2종 (8종 중 택 1)</span>
+              </div>
+            </li>
+            <li>
+              <span class="startcheck__no" aria-hidden="true">4</span>
+              <div class="startcheck__txt">
+                <strong>게시물 홍보기여는 주 1회만 인정(이월 가능)</strong>
+                <span>안 쓴 횟수는 쌓이고, 나머지 4가지는 날마다 인정</span>
+              </div>
+            </li>
+          </ul>
+          <div class="startcheck__btns">
+            <a class="startcheck__btn startcheck__btn--ghost" href="#proof" data-ga-cta data-ga-kind="proof" data-ga-pos="notice-popup-proof">실계좌·구조 보기</a>
+            <a class="startcheck__btn startcheck__btn--primary" href="https://open.kakao.com/o/sr7rZGVi" target="_blank" rel="noopener noreferrer" data-ga-cta data-ga-kind="kakao" data-ga-pos="notice-popup-signup">
+              문의하기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14"><path d="M21 11.6a9 9 0 0 1-13.2 7.9L3 20.5l1.1-4.6A9 9 0 1 1 21 11.6z"/></svg>
+            </a>
+          </div>
+        </div>
+      </details>
     </div>
 
   </section>
@@ -1340,7 +1384,7 @@
     <p class="footer-meta">
       <span>기준일 <time id="dataDate" datetime="2026-12-30">2026-12-30</time></span>
       <span aria-hidden="true">·</span>
-      <span>v<span id="appVersion">3.0.0</span></span>
+      <span>v<span id="appVersion">3.0.1</span></span>
       <span aria-hidden="true">·</span>
       <span>입력값은 기기 안에만 저장됩니다</span>
     </p>
@@ -1350,59 +1394,6 @@
       <p class="pk-legal" style="margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line,rgba(148,163,184,.28));font-size:12.5px;line-height:1.8;color:var(--ink-3,#A39A8E)"><!-- pk-legal/v1 --><a href="/about/" style="color:inherit">소개</a> <span aria-hidden="true">·</span> <a href="/privacy/" style="color:inherit">개인정보처리방침</a> <span aria-hidden="true">·</span> <a href="/contact/" style="color:inherit">문의</a></p>
     </footer>
 </div>
-
-<div class="notice" id="noticePopup" role="dialog" aria-modal="true" aria-labelledby="noticeTitle" aria-describedby="noticeDesc" hidden>
-  <div class="notice__veil" data-notice-close></div>
-  <div class="notice__card" tabindex="-1">
-    <button class="notice__x" type="button" data-notice-close aria-label="안내 팝업 닫기">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" width="16" height="16"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-
-    <p class="notice__kicker">파이업 · 시작 전 확인</p>
-    <h2 class="notice__title" id="noticeTitle">시작 전, <em>이 4가지만</em> 먼저 보세요</h2>
-
-    <ul class="notice__list" id="noticeDesc">
-      <li>
-        <span class="notice__no" aria-hidden="true">1</span>
-        <div class="notice__txt">
-          <strong>다단계 구조가 성립되지 않습니다</strong>
-          <span>1단 실적만 인정 · 월 의무 재구매 0원</span>
-        </div>
-      </li>
-      <li>
-        <span class="notice__no" aria-hidden="true">2</span>
-        <div class="notice__txt">
-          <strong>모집·판매를 잘 못하더라도 수익은 발생합니다</strong>
-          <span>등급 장려금은 매일 정산 · 기여 장려금 5% 풀</span>
-        </div>
-      </li>
-      <li>
-        <span class="notice__no" aria-hidden="true">3</span>
-        <div class="notice__txt">
-          <strong>365,000원은 가입비가 아닙니다</strong>
-          <span>22만 원 상당 화장품 + AI 2종 (8종 중 택 1)</span>
-        </div>
-      </li>
-      <li>
-        <span class="notice__no" aria-hidden="true">4</span>
-        <div class="notice__txt">
-          <strong>게시물 홍보기여는 주 1회만 인정(이월 가능)</strong>
-          <span>안 쓴 횟수는 쌓이고, 나머지 4가지는 날마다 인정</span>
-        </div>
-      </li>
-    </ul>
-
-    <div class="notice__btns">
-      <button class="notice__btn notice__btn--ghost" type="button" data-notice-go="#proof" data-ga-cta data-ga-kind="proof" data-ga-pos="notice-popup-proof">실계좌·구조 보기</button>
-      <a class="notice__btn notice__btn--primary" href="https://open.kakao.com/o/sr7rZGVi" target="_blank" rel="noopener noreferrer" data-ga-cta data-ga-kind="kakao" data-ga-pos="notice-popup-signup">
-        문의하기
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14"><path d="M21 11.6a9 9 0 0 1-13.2 7.9L3 20.5l1.1-4.6A9 9 0 1 1 21 11.6z"/></svg>
-      </a>
-    </div>
-    <button class="notice__hide" type="button" data-notice-hide>오늘 하루 보지 않기</button>
-  </div>
-</div>
-
 
 <!-- 실적 캡처 라이트박스 -->
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxCap">
@@ -1433,8 +1424,8 @@
   </div>
 </noscript>
 
-<script src="config.js?v=3.0.0"></script>
-<script src="app.js?v=3.0.0"></script>
+<script src="config.js?v=3.0.1"></script>
+<script src="app.js?v=3.0.1"></script>
 <script src="../pk-theme.js" defer></script>
 <script>
 /* pk-enhance/v3 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치
