@@ -1,0 +1,33 @@
+{
+  "name": "통신비 갈아타기 계산기 | 알뜰폰 요금·할인반환금 위약금·손익분기 | 이안이아빠 생활 계산기",
+  "short_name": "통신비 갈아타기",
+  "description": "현재 통신비·남은 약정·할인반환금(위약금)과 갈아탈 알뜰폰 요금을 넣으면 월 실제 절약액, 위약금 본전 회수 개월, 12·24개월 누적 절약액을 계산하고 누적 지출 그래프로 손익분기를 보여 줍니다. 입력값은 이 기기에만 저장됩니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
