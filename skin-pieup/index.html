@@ -60,7 +60,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=3.1.3">
+<link rel="stylesheet" href="styles.css?v=3.1.4">
 <script>
   /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
   (function () {
@@ -216,7 +216,21 @@
 
   <main>
 
-  <!-- ══════════════════════ 1. 첫 화면 · H1 → 1줄 정의 → 3줄 요약 → CTA 한 쌍 → 입금 캡처 1장 → 큰 숫자 3개 (v3.1.3) ══════════════════════ -->
+  <!-- ══════════════════════ 0. 돌발 이벤트 배너 (v3.1.4 · 12/31 24:00 마감 · 진입 막는 모달 아님 · 닫기 가능 · 마감 시각 지나면 app.js 가 자동 숨김) ══════════════════════ -->
+  <aside class="event-banner" id="eventBanner" data-event-end="2026-12-31T23:59:59+09:00" aria-label="파이업 돌발 이벤트 안내">
+    <a class="event-banner__link" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-kind="signup" data-ga-pos="event-banner">
+      <span class="event-banner__top">
+        <span class="event-banner__head">🎉 돌발 이벤트 진행 중!</span>
+        <span class="event-banner__cta">지금 가입하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="13" height="13"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+      </span>
+      <span class="event-banner__body">오늘(12/31) 24시까지 가입 후 크리에이터 세트 구매 시 <b>+1세트 추가 지급</b> — 등급업 실적 인정 · 365,000원 상당 <span class="event-banner__src">(파이업 측 공지)</span></span>
+    </a>
+    <button class="event-banner__close" id="eventBannerClose" type="button" aria-label="이벤트 배너 닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" width="12" height="12"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </aside>
+
+  <!-- ══════════════════════ 1. 첫 화면 · H1 → 1줄 정의 → 3줄 요약 → CTA 한 쌍 → 입금 캡처 1장 → 큰 숫자 3개 (v3.1.4) ══════════════════════ -->
   <section class="sec hero-wrap" id="system">
 
     <div class="hero hero--v3">
@@ -1495,7 +1509,7 @@
     <p class="footer-meta">
       <span>기준일 <time id="dataDate" datetime="2026-12-31">2026-12-31</time></span>
       <span aria-hidden="true">·</span>
-      <span>v<span id="appVersion">3.1.3</span></span>
+      <span>v<span id="appVersion">3.1.4</span></span>
       <span aria-hidden="true">·</span>
       <span>입력값은 기기 안에만 저장됩니다</span>
     </p>
@@ -1535,8 +1549,8 @@
   </div>
 </noscript>
 
-<script src="config.js?v=3.1.3"></script>
-<script src="app.js?v=3.1.3"></script>
+<script src="config.js?v=3.1.4"></script>
+<script src="app.js?v=3.1.4"></script>
 <script src="../pk-theme.js" defer></script>
 <script>
 /* pk-enhance/v3 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치
