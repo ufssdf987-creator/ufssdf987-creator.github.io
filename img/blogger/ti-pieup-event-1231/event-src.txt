@@ -1,0 +1,107 @@
+<style>body#ttBody .tt_article_useless_p_margin p{margin:0 0 18px;}</style>
+<p style="color:#6b7280; font-size:11px; line-height:1.7; margin:0 0 20px;">※ 이 글은 파이업 크리에이터 활동의 일환으로 작성했으며, 링크를 통한 가입·구매 시 회사 기준에 따라 적립이 제공될 수 있습니다. 아래 이벤트 내용은 2026년 12월 31일 파이업 공식 웹앱 팝업 공지에서 확인한 내용을 그대로 옮긴 것이고, 조건과 지급 시점은 파이업 측 공지 기준입니다.</p>
+
+<div style="background:#fff7f4; border:1px solid #f3cfc2; border-left:5px solid #ff7357; border-radius:12px; margin:0 0 22px; padding:16px 18px;">
+<p style="color:#c2410c; font-size:13px; font-weight:bold; letter-spacing:.3px; margin:0 0 8px;">파이업 돌발 이벤트 3줄 요약</p>
+<p style="color:#3f3f46; font-size:14px; line-height:1.8; margin:0 0 6px;"><strong>①</strong> 오늘(12/31) 24시까지 무료 가입 후 크리에이터 세트를 구매하면 <strong>+1세트 추가 지급</strong></p>
+<p style="color:#3f3f46; font-size:14px; line-height:1.8; margin:0 0 6px;"><strong>②</strong> 추가로 받는 +1세트는 <strong>등급업 실적 인정 세트</strong> · <strong>365,000원 상당</strong></p>
+<p style="color:#3f3f46; font-size:14px; line-height:1.8; margin:0;"><strong>③</strong> 가입만 해서는 수익이 없습니다. 크리에이터 세트 구매 후 크리에이터 승인 시점부터 수익 대상입니다</p>
+</div>
+
+<p>오늘(2026년 12월 31일 목요일) 24시까지 파이업에서 돌발 이벤트가 진행 중입니다.</p>
+
+<p>가입 후 크리에이터 세트를 구매하면 +1세트를 더 받는 내용입니다.</p>
+
+<p>그 +1세트는 등급업 실적이 인정되는 세트이고, 365,000원 상당입니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">&#10077; 1. 돌발 이벤트 내용 — 한 표로</h2>
+
+<p>파이업 웹앱 팝업에 뜬 공지 내용을 그대로 정리하면 이렇습니다.</p>
+
+<table style="border-collapse:collapse; font-size:13px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 7px; width:26%;">구분</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 7px; width:74%;">내용</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 7px;"><strong>이벤트</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 7px;">파이업 <strong>돌발 이벤트</strong> 진행 중 (파이업 측 공지)</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 7px;"><strong>기간</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 7px;"><strong>2026년 12월 31일(목) 24:00까지</strong> (23:59:59 KST)</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 7px;"><strong>조건</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 7px;">무료 가입 후 <strong>크리에이터 세트(365,000원) 구매</strong></td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 7px;"><strong>혜택</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 7px;"><strong>+1세트 추가 지급</strong> — 등급업 실적 인정 세트 · 365,000원 상당</td>
+</tr>
+</tbody>
+</table>
+
+<p>여기서 +1세트는 등급업 실적에 인정되는 세트라고 공지에 적혀 있습니다. 다시 말해 이벤트 기간에 세트를 사면 같은 세트를 하나 더 받는 구조이고, 그 세트가 등급업 실적에도 잡힙니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">&#10077; 2. 진행 순서 — 세 단계</h2>
+
+<table style="border-collapse:collapse; font-size:13px; margin:10px 0 20px; table-layout:fixed; width:100%; word-break:keep-all;">
+<tbody>
+<tr>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 7px; width:14%;">순서</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 7px; width:40%;">할 일</td>
+<td style="background:#ff7357; border:1px solid #ff7357; color:#111111; font-weight:bold; padding:9px 7px; width:46%;">확인할 점</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 7px; text-align:center;"><strong>1</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 7px;"><strong>파이업 무료 가입</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 7px;">가입은 무료. 추천 링크로 들어가면 추천 코드가 자동으로 들어갑니다.</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 7px; text-align:center;"><strong>2</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 7px;"><strong>크리에이터 세트 구매</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 7px;">세트 가격 365,000원. 이벤트 대상은 이 세트 구매입니다.</td>
+</tr>
+<tr>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 7px; text-align:center;"><strong>3</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 7px;"><strong>오늘(12/31) 24시 전까지 완료</strong></td>
+<td style="border:1px solid #dddddd; color:#374151; padding:9px 7px;">기간 안에 가입·구매가 끝나야 +1세트(등급업 실적 인정 · 365,000원 상당)가 추가 지급됩니다.</td>
+</tr>
+</tbody>
+</table>
+
+<p>이벤트 마감이 오늘 자정이라, 세트를 살 생각이었다면 오늘 안에 가입과 구매까지 끝내야 합니다.</p>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">&#10077; 3. 꼭 함께 알아둘 것</h2>
+
+<div style="background:#fff7f4; border:1px solid #f3cfc2; border-left:5px solid #ff7357; border-radius:12px; margin:0 0 22px; padding:16px 18px;">
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">1. <strong>가입만 해서는 수익이 없습니다.</strong> 크리에이터 세트 구매 후 크리에이터 승인 시점부터 수익 대상입니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">2. 수익은 보장되지 않으며 매출·등급에 따라 달라집니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0 0 6px;">3. 이벤트 조건·지급 시점은 파이업 측 공지 기준입니다.</p>
+<p style="color:#3f3f46; font-size:15px; line-height:1.8; margin:0;">4. 세트 구매에는 365,000원이 실제로 나갑니다. 수익이 나기 전에 먼저 드는 돈이라는 점을 감안해 판단하세요.</p>
+</div>
+
+<h2 style="border-bottom:2px solid #ff7357; font-size:21px; line-height:1.45; margin:34px 0 16px; padding:0 0 8px;">&#10077; 4. 수익 구조와 실제 입금 내역은 정리 페이지에서</h2>
+
+<p>파이업 수익이 어떤 갈래로 들어오는지, 실제 적립·입금 화면은 어떤지 궁금하면 정리 페이지에 모아 뒀습니다.</p>
+
+<p>제가 59일 동안 쌓인 적립 화면과 입금 캡처를 그대로 올려 둔 페이지라, 세트를 사기 전에 한 번 훑어보고 판단하는 걸 추천합니다.</p>
+
+<img src="https://ufssdf987-creator.github.io/skin-pieup/assets/proof/thumb/deposit-32.jpg" alt="파이업 실제 입금 캡처 — 12월 18일 280,430원 입금" style="border-radius:12px; display:block; height:auto; margin:14px 0 6px; max-width:100%;">
+<p style="color:#6b7280; font-size:12px; line-height:1.6; margin:0 0 22px;">제 계정으로 실제 입금된 캡처입니다. 12월 18일 280,430원이 입금됐습니다.</p>
+
+<div style="border-top:1px solid #dddddd; margin-top:30px; padding-top:18px;">
+<p style="color:#6b7280; font-size:13px; margin:0 0 8px;">같이 보면 좋은 글</p>
+<p style="font-size:14px; line-height:1.9; margin:0;"><a href="https://electricdad.tistory.com/entry/pieup-review-57days-1590105-archive-2026" style="color:#b91c1c; text-decoration:underline;">파이업 후기·수익 구조 총정리｜57일 기록 아카이브</a><br>
+<a href="https://electricdad.tistory.com/entry/pieup-pool-751percent-1223-1224-share-2026" style="color:#b91c1c; text-decoration:underline;">사람 늘면 내 몫 줄어드는 것 아냐?｜12/23→12/24 풀 +75.1% 실측</a><br>
+<a href="https://electricdad.tistory.com/entry/pieup-grade-11levels-1224-amounts-2026" style="color:#b91c1c; text-decoration:underline;">파이업 등급 11단계 한눈에｜12-24 실측 9단계, 프레지덴셜·퀸은 미확보</a><br>
+<a href="https://electricdad.tistory.com/entry/pieup-53days-1463937-86068-grade-table-2026" style="color:#b91c1c; text-decoration:underline;">53일 만에 146만 원｜하루 86,068원 찍힌 날, 등급별 적립표를 다 풀었다</a></p>
+</div>
+
+<hr style="border:0; border-top:1px solid #dddddd; margin:30px 0 14px;">
+
+<p style="font-size:14px; line-height:1.8; margin:0 0 8px;">파이업 수익 4갈래와 실제 적립 화면은 정리 페이지에 모아 뒀습니다 → <a href="https://ufssdf987-creator.github.io/skin-pieup/" style="color:#b91c1c; font-weight:bold; text-decoration:underline;" target="_blank" rel="sponsored noopener noreferrer">파이업 조건·수익 구조 정리 페이지</a></p>
+<p style="font-size:14px; line-height:1.8; margin:0 0 10px;">가입(무료) → 크리에이터 세트(365,000원) 구매 → 크리에이터 신청 완료 시점부터 수익 대상입니다 → <a href="https://pie-up.com/signup?ref=BTETPK9Z" style="color:#b91c1c; font-weight:bold; text-decoration:underline;" target="_blank" rel="sponsored noopener noreferrer">파이업 가입 링크 (추천 코드 BTETPK9Z 자동 입력)</a></p>
+<blockquote style="border-left:3px solid #dddddd; color:#6b7280; font-size:11px; line-height:1.7; margin:0; padding:2px 0 2px 12px;">이 글은 파이업 크리에이터 활동의 일환으로 작성했으며, 위 링크를 통한 가입·구매 시 회사 기준에 따라 적립이 제공될 수 있습니다. 적립 금액은 매일 달라지고 회사가 금액을 약속하지 않습니다. 이벤트 조건·지급 시점은 파이업 측 공지 기준입니다.</blockquote>
