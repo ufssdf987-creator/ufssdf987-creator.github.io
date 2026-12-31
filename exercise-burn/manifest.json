@@ -1,0 +1,58 @@
+{
+  "id": "/exercise-burn/",
+  "name": "운동 칼로리·만보 걷기 계산기 — MET 소모 칼로리와 7일 기록",
+  "short_name": "운동 칼로리 계산기",
+  "description": "체중·운동 종목·시간으로 MET 소모 칼로리를 계산하고 음식·만보 환산, 체지방 1kg까지 필요한 횟수, 목표 kcal 역산, 7일 기록·차트, CSV·JSON 백업을 제공하는 무료 계산기.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "categories": [
+    "utilities",
+    "lifestyle",
+    "health",
+    "fitness"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "prefer_related_applications": false
+}

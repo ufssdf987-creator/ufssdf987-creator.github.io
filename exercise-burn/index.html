@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html data-pk-app="exercise-burn" lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) — pk-ga-guard/v1: QA·테스트 접속은 GA4 전송 제외 -->
+<script>
+(function(){
+  var GA4_ID = 'G-VT5ZN84FWQ';
+  var GA4_SRC = 'https://www.googletagmanager.com/gtag/js?id=G-VT5ZN84FWQ';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ window.dataLayer.push(arguments); };
+  var qa = false;
+  try { qa = navigator.webdriver === true || /HeadlessChrome/.test(navigator.userAgent || '') || /[?&]qa=1(?:&|$)/.test(location.search); } catch (e) {}
+  if (!qa) { try { qa = localStorage.getItem('pk_qa') === '1'; } catch (e) {} }
+  if (qa) {
+    window['ga-disable-' + GA4_ID] = true;
+    window.__pkQA = true;
+    window.gtag = function(){};
+    return;
+  }
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = GA4_SRC;
+  document.head.appendChild(s);
+  gtag('js', new Date());
+  gtag('config', 'G-VT5ZN84FWQ');
+})();
+</script>
+<script>/*pk-theme-boot*/try{var t=localStorage.getItem("pickle-theme")||localStorage.getItem("hub-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>운동 칼로리·만보 걷기 계산기 — MET 소모 칼로리와 7일 기록</title>
+<meta name="description" content="체중·운동 종목·시간을 넣으면 MET 공식으로 소모 칼로리를 계산하고 밥·아메리카노·바나나 등 음식 환산, 만보(10,000걸음) 환산, 체지방 1kg(7,700kcal)까지 필요한 횟수·일수, 목표 kcal 역산, 7일 기록·바 차트, CSV·JSON 백업을 제공하는 무료 계산기.">
+<meta name="keywords" content="운동 칼로리 계산기, 칼로리 소모 계산기, 소모 칼로리, 만보 계산기, 만보 칼로리, 걸음수 칼로리, MET 계산, 걷기 칼로리, 러닝 칼로리, 자전거 칼로리, 등산 칼로리, 수영 칼로리, 줄넘기 칼로리, 다이어트 운동 기록, 운동 일지, 체지방 1kg, 7700 칼로리, 음식 환산, 10000걸음 칼로리, CSV 내보내기, JSON 백업, 오프라인">
+<meta name="author" content="이안이 아빠의 공간">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ufssdf987-creator.github.io/exercise-burn/">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="운동 칼로리·만보 계산기">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이안이아빠 생활 계산기">
+<meta property="og:title" content="운동 칼로리·만보 걷기 계산기 — MET 소모 칼로리와 7일 기록">
+<meta property="og:description" content="체중·종목·시간으로 MET 소모 칼로리를 계산하고 음식·만보로 환산, 체지방 1kg까지 필요한 횟수와 목표 kcal 역산, 7일 기록·차트까지. 기록은 이 기기에만 저장됩니다.">
+<meta property="og:url" content="https://ufssdf987-creator.github.io/exercise-burn/">
+<meta property="og:image" content="https://ufssdf987-creator.github.io/exercise-burn/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="운동 칼로리·만보 걷기 계산기 — MET 소모 칼로리와 7일 기록">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="운동 칼로리·만보 걷기 계산기 — MET 소모 칼로리와 7일 기록">
+<meta name="twitter:description" content="MET 공식으로 운동 소모 칼로리를 계산하고 음식·만보 환산, 7,700kcal 감량 횟수, 목표 kcal 역산, 7일 기록·차트와 CSV·JSON 백업까지.">
+<meta name="twitter:image" content="https://ufssdf987-creator.github.io/exercise-burn/icons/og-image.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('pickle-theme');
+      var dark = !window.matchMedia || window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light'));
+    } catch (e) { /* 기본 다크 */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "운동 칼로리·만보 걷기 계산기 — MET 소모 칼로리와 7일 기록",
+  "url": "https://ufssdf987-creator.github.io/exercise-burn/",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "체중(kg)·운동 종목·시간(분)을 넣으면 Compendium of Physical Activities의 MET 값으로 소모 칼로리(MET × 3.5 × 체중 ÷ 200 × 시간)를 계산하고, 밥·아메리카노·바나나 등 음식 환산과 만보(10,000걸음) 환산, 체지방 1kg(7,700 kcal)까지 필요한 횟수·일수, 목표 칼로리·걸음수 역산과 종목별 비교, 오늘 운동 기록장(오늘·7일·30일 합계, 최근 7일 바 차트), CSV·JSON 내보내기를 제공하는 무료 계산기입니다. 모든 기록은 이 기기 브라우저(localStorage)에만 저장되며 MET 기반 추정치로 의료·처방을 대체하지 않습니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "운동 소모 칼로리 계산 — 체중(kg)·운동 종목(MET 27종)·시간(분), kcal = MET × 3.5 × 체중 ÷ 200 × 시간",
+    "음식 환산 — 밥 한 공기(300 kcal)·아메리카노 1잔(10 kcal)·바나나 1개(100 kcal)·사과 1개(95 kcal)·삶은 계란 1개(75 kcal)",
+    "만보(10,000걸음) 환산과 체지방 1kg(7,700 kcal)까지 필요한 횟수·일수",
+    "만보·목표 칼로리 역산 탭 — 걸음 수·거리(km)로 칼로리와 시간, 목표 kcal로 종목별 필요 시간 비교",
+    "오늘 운동 기록장 — 날짜·종목·시간·체중·메모 저장, 수정·삭제, 오늘·최근 7일·30일 합계와 종목별 비중",
+    "최근 7일 소모 칼로리 SVG 바 차트, 직전 7일 대비 변화, CSV(UTF-8 BOM)·JSON 내보내기·가져오기, 요약 복사, localStorage 자동 저장, 다크·라이트 테마, 오프라인 PWA"
+  ],
+  "author": { "@type": "Person", "name": "이안이아빠", "url": "https://ufssdf987-creator.github.io/about/" },
+  "publisher": { "@type": "Person", "name": "이안이아빠", "url": "https://ufssdf987-creator.github.io/about/" },
+  "isPartOf": { "@type": "WebSite", "name": "이안이아빠 생활 계산기", "url": "https://ufssdf987-creator.github.io/" },
+  "dateModified": "2026-12-31"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "운동 칼로리는 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "‘운동 소모 칼로리’ 탭에 체중(kg)을 넣고 운동 종목과 시간(분)을 고르면 소모 칼로리 = MET × 3.5 × 체중(kg) ÷ 200 × 시간(분) 공식으로 계산합니다. 이는 MET × 체중(kg) × 시간(h) × 1.05와 같은 식이에요. 예를 들어 70kg이 걷기(보통·4.8 km/h, 3.8 MET)를 30분 하면 3.8 × 3.5 × 70 ÷ 200 × 30 = 139.65 → 140 kcal입니다. 계산 결과는 ‘＋ 오늘 기록에 저장’을 누르면 이 기기(localStorage)의 기록장에 쌓입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "MET 값은 어디서 왔고, 실제 소모량과 같나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "MET는 안정 때의 산소 소비량(1 MET = 3.5 mL/kg/분)을 기준으로 활동의 강도를 나타내는 값으로, 종목마다 2024 Adult Compendium of Physical Activities의 해당 활동 코드 값을 씁니다(예: 걷기 보통 3.8, 러닝 10 km/h 9.3, 줄넘기 보통 11.8). 같은 운동이라도 체형·근육량·강도·자세·휴식 시간에 따라 실제 소모량은 달라지므로, 이 앱의 숫자는 참고용 추정치이며 의료·처방을 대체하지 않습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "음식 환산과 만보 환산은 어떤 기준인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "음식 환산은 밥 한 공기 300 kcal, 아메리카노 1잔 10 kcal, 바나나 1개 100 kcal, 사과 1개 95 kcal, 삶은 계란 1개 75 kcal를 기준으로 소모 칼로리를 나눠 몇 개(잔·공기)인지 보여 줍니다. 만보 환산은 보폭 0.7 m·보통 걷기 4.8 km/h(3.8 MET) 기준으로 10,000걸음이 7.0 km·약 87.5분이며, 체중에 따라 만보 1회 소모 칼로리가 달라집니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "체지방 1kg을 빼려면 이 운동을 몇 번 해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "체지방 1kg을 줄이는 데 약 7,700 kcal가 필요하다는 일반적인 어림값을 기준으로, 7,700 kcal ÷ 이번 운동 1회 소모 칼로리를 올림해 필요한 횟수를 보여 줍니다. 예를 들어 1회 140 kcal라면 55회, 매일 1회씩 한다면 55일입니다. 식이 조절과 다른 활동까지 합쳐지면 달라지며, 급격한 감량보다는 무리 없는 속도로 계획하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "이 앱은 의학적 조언을 하나요? 기록은 어디에 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 앱은 MET 기반 추정치로 운동 소모 칼로리를 계산하고 기록을 정리하는 참고용 도구이며, 진단·치료·처방을 하지 않고 의료진 상담을 대체하지 않습니다. 체중·운동 기록과 메모는 이 기기 브라우저의 localStorage(exerciseBurn.v1)에만 저장되어 서버로 보내지 않으며, JSON 백업·복원과 CSV 내보내기로 다른 기기로 옮기거나 표로 정리할 수 있습니다." }
+    }
+  ]
+}
+</script>
+<!-- pk-luxury/v1 — 공통 럭셔리 테마(웜 옵시디언 · 샴페인 브라스) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="../pk-luxury.css">
+<style id="pkNextStyle">
+.pk-next{max-width:960px;margin:28px auto 0;padding:18px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:12px}
+.pk-next-kicker{margin:0 0 4px;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand, #C5A46D)}
+.pk-next h2{margin:0 0 6px;font-size:18.5px;line-height:1.35;letter-spacing:-.02em}
+.pk-next-sub{margin:0 0 14px;font-size:13.5px;line-height:1.6;opacity:.72}
+.pk-next-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:520px){.pk-next-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.pk-next-card{display:block;padding:14px 16px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:10px;background:var(--brand-soft, rgba(197,164,109,.08));text-decoration:none;color:inherit}
+.pk-next-card:hover,.pk-next-card:focus-visible{border-color:var(--brand, #C5A46D)}
+.pk-next-card strong{display:block;font-size:14.5px;line-height:1.4}
+.pk-next-card span{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;opacity:.72}
+</style>
+<style id="pkProfitStyle">
+.pk-profit{width:100%;max-width:960px;margin:20px auto 0;padding:0 16px;box-sizing:border-box}
+.pk-profit-inner{display:flex;flex-direction:column;gap:9px;padding:14px 16px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:12px;background:linear-gradient(135deg, rgba(197,164,109,.07), rgba(217,119,87,.06))}
+.pk-profit-row{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.55;font-weight:700;color:inherit;text-decoration:none}
+.pk-profit-row:hover .pk-profit-text,.pk-profit-row:focus-visible .pk-profit-text{text-decoration:underline}
+.pk-profit-tag{flex:0 0 auto;margin-top:2px;padding:2px 7px;border-radius:4px;background:var(--brand, #C5A46D);color:var(--on-brand, #141311);font-size:10.5px;font-weight:800;letter-spacing:.02em}
+.pk-profit-pieup .pk-profit-tag{background:var(--coral, #D97757);color:#141311}
+.pk-profit-note{margin:0;font-size:11px;line-height:1.5;opacity:.62}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="app-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true">🏃</span>
+      <span class="brand-text">
+        <strong>이안이아빠 생활 계산기</strong>
+        <span>운동 칼로리·만보 걷기 계산기</span>
+      </span>
+    </a>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="화면 밝기 바꾸기" title="라이트 / 다크">
+      <span id="themeIcon" aria-hidden="true">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <p class="eyebrow">운동 칼로리·만보 걷기 계산기 · MET 27종 · 7일 기록</p>
+    <h1>운동 칼로리,<br>오늘 얼마나 태웠을까</h1>
+    <p class="lede">체중·운동 종목·시간을 넣으면 <b>MET 공식</b>으로 소모 칼로리를 계산하고, <b>밥·아메리카노·바나나</b> 같은 음식과 <b>만보(10,000걸음)</b>로 바꿔 보여 줍니다. 걷기·러닝·등산·계단·자전거·수영·배드민턴·웨이트·요가·필라테스·집안일까지 27종. <b>체지방 1kg(7,700 kcal)</b>까지 몇 번·며칠 걸리는지도 알려 주고, 오늘 운동은 <b>7일 기록장</b>과 바 차트로 쌓입니다.</p>
+    <ul class="facts">
+      <li><b>MET 27종</b><span>걷기·러닝·등산·계단<br>수영·웨이트·근력·집안일</span></li>
+      <li><b>음식·만보 환산</b><span>밥·아메리카노·바나나<br>만보 몇 회분인지</span></li>
+      <li><b>7,700 kcal</b><span>체지방 1kg 감량까지<br>필요 횟수·일수</span></li>
+      <li><b>7일 기록</b><span>오늘·7일·30일 합계<br>바 차트·CSV·JSON</span></li>
+    </ul>
+    <p class="notice" role="note"><span aria-hidden="true">ℹ️</span> <b>MET 기반 추정치입니다</b> — 개인 체형·강도·자세에 따라 실제 소모량은 다르며, 의료·처방을 대체하지 않아요. 질환이 있거나 운동 계획을 바꿀 때는 의사·전문가와 상의하세요.</p>
+  </section>
+
+  <!-- ══════════════════ 상단 요약 3숫자 ══════════════════ -->
+  <section class="summary" id="summary" aria-label="운동 칼로리 요약">
+    <div class="sum-item">
+      <span class="sum-label">오늘 소모 칼로리</span>
+      <strong class="sum-big"><span id="sumToday">0</span><small>kcal</small></strong>
+      <span class="sum-sub" id="sumTodaySub">오늘 운동을 기록해 보세요</span>
+    </div>
+    <div class="sum-item">
+      <span class="sum-label">최근 7일 합계</span>
+      <strong class="sum-big"><span id="sumWeek">0</span><small>kcal</small></strong>
+      <span class="sum-sub" id="sumWeekSub">하루 평균 0 kcal</span>
+    </div>
+    <div class="sum-item">
+      <span class="sum-label">최근 30일 합계</span>
+      <strong class="sum-big"><span id="sumMonth">0</span><small>kcal</small></strong>
+      <span class="sum-sub" id="sumMonthSub">기록 0회</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 1. 계산기 ══════════════════ -->
+  <section class="card calc-card" id="calcCard" aria-labelledby="calcTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="calcTitle">1. 운동 칼로리 · 만보 역산 계산기</h2>
+        <p class="card-sub">체중을 넣고 종목·시간을 고르면 바로 계산됩니다. 결과는 <b>MET × 3.5 × 체중 ÷ 200 × 시간(분)</b> 공식의 추정치예요.</p>
+      </div>
+    </div>
+
+    <div class="field-row field-row--weight">
+      <div>
+        <label class="field-label" for="calcWeight">체중 (kg)</label>
+        <div class="input-wrap"><input id="calcWeight" type="number" inputmode="decimal" min="30" max="250" step="0.1" value="70" placeholder="예: 70"></div>
+        <p class="field-err" id="calcWeightErr" hidden></p>
+      </div>
+    </div>
+
+    <div class="seg" id="calcModeSeg" role="group" aria-label="계산 방식">
+      <button type="button" class="seg-btn" data-mode="burn" aria-pressed="true">🔥 운동 소모 칼로리</button>
+      <button type="button" class="seg-btn" data-mode="reverse" aria-pressed="false">🎯 만보·목표 역산</button>
+    </div>
+
+    <!-- 탭 1: 운동 소모 칼로리 -->
+    <div id="burnPanel">
+      <form id="calcForm" autocomplete="off" novalidate>
+        <label class="field-label" for="calcActivity">운동 종목 (MET)</label>
+        <div class="input-wrap"><select id="calcActivity"></select></div>
+        <p class="field-err" id="calcActivityErr" hidden></p>
+
+        <div class="field-row field-row--time">
+          <div>
+            <label class="field-label" for="calcMinutes">운동 시간 (분)</label>
+            <div class="input-wrap"><input id="calcMinutes" type="number" inputmode="numeric" min="1" max="600" step="1" value="30" placeholder="예: 30"></div>
+            <p class="field-err" id="calcMinutesErr" hidden></p>
+          </div>
+          <div>
+            <p class="field-label" id="quickMinLabel">빠른 시간</p>
+            <div class="chip-row" id="quickMin" role="group" aria-labelledby="quickMinLabel">
+              <button type="button" class="chip-btn" data-min="10">10분</button>
+              <button type="button" class="chip-btn" data-min="20">20분</button>
+              <button type="button" class="chip-btn" data-min="30">30분</button>
+              <button type="button" class="chip-btn" data-min="60">60분</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="out-card" id="burnOut" aria-live="polite">
+          <div class="out-top">
+            <span class="out-label">소모 칼로리 (추정)</span>
+            <strong class="out-big"><span id="kcalBig">—</span><small>kcal</small></strong>
+            <span class="out-meta" id="kcalMeta">체중과 운동 시간을 넣어 주세요</span>
+          </div>
+          <p class="out-formula" id="kcalFormula"></p>
+          <h3 class="sub-title">음식으로 바꾸면</h3>
+          <ul class="food-list" id="foodList"></ul>
+          <p class="out-line" id="tenkLine"></p>
+          <p class="out-line out-line--fat" id="fatLine"></p>
+        </div>
+
+        <label class="field-label" for="calcDate">날짜</label>
+        <div class="input-wrap"><input id="calcDate" type="date" required></div>
+        <p class="field-err" id="calcDateErr" hidden></p>
+
+        <label class="field-label" for="calcMemo">메모 (선택)</label>
+        <div class="input-wrap"><input id="calcMemo" type="text" maxlength="60" placeholder="예: 저녁 식후 동네 한 바퀴"></div>
+        <p class="field-err" id="calcMemoErr" hidden></p>
+        <p class="field-err" id="calcFormErr" hidden></p>
+
+        <div class="entry-actions">
+          <button type="submit" class="btn btn-primary" id="calcSave">＋ 오늘 기록에 저장</button>
+          <button type="button" class="btn btn-secondary" id="calcCancelEdit" hidden>수정 취소</button>
+        </div>
+        <p class="field-help" id="calcHint">종목·시간·체중을 바꾸면 위 결과가 바로 바뀝니다. <b>＋ 오늘 기록에 저장</b>을 누르면 이 기기(localStorage)에 자동 저장됩니다(<span id="saveState">저장됨</span>).</p>
+      </form>
+    </div>
+
+    <!-- 탭 2: 만보·목표 칼로리 역산 -->
+    <div id="revPanel" hidden>
+      <div class="seg" id="revSeg" role="group" aria-label="역산 방식">
+        <button type="button" class="seg-btn" data-rev="steps" aria-pressed="true">🥾 걸음·거리로 계산</button>
+        <button type="button" class="seg-btn" data-rev="kcal" aria-pressed="false">🎯 목표 kcal로 계산</button>
+      </div>
+
+      <div id="revStepsBlock">
+        <div class="seg seg--tight seg--inline" id="revUnitSeg" role="group" aria-label="걸음·거리 단위">
+          <button type="button" class="seg-btn" data-unit="steps" aria-pressed="true">걸음 수</button>
+          <button type="button" class="seg-btn" data-unit="km" aria-pressed="false">거리(km)</button>
+        </div>
+        <label class="field-label" for="revInput" id="revInputLabel">걸음 수 (걸음)</label>
+        <div class="input-wrap"><input id="revInput" type="number" inputmode="decimal" min="1" max="200000" step="1" value="10000" placeholder="예: 10000"></div>
+        <p class="field-err" id="revInputErr" hidden></p>
+        <div class="chip-row" id="revQuick" role="group" aria-label="빠른 걸음 수">
+          <button type="button" class="chip-btn" data-val="5000">5,000걸음</button>
+          <button type="button" class="chip-btn" data-val="10000">10,000걸음</button>
+          <button type="button" class="chip-btn" data-val="15000">15,000걸음</button>
+        </div>
+      </div>
+
+      <div id="revGoalBlock" hidden>
+        <label class="field-label" for="revGoal">목표 소모 칼로리 (kcal)</label>
+        <div class="input-wrap"><input id="revGoal" type="number" inputmode="numeric" min="10" max="20000" step="10" value="300" placeholder="예: 300"></div>
+        <p class="field-err" id="revGoalErr" hidden></p>
+        <div class="chip-row" id="revGoalQuick" role="group" aria-label="빠른 목표 칼로리">
+          <button type="button" class="chip-btn" data-val="100">100 kcal</button>
+          <button type="button" class="chip-btn" data-val="300">300 kcal</button>
+          <button type="button" class="chip-btn" data-val="500">500 kcal</button>
+        </div>
+      </div>
+
+      <div class="out-card" id="revOut" aria-live="polite">
+        <div class="out-top">
+          <span class="out-label" id="revBigLabel">걸음으로 계산한 칼로리</span>
+          <strong class="out-big"><span id="revBig">—</span><small id="revBigUnit">kcal</small></strong>
+          <span class="out-meta" id="revMeta"></span>
+        </div>
+        <p class="out-line" id="revNote"></p>
+        <h3 class="sub-title" id="revTableTitle">같은 칼로리를 태우는 종목별 시간 (빠른 순)</h3>
+        <ul class="rev-list" id="revTable"></ul>
+        <p class="hint">보통 걷기(4.8 km/h, 3.8 MET) · 보폭 0.7 m 기준입니다. 종목별 시간은 1분 단위로 올림했어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 2. 기록 통계 ══════════════════ -->
+  <section class="card stats-card" id="statsCard" aria-labelledby="statsTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="statsTitle">2. 기록 통계 — 오늘·7일·30일</h2>
+        <p class="card-sub">오늘을 포함한 최근 7일 또는 30일 기록을 모아 계산합니다. 하루 평균은 그 기간 일수로 나눈 값이에요.</p>
+      </div>
+    </div>
+    <div class="seg" id="rangeSeg" role="group" aria-label="통계 기간">
+      <button type="button" class="seg-btn" data-range="7" aria-pressed="true">최근 7일</button>
+      <button type="button" class="seg-btn" data-range="30" aria-pressed="false">최근 30일</button>
+    </div>
+    <p class="stats-range" id="statsRange">—</p>
+
+    <div class="stat-grid" id="statGrid">
+      <div class="stat-tile">
+        <span class="stat-label">합계 소모 칼로리</span>
+        <strong class="stat-value"><span id="statSum">0</span><small>kcal</small></strong>
+        <span class="stat-sub" id="statSumSub">기록 0회 · 0분</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">하루 평균</span>
+        <strong class="stat-value"><span id="statAvg">0</span><small>kcal</small></strong>
+        <span class="stat-sub" id="statAvgSub">최근 7일 ÷ 7일</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">총 운동 시간</span>
+        <strong class="stat-value"><span id="statMinutes">0</span><small>분</small></strong>
+        <span class="stat-sub" id="statMinutesSub">1회 평균 0분</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">기록 횟수</span>
+        <strong class="stat-value"><span id="statCount">0</span><small>회</small></strong>
+        <span class="stat-sub" id="statCountSub">기록한 날 0일</span>
+      </div>
+    </div>
+
+    <h3 class="sub-title">종목별 소모 칼로리</h3>
+    <ul class="top-list" id="topActivityList"></ul>
+    <p class="top-empty" id="topEmpty">이 기간에 기록한 운동이 없어요. 위 계산기에서 오늘 운동을 저장해 보세요.</p>
+    <p class="delta-line" id="deltaLine"></p>
+  </section>
+
+  <!-- ══════════════════ 3. 최근 7일 바 차트 ══════════════════ -->
+  <section class="card chart-card" id="chartCard" aria-labelledby="chartTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="chartTitle">3. 최근 7일 소모 칼로리</h2>
+        <p class="card-sub">오늘을 포함한 7일 동안 하루에 태운 칼로리를 막대로 보여 줍니다. 오늘 막대는 색으로 강조했어요.</p>
+      </div>
+    </div>
+    <div class="chart-svg" id="chartSvg"></div>
+    <p class="chart-empty" id="chartEmpty" hidden>운동을 기록하면 최근 7일 막대가 여기에 그려집니다. 위 계산기에서 종목·시간을 넣고 ‘＋ 오늘 기록에 저장’을 눌러 보세요.</p>
+    <p class="chart-note" id="chartNote"></p>
+  </section>
+
+  <!-- ══════════════════ 4. 오늘 운동 기록장 ══════════════════ -->
+  <section class="card list-card" id="listCard" aria-labelledby="listTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="listTitle">4. 오늘 운동 기록장</h2>
+        <p class="card-sub">최신 기록이 맨 위에 옵니다. ✎로 수정하면 위 계산기로 불러옵니다.</p>
+      </div>
+    </div>
+    <p class="list-summary" id="listSummary" aria-live="polite">전체 0건</p>
+    <ul class="record-list" id="recordList" aria-label="운동 기록"></ul>
+    <div class="record-empty" id="listEmpty">
+      <p class="empty-emoji" aria-hidden="true">🏃</p>
+      <p class="empty-title" id="listEmptyTitle">아직 운동 기록이 없어요</p>
+      <p class="empty-desc" id="listEmptyDesc">위 <b>1. 운동 칼로리 계산기</b>에서 오늘 한 운동을 골라 <b>＋ 오늘 기록에 저장</b>을 눌러 보세요. 저장하면 통계와 7일 바 차트가 바로 바뀝니다.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 5. 데이터 관리 ══════════════════ -->
+  <section class="card data-card" id="dataCard" aria-labelledby="dataTitle">
+    <h2 id="dataTitle">5. 데이터 관리 · 내보내기</h2>
+    <div class="backup-grid">
+      <button type="button" class="btn btn-primary" id="copySummaryBtn">📋 요약 복사</button>
+      <button type="button" class="btn btn-secondary" id="csvBtn">⬇ CSV 내보내기</button>
+      <button type="button" class="btn btn-secondary" id="exportBtn">⬇ JSON 내보내기</button>
+      <label class="btn btn-secondary file-btn">⬆ JSON 가져오기<input id="importFile" type="file" accept=".json,application/json"></label>
+      <button type="button" class="btn btn-danger" id="resetBtn">전체 초기화</button>
+    </div>
+    <pre class="summary-preview" id="summaryPreview" aria-label="공유용 요약 미리보기"></pre>
+    <p class="hint">모든 기록은 이 기기의 브라우저(localStorage)에만 저장되며, 바꾸는 대로 자동 저장됩니다. 기기를 바꾸기 전에 JSON으로 내보내 두세요. 가져오기를 하면 지금 기록을 덮어씁니다. CSV는 엑셀에서 열어 보기 좋게 날짜 오름차순으로 만듭니다.</p>
+  </section>
+
+  <!-- ══════════════════ 쿠팡 파트너스 추천 카드 ══════════════════ -->
+  <section class="card ref-card" id="refCard" aria-labelledby="refTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="refTitle">운동과 함께 쓰면 좋은 것</h2>
+        <p class="card-sub">홈트용 요가매트, 무게조절 덤벨, 걸음을 세는 스마트밴드입니다.</p>
+      </div>
+    </div>
+    <div class="promo-grid">
+      <div class="promo-item" data-ga-cta="1" data-ga-pos="promo-1" data-ga-kind="coupang" data-ga-name="코멧 스포츠 NBR 요가매트 10mm">
+        <span class="promo-thumb" aria-hidden="true">🧘</span>
+        <div class="promo-body">
+          <p class="promo-name">코멧 스포츠 NBR 요가매트 10mm</p>
+          <p class="promo-meta">홈트·요가·스트레칭용 10mm 매트</p>
+        </div>
+        <a class="promo-cta" data-ga-cta="1" data-ga-pos="promo-1" data-ga-kind="coupang" data-ga-name="코멧 스포츠 NBR 요가매트 10mm" href="https://link.coupang.com/re/AFFSDP?lptag=AF2135897&amp;pageKey=4888844473" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a>
+      </div>
+      <div class="promo-item" data-ga-cta="1" data-ga-pos="promo-2" data-ga-kind="coupang" data-ga-name="멜킨스포츠 15단계 무게조절 덤벨">
+        <span class="promo-thumb" aria-hidden="true">🏋️</span>
+        <div class="promo-body">
+          <p class="promo-name">멜킨스포츠 15단계 무게조절 덤벨</p>
+          <p class="promo-meta">15단계로 무게를 바꾸는 홈트 덤벨</p>
+        </div>
+        <a class="promo-cta" data-ga-cta="1" data-ga-pos="promo-2" data-ga-kind="coupang" data-ga-name="멜킨스포츠 15단계 무게조절 덤벨" href="https://link.coupang.com/re/AFFSDP?lptag=AF2135897&amp;pageKey=5170849183" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a>
+      </div>
+      <div class="promo-item" data-ga-cta="1" data-ga-pos="promo-3" data-ga-kind="coupang" data-ga-name="샤오미 Xiaomi 미밴드 11 스마트밴드">
+        <span class="promo-thumb" aria-hidden="true">⌚</span>
+        <div class="promo-body">
+          <p class="promo-name">샤오미 Xiaomi 미밴드 11 스마트밴드</p>
+          <p class="promo-meta">걸음 수·운동 기록을 보는 스마트밴드</p>
+        </div>
+        <a class="promo-cta" data-ga-cta="1" data-ga-pos="promo-3" data-ga-kind="coupang" data-ga-name="샤오미 Xiaomi 미밴드 11 스마트밴드" href="https://link.coupang.com/re/AFFSDP?lptag=AF2135897&amp;pageKey=9737262376" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a>
+      </div>
+    </div>
+    <p class="ad-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 쿠팡에서 확인하세요.</p>
+    <p class="ad-disclosure">운동 기구·웨어러블 기기의 걸음 수와 칼로리는 제품마다 측정 방식이 달라 이 앱의 추정치와 다를 수 있습니다.</p>
+  </section>
+
+  <!-- ══════════════════ FAQ ══════════════════ -->
+  
+    <!-- pk-profit/v1 — 오늘의 1등 특가 + 파이업 1줄 수익 배관 -->
+    <aside class="pk-profit" aria-label="오늘의 특가와 부업 정보">
+      <div class="pk-profit-inner">
+        <a class="pk-profit-row pk-profit-deal" href="https://link.coupang.com/a/jUOPhjCCku" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta="1" data-ga-pos="profit-deal" data-ga-kind="coupang" data-ga-name="닥터지 레드 블레미쉬 시카 수딩 크림 50ml × 2개">
+          <span class="pk-profit-tag">오늘 1등</span>
+          <span class="pk-profit-text">🔥 오늘 쿠팡 최대 66% 특가: 닥터지 레드 블레미쉬 시카 수딩 크림 50ml × 2개 보러 가기 →</span>
+        </a>
+        <a class="pk-profit-row pk-profit-pieup" href="https://ufssdf987-creator.github.io/skin-pieup/" data-ga-cta="1" data-ga-pos="profit-pieup" data-ga-kind="pieup" data-ga-name="파이업">
+          <span class="pk-profit-tag">부업</span>
+          <span class="pk-profit-text">💡 문의 없이 읽고 바로 시작하는 파이업 구조 보기 →</span>
+        </a>
+        <p class="pk-profit-note">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 쿠팡에서 확인하세요.</p>
+      </div>
+    </aside>
+    <!-- pk-next/v1 — 내부 순환: 다음에 볼 계산기 -->
+    <section class="pk-next" aria-labelledby="pkNextTitle">
+      <p class="pk-next-kicker">Next step</p>
+      <h2 id="pkNextTitle">이거 확인하셨다면 같이 챙기세요</h2>
+      <p class="pk-next-sub">지금 계산한 것과 이어지는 계산기입니다. 숫자만 바꾸면 30초면 끝납니다.</p>
+      <div class="pk-next-grid">
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/diet-tracker/" data-ga-cta="1" data-ga-pos="next-1" data-ga-kind="related" data-ga-name="다이어트 캘린더·목표일 계산기">
+          <strong>다이어트 캘린더·목표일 계산기</strong>
+          <span>체중·식단·운동 기록과 목표일 D-Day</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/calorie-bmr/" data-ga-cta="1" data-ga-pos="next-2" data-ga-kind="related" data-ga-name="기초대사량·탄단지 계산기">
+          <strong>기초대사량·탄단지 계산기</strong>
+          <span>BMR·TDEE·하루 칼로리·탄단지 g</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/water-sleep/" data-ga-cta="1" data-ga-pos="next-3" data-ga-kind="related" data-ga-name="물·수면·카페인 트래커">
+          <strong>물·수면·카페인 트래커</strong>
+          <span>물·수면 기록과 카페인 계산</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/" data-ga-cta="1" data-ga-pos="next-hub" data-ga-kind="hub" data-ga-name="전체 계산기">
+          <strong>전체 계산기</strong>
+          <span>생활 계산기 모아 보기</span>
+        </a>
+      </div>
+    </section>
+<section class="card faq" id="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">자주 묻는 질문</h2>
+    <details open>
+      <summary>운동 칼로리는 어떻게 계산하나요?</summary>
+      <p>‘운동 소모 칼로리’ 탭에 체중(kg)을 넣고 운동 종목과 시간(분)을 고르면 소모 칼로리 = MET × 3.5 × 체중(kg) ÷ 200 × 시간(분) 공식으로 계산합니다. 이는 MET × 체중(kg) × 시간(h) × 1.05와 같은 식이에요. 예를 들어 70kg이 걷기(보통·4.8 km/h, 3.8 MET)를 30분 하면 3.8 × 3.5 × 70 ÷ 200 × 30 = 139.65 → 140 kcal입니다. 계산 결과는 ‘＋ 오늘 기록에 저장’을 누르면 이 기기(localStorage)의 기록장에 쌓입니다.</p>
+    </details>
+    <details>
+      <summary>MET 값은 어디서 왔고, 실제 소모량과 같나요?</summary>
+      <p>MET는 안정 때의 산소 소비량(1 MET = 3.5 mL/kg/분)을 기준으로 활동의 강도를 나타내는 값으로, 종목마다 2024 Adult Compendium of Physical Activities의 해당 활동 코드 값을 씁니다(예: 걷기 보통 3.8, 러닝 10 km/h 9.3, 줄넘기 보통 11.8). 같은 운동이라도 체형·근육량·강도·자세·휴식 시간에 따라 실제 소모량은 달라지므로, 이 앱의 숫자는 참고용 추정치이며 의료·처방을 대체하지 않습니다.</p>
+    </details>
+    <details>
+      <summary>음식 환산과 만보 환산은 어떤 기준인가요?</summary>
+      <p>음식 환산은 밥 한 공기 300 kcal, 아메리카노 1잔 10 kcal, 바나나 1개 100 kcal, 사과 1개 95 kcal, 삶은 계란 1개 75 kcal를 기준으로 소모 칼로리를 나눠 몇 개(잔·공기)인지 보여 줍니다. 만보 환산은 보폭 0.7 m·보통 걷기 4.8 km/h(3.8 MET) 기준으로 10,000걸음이 7.0 km·약 87.5분이며, 체중에 따라 만보 1회 소모 칼로리가 달라집니다.</p>
+    </details>
+    <details>
+      <summary>체지방 1kg을 빼려면 이 운동을 몇 번 해야 하나요?</summary>
+      <p>체지방 1kg을 줄이는 데 약 7,700 kcal가 필요하다는 일반적인 어림값을 기준으로, 7,700 kcal ÷ 이번 운동 1회 소모 칼로리를 올림해 필요한 횟수를 보여 줍니다. 예를 들어 1회 140 kcal라면 55회, 매일 1회씩 한다면 55일입니다. 식이 조절과 다른 활동까지 합쳐지면 달라지며, 급격한 감량보다는 무리 없는 속도로 계획하세요.</p>
+    </details>
+    <details>
+      <summary>이 앱은 의학적 조언을 하나요? 기록은 어디에 저장되나요?</summary>
+      <p>아니요. 이 앱은 MET 기반 추정치로 운동 소모 칼로리를 계산하고 기록을 정리하는 참고용 도구이며, 진단·치료·처방을 하지 않고 의료진 상담을 대체하지 않습니다. 체중·운동 기록과 메모는 이 기기 브라우저의 localStorage(exerciseBurn.v1)에만 저장되어 서버로 보내지 않으며, JSON 백업·복원과 CSV 내보내기로 다른 기기로 옮기거나 표로 정리할 수 있습니다.</p>
+    </details>
+  </section>
+
+  <!-- ══════════════════ 관련 계산기 ══════════════════ -->
+  <section class="related-apps" aria-labelledby="relatedTitle">
+    <h2 id="relatedTitle">함께 많이 쓰는 계산기</h2>
+    <div class="related-grid">
+      </div>
+  </section>
+
+  <footer class="app-footer">
+    <p class="footer-links">
+      <a href="../diet-tracker/">다이어트 캘린더</a>
+      <a href="../calorie-bmr/">기초대사량·탄단지 계산기</a>
+      <a href="../water-sleep/">물·수면·카페인 트래커</a>
+      <a href="../">전체 계산기</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </p>
+    <p class="disclaimer">기준일 <time id="dataDate" datetime="2026-12-31">2026-12-31</time> · 이 도구의 소모 칼로리는 MET 기반 추정치이며 개인 체형·강도에 따라 다릅니다. 의료·처방을 대체하지 않으니 건강 상태에 따라 의사·전문가와 상의하세요.</p>
+    <p class="disclaimer">버전 <span id="appVersion">1.0.0</span> · 모든 기록은 이 기기에만 저장</p>
+  
+      <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
+    
+      <p class="pk-legal" style="margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line,rgba(148,163,184,.28));font-size:12.5px;line-height:1.8;color:var(--ink-3,#A39A8E)"><!-- pk-legal/v1 --><a href="/about/" style="color:inherit">소개</a> <span aria-hidden="true">·</span> <a href="/privacy/" style="color:inherit">개인정보처리방침</a> <span aria-hidden="true">·</span> <a href="/contact/" style="color:inherit">문의</a></p>
+    </footer>
+</main>
+
+<dialog id="confirmDialog" class="confirm-dialog" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">확인</h2>
+  <p id="confirmMsg"></p>
+  <div class="confirm-actions">
+    <button type="button" class="btn btn-secondary" id="confirmCancel">취소</button>
+    <button type="button" class="btn btn-primary" id="confirmOk">확인</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="wrap"><p>이 운동 칼로리·만보 걷기 계산기는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></div>
+</noscript>
+
+<script src="config.js" defer></script>
+<script src="calc.js" defer></script>
+<script src="app.js" defer></script>
+<script src="../pk-theme.js" defer></script>
+<script>
+/* pk-enhance/v4 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치 · GA4 cta_click 공통 계측
+   · 결과 영역(.result / [id*="result"] / 결과 카드)이 화면에 보일 때만 버튼을 붙입니다.
+     결과 영역이 없으면 아무것도 그리지 않습니다.
+   · 버튼은 결과 영역 바로 아래 '흐름 안'에 놓여 기존 버튼·입력을 가리지 않습니다.
+   · 결과가 나중에 나타나는 계산기에서도, 입력·클릭 뒤 다시 찾아 붙입니다.
+   · 공유·복사 문구(공통 1곳) 끝에 파이업 정리 페이지 링크 1줄을 담백하게 붙입니다.
+   · 클릭 계측(pk-cta/v1): data-ga-cta·제휴(link.coupang.com)·promo-item·pk-profit-row·
+     관련 계산기 클릭을 GA4 이벤트 cta_click(position·kind·item·link_url·target)으로 보냅니다. */
+(function () {
+  'use strict';
+
+  var TOAST_COPY = '복사 완료 — 붙여넣기 하세요';
+  /* 공유 루프(2026-12-25): 76개 앱 공통 공유·복사 문구에 붙는 파이업 정리 페이지 1줄.
+     앱별 문구를 따로 쓰지 않고 이 한 곳에서만 관리합니다. (숫자·날짜 없는 고정 문구) */
+  var PIEUP_LINE = '파이업 실제 적립 기록 정리: https://ufssdf987-creator.github.io/skin-pieup/';
+  var PAGE_SLUG = (function () {
+    var p = (location.pathname || '/').replace(/\/+$/, '');
+    return p.split('/').pop() || 'hub';
+  })();
+
+  function toast(msg) {
+    var t = document.createElement('div');
+    t.textContent = msg;
+    t.style.cssText = 'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#23201B;color:#F2EDE4;border:1px solid #3A352E;padding:10px 16px;border-radius:8px;font-size:13px;line-height:1.4;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .18s;max-width:88vw;text-align:center;pointer-events:none';
+    document.body.appendChild(t);
+    requestAnimationFrame(function () { t.style.opacity = '1'; });
+    setTimeout(function () { t.style.opacity = '0'; setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 220); }, 1800);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      document.execCommand('copy'); ta.parentNode.removeChild(ta);
+      toast(TOAST_COPY);
+    } catch (e) { toast('복사가 안 되면 결과를 길게 눌러 복사하세요.'); }
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(TOAST_COPY); }, function () { legacyCopy(text); });
+      return;
+    }
+    legacyCopy(text);
+  }
+
+  function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function short(s, n) { s = clean(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+
+  var AMOUNT_SEL = ['.result-amount', '.result-title', '.result-value', '.result__value', '.result-big',
+    '.result-number', '.result-total', '.result-main', '.big-amount', '[data-result-amount]',
+    '.annual-sum strong', '.kpi strong', '.total-amount'];
+  var LABEL_SEL = ['.result-label', '.result-head .eyebrow', '.result-kicker', '.kpi-label', '.annual-sum > span'];
+  var SUB_SEL = ['.result-sub', '.result-foot', '.result-note', '.result-desc', '.annual-sum small', '.kpi-sub'];
+
+  function pick(scope, sels, needDigit) {
+    for (var i = 0; i < sels.length; i++) {
+      var els;
+      try { els = scope.querySelectorAll(sels[i]); } catch (e) { continue; }
+      for (var j = 0; j < els.length; j++) {
+        var el = els[j];
+        if (el.offsetParent === null) continue;
+        var t = clean(el.textContent);
+        if (!t || t.length > 120) continue;
+        if (needDigit && !/[0-9]/.test(t)) continue;
+        return t;
+      }
+    }
+    return '';
+  }
+
+  function pairLines(scope, max) {
+    var out = [];
+    var dls = scope.querySelectorAll('dl');
+    for (var i = 0; i < dls.length && out.length < max; i++) {
+      var dts = dls[i].querySelectorAll('dt');
+      var dds = dls[i].querySelectorAll('dd');
+      for (var j = 0; j < dts.length && j < dds.length && out.length < max; j++) {
+        var k = short(dts[j].textContent, 22);
+        var v = short(dds[j].textContent, 30);
+        if (k && v && /[0-9]/.test(v)) out.push(k + ' ' + v);
+      }
+    }
+    return out;
+  }
+
+  function pageTitle() {
+    var t = clean((document.title || '').split('|')[0].split(' · ')[0].split(' — ')[0]);
+    var h1 = document.querySelector('h1');
+    if (h1) {
+      var h = short(h1.textContent, 40);
+      if (h && h.length > 3 && t.indexOf(h) === -1 && h.indexOf(t) === -1) t = h;
+    }
+    return short(t || '계산 결과', 46);
+  }
+
+  function summary(scope) {
+    var label = pick(scope, LABEL_SEL, false);
+    var amount = pick(scope, AMOUNT_SEL, true);
+    var sub = pick(scope, SUB_SEL, false);
+    var lines = [];
+    var head = clean([label, amount].filter(Boolean).join(' '));
+    if (head) lines.push(head);
+    if (sub && lines.indexOf(sub) === -1) lines.push(sub);
+    if (lines.length < 2) {
+      pairLines(scope, 3).forEach(function (p) { if (lines.indexOf(p) === -1) lines.push(p); });
+    }
+    if (!lines.length) {
+      var t = short(scope.textContent, 150);
+      if (t) lines.push(t);
+    }
+    var out = ['📋 ' + pageTitle()];
+    lines.slice(0, 5).forEach(function (l) { out.push('· ' + l); });
+    out.push(location.origin + location.pathname);
+    out.push(PIEUP_LINE);
+    return out.join('\n');
+  }
+
+  function doShare(scope) {
+    var text = summary(scope);
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: text, url: location.href }).catch(function () {});
+      return;
+    }
+    copy(text);
+  }
+
+  var BTN = 'margin:6px 8px 0 0;padding:11px 16px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer';
+  function makeBtn(text, primary, handler) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = primary ? 'btn btn-primary' : 'btn btn-secondary';
+    b.setAttribute(primary ? 'data-pk-share' : 'data-pk-copy', '1');
+    b.setAttribute('data-ga-cta', '1');
+    b.setAttribute('data-ga-pos', primary ? 'result-share' : 'result-copy');
+    b.setAttribute('data-ga-kind', primary ? 'share' : 'copy');
+    b.setAttribute('data-ga-name', PAGE_SLUG);
+    b.textContent = text;
+    b.style.cssText = primary ? BTN + ';border:0;background:var(--brand,#C5A46D);color:var(--on-brand,#141311)' : BTN + ';border:1px solid var(--line-strong,#3A352E);background:transparent;color:var(--ink,#F2EDE4)';
+    b.addEventListener('click', function (e) { e.preventDefault(); handler(e.currentTarget); });
+    return b;
+  }
+
+  function scopeOf(node) { return (node && node.closest('section, article, .card')) || document.body; }
+
+  /* 앱이 이미 자기 복사·공유 버튼을 두었는지 — 본문 안의 '복사'라는 글자가 아니라
+     버튼·링크만 보고 판단합니다. */
+  function hasBtn(host, word) {
+    if (!host || !host.querySelectorAll) return false;
+    var els = host.querySelectorAll('button, a, [role="button"]');
+    for (var i = 0; i < els.length; i++) {
+      if (word.test(els[i].textContent || '')) return true;
+    }
+    return false;
+  }
+
+  function fill(host, scopeGetter) {
+    if (host.getAttribute('data-pk')) return;
+    host.setAttribute('data-pk', '1');
+    if (!hasBtn(host, /복사/) && !host.getAttribute('data-pk-copy-near')) {
+      host.appendChild(makeBtn('📋 결과 요약 복사', false, function (b) { copy(summary(scopeGetter(b))); }));
+    }
+    if (!hasBtn(host, /공유/)) {
+      host.appendChild(makeBtn('💬 친구에게 공유', true, function (b) { doShare(scopeGetter(b)); }));
+    }
+  }
+
+  function addButtons() {
+    var acts = document.querySelectorAll('.result-actions');
+    var filled = 0;
+    for (var i = 0; i < acts.length; i++) {
+      if (acts[i].offsetParent === null) continue;
+      fill(acts[i], function (b) { return scopeOf(b); });
+      filled++;
+    }
+    if (filled) return;
+    if (document.querySelector('[data-pk-row]')) return;
+    var anchor = anchorFor(pickResult());
+    if (!anchor) return;
+    if (hasBtn(scopeOf(anchor), /복사/)) return;   // 결과 카드에 이미 복사 버튼이 있음
+    var host = anchor.parentNode;
+    if (!host) return;
+    var row = document.createElement('div');
+    row.setAttribute('data-pk-row', '1');
+    row.style.cssText = 'margin-top:10px;display:flex;flex-wrap:wrap';
+    host.insertBefore(row, anchor.nextSibling);
+    fill(row, function () { return scopeOf(anchor); });
+  }
+
+  /* 숫자만 감싸는 작은 묶음(요약 헤더·금액 줄)이면 버튼이 그 묶음을 갈라놓지 않도록
+     결과 카드 전체 아래로 내립니다. */
+  function anchorFor(anchor) {
+    if (!anchor) return null;
+    var host = anchor.closest('section, article, .card');
+    if (!host || host === anchor || host.offsetParent === null) return anchor;
+    var parent = anchor.parentNode;
+    if (parent && parent !== host && parent.nodeType === 1 && /sum|head|kpi|amount|figure|big|value/i.test(parent.className || '')) {
+      return host;
+    }
+    return anchor;
+  }
+
+  function pickResult() {
+    var sels = ['.result-amount', '.card--result', '[class*="--result"]', '[id$="-result"]', '[id$="Result"]',
+      '[id*="result" i]', '[id$="-total"]', '[id$="Total"]', '.result', '.result-card'];
+    for (var i = 0; i < sels.length; i++) {
+      var els;
+      try { els = document.querySelectorAll(sels[i]); } catch (e) { continue; }
+      for (var j = 0; j < els.length; j++) {
+        if (els[j].offsetParent !== null) return els[j];
+      }
+    }
+    return null;
+  }
+
+  function placePromo() {
+    var promo = document.getElementById('promoSection') || document.querySelector('.promo-card');
+    if (!promo || promo.getAttribute('data-pk-placed')) return;
+    var target = pickResult();
+    if (!target) return;
+    var scope = target.closest('section, article, .card');
+    if (!scope || scope === promo || scope.contains(promo) || promo.contains(scope)) return;
+    var after = scope;
+    if (scope.nextElementSibling && scope.nextElementSibling.getAttribute('data-pk-row')) after = scope.nextElementSibling;
+    if (after.nextElementSibling === promo) { promo.setAttribute('data-pk-placed', '1'); return; }
+    if (!scope.parentNode) return;
+    scope.parentNode.insertBefore(promo, after.nextSibling);
+    promo.setAttribute('data-pk-placed', '1');
+  }
+
+  function boot() { try { addButtons(); placePromo(); } catch (e) { /* 앱 구조가 달라도 조용히 넘어갑니다 */ } }
+  function reposition() {
+    var promo = document.getElementById('promoSection') || document.querySelector('.promo-card');
+    if (promo) promo.removeAttribute('data-pk-placed');
+    try { placePromo(); } catch (e) { }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 200); });
+  else setTimeout(boot, 200);
+  window.addEventListener('load', function () { setTimeout(boot, 500); });
+
+  var timer = null;
+  function later() {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(boot, 380);
+  }
+  ['input', 'change'].forEach(function (ev) { document.addEventListener(ev, later, true); });
+  document.addEventListener('click', function () { later(); setTimeout(reposition, 350); }, true);
+  window.addEventListener('hashchange', function () { setTimeout(reposition, 350); });
+
+  /* ── GA4 cta_click 공통 계측 (pk-cta/v1) ───────────────────────────
+     앱마다 다른 제휴 카드·수익 배관·관련 계산기·공유 버튼 클릭을
+     같은 이벤트(cta_click)와 같은 파라미터(position·kind·item·link_url·target)로 보냅니다.
+     GA4 에 이미 있는 이벤트 범위 맞춤 측정기준 6개(item·kind·link_url·popup·position·target)와
+     이름을 맞췄습니다. /skin-pieup/ 은 자체 cta_click(app.js)이 있어 중복 전송을 막습니다. */
+  function gaIndexIn(el) {
+    var parent = el && el.parentNode;
+    if (!parent || !parent.children) return 0;
+    for (var i = 0; i < parent.children.length; i++) {
+      if (parent.children[i] === el) return i + 1;
+    }
+    return 0;
+  }
+
+  document.addEventListener('click', function (e) {
+    try {
+      if (document.documentElement.getAttribute('data-pk-app') === 'skin-pieup') return;
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var el = t.closest('a[data-ga-cta],a[href*="link.coupang.com"],a.promo-item,a.pk-profit-row,a.coupang-deal');
+      if (!el) el = t.closest('[data-ga-cta],.promo-item,.promo-cta');
+      if (!el) return;
+      var link = el.tagName === 'A' ? el : (el.closest('a') || el.querySelector('a[href]'));
+      var href = (link && link.href) || el.getAttribute('href') || '';
+      var kind = el.getAttribute('data-ga-kind') || '';
+      var pos = el.getAttribute('data-ga-pos') || '';
+      if (!pos) {
+        if (el.classList && el.classList.contains('promo-item')) {
+          var idx = gaIndexIn(el);
+          pos = idx ? 'promo-' + idx : 'promo';
+        } else if (/promo-cta/.test(el.className || '')) {
+          pos = 'promo-cta';
+        } else if (/pk-profit-pieup/.test(el.className || '')) {
+          pos = 'profit-pieup';
+        } else if (/pk-profit/.test(el.className || '')) {
+          pos = 'profit-deal';
+        } else {
+          pos = 'link';
+        }
+      }
+      if (!kind) {
+        if (/link\.coupang\.com/.test(href)) kind = 'coupang';
+        else if (/\/deals\/(?:$|[?#])/.test(href)) kind = 'deals';
+        else if (/\/picks\/(?:$|[?#])/.test(href)) kind = 'picks';
+        else if (/\/ebooks\/(?:$|[?#])/.test(href)) kind = 'ebooks';
+        else if (/\/skin-pieup\/(?:$|[?#])/.test(href)) kind = 'pieup';
+        else if (el.tagName === 'BUTTON' || el.getAttribute('role') === 'button') kind = 'button';
+        else kind = 'internal';
+      }
+      var item = el.getAttribute('data-ga-name') || '';
+      if (!item) {
+        var nm = el.querySelector('.promo-name, .pk-profit-text, strong');
+        item = short(nm ? nm.textContent : el.textContent, 80);
+      }
+      var target = (link && link.getAttribute && link.getAttribute('target')) || el.getAttribute('target') || '_self';
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event', 'cta_click', {
+        position: pos,
+        kind: kind,
+        item: item,
+        link_url: href || location.href,
+        target: target
+      });
+    } catch (err) { /* 계측 실패가 화면 동작을 막지 않게 */ }
+  }, true);
+})();
+</script>
+<!-- pk-cta/v1 — 제휴 카드·관련 계산기 클릭 추적 속성 -->
+</body>
+
+</html>
