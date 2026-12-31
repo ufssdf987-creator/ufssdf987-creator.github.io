@@ -702,6 +702,15 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
   .promo-grid { grid-template-columns: 1fr; }
   .chart-tick, .chart-x { font-size: 9px; }
 }
+@media (max-width: 599px) {
+  /* 3칸 요약 카드에서 '127.5/82.5 mmHg' 같은 소수 평균이 카드 밖으로 넘치지 않게 */
+  .summary { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, .8fr); }
+  .sum-item { display: flex; flex-direction: column; justify-content: space-between; padding-left: 6px; padding-right: 6px; }
+  .sum-big { white-space: normal; font-size: 20px; }
+  .sum-big--bp { font-size: 19px; }
+  .sum-big small { white-space: nowrap; }
+  .sum-item > .sum-big { margin-top: auto; }
+}
 @media (max-width: 359px) {
   .sum-big { font-size: 19px; }
   .sum-big--bp { font-size: 17px; }

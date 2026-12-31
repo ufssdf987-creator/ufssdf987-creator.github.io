@@ -11,7 +11,7 @@
  *    "가격·재고는 쿠팡에서 확인" 문구를 함께 표시합니다.
  */
 window.BP_LOG_CONFIG = {
-  version: '1.0.0',
+  version: '1.0.1',
   verifiedAt: '2026-12-31',
   siteUrl: 'https://ufssdf987-creator.github.io/bp-log/',
   storageKey: 'bpLog.v1',
