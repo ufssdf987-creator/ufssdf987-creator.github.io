@@ -6,12 +6,13 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.1.2';
+  var VERSION = '1.1.3';
   var KEY = 'sideLedger.v1';
   // 원천징수 세율 네 가지 — 0%(비공제) · 2.2%(2027년~ 인적용역) · 3.3%(사업소득) · 8.8%(기타소득)
   var RATES = [0, 2.2, 3.3, 8.8];
   var KINDS = { cash: '현금', gift: '제품협찬' };
   var DEFAULT_RATE = 3.3;      // 예전 기록(taxRate 없음)은 3.3%로 계산해 왔으므로 그대로 이어 갑니다.
+  var RATE_2027_START = '2027-01-01'; // 2027년 1월 1일 지급분부터 인적용역 사업소득 원천징수 2.2%가 기본(법률 제22151호)
   var ADPOST_LIMIT = 125000;   // 애드포스트 연 지급 합계 12.5만 원
   var DEFAULT_GOAL = 1000000;
 
@@ -72,7 +73,7 @@
     if (r === 0) return '0% 비공제';
     if (r === 2.2) return '2.2% (2027~)';
     if (r === 8.8) return '8.8% 기타';
-    return '3.3% 사업';
+    return '3.3% (2026·예외)';
   }
 
   function rateChipsHtml(attr, selected, disabled) {
@@ -82,9 +83,21 @@
     }).join('');
   }
 
-  function channelRate(id) {
+  function is2027RateDate(dateStr) {
+    var d = validDate(dateStr) ? dateStr : isoDate(today());
+    return d >= RATE_2027_START;
+  }
+
+  function defaultRateForDate(dateStr) {
+    return is2027RateDate(dateStr) ? 2.2 : 3.3;
+  }
+
+  function channelRate(id, dateStr) {
     var c = CH_BY_ID[id];
-    return c && typeof c.rate === 'number' ? c.rate : DEFAULT_RATE;
+    var base = c && typeof c.rate === 'number' ? c.rate : DEFAULT_RATE;
+    // 인적용역 사업소득(2.2%·3.3%)은 지급일 기준 — 2027년 1월 1일 이후 지급분은 2.2%가 기본입니다.
+    if (base === 3.3 || base === 2.2) return defaultRateForDate(dateStr);
+    return base;
   }
 
   function kindOf(e) { return e && e.kind === 'gift' ? 'gift' : 'cash'; }
@@ -131,6 +144,7 @@
   var payoutLogScope = 'month';  // 실제 입금 내역: 이번 달 / 전체
   var inputTax = 'gross';
   var inputRate = DEFAULT_RATE;
+  var inputRateManual = false;   // 세율 칩을 직접 눌렀는지(날짜를 바꿔도 그대로 둡니다)
   var inputKind = 'cash';
   var inputStatus = 'confirmed';
   var installPrompt = null;
@@ -511,17 +525,19 @@
     var days = [[3, 8, 12, 18, 24, 27], [2, 6, 9, 11, 16, 22, 26], [2, 3, 4, 5, 6, 6, 7, 8]];
     var out = [];
     months.forEach(function (mk, mi) {
+      var mNum = Number(mk.slice(5, 7)) + '월';
       plan[mi].forEach(function (row, ri) {
+        var dt = day(mk, days[mi][ri]);
         out.push({
           id: 'ex-' + mk + '-' + row[0] + '-' + ri,
-          date: day(mk, days[mi][ri]),
+          date: dt,
           ch: row[0],
           amount: row[1],
           tax: 'gross',
-          taxRate: row[5],
+          taxRate: row[5] === 3.3 ? defaultRateForDate(dt) : row[5],
           kind: row[0] === 'ctest' ? 'gift' : 'cash',
           status: row[2],
-          memo: row[3],
+          memo: row[3].replace(/^(10|11|12)월 /, mNum + ' '),
           created: 1,
           ex: true,
           refunded: !!row[4]
@@ -1201,7 +1217,7 @@
       + rateChipsHtml('data-er-rate', kindOf(e) === 'gift' ? 0 : rateOf(e), kindOf(e) === 'gift')
       + '<input type="hidden" name="rate" value="' + (kindOf(e) === 'gift' ? 0 : rateOf(e)) + '">'
       + '</div>'
-      + '<p class="full rate-guide">예) 쿠팡파트너스·네이버커넥트 3.3% · 2027년 1월 1일 이후 지급분 인적용역 2.2%(소득세 2%+지방소득세 0.2%, 법률 제22151호 · 의료보건·보험모집인·방문판매·음료배달 예외 업종은 3.3%) · 애드포스트(연 12.5만 원 초과 시) 8.8% · 크몽·체험단 0%</p>'
+      + '<p class="full rate-guide">예) 2027년 1월 1일 이후 지급분 인적용역 2.2% 기본(소득세 2%+지방소득세 0.2%, 법률 제22151호) · 2026년 지급분·의료보건·보험모집인·방문판매·음료배달 예외 업종은 3.3% · 애드포스트(연 12.5만 원 초과 시) 8.8% · 크몽·체험단 0%</p>'
       + '<label class="field"><span>정산 상태</span><select name="status">' + stOptions + '</select></label>'
       + '<label class="field"><span>실제 입금일 (선택)</span><input type="date" name="paidDate" value="' + (e.paidDate || '') + '"></label>'
       + '<label class="field"><span class="field-head"><span>실제 입금액 (선택)</span><button type="button" class="calc-btn" data-calc-btn aria-label="실제 입금액 계산기">계산</button></span><span class="money-field"><input type="text" name="paidAmount" inputmode="numeric" autocomplete="off" value="' + (Number(e.paidAmount) > 0 ? formatAmount(e.paidAmount) : '') + '" placeholder="비우면 세후 계산액"><span class="money-unit" aria-hidden="true">원</span></span></label>'
@@ -1679,6 +1695,13 @@
     var dim = daysInMonth(mk);
     var day = Math.min(now.getDate(), dim);
     $('inDate').value = mk + '-' + pad2(day);
+    syncAutoInputRate();
+  }
+
+  function syncAutoInputRate() {
+    if (inputKind === 'gift' || inputRateManual) return;
+    var d = $('inDate') ? $('inDate').value : '';
+    setInputRate(channelRate($('inChannel').value, d));
   }
 
   function previewAmount() {
@@ -1752,7 +1775,8 @@
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    setInputRate(inputKind === 'gift' ? 0 : channelRate($('inChannel').value));
+    inputRateManual = false;
+    setInputRate(inputKind === 'gift' ? 0 : channelRate($('inChannel').value, $('inDate') ? $('inDate').value : ''));
     renderRateHint();
   }
 
@@ -2179,7 +2203,7 @@
       b.addEventListener('click', function () { setInputTax(b.getAttribute('data-inbasis')); });
     });
     document.querySelectorAll('[data-inrate]').forEach(function (b) {
-      b.addEventListener('click', function () { setInputRate(b.getAttribute('data-inrate')); });
+      b.addEventListener('click', function () { inputRateManual = true; setInputRate(b.getAttribute('data-inrate')); });
     });
     document.querySelectorAll('[data-inkind]').forEach(function (b) {
       b.addEventListener('click', function () { setInputKind(b.getAttribute('data-inkind')); });
@@ -2227,7 +2251,8 @@
         fillChannelSelect();
         $('inChannel').value = res.ch.id;
         setInputKind('cash');
-        setInputRate(res.ch.rate);
+        inputRateManual = false;
+        setInputRate(channelRate(res.ch.id, $('inDate') ? $('inDate').value : ''));
         $('myChannelForm').hidden = true;
         $('newChannelName').value = '';
         render();
@@ -2273,9 +2298,10 @@
       $('inChannelCustomWrap').hidden = !isEtc;
       if (isEtc) $('inChannelCustom').focus();
       setInputKind(channelKind(ch));
-      var meta = CH_BY_ID[ch];
-      if (meta && meta.custom && typeof meta.rate === 'number') setInputRate(meta.rate);
     });
+    if ($('inDate')) {
+      $('inDate').addEventListener('change', syncAutoInputRate);
+    }
     $('inAmount').addEventListener('input', previewAmount);
     ['input', 'change'].forEach(function (t) {
       $('addForm').addEventListener(t, function () { syncAddCarry(); });
@@ -2522,7 +2548,7 @@
             b.classList.toggle('is-active', on);
             b.setAttribute('aria-pressed', on ? 'true' : 'false');
           });
-          var kr = kv === 'gift' ? 0 : channelRate(kform.elements.ch.value);
+          var kr = kv === 'gift' ? 0 : channelRate(kform.elements.ch.value, kform.elements.date ? kform.elements.date.value : '');
           if (kform.elements.rate) kform.elements.rate.value = String(kr);
           kform.querySelectorAll('[data-er-rate]').forEach(function (b) {
             var on = normRate(b.getAttribute('data-er-rate')) === kr;
@@ -2593,7 +2619,7 @@
       var form = sel.closest('.edit-form');
       var wrap = form.querySelector('[data-ch-name-wrap]');
       if (wrap) wrap.hidden = sel.value !== 'etc';
-      var def = channelRate(sel.value);
+      var def = channelRate(sel.value, form.elements.date ? form.elements.date.value : '');
       var deft = channelKind(sel.value);
       if (form.elements.kind) form.elements.kind.value = deft;
       form.querySelectorAll('[data-ekind]').forEach(function (b) {
@@ -2671,7 +2697,7 @@
         chName: src.chName || '',
         amount: src.amount,
         tax: src.tax,
-        taxRate: isGift(src) ? 0 : rateOf(src),
+        taxRate: isGift(src) ? 0 : ((rateOf(src) === 0 || rateOf(src) === 8.8) ? rateOf(src) : defaultRateForDate(d)),
         kind: kindOf(src),
         status: 'planned',
         paidDate: '',
@@ -3039,7 +3065,7 @@
         chName: '',
         amount: amt,
         tax: 'gross',
-        taxRate: kind === 'gift' ? 0 : channelRate(chId),
+        taxRate: kind === 'gift' ? 0 : channelRate(chId, calDay),
         kind: kind,
         status: 'confirmed',
         paidDate: '',
