@@ -262,20 +262,17 @@
     sync();
   }
 
-  /* ── 하단 고정 카톡 오픈채팅 바 ──────────────────────────────────────── */
+  /* ── 하단 고정 가입 바 (v3.1.3: 가입 1차 · 캡처 보기 2차 · 카톡 3차 링크) ── */
   function initStickyCta() {
     var bar = $('#stickyCta');
     if (!bar) return;
     var shown = false;
     var footVisible = false;
-    var hero = $('.hero');
     var foot = $('.footcta');
 
     function triggerY() {
-      // v1.9.1+: 예전에는 문서 전체의 45%를 지나야 보여서 모바일에서 한참 안 보였다.
-      // 이제 첫 화면(히어로)을 조금만 지나면 바로 띄운다(최소 200px, 최대 360px).
-      if (!hero) return 200;
-      return Math.min(360, Math.max(200, (hero.offsetHeight || 0) * 0.4));
+      // v3.1.3: 첫 화면을 조금만 내려도(200px) 가입 버튼이 따라옵니다.
+      return 200;
     }
 
     function sync() {

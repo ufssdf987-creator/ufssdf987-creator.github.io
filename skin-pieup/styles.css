@@ -3796,3 +3796,111 @@ html .fold__body > section:last-child { margin-bottom: 0; }
   .axflow li::before { grid-row: 1 / span 2; margin: 1px 0 0; }
   .axflow li b, .axflow li span { grid-column: 2; }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   v3.1.3 (2026-12-31) — 첫 화면 전환 개선 (P1~P5)
+   · P1 첫 화면 순서: H1 → 1줄 리드 → 3줄 요약 → CTA 한 쌍(가입 1차·캡처 2차) → 입금 캡처 1장 → 큰 숫자
+     (정체성 배지·비전 인용은 #future 섹션에 같은 문구가 있어 히어로에서 제거)
+   · P2 3줄 요약을 진짜 3줄로 압축 (370px → ~155px, 세부 숫자는 본문 뒤 섹션에 그대로)
+   · P3 접힘선 위에 실제 입금 캡처 1장(.hero-proof)
+   · P4 상단 크롬(헤더+고정 내비) 118px → ≤92px · 히어로 여백 축소
+   · P5 하단 고정 바: 가입(1차) + 캡처 보기(2차) + 카톡(3차 작은 링크)
+   ══════════════════════════════════════════════════════════════ */
+
+/* P4 — 상단 헤더·고정 내비 높이 축소 */
+html .topbar { padding: 7px 2px; }
+html .brand { gap: 8px; }
+html .brand__mark { width: 28px; height: 28px; }
+html .brand__text b { font-size: 13px; }
+html .brand__text small { font-size: 10.5px; }
+html .topbar .icon-btn { width: 32px; height: 32px; }
+html .topbar .icon-btn svg { width: 16px; height: 16px; }
+
+html { scroll-padding-top: 46px; }
+html .pagenav { padding: 5px 10px; margin-top: -2px; margin-bottom: 10px; }
+html .pagenav a { padding: 4px 10px; font-size: 11.5px; line-height: 1.25; }
+@media (max-width: 600px) {
+  html .pagenav { margin-left: -14px; margin-right: -14px; }
+}
+@media (max-width: 520px) {
+  html .pagenav a { padding: 4px 8px; font-size: 11px; }
+}
+@media (min-width: 560px) {
+  html .pagenav a { padding: 5px 12px; font-size: 12px; }
+}
+
+/* P1 — 히어로: H1 간결화 + 1~2줄 리드 */
+html .hero--v3 { padding: 4px 2px 12px; }
+html .hero--v3 h1 { margin: 0 0 6px; font-size: clamp(23px, 5.8vw, 40px); line-height: 1.16; letter-spacing: -.04em; }
+html .hero--v3 .hero__sub { margin: 0 0 8px; font-size: 13.2px; line-height: 1.5; }
+html .hero--v3 .hero__sub b { color: var(--rose-deep); font-weight: 800; }
+
+/* P2 — 파이업 3줄 요약: 진짜 3줄 */
+html .hero--v3 .tldr-box { margin: 0 0 8px; padding: 9px 10px 10px; border-radius: 16px; }
+html .hero--v3 .tldr-box__title {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px;
+  margin: 0 0 6px; font-size: 14.5px; line-height: 1.3;
+}
+html .hero--v3 .tldr-box__title span { font-size: 11.2px; font-weight: 700; letter-spacing: -.01em; color: var(--ink-3); }
+html .hero--v3 .tldr-box .tldr { gap: 4px; margin: 0; }
+html .hero--v3 .tldr-box .tldr li { align-items: baseline; gap: 6px; padding: 7px 8px; font-size: 12px; line-height: 1.42; }
+html .hero--v3 .tldr-box .tldr li b { min-width: 48px; padding-top: 0; font-size: 11.4px; }
+
+/* P1 — CTA 한 쌍 (가입 1차 골드 · 캡처 보기 2차) */
+html .hero-cta.hero-cta--pair { display: flex; flex-direction: column; gap: 5px; margin: 8px 0 6px; }
+html .hero-cta.hero-cta--pair .hero-cta__primary { padding: 11px 14px; border-radius: 14px; line-height: 1.25; gap: 6px; }
+html .hero-cta.hero-cta--pair .hero-cta__primary .hero-cta__txt > span:first-child { font-size: 15px; font-weight: 800; }
+html .hero-cta.hero-cta--pair .hero-cta__primary .hero-cta__txt > span:last-child { font-size: 11.3px; font-weight: 600; opacity: .92; }
+html .hero-cta.hero-cta--pair .hero__capture { margin: 0; padding: 10px 12px; border-radius: 13px; font-size: 13.2px; line-height: 1.3; font-weight: 700; }
+@media (min-width: 600px) {
+  html .hero-cta.hero-cta--pair { flex-direction: row; align-items: stretch; }
+  html .hero-cta.hero-cta--pair .hero-cta__primary { flex: 1.6 1 0; }
+  html .hero-cta.hero-cta--pair .hero__capture { flex: 1 1 0; }
+}
+
+/* P3 — 접힘선 위 실제 입금 캡처 1장 */
+html .hero-proof { max-width: 560px; margin: 6px 0 2px; padding: 0; }
+html .hero-proof__btn {
+  display: block; width: 100%; margin: 0; padding: 0;
+  border: 1px solid var(--line); border-radius: 13px;
+  background: var(--surface); cursor: zoom-in;
+  aspect-ratio: 480 / 153; overflow: hidden;
+  box-shadow: var(--shadow-s);
+}
+html .hero-proof__btn::after { content: none; }
+html .hero-proof__btn img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+html .hero-proof__btn:hover img, html .hero-proof__btn:focus-visible img { transform: scale(1.015); }
+html .hero-proof__btn:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+html .hero-proof figcaption { margin: 4px 0 0; font-size: 10.8px; line-height: 1.35; font-weight: 700; color: var(--ink-3); text-align: center; }
+@media (max-width: 600px) {
+  html .hero-proof { max-width: none; }
+}
+html .hero--v3 .big3__cap { margin: 6px 0 5px; }
+
+/* P5 — 하단 고정 바: 가입(1차) + 캡처 보기(2차) + 카톡(3차 링크) */
+html .sticky-cta { padding: 7px max(12px, env(safe-area-inset-left)) 6px; }
+html .sticky-cta .sticky-cta__inner--pair { max-width: 560px; gap: 6px; align-items: stretch; }
+html .sticky-cta__primary {
+  flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  padding: 9px 12px; border-radius: 13px;
+  background: var(--btn-bg, linear-gradient(135deg, var(--rose), var(--rose-deep)));
+  color: var(--btn-fg, var(--on-brand));
+  font-size: 14.2px; font-weight: 800; line-height: 1.25; letter-spacing: -.02em;
+  text-align: center; text-decoration: none; white-space: nowrap;
+  box-shadow: 0 10px 20px -12px rgba(0, 0, 0, .45);
+  transition: transform .16s, box-shadow .16s;
+}
+html .sticky-cta__primary span { font-size: 10.8px; font-weight: 600; opacity: .9; }
+html .sticky-cta__primary:hover { transform: translateY(-1px); box-shadow: 0 14px 24px -12px rgba(0, 0, 0, .5); }
+html .sticky-cta__ghost {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  padding: 9px 13px; border: 1px solid var(--line-strong, var(--line)); border-radius: 13px;
+  background: var(--surface); color: var(--ink-2);
+  font-size: 12.3px; font-weight: 800; line-height: 1.25; letter-spacing: -.01em;
+  text-decoration: none; white-space: nowrap;
+}
+html .sticky-cta__ghost:hover { border-color: var(--rose); color: var(--rose-deep); }
+html .sticky-cta__sub { margin: 4px 0 0; text-align: center; font-size: 11px; line-height: 1.2; }
+html .sticky-cta__sub a { color: var(--ink-3); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+/* 고정 바가 떠 있는 동안 마지막 내용·푸터가 가리지 않도록 */
+body.has-sticky .app { padding-bottom: 132px; }
