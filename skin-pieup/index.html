@@ -60,7 +60,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=3.1.4">
+<link rel="stylesheet" href="styles.css?v=3.1.5">
 <script>
   /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
   (function () {
@@ -230,7 +230,7 @@
     </button>
   </aside>
 
-  <!-- ══════════════════════ 1. 첫 화면 · H1 → 1줄 정의 → 3줄 요약 → CTA 한 쌍 → 입금 캡처 1장 → 큰 숫자 3개 (v3.1.4) ══════════════════════ -->
+  <!-- ══════════════════════ 1. 첫 화면 · H1 → 1줄 정의 → 3줄 요약 → CTA 한 쌍 → 큰 숫자 3개 (v3.1.5 · 히어로 입금 캡처 제거) ══════════════════════ -->
   <section class="sec hero-wrap" id="system">
 
     <div class="hero hero--v3">
@@ -247,27 +247,19 @@
         </ol>
       </section>
 
-      <!-- ② 1차 CTA 한 쌍 — 접힘선 위 (가입 1차 · 캡처 보기 2차) -->
+      <!-- ② 1차 CTA 한 쌍 — 접힘선 위 (가입 1차 · 수익인증 보기 2차) -->
       <div class="hero-cta hero-cta--pair">
         <a class="hero-cta__primary" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-kind="signup" data-ga-pos="hero-direct-signup">
           <span class="hero-cta__txt"><span>가입 링크로 시작하기 —</span> <span>무료 가입, 세트는 365,000원</span></span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
         </a>
         <a class="hero__capture" href="#proof" data-ga-cta data-ga-kind="proof" data-ga-pos="hero-proof">
-          실제 캡처 71장 먼저 보기
+          실제 수익인증 먼저 보기
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
         </a>
       </div>
 
-      <!-- ③ 실제 입금 캡처 1장 — 5초 안에 보이는 증거 (v3.1.3) -->
-      <figure class="hero-proof">
-        <button class="shot__btn hero-proof__btn" type="button" data-solo data-shot="assets/proof/deposit-32.jpg" data-cap="입금 내역 · 12월 18일 13:56 · 주식회사 제이비엠파 +280,430원" aria-label="12월 18일 280,430원 입금 내역 크게 보기">
-          <img src="assets/proof/thumb/deposit-32.jpg" width="480" height="153" loading="eager" fetchpriority="high" decoding="async" alt="입금 내역 — 12월 18일 13시 56분 주식회사 제이비엠파 280,430원 입금">
-        </button>
-        <figcaption>실제 입금 캡처 · 12/18 280,430원 입금</figcaption>
-      </figure>
-
-      <!-- ④ 큰 숫자 3개 -->
+      <!-- ③ 큰 숫자 3개 (v3.1.5: 히어로 입금 캡처 1장 제거 — 캡처는 아래 #proof 갤러리에 그대로) -->
       <p class="big3__cap">실계좌 인증 · 12/31 04:05 기준</p>
       <div class="big3" role="group" aria-label="실계좌 인증 핵심 숫자 3개">
         <div class="big3__card big3__card--days">
@@ -437,24 +429,24 @@
   <section class="sec proof" id="proof" aria-labelledby="proofTitle">
     <div class="section-head">
       <p class="eyebrow">실제 적립·등급 인증 71장 · 12.31 기준</p>
-      <h2 id="proofTitle">파이업 후기, 말보다 캡처 71장</h2>
+      <h2 id="proofTitle">파이업 후기, 말보다 수익인증 71장</h2>
       <p class="keyline"><b>내 계좌 59일 총 수익 1,687,541원</b> · 연휴 3일 합산 <b>87,588원</b> · 등급별 적립 <b>12-24 예시</b> · 통장 입금 <b>34건</b></p>
       <p class="section-head__sub">내 계정 화면 3장(12/22 08:40 · 12/27 23:12), 등급별 적립 10장, 적립 24장, 통장 입금 34장입니다.<br>계정마다 금액은 다르고, 회사도 금액을 보장하지 않습니다.</p>
     </div>
 
     <details class="fold fold--myacct">
-      <summary>내 계정 캡처 2장 — 12/22 · 12/27 촬영 화면</summary>
+      <summary>내 계정 수익인증 2장 — 12/22 · 12/27 촬영 화면</summary>
       <div class="fold__body">
         <p class="fold__note">12/31 04:05 최신 수치는 위 카드 기준이고, 아래는 그 전에 촬영한 내 계정 화면입니다.</p>
       <figure class="myacct__figure">
-        <button class="shot__btn" type="button" data-shot="assets/proof/me-1222-0840.jpg" data-cap="내 적립 현황 · 2026-12-22 08:40 촬영 — 총 수익 1,212,654원 · 확정 693,121원 · 확정 대기 519,533원 · 출금·전환 가능 323,121원(01/04 지급 예정). 상단 합산 카드 4개까지만 싣습니다." aria-label="내 적립 현황 2026-12-22 08:40 촬영 캡처 크게 보기">
+        <button class="shot__btn" type="button" data-shot="assets/proof/me-1222-0840.jpg" data-cap="내 적립 현황 · 2026-12-22 08:40 촬영 — 총 수익 1,212,654원 · 확정 693,121원 · 확정 대기 519,533원 · 출금·전환 가능 323,121원(01/04 지급 예정). 상단 합산 카드 4개까지만 싣습니다." aria-label="내 적립 현황 2026-12-22 08:40 촬영 수익인증 크게 보기">
           <img src="assets/proof/thumb/me-1222-0840.jpg" alt="파이업 내 적립 현황 2026-12-22 08:40 촬영 화면 — 총 수익 1,212,654원, 확정 693,121원·확정 대기 519,533원, 출금 가능 323,121원(01/04 지급 예정). 상단 합산 카드 4개" width="480" height="178" loading="lazy" decoding="async">
         </button>
         <figcaption>12/22 08:40 촬영 화면 — 총 수익 <b>1,212,654원</b> · 확정 <b>693,121원</b> · 확정 대기 <b>519,533원</b> · 출금·전환 가능 <b>323,121원</b>(01/04(월) 지급). 12/31 04:05 최신 수치는 위 카드 기준입니다. 상단 합산 카드 4개까지만 싣습니다.</figcaption>
       </figure>
 
       <figure class="myacct__figure">
-        <button class="shot__btn" type="button" data-shot="assets/proof/holiday-1227-accum.jpg" data-cap="등급 장려금 내역 · 여태 받은 장려금 누계 885,984원(확정 598,976원 · 대기 287,008원) · 12-27 23:12 촬영" aria-label="여태 받은 장려금 누계 885,984원 캡처 크게 보기">
+        <button class="shot__btn" type="button" data-shot="assets/proof/holiday-1227-accum.jpg" data-cap="등급 장려금 내역 · 여태 받은 장려금 누계 885,984원(확정 598,976원 · 대기 287,008원) · 12-27 23:12 촬영" aria-label="여태 받은 장려금 누계 885,984원 수익인증 크게 보기">
           <img src="assets/proof/thumb/holiday-1227-accum.jpg" alt="파이업 등급 장려금 내역 — 여태 받은 장려금 누계 885,984원(확정 598,976원·대기 287,008원)" width="480" height="55" loading="lazy" decoding="async">
         </button>
         <figcaption>12/27 23:12 촬영 — 여태 받은 장려금 누계 <b>885,984원</b>(확정 <b>598,976원</b> · 확정 대기 <b>287,008원</b>).</figcaption>
@@ -463,7 +455,7 @@
     </details>
 
     <details class="fold fold--grades">
-      <summary>12-25~27 연휴 3일 합산 · 등급별 실제 적립(12-24 예시) 표와 캡처</summary>
+      <summary>12-25~27 연휴 3일 합산 · 등급별 실제 적립(12-24 예시) 표와 수익인증</summary>
       <div class="fold__body">
     <section class="toptier ghday" aria-labelledby="ghdayTitle">
       <span class="toptier__badge">12-25~27 연휴 3일 합산 실측 · 12/27 촬영</span>
@@ -500,13 +492,13 @@
       </div>
 
       <figure class="myacct__figure ghd__fig">
-        <button class="shot__btn" type="button" data-shot="assets/proof/holiday-1227-row.jpg" data-cap="등급 장려금 내역 · 12-27 (연휴) 행 — 등급당 풀 2,700,323원 · 내 적립 87,588원 · 01-02 확정 예정. 위 12-28(Mon) 오늘 행은 계산 중 · 12-27 23:12 촬영" aria-label="12-27 (연휴) 3일 합산 행 캡처 크게 보기">
+        <button class="shot__btn" type="button" data-shot="assets/proof/holiday-1227-row.jpg" data-cap="등급 장려금 내역 · 12-27 (연휴) 행 — 등급당 풀 2,700,323원 · 내 적립 87,588원 · 01-02 확정 예정. 위 12-28(Mon) 오늘 행은 계산 중 · 12-27 23:12 촬영" aria-label="12-27 (연휴) 3일 합산 행 수익인증 크게 보기">
           <img src="assets/proof/thumb/holiday-1227-row.jpg" alt="파이업 등급 장려금 내역 — 12-27 (연휴) 행 등급당 풀 2,700,323원, 내 적립 87,588원, 01-02 확정 예정" width="480" height="62" loading="lazy" decoding="async">
         </button>
         <figcaption>12/27 23:12 촬영 — <b>12-27 (연휴) 행</b> · 등급당 풀 <b>2,700,323원</b> · 내 적립 <b>87,588원</b> · <b>01-02 확정 예정</b>. 위 12-28(월) 오늘 행은 <b>계산 중</b>입니다.</figcaption>
       </figure>
       <figure class="myacct__figure ghd__fig">
-        <button class="shot__btn" type="button" data-shot="assets/proof/holiday-1227-grades.jpg" data-cap="12-25~27 연휴 3일 합산 등급별 1인당 — 기여 11,445원 · 베이직 4,428원 · 스타터 8,404원 · 아마추어 12,186원 · 라이징 22,303원 · 세미 프로 보너스 28,816원(모두 3일 합산). ‘함께 받는 인원’ 칸은 가림 · 12-27 23:12 촬영" aria-label="12-25~27 연휴 3일 합산 등급별 1인당 캡처 크게 보기">
+        <button class="shot__btn" type="button" data-shot="assets/proof/holiday-1227-grades.jpg" data-cap="12-25~27 연휴 3일 합산 등급별 1인당 — 기여 11,445원 · 베이직 4,428원 · 스타터 8,404원 · 아마추어 12,186원 · 라이징 22,303원 · 세미 프로 보너스 28,816원(모두 3일 합산). ‘함께 받는 인원’ 칸은 가림 · 12-27 23:12 촬영" aria-label="12-25~27 연휴 3일 합산 등급별 1인당 수익인증 크게 보기">
           <img src="assets/proof/thumb/holiday-1227-grades.jpg" alt="파이업 12-25~27 연휴 3일 합산 등급별 1인당 — 기여 11,445원, 베이직 4,428원, 스타터 8,404원, 아마추어 12,186원, 라이징 22,303원, 세미 프로 보너스 28,816원" width="480" height="203" loading="lazy" decoding="async">
         </button>
         <figcaption>12/27 23:12 촬영 — 펼침 화면의 <b>1인당</b> 금액(사흘 몫 합산). <b>‘함께 받는 인원’ 칸은 비공개로 가렸습니다.</b></figcaption>
@@ -552,15 +544,15 @@
               <tr><th scope="col">등급</th><th scope="col">12/25 촬영 화면<small>재계산 전</small></th><th scope="col">근거</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">베이직 장려금</th><td data-label="재계산 전">11,914원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-basic.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 베이직 장려금 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 11,914원" aria-label="베이직 장려금 12-24 적립 11,914원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-basic.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 베이직 장려금 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 11,914원" width="480" height="170" loading="lazy" decoding="async"></button></td></tr>
-              <tr><th scope="row">스타터 보너스</th><td data-label="재계산 전">20,429원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-starter.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 스타터 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 20,429원" aria-label="스타터 보너스 12-24 적립 20,429원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-starter.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 스타터 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 20,429원" width="480" height="109" loading="lazy" decoding="async"></button></td></tr>
-              <tr><th scope="row">아마추어 보너스</th><td data-label="재계산 전">32,904원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-amateur.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 아마추어 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 32,904원" aria-label="아마추어 보너스 12-24 적립 32,904원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-amateur.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 아마추어 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 32,904원" width="480" height="112" loading="lazy" decoding="async"></button></td></tr>
-              <tr><th scope="row">라이징 보너스</th><td data-label="재계산 전">55,612원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-rising.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 라이징 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 55,612원" aria-label="라이징 보너스 12-24 적립 55,612원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-rising.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 라이징 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 55,612원" width="480" height="137" loading="lazy" decoding="async"></button></td></tr>
-              <tr class="is-me"><th scope="row">세미 프로 보너스</th><td data-label="재계산 전">86,068원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전 · 내 계정 일치</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-semi.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 세미 프로 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 86,068원" aria-label="세미 프로 보너스 12-24 적립 86,068원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-semi.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 세미 프로 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 86,068원" width="480" height="145" loading="lazy" decoding="async"></button></td></tr>
-              <tr><th scope="row">프로 보너스</th><td data-label="재계산 전">147,705원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-pro.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 프로 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 147,705원" aria-label="프로 보너스 12-24 적립 147,705원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-pro.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 프로 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 147,705원" width="480" height="170" loading="lazy" decoding="async"></button></td></tr>
-              <tr><th scope="row">세미마스터즈 보너스</th><td data-label="재계산 전">320,290원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-semimaster.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 세미마스터즈 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 320,290원" aria-label="세미마스터즈 보너스 12-24 적립 320,290원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-semimaster.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 세미마스터즈 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 320,290원" width="480" height="156" loading="lazy" decoding="async"></button></td></tr>
-              <tr><th scope="row">마스터즈 보너스</th><td data-label="재계산 전">605,858원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-master.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 마스터즈 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 605,858원" aria-label="마스터즈 보너스 12-24 적립 605,858원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-master.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 마스터즈 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 605,858원" width="480" height="165" loading="lazy" decoding="async"></button></td></tr>
-              <tr><th scope="row">프로마스터즈 보너스</th><td data-label="재계산 전">3,196,699원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-pm.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 프로마스터즈 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 3,196,699원" aria-label="프로마스터즈 보너스 12-24 적립 3,196,699원 캡처 크게 보기"><img src="assets/proof/thumb/grade-1224-pm.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 프로마스터즈 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 3,196,699원" width="480" height="157" loading="lazy" decoding="async"></button></td></tr>
+              <tr><th scope="row">베이직 장려금</th><td data-label="재계산 전">11,914원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-basic.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 베이직 장려금 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 11,914원" aria-label="베이직 장려금 12-24 적립 11,914원 수익인증 크게 보기"><img src="assets/proof/thumb/grade-1224-basic.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 베이직 장려금 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 11,914원" width="480" height="170" loading="lazy" decoding="async"></button></td></tr>
+              <tr><th scope="row">스타터 보너스</th><td data-label="재계산 전">20,429원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-starter.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 스타터 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 20,429원" aria-label="스타터 보너스 12-24 적립 20,429원 수익인증 크게 보기"><img src="assets/proof/thumb/grade-1224-starter.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 스타터 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 20,429원" width="480" height="109" loading="lazy" decoding="async"></button></td></tr>
+              <tr><th scope="row">아마추어 보너스</th><td data-label="재계산 전">32,904원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-amateur.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 아마추어 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 32,904원" aria-label="아마추어 보너스 12-24 적립 32,904원 수익인증 크게 보기"><img src="assets/proof/thumb/grade-1224-amateur.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 아마추어 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 32,904원" width="480" height="112" loading="lazy" decoding="async"></button></td></tr>
+              <tr><th scope="row">라이징 보너스</th><td data-label="재계산 전">55,612원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-rising.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 라이징 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 55,612원" aria-label="라이징 보너스 12-24 적립 55,612원 수익인증 크게 보기"><img src="assets/proof/thumb/grade-1224-rising.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 라이징 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 55,612원" width="480" height="137" loading="lazy" decoding="async"></button></td></tr>
+              <tr class="is-me"><th scope="row">세미 프로 보너스</th><td data-label="재계산 전">86,068원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전 · 내 계정 일치</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-semi.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 세미 프로 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 86,068원" aria-label="세미 프로 보너스 12-24 적립 86,068원 수익인증 크게 보기"><img src="assets/proof/thumb/grade-1224-semi.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 세미 프로 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 86,068원" width="480" height="145" loading="lazy" decoding="async"></button></td></tr>
+              <tr><th scope="row">프로 보너스</th><td data-label="재계산 전">147,705원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-pro.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 프로 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 147,705원" aria-label="프로 보너스 12-24 적립 147,705원 수익인증 크게 보기"><img src="assets/proof/thumb/grade-1224-pro.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 프로 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 147,705원" width="480" height="170" loading="lazy" decoding="async"></button></td></tr>
+              <tr><th scope="row">세미마스터즈 보너스</th><td data-label="재계산 전">320,290원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-semimaster.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 세미마스터즈 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 320,290원" aria-label="세미마스터즈 보너스 12-24 적립 320,290원 수익인증 크게 보기"><img src="assets/proof/thumb/grade-1224-semimaster.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 세미마스터즈 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 320,290원" width="480" height="156" loading="lazy" decoding="async"></button></td></tr>
+              <tr><th scope="row">마스터즈 보너스</th><td data-label="재계산 전">605,858원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-master.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 마스터즈 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 605,858원" aria-label="마스터즈 보너스 12-24 적립 605,858원 수익인증 크게 보기"><img src="assets/proof/thumb/grade-1224-master.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 마스터즈 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 605,858원" width="480" height="165" loading="lazy" decoding="async"></button></td></tr>
+              <tr><th scope="row">프로마스터즈 보너스</th><td data-label="재계산 전">3,196,699원</td><td data-label="근거" class="g24__ev"><span class="g24__src">12/25 오전 · 재계산 전</span><button class="shot__btn g24__shot" type="button" data-shot="assets/proof/grade-1224-pm.jpg" data-cap="12/25 오전 촬영분(재계산 전) · 프로마스터즈 보너스 · 12-24(Thu) 등급당 풀 2,588,768원 · 내 적립 3,196,699원" aria-label="프로마스터즈 보너스 12-24 적립 3,196,699원 수익인증 크게 보기"><img src="assets/proof/thumb/grade-1224-pm.jpg" alt="12/25 오전 촬영분(재계산 전) 파이업 프로마스터즈 보너스 등급 장려금 내역 — 12-24(Thu) 등급당 풀 2,588,768원, 내 적립 3,196,699원" width="480" height="157" loading="lazy" decoding="async"></button></td></tr>
             </tbody>
           </table>
         </div>
@@ -578,13 +570,13 @@
         <p class="gwhy__note">12-23 → 12-24 하루 사이의 실제 변동입니다. 12-24는 요근래 역대급 매출일 예시이고, 장려금은 그날 회사 매출과 인원에 따라 매일 달라지며 회사는 금액을 보장하지 않습니다.</p>
       </div>
 
-      <p class="toptier__note"><b>금액은 보장이 아닙니다.</b> 위 표·캡처는 12-24(목) 요근래 역대급 매출일 기준 예시이고, 그날 회사 매출과 등급·인원에 따라 1인당 적립이 매일 달라지며 회사는 금액을 보장하지 않습니다.<br>화면 금액은 출금 전 적립액이라 실제 입금은 3.3% 원천징수 후 금액이고, 시작 등급인 베이직은 누적 35만 원에서 지급이 멈춥니다.</p>
+      <p class="toptier__note"><b>금액은 보장이 아닙니다.</b> 위 표·수익인증은 12-24(목) 요근래 역대급 매출일 기준 예시이고, 그날 회사 매출과 등급·인원에 따라 1인당 적립이 매일 달라지며 회사는 금액을 보장하지 않습니다.<br>화면 금액은 출금 전 적립액이라 실제 입금은 3.3% 원천징수 후 금액이고, 시작 등급인 베이직은 누적 35만 원에서 지급이 멈춥니다.</p>
     </section>
       </div>
     </details>
 
     <details class="fold fold--gallery" id="galleryFold">
-      <summary>실제 캡처 71장 전체 보기 — 적립 24장 · 통장 입금 34장</summary>
+      <summary>실제 수익인증 71장 전체 보기 — 적립 24장 · 통장 입금 34장</summary>
       <div class="fold__body fold__body--gallery">
     <div class="proof__switch" role="tablist" aria-label="인증 종류">
       <button class="proof__tab is-active" id="ptab-earn" role="tab" aria-selected="true" aria-controls="proofEarn" data-set="earn" type="button">
@@ -615,7 +607,7 @@
           <figcaption><b>크리에이터 계정</b><span>누계 1,011,310원</span></figcaption>
         </figure>
         <figure class="shot">
-          <button class="shot__btn" type="button" data-shot="assets/proof/earn-22.jpg" data-cap="일별 내 적립 · 10-17~12-11 · 12-10 18,915원 · 12-09 18,474원 · 12-06 26,839원" aria-label="일별 내 적립 내역 캡처 크게 보기">
+          <button class="shot__btn" type="button" data-shot="assets/proof/earn-22.jpg" data-cap="일별 내 적립 · 10-17~12-11 · 12-10 18,915원 · 12-09 18,474원 · 12-06 26,839원" aria-label="일별 내 적립 내역 수익인증 크게 보기">
             <img src="assets/proof/thumb/earn-22.jpg" alt="파이업 일별 내 적립 — 12-10 18,915원, 12-09 18,474원, 12-06 26,839원" width="480" height="1044" loading="lazy" decoding="async">
           </button>
           <figcaption><b>일별 내 적립</b><span>12-10 18,915원</span></figcaption>
@@ -627,73 +619,73 @@
           <figcaption><b>크리에이터 계정</b><span>누계 90,227원</span></figcaption>
         </figure>
         <figure class="shot">
-          <button class="shot__btn" type="button" data-shot="assets/proof/earn-01.jpg" data-cap="등급 장려금 내역 · 누계 2,197,249원 (확정 1,597,165 · 대기 600,084)" aria-label="등급 장려금 내역 캡처 크게 보기">
+          <button class="shot__btn" type="button" data-shot="assets/proof/earn-01.jpg" data-cap="등급 장려금 내역 · 누계 2,197,249원 (확정 1,597,165 · 대기 600,084)" aria-label="등급 장려금 내역 수익인증 크게 보기">
             <img src="assets/proof/thumb/earn-01.jpg" alt="파이업 등급 장려금 내역 — 여태 받은 장려금 누계 2,197,249원(확정 1,597,165원·대기 600,084원)" width="466" height="753" loading="lazy" decoding="async">
           </button>
           <figcaption><b>등급 장려금 내역</b><span>누계 2,197,249원</span></figcaption>
         </figure>
         <figure class="shot shot--wide">
-          <button class="shot__btn" type="button" data-shot="assets/proof/earn-02.jpg" data-cap="일별 등급당 풀·내 적립 · 누계 15,365,842원 (확정 13,611,791 · 대기 1,754,051)" aria-label="일별 등급 장려금 내역 캡처 크게 보기">
+          <button class="shot__btn" type="button" data-shot="assets/proof/earn-02.jpg" data-cap="일별 등급당 풀·내 적립 · 누계 15,365,842원 (확정 13,611,791 · 대기 1,754,051)" aria-label="일별 등급 장려금 내역 수익인증 크게 보기">
             <img src="assets/proof/thumb/earn-02.jpg" alt="파이업 일별 등급당 풀과 내 적립 — 누계 15,365,842원" width="480" height="298" loading="lazy" decoding="async">
           </button>
           <figcaption><b>일별 등급당 풀 · 내 적립</b><span>누계 15,365,842원</span></figcaption>
         </figure>
         <figure class="shot">
-          <button class="shot__btn" type="button" data-shot="assets/proof/earn-03.jpg" data-cap="기여 장려금 236명 · 1인당 5,885원 · 누계 232,534원 (확정 198,938 · 대기 33,596)" aria-label="기여 장려금 내역 캡처 크게 보기">
+          <button class="shot__btn" type="button" data-shot="assets/proof/earn-03.jpg" data-cap="기여 장려금 236명 · 1인당 5,885원 · 누계 232,534원 (확정 198,938 · 대기 33,596)" aria-label="기여 장려금 내역 수익인증 크게 보기">
             <img src="assets/proof/thumb/earn-03.jpg" alt="파이업 기여 장려금 내역 — 236명이 1인당 5,885원, 누계 232,534원" width="480" height="758" loading="lazy" decoding="async">
           </button>
           <figcaption><b>기여 장려금 236명</b><span>1인당 5,885원</span></figcaption>
         </figure>
         <figure class="shot shot--wide">
-          <button class="shot__btn" type="button" data-shot="assets/proof/earn-04.jpg" data-cap="등급별 1인당 지급액 — 기여 236명 5,885원 · 베이직 400명 3,472원 · 스타터 151명 9,199원 · 누계 432,419원" aria-label="등급별 지급액 내역 캡처 크게 보기">
+          <button class="shot__btn" type="button" data-shot="assets/proof/earn-04.jpg" data-cap="등급별 1인당 지급액 — 기여 236명 5,885원 · 베이직 400명 3,472원 · 스타터 151명 9,199원 · 누계 432,419원" aria-label="등급별 지급액 내역 수익인증 크게 보기">
             <img src="assets/proof/thumb/earn-04.jpg" alt="파이업 등급별 1인당 지급액 — 기여·베이직·스타터 장려금과 누계 432,419원" width="480" height="300" loading="lazy" decoding="async">
           </button>
           <figcaption><b>등급별 내역</b><span>누계 432,419원</span></figcaption>
         </figure>
         <figure class="shot">
-          <button class="shot__btn" type="button" data-shot="assets/proof/earn-05.jpg" data-cap="일별 내 적립 · 누계 277,945원 (확정 195,958 · 대기 81,987)" aria-label="일별 내 적립 내역 캡처 크게 보기">
+          <button class="shot__btn" type="button" data-shot="assets/proof/earn-05.jpg" data-cap="일별 내 적립 · 누계 277,945원 (확정 195,958 · 대기 81,987)" aria-label="일별 내 적립 내역 수익인증 크게 보기">
             <img src="assets/proof/thumb/earn-05.jpg" alt="파이업 일별 내 적립 — 누계 277,945원" width="480" height="839" loading="lazy" decoding="async">
           </button>
           <figcaption><b>일별 내 적립</b><span>누계 277,945원</span></figcaption>
         </figure>
         <figure class="shot">
-          <button class="shot__btn" type="button" data-shot="assets/proof/earn-06.jpg" data-cap="기여 장려금 토·일 인정 229명 · 6,478원 · 누계 251,845원" aria-label="주말 기여 장려금 내역 캡처 크게 보기">
+          <button class="shot__btn" type="button" data-shot="assets/proof/earn-06.jpg" data-cap="기여 장려금 토·일 인정 229명 · 6,478원 · 누계 251,845원" aria-label="주말 기여 장려금 내역 수익인증 크게 보기">
             <img src="assets/proof/thumb/earn-06.jpg" alt="파이업 기여 장려금 토·일 인정 — 229명 6,478원, 누계 251,845원" width="480" height="758" loading="lazy" decoding="async">
           </button>
           <figcaption><b>기여 장려금 229명</b><span>1인당 6,478원</span></figcaption>
         </figure>
         <figure class="shot">
-          <button class="shot__btn" type="button" data-shot="assets/proof/earn-07.jpg" data-cap="기여 장려금 231명 · 5,925원 · 누계 241,813원 (확정 201,098 · 대기 40,715)" aria-label="기여 장려금 231명 내역 캡처 크게 보기">
+          <button class="shot__btn" type="button" data-shot="assets/proof/earn-07.jpg" data-cap="기여 장려금 231명 · 5,925원 · 누계 241,813원 (확정 201,098 · 대기 40,715)" aria-label="기여 장려금 231명 내역 수익인증 크게 보기">
             <img src="assets/proof/thumb/earn-07.jpg" alt="파이업 기여 장려금 231명 — 1인당 5,925원, 누계 241,813원" width="480" height="758" loading="lazy" decoding="async">
           </button>
           <figcaption><b>기여 장려금 231명</b><span>1인당 5,925원</span></figcaption>
         </figure>
         <figure class="shot">
-          <button class="shot__btn" type="button" data-shot="assets/proof/earn-08.jpg" data-cap="등급별 1인당 지급액 상세 — 기여 5,629원 · 베이직 3,050원 · 스타터 8,101원 · 아마추어 15,371원 · 라이징 39,966원" aria-label="등급별 1인당 지급액 상세 캡처 크게 보기">
+          <button class="shot__btn" type="button" data-shot="assets/proof/earn-08.jpg" data-cap="등급별 1인당 지급액 상세 — 기여 5,629원 · 베이직 3,050원 · 스타터 8,101원 · 아마추어 15,371원 · 라이징 39,966원" aria-label="등급별 1인당 지급액 상세 수익인증 크게 보기">
             <img src="assets/proof/thumb/earn-08.jpg" alt="파이업 등급별 1인당 지급액 — 기여·베이직·스타터·아마추어·라이징 보너스" width="480" height="633" loading="lazy" decoding="async">
           </button>
           <figcaption><b>등급별 1인당 지급액</b><span>기여~라이징 보너스</span></figcaption>
         </figure>
         <figure class="shot shot--wide">
-          <button class="shot__btn" type="button" data-shot="assets/proof/earn-09.jpg" data-cap="11-03~11-30 전체 합계 · 누계 249,345원 (확정 167,556 · 대기 81,789)" aria-label="월 전체 합계 내역 캡처 크게 보기">
+          <button class="shot__btn" type="button" data-shot="assets/proof/earn-09.jpg" data-cap="11-03~11-30 전체 합계 · 누계 249,345원 (확정 167,556 · 대기 81,789)" aria-label="월 전체 합계 내역 수익인증 크게 보기">
             <img src="assets/proof/thumb/earn-09.jpg" alt="파이업 11월 전체 합계 — 누계 249,345원" width="480" height="349" loading="lazy" decoding="async">
           </button>
           <figcaption><b>월 전체 합계</b><span>누계 249,345원</span></figcaption>
         </figure>
         <figure class="shot shot--wide">
-          <button class="shot__btn" type="button" data-shot="assets/proof/earn-10.jpg" data-cap="누계 14,561,388원 (확정 13,396,959 · 대기 1,164,429)" aria-label="누계 14,561,388원 내역 캡처 크게 보기">
+          <button class="shot__btn" type="button" data-shot="assets/proof/earn-10.jpg" data-cap="누계 14,561,388원 (확정 13,396,959 · 대기 1,164,429)" aria-label="누계 14,561,388원 내역 수익인증 크게 보기">
             <img src="assets/proof/thumb/earn-10.jpg" alt="파이업 적립 누계 14,561,388원 화면" width="480" height="314" loading="lazy" decoding="async">
           </button>
           <figcaption><b>적립 누계</b><span>14,561,388원</span></figcaption>
         </figure>
         <figure class="shot">
-          <button class="shot__btn" type="button" data-shot="assets/proof/earn-11.jpg" data-cap="10-27~11-26 전체 합계 659,461원 · 일별 내 적립" aria-label="10-27~11-26 합계 내역 캡처 크게 보기">
+          <button class="shot__btn" type="button" data-shot="assets/proof/earn-11.jpg" data-cap="10-27~11-26 전체 합계 659,461원 · 일별 내 적립" aria-label="10-27~11-26 합계 내역 수익인증 크게 보기">
             <img src="assets/proof/thumb/earn-11.jpg" alt="파이업 10-27~11-26 전체 합계 659,461원" width="480" height="1039" loading="lazy" decoding="async">
           </button>
           <figcaption><b>월 전체 합계</b><span>659,461원</span></figcaption>
         </figure>
         <figure class="shot">
-          <button class="shot__btn" type="button" data-shot="assets/proof/earn-12.jpg" data-cap="누계 242,448원 (확정 185,748 · 대기 56,700)" aria-label="누계 242,448원 내역 캡처 크게 보기">
+          <button class="shot__btn" type="button" data-shot="assets/proof/earn-12.jpg" data-cap="누계 242,448원 (확정 185,748 · 대기 56,700)" aria-label="누계 242,448원 내역 수익인증 크게 보기">
             <img src="assets/proof/thumb/earn-12.jpg" alt="파이업 적립 누계 242,448원 화면" width="480" height="823" loading="lazy" decoding="async">
           </button>
           <figcaption><b>적립 누계</b><span>242,448원</span></figcaption>
@@ -729,13 +721,13 @@
           <figcaption><b>크리에이터 계정</b><span>누계 123,636원</span></figcaption>
         </figure>
         <figure class="shot shot--full">
-          <button class="shot__btn" type="button" data-shot="assets/proof/earn-18.jpg" data-cap="12-06 등급별 1인당 정산 — 기여 5,753원(236명) · 베이직 2,999원(458명) · 스타터 6,726원(203명)" aria-label="12-06 등급별 1인당 정산표 캡처 크게 보기">
+          <button class="shot__btn" type="button" data-shot="assets/proof/earn-18.jpg" data-cap="12-06 등급별 1인당 정산 — 기여 5,753원(236명) · 베이직 2,999원(458명) · 스타터 6,726원(203명)" aria-label="12-06 등급별 1인당 정산표 수익인증 크게 보기">
             <img src="assets/proof/thumb/earn-18.jpg" alt="파이업 12-06 등급별 1인당 정산표 — 기여 5,753원·베이직 2,999원·스타터 6,726원" width="480" height="758" loading="lazy" decoding="async">
           </button>
           <figcaption><b>12-06 등급별 정산</b><span>1인당 2,999~6,726원</span></figcaption>
         </figure>
         <figure class="shot shot--wide">
-          <button class="shot__btn" type="button" data-shot="assets/proof/toptier-1212.jpg" data-cap="최고 달성 등급 크리에이터의 등급 장려금 내역 · 2026-10-07~12-12 누적 24,434,807원(확정 21,496,865 · 대기 2,937,942) · 하루 적립 520,434~730,837원 · 12-12 이전 캡처" aria-label="최고 달성 등급 등급 장려금 화면 크게 보기">
+          <button class="shot__btn" type="button" data-shot="assets/proof/toptier-1212.jpg" data-cap="최고 달성 등급 크리에이터의 등급 장려금 내역 · 2026-10-07~12-12 누적 24,434,807원(확정 21,496,865 · 대기 2,937,942) · 하루 적립 520,434~730,837원 · 12-12 이전 촬영" aria-label="최고 달성 등급 등급 장려금 화면 크게 보기">
             <img src="assets/proof/toptier-1212.jpg" alt="파이업 등급 장려금 내역 — 2026-10-07~12-12 누적 24,434,807원(확정 21,496,865원·대기 2,937,942원), 12-11 520,434원·12-06 730,837원 적립 화면" width="480" height="338" loading="lazy" decoding="async">
           </button>
           <figcaption><b>최고 등급 누적 (12-12)</b><span>24,434,807원</span></figcaption>
@@ -856,25 +848,25 @@
           <figcaption><b>카카오뱅크 알림</b><span>입금 106,370원</span></figcaption>
         </figure>
         <figure class="shot shot--wide">
-          <button class="shot__btn" type="button" data-shot="assets/proof/deposit-01.jpg" data-cap="카카오뱅크 입금 알림 29,010원 · 주식회사 제이비엠파 → 입출금통장(4652)" aria-label="카카오뱅크 입금 알림 캡처 크게 보기">
+          <button class="shot__btn" type="button" data-shot="assets/proof/deposit-01.jpg" data-cap="카카오뱅크 입금 알림 29,010원 · 주식회사 제이비엠파 → 입출금통장(4652)" aria-label="카카오뱅크 입금 알림 수익인증 크게 보기">
             <img src="assets/proof/thumb/deposit-01.jpg" alt="카카오뱅크 입금 알림 — 주식회사 제이비엠파에서 29,010원 입금" width="480" height="255" loading="lazy" decoding="async">
           </button>
           <figcaption><b>카카오뱅크</b><span>입금 29,010원</span></figcaption>
         </figure>
         <figure class="shot shot--wide">
-          <button class="shot__btn" type="button" data-shot="assets/proof/deposit-02.jpg" data-cap="입금 +290,100원 · 2026.11.27 14:34:05 · 전자금융" aria-label="290,100원 입금 상세 캡처 크게 보기">
+          <button class="shot__btn" type="button" data-shot="assets/proof/deposit-02.jpg" data-cap="입금 +290,100원 · 2026.11.27 14:34:05 · 전자금융" aria-label="290,100원 입금 상세 수익인증 크게 보기">
             <img src="assets/proof/thumb/deposit-02.jpg" alt="거래내역상세 — 주식회사 제이비엠파 +290,100원 입금" width="480" height="462" loading="lazy" decoding="async">
           </button>
           <figcaption><b>거래내역상세</b><span>+290,100원</span></figcaption>
         </figure>
         <figure class="shot shot--wide">
-          <button class="shot__btn" type="button" data-shot="assets/proof/deposit-03.jpg" data-cap="일반입금 145,050원 · 2026.11.27 14:34:07" aria-label="145,050원 입금 내역 캡처 크게 보기">
+          <button class="shot__btn" type="button" data-shot="assets/proof/deposit-03.jpg" data-cap="일반입금 145,050원 · 2026.11.27 14:34:07" aria-label="145,050원 입금 내역 수익인증 크게 보기">
             <img src="assets/proof/thumb/deposit-03.jpg" alt="주식회사 제이비엠파 일반입금 145,050원 내역" width="480" height="602" loading="lazy" decoding="async">
           </button>
           <figcaption><b>일반입금</b><span>145,050원</span></figcaption>
         </figure>
         <figure class="shot shot--wide">
-          <button class="shot__btn" type="button" data-shot="assets/proof/deposit-04.jpg" data-cap="우리은행 입금 +19,340원 · 2026.11.20 14:19:18" aria-label="우리은행 19,340원 입금 캡처 크게 보기">
+          <button class="shot__btn" type="button" data-shot="assets/proof/deposit-04.jpg" data-cap="우리은행 입금 +19,340원 · 2026.11.20 14:19:18" aria-label="우리은행 19,340원 입금 수익인증 크게 보기">
             <img src="assets/proof/thumb/deposit-04.jpg" alt="우리은행 입금 내역 — 우리주식회사 제이비엠파 +19,340원" width="480" height="273" loading="lazy" decoding="async">
           </button>
           <figcaption><b>우리은행</b><span>+19,340원</span></figcaption>
@@ -956,7 +948,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="15" height="15"><path d="M6 9l6 6 6-6"/></svg>
         </button>
       </div>
-    <p class="proof__note">캡처는 앱·통장 화면을 그대로 옮긴 것입니다. 적립은 바로 현금이 아니라 <b>확정 → 출금 신청 → 다음 주 금요일 입금</b> 순서로 들어옵니다.</p>
+    <p class="proof__note">수익인증은 앱·통장 화면을 그대로 옮긴 것입니다. 적립은 바로 현금이 아니라 <b>확정 → 출금 신청 → 다음 주 금요일 입금</b> 순서로 들어옵니다.</p>
       </div>
     </details>
 
@@ -1484,16 +1476,16 @@
       <a class="sticky-cta__primary" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-kind="signup" data-ga-pos="sticky-signup">
         가입 링크로 시작하기 <span>무료 가입 · 세트 365,000원</span>
       </a>
-      <a class="sticky-cta__ghost" href="#proof" data-ga-cta data-ga-kind="proof" data-ga-pos="sticky-proof">캡처 보기</a>
+      <a class="sticky-cta__ghost" href="#proof" data-ga-cta data-ga-kind="proof" data-ga-pos="sticky-proof">수익인증 보기</a>
     </div>
     <p class="sticky-cta__sub"><a href="https://open.kakao.com/o/sr7rZGVi" target="_blank" rel="noopener noreferrer" data-ga-cta data-ga-kind="kakao" data-ga-pos="sticky-bar">카톡으로 질문하기</a></p>
   </div>
 
   <footer class="app-footer">
     <p class="disclaimer">
-      <strong>제품 가격 기준일 2026년 11월 27일 · 적립 캡처 2026년 12월 27일 · 총 수익 1,687,541원 2026년 12월 31일 기준 · 등급별 적립 사례 2026년 12월 24일 · 연휴 3일 합산 2026년 12월 25~27일.</strong>
+      <strong>제품 가격 기준일 2026년 11월 27일 · 적립 수익인증 2026년 12월 27일 · 총 수익 1,687,541원 2026년 12월 31일 기준 · 등급별 적립 사례 2026년 12월 24일 · 연휴 3일 합산 2026년 12월 25~27일.</strong>
       가격·구성은 파이업 판매 페이지에서, 적립 구조·등급표·정산 일정은 운영 원칙과 크리에이터 안내에서 확인해 옮겼습니다.
-      캡처에는 제 계정과 다른 크리에이터 계정이 섞여 있어 계정·조회 기간에 따라 금액이 다릅니다.
+      수익인증에는 제 계정과 다른 크리에이터 계정이 섞여 있어 계정·조회 기간에 따라 금액이 다릅니다.
       장려금은 플랫폼 전체 매출과 인원에 따라 매일 달라지고 회사가 금액을 보장하지 않으며, 어떤 상품도 투자·금융상품이 아닙니다.
       룰루뷰는 ㈜라콘의 브랜드이고 판매·결제·환불은 ㈜제이비엠파트너스가 처리합니다. 화장품은 의약품이 아니며, 제품 효능은 제품 표시 기준입니다.
     </p>
@@ -1509,7 +1501,7 @@
     <p class="footer-meta">
       <span>기준일 <time id="dataDate" datetime="2026-12-31">2026-12-31</time></span>
       <span aria-hidden="true">·</span>
-      <span>v<span id="appVersion">3.1.4</span></span>
+      <span>v<span id="appVersion">3.1.5</span></span>
       <span aria-hidden="true">·</span>
       <span>입력값은 기기 안에만 저장됩니다</span>
     </p>
@@ -1520,7 +1512,7 @@
     </footer>
 </div>
 
-<!-- 실적 캡처 라이트박스 -->
+<!-- 실적 수익인증 라이트박스 -->
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxCap">
   <div class="lightbox__bar">
     <span class="lightbox__cap" id="lightboxCap"></span>
@@ -1532,11 +1524,11 @@
     <img id="lightboxImg" alt="" decoding="async">
   </div>
   <div class="lightbox__foot">
-    <button class="lightbox__nav" id="lightboxPrev" type="button" aria-label="이전 캡처">
+    <button class="lightbox__nav" id="lightboxPrev" type="button" aria-label="이전 수익인증">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M15 5l-7 7 7 7"/></svg>
     </button>
     <span class="lightbox__pos" id="lightboxPos">1 / 12</span>
-    <button class="lightbox__nav" id="lightboxNext" type="button" aria-label="다음 캡처">
+    <button class="lightbox__nav" id="lightboxNext" type="button" aria-label="다음 수익인증">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M9 5l7 7-7 7"/></svg>
     </button>
     <button class="lightbox__esc" id="lightboxClose2" type="button">닫기</button>
@@ -1549,8 +1541,8 @@
   </div>
 </noscript>
 
-<script src="config.js?v=3.1.4"></script>
-<script src="app.js?v=3.1.4"></script>
+<script src="config.js?v=3.1.5"></script>
+<script src="app.js?v=3.1.5"></script>
 <script src="../pk-theme.js" defer></script>
 <script>
 /* pk-enhance/v3 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치

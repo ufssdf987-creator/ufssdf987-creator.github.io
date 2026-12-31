@@ -2350,7 +2350,7 @@ html { scroll-padding-top: 58px; }
   color: var(--ink-3);
 }
 
-/* v2.1.3 — 히어로 첫 버튼: 실제 캡처 먼저 보기 (GA4: 캡처 보기 클릭 > 가입 클릭)
+/* v2.1.3 — 히어로 첫 버튼: 수익인증 먼저 보기 (GA4: 캡처 보기 클릭 > 가입 클릭)
    카카오·바로 가입 버튼과 같은 높이·모서리로 맞추되, 테두리만 있는 소프트 톤 */
 .hero__capture {
   box-sizing: border-box;
@@ -3281,7 +3281,7 @@ html .hero__after a:focus-visible { outline: 2px solid var(--hero-alt-ring-hi); 
 
 /* ══════════════════════════════════════════════════════════════
    v2.1.4 (2026-12-29) — 히어로 CTA 위계 재배치
-   · 1차(골드) 추천 가입 링크 → 추천 링크 고지 한 줄 → 2차 실제 캡처 → 3차 카톡 상담
+   · 1차(골드) 추천 가입 링크 → 추천 링크 고지 한 줄 → 2차 수익인증 보기 → 3차 카톡 상담
    · 390px에서 긴 1차 문구는 두 줄로 균형 있게 줄바꿈, 나머지 두 버튼은 한 줄 유지
    ══════════════════════════════════════════════════════════════ */
 html .hero-cta { margin: 18px 0 8px; }
@@ -3805,6 +3805,8 @@ html .fold__body > section:last-child { margin-bottom: 0; }
    · P3 접힘선 위에 실제 입금 캡처 1장(.hero-proof)
    · P4 상단 크롬(헤더+고정 내비) 118px → ≤92px · 히어로 여백 축소
    · P5 하단 고정 바: 가입(1차) + 캡처 보기(2차) + 카톡(3차 작은 링크)
+   ※ v3.1.5 (2026-12-31): P3 의 히어로 입금 캡처 1장(.hero-proof) 제거 — 첫 화면은
+     H1 → 1줄 리드 → 3줄 요약 → CTA 한 쌍 → 큰 숫자 3개 순서(캡처는 아래 #proof 갤러리에 유지)
    ══════════════════════════════════════════════════════════════ */
 
 /* P4 — 상단 헤더·고정 내비 높이 축소 */
@@ -3858,24 +3860,8 @@ html .hero-cta.hero-cta--pair .hero__capture { margin: 0; padding: 10px 12px; bo
   html .hero-cta.hero-cta--pair .hero__capture { flex: 1 1 0; }
 }
 
-/* P3 — 접힘선 위 실제 입금 캡처 1장 */
-html .hero-proof { max-width: 560px; margin: 6px 0 2px; padding: 0; }
-html .hero-proof__btn {
-  display: block; width: 100%; margin: 0; padding: 0;
-  border: 1px solid var(--line); border-radius: 13px;
-  background: var(--surface); cursor: zoom-in;
-  aspect-ratio: 480 / 153; overflow: hidden;
-  box-shadow: var(--shadow-s);
-}
-html .hero-proof__btn::after { content: none; }
-html .hero-proof__btn img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-html .hero-proof__btn:hover img, html .hero-proof__btn:focus-visible img { transform: scale(1.015); }
-html .hero-proof__btn:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
-html .hero-proof figcaption { margin: 4px 0 0; font-size: 10.8px; line-height: 1.35; font-weight: 700; color: var(--ink-3); text-align: center; }
-@media (max-width: 600px) {
-  html .hero-proof { max-width: none; }
-}
-html .hero--v3 .big3__cap { margin: 6px 0 5px; }
+/* P3 — (v3.1.5 제거) 접힘선 위 입금 캡처 1장(.hero-proof)은 첫 화면에서 뺐다 — 아래 #proof 갤러리에 유지 */
+html .hero--v3 .big3__cap { margin: 8px 0 5px; }
 
 /* P5 — 하단 고정 바: 가입(1차) + 캡처 보기(2차) + 카톡(3차 링크) */
 html .sticky-cta { padding: 7px max(12px, env(safe-area-inset-left)) 6px; }
