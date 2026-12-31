@@ -129,7 +129,7 @@
     dep: 0,
     kid: 0,
     dayWithheld: 0,
-    year: 2026,
+    year: 2027,
     withholdingException: false
   };
 
@@ -473,15 +473,15 @@
     var yNote = $('#yearNote');
     if (yNote) {
       yNote.innerHTML = y === 2027
-        ? '<strong>2027년 기준</strong>입니다. 최저임금 <strong>10,700원</strong>, 국민연금 <strong>5.0%</strong>(총 10%), 건강보험 3.595%(7.19% 동결), 장기요양 <strong>0.4997%</strong>(0.9994%·건보료의 13.90%), 고용보험 0.9%(1.8% 동결), 인적용역 원천징수 <strong>2.2%</strong>(예외 업종 3.3%)를 적용합니다.'
-        : '<strong>2026년 기준</strong>입니다. 2027년 1월분부터 국민연금 <strong>5.0%</strong>(총 10%)·장기요양 <strong>0.4997%</strong>(건보료의 13.90%)·최저임금 <strong>10,700원</strong>, 인적용역 원천징수 <strong>2.2%</strong>(예외 3.3%)가 적용됩니다 — 위 기준 연도를 2027로 바꿔 보세요.';
+        ? '<strong>2027년 기준</strong>입니다. 최저임금 <strong>10,700원</strong>, 국민연금 <strong>5.0%</strong>(총 10%), 건강보험 3.595%(7.19% 동결), 장기요양 <strong>0.4997%</strong>(0.9994%·건보료의 13.90%), 고용보험 <strong>1.0%</strong>(2.0%, 대통령령 제37053호), 인적용역 원천징수 <strong>2.2%</strong>(예외 업종 3.3%)를 적용합니다.'
+        : '<strong>2026년 기준</strong>입니다. 2027년 1월분부터 국민연금 <strong>5.0%</strong>(총 10%)·장기요양 <strong>0.4997%</strong>(건보료의 13.90%)·고용보험 <strong>1.0%</strong>(총 2.0%)·최저임금 <strong>10,700원</strong>, 인적용역 원천징수 <strong>2.2%</strong>(예외 3.3%)가 적용됩니다 — 위 기준 연도를 2027로 바꿔 보세요.';
     }
     var excRow = $('#withholdingExceptionRow');
     if (excRow) excRow.hidden = y !== 2027;
     if (el.excInput) el.excInput.checked = !!state.withholdingException;
     var rateNote = $('#rateNote');
     if (rateNote) {
-      rateNote.textContent = '근로자 부담: 국민연금 ' + pct(S.npsRate, 2) + '(총 ' + pct(S.npsRate * 2, 1) + ') · 건강보험 ' + pct(S.healthRate, 3) + '(7.19% 동결) · 장기요양 ' + pct(S.ltcRate, 4) + '(건보료의 ' + (y === 2027 ? '13.90%' : '13.14%') + ') · 고용보험 0.9%';
+      rateNote.textContent = '근로자 부담: 국민연금 ' + pct(S.npsRate, 2) + '(총 ' + pct(S.npsRate * 2, 1) + ') · 건강보험 ' + pct(S.healthRate, 3) + '(7.19% 동결) · 장기요양 ' + pct(S.ltcRate, 4) + '(건보료의 ' + (y === 2027 ? '13.90%' : '13.14%') + ') · 고용보험 ' + (y === 2027 ? '1.0%' : '0.9%');
     }
   }
 

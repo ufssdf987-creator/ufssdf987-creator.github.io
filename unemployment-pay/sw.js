@@ -5,7 +5,7 @@
  */
 'use strict';
 
-var VERSION = '1.0.2';
+var VERSION = '1.1.1';
 var CACHE_NAME = 'unemppay-v' + VERSION;
 var CORE_ASSETS = [
   './',

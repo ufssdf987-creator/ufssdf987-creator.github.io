@@ -93,10 +93,10 @@
       minMonthlyHours: 60        // 월 60시간 미만(초단시간)은 가입 대상 아님
     },
 
-    /* 연도별 4대보험 근로자 부담률 (2027년 1월분부터 국민연금 10%·장기요양 0.9994%) */
+    /* 연도별 4대보험 근로자 부담률 (2027년 1월분부터 국민연금 10%·장기요양 0.9994%·고용보험 1.0%, 대통령령 제37053호) */
     socialByYear: {
       2026: { npsRate: 0.0475, healthRate: 0.03595, ltcRate: 0.004724, employmentRate: 0.009 },
-      2027: { npsRate: 0.05, healthRate: 0.03595, ltcRate: 0.004997, employmentRate: 0.009 }
+      2027: { npsRate: 0.05, healthRate: 0.03595, ltcRate: 0.004997, employmentRate: 0.010 }
     },
 
     taxBrackets: [

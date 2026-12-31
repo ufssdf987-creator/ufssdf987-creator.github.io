@@ -422,7 +422,7 @@
       lines.push('지역 소득분은 소득월액 28만원 이하라 하한 보험료 20,160원으로 계산했습니다.');
     }
     if (reg.capped) {
-      lines.push('지역 보험료는 월 상한 4,591,740원을 넘지 않습니다.');
+      lines.push('지역 보험료는 월 상한 ' + won(H.RATE ? H.RATE.premiumMax : 4715790) + '원을 넘지 않습니다.');
     }
     el.csInsight.innerHTML = lines.join(' ');
 
@@ -443,7 +443,7 @@
       salary: c.salary, extraIncome: c.extra, annualIncome: c.income, incomeType: c.type, property: c.property
     });
     var lines = [
-      '2026 건강보험료 비교 (모의 계산)',
+      H.getYear() + ' 건강보험료 비교 (모의 계산)',
       '· 보수월액 ' + wonShort(c.salary) + ' · 지역 소득 ' + wonShort(c.income) + ' · 재산 ' + wonShort(c.property),
       '· 직장 본인부담 ' + won(r.employee.total) + '원 (사업주 포함 ' + won(r.employee.both) + '원)',
       '· 지역가입자 ' + won(r.regional.total) + '원',
@@ -553,7 +553,7 @@
   function depShareText() {
     var r = H.dependent(depInput());
     var lines = [
-      '2026 피부양자 자격 모의 판정',
+      H.getYear() + ' 피부양자 자격 모의 판정',
       '· 관계 ' + r.relationLabel + ' · 연 소득 ' + wonShort(r.income) + ' · 재산세 과세표준 ' + wonShort(r.property),
       '· 결과 ' + (r.eligible ? '요건 충족(가능)' : '요건 미달(' + r.failCount + '개)'),
       '· 탈락 시 지역가입자 예상 ' + won(r.fallback.total) + '원 / 월'
@@ -672,7 +672,7 @@
   function retireShareText() {
     var r = H.retire(retireInput());
     var lines = [
-      '2026 퇴직 후 건강보험료 비교 (모의 계산)',
+      H.getYear() + ' 퇴직 후 건강보험료 비교 (모의 계산)',
       '· 퇴직 전 보수월액 ' + wonShort(state.retire.salary) + ' · 지역 소득 ' + wonShort(state.retire.income) +
         ' · 재산 ' + wonShort(state.retire.property),
       '· 임의계속가입 ' + won(r.continuation.total) + '원 / 월',
@@ -1064,7 +1064,7 @@
       var note = $('#yearNote');
       if (note) {
         note.innerHTML = y === 2027
-          ? '2027년 기준입니다. 건강보험료율은 7.19%로 동결, <strong>장기요양보험료율만 0.9448% → 0.9994%(건강보험료의 13.90%)</strong>로 오릅니다(2027년 1월분부터).'
+          ? '2027년 기준입니다. 건강보험료율은 7.19%로 동결, <strong>장기요양보험료율만 0.9448% → 0.9994%(건강보험료의 13.90%)</strong>로 오릅니다(2027년 1월분부터). 월별 보험료 상한도 4,591,740원 → <strong>4,715,790원</strong>으로 올라갑니다(보건복지부고시 제2026-280호, 하한 20,160원 유지).'
           : '2026년은 건강보험료율 7.19%, 장기요양보험료율 0.9448%(건보료의 13.14%)입니다. 2027년에도 건강보험료율은 7.19%로 같고, <strong>장기요양만 0.9994%(건보료의 13.90%)</strong>로 오릅니다.';
       }
     };

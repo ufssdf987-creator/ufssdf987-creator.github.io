@@ -34,21 +34,22 @@
 
   /* ── 기준값 ───────────────────────────────────────────────── */
   /* 연도별 장기요양보험료율 — 2026년 0.9448%(건보료의 13.14%),
-     2027년 0.9994%(건보료의 13.90%, 장기요양위원회 2026.10.30). 건강보험료율 7.19%는 2027년 동결. */
+     2027년 0.9994%(건보료의 13.90%, 대통령령 제37003호·2026-12-29 공포). 건강보험료율 7.19%는 2027년 동결.
+     월별 보험료 상한 — 2026년 4,591,740원(고시 제2025-222호) → 2027년 4,715,790원(고시 제2026-280호, 2026-12-28). 하한 20,160원 유지. */
   var LTC_BY_YEAR = {
-    2026: { ltc: 0.9448, ratio: 13.14 },
-    2027: { ltc: 0.9994, ratio: 13.90 }
+    2026: { ltc: 0.9448, ratio: 13.14, premiumMax: 4591740 },
+    2027: { ltc: 0.9994, ratio: 13.90, premiumMax: 4715790 }
   };
-  var YEAR = 2026;
+  var YEAR = 2026;   // 초기값 2026 — 화면 위 '기준 연도' 토글로 2027년을 고를 수 있습니다
 
   var RATE = {
     health: 7.19,             // 2026·2027년 건강보험료율 7.19% (2027년 동결)
-    ltc: 0.9448,              // 2026년 장기요양보험료율 (소득 대비 %)
+    ltc: 0.9448,              // 2026년 장기요양보험료율 (소득 대비 %) — setYear 가 연도별 값으로 바꿉니다
     ltcRatio: 13.14,          // 건강보험료 대비 장기요양보험료 (%)
     propertyPoint: 211.5,     // 재산보험료부과점수당 금액 (원)
     propertyBase: 100000000,  // 재산 기본공제 1억원
     premiumMin: 20160,        // 월 보험료 하한
-    premiumMax: 4591740,      // 지역가입자 월 보험료 상한
+    premiumMax: 4591740,      // 월별 보험료 상한 — setYear 가 연도별 값(2026년 4,591,740원 · 2027년 4,715,790원)으로 바꿉니다
     incomeFloorMonthly: 280000, // 소득월액 하한 기준
     extraThreshold: 20000000, // 직장가입자 보수 외 소득 기준 (연 2,000만원)
     dependentIncome: 20000000,      // 피부양자 소득 합계 기준
@@ -207,7 +208,7 @@
   function employee(opts) {
     var o = opts || {};
     var salary = Math.max(0, num(o.salary, 0));
-    var health = salary > 0 ? Math.max(RATE.premiumMin, won(salary * RATE.health / 100 * 0.5)) : 0;
+    var health = salary > 0 ? Math.max(RATE.premiumMin, Math.min(won(salary * RATE.health / 100 * 0.5), RATE.premiumMax)) : 0;
     var ltc = ltcOf(health);
 
     /* 보수 외 소득: 연 2,000만원 초과분만 부과, 가입자 본인 전액 부담 */
@@ -455,6 +456,7 @@
     YEAR = Number(y) === 2027 ? 2027 : 2026;
     RATE.ltc = LTC_BY_YEAR[YEAR].ltc;
     RATE.ltcRatio = LTC_BY_YEAR[YEAR].ratio;
+    RATE.premiumMax = LTC_BY_YEAR[YEAR].premiumMax;
     return YEAR;
   };
   api.getYear = function () { return YEAR; };

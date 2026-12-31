@@ -409,7 +409,7 @@
     return {
       type: 'service', gross: '', count: '1', expenseMethod: 'zero',
       actualAmount: '', actualPct: '', thresholdOn: true, withheld: true,
-      year: '2026', baseIncome: '', basePreset: 'none', choice: 'separate'
+      year: '2027', baseIncome: '', basePreset: 'none', choice: 'separate'
     };
   }
   function sampleState() {
@@ -418,7 +418,7 @@
       calc: {
         type: 'service', gross: '1000000', count: '5', expenseMethod: 'zero',
         actualAmount: '', actualPct: '', thresholdOn: true, withheld: true,
-        year: '2026', baseIncome: '30000000', basePreset: '30m', choice: 'separate'
+        year: '2027', baseIncome: '30000000', basePreset: '30m', choice: 'separate'
       },
       savedAt: 0
     };

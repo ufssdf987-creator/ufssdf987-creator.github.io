@@ -1,27 +1,32 @@
 /*!
  * calc.js — 2027 실업급여(구직급여) 계산 엔진 (81호 /unemployment-pay/)
- *   1) calcCore(input): 이직 연도(2026/2027)·개정 시행령 적용·1일 소정근로시간·평균임금 → 1일 구직급여
+ *   1) calcCore(input): 이직 연도(2026/2027)·1일 소정근로시간·평균임금 → 1일 구직급여
  *   2) benefitDays(input): 만 나이·장애인·피보험기간(년·월) → 소정급여일수 (고용보험법 별표 1)
  *   3) summary(input): 1일 구직급여 × 소정급여일수 = 총 예상 수령액 · 30일 환산 · 2026년 대비
- *   4) compareAll(input): 2026년 이직 / 2027년 현행 시행령 / 2027년 개정안(공포 전) 3가지 비교
+ *   4) compareAll(input): 2026년 이직 / 2027년 이직 2가지 비교
  *   5) toBackup / parseBackup / sampleState
- * 2026-12-27 기준.
+ * 2026-12-31 기준 (고용보험법 시행령 대통령령 제37052호 공포 반영).
  *
- * 근거 (2026-12-27 확인)
+ * 근거 (2026-12-31 확인)
  *  · 고용보험법(법률 제21699호) 제45조·제46조
  *      - 구직급여일액 = 기초일액(이직 전 3개월 임금총액 ÷ 그 기간의 총일수) × 60%
  *      - 상한: 기초일액 상한 × 60% / 하한(최저구직급여일액): 이직일 당시 최저임금 × 1일 소정근로시간 × 80%
  *      - 제46조 제2항: 상한을 적용한 금액이 하한보다 낮으면 하한액을 지급
- *  · 고용보험법 시행령(대통령령 제36588호, 2026-09-18 시행) 제68조: 기초일액 상한 113,500원 → 1일 상한 68,100원
- *  · 2027년 적용 최저임금: 시간급 10,700원 (고용노동부 고시 제2026-60호) → 8시간 하한 68,480원
- *  · 2026년 적용 최저임금: 시간급 10,320원 → 8시간 하한 66,048원
- *  · 개정안(고용노동부 공고 제2026-446호, 2026-09-22 입법예고): 기초일액 상한 = 이직일 당시 최저임금 × 8시간 × 1.374
- *      = 10,700 × 8 × 1.374 = 117,614.4원 → 원 미만 절사 117,614원 → 60% = 70,568.4원 → 70,568원
- *      2026-12-27 기준 공포 전(12-29 국무회의 심의 예정). 부칙상 2027-01-01 시행, 시행 전 이직자는 종전 규정.
+ *  · 2026년 이직 — 고용보험법 시행령(대통령령 제36588호) 제68조: 기초일액 상한 113,500원 → 1일 상한 68,100원
+ *      적용 최저임금 10,320원(고용노동부 고시 제2025-47호) → 8시간 하한 66,048원
+ *  · 2027년 이직 — 고용보험법 시행령(대통령령 제37052호, 2026-12-31 공포·2027-01-01 시행) 제68조:
+ *      기초일액 상한 = 이직일 당시 최저임금 × 8시간 × 1.374 = 10,700 × 8 × 1.374 = 117,614.4원
+ *      → 원 미만 절사 117,614원 → 60% = 70,568.4원 → 1일 상한 70,568원
+ *      부칙 제2조: 시행 전에 이직한 사람은 종전 규정(113,500원 → 68,100원)
+ *      적용 최저임금 10,700원(고용노동부 고시 제2026-60호) → 8시간 하한 68,480원
  *  · 소정급여일수 — 고용보험법 제50조·별표 1 (1년 미만 120 / 1~3년 150·180 / 3~5년 180·210 /
  *      5~10년 210·240 / 10년 이상 240·270 — 앞이 50세 미만, 뒤가 50세 이상 및 장애인)
  *  · 대기기간 7일(제49조)은 소정급여일수에서 차감하지 않는다. 수급기간은 이직일 다음 날부터 12개월(제48조).
- *  · 주 6일 지급(의안 2223756)과 실업급여 보험료율 2.0%(공고 제2026-450호)는 2026-12-27 기준 확정 전이라 계산에 넣지 않는다.
+ *  · 2027-01-01 시행 — 실업급여 보험료율 1.8% → 2.0%(노사 각 1.0%): 고용보험 및 산업재해보상보험의
+ *      보험료징수 등에 관한 법률 시행령 제12조(대통령령 제37053호, 2026-12-31 공포)
+ *  · 2027-01-01 시행 — 고용보험 가입 기준 '월 60시간 이상' → '월 보수 80만원 이상'(고용보험법 시행령 제3조, 대통령령 제37052호)
+ *  · 주 6일 지급(의안 2223756)은 2026-12-31 기준 법률 개정 전이라 계산에 넣지 않는다.
+ *  · 구직급여 산정 기준을 이직 전 1년 보수로 바꾸는 개정은 2028-01-01 시행(그 전 이직자는 종전 3개월 기준).
  *
  * 금액 원칙 — 모든 금액은 원 단위 정수로만 계산한다.
  *  · 기초일액 = 내림(3개월 임금총액 ÷ 총일수) / 60% = 내림(기초일액 × 60 ÷ 100)
@@ -31,7 +36,7 @@
   'use strict';
 
   var RULES = {
-    verifiedAt: '2026-12-27',
+    verifiedAt: '2026-12-31',
     benefitRatePct: 60,
     minRatePct: 80,
     maxHours: 8,
@@ -52,25 +57,26 @@
       },
       '2027': {
         year: 2027, label: '2027년 이직', short: '2027',
-        minWage: 10700, basisCap: 113500, dailyCap: 68100,
+        minWage: 10700, basisCap: 117614, dailyCap: 70568,
         minWageBasis: '고용노동부 고시 제2026-60호(2027년 적용 최저임금 10,700원)',
-        capBasis: '고용보험법 시행령 제68조(대통령령 제36588호) — 기초일액 상한 113,500원',
-        amendCoeffE3: 1374,        // 1,000분의 1,374
-        amendBasisCap: 117614,      // 내림(10,700 × 8 × 1.374) = 117,614
-        amendDailyCap: 70568        // 내림(117,614 × 60 ÷ 100) = 70,568
+        capBasis: '고용보험법 시행령 제68조(대통령령 제37052호, 2026-12-31 공포·2027-01-01 시행) — 기초일액 상한 = 최저임금 × 8시간 × 1.374 = 117,614원 → 1일 상한 70,568원',
+        coeffE3: 1374               // 1,000분의 1,374 — 이직일 최저임금 × 8시간 × 1.374
       }
     },
-    amend: {
-      notice: '고용노동부 공고 제2026-446호',
-      noticedAt: '2026-09-22',
-      status: '2026-12-27 기준 공포 전',
-      formula: '기초일액 상한 = 이직일 당시 최저임금 × 8시간 × 1.374'
+    decree: {
+      law: '대통령령 제37052호',
+      promulgated: '2026-12-31',
+      effective: '2027-01-01',
+      formula: '기초일액 상한 = 이직일 당시 최저임금 × 8시간 × 1.374 → 1일 상한 70,568원(2027년)',
+      joinThreshold: 800000,      // 2027-01-01 고용보험 가입 기준 — 월 보수 80만원 이상(종전 월 60시간)
+      prevDecree: '대통령령 제36588호(기초일액 상한 113,500원 → 1일 상한 68,100원)'
     },
     weekly6: {
-      bill: '의안 2223756', status: '2026-12-27 기준 본회의 표결 전', startDate: '2027-04-01'
+      bill: '의안 2223756', status: '2026-12-31 기준 본회의 표결 전(법률 개정 전)', startDate: '2027-04-01'
     },
     premium: {
-      notice: '고용노동부 공고 제2026-450호', current: '1.8%', amend: '2.0%', status: '2026-12-27 기준 공포 전'
+      law: '고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령 제12조(대통령령 제37053호, 2026-12-31 공포·2027-01-01 시행)',
+      current: '1.8%', amend: '2.0%', worker: '1.0%', status: '2027-01-01 시행 확정'
     },
     /* 고용보험법 제50조·별표 1 — 소정급여일수 (monthsMin 이상 monthsMax 미만) */
     bands: [
@@ -118,17 +124,9 @@
   }
 
   /* ── 기준값 ─────────────────────────────────────────────── */
-  function rulesFor(year, amend) {
+  function rulesFor(year) {
     var key = yearKeyOf(year);
     var Y = RULES.years[key];
-    var useAmend = key === '2027' && !!amend;
-    if (useAmend) {
-      return {
-        year: 2027, amended: true,
-        minWage: Y.minWage, basisCap: Y.amendBasisCap, dailyCap: Y.amendDailyCap,
-        capBasis: RULES.amend.notice + ' 개정안(공포 전) — 기초일액 상한 ' + fmtInt(Y.amendBasisCap) + '원'
-      };
-    }
     return {
       year: Y.year, amended: false,
       minWage: Y.minWage, basisCap: Y.basisCap, dailyCap: Y.dailyCap,
@@ -145,7 +143,7 @@
   function calcCore(input) {
     var o = input || {};
     var key = yearKeyOf(o.year);
-    var R = rulesFor(key, o.amend);
+    var R = rulesFor(key);
     var hours = hoursOf(o.hours);
     var mode = o.mode === 'daily' ? 'daily' : 'monthly';
     var periodDays = periodDaysOf(o.periodDays);
@@ -157,7 +155,7 @@
 
     var res = {
       ok: false, errors: [],
-      year: R.year, amended: R.amended,
+      year: R.year, amended: false,
       hours: hours, mode: mode, periodDays: periodDays, wage: wage,
       minWage: R.minWage, ratePct: RULES.benefitRatePct, minRatePct: RULES.minRatePct,
       lowLimit: low, highLimit: high, dailyCap: high, basisCap: R.basisCap,
@@ -249,7 +247,7 @@
     if (!c.ok) return res;
 
     var c26 = calcCore({
-      year: '2026', amend: false, hours: o.hours, mode: o.mode,
+      year: '2026', hours: o.hours, mode: o.mode,
       wage: o.wage, periodDays: o.periodDays
     });
     if (c26.ok) {
@@ -278,18 +276,17 @@
     var o = input || {};
     var d = benefitDays(o);
     var defs = [
-      { key: 'y2026', year: 2026, amend: false, label: '2026년 이직', short: '2026' },
-      { key: 'y2027', year: 2027, amend: false, label: '2027년 이직 · 현행', short: '2027 현행' },
-      { key: 'y2027a', year: 2027, amend: true, label: '2027년 이직 · 개정안', short: '2027 개정안' }
+      { key: 'y2026', year: 2026, label: '2026년 이직', short: '2026년 이직' },
+      { key: 'y2027', year: 2027, label: '2027년 이직', short: '2027년 이직' }
     ];
     var rows = defs.map(function (def) {
       var c = calcCore({
-        year: def.year, amend: def.amend, hours: o.hours, mode: o.mode,
+        year: def.year, hours: o.hours, mode: o.mode,
         wage: o.wage, periodDays: o.periodDays
       });
       return {
         key: def.key, label: def.label, short: def.short,
-        year: def.year, amended: c.amended,
+        year: def.year, amended: false,
         minWage: c.minWage, lowLimit: c.lowLimit, basisCap: c.basisCap, dailyCap: c.dailyCap,
         inverted: c.inverted, rule: c.rule, hasWage: c.ok, daily: c.ok ? c.daily : 0,
         thirtyDay: c.ok ? c.thirtyDay : 0,
@@ -297,13 +294,13 @@
         basis: c.basis, sixty: c.sixty, capBasis: c.capBasis
       };
     });
-    return { rows: rows, days: d.days, daysInfo: d, hasWage: rows[1].hasWage };
+    return { rows: rows, days: d.days, daysInfo: d, hasWage: rows[rows.length - 1].hasWage };
   }
 
   /* ── 5. 저장·백업 ───────────────────────────────────────── */
   function blankCalc() {
     return {
-      year: '2027', amend: false, hours: '8', mode: 'monthly',
+      year: '2027', hours: '8', mode: 'monthly',
       wageMonthly: '', wageDaily: '', periodDays: '92',
       age: '', disabled: false, years: '', months: ''
     };
@@ -312,7 +309,7 @@
     return {
       v: 1,
       calc: {
-        year: '2027', amend: false, hours: '8', mode: 'monthly',
+        year: '2027', hours: '8', mode: 'monthly',
         wageMonthly: '3000000', wageDaily: '', periodDays: '92',
         age: '35', disabled: false, years: '3', months: '6'
       },
@@ -328,7 +325,6 @@
     var s = src && typeof src === 'object' ? src : {};
     var out = blankCalc();
     out.year = yearKeyOf(s.year);
-    out.amend = out.year === '2027' && !!s.amend;
     var h = digits(s.hours, 2);
     if (h !== '') {
       var hn = toInt(h);
@@ -357,7 +353,7 @@
     var c = state && state.calc ? state.calc : (state || {});
     var mode = c.mode === 'daily' ? 'daily' : 'monthly';
     return {
-      year: yearKeyOf(c.year), amend: !!c.amend, hours: c.hours, mode: mode,
+      year: yearKeyOf(c.year), hours: c.hours, mode: mode,
       wage: mode === 'monthly' ? c.wageMonthly : c.wageDaily,
       periodDays: c.periodDays, age: c.age, disabled: !!c.disabled, years: c.years, months: c.months
     };

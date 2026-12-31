@@ -8,9 +8,9 @@
  *   4) platformCompare(input): '월 80만 원 넘으면 회사 통보?' — 노무제공자(배달·대리·퀵) 고용보험 vs 3.3% 사업소득 비교
  *   5) gridRows(year): 보수 외 소득 구간별 월·연간 소득월액보험료 표
  *   6) toBackup / parseBackup / sampleState
- * 2026-12-28 기준.
+ * 2026-12-31 기준.
  *
- * 근거 (2026-12-28 확인)
+ * 근거 (2026-12-31 확인)
  *  · 국민건강보험법 제71조·제76조, 시행규칙 제44조
  *      - 직장가입자 보수 외 소득(연간)이 2,000만 원을 초과하면 그 초과분을 12개월로 나눈 소득월액에
  *        보험료율을 곱한 소득월액보험료를 매월 보수월액보험료에 더해 가입자 본인이 전액 부담
@@ -22,12 +22,14 @@
  *  · 장기요양보험료율(소득 대비) — 2026년 0.9448%(건강보험료의 13.14%), 2027년 0.9994%(건강보험료의 13.90%)
  *      노인장기요양보험법 시행령 제4조, 장기요양위원회 2026.10.30 의결
  *  · 월 보험료 상한 4,591,740원·하한 20,160원 — 「월별 건강보험료액의 상한과 하한에 관한 고시」
- *      (보건복지부고시 제2025-222호, 2026.1.1 시행). 2027년 고시는 확인 전이라 같은 값을 이어 씁니다.
+ *      (보건복지부고시 제2025-222호, 2026.1.1 시행) → 2027년 4,715,790원·하한 20,160원
+ *      (보건복지부고시 제2026-280호, 2026-12-28, 2027년 1월분부터)
  *  · 단순경비율 — 국세청 고시 제2026-14호(2025년 귀속): 940306 1인미디어콘텐츠창작자와
  *      940909 컴퓨터프로그래머(쿠팡파트너스·크몽·파이업 등 인적용역에 주로 쓰는 업종) 기본 64.1%·초과 49.7%, 기준 수입 4,000만 원
  *  · 노무제공자 고용보험 — 고용보험법(2023.7.1 시행): 월 평균보수 80만 원 미만은 적용 제외,
- *      보험료율 1.8%(노무제공자 0.9% + 이용사업자 0.9%)
- *  · 3.3% 사업소득 — 소득세 3% + 개인지방소득세 0.3% 원천징수, 5월 종합소득세 신고
+ *      보험료율 1.6%(노무제공자 0.8% + 이용사업자 0.8%, 고용산재보험료징수법 시행령 제56조의6④, 2027년에도 그대로)
+ *  · 사업소득 원천징수 — 2026년까지 지급분 3.3%(소득세 3% + 개인지방소득세 0.3%),
+ *      2027년 1월 1일 지급분부터 인적용역 사업소득 2.2%(소득세 2% + 개인지방소득세 0.2%, 법률 제22151호), 5월 종합소득세 신고
  *
  * 금액 원칙 — 원 단위 정수로만 계산합니다.
  *  · 건강보험료 = 반올림(연간 초과분 ÷ 12 × 7.19%) = 반올림(초과분 × 719 ÷ 120,000) (정수 반올림)
@@ -42,21 +44,23 @@
     finIncludeThreshold: 10000000, // 이자·배당 합계 반영 기준(초과 시 전액)
     incomeFloorMonthly: 280000,   // 지역가입자 소득월액 하한 기준
     premiumMin: 20160,            // 월 보험료 하한
-    premiumMax: 4591740,          // 월 보험료 상한
+    premiumMax: 4591740,          // 월 보험료 상한 (2026년) — 연도별 값은 years[].premiumMax
     healthPctBp: 719,             // 건강보험료율 7.19% (100분의 1% 단위: 719 = 7.19%)
     simpleExpense: { threshold: 40000000, basic: 641, excess: 497, unit: 1000, eligibilityThreshold: 36000000 }, // 64.1% / 49.7% · 작년 수입 3,600만 미만 기준
-    platform: { monthlyThreshold: 800000, workerBp: 90, employerBp: 90 },        // 0.9% + 0.9% = 1.8%
-    withheldBizBp: 330,           // 3.3% = 330/10000
+    platform: { monthlyThreshold: 800000, workerBp: 80, employerBp: 80 },        // 0.8% + 0.8% = 1.6% (시행령 제56조의6④, 2027년에도 그대로)
+    withheldBizBp: 330,           // 3.3% = 330/10000 (2026년까지 지급분)
     years: {
       '2026': {
         year: 2026, label: '2026년', short: '2026',
         healthPct: 7.19, ltcRatioBp: 1314, ltcRatioPct: 13.14, ltcRatePct: 0.9448,
-        note: '건강보험료율 7.19% · 장기요양 0.9448%(건강보험료의 13.14%)'
+        premiumMax: 4591740, withheldBizBp: 330,
+        note: '건강보험료율 7.19% · 장기요양 0.9448%(건강보험료의 13.14%) · 월 상한 4,591,740원 · 사업소득 원천징수 3.3%'
       },
       '2027': {
         year: 2027, label: '2027년', short: '2027',
         healthPct: 7.19, ltcRatioBp: 1390, ltcRatioPct: 13.90, ltcRatePct: 0.9994,
-        note: '건강보험료율 7.19% 동결 · 장기요양 0.9994%(건강보험료의 13.90%, 장기요양위원회 2026.10.30)'
+        premiumMax: 4715790, withheldBizBp: 220,
+        note: '건강보험료율 7.19% 동결 · 장기요양 0.9994%(건강보험료의 13.90%, 대통령령 제37003호) · 월 상한 4,715,790원(보건복지부고시 제2026-280호) · 인적용역 원천징수 2.2%'
       }
     }
   };
@@ -229,7 +233,7 @@
         rHealth = roundDiv(external * RULES.healthPctBp, 12 * 10000);
       }
       if (rHealth < RULES.premiumMin) rHealth = RULES.premiumMin;   // 월 하한 보험료 20,160원
-      if (rHealth > RULES.premiumMax) { rHealth = RULES.premiumMax; rCapped = true; }
+      if (rHealth > Y.premiumMax) { rHealth = Y.premiumMax; rCapped = true; }
       var rLtc = roundDiv(rHealth * Y.ltcRatioBp, 10000);
       res.health = rHealth;
       res.ltc = rLtc;
@@ -245,7 +249,7 @@
       var eHealth = 0, eLtc = 0, eCapped = false;
       if (over > 0) {
         eHealth = roundDiv(over * RULES.healthPctBp, 12 * 10000);
-        if (eHealth > RULES.premiumMax) { eHealth = RULES.premiumMax; eCapped = true; }
+        if (eHealth > Y.premiumMax) { eHealth = Y.premiumMax; eCapped = true; }
         eLtc = roundDiv(eHealth * Y.ltcRatioBp, 10000);
       }
       res.health = eHealth;
@@ -280,9 +284,13 @@
     var applied = !blank && monthly >= threshold;
     var workerPremium = applied ? Math.floor(monthly * RULES.platform.workerBp / 10000) : 0;
     var employerPremium = applied ? Math.floor(monthly * RULES.platform.employerBp / 10000) : 0;
-    var withheld = blank ? 0 : Math.floor(monthly * RULES.withheldBizBp / 10000);
+    var yKey = yearKeyOf(o.year);
+    var wBp = RULES.years[yKey].withheldBizBp;
+    var withheld = blank ? 0 : Math.floor(monthly * wBp / 10000);
     return {
       ok: !blank,
+      year: yKey,
+      withheldBp: wBp,
       monthly: monthly,
       blank: blank,
       threshold: threshold,

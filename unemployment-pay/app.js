@@ -219,19 +219,14 @@
     $$('#yearChips .chip').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-year') === c.year));
     });
-    var box = $('amendBox');
-    if (box) box.hidden = c.year !== '2027';
-    $$('#amendChips .chip').forEach(function (b) {
-      b.setAttribute('aria-pressed', String((b.getAttribute('data-amend') === '1') === !!c.amend));
-    });
     $$('#modeChips .chip').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === c.mode));
     });
     var note = $('amendNote');
     if (note) {
-      note.textContent = c.amend
-        ? '개정안(공고 제2026-446호) 적용 시 — 기초일액 상한 117,614원(10,700원 × 8시간 × 1.374)의 60% = 하루 70,568원. 2026-12-27 기준 공포 전이라 확정 금액이 아닙니다.'
-        : '현행 시행령 제68조(대통령령 제36588호) 기준 — 기초일액 상한 113,500원의 60% = 하루 68,100원. 2027년 8시간 하한 68,480원보다 380원 낮아 하한이 우선됩니다.';
+      note.textContent = c.year === '2027'
+        ? '2027년 이직 기준 — 하한 68,480원(10,700원 × 8시간 × 80%), 상한 70,568원(최저임금 × 8시간 × 1.374 × 60%). 고용보험법 시행령 제68조(대통령령 제37052호, 2026-12-31 공포·2027-01-01 시행) 기준입니다.'
+        : '2026년 이직 기준 — 하한 66,048원(10,320원 × 8시간 × 80%), 상한 68,100원(기초일액 상한 113,500원 × 60%, 대통령령 제36588호).';
     }
   }
   function paintModeFields() {
@@ -268,7 +263,7 @@
 
   function yearLabel(c) {
     if (c.year === 2026) return '2026년 이직 · 1일 구직급여';
-    return c.amended ? '2027년 이직 · 개정안 적용 시(공포 전) · 1일 구직급여' : '2027년 이직 · 현행 시행령 · 1일 구직급여';
+    return '2027년 이직 · 1일 구직급여';
   }
   function ruleShort(c) {
     if (c.rule === 'min') return (c.inverted ? '하한 우선(역전)' : '하한액 적용');
@@ -287,7 +282,7 @@
         '보다 낮아 하한 ' + fmtKrw(c.lowLimit) + '을 지급합니다.';
     }
     if (c.rule === 'max') {
-      return '상한액 적용 — 기초일액 ' + fmtKrw(c.basis) + '이 ' + (c.amended ? '개정안(공포 전) ' : '') + '상한 ' +
+      return '상한액 적용 — 기초일액 ' + fmtKrw(c.basis) + '이 상한 ' +
         fmtKrw(c.basisCap) + '을 넘어 하루 상한 ' + fmtKrw(c.highLimit) + '이 지급됩니다.';
     }
     return '기초일액 ' + fmtKrw(c.basis) + ' × 60% = ' + fmtKrw(c.sixty) + '. 하한 ' + fmtKrw(c.lowLimit) +
@@ -318,7 +313,7 @@
     setText('lowOut', fmtKrw(c.lowLimit));
     setText('lowOutSub', c.hours + '시간 × 80%' + (c.inverted ? ' · 역전' : ''));
     setText('highOut', fmtKrw(c.highLimit));
-    setText('highOutSub', c.amended ? '개정안 · 공포 전' : '기초일액 상한 × 60%');
+    setText('highOutSub', '기초일액 상한 × 60%');
 
     /* 인사이트 */
     var parts = [];
@@ -326,23 +321,16 @@
       if (c.year === 2027) {
         if (s.year2026.daily > 0) {
           if (s.delta.daily === 0) {
-            parts.push('2026년 이직 기준(하루 ' + fmtKrw(s.year2026.daily) + ')과 하루 금액이 같습니다' +
-              (c.hours < 8 ? ' — 하한은 ' + fmtKrw(s.year2026.lowLimit) + ' → ' + fmtKrw(c.lowLimit) + '으로 올랐고, 이 조건은 상한이 적용됩니다.' : '.') +
-              ' 2027년 8시간 하한 68,480원은 현행 상한 68,100원보다 380원 높아, 8시간 근무자는 하한이 우선됩니다.');
+            parts.push('2026년 이직 기준(하루 ' + fmtKrw(s.year2026.daily) + ')과 하루 금액이 같습니다.');
           } else {
             parts.push('2026년 이직 기준(하루 ' + fmtKrw(s.year2026.daily) + ')보다 하루 <strong>' +
               fmtSigned(s.delta.daily) + '</strong>' +
               (d.ok ? ', ' + d.days + '일 기준 총 <strong>' + fmtSigned(s.delta.total) + '</strong>' : '') + '입니다.');
           }
         }
-        if (c.amended) {
-          parts.push('개정안(공고 제2026-446호)이 공포·시행되면 상한이 70,568원으로 올라갑니다. 2026-12-27 기준 공포 전이라 확정 금액이 아닙니다.');
-        } else if (c.inverted) {
-          parts.push('현행 시행령 상한 68,100원보다 하한 68,480원이 380원 높아, 8시간 근무자는 하한이 우선됩니다.' +
-            (c.hours < 8 ? ' 지금은 ' + c.hours + '시간이라 하한 ' + fmtKrw(c.lowLimit) + '과 상한 ' + fmtKrw(c.highLimit) + ' 중에서 정해집니다.' : ''));
-        }
+        parts.push('2027년 이직에는 고용보험법 시행령 개정(대통령령 제37052호, 2026-12-31 공포·2027-01-01 시행)으로 상한이 하한에 연동돼 70,568원, 하한은 68,480원이 적용됩니다.');
       } else {
-        var c27 = UP.calcCore({ year: '2027', amend: false, hours: inp.hours, mode: inp.mode, wage: inp.wage, periodDays: inp.periodDays });
+        var c27 = UP.calcCore({ year: '2027', hours: inp.hours, mode: inp.mode, wage: inp.wage, periodDays: inp.periodDays });
         if (c27.ok) {
           parts.push('같은 조건으로 2027년 1월 1일 이후 이직하면 하한이 ' + fmtKrw(c.lowLimit) + ' → ' + fmtKrw(c27.lowLimit) +
             ', 1일 구직급여는 <strong>' + fmtKrw(c.daily) + ' → ' + fmtKrw(c27.daily) + '</strong>(' + fmtSigned(c27.daily - c.daily) + ')' +
@@ -375,7 +363,8 @@
     var r = {};
     cm.rows.forEach(function (x) { r[x.key] = x; });
     var c = state.calc;
-    var selKey = c.year === '2026' ? 'y2026' : (c.amend ? 'y2027a' : 'y2027');
+    var keys = cm.rows.map(function (x) { return x.key; });
+    var selKey = c.year === '2026' ? 'y2026' : 'y2027';
     var daysOk = cm.daysInfo.ok;
     var hasWage = cm.hasWage;
 
@@ -384,41 +373,40 @@
     function highs(key) { return fmtKrw(r[key].dailyCap); }
 
     var rows = [];
-    rows.push('<tr><td>최저임금 (시간급)</td>' + ['y2026', 'y2027', 'y2027a'].map(function (k) { return ed(k, fmtKrw(r[k].minWage)); }).join('') + '</tr>');
-    rows.push('<tr><td>하한액 (1일)</td>' + ['y2026', 'y2027', 'y2027a'].map(function (k) { return ed(k, '<b>' + lows(k) + '</b>'); }).join('') + '</tr>');
-    rows.push('<tr><td>기초일액 상한</td>' + ['y2026', 'y2027', 'y2027a'].map(function (k) { return ed(k, fmtKrw(r[k].basisCap)); }).join('') + '</tr>');
-    rows.push('<tr><td>상한액 (1일)</td>' + ['y2026', 'y2027', 'y2027a'].map(function (k) { return ed(k, '<b>' + highs(k) + '</b>'); }).join('') + '</tr>');
-    rows.push('<tr><td>하한 − 상한</td>' + ['y2026', 'y2027', 'y2027a'].map(function (k) {
+    rows.push('<tr><td>최저임금 (시간급)</td>' + keys.map(function (k) { return ed(k, fmtKrw(r[k].minWage)); }).join('') + '</tr>');
+    rows.push('<tr><td>하한액 (1일)</td>' + keys.map(function (k) { return ed(k, '<b>' + lows(k) + '</b>'); }).join('') + '</tr>');
+    rows.push('<tr><td>기초일액 상한</td>' + keys.map(function (k) { return ed(k, fmtKrw(r[k].basisCap)); }).join('') + '</tr>');
+    rows.push('<tr><td>상한액 (1일)</td>' + keys.map(function (k) { return ed(k, '<b>' + highs(k) + '</b>'); }).join('') + '</tr>');
+    rows.push('<tr><td>하한 − 상한</td>' + keys.map(function (k) {
       var v = r[k].lowLimit - r[k].dailyCap;
       var txt = signedWon(v) + (v > 0 ? ' 역전' : '');
       return ed(k, v > 0 ? '<span class="is-loss">' + txt + '</span>' : txt);
     }).join('') + '</tr>');
-    rows.push('<tr><td>1일 구직급여</td>' + ['y2026', 'y2027', 'y2027a'].map(function (k) {
+    rows.push('<tr><td>1일 구직급여</td>' + keys.map(function (k) {
       return ed(k, hasWage ? '<b>' + fmtKrw(r[k].daily) + '</b>' : '—');
     }).join('') + '</tr>');
-    rows.push('<tr><td>30일 환산</td>' + ['y2026', 'y2027', 'y2027a'].map(function (k) {
+    rows.push('<tr><td>30일 환산</td>' + keys.map(function (k) {
       return ed(k, hasWage ? fmtKrw(r[k].thirtyDay) : '—');
     }).join('') + '</tr>');
-    rows.push('<tr><td>소정급여일수</td>' + ['y2026', 'y2027', 'y2027a'].map(function (k) {
+    rows.push('<tr><td>소정급여일수</td>' + keys.map(function (k) {
       return ed(k, daysOk ? UP.fmtDays(cm.days) : '—');
     }).join('') + '</tr>');
-    rows.push('<tr><td>총 예상 수령액</td>' + ['y2026', 'y2027', 'y2027a'].map(function (k) {
+    rows.push('<tr><td>총 예상 수령액</td>' + keys.map(function (k) {
       return ed(k, hasWage && daysOk ? '<b>' + fmtKrw(r[k].total) + '</b>' : '—');
     }).join('') + '</tr>');
 
     return '<table class="data-table data-table--cmp">' +
-      '<caption class="sr-only">2026년 이직, 2027년 이직 현행 시행령, 2027년 이직 개정안 비교</caption>' +
+      '<caption class="sr-only">2026년 이직, 2027년 이직 비교</caption>' +
       '<thead><tr><th scope="col">구분<span class="cell-sub">1일 ' + UP.hoursOf(state.calc.hours) + '시간 기준</span></th>' +
-      '<th scope="col">2026년<br>이직</th><th scope="col">2027년<br>현행</th>' +
-      '<th scope="col">2027년<br>개정안<span class="cell-sub">공포 전</span></th></tr></thead>' +
+      '<th scope="col">2026년<br>이직</th><th scope="col">2027년<br>이직</th></tr></thead>' +
       '<tbody>' + rows.join('') + '</tbody></table>';
   }
 
   function cmpBarsHTML(cm) {
     if (!cm.hasWage) {
-      return '<p class="sub" style="margin:0 0 10px">1번 탭에서 임금을 입력하면 세 기준의 1일 구직급여를 막대로 보여줍니다.</p>';
+      return '<p class="sub" style="margin:0 0 10px">1번 탭에서 임금을 입력하면 2026년·2027년 1일 구직급여를 막대로 보여줍니다.</p>';
     }
-    var max = Math.max(cm.rows[0].daily, cm.rows[1].daily, cm.rows[2].daily, 1);
+    var max = Math.max.apply(null, cm.rows.map(function (x) { return x.daily; }).concat([1]));
     return cm.rows.map(function (x) {
       var pct = Math.max(2, Math.round(x.daily * 1000 / max) / 10);
       return '<div class="cmp-bar-row">' +
@@ -444,12 +432,12 @@
     paintWarn('compareWarnings', warns);
 
     var c = state.calc;
-    var selKey = c.year === '2026' ? 'y2026' : (c.amend ? 'y2027a' : 'y2027');
-    var sel = r[selKey], base = r.y2026, cur = r.y2027, amd = r.y2027a;
+    var selKey = c.year === '2026' ? 'y2026' : 'y2027';
+    var sel = r[selKey], base = r.y2026, cur = r.y2027;
     var full = cm.hasWage && d.ok;
 
     if (!cm.hasWage) {
-      setText('cmpLabel', '2027년 현행 − 2026년 · 1일 구직급여 차이');
+      setText('cmpLabel', '2027년 − 2026년 · 1일 구직급여 차이');
       setText('cmpDiffTotal', '—');
       setText('cmpSub', '임금과 피보험기간을 입력하면 차이를 계산합니다.');
     } else if (selKey === 'y2026') {
@@ -466,22 +454,15 @@
 
     setText('cmpDaily26', cm.hasWage ? fmtKrw(base.daily) : '—');
     setText('cmpDaily27', cm.hasWage ? fmtKrw(cur.daily) : '—');
-    setText('cmpDaily27a', cm.hasWage ? fmtKrw(amd.daily) : '—');
     setText('cmpTotal26', full ? '총액 ' + fmtKrw(base.total) : '총액 —');
     setText('cmpTotal27', full ? '총액 ' + fmtKrw(cur.total) : '총액 —');
-    setText('cmpTotal27a', full ? '공포 전 · 총액 ' + fmtKrw(amd.total) : '공포 전 · 총액 —');
 
     var ins = [];
     if (cm.hasWage) {
-      ins.push('같은 조건에서 2027년 현행은 2026년보다 하루 <strong>' + fmtSigned(cur.daily - base.daily) + '</strong>' +
+      ins.push('같은 조건에서 2027년 이직은 2026년보다 하루 <strong>' + fmtSigned(cur.daily - base.daily) + '</strong>' +
         (d.ok ? ', ' + d.days + '일 기준 <strong>' + fmtSigned(cur.total - base.total) + '</strong>' : '') + '입니다.');
-      if (amd.daily > cur.daily) {
-        ins.push('개정안이 공포되면 2027년 상한이 70,568원으로 올라 이 조건은 하루 <strong>' + fmtSigned(amd.daily - cur.daily) + '</strong> 더 받을 수 있습니다(공포 전).');
-      } else {
-        ins.push('개정안(공포 전)을 적용해도 이 조건은 하한 ' + fmtKrw(cur.lowLimit) + '이 우선이라 하루 금액이 같습니다.');
-      }
     }
-    ins.push('2027년 1일 8시간 하한 68,480원은 현행 상한 68,100원보다 380원 높습니다. 시행령이 그대로면 8시간 근무자는 하한이 우선됩니다.');
+    ins.push('2027년 이직은 하한 68,480원(10,700원 × 8시간 × 80%), 상한 70,568원(최저임금 × 8시간 × 1.374 × 60%)입니다. 상한이 최저임금에 연동돼 하한보다 2,088원 높습니다(고용보험법 시행령 제68조, 대통령령 제37052호).');
     paintInsight('cmpInsight', ins.join(' '));
   }
 
@@ -535,7 +516,7 @@
   }
   function yearShort(c) {
     if (c.year === 2026) return '2026년';
-    return c.amended ? '2027 개정안' : '2027 현행';
+    return '2027년';
   }
 
   /* ── 4. 백업·공유 ─────────────────────────────────────────── */
@@ -545,7 +526,7 @@
     if (!c.ok) return '이직 연도와 평균임금을 입력하면 요약이 여기에 표시됩니다.';
     var lines = [];
     lines.push('💼 실업급여(구직급여) 예상 (' + (CFG.verifiedAt || '2026-12-27') + ' 기준)');
-    lines.push('· 이직 ' + c.year + '년 · 1일 ' + c.hours + '시간 · ' + (c.amended ? '개정안(공포 전)' : '현행 시행령') + ' · ' + ruleShort(c));
+    lines.push('· 이직 ' + c.year + '년 · 1일 ' + c.hours + '시간 · ' + (c.year === 2027 ? '대통령령 제37052호' : '대통령령 제36588호') + ' · ' + ruleShort(c));
     lines.push('· 1일 구직급여 ' + fmtKrw(c.daily) + ' (하한 ' + fmtKrw(c.lowLimit) + ' · 상한 ' + fmtKrw(c.highLimit) + ')');
     lines.push('· 30일 환산 ' + fmtKrw(c.thirtyDay));
     if (d.ok) {
@@ -564,7 +545,7 @@
     var c = s.calc, d = s.daysInfo;
     if (c.ok) {
       setText('shareAmount', fmtKrw(c.daily));
-      setText('shareSub', c.year + '년 이직 · ' + c.hours + '시간 · ' + (c.amended ? '개정안(공포 전)' : '현행 시행령') + ' · ' + ruleShort(c));
+      setText('shareSub', c.year + '년 이직 · ' + c.hours + '시간 · ' + (c.year === 2027 ? '대통령령 제37052호' : '대통령령 제36588호') + ' · ' + ruleShort(c));
       setText('shareTotal', d.ok ? fmtKrw(s.total) : '—', 'is-brand');
       setText('shareDays', d.ok ? '소정급여일수 ' + d.days + '일' : '소정급여일수 —');
       setText('shareMonth', fmtKrw(c.thirtyDay));
@@ -683,15 +664,6 @@
       b.addEventListener('click', function () {
         var y = b.getAttribute('data-year') === '2026' ? '2026' : '2027';
         state.calc.year = y;
-        if (y === '2026') state.calc.amend = false;
-        paintChips();
-        save();
-        renderAll();
-      });
-    });
-    $$('#amendChips .chip').forEach(function (b) {
-      b.addEventListener('click', function () {
-        state.calc.amend = b.getAttribute('data-amend') === '1' && state.calc.year === '2027';
         paintChips();
         save();
         renderAll();

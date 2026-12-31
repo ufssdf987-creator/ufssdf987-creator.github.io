@@ -412,13 +412,13 @@
       if (p.applied) {
         verdict = '월 ' + fmtKrw(p.monthly) + '이면 — 배달·대리·퀵 같은 노무제공자는 고용보험 적용 대상이고, ' +
           '블로그·쿠팡파트너스·크몽·파이업 같은 3.3% 사업소득은 80만 원 기준과 무관합니다. 두 경우 모두 본업 회사에 통보되지 않습니다.';
-        workerPrem = '본인 0.9% ' + fmtKrw(p.workerPremium) + ' · 이용사업자 0.9% ' + fmtKrw(p.employerPremium) + ' (합계 월 ' + fmtKrw(p.platformPremium) + ')';
+        workerPrem = '본인 0.8% ' + fmtKrw(p.workerPremium) + ' · 이용사업자 0.8% ' + fmtKrw(p.employerPremium) + ' (합계 월 ' + fmtKrw(p.platformPremium) + ')';
       } else {
         verdict = '월 ' + fmtKrw(p.monthly) + '은 80만 원 미만이라 — 노무제공자도 고용보험 적용 제외이고, ' +
-          '3.3% 사업소득 역시 80만 원 기준이 아예 없습니다. 두 경우 모두 본업 회사에 통보되지 않습니다.';
+          '사업소득(2027년 지급분부터 2.2%, 2026년까지 3.3%) 역시 80만 원 기준이 아예 없습니다. 두 경우 모두 본업 회사에 통보되지 않습니다.';
         workerPrem = '적용 제외 — 고용보험료 0원 (80만 원까지 ' + fmtKrw(p.shortfall) + ' 남음)';
       }
-      bizInfo = '3.3% 원천징수 ' + fmtKrw(p.withheld) + ' → 세후 ' + fmtKrw(p.netBiz) + ' (5월 종합소득세에서 정산)';
+      bizInfo = (p.year === '2026' ? '3.3%' : '2.2%') + ' 원천징수 ' + fmtKrw(p.withheld) + ' → 세후 ' + fmtKrw(p.netBiz) + ' (5월 종합소득세에서 정산)';
       insight = p.applied
         ? '노무제공자 고용보험은 근로복지공단에 가입·신고하는 제도이고, 이용사업자(플랫폼)가 보험료의 절반을 부담합니다. 본업 사업장에 알리는 절차는 없습니다. ' +
           '3.3% 사업소득은 고용보험이 없고, 국세청이 다음 해 소득 자료를 건강보험공단에 넘겨 보수 외 소득 2,000만 원을 넘을 때만 소득월액보험료가 붙습니다.'

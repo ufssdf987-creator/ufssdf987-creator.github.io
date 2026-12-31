@@ -18,10 +18,12 @@
  *  - 2026년 4대보험료율: 국민연금 9.5%(근로자 4.75%), 건강보험 7.19%(3.595%),
  *    장기요양 0.9448%(0.4724%), 고용보험 1.8%(0.9%)
  *    국민연금 기준소득월액 상한 659만원 / 하한 41만원
- *  - 2027년 1월분부터(국민연금법 부칙, 건정심 2026.9.8, 장기요양위원회 2026.10.30):
+ *  - 2027년 1월분부터(국민연금법 부칙, 건정심 2026.9.8, 장기요양위원회 2026.10.30,
+ *      고용보험법 시행령 개정 대통령령 제37053호 2026.12.31 공포·2027.1.1 시행):
  *    국민연금 10%(근로자 5%), 건강보험 7.19%(3.595%) 동결,
- *    장기요양 0.9994%(건강보험료의 13.90% → 0.4997%), 고용보험 0.9%
- *    ※ 고용보험 1.0% 인상안은 시행령 입법예고(2026.9.22) 단계로, 공포 전이라 0.9%로 계산합니다.
+ *    장기요양 0.9994%(건강보험료의 13.90% → 0.4997%), 고용보험 2.0%(근로자 1.0%)
+ *    보수월액보험료 상한(노사 합계) 9,431,580원(근로자 4,715,790원) — 보건복지부고시 제2026-280호
+ *    (2026년 4,591,740원 → 2027년 4,715,790원, 하한 20,160원 동일)
  *    ※ 국민연금 기준소득월액 상·하한 41만~659만원은 2027년 6월분까지 적용되고,
  *      2027년 7월분부터의 상·하한은 2027년 3월 말 고시 예정이라 같은 값을 이어 씁니다.
  *  - 비과세: 식대 월 20만원, 자가운전보조금 월 20만원, 육아수당 월 10만원(소득세법 시행령 제12조)
@@ -74,6 +76,7 @@
       npsMonthlyCap: 6590000,
       npsMonthlyFloor: 410000,
       healthRate: 0.03595,
+      healthCap: 4591740,
       ltcRate: 0.004724,
       employmentRate: 0.009
     },
@@ -85,6 +88,7 @@
         npsMonthlyCap: 6590000,
         npsMonthlyFloor: 410000,
         healthRate: 0.03595,
+        healthCap: 4591740,     // 보건복지부고시 제2025-222호 — 근로자 몫 상한(노사 합계 9,183,480원)
         ltcRate: 0.004724,      // 건강보험료의 13.14%
         employmentRate: 0.009
       },
@@ -93,8 +97,9 @@
         npsMonthlyCap: 6590000, // 2027년 6월분까지 · 7월분부터는 2027.3 말 고시
         npsMonthlyFloor: 410000,
         healthRate: 0.03595,    // 7.19% 동결
+        healthCap: 4715790,     // 보건복지부고시 제2026-280호 — 근로자 몫 상한(노사 합계 9,431,580원)
         ltcRate: 0.004997,      // 건강보험료의 13.90% (0.9994%)
-        employmentRate: 0.009   // 1.0% 인상안은 시행령 공포 전
+        employmentRate: 0.010   // 고용보험 2.0%(실업급여), 근로자 1.0% — 대통령령 제37053호(2026.12.31 공포)
       }
     },
 
@@ -140,8 +145,9 @@
     }
     var npsBase = clamp(m, R.npsMonthlyFloor, R.npsMonthlyCap);
     var nps = floorTo(npsBase * R.npsRate, 10);
-    var health = floorTo(m * R.healthRate, 10);
-    var ltc = floorTo(m * R.ltcRate, 1);
+    var health = Math.min(floorTo(m * R.healthRate, 10), R.healthCap || Infinity);
+    var ltcCap = R.healthCap ? floorTo(R.healthCap * (R.ltcRate / R.healthRate), 1) : Infinity;
+    var ltc = Math.min(floorTo(m * R.ltcRate, 1), ltcCap);
     var employment = floorTo(m * R.employmentRate, 10);
     return {
       nps: nps,
