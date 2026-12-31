@@ -7,7 +7,7 @@
  * disclosure : 대가성 고지 문구(카드·푸터에 그대로 노출).
  */
 window.APP_CONFIG = {
-  version: '3.1.1',
+  version: '3.1.2',
   siteName: '파이업 부업 가이드 · 3줄 요약',
   siteUrl: 'https://ufssdf987-creator.github.io/skin-pieup/',
 
@@ -34,7 +34,7 @@ window.APP_CONFIG = {
   creators: {
     joined: 17,
     made: 5,
-    asOf: '12/30'
+    asOf: '12/31'
   },
 
   share: {
