@@ -116,6 +116,7 @@
 | [약·영양제 복용 체크·재고 D-Day 트래커](https://ufssdf987-creator.github.io/pill-care/) | 아침·점심·저녁·취침 전 원탭 체크, 연속 복용일·주간·월간 달력, 소진 D-Day·D-7 재구매 배지, 유통기한 관리 |
 | [구독료 총지출 계산기·해지 D-Day 트래커](https://ufssdf987-creator.github.io/subscription-tracker/) | 구독 프리셋 42종 원탭, 월·연 혼합 환산 총지출·5년 누수액, 해지 검토 절약액, 카테고리 비중, 결제일 D-Day·무료체험 D-3 알림 |
 | [경조사비 계산기·주고받은 경조사 장부](https://ufssdf987-creator.github.io/event-money/) | 행사 5종×관계 9종×참석 4종 참고 범위 추천, 물가·식대 참고, 봉투 문구·문자 복사, 받은·보낸 장부·순차액·사람별 합산 |
+| [배달 vs 집밥 한 달 식비 비교 계산기](https://ufssdf987-creator.github.io/delivery-vs-cook/) | 메뉴 프리셋 8종, 배달팁·쿠폰·구독 vs 직접 조리·밀키트, 한 끼·한 달·1년 절약액, 초기 비용 본전, 절약 챌린지 달력·스트릭·JSON 백업 |
 
 ## 생활비 · 금융 · 노후
 

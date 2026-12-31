@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html data-pk-app="delivery-vs-cook" lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) — pk-ga-guard/v1: QA·테스트 접속은 GA4 전송 제외 -->
+<script>
+(function(){
+  var GA4_ID = 'G-VT5ZN84FWQ';
+  var GA4_SRC = 'https://www.googletagmanager.com/gtag/js?id=G-VT5ZN84FWQ';
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ window.dataLayer.push(arguments); };
+  var qa = false;
+  try { qa = navigator.webdriver === true || /HeadlessChrome/.test(navigator.userAgent || '') || /[?&]qa=1(?:&|$)/.test(location.search); } catch (e) {}
+  if (!qa) { try { qa = localStorage.getItem('pk_qa') === '1'; } catch (e) {} }
+  if (qa) {
+    window['ga-disable-' + GA4_ID] = true;
+    window.__pkQA = true;
+    window.gtag = function(){};
+    return;
+  }
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = GA4_SRC;
+  document.head.appendChild(s);
+  gtag('js', new Date());
+  gtag('config', 'G-VT5ZN84FWQ');
+})();
+</script>
+<script>/*pk-theme-boot*/try{var t=localStorage.getItem("pickle-theme")||localStorage.getItem("hub-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>배달 vs 집밥 한 달 식비 비교 계산기 — 절약 챌린지</title>
+<meta name="description" content="배달 메뉴 단가·배달팁·쿠폰·구독과 집밥(직접 조리·밀키트) 식재료비를 비교해 한 끼·한 달·1년 절약액과 초기 비용 본전을 계산하고, 절약 챌린지 캘린더와 JSON 백업을 제공하는 무료 도구.">
+<meta name="keywords" content="배달 vs 집밥, 배달 집밥 비교, 배달비 계산기, 집밥 비용 계산기, 한 달 식비 계산기, 식비 절약 계산기, 배달비 아끼기, 밀키트 가격 비교, 배달 음식 가격, 배달팁 계산, 배민클럽 계산, 절약 챌린지, 식비 절약 챌린지, 집밥 캘린더, 배달 음식 단가, 치킨 배달 가격, 집밥 손익분기, 오프라인">
+<meta name="author" content="이안이 아빠의 공간">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ufssdf987-creator.github.io/delivery-vs-cook/">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="배달 vs 집밥">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="이안이아빠 생활 계산기">
+<meta property="og:title" content="배달 vs 집밥 한 달 식비 비교 계산기 — 절약 챌린지">
+<meta property="og:description" content="배달 메뉴 단가·배달팁·쿠폰·구독과 집밥(직접 조리·밀키트) 식재료비를 비교해 한 끼·한 달·1년 절약액과 초기 비용 본전을 계산하고, 절약 챌린지 캘린더와 JSON 백업을 제공하는 무료 도구.">
+<meta property="og:url" content="https://ufssdf987-creator.github.io/delivery-vs-cook/">
+<meta property="og:image" content="https://ufssdf987-creator.github.io/delivery-vs-cook/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="배달 vs 집밥 한 달 식비 비교 계산기 — 한 끼·한 달·1년 절약액과 절약 챌린지">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="배달 vs 집밥 한 달 식비 비교 계산기 — 절약 챌린지">
+<meta name="twitter:description" content="배달 시킬까, 해 먹을까? 한 끼·한 달·1년 절약액과 초기 비용 본전을 계산하고 절약 챌린지로 기록하세요.">
+<meta name="twitter:image" content="https://ufssdf987-creator.github.io/delivery-vs-cook/icons/og-image.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355917079579050" crossorigin="anonymous"></script>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('pickle-theme');
+      var dark = !window.matchMedia || window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', (saved === 'dark' || saved === 'light') ? saved : (dark ? 'dark' : 'light'));
+    } catch (e) { /* 기본 다크 */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "배달 vs 집밥 한 달 식비 비교·절약 계산기",
+  "url": "https://ufssdf987-creator.github.io/delivery-vs-cook/",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "description": "배달 메뉴 단가·배달팁·쿠폰·구독과 집밥(직접 조리·밀키트) 식재료비를 비교해 한 끼 차액·한 달 절약액·1년 절약액·초기 비용 본전(끼니·일수)을 계산합니다. 메뉴 프리셋 8종, 가스·전기료·시간 가치·초기 조리도구 옵션, 절약 챌린지 기록과 월간 캘린더·바 차트·연속 스트릭, JSON 백업·복원, 다크·라이트 테마를 제공합니다. 모든 기록은 이 기기 브라우저에만 저장됩니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "배달 vs 집밥 한 끼·한 달·1년 비교 — 메뉴 단가, 배달팁, 쿠폰·구독(배민클럽 등), 주 횟수, 1~6인 가구",
+    "집밥 — 직접 조리·밀키트, 가스·전기료(선택), 시간 가치 시급(선택·기본 0원), 초기 조리도구·용기 비용 손익분기 끼니·일수",
+    "자주 시키는 메뉴 프리셋 8종(치킨·떡볶이·마라탕·김치찌개·파스타·돈가스·샐러드·피자) — 추정 평균 단가·열량",
+    "절약 챌린지 — 오늘 직접 조리·밀키트·배달 기록, 누적 절약액, 연속 스트릭, 월간 달력·SVG 바 차트",
+    "연간 조리 시간·열량 차이 간이 참고(추정치 면책 표기), JSON 백업·복원, 요약 복사, 오프라인 PWA"
+  ],
+  "author": { "@type": "Person", "name": "이안이아빠", "url": "https://ufssdf987-creator.github.io/about/" },
+  "publisher": { "@type": "Person", "name": "이안이아빠", "url": "https://ufssdf987-creator.github.io/about/" },
+  "isPartOf": { "@type": "WebSite", "name": "이안이아빠 생활 계산기", "url": "https://ufssdf987-creator.github.io/" },
+  "dateModified": "2026-12-31"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "배달과 집밥 비용은 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "배달 1끼(1회 주문)는 메뉴 단가 × 가구 인원 + 배달팁 − 쿠폰 할인 − (구독을 켰다면 주문당 구독 할인)으로 계산하고, 0원 아래로는 내려가지 않습니다. 집밥 1끼는 식재료(또는 밀키트) 단가 × 인원에 가스·전기료(켰을 때만)와 시간 가치(켰을 때만, 시급 × 조리 시간 ÷ 60)를 더합니다. 한 끼 차액 = 배달 1끼 − 집밥 1끼이고, 한 달 절약액 = 주 배달 횟수 × 52주 ÷ 12 × 한 끼 차액 − (구독을 켰다면 월 구독료)입니다. 1년 절약액은 한 달 절약액 × 12입니다. 예를 들어 1인 가구·치킨(배달 12,500원, 직접 조리 4,800원)·배달팁 3,000원·주 2회라면 배달 1끼 15,500원, 집밥 1끼 4,800원, 한 끼 차액 10,700원, 한 달 92,733원, 1년 1,112,796원입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "메뉴 8종 추정 단가와 배달팁·구독 기본값은 어디서 나왔나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 31일까지 공개된 자료를 참고한 추정값입니다. 와이즈앱·리테일(2025년 3월) 조사에서 20세 이상 1인당 월 평균 배달 주문은 3.7회, 결제액은 97,059원이었고, 과학기술정보통신부 조사에서는 1회 주문당 평균 결제 금액이 28,800원이었습니다. 통계청 외식 배달비지수에서는 배달비 3,000원이 32.1%로 가장 많았고 2,000~3,000원대가 78.2%를 차지했습니다. 배민클럽은 정상가 월 3,990원(프로모션 1,990원)이고, 쿠팡 와우 멤버십은 월 7,890원입니다. 메뉴별 배달 단가·식재료비·밀키트 가격·열량은 이 자료와 시중 가격을 참고한 1인 1끼 기준 추정치이므로 실제 주문·장보기 금액으로 바꿔 넣어 주세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "초기 조리도구·용기 비용 본전과 시간 가치는 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "초기 조리도구·용기 비용을 켜면 본전 끼니 = 초기 비용 ÷ 한 끼 차액(올림)으로 계산합니다. 본전 일수 = 본전 끼니 ÷ 주 배달 횟수 × 7(올림)이라서 주 2회면 10끼 본전에 약 35일이 걸립니다. 한 끼 차액이 0원 이하면 본전이 없다고 안내합니다. 시간 가치는 시급을 넣었을 때만 시급 × 1끼 조리·정리 시간(분) ÷ 60을 집밥 1끼 비용에 더하며, 기본 시급은 0원이라 계산에 들어가지 않습니다. 가스·전기료도 켰을 때만 1끼 조리 기준 추정치가 더해집니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "절약 챌린지 기록과 연속 스트릭은 어떻게 쌓이나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "오늘 직접 조리·밀키트를 고르면 그 시점의 계산 조건으로 한 끼 차액이 절약액으로 저장되고, 배달을 고르면 0원으로 기록됩니다. 누적 절약액은 저장된 절약액의 합계입니다. 연속 스트릭은 직접 조리·밀키트 기록이 이어진 날짜 수이며, 오늘 기록이 없으면 어제까지의 연속을 보여 주고 오늘을 배달로 기록하면 0일이 됩니다. 달력에서 지난 날짜를 눌러 기록을 바꾸거나 지울 수도 있고, 앞으로 올 날짜는 기록할 수 없습니다. 모든 기록은 이 기기 브라우저의 localStorage에만 저장되며, 'JSON 내보내기'로 백업하고 'JSON 가져오기'로 복원할 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "이 계산 결과를 실제 식비·영양 판단으로 써도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 앱은 입력한 값으로 비용을 비교하고 기록을 합산하는 참고용 도구이며 실제 청구서, 가계부, 영양 정보를 대신하지 않습니다. 메뉴 단가·식재료비·밀키트 가격·열량은 모두 추정치이고, 배달 가격은 지역·가게·쿠폰·시간대에 따라 달라지며, 열량은 조리법과 양에 따라 크게 다릅니다. 연간 열량 차이는 간이 참고로만 보고, 식단·건강 관리는 전문가와 상의하세요. 도시락통·즉석밥·에어프라이어 같은 쿠팡 파트너스 링크를 통해 구매하면 운영자가 일정액의 수수료를 받을 수 있으며, 이용자가 지불하는 금액은 달라지지 않습니다." }
+    }
+  ]
+}
+</script>
+<!-- pk-luxury/v1 — 공통 럭셔리 테마(웜 옵시디언 · 샴페인 브라스) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="../pk-luxury.css">
+<style id="pkNextStyle">
+.pk-next{max-width:960px;margin:28px auto 0;padding:18px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:12px}
+.pk-next-kicker{margin:0 0 4px;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand, #C5A46D)}
+.pk-next h2{margin:0 0 6px;font-size:18.5px;line-height:1.35;letter-spacing:-.02em}
+.pk-next-sub{margin:0 0 14px;font-size:13.5px;line-height:1.6;opacity:.72}
+.pk-next-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:520px){.pk-next-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.pk-next-card{display:block;padding:14px 16px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:10px;background:var(--brand-soft, rgba(197,164,109,.08));text-decoration:none;color:inherit}
+.pk-next-card:hover,.pk-next-card:focus-visible{border-color:var(--brand, #C5A46D)}
+.pk-next-card strong{display:block;font-size:14.5px;line-height:1.4}
+.pk-next-card span{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;opacity:.72}
+</style>
+<style id="pkProfitStyle">
+.pk-profit{width:100%;max-width:960px;margin:20px auto 0;padding:0 16px;box-sizing:border-box}
+.pk-profit-inner{display:flex;flex-direction:column;gap:9px;padding:14px 16px;border:1px solid var(--line, rgba(46,42,37,.9));border-radius:12px;background:linear-gradient(135deg, rgba(197,164,109,.07), rgba(217,119,87,.06))}
+.pk-profit-row{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.55;font-weight:700;color:inherit;text-decoration:none}
+.pk-profit-row:hover .pk-profit-text,.pk-profit-row:focus-visible .pk-profit-text{text-decoration:underline}
+.pk-profit-tag{flex:0 0 auto;margin-top:2px;padding:2px 7px;border-radius:4px;background:var(--brand, #C5A46D);color:var(--on-brand, #141311);font-size:10.5px;font-weight:800;letter-spacing:.02em}
+.pk-profit-pieup .pk-profit-tag{background:var(--coral, #D97757);color:#141311}
+.pk-profit-note{margin:0;font-size:11px;line-height:1.5;opacity:.62}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="app-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true">🍱</span>
+      <span class="brand-text">
+        <strong>이안이아빠 생활 계산기</strong>
+        <span>배달 vs 집밥 · 한 달 식비 비교</span>
+      </span>
+    </a>
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="화면 밝기 바꾸기" title="라이트 / 다크">
+      <span id="themeIcon" aria-hidden="true">☀</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <p class="eyebrow">배달 vs 집밥 · 한 달 식비 비교 · 절약 챌린지</p>
+    <h1>오늘 배달?<br>해 먹을까?</h1>
+    <p class="lede">메뉴 단가·배달팁·쿠폰·구독까지 넣은 <b>배달 한 끼</b>와 장보기·밀키트 <b>집밥 한 끼</b>를 나란히 놓고 <b>한 끼 차액·한 달 절약액·1년 절약액·초기 비용 본전</b>을 바로 계산해 드립니다. 오늘 해 먹은 날은 <b>절약 챌린지</b>에 남겨 <b>누적 절약액·연속 스트릭·월간 캘린더</b>로 확인하세요. 설치·로그인 없이 기록은 <b>이 기기에만</b> 저장됩니다.</p>
+    <ul class="facts">
+      <li><b>한 끼 차액</b><span>배달 vs 직접 조리<br>· 밀키트 나란히 비교</span></li>
+      <li><b>한 달·1년 절약</b><span>주 N회 기준<br>자동 환산 계산</span></li>
+      <li><b>초기 비용 본전</b><span>조리도구·용기<br>몇 끼·며칠이면 본전</span></li>
+      <li><b>절약 챌린지</b><span>캘린더·바 차트<br>스트릭·JSON 백업</span></li>
+    </ul>
+    <p class="notice" role="note"><span aria-hidden="true">ℹ️</span> <b>추정 단가 · 참고 계산</b> — 메뉴 단가·식재료비·밀키트 가격·열량은 2026-12-31까지 공개된 배달 통계와 시중 가격을 바탕으로 만든 <b>추정값</b>입니다. 실제 주문 금액·장보기 가격·열량과 다를 수 있으니 내 실제 금액으로 바꿔 넣어 보세요. 청구서·가계부·영양 정보를 대신하지 않습니다.</p>
+  </section>
+
+  <!-- ══════════════════ 상단 요약 3숫자 ══════════════════ -->
+  <section class="summary" id="sumPanel" aria-label="배달 vs 집밥 요약">
+    <div class="sum-item">
+      <span class="sum-label">한 끼 차액</span>
+      <strong class="sum-big sum-big--won"><span id="sumMealDiff">+10,700</span><small>원</small></strong>
+      <span class="sum-sub" id="sumMealSub">집밥이 한 끼에 더 저렴</span>
+    </div>
+    <div class="sum-item">
+      <span class="sum-label">한 달 절약액</span>
+      <strong class="sum-big sum-big--won"><span id="sumMonthly">+92,733</span><small>원</small></strong>
+      <span class="sum-sub" id="sumMonthlySub">주 2회 기준</span>
+    </div>
+    <div class="sum-item">
+      <span class="sum-label">1년 절약액</span>
+      <strong class="sum-big sum-big--won"><span id="sumAnnual">+1,112,796</span><small>원</small></strong>
+      <span class="sum-sub" id="sumAnnualSub">한 달 × 12</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 1. 배달 vs 집밥 계산기 ══════════════════ -->
+  <section class="card calc-card" id="calcCard" aria-labelledby="calcTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="calcTitle">1. 배달 vs 집밥 계산기</h2>
+        <p class="card-sub">먹는 인원과 메뉴를 고르고, 내가 실제로 내는 배달 금액과 장보기 금액을 넣으면 바로 비교해 드려요. 기본값은 ‘1인 · 치킨 · 직접 조리 · 주 2회’예요.</p>
+      </div>
+    </div>
+
+    <div class="choice-block">
+      <p class="choice-title" id="houseLabel">먹는 인원 (가구)</p>
+      <div class="choice-grid choice-grid--house" id="houseGrid" role="group" aria-labelledby="houseLabel"></div>
+    </div>
+
+    <div class="choice-block">
+      <p class="choice-title" id="presetLabel">자주 시키는 메뉴 프리셋 (1인 1끼 추정 평균 단가)</p>
+      <div class="choice-grid choice-grid--preset" id="presetGrid" role="group" aria-labelledby="presetLabel"></div>
+      <p class="preset-note" id="presetNote"></p>
+    </div>
+
+    <!-- 배달 -->
+    <div class="sub-block" aria-labelledby="deliveryTitle">
+      <div class="sub-block__head">
+        <h3 id="deliveryTitle"><span aria-hidden="true">🛵</span> 배달</h3>
+        <span class="sub-block__tag">1회 주문 기준</span>
+      </div>
+      <div class="field-row">
+        <div>
+          <label class="field-label" for="inDelivery">메뉴 단가 (1인 1끼)</label>
+          <div class="input-wrap"><input id="inDelivery" type="number" inputmode="numeric" min="0" max="1000000" step="100" value="12500" aria-describedby="inDeliveryHint"><span class="input-suffix">원</span></div>
+        </div>
+        <div>
+          <label class="field-label" for="inTip">배달팁 (1회 주문)</label>
+          <div class="input-wrap"><input id="inTip" type="number" inputmode="numeric" min="0" max="50000" step="100" value="3000"><span class="input-suffix">원</span></div>
+        </div>
+      </div>
+      <p class="field-help" id="inDeliveryHint">메뉴 단가 × 먹는 인원 + 배달팁이 1회 주문 금액이에요. 배달팁은 주문 1건에 한 번 붙습니다.</p>
+      <div class="field-row">
+        <div>
+          <label class="field-label" for="inCoupon">쿠폰 할인 (1회 주문당)</label>
+          <div class="input-wrap"><input id="inCoupon" type="number" inputmode="numeric" min="0" max="100000" step="500" value="0"><span class="input-suffix">원</span></div>
+        </div>
+        <div>
+          <label class="field-label" for="inWeekly">주 배달 횟수</label>
+          <div class="input-wrap"><input id="inWeekly" type="number" inputmode="numeric" min="0" max="21" step="1" value="2"><span class="input-suffix">회/주</span></div>
+        </div>
+      </div>
+      <div class="quick-row" id="weeklyChips" role="group" aria-label="주 배달 횟수 빠른 선택">
+        <button type="button" class="chip" data-weekly="1">주 1회</button>
+        <button type="button" class="chip" data-weekly="2">주 2회</button>
+        <button type="button" class="chip" data-weekly="3">주 3회</button>
+        <button type="button" class="chip" data-weekly="5">주 5회</button>
+        <button type="button" class="chip" data-weekly="7">매일</button>
+      </div>
+      <div class="field-row field-row--kcal">
+        <div>
+          <label class="field-label" for="inDeliveryKcal">배달 열량 (1인, kcal)</label>
+          <div class="input-wrap"><input id="inDeliveryKcal" type="number" inputmode="numeric" min="0" max="5000" step="10" value="850"><span class="input-suffix">kcal</span></div>
+        </div>
+      </div>
+
+      <div class="toggle-box">
+        <label class="switch-row" for="tgMembership">
+          <input type="checkbox" class="switch" id="tgMembership" aria-controls="memberFields">
+          <span class="switch-text"><b>배달 구독 쓰기</b> <em>배민클럽·쿠팡이츠 멤버십 등 (선택)</em></span>
+        </label>
+        <div class="toggle-fields" id="memberFields" hidden>
+          <div class="field-row">
+            <div>
+              <label class="field-label" for="inMemberFee">월 구독료</label>
+              <div class="input-wrap"><input id="inMemberFee" type="number" inputmode="numeric" min="0" max="50000" step="100" value="3990"><span class="input-suffix">원/월</span></div>
+            </div>
+            <div>
+              <label class="field-label" for="inMemberDiscount">주문당 구독 할인</label>
+              <div class="input-wrap"><input id="inMemberDiscount" type="number" inputmode="numeric" min="0" max="50000" step="100" value="3000"><span class="input-suffix">원</span></div>
+            </div>
+          </div>
+          <p class="field-help">배민클럽 정상가 월 3,990원(프로모션 1,990원) · 쿠팡 와우 월 7,890원. 구독 할인은 무료배달·쿠폰 상당액을 주문 1건마다 빼는 값으로 넣으세요.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 집밥 -->
+    <div class="sub-block" aria-labelledby="cookTitle">
+      <div class="sub-block__head">
+        <h3 id="cookTitle"><span aria-hidden="true">🍳</span> 집밥</h3>
+        <span class="sub-block__tag">1끼 조리 기준</span>
+      </div>
+      <div class="mode-seg" id="modeSeg" role="group" aria-label="집밥 방식">
+        <button type="button" class="mode-btn" data-mode="cook" aria-pressed="true">🍳 직접 조리</button>
+        <button type="button" class="mode-btn" data-mode="kit" aria-pressed="false">🥘 밀키트</button>
+      </div>
+      <div class="field-row">
+        <div id="fieldCook">
+          <label class="field-label" for="inCook">식재료 단가 (1인 1끼)</label>
+          <div class="input-wrap"><input id="inCook" type="number" inputmode="numeric" min="0" max="1000000" step="100" value="4800"><span class="input-suffix">원</span></div>
+        </div>
+        <div id="fieldKit" hidden>
+          <label class="field-label" for="inKit">밀키트 단가 (1인 1끼)</label>
+          <div class="input-wrap"><input id="inKit" type="number" inputmode="numeric" min="0" max="1000000" step="100" value="9800"><span class="input-suffix">원</span></div>
+        </div>
+        <div>
+          <label class="field-label" for="inCookKcal">집밥 열량 (1인, kcal)</label>
+          <div class="input-wrap"><input id="inCookKcal" type="number" inputmode="numeric" min="0" max="5000" step="10" value="650"><span class="input-suffix">kcal</span></div>
+        </div>
+      </div>
+      <p class="field-help" id="cookUnitHint">장보기 식재료 가격을 1인 1끼로 나눈 값이에요. 식재료 단가 × 먹는 인원이 집밥 1끼 재료비입니다.</p>
+
+      <div class="toggle-box">
+        <label class="switch-row" for="tgGas">
+          <input type="checkbox" class="switch" id="tgGas" aria-controls="gasField">
+          <span class="switch-text"><b>가스·전기료 포함</b> <em>1끼 조리 추정치 (선택 · 기본 꺼짐)</em></span>
+        </label>
+        <div class="toggle-fields" id="gasField" hidden>
+          <label class="field-label" for="inGas">1끼 조리 가스·전기료</label>
+          <div class="input-wrap"><input id="inGas" type="number" inputmode="numeric" min="0" max="50000" step="50" value="300"><span class="input-suffix">원</span></div>
+          <p class="field-help">인덕션·가스레인지·밥솥·환기 등을 1끼 조리 기준으로 어림한 추정치예요.</p>
+        </div>
+      </div>
+
+      <div class="toggle-box">
+        <label class="switch-row" for="tgTime">
+          <input type="checkbox" class="switch" id="tgTime" aria-controls="timeFields">
+          <span class="switch-text"><b>내 시간 가치 포함</b> <em>시급 × 조리 시간 (선택 · 기본 시급 0원)</em></span>
+        </label>
+        <div class="toggle-fields" id="timeFields" hidden>
+          <div class="field-row">
+            <div>
+              <label class="field-label" for="inWage">내 시급</label>
+              <div class="input-wrap"><input id="inWage" type="number" inputmode="numeric" min="0" max="1000000" step="100" value="0"><span class="input-suffix">원/시간</span></div>
+            </div>
+            <div>
+              <label class="field-label" for="inMinutes">1끼 조리·정리 시간</label>
+              <div class="input-wrap"><input id="inMinutes" type="number" inputmode="numeric" min="0" max="600" step="5" value="30"><span class="input-suffix">분</span></div>
+            </div>
+          </div>
+          <p class="field-help">시급이 0원이면 시간 가치는 0원으로 계산돼요. 조리 시간은 금액과 상관없이 ‘연간 조리 시간 참고’에도 쓰입니다.</p>
+        </div>
+      </div>
+
+      <div class="toggle-box">
+        <label class="switch-row" for="tgStartup">
+          <input type="checkbox" class="switch" id="tgStartup" aria-controls="startupField">
+          <span class="switch-text"><b>초기 조리도구·용기 비용</b> <em>본전 끼니·일수 자동 계산 (선택 · 기본 꺼짐)</em></span>
+        </label>
+        <div class="toggle-fields" id="startupField" hidden>
+          <label class="field-label" for="inStartup">초기 조리도구·용기 비용</label>
+          <div class="input-wrap"><input id="inStartup" type="number" inputmode="numeric" min="0" max="10000000" step="1000" value="100000"><span class="input-suffix">원</span></div>
+          <p class="field-help">예: 프라이팬·냄비·밀폐용기·도시락통. 본전 끼니 = 초기 비용 ÷ 한 끼 차액(올림), 본전 일수 = 본전 끼니 ÷ 주 배달 횟수 × 7(올림).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 결과 패널 -->
+    <div class="cmp-panel" id="cmpPanel" aria-live="polite">
+      <p class="cmp-disclaimer" id="cmpDisclaimer">추정 단가 · 참고 계산</p>
+      <div class="cmp-main">
+        <div class="cmp-main-text">
+          <span class="cmp-label">한 끼 차액</span>
+          <strong class="cmp-amount" id="cmpAmount">+10,700원</strong>
+          <span class="cmp-sentence" id="cmpSentence">집밥이 한 끼에 10,700원 저렴해요</span>
+        </div>
+        <button type="button" class="btn btn-sm btn-secondary cmp-copy" id="copyCompareBtn">📋 결과 복사</button>
+      </div>
+
+      <div class="cmp-grid">
+        <div class="cmp-cell">
+          <span class="cmp-cell__label">한 달 절약액</span>
+          <strong class="cmp-cell__value" id="cmpMonthly">+92,733원</strong>
+          <span class="cmp-cell__sub" id="cmpMonthlySub">월 약 8.7끼 기준 · 구독료 0원</span>
+        </div>
+        <div class="cmp-cell">
+          <span class="cmp-cell__label">1년 절약액</span>
+          <strong class="cmp-cell__value" id="cmpAnnual">+1,112,796원</strong>
+          <span class="cmp-cell__sub" id="cmpAnnualSub">한 달 × 12</span>
+        </div>
+        <div class="cmp-cell cmp-cell--wide">
+          <span class="cmp-cell__label">초기 비용 본전</span>
+          <strong class="cmp-cell__value cmp-cell__value--text" id="cmpBreakEven">초기 비용 없음</strong>
+          <span class="cmp-cell__sub" id="cmpBreakEvenSub">초기 조리도구·용기 비용을 켜면 계산해 드려요</span>
+        </div>
+        <div class="cmp-cell">
+          <span class="cmp-cell__label">1인 기준 한 끼 차액</span>
+          <strong class="cmp-cell__value" id="cmpPerPerson">+10,700원</strong>
+          <span class="cmp-cell__sub" id="cmpPerPersonSub">배달 15,500원 · 집밥 4,800원</span>
+        </div>
+        <div class="cmp-cell">
+          <span class="cmp-cell__label">구독 손익 (월)</span>
+          <strong class="cmp-cell__value" id="cmpMembership">구독 안 씀</strong>
+          <span class="cmp-cell__sub" id="cmpMembershipSub">구독을 켜면 할인과 구독료를 비교해요</span>
+        </div>
+      </div>
+
+      <p class="cmp-context" id="cmpContext"></p>
+      <p class="cmp-note" id="cmpTime"></p>
+      <p class="cmp-note" id="cmpKcal"></p>
+      <p class="cmp-tip" id="cmpTip"></p>
+      <p class="cmp-formula" id="cmpFormula"></p>
+      <p class="cmp-foot">연간 조리 시간·열량 차이는 <b>간이 참고</b>이며 실제 조리법·양·브랜드에 따라 달라집니다. 배달 금액은 지역·가게·시간대·쿠폰에 따라 달라져요.</p>
+    </div>
+
+    <details class="preset-table-wrap">
+      <summary>메뉴 8종 추정 단가·열량 표 보기</summary>
+      <div class="preset-table" id="presetTable"></div>
+      <p class="field-help">모두 <b>1인 1끼 기준 추정 평균</b>이며 실제 주문처·장보기 가격·조리법에 따라 달라집니다. 밀키트 단가는 시중 밀키트 1인분 평균을 참고한 추정치예요.</p>
+    </details>
+  </section>
+
+  <!-- ══════════════════ 2. 절약 챌린지 ══════════════════ -->
+  <section class="card challenge-card" id="challengeCard" aria-labelledby="challengeTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="challengeTitle">2. 절약 챌린지 — 오늘 뭐 먹었나요?</h2>
+        <p class="card-sub">해 먹은 날은 <b>직접 조리</b>나 <b>밀키트</b>, 시킨 날은 <b>배달</b>을 눌러 기록하세요. 그날의 한 끼 차액이 절약액으로 쌓이고 연속 스트릭·월간 캘린더·바 차트로 보여 드려요.</p>
+      </div>
+    </div>
+
+    <p class="today-line">오늘 <b id="todayLabel">2026-12-31</b> · <span id="todayState">아직 기록 전이에요</span></p>
+    <div class="today-grid" id="todayGrid" role="group" aria-label="오늘 기록">
+      <button type="button" class="today-btn today-btn--cook" id="todayCook" data-type="cook" aria-pressed="false"><span class="today-emoji" aria-hidden="true">🍳</span><span class="today-name">직접 조리</span><span class="today-save" id="todayCookSave"></span></button>
+      <button type="button" class="today-btn today-btn--kit" id="todayKit" data-type="kit" aria-pressed="false"><span class="today-emoji" aria-hidden="true">🥘</span><span class="today-name">밀키트</span><span class="today-save" id="todayKitSave"></span></button>
+      <button type="button" class="today-btn today-btn--delivery" id="todayDelivery" data-type="delivery" aria-pressed="false"><span class="today-emoji" aria-hidden="true">🛵</span><span class="today-name">배달</span><span class="today-save">절약 0원</span></button>
+    </div>
+
+    <div class="ch-grid" id="chStats" aria-label="절약 챌린지 합계">
+      <div class="ch-cell ch-cell--main">
+        <span class="ch-label">누적 절약액</span>
+        <strong class="ch-value" id="chSaved">0원</strong>
+        <span class="ch-sub" id="chSavedSub">직접 조리 0일 · 밀키트 0일</span>
+      </div>
+      <div class="ch-cell">
+        <span class="ch-label">연속 스트릭</span>
+        <strong class="ch-value" id="chStreak">0일</strong>
+        <span class="ch-sub" id="chStreakSub">최고 0일</span>
+      </div>
+      <div class="ch-cell">
+        <span class="ch-label">기록한 날</span>
+        <strong class="ch-value" id="chRecorded">0일</strong>
+        <span class="ch-sub" id="chRecordedSub">배달 0일</span>
+      </div>
+    </div>
+
+    <div class="month-nav" aria-label="달력 이동">
+      <button type="button" class="month-btn" id="monthPrev" aria-label="이전 달">‹</button>
+      <strong class="month-label" id="monthLabel">2026년 12월</strong>
+      <button type="button" class="month-btn" id="monthNext" aria-label="다음 달">›</button>
+      <button type="button" class="month-today" id="monthToday">이번 달</button>
+    </div>
+
+    <div class="cal-legend" aria-hidden="true">
+      <span><i class="lg lg--cook"></i>직접 조리</span>
+      <span><i class="lg lg--kit"></i>밀키트</span>
+      <span><i class="lg lg--delivery"></i>배달</span>
+      <span><i class="lg lg--none"></i>기록 없음</span>
+    </div>
+    <div class="cal-head" aria-hidden="true">
+      <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+    </div>
+    <div class="cal-grid" id="calGrid" role="group" aria-label="월간 절약 달력"></div>
+    <p class="cal-hint">날짜를 누르면 그날 기록을 바꾸거나 지울 수 있어요. 오늘 이후 날짜는 기록할 수 없어요.</p>
+
+    <div class="chart-head">
+      <span class="chart-title">이번 달 절약액 바 차트</span>
+      <span class="chart-unit" id="chartUnit">단위: 원</span>
+    </div>
+    <div class="chart-wrap" id="chartWrap">
+      <svg class="chart-svg" id="chartSvg" viewBox="0 0 340 150" role="img" aria-label="월간 절약액 바 차트"></svg>
+    </div>
+    <p class="month-summary" id="monthSummary" aria-live="polite">2026년 12월 · 기록 0일</p>
+    <p class="hint">기록은 그 시점의 계산 조건(인원·메뉴·옵션)으로 한 끼 차액을 계산해 저장하므로, 나중에 계산 조건을 바꿔도 이미 기록한 절약액은 그대로예요. 모든 기록은 이 기기 브라우저에만 저장됩니다.</p>
+  </section>
+
+  <!-- ══════════════════ 배달 통계 참고 ══════════════════ -->
+  <section class="card stats-card" id="statsCard" aria-labelledby="statsTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="statsTitle">배달비·주문 통계 참고 — 기본값은 왜 이렇게 생겼을까?</h2>
+        <p class="card-sub">2026-12-31까지 공개된 자료를 정리한 참고값이에요. 메뉴·지역·쿠폰에 따라 실제 금액은 달라집니다.</p>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-item">
+        <span class="stat-item__label">와이즈앱·리테일 (2025-03)</span>
+        <strong>월 3.7회 · 97,059원</strong>
+        <span>20세 이상 1인당 배달앱 월 평균 주문 횟수와 결제 추정 금액. 1회 약 2만 6천 원꼴이에요.</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-item__label">과기정통부 조사</span>
+        <strong>1회 28,800원</strong>
+        <span>배달앱 1회 주문당 평균 결제 금액. 여러 인분을 한 번에 시키는 경우가 섞여 있어요.</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-item__label">통계청 외식 배달비지수</span>
+        <strong>3,000원이 32.1%</strong>
+        <span>1건당 배달비가 3,000원인 경우가 가장 많고, 2,000~3,000원대가 78.2%를 차지했어요.</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-item__label">배달 구독료 (2025 보도)</span>
+        <strong>배민클럽 3,990원<br>쿠팡 와우 7,890원</strong>
+        <span>배민클럽 정상가 월 3,990원(프로모션 1,990원), 쿠팡 와우 멤버십 월 7,890원이에요.</span>
+      </div>
+    </div>
+    <p class="stat-foot"><b>추정 단가 · 참고 통계</b> — 와이즈앱·리테일(2025년 3월), 과학기술정보통신부 조사 보도, 통계청 외식 배달비지수(2023년), 배민클럽·쿠팡 와우 구독료 보도를 참고해 정리했습니다. 시세는 계속 바뀌므로 주문·장보기 전에 실제 금액을 확인하세요.</p>
+  </section>
+
+  <!-- ══════════════════ 데이터 관리 · 공유 ══════════════════ -->
+  <section class="card data-card" id="dataCard" aria-labelledby="dataTitle">
+    <h2 id="dataTitle">데이터 관리 · 공유</h2>
+    <div class="backup-grid">
+      <button type="button" class="btn btn-primary" id="copySummaryBtn">📋 계산·챌린지 요약 복사</button>
+      <button type="button" class="btn btn-secondary" id="exportBtn">⬇ JSON 내보내기</button>
+      <label class="btn btn-secondary file-btn">⬆ JSON 가져오기<input id="importFile" type="file" accept=".json,application/json"></label>
+      <button type="button" class="btn btn-danger" id="resetBtn">전체 초기화</button>
+    </div>
+    <pre class="summary-preview" id="summaryPreview" aria-label="공유용 요약 미리보기"></pre>
+    <p class="hint">계산 조건과 챌린지 기록은 이 기기의 브라우저(localStorage)에만 저장되며, 바꾸는 대로 자동 저장됩니다(<span id="saveState">저장됨</span>). 기기를 바꾸기 전에 JSON으로 내보내 두세요. 가져오기를 하면 지금 기록과 계산 조건을 덮어씁니다.</p>
+  </section>
+
+  <!-- ══════════════════ 쿠팡 파트너스 추천 카드 ══════════════════ -->
+  <section class="card ref-card" id="refCard" aria-labelledby="refTitle">
+    <div class="card-head">
+      <div>
+        <h2 id="refTitle">집밥 시작할 때 함께 쓰면 좋은 것</h2>
+        <p class="card-sub">도시락통 세트, 즉석밥, 에어프라이어처럼 집밥 준비와 초기 조리도구에 함께 쓰는 실속템입니다.</p>
+      </div>
+    </div>
+    <div class="promo-grid">
+      <div class="promo-item" data-ga-cta="1" data-ga-pos="promo-1" data-ga-kind="coupang" data-ga-name="퓨어미즈키 누구나 런치박스 전자레인지 도시락통 1100ml+850ml+수저세트+도시락가방, 아이보리, 1세트">
+        <span class="promo-thumb" aria-hidden="true">🍱</span>
+        <div class="promo-body">
+          <p class="promo-name">퓨어미즈키 누구나 런치박스 전자레인지 도시락통 1100ml+850ml+수저세트+도시락가방, 아이보리, 1세트</p>
+          <p class="promo-meta">도시락통 2종 + 수저세트 + 가방 · 전자레인지 사용 가능 · 로켓배송</p>
+        </div>
+        <a class="promo-cta" data-ga-cta="1" data-ga-pos="promo-1" data-ga-kind="coupang" data-ga-name="퓨어미즈키 누구나 런치박스 전자레인지 도시락통 1100ml+850ml+수저세트+도시락가방, 아이보리, 1세트" href="https://link.coupang.com/re/AFFSDP?lptag=AF2135897&amp;pageKey=8680473589" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a>
+      </div>
+      <div class="promo-item" data-ga-cta="1" data-ga-pos="promo-2" data-ga-kind="coupang" data-ga-name="햇반 즉석밥 작은공기, 130g, 36개">
+        <span class="promo-thumb" aria-hidden="true">🍚</span>
+        <div class="promo-body">
+          <p class="promo-name">햇반 즉석밥 작은공기, 130g, 36개</p>
+          <p class="promo-meta">130g × 36개 · 밥 짓기 번거로울 때 한 끼 해결 · 로켓배송</p>
+        </div>
+        <a class="promo-cta" data-ga-cta="1" data-ga-pos="promo-2" data-ga-kind="coupang" data-ga-name="햇반 즉석밥 작은공기, 130g, 36개" href="https://link.coupang.com/re/AFFSDP?lptag=AF2135897&amp;pageKey=9775759012" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a>
+      </div>
+      <div class="promo-item" data-ga-cta="1" data-ga-pos="promo-3" data-ga-kind="coupang" data-ga-name="신일 듀얼히팅 에어프라이어 오븐형 15L 대용량 풀세트 구성, 아이보리, SOV-1155IR">
+        <span class="promo-thumb" aria-hidden="true">🍳</span>
+        <div class="promo-body">
+          <p class="promo-name">신일 듀얼히팅 에어프라이어 오븐형 15L 대용량 풀세트 구성, 아이보리, SOV-1155IR</p>
+          <p class="promo-meta">15L 오븐형 · 풀세트 구성 · 간단한 집밥 조리용 · 로켓배송</p>
+        </div>
+        <a class="promo-cta" data-ga-cta="1" data-ga-pos="promo-3" data-ga-kind="coupang" data-ga-name="신일 듀얼히팅 에어프라이어 오븐형 15L 대용량 풀세트 구성, 아이보리, SOV-1155IR" href="https://link.coupang.com/re/AFFSDP?lptag=AF2135897&amp;pageKey=9374227560" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 보기</a>
+      </div>
+    </div>
+    <p class="ad-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 쿠팡에서 확인하세요. 집밥을 시작할 때 필요한 도시락통 세트, 즉석밥, 에어프라이어처럼 장보기·조리에 함께 쓰는 실속템입니다.</p>
+  </section>
+
+  <!-- ══════════════════ FAQ ══════════════════ -->
+  
+    <!-- pk-profit/v1 — 오늘의 1등 특가 + 파이업 1줄 수익 배관 -->
+    <aside class="pk-profit" aria-label="오늘의 특가와 부업 정보">
+      <div class="pk-profit-inner">
+        <a class="pk-profit-row pk-profit-deal" href="https://link.coupang.com/a/jUOPhjCCku" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta="1" data-ga-pos="profit-deal" data-ga-kind="coupang" data-ga-name="닥터지 레드 블레미쉬 시카 수딩 크림 50ml × 2개">
+          <span class="pk-profit-tag">오늘 1등</span>
+          <span class="pk-profit-text">🔥 오늘 쿠팡 최대 66% 특가: 닥터지 레드 블레미쉬 시카 수딩 크림 50ml × 2개 보러 가기 →</span>
+        </a>
+        <a class="pk-profit-row pk-profit-pieup" href="https://ufssdf987-creator.github.io/skin-pieup/" data-ga-cta="1" data-ga-pos="profit-pieup" data-ga-kind="pieup" data-ga-name="파이업">
+          <span class="pk-profit-tag">부업</span>
+          <span class="pk-profit-text">💡 문의 없이 읽고 바로 시작하는 파이업 구조 보기 →</span>
+        </a>
+        <p class="pk-profit-note">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 가격·재고는 쿠팡에서 확인하세요.</p>
+      </div>
+    </aside>
+    <!-- pk-next/v1 — 내부 순환: 다음에 볼 계산기 -->
+    <section class="pk-next" aria-labelledby="pkNextTitle">
+      <p class="pk-next-kicker">Next step</p>
+      <h2 id="pkNextTitle">이거 확인하셨다면 같이 챙기세요</h2>
+      <p class="pk-next-sub">지금 계산한 것과 이어지는 계산기입니다. 숫자만 바꾸면 30초면 끝납니다.</p>
+      <div class="pk-next-grid">
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/grocery-fridge/" data-ga-cta="1" data-ga-pos="next-1" data-ga-kind="related" data-ga-name="냉장고 유통기한·장보기 메모">
+          <strong>냉장고 유통기한·장보기 메모</strong>
+          <span>산 식재료 버리지 않고 다 먹기</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/unit-price-calc/" data-ga-cta="1" data-ga-pos="next-2" data-ga-kind="related" data-ga-name="단가 계산기">
+          <strong>단가 계산기</strong>
+          <span>용량·개수로 진짜 싼 상품 찾기</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/recipe-scaler/" data-ga-cta="1" data-ga-pos="next-3" data-ga-kind="related" data-ga-name="요리 인분·양념 계량 변환기">
+          <strong>요리 인분·양념 계량 변환기</strong>
+          <span>1인분·2인분 재료량 바로 계산</span>
+        </a>
+        <a class="pk-next-card" href="https://ufssdf987-creator.github.io/" data-ga-cta="1" data-ga-pos="next-hub" data-ga-kind="hub" data-ga-name="전체 계산기">
+          <strong>전체 계산기</strong>
+          <span>생활 계산기 모아 보기</span>
+        </a>
+      </div>
+    </section>
+<section class="card faq" id="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">자주 묻는 질문</h2>
+    <details open>
+      <summary>배달과 집밥 비용은 어떻게 계산하나요?</summary>
+      <p>배달 1끼(1회 주문)는 메뉴 단가 × 가구 인원 + 배달팁 − 쿠폰 할인 − (구독을 켰다면 주문당 구독 할인)으로 계산하고, 0원 아래로는 내려가지 않습니다. 집밥 1끼는 식재료(또는 밀키트) 단가 × 인원에 가스·전기료(켰을 때만)와 시간 가치(켰을 때만, 시급 × 조리 시간 ÷ 60)를 더합니다. 한 끼 차액 = 배달 1끼 − 집밥 1끼이고, 한 달 절약액 = 주 배달 횟수 × 52주 ÷ 12 × 한 끼 차액 − (구독을 켰다면 월 구독료)입니다. 1년 절약액은 한 달 절약액 × 12입니다. 예를 들어 1인 가구·치킨(배달 12,500원, 직접 조리 4,800원)·배달팁 3,000원·주 2회라면 배달 1끼 15,500원, 집밥 1끼 4,800원, 한 끼 차액 10,700원, 한 달 92,733원, 1년 1,112,796원입니다.</p>
+    </details>
+    <details>
+      <summary>메뉴 8종 추정 단가와 배달팁·구독 기본값은 어디서 나왔나요?</summary>
+      <p>2026년 12월 31일까지 공개된 자료를 참고한 추정값입니다. 와이즈앱·리테일(2025년 3월) 조사에서 20세 이상 1인당 월 평균 배달 주문은 3.7회, 결제액은 97,059원이었고, 과학기술정보통신부 조사에서는 1회 주문당 평균 결제 금액이 28,800원이었습니다. 통계청 외식 배달비지수에서는 배달비 3,000원이 32.1%로 가장 많았고 2,000~3,000원대가 78.2%를 차지했습니다. 배민클럽은 정상가 월 3,990원(프로모션 1,990원)이고, 쿠팡 와우 멤버십은 월 7,890원입니다. 메뉴별 배달 단가·식재료비·밀키트 가격·열량은 이 자료와 시중 가격을 참고한 1인 1끼 기준 추정치이므로 실제 주문·장보기 금액으로 바꿔 넣어 주세요.</p>
+    </details>
+    <details>
+      <summary>초기 조리도구·용기 비용 본전과 시간 가치는 어떻게 계산하나요?</summary>
+      <p>초기 조리도구·용기 비용을 켜면 본전 끼니 = 초기 비용 ÷ 한 끼 차액(올림)으로 계산합니다. 본전 일수 = 본전 끼니 ÷ 주 배달 횟수 × 7(올림)이라서 주 2회면 10끼 본전에 약 35일이 걸립니다. 한 끼 차액이 0원 이하면 본전이 없다고 안내합니다. 시간 가치는 시급을 넣었을 때만 시급 × 1끼 조리·정리 시간(분) ÷ 60을 집밥 1끼 비용에 더하며, 기본 시급은 0원이라 계산에 들어가지 않습니다. 가스·전기료도 켰을 때만 1끼 조리 기준 추정치가 더해집니다.</p>
+    </details>
+    <details>
+      <summary>절약 챌린지 기록과 연속 스트릭은 어떻게 쌓이나요?</summary>
+      <p>오늘 직접 조리·밀키트를 고르면 그 시점의 계산 조건으로 한 끼 차액이 절약액으로 저장되고, 배달을 고르면 0원으로 기록됩니다. 누적 절약액은 저장된 절약액의 합계입니다. 연속 스트릭은 직접 조리·밀키트 기록이 이어진 날짜 수이며, 오늘 기록이 없으면 어제까지의 연속을 보여 주고 오늘을 배달로 기록하면 0일이 됩니다. 달력에서 지난 날짜를 눌러 기록을 바꾸거나 지울 수도 있고, 앞으로 올 날짜는 기록할 수 없습니다. 모든 기록은 이 기기 브라우저의 localStorage에만 저장되며, 'JSON 내보내기'로 백업하고 'JSON 가져오기'로 복원할 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>이 계산 결과를 실제 식비·영양 판단으로 써도 되나요?</summary>
+      <p>아니요. 이 앱은 입력한 값으로 비용을 비교하고 기록을 합산하는 참고용 도구이며 실제 청구서, 가계부, 영양 정보를 대신하지 않습니다. 메뉴 단가·식재료비·밀키트 가격·열량은 모두 추정치이고, 배달 가격은 지역·가게·쿠폰·시간대에 따라 달라지며, 열량은 조리법과 양에 따라 크게 다릅니다. 연간 열량 차이는 간이 참고로만 보고, 식단·건강 관리는 전문가와 상의하세요. 도시락통·즉석밥·에어프라이어 같은 쿠팡 파트너스 링크를 통해 구매하면 운영자가 일정액의 수수료를 받을 수 있으며, 이용자가 지불하는 금액은 달라지지 않습니다.</p>
+    </details>
+  </section>
+
+  <!-- ══════════════════ 관련 계산기 ══════════════════ -->
+  <section class="related-apps" aria-labelledby="relatedTitle">
+    <h2 id="relatedTitle">함께 많이 쓰는 계산기</h2>
+    <div class="related-grid">
+      </div>
+  </section>
+
+  <footer class="app-footer">
+    <p class="footer-links">
+      <a href="../grocery-fridge/">냉장고 유통기한·장보기 메모</a>
+      <a href="../unit-price-calc/">단가 계산기</a>
+      <a href="../recipe-scaler/">요리 인분·양념 계량 변환기</a>
+      <a href="../">전체 계산기</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </p>
+    <p class="disclaimer">기준일 <time id="dataDate" datetime="2026-12-31">2026-12-31</time> · 이 도구는 참고용 계산·기록 도구이며 실제 청구서·가계부·영양 정보를 대신하지 않습니다. 메뉴 단가·식재료비·열량은 <b>추정값</b>이고, 2026-12-31까지 공개된 배달 통계와 시중 가격을 참고해 정리했습니다.</p>
+    <p class="disclaimer">버전 <span id="appVersion">1.0.0</span> · 모든 기록은 이 기기에만 저장</p>
+  
+      <p class="author-blog" style="margin:12px 0 0;font-size:13px;line-height:1.75"><a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이안이아빠의 공간</a> · 생활 계산기를 만드는 사람의 블로그입니다. 더 자세한 생활 정보와 문의는 블로그에서 받습니다.</p>
+    
+      <p class="pk-legal" style="margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line,rgba(148,163,184,.28));font-size:12.5px;line-height:1.8;color:var(--ink-3,#A39A8E)"><!-- pk-legal/v1 --><a href="/about/" style="color:inherit">소개</a> <span aria-hidden="true">·</span> <a href="/privacy/" style="color:inherit">개인정보처리방침</a> <span aria-hidden="true">·</span> <a href="/contact/" style="color:inherit">문의</a></p>
+    </footer>
+</main>
+
+<!-- ══════════════════ 날짜 기록 대화상자 ══════════════════ -->
+<dialog id="dayDialog" class="sheet-dialog" aria-labelledby="dayDialogTitle">
+  <h2 id="dayDialogTitle">날짜 기록</h2>
+  <p class="field-help" id="dayDialogHint">그날 해 먹었으면 직접 조리·밀키트, 시켰으면 배달을 골라 주세요.</p>
+  <div class="day-picks">
+    <button type="button" class="day-pick day-pick--cook" id="dayPickCook"><span aria-hidden="true">🍳</span><b>직접 조리</b><small id="dayPickCookSave"></small></button>
+    <button type="button" class="day-pick day-pick--kit" id="dayPickKit"><span aria-hidden="true">🥘</span><b>밀키트</b><small id="dayPickKitSave"></small></button>
+    <button type="button" class="day-pick day-pick--delivery" id="dayPickDelivery"><span aria-hidden="true">🛵</span><b>배달</b><small>절약 0원</small></button>
+  </div>
+  <div class="dialog-actions">
+    <button type="button" class="btn btn-danger btn-sm" id="dayClear">기록 지우기</button>
+    <button type="button" class="btn btn-secondary btn-sm" id="dayClose">닫기</button>
+  </div>
+</dialog>
+
+<dialog id="confirmDialog" class="confirm-dialog" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">확인</h2>
+  <p id="confirmMsg"></p>
+  <div class="confirm-actions">
+    <button type="button" class="btn btn-secondary" id="confirmCancel">취소</button>
+    <button type="button" class="btn btn-primary" id="confirmOk">확인</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="wrap"><p>이 배달 vs 집밥 비교·절약 계산기 도구는 자바스크립트를 사용합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></div>
+</noscript>
+
+<script src="config.js" defer></script>
+<script src="calc.js" defer></script>
+<script src="app.js" defer></script>
+<script src="../pk-theme.js" defer></script>
+<script>
+/* pk-enhance/v4 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치 · GA4 cta_click 공통 계측
+   · 결과 영역(.result / [id*="result"] / 결과 카드)이 화면에 보일 때만 버튼을 붙입니다.
+     결과 영역이 없으면 아무것도 그리지 않습니다.
+   · 버튼은 결과 영역 바로 아래 '흐름 안'에 놓여 기존 버튼·입력을 가리지 않습니다.
+   · 결과가 나중에 나타나는 계산기에서도, 입력·클릭 뒤 다시 찾아 붙입니다.
+   · 공유·복사 문구(공통 1곳) 끝에 파이업 정리 페이지 링크 1줄을 담백하게 붙입니다.
+   · 클릭 계측(pk-cta/v1): data-ga-cta·제휴(link.coupang.com)·promo-item·pk-profit-row·
+     관련 계산기 클릭을 GA4 이벤트 cta_click(position·kind·item·link_url·target)으로 보냅니다. */
+(function () {
+  'use strict';
+
+  var TOAST_COPY = '복사 완료 — 붙여넣기 하세요';
+  /* 공유 루프(2026-12-25): 76개 앱 공통 공유·복사 문구에 붙는 파이업 정리 페이지 1줄.
+     앱별 문구를 따로 쓰지 않고 이 한 곳에서만 관리합니다. (숫자·날짜 없는 고정 문구) */
+  var PIEUP_LINE = '파이업 실제 적립 기록 정리: https://ufssdf987-creator.github.io/skin-pieup/';
+  var PAGE_SLUG = (function () {
+    var p = (location.pathname || '/').replace(/\/+$/, '');
+    return p.split('/').pop() || 'hub';
+  })();
+
+  function toast(msg) {
+    var t = document.createElement('div');
+    t.textContent = msg;
+    t.style.cssText = 'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#23201B;color:#F2EDE4;border:1px solid #3A352E;padding:10px 16px;border-radius:8px;font-size:13px;line-height:1.4;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .18s;max-width:88vw;text-align:center;pointer-events:none';
+    document.body.appendChild(t);
+    requestAnimationFrame(function () { t.style.opacity = '1'; });
+    setTimeout(function () { t.style.opacity = '0'; setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 220); }, 1800);
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+      document.execCommand('copy'); ta.parentNode.removeChild(ta);
+      toast(TOAST_COPY);
+    } catch (e) { toast('복사가 안 되면 결과를 길게 눌러 복사하세요.'); }
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(TOAST_COPY); }, function () { legacyCopy(text); });
+      return;
+    }
+    legacyCopy(text);
+  }
+
+  function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function short(s, n) { s = clean(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+
+  var AMOUNT_SEL = ['.result-amount', '.result-title', '.result-value', '.result__value', '.result-big',
+    '.result-number', '.result-total', '.result-main', '.big-amount', '[data-result-amount]',
+    '.annual-sum strong', '.kpi strong', '.total-amount'];
+  var LABEL_SEL = ['.result-label', '.result-head .eyebrow', '.result-kicker', '.kpi-label', '.annual-sum > span'];
+  var SUB_SEL = ['.result-sub', '.result-foot', '.result-note', '.result-desc', '.annual-sum small', '.kpi-sub'];
+
+  function pick(scope, sels, needDigit) {
+    for (var i = 0; i < sels.length; i++) {
+      var els;
+      try { els = scope.querySelectorAll(sels[i]); } catch (e) { continue; }
+      for (var j = 0; j < els.length; j++) {
+        var el = els[j];
+        if (el.offsetParent === null) continue;
+        var t = clean(el.textContent);
+        if (!t || t.length > 120) continue;
+        if (needDigit && !/[0-9]/.test(t)) continue;
+        return t;
+      }
+    }
+    return '';
+  }
+
+  function pairLines(scope, max) {
+    var out = [];
+    var dls = scope.querySelectorAll('dl');
+    for (var i = 0; i < dls.length && out.length < max; i++) {
+      var dts = dls[i].querySelectorAll('dt');
+      var dds = dls[i].querySelectorAll('dd');
+      for (var j = 0; j < dts.length && j < dds.length && out.length < max; j++) {
+        var k = short(dts[j].textContent, 22);
+        var v = short(dds[j].textContent, 30);
+        if (k && v && /[0-9]/.test(v)) out.push(k + ' ' + v);
+      }
+    }
+    return out;
+  }
+
+  function pageTitle() {
+    var t = clean((document.title || '').split('|')[0].split(' · ')[0].split(' — ')[0]);
+    var h1 = document.querySelector('h1');
+    if (h1) {
+      var h = short(h1.textContent, 40);
+      if (h && h.length > 3 && t.indexOf(h) === -1 && h.indexOf(t) === -1) t = h;
+    }
+    return short(t || '계산 결과', 46);
+  }
+
+  function summary(scope) {
+    var label = pick(scope, LABEL_SEL, false);
+    var amount = pick(scope, AMOUNT_SEL, true);
+    var sub = pick(scope, SUB_SEL, false);
+    var lines = [];
+    var head = clean([label, amount].filter(Boolean).join(' '));
+    if (head) lines.push(head);
+    if (sub && lines.indexOf(sub) === -1) lines.push(sub);
+    if (lines.length < 2) {
+      pairLines(scope, 3).forEach(function (p) { if (lines.indexOf(p) === -1) lines.push(p); });
+    }
+    if (!lines.length) {
+      var t = short(scope.textContent, 150);
+      if (t) lines.push(t);
+    }
+    var out = ['📋 ' + pageTitle()];
+    lines.slice(0, 5).forEach(function (l) { out.push('· ' + l); });
+    out.push(location.origin + location.pathname);
+    out.push(PIEUP_LINE);
+    return out.join('\n');
+  }
+
+  function doShare(scope) {
+    var text = summary(scope);
+    if (navigator.share) {
+      navigator.share({ title: document.title, text: text, url: location.href }).catch(function () {});
+      return;
+    }
+    copy(text);
+  }
+
+  var BTN = 'margin:6px 8px 0 0;padding:11px 16px;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer';
+  function makeBtn(text, primary, handler) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = primary ? 'btn btn-primary' : 'btn btn-secondary';
+    b.setAttribute(primary ? 'data-pk-share' : 'data-pk-copy', '1');
+    b.setAttribute('data-ga-cta', '1');
+    b.setAttribute('data-ga-pos', primary ? 'result-share' : 'result-copy');
+    b.setAttribute('data-ga-kind', primary ? 'share' : 'copy');
+    b.setAttribute('data-ga-name', PAGE_SLUG);
+    b.textContent = text;
+    b.style.cssText = primary ? BTN + ';border:0;background:var(--brand,#C5A46D);color:var(--on-brand,#141311)' : BTN + ';border:1px solid var(--line-strong,#3A352E);background:transparent;color:var(--ink,#F2EDE4)';
+    b.addEventListener('click', function (e) { e.preventDefault(); handler(e.currentTarget); });
+    return b;
+  }
+
+  function scopeOf(node) { return (node && node.closest('section, article, .card')) || document.body; }
+
+  /* 앱이 이미 자기 복사·공유 버튼을 두었는지 — 본문 안의 '복사'라는 글자가 아니라
+     버튼·링크만 보고 판단합니다. */
+  function hasBtn(host, word) {
+    if (!host || !host.querySelectorAll) return false;
+    var els = host.querySelectorAll('button, a, [role="button"]');
+    for (var i = 0; i < els.length; i++) {
+      if (word.test(els[i].textContent || '')) return true;
+    }
+    return false;
+  }
+
+  function fill(host, scopeGetter) {
+    if (host.getAttribute('data-pk')) return;
+    host.setAttribute('data-pk', '1');
+    if (!hasBtn(host, /복사/) && !host.getAttribute('data-pk-copy-near')) {
+      host.appendChild(makeBtn('📋 결과 요약 복사', false, function (b) { copy(summary(scopeGetter(b))); }));
+    }
+    if (!hasBtn(host, /공유/)) {
+      host.appendChild(makeBtn('💬 친구에게 공유', true, function (b) { doShare(scopeGetter(b)); }));
+    }
+  }
+
+  function addButtons() {
+    var acts = document.querySelectorAll('.result-actions');
+    var filled = 0;
+    for (var i = 0; i < acts.length; i++) {
+      if (acts[i].offsetParent === null) continue;
+      fill(acts[i], function (b) { return scopeOf(b); });
+      filled++;
+    }
+    if (filled) return;
+    if (document.querySelector('[data-pk-row]')) return;
+    var anchor = anchorFor(pickResult());
+    if (!anchor) return;
+    if (hasBtn(scopeOf(anchor), /복사/)) return;   // 결과 카드에 이미 복사 버튼이 있음
+    var host = anchor.parentNode;
+    if (!host) return;
+    var row = document.createElement('div');
+    row.setAttribute('data-pk-row', '1');
+    row.style.cssText = 'margin-top:10px;display:flex;flex-wrap:wrap';
+    host.insertBefore(row, anchor.nextSibling);
+    fill(row, function () { return scopeOf(anchor); });
+  }
+
+  /* 숫자만 감싸는 작은 묶음(요약 헤더·금액 줄)이면 버튼이 그 묶음을 갈라놓지 않도록
+     결과 카드 전체 아래로 내립니다. */
+  function anchorFor(anchor) {
+    if (!anchor) return null;
+    var host = anchor.closest('section, article, .card');
+    if (!host || host === anchor || host.offsetParent === null) return anchor;
+    var parent = anchor.parentNode;
+    if (parent && parent !== host && parent.nodeType === 1 && /sum|head|kpi|amount|figure|big|value/i.test(parent.className || '')) {
+      return host;
+    }
+    return anchor;
+  }
+
+  function pickResult() {
+    var sels = ['.result-amount', '.card--result', '[class*="--result"]', '[id$="-result"]', '[id$="Result"]',
+      '[id*="result" i]', '[id$="-total"]', '[id$="Total"]', '.result', '.result-card'];
+    for (var i = 0; i < sels.length; i++) {
+      var els;
+      try { els = document.querySelectorAll(sels[i]); } catch (e) { continue; }
+      for (var j = 0; j < els.length; j++) {
+        if (els[j].offsetParent !== null) return els[j];
+      }
+    }
+    return null;
+  }
+
+  function placePromo() {
+    var promo = document.getElementById('promoSection') || document.querySelector('.promo-card');
+    if (!promo || promo.getAttribute('data-pk-placed')) return;
+    var target = pickResult();
+    if (!target) return;
+    var scope = target.closest('section, article, .card');
+    if (!scope || scope === promo || scope.contains(promo) || promo.contains(scope)) return;
+    var after = scope;
+    if (scope.nextElementSibling && scope.nextElementSibling.getAttribute('data-pk-row')) after = scope.nextElementSibling;
+    if (after.nextElementSibling === promo) { promo.setAttribute('data-pk-placed', '1'); return; }
+    if (!scope.parentNode) return;
+    scope.parentNode.insertBefore(promo, after.nextSibling);
+    promo.setAttribute('data-pk-placed', '1');
+  }
+
+  function boot() { try { addButtons(); placePromo(); } catch (e) { /* 앱 구조가 달라도 조용히 넘어갑니다 */ } }
+  function reposition() {
+    var promo = document.getElementById('promoSection') || document.querySelector('.promo-card');
+    if (promo) promo.removeAttribute('data-pk-placed');
+    try { placePromo(); } catch (e) { }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 200); });
+  else setTimeout(boot, 200);
+  window.addEventListener('load', function () { setTimeout(boot, 500); });
+
+  var timer = null;
+  function later() {
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(boot, 380);
+  }
+  ['input', 'change'].forEach(function (ev) { document.addEventListener(ev, later, true); });
+  document.addEventListener('click', function () { later(); setTimeout(reposition, 350); }, true);
+  window.addEventListener('hashchange', function () { setTimeout(reposition, 350); });
+
+  /* ── GA4 cta_click 공통 계측 (pk-cta/v1) ───────────────────────────
+     앱마다 다른 제휴 카드·수익 배관·관련 계산기·공유 버튼 클릭을
+     같은 이벤트(cta_click)와 같은 파라미터(position·kind·item·link_url·target)로 보냅니다.
+     GA4 에 이미 있는 이벤트 범위 맞춤 측정기준 6개(item·kind·link_url·popup·position·target)와
+     이름을 맞췄습니다. /skin-pieup/ 은 자체 cta_click(app.js)이 있어 중복 전송을 막습니다. */
+  function gaIndexIn(el) {
+    var parent = el && el.parentNode;
+    if (!parent || !parent.children) return 0;
+    for (var i = 0; i < parent.children.length; i++) {
+      if (parent.children[i] === el) return i + 1;
+    }
+    return 0;
+  }
+
+  document.addEventListener('click', function (e) {
+    try {
+      if (document.documentElement.getAttribute('data-pk-app') === 'skin-pieup') return;
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var el = t.closest('a[data-ga-cta],a[href*="link.coupang.com"],a.promo-item,a.pk-profit-row,a.coupang-deal');
+      if (!el) el = t.closest('[data-ga-cta],.promo-item,.promo-cta');
+      if (!el) return;
+      var link = el.tagName === 'A' ? el : (el.closest('a') || el.querySelector('a[href]'));
+      var href = (link && link.href) || el.getAttribute('href') || '';
+      var kind = el.getAttribute('data-ga-kind') || '';
+      var pos = el.getAttribute('data-ga-pos') || '';
+      if (!pos) {
+        if (el.classList && el.classList.contains('promo-item')) {
+          var idx = gaIndexIn(el);
+          pos = idx ? 'promo-' + idx : 'promo';
+        } else if (/promo-cta/.test(el.className || '')) {
+          pos = 'promo-cta';
+        } else if (/pk-profit-pieup/.test(el.className || '')) {
+          pos = 'profit-pieup';
+        } else if (/pk-profit/.test(el.className || '')) {
+          pos = 'profit-deal';
+        } else {
+          pos = 'link';
+        }
+      }
+      if (!kind) {
+        if (/link\.coupang\.com/.test(href)) kind = 'coupang';
+        else if (/\/deals\/(?:$|[?#])/.test(href)) kind = 'deals';
+        else if (/\/picks\/(?:$|[?#])/.test(href)) kind = 'picks';
+        else if (/\/ebooks\/(?:$|[?#])/.test(href)) kind = 'ebooks';
+        else if (/\/skin-pieup\/(?:$|[?#])/.test(href)) kind = 'pieup';
+        else if (el.tagName === 'BUTTON' || el.getAttribute('role') === 'button') kind = 'button';
+        else kind = 'internal';
+      }
+      var item = el.getAttribute('data-ga-name') || '';
+      if (!item) {
+        var nm = el.querySelector('.promo-name, .pk-profit-text, strong');
+        item = short(nm ? nm.textContent : el.textContent, 80);
+      }
+      var target = (link && link.getAttribute && link.getAttribute('target')) || el.getAttribute('target') || '_self';
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event', 'cta_click', {
+        position: pos,
+        kind: kind,
+        item: item,
+        link_url: href || location.href,
+        target: target
+      });
+    } catch (err) { /* 계측 실패가 화면 동작을 막지 않게 */ }
+  }, true);
+})();
+</script>
+<!-- pk-cta/v1 — 제휴 카드·관련 계산기 클릭 추적 속성 -->
+</body>
+
+</html>
