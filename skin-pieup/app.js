@@ -312,36 +312,6 @@
     sync();
   }
 
-  /* ── 돌발 이벤트 배너 (v3.1.4) ───────────────────────────────────
-     파이업 측 공지: 오늘(12/31) 24시까지 가입 후 크리에이터 세트 구매 시 +1세트 추가 지급.
-     · data-event-end(2026-12-31T23:59:59+09:00) 가 지나면 배너를 자동으로 숨깁니다.
-     · 진입을 막는 모달이 아닙니다 — 닫기 버튼으로 바로 닫거나 그대로 지나갈 수 있습니다.
-     · QA 시각 주입: window.__pkNow() 가 있으면 그 값을 현재 시각(ms)으로 봅니다. */
-  function initEventBanner() {
-    var el = $('#eventBanner');
-    if (!el) return;
-    var end = Date.parse(el.getAttribute('data-event-end') || '');
-    if (isNaN(end)) { el.hidden = true; return; }
-    function nowMs() {
-      try {
-        if (typeof window.__pkNow === 'function') {
-          var v = Number(window.__pkNow());
-          if (!isNaN(v)) return v;
-        }
-      } catch (e) { /* 주입 실패 시 실제 시각 */ }
-      return Date.now();
-    }
-    if (nowMs() > end) { el.hidden = true; return; }
-    var closeBtn = $('#eventBannerClose');
-    if (closeBtn) {
-      closeBtn.addEventListener('click', function (e) {
-        e.preventDefault();
-        el.hidden = true;
-        track('event_banner_close', { position: 'event-banner' });
-      });
-    }
-  }
-
   /* ── 이벤트 ─────────────────────────────────────────────────────── */
   function initEvents() {
     /* 모든 가입·제품 CTA 클릭을 위치(position)와 종류(kind)로 기록.
@@ -489,7 +459,6 @@
     initEvents();
     initShareBox();
     initStickyCta();
-    initEventBanner();
     var v = $('#appVersion');
     if (v && CFG.version) v.textContent = CFG.version;
     // 기준일은 index.html 의 <time id="dataDate"> 값을 그대로 씁니다.
