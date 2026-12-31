@@ -42,7 +42,7 @@
     propertyBase: 0,
     extraIncome: 0,
     propertyPoints: 0,
-    year: "2027",
+    year: "2026",
     withholdingException: false
   };
 
