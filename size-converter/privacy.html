@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개인정보처리방침 — 신발·의류 사이즈 변환기</title>
+<meta name="description" content="신발·의류 사이즈 변환기(/size-converter/)의 개인정보처리방침입니다. 사이즈 변환과 관부가세 계산에 입력한 값과 변환 기록은 이 기기의 브라우저에만 저장되며 서버로 전송되지 않습니다.">
+<meta name="theme-color" content="#141311">
+<meta name="robots" content="index,follow">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .doc { max-width: 680px; margin: 0 auto; padding: 28px 18px 60px; }
+  .doc h1 { font-size: 24px; font-weight: 600; letter-spacing: -.02em; margin: 8px 0 4px; font-family: var(--serif); }
+  .doc h2 { font-size: 15px; font-weight: 700; margin: 22px 0 6px; color: var(--ink); }
+  .doc p, .doc li { font-size: 13px; line-height: 1.75; color: var(--muted); }
+  .doc ul { list-style: disc; padding-left: 18px; margin: 6px 0; }
+  .doc li { margin: 4px 0; }
+  .doc a { color: var(--brand); }
+  .doc-meta { font-size: 12px; color: var(--muted-2); margin-bottom: 18px; }
+  .doc-back { font-size: 13px; font-weight: 700; }
+  .doc-back a { text-decoration: none; }
+  .doc-note {
+    margin-top: 26px; padding: 12px 14px;
+    border: 1px solid var(--line); border-radius: 12px;
+    background: var(--card-2);
+  }
+</style>
+</head>
+<body>
+<main class="doc">
+  <p class="doc-back"><a href="./">← 신발·의류 사이즈 변환기로 돌아가기</a></p>
+  <h1>개인정보처리방침</h1>
+  <p class="doc-meta">시행일 2026년 12월 31일</p>
+
+  「신발·의류 사이즈 변환기」 (이하 “이 앱”)는 신발·의류 사이즈 변환, 생활·직구 단위 변환, 해외직구 관부가세 간이 체크를 돕는 도구입니다. 이 앱은 회원가입·로그인이 없고, 이용자가 입력한 내용은 <strong>이용자의 기기(브라우저) 안에만</strong> 저장됩니다.
+
+  <h2>1. 수집하지 않는 정보</h2>
+  <p>이 앱은 성명, 주민등록번호, 휴대전화번호, 이메일 주소, 카드 번호·계좌번호·결제 수단 정보, 주소 등 개인을 식별할 수 있는 정보를 <strong>수집하지 않습니다</strong>. 입력값을 서버로 전송하거나 운영자가 보관하는 기능도 없습니다.</p>
+
+  <h2>2. 기기 안에 저장되는 내용</h2>
+  <ul>
+    <li>변환 기록: 날짜, 유형(신발·의류·단위·관부가세), 제목, 입력값, 변환 결과, 다시 불러오기용 입력값</li>
+    <li>화면 설정: 다크·라이트 테마 선택</li>
+  </ul>
+  <p>이 값들은 브라우저의 로컬 저장소(localStorage, 키 이름 sizeConverter.v1)에만 보관됩니다. 이용자가 브라우저 데이터를 지우거나 이 앱의 ‘전체 초기화’를 누르면 함께 사라지며, 운영자는 열람할 수 없습니다.</p>
+
+  <h2>3. 입력값의 성격과 주의</h2>
+  <p>신발 사이즈·의류 사이즈·단위 값·관부가세 계산에 넣는 금액은 개인을 식별하지 않는 값이지만, 관부가세 계산에 입력한 구매 금액과 환율은 이용자의 구매 정보로 추정될 수 있습니다. 이 앱은 그러한 값을 어떤 서버·클라우드·광고 사업자에게도 보내지 않으며, 기기 밖으로 나가는 경로는 이용자가 직접 누르는 ‘CSV 내보내기’, ‘JSON 내보내기’, ‘요약 복사’뿐입니다. 다만 내보낸 파일이나 복사한 글은 이용자가 다른 앱·메신저·클라우드에 붙여넣을 수 있으므로, 공유 범위는 이용자가 직접 정하게 됩니다.</p>
+
+  <h2>4. 참고용 계산·변환 도구입니다</h2>
+  <p>이 앱은 입력한 값으로 사이즈를 바꾸고 단위를 환산하며 관부가세를 어림해 보여 주는 <strong>참고용 계산·변환 도구</strong>입니다. 신발·의류 사이즈표는 일반적으로 알려진 기준(나이키식 스포츠 브랜드 표, 일반적인 남성 상의·하의 기준)을 정리한 <strong>추정치</strong>로, 브랜드·모델·핏에 따라 실측이 다릅니다. 단위 환산은 1인치 = 2.54cm, 1피트 = 30.48cm, 1온스 = 28.349523125g, 1파운드 = 453.59237g, 1 US fl oz = 29.5735295625ml, 1 US cup = 236.5882365ml를 정확값으로 씁니다. 관부가세는 미국 목록통관 $200·일반통관 및 기타 국가 $150 면세 한도와 품목별 기본 관세율(의류·신발 13%, 일반 잡화 8% 등), 부가세 10%를 기준으로 한 간이 체크이며, 실제 통관·과세는 관세청 고시환율·품목별 세율(FTA 협정세율·간이세율 등)에 따라 달라집니다. 관세청 ‘해외직구물품 예상세액 조회’에서 확인하세요.</p>
+
+  <h2>5. 쿠키 및 광고</h2>
+  <p>이 앱은 Google AdSense를 통해 광고를 표시할 수 있습니다. Google을 비롯한 제3자 광고 사업자는 쿠키를 사용하여 이용자가 이 사이트 또는 다른 사이트를 방문한 기록에 기반한 광고를 제공할 수 있습니다.</p>
+  <ul>
+    <li>Google의 광고 쿠키 사용에 대한 자세한 내용과 거부 방법은 <a href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noopener">Google 광고 정책</a>에서 확인할 수 있습니다.</li>
+    <li>이용자는 <a href="https://www.google.com/settings/ads?hl=ko" target="_blank" rel="noopener">Google 광고 설정</a>에서 맞춤 광고를 끌 수 있습니다.</li>
+    <li>광고 차단 도구를 사용하거나 쿠키를 거부해도 사이즈 변환·단위 변환·관부가세 계산과 기록 기능은 그대로 이용할 수 있습니다.</li>
+  </ul>
+
+  <h2>6. 제휴 링크</h2>
+  <p>이 앱에는 쿠팡 파트너스 등 제휴 링크가 포함될 수 있습니다. 쿠팡 파트너스 링크에는 운영자의 추적 코드(lptag)가 붙어 있으며, 링크를 눌러 상품을 구매하면 운영자가 일정액의 수수료를 받을 수 있습니다. 이용자가 지불하는 금액은 달라지지 않습니다. 제휴 링크를 누르면 쿠팡의 쿠키가 사용될 수 있고, 이 앱은 구매 내역을 받지 않습니다.</p>
+
+  <h2>7. 외부 링크</h2>
+  <p>이 앱에는 기관 사이트로 연결되는 외부 링크가 없습니다. ‘함께 많이 쓰는 계산기’ 카드는 이 사이트 안의 다른 계산기로 연결됩니다. 제휴 링크는 6항, 운영 블로그는 13항을 따릅니다.</p>
+
+  <h2>8. 접속 기록</h2>
+  <p>이 앱은 자체적으로 접속 로그를 수집·보관하지 않습니다. 다만 호스팅 사업자(예: GitHub Pages), 방문 통계 도구(Google Analytics), 광고 사업자가 서비스 운영을 위해 접속 정보(IP 주소, 브라우저 정보, 방문 페이지 등)를 처리할 수 있으며, 이는 각 사업자의 개인정보처리방침을 따릅니다. 이러한 접속 정보에는 이 앱에 입력한 사이즈·금액·환율·변환 기록이 포함되지 않습니다.</p>
+
+  <h2>9. 백업 파일과 요약 텍스트</h2>
+  <p>‘JSON 내보내기’와 ‘CSV 내보내기’는 이용자가 버튼을 누를 때만 이 기기에서 파일을 만들어 내려받으며, 어디에도 자동 전송하지 않습니다. 백업 파일과 CSV에는 변환 기록(날짜·유형·입력값·결과)이 들어 있으므로 다른 사람과 공유하거나 공공장소 기기에 두지 않도록 주의해 주세요. ‘요약 복사’로 복사한 글도 같은 내용을 담을 수 있습니다.</p>
+
+  <h2>10. 아동의 개인정보</h2>
+  <p>이 앱은 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 수집하지 않습니다. 가정에서 보호자가 자녀의 신발·의류 사이즈를 함께 확인하더라도 그 내용은 보호자 기기의 브라우저에만 저장됩니다.</p>
+
+  <h2>11. 이용자의 권리</h2>
+  <p>브라우저 설정에서 저장된 데이터를 언제든지 삭제할 수 있습니다. 앱의 ‘데이터 관리 · 내보내기’에서 JSON·CSV로 내려받거나 ‘전체 초기화’로 모든 기록을 지울 수도 있습니다. 기록 하나만 지우려면 목록에서 해당 기록의 ‘✕ 삭제’를 누르면 됩니다.</p>
+
+  <h2>12. 고지의 의무</h2>
+  <p>이 방침의 내용이 변경되면 이 페이지에 게시합니다. 중요한 변경이 있는 경우 시행일을 함께 표시합니다.</p>
+
+  <h2>13. 문의</h2>
+  <p>이 앱과 관련한 문의는 운영 블로그(<a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener">이안이아빠의 공간</a>) 댓글로 남겨 주세요.</p>
+
+  <p class="doc-note">계산 안내: 신발 사이즈는 일반적인 스포츠 브랜드(나이키식) 표(남성 240~300mm·US 6~12, 여성 215~285mm·US 4.5~11.5, 키즈 100~250mm·4C~13.5C·1Y~7Y)를 기준으로 하고, 5mm 간격에 맞지 않는 값은 가장 가까운 행으로 맞춥니다. 의류는 일반적인 남성 기준으로 상의 KR 90~115 ↔ XS~XXL ↔ US·UK 34~44 ↔ EU 44~54, 하의 허리 인치 26~38 ↔ US·UK 26~38 ↔ EU 42~54(허리 둘레 = 인치 × 2.54)입니다. 관부가세는 과세가격 = (물품가격 + 국제 배송비) × 환율, 관세 = 과세가격 × 품목별 관세율, 부가세 = (과세가격 + 관세) × 10%로 원 미만을 버려 어림합니다.</p>
+</main>
+</body>
+</html>

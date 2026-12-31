@@ -119,6 +119,7 @@
 | [배달 vs 집밥 한 달 식비 비교 계산기](https://ufssdf987-creator.github.io/delivery-vs-cook/) | 메뉴 프리셋 8종, 배달팁·쿠폰·구독 vs 직접 조리·밀키트, 한 끼·한 달·1년 절약액, 초기 비용 본전, 절약 챌린지 달력·스트릭·JSON 백업 |
 | [혈압·혈당 기록장](https://ufssdf987-creator.github.io/bp-log/) | 수축기·이완기·맥박·혈당 기록, 7일·30일 평균·최고·최저·아침 vs 저녁·직전 7일 대비, 14일 두 선 그래프·범위 밴드, CSV·JSON 백업 |
 | [운동 칼로리·만보 걷기 계산기](https://ufssdf987-creator.github.io/exercise-burn/) | MET 27종 운동 칼로리(음식·만보 환산·7,700kcal 감량 횟수), 만보·목표 kcal 역산과 종목별 비교, 오늘·7일·30일 기록·7일 바 차트, CSV·JSON 백업 |
+| [신발·의류 사이즈 변환기](https://ufssdf987-creator.github.io/size-converter/) | 신발 mm↔US·UK·EU·JP(남성·여성·키즈), 의류 90~115↔S/M/L↔허리 26~38인치, 길이·무게·온도·액체 단위 변환, 직구 관부가세($200/$150) 간이 체크, 변환 기록·CSV·JSON |
 
 ## 생활비 · 금융 · 노후
 
