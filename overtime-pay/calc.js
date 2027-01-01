@@ -43,8 +43,8 @@
    * 0. 기준값
    * ──────────────────────────────────────────────────────────── */
   var RULES = {
-    year: 2026,
-    verifiedAt: "2026-12-28",
+    year: 2027,
+    verifiedAt: "2027-01-01",
 
     minWage: 10320,
     minWageMonthlyHours: 209,

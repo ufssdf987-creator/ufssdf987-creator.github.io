@@ -1,5 +1,5 @@
 /*!
- * app.js — 2026 달라지는 내 돈 10초 체크
+ * app.js — 2027 달라지는 내 돈 10초 체크 (2026 → 2027 변화)
  * 계산은 calc.js, 수치·출처는 config.js. 이 파일은 화면·저장·공유만 담당합니다.
  */
 (function () {
@@ -276,7 +276,7 @@
     el.qsAnnual.className = r.netAnnual < 0 ? 'is-minus' : '';
     el.qsCount.textContent = (r.out.length + r.in.length + r.apply.length + r.notes.length) + '개';
 
-    el.netLabel.textContent = '2026년 내 통장의 월 변화';
+    el.netLabel.textContent = '2027년 내 통장의 월 변화';
     el.netAmount.textContent = signed(net).replace('원', '');
     el.netAmount.className = net < 0 ? 'is-minus' : '';
     el.netSub.textContent = '보험료 ' + signed(r.outTotal) + ' · 세금 ' + signed(r.inTotal) + ' · 연 ' + signed(r.netAnnual);
@@ -303,7 +303,7 @@
       return bdRow(it.title, it.basis, signed(it.monthly), false, 'plus');
     }).join('');
     if (!r.in.length) {
-      inRows = '<div class="bd-row is-dim"><span class="bd-label">자녀세액공제<small>자녀 9세 이상 20세 이하</small></span><span class="bd-value">0원</span></div>';
+      inRows = '<div class="bd-row is-dim"><span class="bd-label">월세 세액공제<small>주거형태 ‘월세’ 선택 시</small></span><span class="bd-value">0원</span></div>';
     }
     el.inRows.innerHTML = inRows + bdRow('세금 감소 합계', '', signed(r.inTotal), true, 'plus');
 
@@ -313,18 +313,21 @@
     el.statMinimum.textContent = won(D.minimumWage.monthly);
 
     if (net < 0) {
-      el.insight.textContent = '2026년엔 보험료가 월 ' + won(r.outTotal) + ' 더 빠져나갑니다. ' +
-        (r.inTotal > 0 ? '대신 3월부터 자녀세액공제 ' + won(r.inTotal) + '이 매달 붙습니다.' : '자녀가 있다면 3월부터 세액공제가 붙습니다.');
+      el.insight.textContent = '2027년엔 보험료가 월 ' + won(r.outTotal) + ' 더 빠져나갑니다. ' +
+        (r.inTotal > 0 ? '대신 월세 세액공제 한도 확대로 연 ' + won(r.inTotal * 12) + '을 연말정산에서 돌려받습니다(월 평균 ' + won(r.inTotal) + ').' : '월세로 산다면 월세 세액공제 한도가 연 1,400만원으로 늘어납니다.');
       el.insight.className = 'insight is-warn';
+    } else if (net > 0) {
+      el.insight.textContent = '보험료 증가분보다 세금 감소분이 커서 월 ' + won(net) + '이 남습니다(월세 세액공제는 연말정산 환급분을 12로 나눈 월 평균).';
+      el.insight.className = 'insight is-ok';
     } else {
-      el.insight.textContent = '보험료 증가분보다 세금 감소분이 커서 월 ' + won(net) + '이 남습니다.';
+      el.insight.textContent = '보험료 변화와 세금 감소분이 같습니다. 조건을 바꾸면 달라집니다.';
       el.insight.className = 'insight is-ok';
     }
 
     el.outList.innerHTML = r.out.map(function (it) { return changeItem(it, 'out'); }).join('');
     el.inList.innerHTML = r.in.length
       ? r.in.map(function (it) { return changeItem(it, 'in'); }).join('')
-      : '<p class="change-empty">선택한 조건에 해당하는 세액공제 변화가 없습니다. 자녀가 9세 이상 20세 이하라면 자녀 수를 골라 보세요.</p>';
+      : '<p class="change-empty">선택한 조건에 해당하는 세금 감소 항목이 없습니다. 월세로 산다면 주거형태를 ‘월세’로 골라 보세요.</p>';
     el.applyList.innerHTML = r.apply.length
       ? r.apply.map(function (it) { return changeItem(it, 'in'); }).join('')
       : '<p class="change-empty">지금 조건에 해당하는 신청형 혜택이 없습니다. 청년(만 19~34세)·65세 이상이면 받을 수 있는 지원이 있습니다.</p>';
@@ -351,7 +354,7 @@
   function summaryText() {
     var r = lastResult || C.compute(state);
     var lines = [];
-    lines.push('2026년 내 돈 10초 체크');
+    lines.push('2027년 내 돈 10초 체크');
     lines.push(r.labels.age + ' · ' + r.labels.job + ' · 월 ' + manwon(r.input.income) + ' · ' + r.labels.housing + ' · ' + r.labels.kids);
     lines.push('→ 월 ' + signed(r.netMonthly) + ' (연 ' + signed(r.netAnnual) + ')');
     r.out.forEach(function (it) { lines.push('· ' + it.title + ' ' + signed(it.monthly)); });
@@ -439,7 +442,7 @@
     // 상단 라벨·조건
     f('700', 30);
     ctx.fillStyle = '#5eead4';
-    ctx.fillText('2026 달라지는 내 돈 10초 체크', pad, 100);
+    ctx.fillText('2027 달라지는 내 돈 10초 체크', pad, 100);
     f('600', 27);
     ctx.fillStyle = 'rgba(255,255,255,.80)';
     ctx.fillText(r.labels.age + ' · ' + r.labels.job + ' · 월 ' + manwon(r.input.income), pad, 148);
@@ -457,7 +460,7 @@
 
     f('700', 27);
     ctx.fillStyle = 'rgba(255,255,255,.70)';
-    ctx.fillText('2026년 내 통장의 월 변화', pad + 40, boxY + 60);
+    ctx.fillText('2027년 내 통장의 월 변화', pad + 40, boxY + 60);
 
     var net = r.netMonthly;
     ctx.fillStyle = net < 0 ? '#ff9f9f' : (net > 0 ? '#7ef2c8' : '#ffffff');
@@ -468,10 +471,10 @@
 
     f('600', 26);
     ctx.fillStyle = 'rgba(255,255,255,.64)';
-    ctx.fillText('연 환산 ' + signed(r.netAnnual) + ' · 2026년 시행 기준', pad + 40, boxY + 226);
+    ctx.fillText('연 환산 ' + signed(r.netAnnual) + ' · 2027년 시행 기준', pad + 40, boxY + 226);
     f('700', 23);
     ctx.fillStyle = net < 0 ? '#ffd0d0' : '#c9fbe8';
-    ctx.fillText(net < 0 ? '보험료가 오르고, 세액공제는 3월부터 매달 반영' : '세금 감소분이 보험료 인상분보다 큽니다', pad + 40, boxY + 268);
+    ctx.fillText(net < 0 ? '보험료가 오르고, 월세 세액공제는 연말정산에서 돌려받습니다' : (net > 0 ? '세금 감소분이 보험료 인상분보다 큽니다' : '보험료 변화와 세금 감소분이 같습니다'), pad + 40, boxY + 268);
 
     // 항목
     var y = boxY + boxH + 54;
@@ -529,17 +532,17 @@
       });
     }
 
-    // 2026 기준선 (빈 공간 채우기 + 정보)
+    // 2027 기준선 (빈 공간 채우기 + 정보)
     var facts = [
-      ['최저임금', '시급 10,320원'],
-      ['국민연금', '9% → 9.5%'],
-      ['건강보험', '7.09% → 7.19%'],
-      ['자녀세액공제', '1명 25만원']
+      ['최저임금', '시급 10,700원'],
+      ['국민연금', '9.5% → 10%'],
+      ['장기요양', '13.14% → 13.90%'],
+      ['고용보험', '1.8% → 2.0%']
     ];
     var fy = Math.max(y + 84, H - 336);
     f('700', 21);
     ctx.fillStyle = 'rgba(255,255,255,.38)';
-    ctx.fillText('2026년 기준선', pad, fy);
+    ctx.fillText('2027년 기준선', pad, fy);
     facts.forEach(function (it, i) {
       var col = i % 2, row = Math.floor(i / 2);
       var fx = pad + col * ((W - pad * 2) / 2);
@@ -560,7 +563,7 @@
     ctx.fillText('ufssdf987-creator.github.io/2026-money-check', pad, H - 108);
     f('600', 20);
     ctx.fillStyle = 'rgba(255,255,255,.45)';
-    ctx.fillText('2026.12.4 기준 · 고용노동부·보건복지부·기획재정부·국세청·금융위원회', pad, H - 68);
+    ctx.fillText('2027.1.1 기준 · 고용노동부·보건복지부·국세청·금융위원회·국토교통부', pad, H - 68);
     ctx.fillText('참고용 추정치입니다 · 이안이아빠 생활 계산기', pad, H - 36);
 
     return cv;
@@ -570,7 +573,7 @@
     var d = new Date();
     var mm = String(d.getMonth() + 1).padStart(2, '0');
     var dd = String(d.getDate()).padStart(2, '0');
-    return '2026-내돈체크-' + mm + dd + '.png';
+    return '2027-내돈체크-' + mm + dd + '.png';
   }
 
   function saveCard() {
@@ -597,7 +600,7 @@
     if (window.gtag) window.gtag('event', 'share_click', { app: '2026-money-check' });
     var text = summaryText();
     if (navigator.share) {
-      navigator.share({ title: '2026 달라지는 내 돈 10초 체크', text: text }).catch(function () { /* 취소 */ });
+      navigator.share({ title: '2027 달라지는 내 돈 10초 체크', text: text }).catch(function () { /* 취소 */ });
       return;
     }
     copyText(text);

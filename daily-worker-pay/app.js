@@ -6,7 +6,7 @@
 
   var M = window.DAILYPAY;
   var CFG = window.DAILYPAY_CONFIG || { version: '1.0.0', examples: {} };
-  var KEY = 'daily-worker-pay.inputs.v1';
+  var KEY = 'daily-worker-pay.inputs.v2';   // v2(2027-01-01): 기본 기준 연도를 2027년으로 바꾸며 2026년 기본값으로 저장된 입력을 새 기본값으로 다시 시작합니다
   var el = {};
   var state = {
     wage: '',
@@ -14,7 +14,7 @@
     term: 'short',
     payMode: 'daily',
     fund: '2026',
-    year: '2026'
+    year: '2027'
   };
   var exampleCursor = 0;
 
@@ -55,7 +55,7 @@
       if (['short', 'long'].indexOf(state.term) < 0) state.term = 'short';
       if (['daily', 'lump'].indexOf(state.payMode) < 0) state.payMode = 'daily';
       if (['2026', 'before'].indexOf(state.fund) < 0) state.fund = '2026';
-      if (['2026', '2027'].indexOf(state.year) < 0) state.year = '2026';
+      if (['2026', '2027'].indexOf(state.year) < 0) state.year = '2027';
     } catch (e) { /* 저장소 접근 불가 */ }
   }
 
@@ -296,7 +296,7 @@
       state.term = 'short';
       state.payMode = 'daily';
       state.fund = '2026';
-      state.year = '2026';
+      state.year = '2027';
       paintYear();
       fillInputs();
       save();

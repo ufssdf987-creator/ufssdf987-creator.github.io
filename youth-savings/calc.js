@@ -1,5 +1,5 @@
 /*!
- * calc.js — 2026 청년도약계좌·청년 주택드림 청약통장 계산 엔진
+ * calc.js — 청년도약계좌·청년 주택드림 청약통장 계산 엔진 (2027 기준 중위소득 · 청년미래적금 2027 확정 요건)
  * ------------------------------------------------------------------
  * 화면(app.js)과 분리된 순수 계산 함수 모음입니다. window.YouthCalc 로 노출합니다.
  *
@@ -46,7 +46,7 @@
 (function (root) {
   'use strict';
 
-  var DATA_DATE = '2026-11-28';
+  var DATA_DATE = '2027-01-01';
   var TAX_RATE = 15.4;              // 이자소득세 14% + 지방소득세 1.4%
   var GOV_COUNTED_MONTHS = 36;      // 3년 경과 기준
 
@@ -86,11 +86,24 @@
   var TIER_MAP = {};
   TIERS.forEach(function (t) { TIER_MAP[t.id] = t; });
 
-  /* ── 2026년 기준 중위소득(월, 보건복지부 고시) ─────────────── */
+  /* ── 기준 중위소득(월) ────────────────────────────────────────
+   * 2027년: 보건복지부 고시 제2026-157호(2026-07-29, 시행 2027-01-01) — 2026년 대비 6.70% 인상.
+   *   8인 이상 가구: 7인 기준 중위소득 + (7인 − 6인) × (가구원 수 − 7)
+   * 2026년: 고시 제2025-141호(참고·비교용) */
   var MEDIAN_2026 = {
     1: 2564238, 2: 4199292, 3: 5359036,
-    4: 6494738, 5: 7556719, 6: 8555952
+    4: 6494738, 5: 7556719, 6: 8555952, 7: 9515150
   };
+  var MEDIAN_2027 = {
+    1: 2736042, 2: 4480645, 3: 5718091,
+    4: 6929885, 5: 8063019, 6: 9129201, 7: 10152665
+  };
+  function median2027(size) {
+    var n = Math.round(Number(size) || 1);
+    if (n < 1) n = 1;
+    if (n <= 7) return MEDIAN_2027[n];
+    return MEDIAN_2027[7] + (MEDIAN_2027[7] - MEDIAN_2027[6]) * (n - 7);
+  }
   var HOUSEHOLD_RATIO = 2.5;        // 가구소득 요건: 기준 중위소득 250% 이하
 
   /* ── 제도 한도 ───────────────────────────────────────────── */
@@ -226,7 +239,7 @@
     var fullGov = won(govM * o.months);
     var govLost = fullGov - govPaid;
 
-    var householdCap = Math.round(MEDIAN_2026[o.householdSize] * HOUSEHOLD_RATIO);
+    var householdCap = Math.round(median2027(o.householdSize) * HOUSEHOLD_RATIO);
     var householdOk = o.householdIncome <= 0 ? null : o.householdIncome <= householdCap;
 
     /* 월 납입액을 70만원까지 채웠을 때 받을 수 있는 기여금(같은 구간) */
@@ -476,6 +489,8 @@
     TIERS: TIERS,
     TIER_MAP: TIER_MAP,
     MEDIAN_2026: MEDIAN_2026,
+    MEDIAN_2027: MEDIAN_2027,
+    median2027: median2027,
     HOUSEHOLD_RATIO: HOUSEHOLD_RATIO,
     LIMIT: LIMIT,
     DEDUCT_RATES: DEDUCT_RATES,

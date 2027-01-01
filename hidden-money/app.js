@@ -1,5 +1,5 @@
 /*!
- * app.js — 12월 숨은 돈 4곳 조회 체크리스트
+ * app.js — 숨은 돈 4곳 조회 체크리스트 (2027 새해 기준)
  * 계산·시간 판정은 calc.js, 수익화 설정은 config.js 로 분리되어 있습니다.
  */
 (function () {
@@ -309,7 +309,7 @@
     var lines = sum.rows.filter(function (r) { return r.amount > 0; }).map(function (r) {
       return '· ' + r.name + ' ' + won(r.amount) + '원';
     });
-    return ['12월 숨은 돈 찾기 — 합계 ' + won(sum.total) + '원'].concat(lines)
+    return ['숨은 돈 찾기 — 합계 ' + won(sum.total) + '원'].concat(lines)
       .concat(['카드포인트 1P=1원 · 숨은보험금 3영업일 · 국세는 5년 지나면 소멸',
         CFG.siteUrl || location.origin + location.pathname]).join('\n');
   }
@@ -380,7 +380,7 @@
 
     f('700', 30);
     ctx.fillStyle = '#8fc0ff';
-    ctx.fillText('12월 숨은 돈 찾기', pad, 100);
+    ctx.fillText('숨은 돈 찾기', pad, 100);
     f('600', 25);
     ctx.fillStyle = 'rgba(255,255,255,.78)';
     ctx.fillText('카드포인트 · 숨은보험금 · 통신비 미환급금 · 국세 환급금', pad, 146);
@@ -456,7 +456,7 @@
     ctx.fillText('ufssdf987-creator.github.io/hidden-money', pad, H - 148);
     f('600', 20);
     ctx.fillStyle = 'rgba(255,255,255,.45)';
-    ctx.fillText('2026.12.4 기준 · 카드포인트 1P=1원 · 숨은보험금 3영업일 · 국세 5년', pad, H - 106);
+    ctx.fillText('2027.1.1 기준 · 카드포인트 1P=1원 · 숨은보험금 3영업일 · 국세 5년', pad, H - 106);
     ctx.fillText('조회는 모두 무료입니다 · 이안이아빠 생활 계산기', pad, H - 68);
 
     return cv;
@@ -491,7 +491,7 @@
     if (window.gtag) window.gtag('event', 'share_action', { app: 'hidden-money' });
     var text = shareText();
     if (navigator.share) {
-      navigator.share({ title: '12월 숨은 돈 찾기', text: text }).catch(function () { /* 취소 */ });
+      navigator.share({ title: '숨은 돈 찾기', text: text }).catch(function () { /* 취소 */ });
       return;
     }
     copyText(text);

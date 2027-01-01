@@ -1,5 +1,5 @@
 /*!
- * calc.js — 12월 숨은 돈 4곳 체크리스트 계산
+ * calc.js — 숨은 돈 4곳 체크리스트 계산
  * 브라우저와 테스트(QuickJS)에서 함께 쓰는 순수 계산 모듈입니다.
  * 금액 합계·이용 시간 판정·다음 할 일만 담당하고, 화면은 app.js 가 그립니다.
  */
@@ -185,7 +185,7 @@
     return out.slice(0, 4);
   }
 
-  /** 12월 31일까지 남은 일수(오늘이 12/31이면 0) */
+  /** 그해 12월 31일까지 남은 일수(오늘이 12/31이면 0) — 카드포인트 연말 소멸까지 남은 날 */
   function daysToYearEnd(date) {
     var d = date || new Date();
     var end = new Date(d.getFullYear(), 11, 31);

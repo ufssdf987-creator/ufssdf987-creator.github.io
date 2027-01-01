@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════
-   2026 육아휴직 급여·부모급여 계산기 — 화면 (app.js)
+   2027 육아휴직 급여·아동기본수당·부모급여 계산기 — 화면 (app.js)
    - 입력값은 이 기기의 localStorage 에만 저장합니다(서버 전송 없음).
    - 계산은 calc.js(window.ParentBenefitCalc)가 담당합니다.
    ══════════════════════════════════════════════════════════════ */
@@ -9,7 +9,7 @@
   var C = window.ParentBenefitCalc;
   if (!C) return;
 
-  var STORAGE_KEY = "parent-benefit:v1";
+  var STORAGE_KEY = "parent-benefit:v2";   // v2(2027-01-01): 기본 지원금 기준을 2027년 개편으로 바꿈
 
   /* AdSense 승인 후 ① client, ② 슬롯 id별 data-ad-slot(10자리)을 채우세요. */
   var ADSENSE = {
@@ -29,7 +29,7 @@
     region: "nonmetro",
     childcare: false,
     includeFirst: true,
-    plan: "2026",
+    plan: "2027",              // 2027-01-01: 2027년 1월 1일 이후 출생아(아동기본수당·아이맞이지원금)가 기본
     preferRegion: false
   };
 
@@ -82,13 +82,13 @@
     state.spouseMonths = clamp(Math.round(C.toNumber(state.spouseMonths, 0)), 0, C.LEAVE.maxMonths);
     state.household = state.household === "single" ? "single" : "both";
     state.under18 = !!state.under18;
-    state.ageMonths = clamp(Math.round(C.toNumber(state.ageMonths, 0)), 0, 107);
+    state.ageMonths = clamp(Math.round(C.toNumber(state.ageMonths, 0)), 0, 119);
     state.rank = RANK_LABEL[state.rank] ? state.rank : "first";
     state.region = C.BENEFIT.regions[state.region] ? state.region : "metro";
     state.childcare = !!state.childcare;
-    state.plan = state.plan === "2027" ? "2027" : "2026";
+    state.plan = state.plan === "2026" ? "2026" : "2027";
     state.preferRegion = !!state.preferRegion;
-    state.ageMonths = clamp(state.ageMonths, 0, state.plan === "2027" ? 155 : 107);
+    state.ageMonths = clamp(state.ageMonths, 0, state.plan === "2027" ? 155 : 119);
     if (state.ageMonths >= 24) state.includeFirst = false;
     state.includeFirst = !!state.includeFirst;
   }
@@ -250,7 +250,7 @@
     if (r.plan === "2027") return renderBenefit2027(r);
 
     setText("benefit-badge", benefitBadge(r));
-    setText("benefit-title", "지금부터 만 9세까지 " + man(r.total));
+    setText("benefit-title", "지금부터 만 10세까지 " + man(r.total));
     setText("benefit-sub",
       r.age + "개월 · " + RANK_LABEL[r.rank] + " · " + r.regionLabel + " · " +
       (r.childcare ? "어린이집·유치원 이용" : "가정양육"));
@@ -266,7 +266,7 @@
     setText("stat-to2-note", r.age <= 23 ? "첫만남 포함" : "부모급여 이미 종료");
     setText("stat-child", man(r.child));
     setText("stat-child-note", r.childMonths > 0
-      ? "만 9세까지 " + r.childMonths + "개월"
+      ? "만 10세까지 " + r.childMonths + "개월"
       : "지급 대상 아님");
     setText("stat-first", man(r.firstMeeting));
     setText("stat-first-note", r.age >= 24 ? "출생 2년 지나 해당 없음"
@@ -313,7 +313,7 @@
       r.care > 0 ? r.careMonths + "개월 × 10만원" : (r.childcare ? "어린이집 이용 시 없음" : "해당 없음")));
     b.push(row("첫만남이용권", man(r.firstMeeting),
       r.firstMeeting > 0 ? RANK_LABEL[r.rank] + " · 출생 1회" : "합산하지 않음"));
-    b.push(row("합계", man(r.total), "지금부터 만 9세까지", "final"));
+    b.push(row("합계", man(r.total), "지금부터 만 10세까지", "final"));
     setHTML("benefit-breakdown-body", b.join(""));
   }
 
@@ -418,11 +418,11 @@
     var r = last.benefit;
     if (!r) return "";
     return [
-      "2026 출산·양육 지원금 계산",
+      "출산·양육 지원금 계산",
       "· " + r.age + "개월 · " + RANK_LABEL[r.rank] + " · " + r.regionLabel + " · " + (r.childcare ? "어린이집·유치원" : "가정양육"),
       "· 부모급여 " + man(r.parent) + " / 아동수당 " + man(r.child) + " / 양육수당 " + man(r.care),
       "· 첫만남이용권 " + man(r.firstMeeting) + " / 만 2세까지 " + man(r.totalTo2),
-      "· 지금부터 만 9세까지 " + man(r.total),
+      "· 지금부터 " + (r.plan === "2027" ? "만 13세" : "만 10세") + "까지 " + man(r.total),
       "· 계산: https://ufssdf987-creator.github.io/parenting-benefit/"
     ].join("\n");
   }

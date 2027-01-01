@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════
-   2026 육아휴직 급여·부모급여 통합 계산기 — 계산 엔진 (calc.js)
+   2027 육아휴직 급여·아동기본수당·부모급여 통합 계산기 — 계산 엔진 (calc.js)
    - 육아휴직 급여: 고용보험법 시행령 제95조(일반), 제95조의3(부모 함께·한부모)
    - 부모급여·아동수당·첫만남이용권: 아동수당법 및 같은 법 시행령 제2조·제10조의3
    - 가정양육수당: 영유아보육법 제34조의2 및 시행령
@@ -23,7 +23,10 @@
     maxGeneralMonths: 12
   };
 
-  /* ── 출산·양육 지원금 (2026년 기준) ────────────────────────── */
+  /* ── 출산·양육 지원금 (2026년생 이하 기존 제도 + 2027년 개편) ──────────
+   * childAllowance.months: 2027년부터 만 10세 미만(120개월)으로 확대 — 아동수당법 제4조
+   *   (법률 제22101호, 2027-01-21 시행·신청 없이 자동지급), 2030년 만 13세 미만(156개월)까지
+   *   매년 한 살씩 확대. 2017년생은 부칙 특례로 2029년까지 매년 1~12월분을 지급합니다. */
   var BENEFIT = {
     parent: [
       { to: 11, amount: 1000000 },   // 만 0세 월 100만원
@@ -33,7 +36,7 @@
       { to: 11, fee: 584000 },       // 만 0세 영유아보육료
       { to: 23, fee: 515000 }        // 만 1세 영유아보육료
     ],
-    childAllowance: { months: 108, base: 100000 },   // 2026년 만 9세 미만, 월 10만원
+    childAllowance: { months: 120, base: 100000 },   // 2027년 만 10세 미만(120개월), 월 10만원 (2026년은 108개월)
     careAllowance: { from: 24, to: 85, amount: 100000 },  // 24~85개월 월 10만원
     firstMeeting: { first: 2000000, second: 3000000, third: 3000000 },
     regions: {
@@ -282,7 +285,7 @@
   function calcBenefits(input) {
     var o = input || {};
     if (o.plan === "2027" || o.plan === 2027) return calcBenefits2027(o);
-    var age = clamp(Math.round(num(o.ageMonths, 0)), 0, 107);
+    var age = clamp(Math.round(num(o.ageMonths, 0)), 0, 119);
     var rank = BENEFIT.firstMeeting[o.rank] ? o.rank : "first";
     var regionKey = BENEFIT.regions[o.region] ? o.region : "metro";
     var childcare = !!o.childcare;
@@ -315,10 +318,10 @@
       { from: age, to: 11, label: "0세" },
       { from: Math.max(age, 12), to: 23, label: "1세" },
       { from: Math.max(age, 24), to: 85, label: "2~7세" },
-      { from: Math.max(age, 86), to: 107, label: "8~9세" }
+      { from: Math.max(age, 86), to: 119, label: "8~10세" }
     ];
     defs.forEach(function (d) {
-      if (d.to < d.from || d.from > 107) return;
+      if (d.to < d.from || d.from > 119) return;
       var p = parentBenefitAt(d.from, childcare);
       var c = childAllowanceAt(d.from, regionKey);
       var a = careAllowanceAt(d.from, childcare);

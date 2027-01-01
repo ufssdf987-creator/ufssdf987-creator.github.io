@@ -63,8 +63,8 @@
 
   /* ── 상태 ─────────────────────────────────────────────── */
   var state = {
-    year: 2026,
-    wage: D.RULES.minWage,
+    year: 2027,                       // 2027-01-01: 기본 기준 연도 2027년(최저임금 10,700원)
+    wage: D.wageCfg(2027).minWage,
     hoursPerDay: 8,
     daysPerWeek: 5,
     businessSize: 'over5',
@@ -806,7 +806,7 @@
       try { el.wage.select(); } catch (e) { /* 무시 */ }
     });
     el.wage.addEventListener('blur', function () {
-      if (!state.wage) state.wage = D.RULES.minWage;
+      if (!state.wage) state.wage = D.wageCfg(state.year).minWage;
       el.wage.value = moneyText(state.wage);
     });
 

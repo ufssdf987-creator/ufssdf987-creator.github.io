@@ -1,5 +1,5 @@
 /*!
- * app.js — 2026 보육료·유아학비·초등 늘봄·교육비 세액공제 계산기
+ * app.js — 보육료·유아학비·초등 늘봄·교육비 세액공제 계산기 (2026년도 확정 단가 · 2027년 확정 사항 안내)
  * 계산은 calc.js, 수익화 설정은 config.js 로 분리되어 있습니다.
  */
 (function () {
@@ -543,7 +543,7 @@
       label: '4~5세 무상교육·보육',
       note: r.free > 0
         ? '월 ' + won(r.free) + '원 차감'
-        : (r.age >= 3 ? '2026학년도는 4~5세까지 · 3세는 2027년 확정' : '만 4~5세부터 적용')
+        : (r.age >= 3 ? '2026학년도는 4~5세까지 · 3세반은 2027학년도부터(단가 고시 전)' : '만 4~5세부터 적용')
     });
     if (!r.isDaycare) {
       elig.push({
@@ -585,9 +585,9 @@
     }
 
     if (r.age >= 4 && r.free > 0) {
-      setInsight(el.careInsight, '2026년 3월부터 <strong>4~5세 무상교육·보육</strong>이 시행됩니다. 사립유치원 11만원, 국공립유치원 방과후 2만원, 어린이집 기타 필요경비 7만원이 <strong>신청 없이</strong> 원비에서 빠집니다.', 'is-good');
+      setInsight(el.careInsight, '2026년 3월부터 <strong>4~5세 무상교육·보육</strong>이 시행 중이고, 2027학년도(2027.3.)부터 3세반까지 확대됩니다. 사립유치원 11만원, 국공립유치원 방과후 2만원, 어린이집 기타 필요경비 7만원이 <strong>신청 없이</strong> 원비에서 빠집니다(2026학년도 단가 기준).', 'is-good');
     } else if (r.age === 3) {
-      setInsight(el.careInsight, '만 3세는 2026년에 <strong>누리보육료 28만원 + 추가지원 5만원</strong>까지입니다. 3세 무상교육·보육 확대는 2027년 예산(6,429억원)으로 확정됐고, 기관별 단가는 2027학년도 지원계획에서 정해집니다.');
+      setInsight(el.careInsight, '계산에는 2026학년도 확정 단가(<strong>누리보육료 28만원 + 추가지원 5만원</strong>)를 썼습니다. 2027학년도부터 3세반까지 무상교육·보육이 확대되고, 어린이집 3~5세는 추가지원 7만원이 붙어 <strong>월 35만원</strong>이 됩니다. 공·사립유치원 3세반 단가는 2027학년도 유아학비 지원계획 고시 전입니다.');
     } else {
       setInsight(el.careInsight, r.isDaycare
         ? '만 0~2세는 <strong>보육료가 정부지원단가 안에서</strong> 해결됩니다. 원비가 단가보다 높으면 차액과 특별활동비는 학부모 부담입니다.'
@@ -612,7 +612,7 @@
 
   function careShareText() {
     var r = S.careSupport(careInput());
-    return '[2026 보육료·유아학비] ' + S.ageLabel(r.age) + ' · ' + (FACILITY[r.facility] || '') + '\n' +
+    return '[보육료·유아학비] ' + S.ageLabel(r.age) + ' · ' + (FACILITY[r.facility] || '') + '\n' +
       '월 정부지원 ' + won(r.support) + '원 / 월 부담 ' + won(r.burden) + '원\n' +
       '연간 지원 ' + won(r.annualSupport) + '원\n' +
       (CFG.siteUrl || 'https://ufssdf987-creator.github.io/childcare-edu/');
@@ -669,7 +669,7 @@
       {
         ok: true,
         label: '학년',
-        note: r.freeProgram ? '초1·2 매일 2시간 무상 맞춤형' : (r.voucher ? '2026년 이용권은 초3 대상' : '초4~6은 무상 프로그램·이용권 없음')
+        note: r.freeProgram ? '초1·2 매일 2시간 무상 맞춤형' : (r.voucher ? '현행 이용권은 초3 대상' : '초4~6은 무상 프로그램·이용권 없음')
       },
       {
         ok: r.voucher,
@@ -708,7 +708,7 @@
   function elemShareText() {
     var r = S.elemSupport(elemInput());
     var snack = state.elem.snack * r.months;
-    return '[2026 초등 늘봄·방과후] 초' + r.grade + '\n' +
+    return '[초등 늘봄·방과후] 초' + r.grade + '\n' +
       '연간 지원 ' + won(r.support) + '원 / 실제 부담 ' + won(r.paid + snack) + '원\n' +
       '교육비 공제 예상 ' + won(r.credit) + '원\n' +
       (CFG.siteUrl || 'https://ufssdf987-creator.github.io/childcare-edu/');
@@ -837,7 +837,7 @@
 
   function eduShareText() {
     var r = S.eduCredit({ tax: state.edu.tax, members: eduMembers() });
-    return '[2026 교육비 세액공제]\n' +
+    return '[교육비 세액공제]\n' +
       '공제 대상 ' + won(r.totalEligible) + '원 → 세액공제 ' + won(r.credit) + '원\n' +
       '지방소득세 포함 절세 ' + won(r.saved) + '원\n' +
       (CFG.siteUrl || 'https://ufssdf987-creator.github.io/childcare-edu/');

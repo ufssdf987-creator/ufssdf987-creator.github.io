@@ -8,8 +8,8 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.10',
-  siteName: '2026 보육료·유아학비·교육비 세액공제 계산기',
+  version: '1.0.11',
+  siteName: '2027 보육료·유아학비·교육비 세액공제 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/childcare-edu/',
 
   adsense: {

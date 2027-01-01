@@ -7,7 +7,7 @@
 
   var C = window.SPCalc;
   var CFG = window.APP_CONFIG || {};
-  var STORAGE_KEY = "spcalc.state.v1";
+  var STORAGE_KEY = "spcalc.state.v2";   // v2(2027-01-01): 기본 연도를 2027년·기본 이직일을 2027-01-15로 바꾸며 새 기본값으로 시작
   var reducedMotion = false;
   try {
     reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -16,7 +16,7 @@
   var DEFAULTS = {
     tab: "pay",
     hireDate: "2019-03-04",
-    leaveDate: "2026-11-30",
+    leaveDate: "2027-01-15",   // 2027-01-01 이후 이직자 기본 예시
     wage3: 900,              // 만원
     annualBonus: 300,        // 만원
     annualLeavePay: 0,       // 만원
@@ -26,8 +26,8 @@
     jobBand: "3to5",
     jobOver50: false,
     jobHours: 8,
-    year: 2026,
-    wkHourly: 10320,
+    year: 2027,
+    wkHourly: 10700,
     wkHours: 20,
     wkAttend: true
   };

@@ -456,10 +456,10 @@
 
     /* 가구소득 요건 */
     var size = l.householdSize;
-    var cap = Math.round(H.MEDIAN_2026[size] * H.HOUSEHOLD_RATIO);
+    var cap = Math.round(H.median2027(size) * H.HOUSEHOLD_RATIO);
     el.lpHouseCap.textContent = money(cap);
-    el.lpHouseRows.innerHTML = [1, 2, 3, 4, 5, 6].map(function (n) {
-      var c = Math.round(H.MEDIAN_2026[n] * H.HOUSEHOLD_RATIO);
+    el.lpHouseRows.innerHTML = [1, 2, 3, 4, 5, 6, 7].map(function (n) {
+      var c = Math.round(H.median2027(n) * H.HOUSEHOLD_RATIO);
       return '<div class="cap-row' + (n === size ? ' is-on' : '') + '"><span>' + n + '인 가구</span><b>' +
         won(c) + '원</b></div>';
     }).join('');

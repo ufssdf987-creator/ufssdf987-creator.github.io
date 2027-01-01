@@ -8,7 +8,7 @@
  */
 window.APP_CONFIG = {
   version: '1.1.1',
-  siteName: '12월 숨은 돈 4곳 조회 체크리스트',
+  siteName: '숨은 돈 4곳 조회 체크리스트',
   siteUrl: 'https://ufssdf987-creator.github.io/hidden-money/',
 
   adsense: {
@@ -43,6 +43,6 @@ window.APP_CONFIG = {
   },
 
   share: {
-    hashtag: '#숨은돈 #카드포인트 #숨은보험금 #12월'
+    hashtag: '#숨은돈 #카드포인트 #숨은보험금 #새해'
   }
 };
