@@ -3893,14 +3893,19 @@ body.has-sticky .app { padding-bottom: 132px; }
 
 /* ══════════════════════════════════════════════════════════════
    v3.2.0 (2027-01-01) — 초간단 전환형
-   · 첫 화면: H1 "돈 주는 쿠팡, 파이업." → 서브 1줄 → 큰 숫자 3장 → 버튼 2개(골드 가입 · 수익인증)
+   · 첫 화면: H1 "회사매출을 나눠주는 부업, 파이업." (v3.2.1 · 모바일 2줄) → 서브 1줄 → 큰 숫자 3장 → 버튼 2개(골드 가입 · 수익인증)
    · 둘째 화면: 체감 비용 카드 + "그래서 뭔데?" 3줄
    · 기존 상세(수익인증 71장 · 구조·세금 2.2%·다단계 반론 · 가입 3단계 · 9단계·FAQ · 미래성 · 공유)는
      전부 <details class="fold fold--drawer"> 서랍 안에 보존
    ══════════════════════════════════════════════════════════════ */
 html .sec.hero-wrap { margin-bottom: 16px; }
 html .hero--v32 { padding: 12px 2px 6px; }
-html .hero--v32 h1 { margin: 0 0 8px; font-size: clamp(28px, 7.2vw, 46px); line-height: 1.14; letter-spacing: -.045em; }
+html .hero--v32 h1 { margin: 0 0 6px; font-size: clamp(26px, 6.9vw, 46px); line-height: 1.1; letter-spacing: -.045em; }
+/* v3.2.1 — H1 이 길어져 모바일은 두 줄(회사매출을 나눠주는 / 부업, 파이업.), 넓은 화면은 한 줄 */
+html .hero--v32 h1 .h1-line { display: block; width: fit-content; }
+@media (min-width: 960px) {
+  html .hero--v32 h1 .h1-line { display: inline; }
+}
 .hero--v32 .hero__sub { margin: 0 0 14px; max-width: none; font-size: 14.6px; line-height: 1.5; color: var(--ink-2); }
 .hero--v32 .hero__sub strong { color: var(--ink); font-weight: 800; }
 .hero--v32 .big3__cap { margin: 0 0 6px; }
@@ -4021,7 +4026,7 @@ html .fold.fold--drawer > .drawer__body > .section-head:first-child { margin-top
 html .fold.fold--drawer .fold { margin-bottom: 8px; }
 
 @media (max-width: 380px) {
-  html .hero--v32 h1 { font-size: 27px; }
+  html .hero--v32 h1 { font-size: 25px; }
   .hero--v32 .hero__sub { font-size: 13.4px; }
   .costcard__row { font-size: 11.8px; }
   .costcard__row b { font-size: 13.2px; }
