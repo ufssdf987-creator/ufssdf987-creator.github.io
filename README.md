@@ -122,6 +122,7 @@
 | [신발·의류 사이즈 변환기](https://ufssdf987-creator.github.io/size-converter/) | 신발 mm↔US·UK·EU·JP(남성·여성·키즈), 의류 90~115↔S/M/L↔허리 26~38인치, 길이·무게·온도·액체 단위 변환, 직구 관부가세($200/$150) 간이 체크, 변환 기록·CSV·JSON |
 | [만 나이·날짜 차이·영업일·D-Day 계산기](https://ufssdf987-creator.github.io/date-age-calc/) | 만 나이·연 나이·세는 나이·띠·다음 생일 D-Day(윤년 2/29 처리), 날짜 차이(총 일수·주·개월·연), N일 전후·영업일(2026~2027 법정공휴일·대체공휴일), D-Day 보관함·CSV·JSON |
 | [아이 성장 백분위수 계산기](https://ufssdf987-creator.github.io/baby-growth/) | 2017 소아청소년 성장도표 LMS로 0~71개월 키·몸무게·BMI 백분위수·Z점수(24개월부터 BMI), 또래 중앙값 대비 차이, 3·10·25·50·75·90·97 경계값, 부모 키 예상 키 간이 참고(±5cm), 성장 기록장·추이 차트·CSV·JSON |
+| [수면 사이클 계산기](https://ufssdf987-creator.github.io/sleep-cycle/) | 90분 수면 사이클로 기상·취침 시각 계산(4·5·6사이클, 잠드는 시간 기본 14분), 수면 기록장·7일/30일 평균·규칙성 점수·7일 SVG 차트·수면 부채 경고·CSV/JSON |
 
 ## 생활비 · 금융 · 노후
 
