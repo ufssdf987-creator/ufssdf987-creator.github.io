@@ -448,6 +448,27 @@
     if (copyBtn) copyBtn.addEventListener('click', copyUrl);
   }
 
+  /* ── 상세 서랍 열기 (v3.2.0) ───────────────────────────────────
+     상단 바로가기·히어로 '수익인증 먼저 보기'처럼 #id 로 이동하는 링크가
+     <details> 서랍을 가리키면, 이동 전에 서랍을 자동으로 열어 내용을 보여 줍니다. */
+  function openDrawerForHash(hash) {
+    if (!hash || hash.charAt(0) !== '#') return;
+    var el = document.getElementById(hash.slice(1));
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  }
+
+  function initDrawerAnchors() {
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      openDrawerForHash(a.getAttribute('href'));
+    });
+    window.addEventListener('hashchange', function () {
+      openDrawerForHash(window.location.hash);
+    });
+    openDrawerForHash(window.location.hash);
+  }
+
   /* ── 시작 ───────────────────────────────────────────────────────── */
   function init() {
     renderGrades();
@@ -457,6 +478,7 @@
     syncAnchorOffset();
     initTheme();
     initEvents();
+    initDrawerAnchors();
     initShareBox();
     initStickyCta();
     var v = $('#appVersion');

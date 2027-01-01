@@ -60,7 +60,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=3.1.7">
+<link rel="stylesheet" href="styles.css?v=3.2.0">
 <script>
   /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
   (function () {
@@ -80,7 +80,7 @@
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Any",
   "inLanguage": "ko",
-  "description": "파이업(PIE-UP) 부업 60일째, 01.01 04:05 조회 총 수익 1,687,541원(확정 1,505,973원·확정 대기 181,568원, 출금 가능 1,135,973원)과 실제 적립·등급 인증 71장을 함께 담은 부업 가이드. 등급·기여 장려금 누계는 1,022,061원(확정 840,493원·확정 대기 181,568원)입니다. 게시물 홍보기여(글 주소 제출)는 주 1회(한 주에 1번)만 인정되고 안 쓴 횟수는 이월되며, 나머지 4가지 활동기여는 날마다 인정됩니다. 장려금은 플랫폼 매출과 인원에 따라 매일 달라지고 매출일 +7일 확정, 다음 주 금요일 2.2% 원천징수 후 입금됩니다(2027년 지급분부터). 무료 회원가입 → 크리에이터 세트(8종 중 택 1·모두 365,000원, 22만 원 상당 화장품 + AI 프로그램 2종+1,000P 포함) 결제·신청·승인 → 적립 시작 9단계와 2차 모집 불인정·180일 재구매 한정 구조를 정리했습니다.",
+  "description": "파이업(PIE-UP) 부업 60일째, 01.01 04:05 조회 총 수익 1,687,541원(확정 1,505,973원·확정 대기 181,568원, 출금 가능 1,135,973원)과 실제 적립·등급 인증 71장을 함께 담은 부업 가이드. 등급·기여 장려금 누계는 1,022,061원(확정 840,493원·확정 대기 181,568원)입니다. 게시물 홍보기여(글 주소 제출)는 주 1회(한 주에 1번)만 인정되고 안 쓴 횟수는 이월되며, 나머지 4가지 활동기여는 날마다 인정됩니다. 장려금은 플랫폼 매출과 인원에 따라 매일 달라지고 매출일 +7일 확정, 다음 주 금요일 2.2% 원천징수 후 입금됩니다(2027년 지급분부터). 무료 회원가입 → 크리에이터 세트(8종 중 택 1·모두 365,000원, 구성 제품 판매가 합계 14.2만~22만 원 + AI 프로그램 2종+1,000P 포함) 결제·신청·승인 → 적립 시작 9단계와 2차 모집 불인정·180일 재구매 한정 구조를 정리했습니다.",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -90,7 +90,7 @@
     "파이업 적립 구조(세트 소개 30,000원·링크 6%·등급 장려금 5%·기여 장려금 5%)",
     "게시물 홍보기여(글 주소 제출) 주 1회 인정 · 안 쓴 횟수 이월 · 나머지 4가지 활동기여 날마다 인정",
     "2차 모집 불인정·180일 재구매 한정·승급 실적만 인정되는 구조 도식",
-    "크리에이터 세트 8종 중 택 1 · 모두 365,000원(22만 원 상당 화장품 + AI 프로그램 2종+1,000P 포함)",
+    "크리에이터 세트 8종 중 택 1 · 모두 365,000원(구성 제품 판매가 합계 14.2만~22만 원 + AI 프로그램 2종+1,000P 포함)",
     "등급별 필요 소개 세트 표",
     "12-24(목) 등급별 일일 적립표(예시 · 기여 포함 · 12월 26일 재계산 기준 5개 등급)와 실측 화면 9장",
     "12-25~27 연휴 3일 합산 등급 장려금표(기여·등급별 1인당 · 하루치 아님)와 실측 화면 2장",
@@ -215,39 +215,14 @@
   </nav>
 
   <main>
-
-  <!-- ══════════════════════ 1. 첫 화면 · H1 → 1줄 정의 → 3줄 요약 → CTA 한 쌍 → 큰 숫자 3개 (v3.1.5 · 히어로 입금 캡처 제거) ══════════════════════ -->
+  <!-- ══════════════════════ 1. 첫 화면 (v3.2.0 초간단 전환형) — H1 → 서브 1줄 → 큰 숫자 3장 → 버튼 2개 ══════════════════════ -->
   <section class="sec hero-wrap" id="system">
+    <div class="hero hero--v32">
+      <h1>돈 주는 쿠팡, <span class="hl">파이업.</span></h1>
+      <p class="hero__sub">60일째 실측 <strong>1,687,541원</strong> · 2027년 세금 <strong>2.2%</strong></p>
 
-    <div class="hero hero--v3">
-      <h1>파이업 후기·수익 구조,<br><span class="hl">60일째 실제 적립 기록</span></h1>
-      <p class="hero__sub">무료 가입 → <strong>세트 365,000원</strong> → <strong>크리에이터 승인 뒤부터 매일 적립</strong>. <b>가입만 해서는 수익이 없습니다.</b></p>
-
-      <!-- ① 파이업 3줄 요약 (v3.1.3: 진짜 3줄 · 370px → ~155px, 세부 숫자는 본문 뒤 섹션에) -->
-      <section class="tldr-box" aria-labelledby="tldrTitle">
-        <h2 class="tldr-box__title" id="tldrTitle">파이업 3줄 요약 <span>처음 왔으면 이 3줄만</span></h2>
-        <ol class="tldr">
-          <li><b>뭐하는 곳?</b><p><strong>파이업(PIE-UP) 크리에이터</strong> 플랫폼</p></li>
-          <li><b>수익 방식?</b><p><strong>추천 링크 적립 + 매출 장려금</strong> · 매일 변동</p></li>
-          <li><b>정산 방식?</b><p><strong>매출일 +7일 확정</strong> → 다음 주 금요일 입금</p></li>
-        </ol>
-      </section>
-
-      <!-- ② 1차 CTA 한 쌍 — 접힘선 위 (가입 1차 · 수익인증 보기 2차) -->
-      <div class="hero-cta hero-cta--pair">
-        <a class="hero-cta__primary" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-kind="signup" data-ga-pos="hero-direct-signup">
-          <span class="hero-cta__txt"><span>가입 링크로 시작하기 —</span> <span>무료 가입, 세트는 365,000원</span></span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="hero__capture" href="#proof" data-ga-cta data-ga-kind="proof" data-ga-pos="hero-proof">
-          실제 수익인증 먼저 보기
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-
-      <!-- ③ 큰 숫자 3개 (v3.1.5: 히어로 입금 캡처 1장 제거 — 캡처는 아래 #proof 갤러리에 그대로) -->
       <p class="big3__cap">실계좌 인증 · 01/01 04:05 기준</p>
-      <div class="big3" role="group" aria-label="실계좌 인증 핵심 숫자 3개">
+      <div class="big3 big3--v32" role="group" aria-label="실계좌 인증 핵심 숫자 3개">
         <div class="big3__card big3__card--days">
           <span class="big3__label">시작일부터</span>
           <strong class="big3__num">60일째</strong>
@@ -264,7 +239,56 @@
           <span class="big3__sub">출금 시 2027-01-08(금) 지급</span>
         </div>
       </div>
-      <p class="big3__join" data-join-badge="full">추천 링크로 가입 <b>17명</b> · 그중 크리에이터 세트 <b>5명</b> · 01/01 기준</p>
+
+      <div class="hero-cta hero-cta--v32">
+        <a class="hero-cta__primary" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-kind="signup" data-ga-pos="hero-direct-signup">가입하고 시작하기 →</a>
+        <a class="hero__capture hero__capture--v32" href="#proof" data-ga-cta data-ga-kind="proof" data-ga-pos="hero-proof">실제 수익인증 먼저 보기</a>
+      </div>
+
+      <p class="hero__disc">이 링크는 추천 링크라, 가입·구매 시 운영자에게 회사 기준에 따라 적립이 제공될 수 있습니다. 수익·원금 보장 아님.</p>
+    </div>
+  </section>
+  <!-- ══════════════════════ 2. 둘째 화면 — 체감 비용 후킹 카드 + 그래서 뭘데 3줄 (v3.2.0) ══════════════════════ -->
+  <section class="sec quick" id="quick" aria-labelledby="quickTitle">
+    <div class="costcard">
+      <p class="costcard__kicker">체감 비용</p>
+      <h2 class="costcard__title" id="quickTitle">365,000원 결제?<br>제품값 빼고 보면 다르게 보여요.</h2>
+      <div class="costcard__calc" role="group" aria-label="365,000원 체감 비용 계산">
+        <p class="costcard__row"><span>크리에이터 세트</span><b>365,000원</b></p>
+        <p class="costcard__row"><span>− 세트 구성 제품 판매가 합계</span><b>14.2만~22만 원<br><small>8종 평균 18.5만 원</small></b></p>
+        <p class="costcard__row costcard__row--result"><span>= 체감 차액</span><b>약 14.5만~22.3만 원<br><small>평균 약 18만 원</small></b></p>
+      </div>
+      <p class="costcard__lead">세트 포함 제품(공식 판매가 합계 <b>14.2만~22만 원</b>) 빼면 체감 차액 <b>약 14.5만 원 수준</b>~22.3만 원(평균 18만 원).</p>
+      <p class="costcard__note">※ 베이직 등급 장려금 누적 한도 350,000원 · 매일 매출 풀에 따라 변동 · 수익/원금 보장 아님 · 2027년 출금 시 2.2% 원천징수</p>
+      <p class="costcard__src">2027-01-01 pie-up.com 공식 판매가 기준 · 구성·가격 변동 가능 · AI 프로그램 2종·1,000P 별도</p>
+    </div>
+
+    <div class="what3" aria-labelledby="what3Title">
+      <h2 class="what3__title" id="what3Title">그래서 뭔데?</h2>
+      <ol class="what3__list">
+        <li><span class="what3__no" aria-hidden="true">①</span><p>화장품만 파는 곳 아님 → <strong>식품·생필품으로 확장 중인 파이업 크리에이터 플랫폼</strong></p></li>
+        <li><span class="what3__no" aria-hidden="true">②</span><p>수익 4갈래 → <strong>링크·추천·등급·홍보기여</strong> (게시물 글 제출 주 1회 인정 · 이월 누적 · 반려 무차감)</p></li>
+        <li><span class="what3__no" aria-hidden="true">③</span><p><strong>가입만 해선 0원</strong> → 크리에이터 세트(365,000원) 구매·신청 완료 시점부터 적립 대상</p></li>
+      </ol>
+    </div>
+  </section>
+  <!-- ══════════════════════ 3. 상세 서랍 — 기존 상세 내용은 전부 <details> 안에 보존 (v3.2.0) ══════════════════════ -->
+  <section class="sec deepdive-head" id="details" aria-labelledby="detailsTitle">
+    <div class="section-head">
+      <p class="eyebrow">의심 많은 사람만</p>
+      <h2 id="detailsTitle">눌러서 직접 확인하세요</h2>
+      <p class="section-head__sub">파이업 후기·수익인증 71장 · 수익 구조·세금 2.2% · 다단계 반론 · 가입 3단계 · 시작 9단계·FAQ · 고지 — 필요한 것만 펼쳐 보세요.</p>
+    </div>
+  </section>
+  <details class="fold fold--drawer fold--proof" id="proof">
+      <summary>수익인증 71장 — 적립 24 · 입금 34</summary>
+      <div class="drawer__body">
+    <div class="section-head">
+      <p class="eyebrow">실제 적립·등급 인증 71장 · 01.01 기준</p>
+      <h2 id="proofTitle">파이업 후기, 말보다 수익인증 71장</h2>
+      <p class="keyline"><b>내 계좌 60일 총 수익 1,687,541원</b> · 연휴 3일 합산 <b>87,588원</b> · 등급별 적립 <b>12-24 예시</b> · 통장 입금 <b>34건</b></p>
+      <p class="section-head__sub">내 계정 화면 3장(12/22 08:40 · 12/27 23:12), 등급별 적립 10장, 적립 24장, 통장 입금 34장입니다.<br>계정마다 금액은 다르고, 회사도 금액을 보장하지 않습니다.</p>
+    </div>
 
       <details class="fold big3__detail">
         <summary>숫자 자세히 — 확정·대기·장려금 내역 보기</summary>
@@ -290,136 +314,6 @@
           <p class="fold__note">숫자는 01/01 04:05 조회 기준이고, 장려금은 플랫폼 매출과 인원에 따라 매일 달라지며 회사가 금액을 보장하지 않습니다.</p>
         </div>
       </details>
-      <p class="hero__disc">이 링크는 추천 링크라, 가입·구매 시 운영자에게 회사 기준에 따라 적립이 제공될 수 있습니다.</p>
-      <p class="hero__note">가입은 무료(이메일·비밀번호 3칸) → 세트 365,000원 결제 → 크리에이터 신청 · 적립은 세트 결제·크리에이터 승인 뒤부터 · 추천 코드 <b>BTETPK9Z</b> 자동 입력</p>
-      <p class="hero__after"><a href="https://open.kakao.com/o/sr7rZGVi" target="_blank" rel="noopener noreferrer" data-ga-cta data-ga-kind="kakao" data-ga-pos="hero-signup">카톡 오픈채팅으로 상담하기 →</a></p>
-
-      <!-- ⑤ 시작 전 확인 4가지 — v3.0.1: 첫 방문 팝업을 없애고 접힌 안내로 이동 -->
-      <details class="fold fold--startcheck">
-        <summary>시작 전, 이 4가지만 먼저 보세요</summary>
-        <div class="fold__body">
-          <ul class="startcheck__list" id="startcheckList">
-            <li>
-              <span class="startcheck__no" aria-hidden="true">1</span>
-              <div class="startcheck__txt">
-                <strong>다단계 구조가 성립되지 않습니다</strong>
-                <span>1단 실적만 인정 · 월 의무 재구매 0원</span>
-              </div>
-            </li>
-            <li>
-              <span class="startcheck__no" aria-hidden="true">2</span>
-              <div class="startcheck__txt">
-                <strong>모집·판매를 잘 못하더라도 수익은 발생합니다</strong>
-                <span>등급 장려금은 매일 정산 · 기여 장려금 5% 풀</span>
-              </div>
-            </li>
-            <li>
-              <span class="startcheck__no" aria-hidden="true">3</span>
-              <div class="startcheck__txt">
-                <strong>365,000원은 가입비가 아닙니다</strong>
-                <span>22만 원 상당 화장품 + AI 2종 (8종 중 택 1)</span>
-              </div>
-            </li>
-            <li>
-              <span class="startcheck__no" aria-hidden="true">4</span>
-              <div class="startcheck__txt">
-                <strong>게시물 홍보기여는 주 1회만 인정(이월 가능)</strong>
-                <span>안 쓴 횟수는 쌓이고, 나머지 4가지는 날마다 인정</span>
-              </div>
-            </li>
-          </ul>
-          <div class="startcheck__btns">
-            <a class="startcheck__btn startcheck__btn--ghost" href="#proof" data-ga-cta data-ga-kind="proof" data-ga-pos="notice-popup-proof">실계좌·구조 보기</a>
-            <a class="startcheck__btn startcheck__btn--primary" href="https://open.kakao.com/o/sr7rZGVi" target="_blank" rel="noopener noreferrer" data-ga-cta data-ga-kind="kakao" data-ga-pos="notice-popup-signup">
-              문의하기
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14"><path d="M21 11.6a9 9 0 0 1-13.2 7.9L3 20.5l1.1-4.6A9 9 0 1 1 21 11.6z"/></svg>
-            </a>
-          </div>
-        </div>
-      </details>
-    </div>
-
-  </section>
-
-  <!-- ══════════════════════ 2. 파이업 크리에이터 · 미래성 (v3.1.0 · 접힘 없이 바로 보이는 4포인트) ══════════════════════ -->
-  <section class="sec future" id="future" aria-labelledby="futureTitle">
-    <div class="future__card">
-      <p class="future__kicker">파이업의 미래성 · 왜 지금인가</p>
-      <h2 class="future__title" id="futureTitle">화장품 크리에이터가 아닌, <span>파이업 크리에이터</span></h2>
-      <p class="future__quote">“제2의 쿠팡을 목표로, 하지만 돈 주는 쿠팡”<span>매일 회사의 수익을 함께 나누는 플랫폼</span></p>
-
-      <ol class="future__list">
-        <li>
-          <span class="future__no" aria-hidden="true">01</span>
-          <div class="future__body">
-            <h3>화장품 판매가 본질이 아닙니다</h3>
-            <p>특정 화장품만 파는 게 아니라, <b>파이업(PIE-UP) 플랫폼의 크리에이터 회원</b>으로 활동하는 구조입니다.</p>
-          </div>
-        </li>
-        <li>
-          <span class="future__no" aria-hidden="true">02</span>
-          <div class="future__body">
-            <h3>목표는 ‘제2의 쿠팡 — 하지만 돈 주는 쿠팡’</h3>
-            <p>지금은 뷰티로 출발했지만, 앞으로 <b>직접 테스트하고 선별한 프리미엄 제품</b> 위주로 <b>식품·생필품 등 다양한 제품군</b>으로 확장하는 방향을 목표로 합니다.</p>
-          </div>
-        </li>
-        <li>
-          <span class="future__no" aria-hidden="true">03</span>
-          <div class="future__body">
-            <h3>매일 회사의 수익을 함께 나누는 구조</h3>
-            <p>내 추천 링크 적립과 별개로, 승인된 크리에이터가 <b>회사 전체 매출 기반 장려금</b>을 매일 나눠 받습니다. 장려금은 매일 달라지며 <b>금액은 보장되지 않습니다</b>.</p>
-          </div>
-        </li>
-        <li>
-          <span class="future__no" aria-hidden="true">04</span>
-          <div class="future__body">
-            <h3>그때 되면 늦습니다 — 지금 초기에 자리를 잡는 타이밍</h3>
-            <p>플랫폼이 커진 뒤에는 초기 기회를 잡기 어렵습니다. 아직 초창기인 지금, 크리에이터 회원으로 먼저 자리 잡고 <b>내 코드와 기록을 쌓아 두는 시점</b>입니다.</p>
-          </div>
-        </li>
-      </ol>
-
-      <p class="future__close">단순히 지금 보이는 화장품만 보지 마세요. <b>파이업은 앞으로의 미래를 함께 만들어 갈 크리에이터를 찾고 있습니다.</b></p>
-      <p class="future__notice">수익은 보장되지 않으며, 장려금과 제품 라인업은 회사 운영에 따라 변동될 수 있습니다. ‘제2의 쿠팡’은 확정된 결과가 아니라 파이업이 지향하는 목표·비전을 뜻하며, 실제 쿠팡(Coupang)과는 제휴·관계가 없습니다.</p>
-    </div>
-  </section>
-
-  <section class="sec sharebox" id="share" aria-labelledby="shareTitle">
-    <div class="sharebox__inner">
-      <div class="sharebox__text">
-        <p class="sharebox__kicker">공유</p>
-        <h2 class="sharebox__title" id="shareTitle">이 기록, 링크로 보내기</h2>
-        <p class="sharebox__sub">링크를 복사하거나 QR을 스캔하면 같은 페이지가 열립니다.</p>
-        <div class="sharebox__btns">
-          <button class="sharebox__btn sharebox__btn--primary" id="shareBtn" type="button" hidden data-ga-cta data-ga-kind="share" data-ga-pos="sharebox-share" data-ga-name="파이업 실제 적립 기록" data-ga-url="https://ufssdf987-creator.github.io/skin-pieup/">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
-            <span class="sharebox__label">공유하기</span>
-          </button>
-          <button class="sharebox__btn" id="copyLinkBtn" type="button" data-ga-cta data-ga-kind="copy" data-ga-pos="sharebox-copy" data-ga-name="파이업 실제 적립 기록" data-ga-url="https://ufssdf987-creator.github.io/skin-pieup/">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M10 13a5 5 0 0 0 7.1.1l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1-.1l-3 3A5 5 0 0 0 11 21l1.7-1.7"/></svg>
-            <span class="sharebox__label">링크 복사</span>
-          </button>
-        </div>
-        <p class="sharebox__status" id="shareStatus" role="status" aria-live="polite"></p>
-      </div>
-      <figure class="sharebox__qr">
-        <span class="sharebox__qrbox">
-          <svg class="sharebox__qrsvg" viewBox="0 0 33 33" width="96" height="96" role="img" aria-label="파이업 실제 적립 기록 페이지 QR 코드 — 스캔하면 같은 페이지가 열립니다" shape-rendering="crispEdges" focusable="false"><rect width="33" height="33" fill="#ffffff"/><path fill="#14100f" d="M0 0h7v1h-7zM8 0h2v1h-2zM11 0h3v1h-3zM16 0h6v1h-6zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM12 1h2v1h-2zM18 1h1v1h-1zM22 1h2v1h-2zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM17 2h1v1h-1zM19 2h2v1h-2zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h2v1h-2zM14 3h3v1h-3zM20 3h1v1h-1zM22 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h2v1h-2zM13 4h2v1h-2zM17 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h2v1h-2zM12 5h2v1h-2zM19 5h3v1h-3zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h4v1h-4zM14 7h1v1h-1zM17 7h2v1h-2zM20 7h1v1h-1zM23 7h2v1h-2zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM9 8h1v1h-1zM14 8h1v1h-1zM17 8h3v1h-3zM21 8h2v1h-2zM26 8h1v1h-1zM29 8h1v1h-1zM31 8h2v1h-2zM3 9h1v1h-1zM5 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM19 9h5v1h-5zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM4 10h3v1h-3zM11 10h2v1h-2zM14 10h1v1h-1zM16 10h2v1h-2zM20 10h1v1h-1zM23 10h2v1h-2zM27 10h3v1h-3zM31 10h2v1h-2zM0 11h2v1h-2zM5 11h1v1h-1zM7 11h1v1h-1zM13 11h2v1h-2zM16 11h1v1h-1zM18 11h1v1h-1zM22 11h2v1h-2zM27 11h1v1h-1zM29 11h1v1h-1zM31 11h2v1h-2zM2 12h2v1h-2zM6 12h1v1h-1zM18 12h1v1h-1zM24 12h2v1h-2zM27 12h3v1h-3zM31 12h2v1h-2zM1 13h2v1h-2zM5 13h1v1h-1zM7 13h5v1h-5zM13 13h1v1h-1zM16 13h3v1h-3zM21 13h1v1h-1zM24 13h1v1h-1zM27 13h1v1h-1zM29 13h3v1h-3zM2 14h1v1h-1zM6 14h2v1h-2zM9 14h1v1h-1zM11 14h3v1h-3zM15 14h2v1h-2zM18 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM26 14h2v1h-2zM29 14h1v1h-1zM4 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM12 15h3v1h-3zM16 15h1v1h-1zM18 15h5v1h-5zM24 15h7v1h-7zM1 16h3v1h-3zM5 16h3v1h-3zM9 16h1v1h-1zM11 16h5v1h-5zM18 16h2v1h-2zM21 16h1v1h-1zM24 16h3v1h-3zM28 16h3v1h-3zM0 17h1v1h-1zM2 17h2v1h-2zM7 17h1v1h-1zM10 17h1v1h-1zM12 17h2v1h-2zM15 17h1v1h-1zM17 17h1v1h-1zM20 17h2v1h-2zM23 17h2v1h-2zM26 17h1v1h-1zM28 17h2v1h-2zM31 17h2v1h-2zM0 18h3v1h-3zM4 18h3v1h-3zM8 18h3v1h-3zM13 18h5v1h-5zM20 18h1v1h-1zM22 18h1v1h-1zM25 18h4v1h-4zM30 18h1v1h-1zM1 19h1v1h-1zM4 19h2v1h-2zM9 19h1v1h-1zM12 19h5v1h-5zM19 19h2v1h-2zM22 19h1v1h-1zM28 19h1v1h-1zM2 20h1v1h-1zM5 20h2v1h-2zM14 20h1v1h-1zM18 20h3v1h-3zM22 20h1v1h-1zM25 20h1v1h-1zM29 20h3v1h-3zM0 21h1v1h-1zM2 21h3v1h-3zM10 21h3v1h-3zM14 21h2v1h-2zM17 21h2v1h-2zM23 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM2 22h2v1h-2zM5 22h2v1h-2zM9 22h6v1h-6zM16 22h1v1h-1zM18 22h1v1h-1zM23 22h1v1h-1zM25 22h4v1h-4zM30 22h3v1h-3zM1 23h3v1h-3zM7 23h2v1h-2zM10 23h3v1h-3zM16 23h1v1h-1zM18 23h2v1h-2zM22 23h1v1h-1zM28 23h1v1h-1zM32 23h1v1h-1zM0 24h1v1h-1zM3 24h4v1h-4zM9 24h1v1h-1zM11 24h5v1h-5zM17 24h1v1h-1zM24 24h5v1h-5zM31 24h2v1h-2zM8 25h5v1h-5zM14 25h6v1h-6zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h2v1h-2zM0 26h7v1h-7zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h3v1h-3zM16 26h1v1h-1zM19 26h2v1h-2zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h2v1h-2zM16 27h1v1h-1zM20 27h2v1h-2zM23 27h2v1h-2zM28 27h4v1h-4zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM9 28h4v1h-4zM15 28h1v1h-1zM17 28h1v1h-1zM19 28h2v1h-2zM23 28h6v1h-6zM30 28h3v1h-3zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM11 29h4v1h-4zM18 29h3v1h-3zM22 29h1v1h-1zM24 29h1v1h-1zM27 29h1v1h-1zM29 29h4v1h-4zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h2v1h-2zM11 30h3v1h-3zM17 30h3v1h-3zM22 30h3v1h-3zM26 30h2v1h-2zM29 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM11 31h1v1h-1zM14 31h4v1h-4zM19 31h1v1h-1zM22 31h1v1h-1zM24 31h2v1h-2zM27 31h2v1h-2zM32 31h1v1h-1zM0 32h7v1h-7zM8 32h3v1h-3zM13 32h5v1h-5zM21 32h3v1h-3zM28 32h3v1h-3z"/></svg>
-        </span>
-        <figcaption>QR 스캔 → 이 페이지</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ══════════════════════ 2. 실제 수익 인증 (접힌 상세 포함, v3.0.0) ══════════════════════ -->
-  <section class="sec proof" id="proof" aria-labelledby="proofTitle">
-    <div class="section-head">
-      <p class="eyebrow">실제 적립·등급 인증 71장 · 01.01 기준</p>
-      <h2 id="proofTitle">파이업 후기, 말보다 수익인증 71장</h2>
-      <p class="keyline"><b>내 계좌 60일 총 수익 1,687,541원</b> · 연휴 3일 합산 <b>87,588원</b> · 등급별 적립 <b>12-24 예시</b> · 통장 입금 <b>34건</b></p>
-      <p class="section-head__sub">내 계정 화면 3장(12/22 08:40 · 12/27 23:12), 등급별 적립 10장, 적립 24장, 통장 입금 34장입니다.<br>계정마다 금액은 다르고, 회사도 금액을 보장하지 않습니다.</p>
-    </div>
-
     <details class="fold fold--myacct">
       <summary>내 계정 수익인증 2장 — 12/22 · 12/27 촬영 화면</summary>
       <div class="fold__body">
@@ -939,17 +833,63 @@
     </details>
 
     <p class="bridge"><a href="#structure">그럼 이 장려금이 어떤 조건에서 나오는지 → 수익 구조 보기</a></p>
-  </section>
-
-  <section class="sec structure" id="structure" aria-labelledby="structureTitle">
+      </div>
+  </details>
+  <details class="fold fold--drawer fold--structure" id="structure">
+      <summary>수익 구조 · 세금 2.2% 계산 · 다단계 반론</summary>
+      <div class="drawer__body">
     <div class="section-head">
       <p class="eyebrow">수익 구조 · 3초 요약</p>
       <h2 id="structureTitle">파이업 등급·수익 구조 — 실적은 한 단계, 인정은 180일, 보상은 등급</h2>
-      <p class="keyline"><b>365,000원 = 22만 원 상당 화장품 + AI 2종</b> · 8종 중 택 1 · 모두 365,000원</p>
+      <p class="keyline"><b>365,000원 = 구성 제품 판매가 합계 14.2만~22만 원 + AI 2종</b> · 8종 중 택 1 · 모두 365,000원</p>
       <p class="section-head__sub">가입비가 아닙니다. 8종 중 1세트를 고르는 상품이고, 어느 세트든 AI 프로그램 2종과 1,000P가 함께 들어갑니다.<br>수익은 <b>추천 링크 적립</b>과 <b>회사 전체 매출 기반 장려금</b> 두 축으로 단순합니다. 장려금은 매일 달라지고 금액은 보장되지 않습니다.</p>
     </div>
 
     <!-- 3초 요약 — 수익 2축 + 정산·출금 흐름 + 가입·비용 구분 (v3.1.0) -->
+      <!-- ⑤ 시작 전 확인 4가지 — v3.0.1: 첫 방문 팝업을 없애고 접힌 안내로 이동 -->
+      <details class="fold fold--startcheck">
+        <summary>시작 전, 이 4가지만 먼저 보세요</summary>
+        <div class="fold__body">
+          <ul class="startcheck__list" id="startcheckList">
+            <li>
+              <span class="startcheck__no" aria-hidden="true">1</span>
+              <div class="startcheck__txt">
+                <strong>다단계 구조가 성립되지 않습니다</strong>
+                <span>1단 실적만 인정 · 월 의무 재구매 0원</span>
+              </div>
+            </li>
+            <li>
+              <span class="startcheck__no" aria-hidden="true">2</span>
+              <div class="startcheck__txt">
+                <strong>모집·판매를 잘 못하더라도 수익은 발생합니다</strong>
+                <span>등급 장려금은 매일 정산 · 기여 장려금 5% 풀</span>
+              </div>
+            </li>
+            <li>
+              <span class="startcheck__no" aria-hidden="true">3</span>
+              <div class="startcheck__txt">
+                <strong>365,000원은 가입비가 아닙니다</strong>
+                <span>구성 제품 판매가 합계 14.2만~22만 원 + AI 2종 (8종 중 택 1)</span>
+              </div>
+            </li>
+            <li>
+              <span class="startcheck__no" aria-hidden="true">4</span>
+              <div class="startcheck__txt">
+                <strong>게시물 홍보기여는 주 1회만 인정(이월 가능)</strong>
+                <span>안 쓴 횟수는 쌓이고, 나머지 4가지는 날마다 인정</span>
+              </div>
+            </li>
+          </ul>
+          <div class="startcheck__btns">
+            <a class="startcheck__btn startcheck__btn--ghost" href="#proof" data-ga-cta data-ga-kind="proof" data-ga-pos="notice-popup-proof">실계좌·구조 보기</a>
+            <a class="startcheck__btn startcheck__btn--primary" href="https://open.kakao.com/o/sr7rZGVi" target="_blank" rel="noopener noreferrer" data-ga-cta data-ga-kind="kakao" data-ga-pos="notice-popup-signup">
+              문의하기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14"><path d="M21 11.6a9 9 0 0 1-13.2 7.9L3 20.5l1.1-4.6A9 9 0 1 1 21 11.6z"/></svg>
+            </a>
+          </div>
+        </div>
+      </details>
+
     <div class="axisbox" aria-labelledby="axisTitle">
       <p class="axisbox__kicker">3초 요약</p>
       <h3 class="axisbox__title" id="axisTitle">파이업 수익은 딱 두 축, 정산은 3단계</h3>
@@ -1108,9 +1048,11 @@
     </details>
 
     <p class="bridge"><a href="#after-signup">조건을 확인했으니, 실제 시작 순서 3단계 보기 →</a></p>
-  </section>
-
-  <section class="sec aft3" id="after-signup" aria-labelledby="aft3Title">
+      </div>
+  </details>
+  <details class="fold fold--drawer fold--aft3" id="after-signup">
+      <summary>가입 3단계 · 크리에이터 세트 8종</summary>
+      <div class="drawer__body">
     <div class="aft3__card">
       <p class="aft3__eyebrow">무료 가입 ≠ 장려금 · 이미 가입했다면 여기부터</p>
       <h2 id="aft3Title">가입은 끝났습니다. 세트 결제·크리에이터 신청 3단계만 남았습니다</h2>
@@ -1196,10 +1138,11 @@
       </details>
     </div>
     <p class="bridge"><a href="#start">세트 결제와 신청을 마쳤다면, 9단계 가이드로 이어서 →</a></p>
-  </section>
-
-  <!-- ══════════════════════ 5. 시작 방법 ② — 크리에이터 9단계(접힘) · 체크리스트 · FAQ ══════════════════════ -->
-  <section class="sec guide" id="start" aria-labelledby="guideTitle">
+      </div>
+  </details>
+  <details class="fold fold--drawer fold--guide" id="start">
+      <summary>시작 9단계 · 체크리스트 · FAQ · 공식 확인처</summary>
+      <div class="drawer__body">
     <div class="section-head">
       <p class="eyebrow">크리에이터 시작 가이드</p>
       <h2 id="guideTitle">파이업 수익·출금 시작 9단계 — 신청한 날부터 매일 찍히게</h2>
@@ -1376,8 +1319,81 @@
     </details>
 
     <p class="bridge"><a href="https://open.kakao.com/o/sr7rZGVi" target="_blank" rel="noopener noreferrer" data-ga-cta data-ga-kind="kakao" data-ga-pos="start-bridge-kakao">궁금한 점은 카톡 오픈채팅에서 바로 안내받기 →</a></p>
-  </section>
+      </div>
+  </details>
+  <details class="fold fold--drawer fold--future" id="future">
+      <summary>파이업 크리에이터의 미래성 — 화장품만 파는 곳 아님</summary>
+      <div class="drawer__body">
+    <div class="future__card">
+      <p class="future__kicker">파이업의 미래성 · 왜 지금인가</p>
+      <h2 class="future__title" id="futureTitle">화장품 크리에이터가 아닌, <span>파이업 크리에이터</span></h2>
+      <p class="future__quote">“제2의 쿠팡을 목표로, 하지만 돈 주는 쿠팡”<span>매일 회사의 수익을 함께 나누는 플랫폼</span></p>
 
+      <ol class="future__list">
+        <li>
+          <span class="future__no" aria-hidden="true">01</span>
+          <div class="future__body">
+            <h3>화장품 판매가 본질이 아닙니다</h3>
+            <p>특정 화장품만 파는 게 아니라, <b>파이업(PIE-UP) 플랫폼의 크리에이터 회원</b>으로 활동하는 구조입니다.</p>
+          </div>
+        </li>
+        <li>
+          <span class="future__no" aria-hidden="true">02</span>
+          <div class="future__body">
+            <h3>목표는 ‘제2의 쿠팡 — 하지만 돈 주는 쿠팡’</h3>
+            <p>지금은 뷰티로 출발했지만, 앞으로 <b>직접 테스트하고 선별한 프리미엄 제품</b> 위주로 <b>식품·생필품 등 다양한 제품군</b>으로 확장하는 방향을 목표로 합니다.</p>
+          </div>
+        </li>
+        <li>
+          <span class="future__no" aria-hidden="true">03</span>
+          <div class="future__body">
+            <h3>매일 회사의 수익을 함께 나누는 구조</h3>
+            <p>내 추천 링크 적립과 별개로, 승인된 크리에이터가 <b>회사 전체 매출 기반 장려금</b>을 매일 나눠 받습니다. 장려금은 매일 달라지며 <b>금액은 보장되지 않습니다</b>.</p>
+          </div>
+        </li>
+        <li>
+          <span class="future__no" aria-hidden="true">04</span>
+          <div class="future__body">
+            <h3>그때 되면 늦습니다 — 지금 초기에 자리를 잡는 타이밍</h3>
+            <p>플랫폼이 커진 뒤에는 초기 기회를 잡기 어렵습니다. 아직 초창기인 지금, 크리에이터 회원으로 먼저 자리 잡고 <b>내 코드와 기록을 쌓아 두는 시점</b>입니다.</p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="future__close">단순히 지금 보이는 화장품만 보지 마세요. <b>파이업은 앞으로의 미래를 함께 만들어 갈 크리에이터를 찾고 있습니다.</b></p>
+      <p class="future__notice">수익은 보장되지 않으며, 장려금과 제품 라인업은 회사 운영에 따라 변동될 수 있습니다. ‘제2의 쿠팡’은 확정된 결과가 아니라 파이업이 지향하는 목표·비전을 뜻하며, 실제 쿠팡(Coupang)과는 제휴·관계가 없습니다.</p>
+    </div>
+      </div>
+  </details>
+  <details class="fold fold--drawer fold--share" id="share">
+      <summary>이 페이지 공유 · QR</summary>
+      <div class="drawer__body sharebox">
+    <div class="sharebox__inner">
+      <div class="sharebox__text">
+        <p class="sharebox__kicker">공유</p>
+        <h2 class="sharebox__title" id="shareTitle">이 기록, 링크로 보내기</h2>
+        <p class="sharebox__sub">링크를 복사하거나 QR을 스캔하면 같은 페이지가 열립니다.</p>
+        <div class="sharebox__btns">
+          <button class="sharebox__btn sharebox__btn--primary" id="shareBtn" type="button" hidden data-ga-cta data-ga-kind="share" data-ga-pos="sharebox-share" data-ga-name="파이업 실제 적립 기록" data-ga-url="https://ufssdf987-creator.github.io/skin-pieup/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+            <span class="sharebox__label">공유하기</span>
+          </button>
+          <button class="sharebox__btn" id="copyLinkBtn" type="button" data-ga-cta data-ga-kind="copy" data-ga-pos="sharebox-copy" data-ga-name="파이업 실제 적립 기록" data-ga-url="https://ufssdf987-creator.github.io/skin-pieup/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="16" height="16"><path d="M10 13a5 5 0 0 0 7.1.1l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1-.1l-3 3A5 5 0 0 0 11 21l1.7-1.7"/></svg>
+            <span class="sharebox__label">링크 복사</span>
+          </button>
+        </div>
+        <p class="sharebox__status" id="shareStatus" role="status" aria-live="polite"></p>
+      </div>
+      <figure class="sharebox__qr">
+        <span class="sharebox__qrbox">
+          <svg class="sharebox__qrsvg" viewBox="0 0 33 33" width="96" height="96" role="img" aria-label="파이업 실제 적립 기록 페이지 QR 코드 — 스캔하면 같은 페이지가 열립니다" shape-rendering="crispEdges" focusable="false"><rect width="33" height="33" fill="#ffffff"/><path fill="#14100f" d="M0 0h7v1h-7zM8 0h2v1h-2zM11 0h3v1h-3zM16 0h6v1h-6zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h2v1h-2zM12 1h2v1h-2zM18 1h1v1h-1zM22 1h2v1h-2zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM17 2h1v1h-1zM19 2h2v1h-2zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h2v1h-2zM14 3h3v1h-3zM20 3h1v1h-1zM22 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h2v1h-2zM13 4h2v1h-2zM17 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h2v1h-2zM12 5h2v1h-2zM19 5h3v1h-3zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h4v1h-4zM14 7h1v1h-1zM17 7h2v1h-2zM20 7h1v1h-1zM23 7h2v1h-2zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM9 8h1v1h-1zM14 8h1v1h-1zM17 8h3v1h-3zM21 8h2v1h-2zM26 8h1v1h-1zM29 8h1v1h-1zM31 8h2v1h-2zM3 9h1v1h-1zM5 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM19 9h5v1h-5zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM4 10h3v1h-3zM11 10h2v1h-2zM14 10h1v1h-1zM16 10h2v1h-2zM20 10h1v1h-1zM23 10h2v1h-2zM27 10h3v1h-3zM31 10h2v1h-2zM0 11h2v1h-2zM5 11h1v1h-1zM7 11h1v1h-1zM13 11h2v1h-2zM16 11h1v1h-1zM18 11h1v1h-1zM22 11h2v1h-2zM27 11h1v1h-1zM29 11h1v1h-1zM31 11h2v1h-2zM2 12h2v1h-2zM6 12h1v1h-1zM18 12h1v1h-1zM24 12h2v1h-2zM27 12h3v1h-3zM31 12h2v1h-2zM1 13h2v1h-2zM5 13h1v1h-1zM7 13h5v1h-5zM13 13h1v1h-1zM16 13h3v1h-3zM21 13h1v1h-1zM24 13h1v1h-1zM27 13h1v1h-1zM29 13h3v1h-3zM2 14h1v1h-1zM6 14h2v1h-2zM9 14h1v1h-1zM11 14h3v1h-3zM15 14h2v1h-2zM18 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM26 14h2v1h-2zM29 14h1v1h-1zM4 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM12 15h3v1h-3zM16 15h1v1h-1zM18 15h5v1h-5zM24 15h7v1h-7zM1 16h3v1h-3zM5 16h3v1h-3zM9 16h1v1h-1zM11 16h5v1h-5zM18 16h2v1h-2zM21 16h1v1h-1zM24 16h3v1h-3zM28 16h3v1h-3zM0 17h1v1h-1zM2 17h2v1h-2zM7 17h1v1h-1zM10 17h1v1h-1zM12 17h2v1h-2zM15 17h1v1h-1zM17 17h1v1h-1zM20 17h2v1h-2zM23 17h2v1h-2zM26 17h1v1h-1zM28 17h2v1h-2zM31 17h2v1h-2zM0 18h3v1h-3zM4 18h3v1h-3zM8 18h3v1h-3zM13 18h5v1h-5zM20 18h1v1h-1zM22 18h1v1h-1zM25 18h4v1h-4zM30 18h1v1h-1zM1 19h1v1h-1zM4 19h2v1h-2zM9 19h1v1h-1zM12 19h5v1h-5zM19 19h2v1h-2zM22 19h1v1h-1zM28 19h1v1h-1zM2 20h1v1h-1zM5 20h2v1h-2zM14 20h1v1h-1zM18 20h3v1h-3zM22 20h1v1h-1zM25 20h1v1h-1zM29 20h3v1h-3zM0 21h1v1h-1zM2 21h3v1h-3zM10 21h3v1h-3zM14 21h2v1h-2zM17 21h2v1h-2zM23 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM2 22h2v1h-2zM5 22h2v1h-2zM9 22h6v1h-6zM16 22h1v1h-1zM18 22h1v1h-1zM23 22h1v1h-1zM25 22h4v1h-4zM30 22h3v1h-3zM1 23h3v1h-3zM7 23h2v1h-2zM10 23h3v1h-3zM16 23h1v1h-1zM18 23h2v1h-2zM22 23h1v1h-1zM28 23h1v1h-1zM32 23h1v1h-1zM0 24h1v1h-1zM3 24h4v1h-4zM9 24h1v1h-1zM11 24h5v1h-5zM17 24h1v1h-1zM24 24h5v1h-5zM31 24h2v1h-2zM8 25h5v1h-5zM14 25h6v1h-6zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h2v1h-2zM0 26h7v1h-7zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h3v1h-3zM16 26h1v1h-1zM19 26h2v1h-2zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h2v1h-2zM16 27h1v1h-1zM20 27h2v1h-2zM23 27h2v1h-2zM28 27h4v1h-4zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM9 28h4v1h-4zM15 28h1v1h-1zM17 28h1v1h-1zM19 28h2v1h-2zM23 28h6v1h-6zM30 28h3v1h-3zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM11 29h4v1h-4zM18 29h3v1h-3zM22 29h1v1h-1zM24 29h1v1h-1zM27 29h1v1h-1zM29 29h4v1h-4zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h2v1h-2zM11 30h3v1h-3zM17 30h3v1h-3zM22 30h3v1h-3zM26 30h2v1h-2zM29 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM11 31h1v1h-1zM14 31h4v1h-4zM19 31h1v1h-1zM22 31h1v1h-1zM24 31h2v1h-2zM27 31h2v1h-2zM32 31h1v1h-1zM0 32h7v1h-7zM8 32h3v1h-3zM13 32h5v1h-5zM21 32h3v1h-3zM28 32h3v1h-3z"/></svg>
+        </span>
+        <figcaption>QR 스캔 → 이 페이지</figcaption>
+      </figure>
+    </div>
+      </div>
+  </details>
   <section class="footcta" aria-labelledby="footctaTitle">
     <div class="footcta__inner">
       <div class="footcta__text">
@@ -1459,9 +1475,7 @@
 
   <div class="sticky-cta" id="stickyCta" hidden>
     <div class="sticky-cta__inner sticky-cta__inner--pair">
-      <a class="sticky-cta__primary" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-kind="signup" data-ga-pos="sticky-signup">
-        가입 링크로 시작하기 <span>무료 가입 · 세트 365,000원</span>
-      </a>
+      <a class="sticky-cta__primary" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-kind="signup" data-ga-pos="sticky-signup">가입하고 시작하기 →</a>
       <a class="sticky-cta__ghost" href="#proof" data-ga-cta data-ga-kind="proof" data-ga-pos="sticky-proof">수익인증 보기</a>
     </div>
     <p class="sticky-cta__sub"><a href="https://open.kakao.com/o/sr7rZGVi" target="_blank" rel="noopener noreferrer" data-ga-cta data-ga-kind="kakao" data-ga-pos="sticky-bar">카톡으로 질문하기</a></p>
@@ -1469,7 +1483,7 @@
 
   <footer class="app-footer">
     <p class="disclaimer">
-      <strong>제품 가격 기준일 2026년 11월 27일 · 적립 수익인증 2026년 12월 27일 · 총 수익 1,687,541원 2027년 1월 1일 기준 · 등급별 적립 사례 2026년 12월 24일 · 연휴 3일 합산 2026년 12월 25~27일.</strong>
+      <strong>제품 가격 기준일 2027년 1월 1일 · 적립 수익인증 2026년 12월 27일 · 총 수익 1,687,541원 2027년 1월 1일 기준 · 등급별 적립 사례 2026년 12월 24일 · 연휴 3일 합산 2026년 12월 25~27일.</strong>
       가격·구성은 파이업 판매 페이지에서, 적립 구조·등급표·정산 일정은 운영 원칙과 크리에이터 안내에서 확인해 옮겼습니다.
       수익인증에는 제 계정과 다른 크리에이터 계정이 섞여 있어 계정·조회 기간에 따라 금액이 다릅니다.
       장려금은 플랫폼 전체 매출과 인원에 따라 매일 달라지고 회사가 금액을 보장하지 않으며, 어떤 상품도 투자·금융상품이 아닙니다.
@@ -1487,7 +1501,7 @@
     <p class="footer-meta">
       <span>기준일 <time id="dataDate" datetime="2027-01-01">2027-01-01</time></span>
       <span aria-hidden="true">·</span>
-      <span>v<span id="appVersion">3.1.7</span></span>
+      <span>v<span id="appVersion">3.2.0</span></span>
       <span aria-hidden="true">·</span>
       <span>입력값은 기기 안에만 저장됩니다</span>
     </p>
@@ -1527,8 +1541,8 @@
   </div>
 </noscript>
 
-<script src="config.js?v=3.1.7"></script>
-<script src="app.js?v=3.1.7"></script>
+<script src="config.js?v=3.2.0"></script>
+<script src="app.js?v=3.2.0"></script>
 <script src="../pk-theme.js" defer></script>
 <script>
 /* pk-enhance/v3 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치
