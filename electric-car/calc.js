@@ -1,15 +1,21 @@
 /*!
- * calc.js — 2026 전기차 보조금·유지비·손익분기 계산 엔진
+ * calc.js — 2027 전기차 보조금·유지비·손익분기 계산 엔진
  * ------------------------------------------------------------------
  * 화면(app.js)과 분리된 순수 계산 함수 모음입니다. window.EvCalc 로 노출합니다.
  *
- * 근거 (2026-11-29 확인)
+ * 근거 (2027-01-01 확인)
+ *  - 2027년 예산 확정(2026-12-02): 예산 2조 1,403억원·지원 43만대(2026년 30만대).
+ *    승용 국고보조금 단가 300만원 유지, 소형 화물 1,000→800만원, 전기이륜 80→115만원.
+ *  - 2027년 가격 구간은 지침 예고 기준: 5,000만원 미만 100%, 5,000만~8,000만원 50%,
+ *    8,000만원 이상 0%(2026년 지침은 5,300만원·8,500만원 기준) — 세부 지침은 연초 발표 예정.
+ *  - 2027년 세제 감면(2027-01-01 시행): 개별소비세 감면 한도 300→200만원,
+ *    취득세 감면 한도 140→90만원(이 계산기는 세제 감면을 비용 계산에 넣지 않고 안내만 합니다).
  *  - 국고보조금: 기후에너지환경부 「2026년 전기자동차 보급사업 보조금 업무처리지침」
- *      (2026-01-13 고시 · 2026-06-23 개정)
+ *      (2026-01-13 고시 · 2026-06-23 개정) — year 옵션을 2026으로 두면 이 지침 기준.
  *      · 승용 상한: 중·대형 580만원, 소형 530만원, 초소형 200만원 정액
  *      · 가격계수: 인증사양별 기본가격 5,300만원 미만 100%,
  *                  5,300만원 이상 8,500만원 미만 50%, 8,500만원 이상 0%
- *      · 2027년 예고: 5,000만원 미만 100%, 5,000만~8,000만원 50%, 8,000만원 이상 0%
+ *      · 2027년 예고(지침 발표 전): 5,000만원 미만 100%, 5,000만~8,000만원 50%, 8,000만원 이상 0%
  *  - 추가 지원(중복 가능)
  *      · 청년(19~34세) 생애 첫 자동차: 국비의 20%
  *      · 차상위 이하 계층: 국비의 20%
@@ -38,15 +44,19 @@
 (function (root) {
   'use strict';
 
-  var DATA_DATE = '2026-11-29';
+  var DATA_DATE = '2027-01-01';
 
   var RULES = {
-    year: 2026,
+    year: 2027,
     price: {
-      fullUnder: 53000000,   /* 5,300만원 미만 100% */
-      halfUnder: 85000000    /* 5,300만~8,500만원 50%, 이상 0% */
+      fullUnder: 53000000,   /* 2026년: 5,300만원 미만 100% */
+      halfUnder: 85000000    /* 2026년: 5,300만~8,500만원 50%, 이상 0% */
     },
-    nextYear: { full: 50000000, half: 80000000 },
+    nextYear: { full: 50000000, half: 80000000 },   /* 2027년 지침 예고: 5,000만·8,000만 */
+    taxBenefit: {
+      2026: { exciseCut: 3000000, acqCut: 1400000 },   /* 개소세 감면 300만·취득세 감면 140만 */
+      2027: { exciseCut: 2000000, acqCut: 900000 }     /* 2027년: 개소세 200만·취득세 90만 */
+    },
     cap: {
       large: 5800000,   /* 중·대형 */
       small: 5300000,   /* 소형 */
@@ -143,15 +153,19 @@
   /* ══════════════════════════════════════════════════════════
    * 1. 가격 구간(가격계수)
    * ══════════════════════════════════════════════════════════ */
-  function priceFactor(price) {
+  /** 가격계수 — year를 주지 않으면 2027년(지침 예고 기준)으로 계산합니다. */
+  function priceFactor(price, year) {
+    var y = Number(year) === 2026 ? 2026 : 2027;
     var p = clamp(num(price, 0), LIMITS.price.min, LIMITS.price.max);
-    if (p < RULES.price.fullUnder) {
-      return { factor: 1, pct: 100, label: '5,300만원 미만', short: '100%', active: true };
+    var full = y === 2027 ? RULES.nextYear.full : RULES.price.fullUnder;
+    var half = y === 2027 ? RULES.nextYear.half : RULES.price.halfUnder;
+    if (p < full) {
+      return { factor: 1, pct: 100, label: (y === 2027 ? '5,000만원 미만' : '5,300만원 미만'), short: '100%', active: true, year: y };
     }
-    if (p < RULES.price.halfUnder) {
-      return { factor: 0.5, pct: 50, label: '5,300만~8,500만원', short: '50%', active: true };
+    if (p < half) {
+      return { factor: 0.5, pct: 50, label: (y === 2027 ? '5,000만~8,000만원' : '5,300만~8,500만원'), short: '50%', active: true, year: y };
     }
-    return { factor: 0, pct: 0, label: '8,500만원 이상', short: '0%', active: false };
+    return { factor: 0, pct: 0, label: (y === 2027 ? '8,000만원 이상' : '8,500만원 이상'), short: '0%', active: false, year: y };
   }
 
   /* ══════════════════════════════════════════════════════════
@@ -162,7 +176,7 @@
     var cls = classOf(o.classId);
     var price = clamp(num(o.price, 0), LIMITS.price.min, LIMITS.price.max);
     var entered = clamp(num(o.national, 0), LIMITS.national.min, LIMITS.national.max);
-    var pf = priceFactor(price);
+    var pf = priceFactor(price, o.year);
     var capGross = cls.cap;
     var capApplied = floorMan(capGross * pf.factor);
     /* 가격계수는 그 차의 산정 보조금에 적용합니다. 차급 상한을 넘는 입력만 상한으로 자릅니다. */
@@ -172,6 +186,7 @@
     return {
       classId: cls.id,
       classLabel: cls.label,
+      year: pf.year,
       capGross: capGross,
       factor: pf.factor,
       factorPct: pf.pct,
@@ -182,7 +197,7 @@
       entered: entered,
       amount: amount,
       capped: entered > capGross,
-      overCap: price >= RULES.price.halfUnder
+      overCap: price >= (pf.year === 2027 ? RULES.nextYear.half : RULES.price.halfUnder)
     };
   }
 
@@ -209,7 +224,7 @@
     var children = clamp(Math.round(num(o.children, 0)), 0, LIMITS.children.max);
     var parts = [];
 
-    /* 국비가 0이면(8,500만원 이상) 추가 지원도 없습니다. */
+    /* 국비가 0이면(가격 구간 0%) 추가 지원도 없습니다. */
     if (national <= 0) return { parts: [], total: 0, children: children };
 
     if (o.youth) {
@@ -233,7 +248,7 @@
 
   function subsidy(opts) {
     var o = opts || {};
-    var nat = nationalSubsidy({ classId: o.classId, price: o.price, national: o.national });
+    var nat = nationalSubsidy({ classId: o.classId, price: o.price, national: o.national, year: o.year });
     var loc = localSubsidy({ regionId: o.regionId, ratio: o.localRatio, national: nat.amount });
     var extra = extraSupport({
       classId: o.classId, national: nat.amount,
@@ -244,6 +259,7 @@
     var realPrice = Math.max(0, price - total);
 
     return {
+      year: nat.year,
       national: nat,
       local: loc,
       extra: extra,

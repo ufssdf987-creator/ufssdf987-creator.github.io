@@ -1,5 +1,5 @@
 /*!
- * app.js — 2026 국민연금·기초연금 계산기
+ * app.js — 2027 국민연금·기초연금 계산기
  * 계산은 calc.js, 수익화 설정은 config.js 로 분리되어 있습니다.
  */
 (function () {
@@ -680,7 +680,7 @@
 
     el.exShare.addEventListener('click', function () {
       var exp = calcExpected();
-      var text = '[국민연금 예상수령액 2026]\n가입기간 ' + state.expect.years + '년 · 평균소득 ' + wonShort(exp.avgIncome) +
+      var text = '[국민연금 예상수령액 2027]\n가입기간 ' + state.expect.years + '년 · 평균소득 ' + wonShort(exp.avgIncome) +
         '\n월 예상 ' + won(exp.monthly) + '원 (연 ' + wonShort(exp.annual) + ')\n소득대체율 ' + pct(exp.replacementRate) +
         ' · 개시 ' + exp.claimAge + '세\n→ 국민연금·기초연금 계산기 ' + CFG.siteUrl;
       copyText(text);
@@ -689,7 +689,7 @@
       var sc = S.scenarios(state.expect, state.timing.compare);
       var beEarly = S.breakEven(sc.claimAge, -5);
       var beDefer = S.breakEven(sc.claimAge, 5);
-      var text = '[조기·연기 국민연금 비교 2026]\n수급연령 ' + sc.claimAge + '세 · 정상 월 ' + won(sc.base) + '원' +
+      var text = '[조기·연기 국민연금 비교 2027]\n수급연령 ' + sc.claimAge + '세 · 정상 월 ' + won(sc.base) + '원' +
         '\n조기 5년: 월 ' + won(sc.base * 0.7) + '원 (누적 역전 ' + beEarly + '세)' +
         '\n연기 5년: 월 ' + won(sc.base * 1.36) + '원 (누적 역전 ' + beDefer + '세)' +
         '\n→ 국민연금·기초연금 계산기 ' + CFG.siteUrl;
@@ -697,7 +697,7 @@
     });
     el.bpShare.addEventListener('click', function () {
       var r = S.basicPension(state.basic);
-      var text = '[기초연금 모의계산 2026]\n' + (r.couple ? '부부가구' : '단독가구') +
+      var text = '[기초연금 모의계산 2027]\n' + (r.couple ? '부부가구' : '단독가구') +
         ' · 소득인정액 월 ' + won(r.incomeRecognized) + ' / 선정기준액 ' + wonShort(r.selectLimit) +
         '\n' + (r.eligible ? '예상 기초연금 월 ' + won(r.householdAmount) + '원' : '선정기준액 ' + wonShort(r.over) + ' 초과') +
         '\n→ 국민연금·기초연금 계산기 ' + CFG.siteUrl;

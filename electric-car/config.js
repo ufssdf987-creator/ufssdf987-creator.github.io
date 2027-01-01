@@ -8,7 +8,7 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.5',
+  version: '1.0.6',
   siteName: '전기차 보조금·유지비 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/electric-car/',
 
@@ -44,6 +44,6 @@ window.APP_CONFIG = {
   },
 
   share: {
-    hashtag: '#전기차보조금 #2026전기차 #전기차유지비 #손익분기'
+    hashtag: '#전기차보조금 #2027전기차 #전기차유지비 #손익분기'
   }
 };

@@ -122,9 +122,10 @@
   /* ── 상태 ─────────────────────────────────────────────── */
   var state = {
     tab: 'prop',
+    year: 2027,
     prop: { price: 600000000, single: true, city: true, prev: 0, legacy: false, lastTax: 0 },
-    hold: { houses: 1, price: 2000000000, age: 65, years: 10, prev: 0 },
-    joint: { price: 2000000000, share: 50, ageA: 62, yearsA: 6, ageB: 62, yearsB: 6 },
+    hold: { houses: 1, price: 2000000000, age: 65, years: 10, resident: true, resided: 10, prev: 0 },
+    joint: { price: 2000000000, share: 50, ageA: 62, yearsA: 6, ageB: 62, yearsB: 6, resident: true, residedA: 6, residedB: 6 },
     checks: {}
   };
 
@@ -150,18 +151,24 @@
       state.prop.legacy = !!raw.prop.legacy;
     }
 
+    if (raw.year === 2026 || raw.year === 2027) state.year = raw.year;
+
     take(state.hold, raw.hold, [
-      ['price', L.price], ['age', L.age], ['years', L.years], ['prev', L.tax]
+      ['price', L.price], ['age', L.age], ['years', L.years], ['resided', L.years], ['prev', L.tax]
     ]);
     if (raw.hold && typeof raw.hold === 'object') {
       var h = Math.round(parseFloat(raw.hold.houses));
       state.hold.houses = [1, 2, 3].indexOf(h) >= 0 ? h : 1;
+      if (typeof raw.hold.resident === 'boolean') state.hold.resident = raw.hold.resident;
     }
 
     take(state.joint, raw.joint, [
       ['price', L.price], ['share', L.share],
-      ['ageA', L.age], ['yearsA', L.years], ['ageB', L.age], ['yearsB', L.years]
+      ['ageA', L.age], ['yearsA', L.years], ['residedA', L.years], ['ageB', L.age], ['yearsB', L.years], ['residedB', L.years]
     ]);
+    if (raw.joint && typeof raw.joint === 'object' && typeof raw.joint.resident === 'boolean') {
+      state.joint.resident = raw.joint.resident;
+    }
 
     if (raw.checks && typeof raw.checks === 'object') {
       Object.keys(raw.checks).forEach(function (key) {
@@ -218,6 +225,25 @@
     el.ptShare = $('#ptShare');
 
     /* 종부세 */
+    el.yearGroup = $('#yearGroup');
+    el.yearNote = $('#yearNote');
+    el.ptLead = $('#ptLead');
+    el.ptResultLabel = $('#ptResultLabel');
+    el.hdLead = $('#hdLead');
+    el.hdResultLabel = $('#hdResultLabel');
+    el.jtLead = $('#jtLead');
+    el.hdResidentField = $('#hdResidentField');
+    el.hdResidentGroup = $('#hdResidentGroup');
+    el.hdResidedField = $('#hdResidedField');
+    el.hdResided = $('#hdResided');
+    el.hdResidedBadge = $('#hdResidedBadge');
+    el.jtResidentField = $('#jtResidentField');
+    el.jtResidentGroup = $('#jtResidentGroup');
+    el.jtResidedField = $('#jtResidedField');
+    el.jtResidedA = $('#jtResidedA');
+    el.jtResidedB = $('#jtResidedB');
+    el.jtResidedABadge = $('#jtResidedABadge');
+    el.jtResidedBBadge = $('#jtResidedBBadge');
     el.hdHouseGroup = $('#hdHouseGroup');
     el.hdPrice = $('#hdPrice');
     el.hdPriceBadge = $('#hdPriceBadge');
@@ -356,6 +382,7 @@
   function calcProp() {
     var p = state.prop;
     return S.propertyTax({
+      year: state.year,
       price: p.price,
       single: p.single,
       city: p.city,
@@ -373,8 +400,13 @@
     el.ptPrevBadge.textContent = p.prev > 0 ? wonShort(p.prev) : '미적용';
     el.ptLastTax.disabled = !p.legacy;
     el.ptLastTax.closest('.input-wrap').classList.toggle('is-disabled', !p.legacy);
+    syncGroup(el.yearGroup, 'year', state.year);
     syncGroup(el.ptSingleGroup, 'single', p.single ? 'yes' : 'no');
     syncGroup(el.ptCityGroup, 'city', p.city ? 'yes' : 'no');
+    if (el.ptLead) el.ptLead.innerHTML = state.year === 2027
+      ? '2027년 재산세는 1세대 1주택 특례세율(공시 9억 이하)과 1주택 공정시장가액비율 43~45% 특례가 2026년도 납세의무 성립분까지로 끝나 <strong>일반 기준(공정시장가액비율 60%·표준세율 0.1~0.4%)</strong>으로 계산합니다. 도시지역분 0.14%와 지방교육세 20%는 그대로 붙습니다.'
+      : '2026년 1세대 1주택은 공시가격의 <strong>43~45%</strong>(3억 이하 43%·6억 이하 44%·6억 초과 45%)를 과세표준으로 잡고, 공시 <strong>9억 이하</strong>이면 특례세율 <strong>0.05~0.35%</strong>까지 적용됩니다. 여기에 <strong>도시지역분 0.14%</strong>와 <strong>지방교육세 20%</strong>가 붙어 고지서 합계가 됩니다.';
+    if (el.ptResultLabel) el.ptResultLabel.textContent = state.year + '년 재산세 합계';
 
     el.ptTotal.textContent = won(r.total);
     el.ptSub.textContent = '공시 ' + wonShort(r.price) + ' · 과세표준 ' + wonShort(r.taxable) +
@@ -384,11 +416,13 @@
     var rows = [];
     rows.push(row('공시가격', won(r.price) + '원', '시가표준액(주택 공시가격)'));
     rows.push(row('공정시장가액비율', pct(r.ratio, 0),
-      p.single ? '1세대 1주택 3억 이하 43%·6억 이하 44%·6억 초과 45%' : '다주택·법인 60%'));
+      r.year === 2027 ? (p.single ? '2027년은 일반 기준 60%(1주택 43~45% 특례는 2026년분까지)' : '다주택·법인 60%')
+        : (p.single ? '1세대 1주택 3억 이하 43%·6억 이하 44%·6억 초과 45%' : '다주택·법인 60%')));
     rows.push(row('과세표준', won(r.taxable) + '원',
       r.capApplied ? '상한 ' + wonShort(r.capBase) + ' 적용 (산정액 ' + wonShort(r.taxableBeforeCap) + ')' : '공시가격 × 비율'));
     rows.push(row('적용 세율', pct(r.rate, 2),
-      r.special ? '공시 9억 이하 1세대 1주택 특례' : '표준세율 누진 0.1~0.4%'));
+      r.special ? '공시 9억 이하 1세대 1주택 특례'
+        : (r.year === 2027 && p.single ? '표준세율 누진 0.1~0.4%(2027년 1주택 특례세율 종료)' : '표준세율 누진 0.1~0.4%')));
     rows.push(row('재산세 본세', won(r.grossTax) + '원',
       r.legacyApplied ? '경과조치 세부담상한 ' + pct(r.legacyRate, 0) + ' 적용' : '과세표준 × 세율'));
     rows.push(row('도시지역분', won(r.cityTax) + '원', p.city ? '과세표준 × 0.14%' : '미부과 지역'));
@@ -402,17 +436,27 @@
     el.ptStatRate.textContent = pct(r.effectiveRate, 2);
 
     var elig = [];
-    elig.push({
-      ok: r.special,
-      label: r.special
-        ? '공시 9억 이하 1세대 1주택 — 특례세율 ' + pct(r.rate, 2) + ' 적용'
-        : (p.single ? '공시 9억 초과 1주택 — 비율 특례(45%)만 적용' : '다주택·법인 — 비율 60%·일반세율'),
-      note: r.special
-        ? '특례세율은 2026년 12월 28일까지 성립한 납세의무(2026년분)에 적용됩니다.'
-        : (p.single
-          ? '세율 특례는 공시 9억 이하만 받습니다. 9억을 넘으면 0.4% 구간까지 올라갑니다.'
-          : '1세대 1주택이면 같은 공시가격에도 비율 43~45%와 0.05%p 낮은 세율을 받습니다.')
-    });
+    if (r.year === 2027) {
+      elig.push({
+        ok: false,
+        label: p.single ? '2027년 재산세 특례 종료 — 일반 기준(60%·표준세율)으로 계산' : '다주택·법인 — 비율 60%·일반세율',
+        note: p.single
+          ? '1주택 특례세율(공시 9억 이하 0.05~0.35%)과 1주택 공정시장가액비율 43~45%는 2026년도 납세의무 성립분까지입니다. 특례 연장 입법은 2027-01-01 기준 확정되지 않아 2027년은 일반 기준으로 계산합니다.'
+          : '1세대 1주택이면 2026년까지 비율 43~45%와 0.05%p 낮은 세율을 받았지만 2027년은 일반 기준으로 계산합니다.'
+      });
+    } else {
+      elig.push({
+        ok: r.special,
+        label: r.special
+          ? '공시 9억 이하 1세대 1주택 — 특례세율 ' + pct(r.rate, 2) + ' 적용'
+          : (p.single ? '공시 9억 초과 1주택 — 비율 특례(45%)만 적용' : '다주택·법인 — 비율 60%·일반세율'),
+        note: r.special
+          ? '특례세율은 2026년 12월 28일까지 성립한 납세의무(2026년분)에 적용됩니다.'
+          : (p.single
+            ? '세율 특례는 공시 9억 이하만 받습니다. 9억을 넘으면 0.4% 구간까지 올라갑니다.'
+            : '1세대 1주택이면 같은 공시가격에도 비율 43~45%와 0.05%p 낮은 세율을 받습니다.')
+      });
+    }
     if (r.capApplied) {
       elig.push({
         ok: false,
@@ -440,15 +484,17 @@
       ? '합계 ' + won(r.total) + '원으로 20만원 이하입니다. 조례에 따라 7월에 한 번에 고지될 수 있습니다.'
       : '7월 16~31일 ' + won(r.half) + '원, 9월 16~30일 ' + won(r.half) + '원 — 절반씩 냅니다. 20만원 이하는 7월 일괄 고지될 수 있습니다.';
 
-    var multi = S.propertyTax({ price: p.price, single: false, city: p.city });
+    var multi = S.propertyTax({ year: state.year, price: p.price, single: false, city: p.city });
     var diff = multi.total - r.total;
-    if (p.single && diff > 0) {
+    if (r.year === 2027) {
+      setInsight(el.ptInsight, '2027년 재산세는 1세대 1주택 특례(9억 이하 특례세율·43~45% 비율)가 끝나 1주택과 다주택 모두 <strong>공정시장가액비율 60%·표준세율</strong>로 계산합니다. 특례가 연장되면 이 결과가 달라집니다.');
+    } else if (p.single && diff > 0) {
       setInsight(el.ptInsight,
         '같은 공시가격을 다주택으로 보면 재산세가 <strong>' + won(multi.total) + '원</strong>으로 ' +
         won(diff) + '원(' + (r.total > 0 ? (multi.total / r.total).toFixed(1) : '-') + '배) 더 나옵니다. ' +
         '1세대 1주택 특례가 비율과 세율을 동시에 낮춰 주기 때문입니다.');
     } else if (!p.single) {
-      var one = S.propertyTax({ price: p.price, single: true, city: p.city });
+      var one = S.propertyTax({ year: state.year, price: p.price, single: true, city: p.city });
       setInsight(el.ptInsight,
         '같은 집을 1세대 1주택으로 보면 <strong>' + won(one.total) + '원</strong>으로 ' +
         won(Math.max(0, r.total - one.total)) + '원 줄어듭니다. 세대 분리·공동명의로 주택 수가 달라지면 고지서를 다시 확인하세요.');
@@ -459,7 +505,7 @@
     el.ptScaleHint.textContent = p.single ? '1세대 1주택 기준' : '다주택 기준';
     var tbody = el.ptScaleBody;
     tbody.innerHTML = '';
-    S.propertyScale({ single: p.single, city: p.city }).forEach(function (s) {
+    S.propertyScale({ year: state.year, single: p.single, city: p.city }).forEach(function (s) {
       var tr = document.createElement('tr');
       tr.innerHTML = '<th scope="row">' + wonShort(s.price) + '</th><td>' + wonShort(s.taxable) +
         '</td><td>' + won(s.grossTax) + '원</td><td>' + won(s.total) + '원</td>';
@@ -467,7 +513,7 @@
     });
 
     setBadge(el.ptVerdict,
-      r.special ? '1주택 특례' : (p.single ? '9억 초과' : '다주택'),
+      r.year === 2027 ? (p.single ? '2027 일반 기준' : '다주택') : (r.special ? '1주택 특례' : (p.single ? '9억 초과' : '다주택')),
       r.special ? 1 : (p.single ? 2 : 3));
   }
 
@@ -475,12 +521,15 @@
   function calcHold() {
     var h = state.hold;
     return S.holdingTax({
+      year: state.year,
       price: h.price,
       fullPrice: h.price,
       houses: h.houses,
       single: h.houses === 1,
+      resident: h.houses === 1 ? h.resident : false,
       age: h.age,
       years: h.years,
+      resided: h.resided,
       propertySingle: h.houses === 1,
       prevTotal: h.prev
     });
@@ -491,32 +540,56 @@
     var r = calcHold();
 
     syncGroup(el.hdHouseGroup, 'house', h.houses);
+    syncGroup(el.hdResidentGroup, 'resident', h.resident ? 'yes' : 'no');
+    var showResident = state.year === 2027 && h.houses === 1;
+    if (el.hdResidentField) el.hdResidentField.hidden = !showResident;
+    if (el.hdResidedField) el.hdResidedField.hidden = !showResident;
     el.hdPriceBadge.textContent = wonShort(h.price);
     el.hdAgeBadge.textContent = h.age + '세';
     el.hdYearsBadge.textContent = h.years + '년';
+    el.hdResidedBadge.textContent = h.resided + '년';
     el.hdPrevBadge.textContent = h.prev > 0 ? wonShort(h.prev) : '미적용';
     var noCredit = h.houses > 1;
     el.hdAge.disabled = noCredit;
     el.hdYears.disabled = noCredit;
+    el.hdResided.disabled = noCredit;
     el.hdAge.closest('.input-wrap').classList.toggle('is-disabled', noCredit);
     el.hdYears.closest('.input-wrap').classList.toggle('is-disabled', noCredit);
+    el.hdResided.closest('.input-wrap').classList.toggle('is-disabled', noCredit);
+
+    if (el.hdLead) el.hdLead.innerHTML = state.year === 2027
+      ? '2027년 6월 1일 과세분부터 1세대 1주택 <strong>거주 14억·비거주 12억</strong> 공제(공동명의 거주 9억·비거주 6억), 공정시장가액비율 하한 <strong>70%</strong>, 개편 세율(2주택 이하 0.5~3.5%·3주택 이상 0.5~5.0%)이 적용됩니다. 1주택 세액공제는 거주·보유기간 중 높은 공제율에 고령자 공제를 더해 최대 80%, 금액은 <strong>800만원 한도</strong>입니다.'
+      : '공시가격 합계가 <strong>1세대 1주택 12억원, 그 외 9억원</strong>을 넘으면 12월에 종부세를 냅니다. 초과분의 <strong>60%</strong>가 과세표준이고, 2주택 이하 <strong>0.5~2.7%</strong>·3주택 이상 <strong>2.0~5.0%</strong> 세율에 재산세 중복분을 빼고, 1주택은 고령·장기보유 <strong>세액공제 최대 80%</strong>를 적용합니다.';
+    if (el.hdResultLabel) el.hdResultLabel.textContent = state.year + '년 종부세 + 농어촌특별세';
 
     el.hdTotal.textContent = won(r.total);
+    var baseLabel = r.year === 2027
+      ? (h.houses === 1 ? (h.resident ? '거주 14억' : '비거주 12억') : '4억(+거주주택 비율 5억)')
+      : (h.houses === 1 ? '12억' : '9억');
     el.hdSub.textContent = h.houses === 1
-      ? '1세대 1주택 · 기본공제 12억 · 세액공제 ' + pct(r.creditRate, 0)
-      : (h.houses === 2 ? '2주택 · 기본공제 9억 · 세액공제 없음' : '3주택 이상 · 기본공제 9억 · 12억 초과 중과');
+      ? '1세대 1주택 · 기본공제 ' + baseLabel + ' · 세액공제 ' + pct(r.creditRate, 0) + (r.creditCapped ? ' · 한도 800만원 적용' : '')
+      : r.year === 2027
+        ? (h.houses === 2 ? '2주택 · 기본공제 4억 · 세액공제 없음' : '3주택 이상 · 기본공제 4억 · 개편 세율(0.5~5.0%)')
+        : (h.houses === 2 ? '2주택 · 기본공제 9억 · 세액공제 없음' : '3주택 이상 · 기본공제 9억 · 12억 초과 중과');
 
     var rows = [];
     rows.push(row('공시가격 합계', won(r.price) + '원', '전국 주택 인별 합산'));
-    rows.push(row('기본공제', won(r.baseDeduction) + '원', h.houses === 1 ? '1세대 1주택자 12억' : '2주택 이상 개인 9억'));
-    rows.push(row('과세표준', won(r.taxable) + '원', '(' + wonShort(r.price) + ' − ' + wonShort(r.baseDeduction) + ') × 60%'));
-    rows.push(row('적용 세율', pct(r.rate, 1), r.heavy ? '3주택 이상 중과 구간' : '2주택 이하 누진세율'));
+    rows.push(row('기본공제', won(r.baseDeduction) + '원',
+      r.year === 2027
+        ? (h.houses === 1 ? (h.resident ? '1세대 1주택 거주 14억' : '1세대 1주택 비거주 12억') : '그 외 4억 + 5억 × (거주주택 공시가격 ÷ 합산 공시가격) — 거주주택 없음으로 보고 4억만 반영')
+        : (h.houses === 1 ? '1세대 1주택자 12억' : '2주택 이상 개인 9억')));
+    rows.push(row('과세표준', won(r.taxable) + '원', '(' + wonShort(r.price) + ' − ' + wonShort(r.baseDeduction) + ') × ' + pct(r.ratio, 0) + (r.year === 2027 ? ' (시행령 전으로 법정 하한 70%)' : '')));
+    rows.push(row('적용 세율', pct(r.rate, 1), r.year === 2027
+      ? (r.heavy ? '2027년 3주택 이상(2028년 단일 세율표)' : '2027년 2주택 이하 개편 세율')
+      : (r.heavy ? '3주택 이상 중과 구간' : '2주택 이하 누진세율')));
     rows.push(row('산출세액', won(r.grossTax) + '원', '과세표준 × 세율 − 누진공제'));
     rows.push(row('공제할 재산세', '−' + won(r.propertyCredit) + '원',
-      '종부세 과표에 해당하는 재산세 본세만 공제'));
+      r.year === 2027 ? '종부세 과표에 해당하는 재산세 본세만 공제(2027년 재산세는 60%·표준세율 기준)' : '종부세 과표에 해당하는 재산세 본세만 공제'));
     if (r.creditRate > 0) {
-      rows.push(row('1주택 세액공제', '−' + won(r.ageCredit) + '원',
-        '고령 ' + pct(r.seniorRate, 0) + ' + 보유 ' + pct(r.holdRate, 0) + ' = ' + pct(r.creditRate, 0)));
+      var creditNote = r.year === 2027
+        ? '고령 ' + pct(r.seniorRate, 0) + ' + 기간 ' + pct(r.periodRate, 0) + ' (거주 ' + pct(r.resRate, 0) + '·보유 ' + pct(r.holdRate, 0) + ' 중 큰 값) = ' + pct(r.creditRate, 0) + (r.creditCapped ? ' · 800만원 한도로 제한(산정 ' + won(r.creditRaw) + '원)' : '')
+        : '고령 ' + pct(r.seniorRate, 0) + ' + 보유 ' + pct(r.holdRate, 0) + ' = ' + pct(r.creditRate, 0);
+      rows.push(row('1주택 세액공제', '−' + won(r.ageCredit) + '원', creditNote));
     }
     if (r.capApplied) {
       rows.push(row('세부담상한 초과', '−' + won(r.capExcess) + '원', '직전연도 총세액의 150% 초과분'));
@@ -538,37 +611,63 @@
         ? '종부세 과세대상 — 기본공제 ' + wonShort(r.baseDeduction) + ' 초과'
         : '종부세 과세대상 아님 — 공시가격이 기본공제 ' + wonShort(r.baseDeduction) + ' 이하',
       note: r.taxable > 0
-        ? '초과분 ' + wonShort(r.excess) + ' × 60% = 과세표준 ' + wonShort(r.taxable)
+        ? '초과분 ' + wonShort(r.excess) + ' × ' + pct(r.ratio, 0) + ' = 과세표준 ' + wonShort(r.taxable)
         : '공시가격이 공제액을 넘지 않으면 종부세가 0원입니다.'
     });
+    if (r.year === 2027 && r.ratio < 0.7) {
+      // 안전장치: 2027년 비율은 법정 하한 70%
+    }
+    if (r.year === 2027 && h.houses === 1) {
+      elig.push({
+        ok: h.resident,
+        label: h.resident ? '1세대 1주택 거주 — 기본공제 14억' : '1세대 1주택 비거주 — 기본공제 12억',
+        note: '취학·질병·근무 등 부득이한 사유로 거주하지 못한 기간은 대통령령 기준으로 최대 4년까지 거주기간에 합산합니다.'
+      });
+    }
     if (h.houses >= 3) {
       elig.push({
         ok: false,
-        label: '3주택 이상 중과 — 과세표준 12억 초과 구간부터 2.0~5.0%',
-        note: '3주택 이상은 고령자·장기보유 세액공제를 받을 수 없습니다.'
+        label: r.year === 2027 ? '3주택 이상 — 2027년부터 2028년 단일 세율표(0.5~5.0%) 적용' : '3주택 이상 중과 — 과세표준 12억 초과 구간부터 2.0~5.0%',
+        note: '3주택 이상은 고령자·기간 세액공제를 받을 수 없습니다.' + (r.year === 2027 ? ' 2028년부터는 주택 수 구분 없이 단일 세율표를 씁니다.' : '')
       });
+      if (r.year === 2027) {
+        elig.push({
+          ok: true,
+          label: '다주택자 기본공제 — 4억 + 5억 × (거주주택 공시가격 ÷ 합산 공시가격)',
+          note: '2027년부터 2주택 이상(공동명의 1주택 제외)은 거주주택 비율에 따라 공제가 달라집니다. 이 계산기는 거주주택이 없다고 보고 4억원만 공제했습니다(거주주택이 있으면 공제가 늘어납니다).'
+        });
+      }
     }
     if (h.houses === 1) {
       elig.push({
         ok: r.creditRate > 0,
         label: r.creditRate > 0
-          ? '1세대 1주택 세액공제 ' + pct(r.creditRate, 0) + ' 적용'
-          : '1세대 1주택 세액공제 없음 — 만 60세 미만·보유 5년 미만',
-        note: '고령자 60·65·70세 20·30·40%, 보유 5·10·15년 20·40·50%, 합산 최대 80%입니다.'
+          ? '1세대 1주택 세액공제 ' + pct(r.creditRate, 0) + ' 적용' + (r.creditCapped ? ' (800만원 한도)' : '')
+          : (r.year === 2027 ? '1세대 1주택 세액공제 없음 — 만 60세 미만·거주·보유 5년 미만' : '1세대 1주택 세액공제 없음 — 만 60세 미만·보유 5년 미만'),
+        note: r.year === 2027
+          ? '고령자 60·65·70세 20·30·40% + 기간 공제(거주 5·10·15년 20·40·50%, 보유 5·10·15년 10·20·25% 중 큰 값), 합산 최대 80%·금액 800만원 한도입니다.'
+          : '고령자 60·65·70세 20·30·40%, 보유 5·10·15년 20·40·50%, 합산 최대 80%입니다.'
       });
-      if (r.seniorRate + r.holdRate > 0.8) {
+      if (r.seniorRate + r.periodRate > 0.8) {
         elig.push({
           ok: false,
-          label: '세액공제 80% 한도 적용',
-          note: '고령 ' + pct(r.seniorRate, 0) + ' + 보유 ' + pct(r.holdRate, 0) + ' = ' +
-            pct(r.seniorRate + r.holdRate, 0) + '이지만 한도 80%까지만 공제됩니다.'
+          label: '세액공제율 80% 한도 적용',
+          note: '고령 ' + pct(r.seniorRate, 0) + ' + 기간 ' + pct(r.periodRate, 0) + ' = ' +
+            pct(r.seniorRate + r.periodRate, 0) + '이지만 공제율 한도 80%까지만 공제됩니다.'
+        });
+      }
+      if (r.creditCapped) {
+        elig.push({
+          ok: false,
+          label: '세액공제 금액 800만원 한도 적용',
+          note: '2027년 1세대 1주택 세액공제는 공제 금액 800만원이 한도입니다(산정 ' + won(r.creditRaw) + '원 → 적용 ' + won(r.ageCredit) + '원). 2028년부터는 600만원으로 줄어듭니다.'
         });
       }
     } else {
       elig.push({
         ok: true,
-        label: '2주택 이상 — 기본공제 9억, 세액공제 없음',
-        note: '배우자와 공동명의 1주택이라면 공동명의 탭에서 12억 특례와 비교해 보세요.'
+        label: r.year === 2027 ? '2주택 이상 — 기본공제 4억(+거주주택 비율), 세액공제 없음' : '2주택 이상 — 기본공제 9억, 세액공제 없음',
+        note: '배우자와 공동명의 1주택이라면 공동명의 탭에서 특례(+세액공제)와 비교해 보세요.'
       });
     }
     elig.push({
@@ -587,33 +686,38 @@
       el.hdNext.textContent = '12월 1~15일 ' + won(r.total) + '원을 한 번에 냅니다. 250만원을 넘으면 6개월 이내 분납이 가능합니다.';
     }
 
-    var m = S.marginal({ price: h.price, houses: h.houses, age: h.age, years: h.years });
+    var m = S.marginal({ year: state.year, price: h.price, houses: h.houses, resident: h.houses === 1 ? h.resident : false, age: h.age, years: h.years, resided: h.resided });
     setInsight(el.hdInsight,
       '공시가격이 1억원 오르면 종부세+농특세가 <strong>' + won(m.increase) + '원</strong> 늘어납니다' +
       (r.taxable > 0 ? ' (증가분의 ' + pct(m.rate, 2) + ').' : '.') +
       ' 재산세 중복분 공제와 세액공제가 함께 움직이기 때문에 단순 세율로만 계산하면 실제와 달라집니다.');
 
-    el.hdScaleHint.textContent = h.houses === 1 ? '1주택 기준' : (h.houses === 2 ? '2주택 기준' : '3주택 이상 기준');
+    el.hdScaleHint.textContent = (state.year === 2027 ? state.year + '년 · ' : '') + (h.houses === 1 ? '1주택 기준' : (h.houses === 2 ? '2주택 기준' : '3주택 이상 기준'));
     var tbody = el.hdScaleBody;
     tbody.innerHTML = '';
-    S.holdingScale({ houses: h.houses, age: h.age, years: h.years }).forEach(function (s) {
+    S.holdingScale({ year: state.year, houses: h.houses, resident: h.houses === 1 ? h.resident : false, age: h.age, years: h.years, resided: h.resided }).forEach(function (s) {
       var tr = document.createElement('tr');
       tr.innerHTML = '<th scope="row">' + wonShort(s.price) + '</th><td>' + wonShort(s.taxable) +
         '</td><td>' + won(s.grossTax) + '원</td><td>' + won(s.total) + '원</td>';
       tbody.appendChild(tr);
     });
 
-    setBadge(el.hdVerdict,
-      r.total === 0 ? '납부 없음' : (h.houses >= 3 ? '3주택 중과' : (h.houses === 1 ? '1주택 12억' : '2주택 이하')),
-      r.total === 0 ? 3 : (h.houses >= 3 ? 3 : (h.houses === 1 ? 1 : 2)));
+    var holdBadge = r.total === 0 ? '납부 없음'
+      : r.year === 2027
+        ? (h.houses >= 3 ? '3주택(개편 세율)' : (h.houses === 1 ? (h.resident ? '1주택 거주 14억' : '1주택 비거주 12억') : '2주택 이하'))
+        : (h.houses >= 3 ? '3주택 중과' : (h.houses === 1 ? '1주택 12억' : '2주택 이하'));
+    setBadge(el.hdVerdict, holdBadge, r.total === 0 ? 3 : (h.houses >= 3 ? 3 : (h.houses === 1 ? 1 : 2)));
   }
 
   /* ══════════════ 탭 3: 공동명의 ══════════════ */
   function calcJoint() {
     var j = state.joint;
     return S.compareOwnership({
+      year: state.year,
       price: j.price, shareA: j.share,
-      ageA: j.ageA, yearsA: j.yearsA, ageB: j.ageB, yearsB: j.yearsB
+      resident: j.resident,
+      ageA: j.ageA, yearsA: j.yearsA, ageB: j.ageB, yearsB: j.yearsB,
+      residedA: j.residedA, residedB: j.residedB
     });
   }
 
@@ -621,12 +725,21 @@
     var j = state.joint;
     var r = calcJoint();
 
+    syncGroup(el.jtResidentGroup, 'resident', j.resident ? 'yes' : 'no');
+    if (el.jtResidentField) el.jtResidentField.hidden = state.year !== 2027;
+    if (el.jtResidedField) el.jtResidedField.hidden = state.year !== 2027;
+    if (el.jtLead) el.jtLead.innerHTML = state.year === 2027
+      ? '2027년 6월 1일 과세분부터 부부 공동명의 1주택은 <strong>거주하면 각자 9억(합 18억)</strong>, <strong>비거주면 각자 6억(합 12억)</strong>을 공제합니다. 1명을 납세의무자로 정하는 특례는 <strong>거주 14억·비거주 12억</strong> 공제에 세액공제(최대 80%·800만원 한도)를 받습니다. 특례가 항상 유리한 것은 아닙니다.'
+      : '부부 공동명의 1주택은 <strong>각자 9억씩(합 18억) 공제</strong>와 <strong>12억 공제 + 세액공제 특례</strong> 중 유리한 쪽을 고를 수 있습니다. 2026년부터는 지분율과 관계없이 <strong>부부 합의로 특례 납세의무자</strong>를 정합니다. 특례가 항상 유리한 것은 아닙니다.';
+
     el.jtPriceBadge.textContent = wonShort(j.price);
     el.jtShareBadge.textContent = '본인 ' + j.share + ' : 배우자 ' + (100 - j.share);
     el.jtAgeABadge.textContent = j.ageA + '세';
     el.jtYearsABadge.textContent = j.yearsA + '년';
+    el.jtResidedABadge.textContent = j.residedA + '년';
     el.jtAgeBBadge.textContent = j.ageB + '세';
     el.jtYearsBBadge.textContent = j.yearsB + '년';
+    el.jtResidedBBadge.textContent = j.residedB + '년';
 
     el.jtBest.textContent = r.best.label;
     el.jtSub.textContent = r.maxSaving > 0
@@ -653,24 +766,31 @@
     var d = r.best.key === 'special' ? r.best.detail.result : r.best.detail;
     var rows = [];
     rows.push(row(r.best.label + (r.best.key === 'special' && r.best.detail.chosen === 'B' ? ' · 배우자 납세자' : '') + ' 기준', won(r.best.total) + '원', '종부세+농특세', 'total'));
-    rows.push(row('기본공제', wonShort(r.best.key === 'general' ? 1800000000 : 1200000000),
-      r.best.key === 'general' ? '부부 각자 9억 합산' : '1세대 1주택 12억'));
+    var bestBase = r.best.key === 'general' ? (d.a.baseDeduction + d.b.baseDeduction) : d.baseDeduction;
+    rows.push(row('기본공제', wonShort(bestBase),
+      r.best.key === 'general'
+        ? (r.year === 2027 ? (r.resident ? '부부 각자 9억 합산(거주)' : '부부 각자 6억 합산(비거주)') : '부부 각자 9억 합산')
+        : (r.year === 2027 ? (r.resident ? '1세대 1주택 거주 14억' : '1세대 1주택 비거주 12억') : '1세대 1주택 12억')));
     if (r.best.key === 'general') {
       rows.push(row('본인 몫', won(d.a.decided) + '원', '과세표준 ' + wonShort(d.a.taxable)));
       rows.push(row('배우자 몫', won(d.b.decided) + '원', '과세표준 ' + wonShort(d.b.taxable)));
     } else {
-      rows.push(row('과세표준', wonShort(d.taxable), '(' + wonShort(d.price) + ' − 12억) × 60%'));
+      rows.push(row('과세표준', wonShort(d.taxable), '(' + wonShort(d.price) + ' − ' + wonShort(d.baseDeduction) + ') × ' + pct(d.ratio, 0) + (r.year === 2027 ? ' (시행령 전 법정 하한 70%)' : '')));
       rows.push(row('산출세액', won(d.grossTax) + '원', '공제할 재산세 ' + won(d.propertyCredit) + '원 차감 전'));
-      rows.push(row('세액공제', '−' + won(d.ageCredit) + '원', pct(d.creditRate, 0) + ' (고령 ' + pct(d.seniorRate, 0) + ' + 보유 ' + pct(d.holdRate, 0) + ')'));
+      rows.push(row('세액공제', '−' + won(d.ageCredit) + '원', r.year === 2027
+        ? pct(d.creditRate, 0) + ' (고령 ' + pct(d.seniorRate, 0) + ' + 기간 ' + pct(d.periodRate, 0) + ' = 거주 ' + pct(d.resRate, 0) + '·보유 ' + pct(d.holdRate, 0) + ' 중 큰 값)' + (d.creditCapped ? ' · 800만원 한도' : '')
+        : pct(d.creditRate, 0) + ' (고령 ' + pct(d.seniorRate, 0) + ' + 보유 ' + pct(d.holdRate, 0) + ')'));
     }
     rows.push(row('농어촌특별세', won(r.best.farmTax) + '원', '결정세액 × 20%'));
     el.jtRows.innerHTML = rows.join('');
 
     var elig = [];
+    var genBaseText = r.year === 2027 ? (r.resident ? '각자 9억(합 18억)' : '각자 6억(합 12억)') : '각자 9억(합 18억)';
+    var specBaseText = r.year === 2027 ? (r.resident ? '14억' : '12억') : '12억';
     elig.push({
       ok: r.best.key !== 'general',
-      label: r.best.key === 'general' ? '지분이 반반이면 각자 9억 공제가 유리' : r.best.key === 'single' ? '단독명의가 가장 유리' : '공동명의 12억 특례가 가장 유리',
-      note: '공시가격·지분율·두 사람의 나이와 보유기간에 따라 유리한 쪽이 바뀝니다. 특례가 항상 유리한 것은 아닙니다.'
+      label: r.best.key === 'general' ? '지분이 반반이면 ' + genBaseText + ' 공제가 유리' : r.best.key === 'single' ? '단독명의가 가장 유리' : '공동명의 ' + specBaseText + ' 특례가 가장 유리',
+      note: '공시가격·지분율·두 사람의 나이와 보유기간(2027년은 거주기간 포함)에 따라 유리한 쪽이 바뀝니다. 특례가 항상 유리한 것은 아닙니다.'
     });
     elig.push({
       ok: true,
@@ -690,12 +810,12 @@
     renderElig(el.jtElig, elig);
 
     setInsight(el.jtInsight,
-      '공시 ' + wonShort(r.price) + ', 본인 지분 ' + j.share + '%(본인 ' + j.ageA + '세·' + j.yearsA +
-      '년, 배우자 ' + j.ageB + '세·' + j.yearsB + '년) 기준으로 <strong>' + r.best.label + '</strong>이 ' +
+      '공시 ' + wonShort(r.price) + ', 본인 지분 ' + j.share + '%(본인 ' + j.ageA + '세·보유 ' + j.yearsA +
+      '년·거주 ' + j.residedA + '년, 배우자 ' + j.ageB + '세·보유 ' + j.yearsB + '년·거주 ' + j.residedB + '년) 기준으로 <strong>' + r.best.label + '</strong>이 ' +
       won(r.maxSaving) + '원 가장 적습니다. ' +
       (r.best.key === 'general'
-        ? '지분이 반반이면 합산 18억이 공제돼 12억 특례보다 공제 폭이 큽니다.'
-        : '지분이 한쪽에 몰리거나 세액공제율이 높으면 12억 특례가 유리해집니다.') +
+        ? '지분이 반반이면 합산 ' + (r.year === 2027 ? (r.resident ? '18억' : '12억') : '18억') + '이 공제돼 ' + specBaseText + ' 특례보다 공제 폭이 큽니다.'
+        : (r.year === 2027 ? (r.resident ? '14억' : '12억') : '12억') + ' 특례는 세액공제율이 높거나 지분이 한쪽에 몰렸을 때 유리해집니다.') +
       ' 실제 신청 전에는 홈택스 종부세 모의계산으로 고지서 기준 금액을 확인하세요.');
 
     setBadge(el.jtVerdict, r.best.label, r.best.key === 'single' ? 1 : 2);
@@ -711,6 +831,13 @@
 
   /* ── 이벤트 ─────────────────────────────────────────── */
   function bindAll() {
+    bindGroup(el.yearGroup, 'year', function (v) {
+      state.year = parseInt(v, 10) === 2026 ? 2026 : 2027;
+      renderProp();
+      renderHold();
+      renderJoint();
+      saveState();
+    });
     el.tabProp.addEventListener('click', function () { setTab('prop'); });
     el.tabHold.addEventListener('click', function () { setTab('hold'); });
     el.tabJoint.addEventListener('click', function () { setTab('joint'); });
@@ -754,6 +881,16 @@
       renderHold();
       saveState();
     });
+    bindGroup(el.hdResidentGroup, 'resident', function (v) {
+      state.hold.resident = v === 'yes';
+      renderHold();
+      saveState();
+    });
+    el.hdResided.addEventListener('input', function () {
+      state.hold.resided = readNum(el.hdResided, 10, L.years.min, L.years.max);
+      renderHold();
+      saveState();
+    });
     el.hdPrice.addEventListener('input', function () {
       state.hold.price = readNum(el.hdPrice, 2000000000, L.price.min, L.price.max);
       renderHold();
@@ -786,6 +923,20 @@
       renderJoint();
       saveState();
     });
+    bindGroup(el.jtResidentGroup, 'resident', function (v) {
+      state.joint.resident = v === 'yes';
+      renderJoint();
+      saveState();
+    });
+    ['jtResidedA', 'jtResidedB'].forEach(function (id) {
+      var key = id.replace('jt', '');
+      key = key.charAt(0).toLowerCase() + key.slice(1);
+      el[id].addEventListener('input', function () {
+        state.joint[key] = readNum(el[id], 5, L.years.min, L.years.max);
+        renderJoint();
+        saveState();
+      });
+    });
     ['jtAgeA', 'jtYearsA', 'jtAgeB', 'jtYearsB'].forEach(function (id) {
       var key = id.replace('jt', '');
       key = key.charAt(0).toLowerCase() + key.slice(1);
@@ -817,7 +968,7 @@
     /* 결과 복사 */
     el.ptShare.addEventListener('click', function () {
       var r = calcProp();
-      var text = '[2026 재산세] ' + wonShort(r.price) + (r.special ? ' · 1세대 1주택' : ' · 다주택') +
+      var text = '[' + r.year + ' 재산세] ' + wonShort(r.price) + (r.special ? ' · 1세대 1주택' : ' · 다주택') +
         '\n과세표준 ' + wonShort(r.taxable) + '(' + pct(r.ratio, 0) + ') · ' + pct(r.rate, 2) +
         '\n본세 ' + won(r.grossTax) + '원 + 도시지역분 ' + won(r.cityTax) + '원 + 교육세 ' + won(r.eduTax) +
         '원 = ' + won(r.total) + '원' +
@@ -826,7 +977,7 @@
     });
     el.hdShare.addEventListener('click', function () {
       var r = calcHold();
-      var text = '[2026 종부세] ' + wonShort(r.price) + ' · ' + (r.houses === 1 ? '1세대 1주택' : r.houses + '주택') +
+      var text = '[' + r.year + ' 종부세] ' + wonShort(r.price) + ' · ' + (r.houses === 1 ? '1세대 1주택' : r.houses + '주택') +
         '\n공제 ' + wonShort(r.baseDeduction) + ' · 과세표준 ' + wonShort(r.taxable) +
         '\n산출세액 ' + won(r.grossTax) + ' − 재산세 ' + won(r.propertyCredit) +
         (r.creditRate ? ' − 세액공제 ' + won(r.ageCredit) : '') +
@@ -836,7 +987,7 @@
     });
     el.jtShareBtn.addEventListener('click', function () {
       var r = calcJoint();
-      var text = '[2026 공동명의 종부세 비교] 공시 ' + wonShort(r.price) + ' · 본인 지분 ' + r.shareA + '%' +
+      var text = '[' + r.year + ' 공동명의 종부세 비교] 공시 ' + wonShort(r.price) + ' · 본인 지분 ' + r.shareA + '%' +
         '\n단독명의 ' + won(r.rows[0].total) + '원' +
         '\n공동명의 각자 ' + won(r.rows[1].total) + '원' +
         '\n공동명의 특례 ' + won(r.rows[2].total) + '원' +
@@ -933,6 +1084,7 @@
 
   /* ── 초기화 ─────────────────────────────────────────── */
   function syncInputs() {
+    syncGroup(el.yearGroup, 'year', state.year);
     el.ptPrice.value = state.prop.price;
     el.ptPrev.value = state.prop.prev;
     el.ptLegacy.checked = state.prop.legacy;
@@ -940,6 +1092,7 @@
     el.hdPrice.value = state.hold.price;
     el.hdAge.value = state.hold.age;
     el.hdYears.value = state.hold.years;
+    el.hdResided.value = state.hold.resided;
     el.hdPrev.value = state.hold.prev;
     el.jtPrice.value = state.joint.price;
     el.jtShare.value = state.joint.share;
@@ -947,6 +1100,8 @@
     el.jtYearsA.value = state.joint.yearsA;
     el.jtAgeB.value = state.joint.ageB;
     el.jtYearsB.value = state.joint.yearsB;
+    el.jtResidedA.value = state.joint.residedA;
+    el.jtResidedB.value = state.joint.residedB;
   }
 
   function init() {

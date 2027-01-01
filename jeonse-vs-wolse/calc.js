@@ -1,5 +1,5 @@
 /*!
- * calc.js — 2026 전세 vs 월세 총주거비 · 적정 월세(전월세 전환율) · 손익분기 계산 엔진
+ * calc.js — 2027 전세 vs 월세 총주거비 · 적정 월세(전월세 전환율) · 손익분기 계산 엔진
  * ---------------------------------------------------------------------------
  * DOM에 의존하지 않는 순수 모듈입니다. 화면(app.js)과 테스트(QuickJS)가 같은 코드를 씁니다.
  *
@@ -18,13 +18,15 @@
  *     새 계약의 월세 수준 자체를 규제하는 값은 아니므로, 이 앱은 '계약 월세가
  *     법정 환산액보다 비싼지 싼지'를 보는 기준으로 씁니다.
  *
- * [3] 월세 세액공제 — 조세특례제한법 제95조의2 (2026년 지급분, 2027년 초 연말정산)
+ * [3] 월세 세액공제 — 조세특례제한법 제95조의2 (2027년 지급분, 2028년 초 연말정산)
  *   대상: 과세기간 종료일 현재 무주택 세대주(또는 세대원 예외), 총급여 8,000만원 이하
  *        + 종합소득금액 7,000만원 이하
  *   공제율: 총급여 5,500만원 이하이면서 종합소득금액 4,500만원 이하 → 17%
  *           그 밖의 대상자 → 15%
- *   한도: 월세액 연 1,000만원
+ *           2027~2029년 청년(15~34세, 군복무 기간 차감)은 소득과 무관하게 17%(최대 238만원)
+ *   한도: 2027-01-01 지급분부터 월세액 연 1,400만원 (2026년 지급분은 연 1,000만원)
  *   지방소득세: 소득세 감소액의 10% (지방세법 제103조의13) → 실효 18.7% / 16.5%
+ *   주말부부는 각자 공제 가능(2027 개정). 이 앱은 한 사람 기준으로만 계산합니다.
  *   ※ 총급여 5,500만원 이하 근로자는 근로소득금액이 4,500만원 이하가 되어
  *     두 요건이 함께 충족됩니다(근로소득공제 반영). 근로소득 외 소득이 크면 달라질 수 있습니다.
  *   ※ 산출세액이 공제액보다 적으면 공제는 산출세액까지만 되고 이월되지 않습니다.
@@ -47,10 +49,10 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  var DATA_DATE = "2026-11-29";
+  var DATA_DATE = "2027-01-01";
 
   var RULE = {
-    year: 2026,
+    year: 2027,
     verifiedAt: DATA_DATE,
 
     /* 전월세 전환율 */
@@ -67,7 +69,7 @@
       saving: 3.00        // 예금 기회비용 기본 가정
     },
 
-    /* 월세 세액공제 */
+    /* 월세 세액공제 (2027-01-01 지급분부터) */
     tax: {
       salaryLow: 55000000,
       salaryCap: 80000000,
@@ -75,8 +77,13 @@
       incomeCap: 70000000,
       rateLow: 0.17,
       rateHigh: 0.15,
-      cap: 10000000,
-      local: 0.10
+      cap: 14000000,          // 2027년 지급분부터 연 1,400만원
+      cap2026: 10000000,      // 2026년 지급분까지
+      local: 0.10,
+      youthRate: 0.17,        // 2027~2029년 청년(15~34세·군복무 차감)은 소득 무관 17%
+      youthFrom: 2027,
+      youthTo: 2029,
+      youthMaxCredit: 2380000 // 1,400만원 × 17%
     },
 
     /* HUG 전세보증금반환보증 요율 (보증금 구간 × 부채비율 구간) */
@@ -178,19 +185,22 @@
     var homeless = o.homeless === undefined || o.homeless === null ? true : !!o.homeless;
     var monthlyRent = money(o.monthlyRent);
     var annualRent = monthlyRent * MONTHS;
+    var year = Number(o.year) === 2026 ? 2026 : 2027;
+    var cap = year >= 2027 ? RULE.tax.cap : RULE.tax.cap2026;
+    var youth = !!o.youth && year >= RULE.tax.youthFrom && year <= RULE.tax.youthTo;
 
     var salaryOk = salary <= RULE.tax.salaryCap;
     var incomeOk = income === null ? true : income <= RULE.tax.incomeCap;
     var eligible = homeless && salaryOk && incomeOk && salary > 0;
 
     var low = salary <= RULE.tax.salaryLow && (income === null || income <= RULE.tax.incomeLow);
-    var rate = eligible ? (low ? RULE.tax.rateLow : RULE.tax.rateHigh) : 0;
+    var rate = eligible ? ((low || youth) ? RULE.tax.rateLow : RULE.tax.rateHigh) : 0;
 
-    var base = Math.min(annualRent, RULE.tax.cap);
+    var base = Math.min(annualRent, cap);
     var credit = floor(base * rate);
     var local = floor(credit * RULE.tax.local);
     var total = credit + local;
-    var maxCredit = floor(RULE.tax.cap * rate);
+    var maxCredit = floor(cap * rate);
 
     return {
       eligible: eligible,
@@ -199,13 +209,16 @@
       incomeOk: incomeOk,
       salary: salary,
       income: income,
+      year: year,
+      youth: youth,
+      cap: cap,
       rate: rate,
-      rateLabel: !eligible ? "대상 아님" : (low ? "17%" : "15%"),
+      rateLabel: !eligible ? "대상 아님" : (low ? "17%" : (youth ? "청년 17%" : "15%")),
       low: eligible && low,
       annualRent: annualRent,
       base: base,
-      capped: annualRent > RULE.tax.cap,
-      capLeft: Math.max(0, RULE.tax.cap - base),
+      capped: annualRent > cap,
+      capLeft: Math.max(0, cap - base),
       credit: credit,
       local: local,
       total: total,
@@ -252,7 +265,7 @@
    *  o = {
    *    jeonse, cash, jeonseRate, feeRate,      // 전세: 보증금, 보유 현금, 대출금리(%), 보증료율(%)
    *    deposit, rent, depositLoan, depositLoanRate, // 월세: 보증금, 월세, 보증금 대출액, 대출금리(%)
-   *    savingRate, salary, homeless, years
+   *    savingRate, salary, homeless, years, year, youth
    *  }
    *  - 반환: 두 쪽 월 비용과 차액, 기간 누적, 세액공제 내역
    */
@@ -288,7 +301,7 @@
     var depositInterest = depositLoan * depositLoanRate / 100 / MONTHS;
     var depositOpp = depositEquity * savingRate / 100 / MONTHS;
     var depositCost = depositInterest + depositOpp;
-    var credit = taxCredit({ salary: salary, homeless: homeless, monthlyRent: rent });
+    var credit = taxCredit({ salary: salary, homeless: homeless, monthlyRent: rent, year: o.year, youth: o.youth });
     var rentMonthly = rent + depositCost - credit.monthly;
 
     /* 차액: 양수면 월세가 더 비쌈(전세 유리) */
@@ -328,6 +341,9 @@
       salary: salary,
       homeless: homeless,
       years: years,
+      year: credit.year,
+      youth: credit.youth,
+      creditCap: credit.cap,
       months: months,
 
       diff: diff,
@@ -453,7 +469,7 @@
 
     var target = c.jeonseMonthly - c.depositCost;
     var eff = c.credit.rate * (1 + RULE.tax.local);
-    var capMonthly = RULE.tax.cap / MONTHS;
+    var capMonthly = c.credit.cap / MONTHS;
     var breakEvenRent;
     var rentCapBinding = false;
     if (eff <= 0) {

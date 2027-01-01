@@ -1,5 +1,5 @@
 /*!
- * app.js — 2026 배당소득세 · 금융소득종합과세 · 건보료 계산기
+ * app.js — 2027 배당소득세 · 금융소득종합과세 · 건보료 계산기
  * 계산은 calc.js, 수익화 설정은 config.js 로 분리되어 있습니다.
  */
 (function () {
@@ -453,7 +453,7 @@
   function taxShareText() {
     var t = C.tax(opts());
     var lines = [
-      '2026 배당소득세 계산 (모의 계산)',
+      '2027 배당소득세 계산 (모의 계산)',
       '· 국내 배당 ' + won(t.financial.domestic) + '원 · 해외 배당 ' + won(t.financial.foreign) +
         '원 · 이자 ' + won(t.financial.interest) + '원',
       '· 금융소득 합계 ' + won(t.financial.total) + '원' + (t.comprehensive ? ' (종합과세 대상)' : ' (15.4% 종결)'),
@@ -499,7 +499,7 @@
       rows += row('판정', d.eligible ? '피부양자 유지' : '지역가입자 전환',
         d.eligible ? '보험료 부담 없음' : '다음 달부터 지역가입자로 부과');
       if (!d.eligible) {
-        rows += row('지역가입자 소득분 (월)', won(d.regional.health) + '원', '건강보험료 7.19% · 재산 제외');
+        rows += row('지역가입자 소득분 (월)', won(d.regional.health) + '원', '건강보험료 ' + C.RATE.health + '% · 재산 제외');
         rows += row('장기요양 포함 (월)', won(d.regional.monthly) + '원', '1년 ' + won(d.regional.annual) + '원', 'is-dim');
         rows += row('1년 부담', won(d.regional.annual) + '원', '재산분은 별도', 'total');
       } else {
@@ -560,8 +560,8 @@
       r2 += row('기준 2,000만원 초과분', wonShort(h.base), h.charged ? '이 금액에만 부과' : '2,000만원 이하 → 부과 없음');
       if (h.charged) {
         r2 += row('소득월액', won(h.monthlyIncome) + '원', '초과분 ÷ 12');
-        r2 += row('건강보험료 7.19%', won(h.health) + '원', h.capped ? '상한 적용' : '본인 전액 부담');
-        r2 += row('장기요양 13.14%', won(h.ltc) + '원', '건강보험료의 13.14%');
+        r2 += row('건강보험료 ' + C.RATE.health + '%', won(h.health) + '원', h.capped ? '상한 적용' : '본인 전액 부담');
+        r2 += row('장기요양 ' + C.RATE.ltcRatio + '%', won(h.ltc) + '원', '건강보험료의 ' + C.RATE.ltcRatio + '%');
         r2 += row('월 합계', won(h.monthly) + '원', '급여 보험료와 별도', 'total');
       } else {
         r2 += row('월 보험료', '0원', '추가 부과 없음', 'total');
@@ -579,7 +579,7 @@
           wonShort(h.base) + '</strong>에 보험료가 붙어 매월 <strong>' + won(h.monthly) +
           '원</strong>(연 ' + won(h.annual) + '원)을 냅니다.');
         lines2.push('급여 보험료와 달리 <strong>회사가 절반을 내지 않고 본인이 전액</strong> 부담합니다.');
-        lines2.push('2026년에는 전년도 소득 자료가 반영되므로, 올해 받은 배당은 보통 2년 뒤 11월부터 고지에 나타납니다.');
+        lines2.push('보험료에는 전년도 소득 자료가 반영되므로, 2027년에 받은 배당은 보통 2년 뒤 11월부터 고지에 나타납니다.');
       } else if (h.finIncludedAll) {
         lines2.push('금융소득이 1,000만원을 넘어 <strong>전액</strong>이 보수 외 소득에 합산되지만, ' +
           '2,000만원을 넘지 않아 추가 보험료는 없습니다. <strong>' + wonShort(C.RATE.extraThreshold - h.outside) +
@@ -609,7 +609,7 @@
 
   function healthShareText() {
     var h = C.health(opts());
-    var lines = ['2026 건강보험료 영향 (모의 계산)'];
+    var lines = ['2027 건강보험료 영향 (모의 계산)'];
     if (state.mode === 'dependent') {
       var d = h.dependent;
       lines.push('· 소득 합계 ' + won(d.incomeSum) + '원 · ' + (d.eligible ? '피부양자 유지' : '피부양자 탈락'));
@@ -725,7 +725,7 @@
     var s = C.saving(opts());
     var diff = s.general.total - s.isa.total;
     var lines = [
-      '2026 배당 절세 비교 (모의 계산)',
+      '2027 배당 절세 비교 (모의 계산)',
       '· 금융소득 ' + won(s.input.total) + '원 · ' + s.isaLabel,
       '· 일반 계좌: 세금 ' + won(s.general.tax) + '원 + 건보료 ' + won(s.general.health) + '원',
       '· ISA: 세금 ' + won(s.isa.tax) + '원',

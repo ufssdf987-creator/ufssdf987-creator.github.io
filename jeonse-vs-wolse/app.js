@@ -132,7 +132,7 @@
     tab: 'compare',
     j: { deposit: 300000000, cash: 100000000, rateMode: 'current', rate: 4.63, feeRate: 0.124 },
     w: { deposit: 30000000, rent: 950000, loan: 0, loanRate: 4.5 },
-    me: { salary: 45000000, homeless: true, savingRate: 3, years: 2 }
+    me: { salary: 45000000, homeless: true, youth: false, taxYear: 2027, savingRate: 3, years: 2 }
   };
 
   var RATE_PRESETS = {
@@ -178,6 +178,8 @@
       var sr = parseFloat(me.savingRate);
       if (isFinite(sr) && sr >= 0 && sr <= 20) state.me.savingRate = sr;
       if (typeof me.homeless === 'boolean') state.me.homeless = me.homeless;
+      if (typeof me.youth === 'boolean') state.me.youth = me.youth;
+      if (me.taxYear === 2026 || me.taxYear === 2027) state.me.taxYear = me.taxYear;
       var y = parseInt(me.years, 10);
       if (YEARS.indexOf(y) >= 0) state.me.years = y;
     }
@@ -222,6 +224,7 @@
 
     el.salary = $('#salary');
     el.homeless = $('#homeless');
+    el.youth = $('#youth');
     el.taxOut = $('#taxOut');
     el.taxBadge = $('#taxBadge');
     el.savingRate = $('#savingRate');
@@ -316,6 +319,8 @@
       savingRate: state.me.savingRate,
       salary: state.me.salary,
       homeless: state.me.homeless,
+      year: state.me.taxYear,
+      youth: state.me.youth,
       years: state.me.years
     };
   }
@@ -413,7 +418,7 @@
         ? '총급여 8,000만원 초과 → 월세 세액공제 대상이 아닙니다.'
         : '무주택 세대주가 아니어서 세액공제를 반영하지 않았습니다.';
     }
-    var cap = credit.capped ? ' 월세가 연 1,000만원을 넘어 초과분은 공제되지 않습니다.' : '';
+    var cap = credit.capped ? ' 월세가 연 ' + wonShort(credit.cap) + '을 넘어 초과분은 공제되지 않습니다.' : '';
     return '총급여 ' + wonShortWon(credit.salary) + ' · ' + credit.rateLabel +
       ' → 연 ' + wonWon(credit.total) + '(지방세 포함)' + cap;
   }
@@ -438,7 +443,9 @@
 
     syncSegments('loanrate', j.rateMode);
     syncSegments('years', me.years);
+    syncSegments('taxyear', me.taxYear);
     el.homeless.checked = !!me.homeless;
+    if (el.youth) el.youth.checked = !!me.youth;
     syncChips();
 
     var preset = RATE_PRESETS[j.rateMode];
@@ -462,7 +469,7 @@
       ? '전세와 ' + wonShortWon(gap) + ' 차이'
       : (gap < 0 ? '월세보증금이 ' + wonShortWon(-gap) + ' 큼' : '보증금 같음');
 
-    var credit = H.taxCredit({ salary: me.salary, homeless: me.homeless, monthlyRent: w.rent });
+    var credit = H.taxCredit({ salary: me.salary, homeless: me.homeless, monthlyRent: w.rent, year: me.taxYear, youth: me.youth });
     el.taxBadge.textContent = credit.eligible ? '세액공제 ' + credit.rateLabel : '세액공제 대상 아님';
     el.taxOut.textContent = taxNote(credit);
 
@@ -565,7 +572,10 @@
       }
     }
     if (c.credit.capped) {
-      notes.push('월세가 연 1,000만원을 넘어 세액공제는 1,000만원까지만 적용했습니다.');
+      notes.push('월세가 연 ' + wonShort(c.credit.cap) + '을 넘어 세액공제는 연 ' + wonShort(c.credit.cap) + '까지만 적용했습니다.');
+    }
+    if (c.credit.youth && c.credit.rateLabel === '청년 17%') {
+      notes.push('2027~2029년 청년(15~34세)은 소득과 무관하게 17%를 적용받습니다(최대 238만원).');
     }
     if (!c.credit.eligible) {
       notes.push(taxNote(c.credit));
@@ -707,7 +717,7 @@
       notes.push('월세가 ' + wonWon(be.breakEvenRent) + '을 넘으면 전세가 유리해집니다(지금 ' + wonWon(c.rent) + ').');
     }
     if (be.rentCapBinding) {
-      notes.push('월세가 연 1,000만원을 넘는 구간이라, 세액공제가 더 늘지 않아 손익분기 월세가 한도에 걸려 계산됩니다.');
+      notes.push('월세가 연 ' + wonShort(c.credit.cap) + '을 넘는 구간이라, 세액공제가 더 늘지 않아 손익분기 월세가 한도에 걸려 계산됩니다.');
     }
     el.beInsight.innerHTML = notes.join(' ');
     el.beInsight.classList.toggle('is-ok', c.cheaper !== 'same');
@@ -980,6 +990,14 @@
         renderAll();
       });
     });
+    $$('.segmented[data-segment="taxyear"] button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var y = parseInt(b.getAttribute('data-value'), 10);
+        state.me.taxYear = y === 2026 ? 2026 : 2027;
+        syncForms();
+        renderAll();
+      });
+    });
 
     el.jDeposit.addEventListener('input', function () {
       state.j.deposit = readNum(el.jDeposit, 0, 0, 5000000000);
@@ -1037,6 +1055,13 @@
       syncForms();
       renderAll();
     });
+    if (el.youth) {
+      el.youth.addEventListener('change', function () {
+        state.me.youth = el.youth.checked;
+        syncForms();
+        renderAll();
+      });
+    }
 
     /* 탭 2 입력은 탭 1과 같은 값 */
     el.rtJeonse.addEventListener('input', function () {

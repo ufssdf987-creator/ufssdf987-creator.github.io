@@ -1,7 +1,15 @@
 /*!
- * calc.js — 2026 연금저축·IRP 세액공제 & 노후 수령액 계산 엔진
+ * calc.js — 2027 연금저축·IRP 세액공제 & 노후 수령액 계산 엔진
  * ------------------------------------------------------------------
  * 화면(app.js)과 분리된 순수 계산 함수 모음입니다. window.PensionCalc 로 노출합니다.
+ *
+ * 근거 (2027-01-01 기준)
+ *  [2027년 개정 — 2026-12-02 의결·12-22 공포, 2027-01-01 시행]
+ *  - 청년(15~34세, 군복무 기간 차감)은 소득과 무관하게 퇴직연금계좌(IRP·DC 추가납입)
+ *    납입분에 15%(지방소득세 포함 16.5%) 세액공제 — 소득세법 제59조의3.
+ *    연금저축 납입분은 종전대로 총급여 5,500만원(종합소득 4,500만원) 이하 16.5%·초과 13.2%.
+ *  - ISA 만기 전환 추가한도 300만원에 생산적금융 ISA 전환금액도 포함(전환금액 × 10%, 최대 300만원).
+ *  - 참고: 생산적금융 ISA 청년 소득공제 10%(연 200만원 한도)는 ISA 계좌 쪽 공제라 이 계산기에 넣지 않았습니다.
  *
  * 근거 (2026년 11월 26일 확인)
  *  [납입 — 연금계좌세액공제]
@@ -55,7 +63,7 @@
 (function (root) {
   'use strict';
 
-  var DATA_DATE = '2026-11-26';
+  var DATA_DATE = '2027-01-01';
 
   var LIMITS = {
     income: { min: 0, max: 1000000000 },        // 총급여·종합소득금액 10억원
@@ -65,12 +73,17 @@
     taxBefore: { min: 0, max: 1000000000 }
   };
 
-  /* ── 2026년 기준값 ───────────────────────────────────────── */
+  /* ── 2027년 기준값 ───────────────────────────────────────── */
   var RULES = {
+    year: 2027,
     salaryThreshold: 55000000,        // 총급여 5,500만원
     incomeThreshold: 45000000,        // 종합소득금액 4,500만원
     rateHigh: 0.165,                  // 지방소득세 포함 16.5%
     rateLow: 0.132,                   // 지방소득세 포함 13.2%
+    youthIncomeRate: 0.15,            // 청년 퇴직연금계좌 납입분 소득세율 15% (2027년 신설, 소득 무관)
+    youthRate: 0.165,                 // 지방소득세 포함 16.5%
+    youthFromAge: 15,                 // 만 15~34세 (군복무 기간 차감)
+    youthToAge: 34,
     localRate: 0.10,                  // 지방소득세 = 소득세의 10%
     pensionLimit: 6000000,            // 연금저축 단독 세액공제 한도
     combinedLimit: 9000000,           // 연금저축 + IRP 합산 한도
@@ -176,6 +189,7 @@
   function credit(opts) {
     var o = opts || {};
     var r = rateFor(o);
+    var youth = !!o.youth;                 // 2027년 신설: 소득 무관 청년 퇴직연금계좌 15%
     var pension = clamp(num(o.pension, 0), 0, LIMITS.money.max);
     var irp = clamp(num(o.irp, 0), 0, LIMITS.money.max);
     var isa = clamp(num(o.isa, 0), 0, LIMITS.money.max);
@@ -197,7 +211,15 @@
     var isaRoom = Math.max(0, RULES.isaCap - isaExtra);
 
     var target = baseTotal + isaExtra;
-    var incomeTax = floorWon(target * r.incomeRate);
+    var incomeTax;
+    if (youth) {
+      /* 퇴직연금계좌(IRP·DC 추가납입) 몫만 청년 15%, 나머지(연금저축·ISA 전환·추가한도)는 소득 구간 요율 */
+      var youthTarget = irpUsed;
+      var baseTarget = target - youthTarget;
+      incomeTax = floorWon(baseTarget * r.incomeRate) + floorWon(youthTarget * RULES.youthIncomeRate);
+    } else {
+      incomeTax = floorWon(target * r.incomeRate);
+    }
     var localTax = floorWon(incomeTax * RULES.localRate);
     var creditAmount = incomeTax + localTax;
     var applied = taxBefore > 0 ? Math.min(creditAmount, taxBefore) : creditAmount;
@@ -212,6 +234,11 @@
     var extraCreditIfFilled = roomToFill > 0 ? floorWon(roomToFill * r.rate) : 0;
 
     var notes = [];
+    if (youth && irpUsed > 0) {
+      notes.push('청년(만 15~34세)은 소득과 무관하게 퇴직연금계좌(IRP·DC 추가납입) 납입분에 15%(지방소득세 포함 16.5%) 세액공제를 받습니다. 연금저축 납입분은 소득 구간 요율(16.5% 또는 13.2%) 그대로입니다.');
+    } else if (youth) {
+      notes.push('청년 퇴직연금 15% 세액공제는 IRP·DC 추가납입액에만 적용됩니다. IRP·DC에 넣으면 소득 구간과 무관하게 15%(지방소득세 포함 16.5%)가 됩니다.');
+    }
     if (pension > RULES.pensionLimit) {
       notes.push('연금저축에 ' + (pension - RULES.pensionLimit).toLocaleString('ko-KR') +
         '원을 더 넣어도 세액공제는 600만원까지만 인정됩니다. 600만원을 넘는 금액은 IRP로 옮겨 담아야 공제 대상이 됩니다.');
@@ -236,6 +263,9 @@
       threshold: r.threshold,
       thresholdLabel: r.thresholdLabel,
       high: r.high,
+      youth: youth,
+      youthApplied: youth && irpUsed > 0,
+      youthRate: RULES.youthRate,
       rate: r.rate,
       ratePct: r.rate * 100,
       incomeRate: r.incomeRate,
@@ -279,7 +309,7 @@
       { label: '＋ISA 전환 3,000만원', pension: RULES.pensionLimit, irp: 3000000, isa: 30000000 }
     ];
     return steps.map(function (s) {
-      var c = credit({ incomeType: r.incomeType, income: r.income, pension: s.pension, irp: s.irp, isa: s.isa });
+      var c = credit({ incomeType: r.incomeType, income: r.income, pension: s.pension, irp: s.irp, isa: s.isa, youth: o.youth });
       return {
         label: s.label,
         pension: s.pension,

@@ -1,5 +1,5 @@
 /*!
- * app.js — 2026 연금저축·IRP 세액공제 & 노후 수령액 계산기
+ * app.js — 2027 연금저축·IRP 세액공제 & 노후 수령액 계산기
  * 계산은 calc.js, 수익화 설정은 config.js 로 분리되어 있습니다.
  */
 (function () {
@@ -81,7 +81,7 @@
   var STORE_KEY = 'pnx.state.v1';
   var THEME_KEY = 'pnx.theme';
   var TABS = ['credit', 'combo', 'pension', 'check'];
-  var DEADLINE = new Date(2026, 11, 31, 23, 59, 59);
+  var DEADLINE = new Date(2027, 11, 31, 23, 59, 59);
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -122,6 +122,7 @@
   var state = {
     tab: 'credit',
     incomeType: 'salary',
+    youth: false,
     income: 48000000,
     pension: 6000000,
     irp: 3000000,
@@ -150,6 +151,7 @@
     if (!raw || typeof raw !== 'object') return;
 
     if (raw.incomeType === 'income' || raw.incomeType === 'salary') state.incomeType = raw.incomeType;
+    if (typeof raw.youth === 'boolean') state.youth = raw.youth;
 
     [
       ['income', 'income', MAX_INCOME],
@@ -220,6 +222,7 @@
     el.crIrpBadge = $('#crIrpBadge');
     el.crIsa = $('#crIsa');
     el.crIsaBadge = $('#crIsaBadge');
+    el.crYouth = $('#crYouth');
     el.crTaxBefore = $('#crTaxBefore');
     el.crTaxBeforeBadge = $('#crTaxBeforeBadge');
     el.crTotal = $('#crTotal');
@@ -390,6 +393,7 @@
   function creditInput() {
     return {
       incomeType: state.incomeType,
+      youth: state.youth,
       income: state.income,
       pension: state.pension,
       irp: state.irp,
@@ -412,6 +416,7 @@
     el.crIrpBadge.textContent = state.irp > 0 ? wonShort(state.irp) : '없음';
     el.crIsaBadge.textContent = state.isa > 0 ? wonShort(state.isa) : '없음';
     el.crTaxBeforeBadge.textContent = state.taxBefore > 0 ? wonShort(state.taxBefore) : '모름';
+    if (el.crYouth) el.crYouth.checked = !!state.youth;
 
     [el.incTypeSalary, el.incTypeIncome].forEach(function (btn) {
       var on = btn.getAttribute('data-inc-type') === state.incomeType;
@@ -432,6 +437,7 @@
 
     el.crTotal.textContent = won(r.applied);
     el.crSub.textContent = incomeLabel + ' ' + wonShort(r.income) + ' · 공제율 ' + percent(r.ratePct, 1) +
+      (r.youth ? ' (청년 퇴직연금 16.5%)' : '') +
       ' · 공제대상 ' + wonShort(r.target) + ' · 총 납입 ' + wonShort(r.paidTotal);
 
     if (!r.valid) {
@@ -446,6 +452,9 @@
     } else if (r.high) {
       el.crVerdict.textContent = '16.5% 구간';
       setBadgeTier(el.crVerdict, 1);
+    } else if (r.youth && r.irpUsed > 0) {
+      el.crVerdict.textContent = '청년 16.5%';
+      setBadgeTier(el.crVerdict, 1);
     } else {
       el.crVerdict.textContent = '13.2% 구간';
       setBadgeTier(el.crVerdict, 2);
@@ -455,12 +464,12 @@
     rows += row(incomeLabel, won(r.income) + '원', r.thresholdLabel + ' 기준');
     rows += row('적용 공제율', percent(r.ratePct, 1), r.high ? '기준 이하 · 지방세 포함' : '기준 초과 · 지방세 포함');
     rows += row('연금저축 인정', won(r.pensionUsed) + '원', '납입 ' + won(r.pension) + '원 · 600만원 한도');
-    rows += row('IRP·DC 인정', won(r.irpUsed) + '원', '납입 ' + won(r.irp) + '원');
+    rows += row('IRP·DC 인정', won(r.irpUsed) + '원', r.youth ? '청년 15% 적용 · 납입 ' + won(r.irp) + '원' : '납입 ' + won(r.irp) + '원');
     if (r.isaUsed > 0) rows += row('ISA 전환(기본 한도)', won(r.isaUsed) + '원', '전환 ' + won(r.isa) + '원');
     rows += row('기본 공제대상', won(r.baseTotal) + '원', '900만원 한도');
     if (r.isaExtra > 0) rows += row('ISA 추가 한도', won(r.isaExtra) + '원', '전환금액의 10% · 최대 300만원');
     rows += row('공제대상 합계', won(r.target) + '원', '소득세 ' + percent(r.incomeRate * 100, 0) + ' + 지방소득세 10%', 'total');
-    rows += row('소득세 감소', '-' + won(r.incomeTax) + '원', '공제대상 × ' + percent(r.incomeRate * 100, 0));
+    rows += row('소득세 감소', '-' + won(r.incomeTax) + '원', r.youth ? 'IRP·DC 몫 15% · 나머지 ' + percent(r.incomeRate * 100, 0) : '공제대상 × ' + percent(r.incomeRate * 100, 0));
     rows += row('지방소득세 감소', '-' + won(r.localTax) + '원', '소득세의 10%');
     rows += row('세액공제 합계', won(r.credit) + '원', '지방소득세 포함', 'total');
     if (r.capped) {
@@ -523,7 +532,7 @@
   function creditShareText() {
     var r = S.credit(creditInput());
     var lines = [
-      '2026 연금저축·IRP 세액공제 모의 계산',
+      '2027 연금저축·IRP 세액공제 모의 계산',
       '· ' + (r.incomeType === 'income' ? '종합소득금액' : '총급여') + ' ' + won(r.income) + '원 (공제율 ' + percent(r.ratePct, 1) + ')',
       '· 연금저축 ' + won(r.pension) + '원 + IRP ' + won(r.irp) + '원' + (r.isa > 0 ? ' + ISA 전환 ' + won(r.isa) + '원' : ''),
       '· 공제대상 ' + won(r.target) + '원 → 세액공제 ' + won(r.credit) + '원',
@@ -630,7 +639,7 @@
   function comboShareText() {
     var r = S.combo(comboInput());
     var lines = [
-      '2026 연금저축 vs IRP 배분 모의 계산',
+      '2027 연금저축 vs IRP 배분 모의 계산',
       '· 총급여 ' + won(r.income) + '원 · 연 납입 가능액 ' + won(r.budget) + '원',
       '· 권장: 연금저축 ' + won(r.pension) + '원 + IRP ' + won(r.irp) + '원',
       '· 예상 세액공제 ' + won(r.credit) + '원' + (r.missCredit > 0 ? ' (한도까지 ' + won(r.missCredit) + '원 남음)' : ''),
@@ -780,7 +789,7 @@
   function pensionShareText() {
     var r = S.pension(pensionInput());
     var lines = [
-      '2026 연금수령 세금 모의 계산',
+      '2027 연금수령 세금 모의 계산',
       '· 연초 평가액 ' + won(r.balance) + '원 · ' + r.year + '년차 · ' + r.age + '세' + (r.lifetime ? ' · 종신형' : ''),
       '· 연금수령한도 ' + won(r.limit) + '원 · 인출 ' + won(r.withdraw) + '원',
       '· 연금소득세 ' + won(r.taxWithin) + '원' + (r.taxOver > 0 ? ' + 한도 초과세 ' + won(r.taxOver) + '원' : ''),
@@ -812,20 +821,20 @@
   function renderDday() {
     var now = new Date();
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var end = new Date(2026, 11, 31);
+    var end = new Date(2027, 11, 31);
     var days = Math.round((end - today) / 86400000);
     if (days > 0) {
       el.ddayValue.textContent = 'D-' + days;
       el.ddayValue.classList.remove('is-closed');
-      el.ddayNote.textContent = '연금저축·IRP 납입과 ISA 전환을 모두 이 날 안에 마쳐야 2026년 공제 대상입니다.';
+      el.ddayNote.textContent = '연금저축·IRP 납입과 ISA 전환을 모두 이 날 안에 마쳐야 2027년 공제 대상입니다.';
     } else if (days === 0) {
       el.ddayValue.textContent = '오늘 마감';
       el.ddayValue.classList.add('is-closed');
-      el.ddayNote.textContent = '오늘이 2026년 납입 마지막 날입니다. 이체 마감시간을 꼭 확인하세요.';
+      el.ddayNote.textContent = '오늘이 2027년 납입 마지막 날입니다. 이체 마감시간을 꼭 확인하세요.';
     } else {
       el.ddayValue.textContent = '마감 지남';
       el.ddayValue.classList.add('is-closed');
-      el.ddayNote.textContent = '2026년 공제는 끝났습니다. 지금 넣는 금액은 2027년 귀속 공제 대상입니다.';
+      el.ddayNote.textContent = '2027년 공제는 끝났습니다. 지금 넣는 금액은 2028년 귀속 공제 대상입니다.';
     }
   }
 
@@ -1062,6 +1071,12 @@
         });
       });
     });
+    if (el.crYouth) {
+      el.crYouth.addEventListener('change', function () {
+        state.youth = el.crYouth.checked;
+        refresh();
+      });
+    }
     el.shareCredit.addEventListener('click', function () { doShare(creditShareText()); });
   }
 

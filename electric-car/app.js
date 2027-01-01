@@ -1,5 +1,5 @@
 /*!
- * app.js — 2026 전기차 보조금·유지비 계산기
+ * app.js — 2027 전기차 보조금·유지비 계산기
  * 계산은 calc.js, 수익화 설정은 config.js 로 분리되어 있습니다.
  */
 (function () {
@@ -157,6 +157,7 @@
 
   /* ── 상태 ─────────────────────────────────────────────── */
   var state = {
+    year: 2027,
     price: 48000000,
     classId: 'large',
     national: 5700000,
@@ -182,6 +183,7 @@
     try { raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { raw = null; }
     if (!raw || typeof raw !== 'object') return;
 
+    if (raw.year === 2026 || raw.year === 2027) state.year = raw.year;
     if (raw.classId && E.CLASSES.some(function (c) { return c.id === raw.classId; })) state.classId = raw.classId;
     if (raw.regionId && E.REGIONS.some(function (r) { return r.id === raw.regionId; })) state.regionId = raw.regionId;
 
@@ -224,6 +226,9 @@
   /* ── 엘리먼트 ─────────────────────────────────────────── */
   var el = {};
   function cacheEls() {
+    el.ruleYear = $('#ruleYear');
+    el.ruleFull = $('#ruleFull');
+    el.ruleZero = $('#ruleZero');
     el.price = $('#price');
     el.priceText = $('#priceText');
     el.factorText = $('#factorText');
@@ -293,6 +298,7 @@
 
   function inputs() {
     return {
+      year: state.year,
       price: state.price,
       classId: state.classId,
       national: state.national,
@@ -347,6 +353,7 @@
 
   function syncForm() {
     setSegment('classId', state.classId);
+    setSegment('year', state.year);
 
     if (document.activeElement !== el.price) el.price.value = moneyText(state.price);
     if (document.activeElement !== el.national) el.national.value = moneyText(state.national);
@@ -376,12 +383,17 @@
     syncChips('.chips [data-cc]', 'data-cc', state.engineCc);
 
     el.priceText.textContent = manShort(state.price).replace('.0', '');
-    var pf = E.priceFactor(state.price);
+    var pf = E.priceFactor(state.price, state.year);
     el.factorText.textContent = pf.label + ' ' + pf.short;
+    if (el.ruleYear) {
+      el.ruleYear.textContent = state.year + '년';
+      el.ruleFull.innerHTML = (state.year === 2027 ? '5,000만원 미만' : '5,300만원 미만') + ' <b>100%</b>';
+      el.ruleZero.innerHTML = (state.year === 2027 ? '8,000만원 이상' : '8,500만원 이상') + ' <b>0%</b>';
+    }
 
     var cls = E.classOf(state.classId);
     el.classHelp.textContent = cls.examples + ' 기준입니다. 국비 상한 ' + manShort(cls.cap) + '까지 반영합니다.';
-    var pfNow = E.priceFactor(state.price);
+    var pfNow = E.priceFactor(state.price, state.year);
     var maxNow = Math.floor(cls.cap * pfNow.factor / 10000) * 10000;
     el.nationalHelp.textContent = '차급 상한 ' + manShort(maxNow) + ' (가격 구간 ' + pfNow.pct +
       '%). 차종별 실제 금액은 무공해차 통합누리집(ev.or.kr)에서 확인하세요.';
@@ -493,7 +505,7 @@
       warn = true;
     } else if (!sub.national.factorActive) {
       warn = true;
-      notes.push('<strong>기본가격 8,500만원 이상</strong>은 국고보조금과 지방비를 받을 수 없습니다. 2026년 기준입니다.');
+      notes.push('<strong>기본가격 ' + sub.national.factorLabel + '</strong>은 국고보조금과 지방비를 받을 수 없습니다. ' + (sub.national.year === 2027 ? '2027년 지침 예고 기준입니다(세부 지침 연초 발표 예정).' : '2026년 지침 기준입니다.'));
     } else {
       notes.push('보조금 <strong>' + manShort(sub.total) + '</strong>을 빼면 실구매가는 <strong>' +
         manShort(sub.realPrice) + '</strong>입니다. 차값의 ' + pct1(sub.discountRate) + '입니다.');
@@ -618,7 +630,7 @@
     var r = E.evaluate(inputs());
     var sub = r.subsidy;
     var lines = [
-      '⚡ 2026 전기차 보조금·유지비 계산',
+      '⚡ ' + sub.national.year + ' 전기차 보조금·유지비 계산',
       '· ' + manShort(sub.price) + ' · ' + E.classOf(state.classId).label + ' · ' +
         E.regionOf(state.regionId).label + '(지방비 ' + sub.local.ratio + '%)',
       '· 국비 ' + manShort(sub.national.amount) + ' + 지방비 ' + manShort(sub.local.amount) +
@@ -833,13 +845,17 @@
           state.classId = E.classOf(value).id;
           refresh();
         }
+        if (name === 'year') {
+          state.year = value === '2026' ? 2026 : 2027;
+          refresh();
+        }
       });
     });
 
     el.price.addEventListener('input', function () {
       state.price = clamp(moneyValue(el.price.value), E.LIMITS.price.min, E.LIMITS.price.max);
       el.priceText.textContent = manShort(state.price).replace('.0', '');
-      el.factorText.textContent = E.priceFactor(state.price).label + ' ' + E.priceFactor(state.price).short;
+      el.factorText.textContent = E.priceFactor(state.price, state.year).label + ' ' + E.priceFactor(state.price, state.year).short;
       refreshResultOnly();
     });
     bindMoneyField(el.price, function () { return state.price; });
