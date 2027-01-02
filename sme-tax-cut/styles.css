@@ -862,3 +862,10 @@ input:focus, select:focus {
   .scope-table.compact th,
   .scope-table.compact td { font-size: 11.5px; }
 }
+
+/* 2027년 권역 선택 — 유형 칩과 같은 2열 그리드 */
+.zone-chips { margin-bottom: 8px; }
+.zone-chips .chip { flex: 1 1 calc(25% - 6px); text-align: center; min-width: 72px; }
+@media (max-width: 420px) {
+  .zone-chips .chip { flex: 1 1 calc(50% - 4px); }
+}

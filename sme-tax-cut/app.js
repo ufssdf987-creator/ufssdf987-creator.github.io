@@ -1,5 +1,5 @@
 /*!
- * app.js — 상태·화면 조립·서비스 워커 (중소기업 취업자 소득세 감면)
+ * app.js — 상태·화면 조립·서비스 워커 (중소기업 취업자 소득세 감면 · 2027년 권역별 개정)
  */
 (function () {
   'use strict';
@@ -7,9 +7,10 @@
   var M = window.SME;
   var CFG = window.SME_CONFIG || { version: '1.0.0', examples: {} };
   var KEY = 'sme-tax-cut.inputs.v1';
-  var PAST_BASE = 2025;
   var el = {};
   var state = {
+    regime: '2027',
+    zone: '1',
     type: 'youth',
     startYear: '',
     startMonth: '1',
@@ -41,14 +42,17 @@
     return (n % 1 === 0 ? String(n) : n.toFixed(1)) + '%';
   }
 
+  function currentYear() { return state.regime === '2026' ? M.RULES.compareYear : M.RULES.year; }
+
   function cache() {
-    ['startYear', 'startMonth', 'gross', 'months', 'share', 'deductions', 'tax', 'paidTax',
+    ['regimeWrap', 'zoneWrap', 'zoneChips', 'regionPick', 'zoneNote', 'regimeNote',
+      'startYear', 'startMonth', 'gross', 'months', 'share', 'deductions', 'tax', 'paidTax',
       'pastYears', 'pastGrossList', 'detailBox', 'pastBox', 'typeNote', 'periodNote', 'deadlineNote',
       'taxWrap', 'deductionWrap', 'resultBadge', 'creditAmount', 'creditSub', 'statRate', 'statLimit',
       'statYear', 'statMonthly', 'rowGross', 'rowEarnedDeduction', 'rowEarnedIncome', 'rowDeductions',
       'rowTaxBase', 'rowTax', 'rowShare', 'rowCreditRaw', 'rowRawLabel', 'rowLimit', 'rowLimitLabel',
       'rowCredit', 'rowLocal', 'rowTotal', 'rowWageCredit', 'rowTaxAfter', 'rowEarnedDedWrap',
-      'rowEarnedIncomeWrap', 'rowDeductionsWrap', 'rowTaxBaseWrap', 'resultNote',
+      'rowEarnedIncomeWrap', 'rowDeductionsWrap', 'rowTaxBaseWrap', 'resultNote', 'resultTitle',
       'refundCard', 'refundAmount', 'refundSub', 'refundNote',
       'pastCard', 'pastBody', 'pastTotal', 'pastSub', 'pastNote', 'appVersion'].forEach(function (id) {
         el[id] = $(id);
@@ -73,6 +77,8 @@
       }
       if (!M.RULES.types[state.type]) state.type = 'youth';
       if (['gross', 'tax'].indexOf(state.mode) < 0) state.mode = 'gross';
+      if (['2027', '2026'].indexOf(state.regime) < 0) state.regime = '2027';
+      if (!/^[1-4]$/.test(state.zone)) state.zone = '1';
     } catch (e) { /* 저장소 접근 불가 */ }
   }
 
@@ -93,9 +99,14 @@
     el.tax.value = moneyValue(state.tax);
     el.paidTax.value = moneyValue(state.paidTax);
     el.pastYears.value = state.pastYears || '0';
+    if (el.regionPick) el.regionPick.value = '';
+    syncRegimeChips();
+    syncRegimePanels();
     syncTypeChips();
+    syncZoneChips();
     syncModeChips();
     syncModePanels();
+    updatePastOptions();
     renderPastInputs();
   }
 
@@ -120,6 +131,8 @@
 
   function payload() {
     return {
+      regime: state.regime,
+      zone: state.zone,
       type: state.type,
       startYear: state.startYear,
       startMonth: state.startMonth,
@@ -135,15 +148,62 @@
     };
   }
 
-  /* ── 유형·모드 칩 ──────────────────────────────────────────── */
+  /* ── 적용 기준 칩 ──────────────────────────────────────────── */
+  function syncRegimeChips() {
+    var chips = document.querySelectorAll('.chip[data-regime]');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-regime') === state.regime ? 'true' : 'false');
+    }
+  }
+
+  function syncRegimePanels() {
+    var old = state.regime === '2026';
+    el.zoneWrap.hidden = old;
+    if (el.regimeNote) {
+      el.regimeNote.innerHTML = old
+        ? '종전 <b>2026년 귀속</b> 기준입니다. 권역과 관계없이 청년 90%·5년, 청년 외 70%·3년이고 취업 기한은 2026년 12월 31일까지입니다.'
+        : '기본값은 <b>2027년 개정(법률 제22152호, 2027. 1. 1. 시행)</b> 기준입니다. 2027년 1월 1일 이후 취업·소득분은 근무 사업장 소재지 권역에 따라 감면기간·감면율이 달라집니다.';
+    }
+  }
+
+  /* ── 유형·권역 칩 ──────────────────────────────────────────── */
   function syncTypeChips() {
     var chips = document.querySelectorAll('.chip[data-type]');
+    var newRule = state.regime !== '2026';
     for (var i = 0; i < chips.length; i++) {
-      chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-type') === state.type ? 'true' : 'false');
+      var t = chips[i].getAttribute('data-type');
+      chips[i].setAttribute('aria-pressed', t === state.type ? 'true' : 'false');
+      var small = chips[i].querySelector('small');
+      if (small) {
+        if (t === 'youth') small.textContent = newRule ? '90% · 5~10년' : '90% · 5년';
+        else small.textContent = newRule ? '70~90% · 3년' : '70% · 3년';
+      }
     }
-    var t = M.RULES.types[state.type] || M.RULES.types.youth;
-    el.typeNote.innerHTML = '<b>' + t.label + '</b> — ' + t.note + ' · 감면율 ' + Math.round(t.rate * 100)
-      + '%, 취업일부터 ' + t.years + '년';
+    var tr = M.typeRules(state.type, state.regime, state.zone);
+    var base = M.RULES.types[state.type] || M.RULES.types.youth;
+    var where = newRule ? (M.zoneOf(state.zone).label + ' ' + M.zoneOf(state.zone).short) : '종전 2026년 귀속';
+    el.typeNote.innerHTML = '<b>' + tr.label + '</b> — ' + base.note + ' · ' + where + ' 기준 감면율 '
+      + Math.round(tr.rate * 100) + '%, 취업일부터 ' + tr.years + '년';
+  }
+
+  function syncZoneChips() {
+    var chips = document.querySelectorAll('.chip[data-zone]');
+    var youth = state.type === 'youth';
+    for (var i = 0; i < chips.length; i++) {
+      var z = M.zoneOf(chips[i].getAttribute('data-zone'));
+      chips[i].setAttribute('aria-pressed', z.id === state.zone ? 'true' : 'false');
+      var small = chips[i].querySelector('small');
+      if (small) {
+        small.textContent = youth ? (z.youthYears + '년 · 90%') : ('3년 · ' + Math.round(z.otherRate * 100) + '%');
+      }
+    }
+    if (el.zoneNote) {
+      var cur = M.zoneOf(state.zone);
+      var tr = M.typeRules(state.type, '2027', cur.id);
+      el.zoneNote.innerHTML = '선택한 권역: <b>' + cur.label + ' (' + cur.short + ')</b> — ' + cur.hint
+        + ' · 이 유형은 감면율 <b>' + Math.round(tr.rate * 100) + '%</b>, 취업일부터 <b>' + tr.years + '년</b>. '
+        + '거주지나 회사 본사가 아니라 <b>실제 근무하는 사업장 소재지</b> 기준입니다. 권역표는 행정안전부 고시 제2026-66호 별표(229개 시·군·구) 참고값이며, 세법상 권역 지정 시행령은 2027년 2월 정기 개정 예정이라 확정 전까지는 회사·세무서 확인이 필요합니다.';
+    }
   }
 
   function syncModeChips() {
@@ -160,12 +220,26 @@
   }
 
   /* ── 과거 연도 입력칸 ──────────────────────────────────────── */
+  function updatePastOptions() {
+    var y = currentYear();
+    var sel = el.pastYears;
+    if (!sel) return;
+    for (var i = 0; i < sel.options.length; i++) {
+      var v = Number(sel.options[i].value);
+      if (!v) { sel.options[i].textContent = '0년 — 올해만 계산'; continue; }
+      var top = y - 1;
+      var oldest = y - v;
+      sel.options[i].textContent = v + '년 (' + (v === 1 ? top + '년 귀속' : oldest + '년까지') + (v === 5 ? ' · 최대' : '') + ')';
+    }
+  }
+
   function renderPastInputs() {
     var n = Number(state.pastYears) || 0;
     el.pastGrossList.innerHTML = '';
     if (!n) return;
+    var base = currentYear() - 1;
     for (var i = 0; i < n; i++) {
-      var year = PAST_BASE - i;
+      var year = base - i;
       var wrap = document.createElement('div');
       wrap.className = 'field';
       var label = document.createElement('label');
@@ -200,17 +274,25 @@
   /* ── 결과 ──────────────────────────────────────────────────── */
   function render() {
     var r = M.compute(payload());
-    var t = M.RULES.types[r.type] || M.RULES.types.youth;
+    var newRule = r.regime === '2027';
+
+    el.resultTitle.textContent = r.year + '년 귀속 감면 세금 (소득세 + 지방소득세)';
 
     /* 배지 */
     if (!state.startYear) {
       el.resultBadge.textContent = '입력 전';
       el.resultBadge.className = 'result-badge';
+    } else if (r.reason === 'before-start') {
+      el.resultBadge.textContent = '취업 예정';
+      el.resultBadge.className = 'result-badge';
+    } else if (r.reason === 'transition-excluded') {
+      el.resultBadge.textContent = '부칙 대상 아님';
+      el.resultBadge.className = 'result-badge is-warn';
     } else if (r.reason === 'after-period') {
       el.resultBadge.textContent = '감면 기간 종료';
       el.resultBadge.className = 'result-badge is-warn';
     } else if (r.reason === 'after-deadline') {
-      el.resultBadge.textContent = '2027년 이후 취업';
+      el.resultBadge.textContent = newRule ? '취업 기한 지남' : '2026년 기한 지남';
       el.resultBadge.className = 'result-badge is-warn';
     } else if (r.reason === 'before-type-start') {
       el.resultBadge.textContent = '대상 아님';
@@ -230,10 +312,11 @@
     if (r.gross <= 0 || r.reason !== 'ok') {
       el.creditSub.textContent = r.reason === 'ok'
         ? '총급여를 넣으면 감면세액과 지방소득세 감면을 합쳐 계산합니다.'
-        : '취업 시기와 대상자 유형을 확인해 주세요.';
+        : '취업 시기·근무 권역·대상자 유형을 확인해 주세요.';
     } else {
       el.creditSub.innerHTML = '소득세 ' + won(r.credit) + ' + 지방소득세 ' + won(r.localCredit)
-        + ' · 산출세액 ' + won(r.computedTax) + '의 ' + Math.round(r.rate * 100) + '%';
+        + ' · 산출세액 ' + won(r.computedTax) + '의 ' + Math.round(r.rate * 100) + '%'
+        + (newRule ? ' (' + r.zoneLabel + ')' : ' (2026년 종전)');
     }
 
     /* 통계 4칸 */
@@ -262,9 +345,10 @@
     el.rowTaxBase.textContent = won(r.taxBase);
     el.rowTax.textContent = won(r.computedTax);
     el.rowShare.textContent = pct(r.share);
-    el.rowRawLabel.textContent = '감면율 ' + Math.round(r.rate * 100) + '% 적용';
+    el.rowRawLabel.textContent = '감면율 ' + Math.round(r.rate * 100) + '% 적용'
+      + (newRule ? ' · ' + r.zoneLabel : ' · 2026년 종전');
     el.rowCreditRaw.textContent = '−' + won(r.creditRaw);
-    el.rowLimitLabel.textContent = r.limitHit ? '넘어서 한도 적용' : '한도 이내';
+    el.rowLimitLabel.textContent = r.limitHit ? '넘어서 한도 적용' : '과세기간별 한도';
     el.rowLimit.textContent = won(r.limit);
     el.rowCredit.textContent = '−' + won(r.credit);
     el.rowLocal.textContent = '−' + won(r.localCredit);
@@ -296,19 +380,37 @@
     if (!r.startYear) {
       el.periodNote.innerHTML = '취업 시기를 넣으면 <b>올해가 몇 년차이고 언제 끝나는지</b> 여기에 표시합니다.';
     } else if (r.reason === 'before-type-start') {
-      el.periodNote.innerHTML = r.typeLabel + '은(는) <b>' + t.startFrom + '년 1월 1일 이후</b> 취업분부터 감면 대상입니다.';
+      el.periodNote.innerHTML = r.typeLabel + '은(는) <b>' + M.RULES.types[r.type].startFrom + '년 1월 1일 이후</b> 취업분부터 감면 대상입니다.';
     } else if (r.reason === 'after-deadline') {
-      el.periodNote.innerHTML = '현행 조문의 취업 기한은 <b>2026년 12월 31일</b>입니다. 2027년 이후 취업은 개정법(2026.12.22 공포, 2027.1.1 시행)이 적용됩니다.';
+      el.periodNote.innerHTML = newRule
+        ? '2027년 개정 조문의 취업 기한은 <b>' + M.RULES.joinDeadline.new.year + '년 12월 31일</b>입니다. 그 뒤 취업분은 감면 대상이 아닙니다.'
+        : '종전 2026년 귀속은 <b>2026년 12월 31일</b>까지 취업한 사람이 대상입니다. 2027년 이후 취업·소득분은 적용 기준을 「2027년 개정」으로 바꿔 확인하세요.';
+    } else if (r.reason === 'before-start') {
+      el.periodNote.innerHTML = r.startYear + '년 ' + r.startMonth + '월 취업 예정 → 감면 기간 <b>' + r.startYear + '. ' + r.startMonth
+        + '. ~ ' + r.endYear + '. ' + r.endMonth + '.</b>' + (newRule ? ' (' + r.zoneLabel + ' ' + r.years + '년)' : '')
+        + '. ' + r.year + '년은 아직 취업 전이라 감면 대상이 아닙니다.';
+    } else if (r.reason === 'transition-excluded') {
+      el.periodNote.innerHTML = r.startYear + '년 ' + r.startMonth + '월 취업 → 종전 감면기간 <b>' + r.startYear + '. ' + r.startMonth
+        + '. ~ ' + r.oldEndYear + '. ' + r.oldEndMonth + '.</b>이 2025년 12월 31일 기준 이미 끝났습니다. 부칙 §12② 대상이 아니어서 '
+        + '늘어난 권역별 기간은 적용되지 않고 ' + r.year + '년 소득은 감면 0원입니다.';
     } else if (r.reason === 'after-period') {
-      el.periodNote.innerHTML = '감면 기간이 <b>' + r.endYear + '년 ' + r.endMonth + '월</b>에 끝났습니다. 올해는 감면 대상이 아닙니다.';
+      el.periodNote.innerHTML = '감면 기간이 <b>' + r.endYear + '년 ' + r.endMonth + '월</b>에 끝났습니다. '
+        + r.year + '년은 감면 대상이 아닙니다'
+        + (r.transition === 'existing-new-rule'
+          ? ' (종전 기간 ' + r.oldEndYear + '. ' + r.oldEndMonth + '., 부칙 §12②로 적용된 권역 기간 ' + r.endYear + '. ' + r.endMonth + '.)'
+          : '') + '.';
     } else {
       var remainTxt = r.remainingMonths > 0
         ? '올해 말 기준 <b>' + r.remainingMonths + '개월</b> 남았습니다'
         : '올해가 마지막 해입니다(감면은 ' + r.endYear + '년 ' + r.endMonth + '월까지)';
-      el.periodNote.innerHTML = r.startYear + '년 ' + r.startMonth + '월 취업 → 감면 기간 <b>'
-        + r.startYear + '. ' + r.startMonth + '. ~ ' + r.endYear + '. ' + r.endMonth + '.</b> · 올해 '
-        + r.yearIndex + '년차, ' + remainTxt + '. 올해 감면 대상은 '
-        + (r.eligibleMonths === 12 ? '1~12월' : r.startMonth + '~12월') + '입니다.';
+      var lead = r.transition === 'existing-new-rule'
+        ? '2027년 1월 1일 전 취업자 · 종전 기간(' + r.startYear + '. ' + r.startMonth + '. ~ ' + r.oldEndYear + '. ' + r.oldEndMonth + '.)이 남아 부칙 §12② 적용. '
+        : '';
+      el.periodNote.innerHTML = lead + r.startYear + '년 ' + r.startMonth + '월 취업 → 감면 기간 <b>'
+        + r.startYear + '. ' + r.startMonth + '. ~ ' + r.endYear + '. ' + r.endMonth + '.</b>'
+        + (newRule ? ' (' + r.zoneLabel + (r.type === 'youth' ? ' 청년 ' : ' ') + r.years + '년)' : ' (2026년 종전)')
+        + ' · ' + r.year + '년 ' + r.yearIndex + '년차, ' + remainTxt + '. ' + r.year + '년 감면 대상은 '
+        + (r.eligibleMonths === 12 ? '1~12월' : (r.startYear === r.year ? r.startMonth + '~12월' : (r.eligibleMonths + '개월'))) + '입니다.';
     }
 
     /* 환급 카드 */
@@ -318,7 +420,7 @@
       el.refundSub.textContent = ' — 이미 낸 결정세액 ' + won(r.paidTax) + ' 중 소득세 감면 '
         + won(Math.min(r.credit, r.paidTax)) + ' + 지방소득세 ' + won(r.localCredit);
       el.refundNote.innerHTML = '감면 신청을 늦게 해도 취업일부터 적용되므로, 이미 낸 세금은 '
-        + '2027년 1~2월 연말정산이나 경정청구로 돌려받습니다. '
+        + (r.year + 1) + '년 1~2월 연말정산이나 경정청구로 돌려받습니다. '
         + '근로소득세액공제가 ' + won(r.wageCreditLost) + ' 줄어드는 만큼 실제 환급은 조금 작아질 수 있고, '
         + '지방소득세 감면분은 지방자치단체에서 따로 처리합니다.';
     } else {
@@ -342,7 +444,8 @@
       el.pastSub.textContent = ' — 소득세 ' + won(r.pastTotal) + ' + 지방소득세 ' + won(r.pastLocalTotal)
         + ' · ' + r.pastYears + '년치 합계';
       var closed = r.past.filter(function (p) { return p.credit > 0 && p.deadline.closed; }).length;
-      el.pastNote.innerHTML = '과거 연도는 올해와 같은 소득공제를 적용하고 그해 한도(2022년 이전 150만원)를 넘지 않게 계산했습니다. '
+      el.pastNote.innerHTML = '과거 연도는 2027년 1월 1일 전 소득분이라 종전 규정(청년 90%·5년, 청년 외 70%·3년)과 '
+        + '그해 한도(2022년 이전 150만원)를 적용해 계산했습니다. '
         + (closed ? '기한이 지난 해가 ' + closed + '건 있으니 청구할 수 없습니다. ' : '')
         + '실제 환급액은 그해 산출세액과 회사가 제출한 지급명세서에 따라 달라집니다.';
     } else {
@@ -350,8 +453,10 @@
     }
 
     /* 취업 기한 안내 */
-    el.deadlineNote.innerHTML = '현행 조문의 취업 기한은 <b>2026년 12월 31일</b>입니다. 2026년 12월에 입사해도 대상이고, '
-      + '그때부터 5년(청년)을 셉니다.';
+    el.deadlineNote.innerHTML = newRule
+      ? '2027년 개정 조문의 취업 기한은 <b>2029년 12월 31일</b>까지입니다. 2027년 1월 1일 이후 취업·소득분은 근무 사업장 소재지 권역에 따라 '
+        + '청년은 5·6·7·10년(모두 90%), 청년 외는 3년에 70·75·80·90%가 적용됩니다. 2026년 12월 31일 이전 취업자는 종전 기간이 남았다면 부칙 §12②로 2027년 이후 소득분부터 개정 규정을 적용받습니다.'
+      : '종전 조문의 취업 기한은 <b>2026년 12월 31일</b>까지입니다. 2026년 12월에 입사해도 대상이고, 그때부터 5년(청년)을 셉니다. 2027년 이후 취업·소득분은 「2027년 개정」 기준을 보세요.';
   }
 
   /* ── 입력 이벤트 ───────────────────────────────────────────── */
@@ -402,18 +507,77 @@
     });
   }
 
+  function populateRegions() {
+    if (!el.regionPick) return;
+    var html = '<option value="">— 근무 시·군·구를 고르면 권역이 자동 선택됩니다 —</option>';
+    for (var i = 0; i < M.RULES.zones.length; i++) {
+      var z = M.RULES.zones[i];
+      var list = M.zoneRegions(z.id);
+      html += '<optgroup label="' + z.label + ' · ' + z.short + ' (' + list.length + '곳)">';
+      for (var j = 0; j < list.length; j++) {
+        html += '<option value="' + z.id + '">' + list[j] + '</option>';
+      }
+      html += '</optgroup>';
+    }
+    el.regionPick.innerHTML = html;
+  }
+
   function bind() {
+    var rchips = document.querySelectorAll('.chip[data-regime]');
+    for (var k = 0; k < rchips.length; k++) {
+      (function (chip) {
+        chip.addEventListener('click', function () {
+          state.regime = chip.getAttribute('data-regime') === '2026' ? '2026' : '2027';
+          syncRegimeChips();
+          syncRegimePanels();
+          syncTypeChips();
+          syncZoneChips();
+          updatePastOptions();
+          renderPastInputs();
+          save();
+          render();
+        });
+      })(rchips[k]);
+    }
+
     var chips = document.querySelectorAll('.chip[data-type]');
     for (var i = 0; i < chips.length; i++) {
       (function (chip) {
         chip.addEventListener('click', function () {
           state.type = chip.getAttribute('data-type');
           syncTypeChips();
+          syncZoneChips();
           save();
           render();
         });
       })(chips[i]);
     }
+
+    var zchips = document.querySelectorAll('.chip[data-zone]');
+    for (var z = 0; z < zchips.length; z++) {
+      (function (chip) {
+        chip.addEventListener('click', function () {
+          state.zone = chip.getAttribute('data-zone');
+          if (el.regionPick) el.regionPick.value = '';
+          syncTypeChips();
+          syncZoneChips();
+          save();
+          render();
+        });
+      })(zchips[z]);
+    }
+
+    if (el.regionPick) {
+      el.regionPick.addEventListener('change', function () {
+        if (!el.regionPick.value) return;
+        state.zone = el.regionPick.value;
+        syncTypeChips();
+        syncZoneChips();
+        save();
+        render();
+      });
+    }
+
     var mchips = document.querySelectorAll('.chip[data-mode]');
     for (var j = 0; j < mchips.length; j++) {
       (function (chip) {
@@ -464,12 +628,16 @@
       }
       if (!M.RULES.types[state.type]) state.type = 'youth';
       if (['gross', 'tax'].indexOf(state.mode) < 0) state.mode = 'gross';
+      if (['2027', '2026'].indexOf(state.regime) < 0) state.regime = '2027';
+      if (!/^[1-4]$/.test(state.zone)) state.zone = '1';
       fillInputs();
       save();
       render();
     });
 
     $('resetAll').addEventListener('click', function () {
+      state.regime = '2027';
+      state.zone = '1';
       state.type = 'youth';
       state.startYear = '';
       state.startMonth = '1';
@@ -499,6 +667,7 @@
   function boot() {
     cache();
     load();
+    populateRegions();
     fillInputs();
     bind();
     render();
