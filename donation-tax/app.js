@@ -121,7 +121,8 @@
   /* ── 상태 ─────────────────────────────────────────────── */
   var state = {
     tab: 'hometown',
-    hometown: { amount: 100000, prior: 0, incomeTax: 1500000, disaster: false },
+    year: '2027',
+    hometown: { amount: 100000, prior: 0, incomeTax: 1500000, disaster: false, zone: '1', region: '' },
     all: { salary: 50000000, political: 0, hometown: 0, special: 0, general: 3000000, religion: 0, disaster: false },
     zero: { incomeTax: 1500000, other: 800000, hometown: 100000, political: 0, general: 0 },
     checks: {}
@@ -141,6 +142,12 @@
         if (isFinite(v) && v >= 0) state.hometown[pair[0]] = clamp(v, pair[1].min, pair[1].max);
       });
       state.hometown.disaster = !!h.disaster;
+      state.hometown.zone = S.normZone(h.zone);
+      state.hometown.region = '';
+      if (typeof h.region === 'string' && h.region && S.zoneOfRegion(h.region)) {
+        state.hometown.region = h.region;
+        state.hometown.zone = S.zoneOfRegion(h.region);
+      }
     }
 
     var a = raw.all;
@@ -168,6 +175,7 @@
       });
     }
     if (TABS.indexOf(raw.tab) >= 0) state.tab = raw.tab;
+    state.year = S.normYear(raw.year);
   }
 
   function persist() {
@@ -200,6 +208,13 @@
     el.hsIncomeTax = $('#hsIncomeTax');
     el.hsIncomeTaxBadge = $('#hsIncomeTaxBadge');
     el.hsDisasterGroup = $('#hsDisasterGroup');
+    el.hsYearGroup = $('#hsYearGroup');
+    el.hsZoneGroup = $('#hsZoneGroup');
+    el.hsZoneBlock = $('#hsZoneBlock');
+    el.hsRegionSelect = $('#hsRegionSelect');
+    el.hsZoneNote = $('#hsZoneNote');
+    el.hsBandHint = $('#hsBandHint');
+    el.hsScaleHint = $('#hsScaleHint');
     el.hsTotal = $('#hsTotal');
     el.hsSub = $('#hsSub');
     el.hsVerdict = $('#hsVerdict');
@@ -234,6 +249,9 @@
     el.alReligion = $('#alReligion');
     el.alReligionBadge = $('#alReligionBadge');
     el.alDisasterGroup = $('#alDisasterGroup');
+    el.alZoneNote = $('#alZoneNote');
+    el.alResultLabel = $('#alResultLabel');
+    el.alRuleHint = $('#alRuleHint');
     el.alCredit = $('#alCredit');
     el.alSub = $('#alSub');
     el.alVerdict = $('#alVerdict');
@@ -257,6 +275,7 @@
     el.ztOtherBadge = $('#ztOtherBadge');
     el.ztHometown = $('#ztHometown');
     el.ztHometownBadge = $('#ztHometownBadge');
+    el.ztZoneNote = $('#ztZoneNote');
     el.ztPolitical = $('#ztPolitical');
     el.ztPoliticalBadge = $('#ztPoliticalBadge');
     el.ztGeneral = $('#ztGeneral');
@@ -402,12 +421,46 @@
   }
 
   /* ── 탭 1: 고향사랑기부제 실익 ───────────────────────── */
+  function pct0(rate) {
+    var v = Math.round(rate * 1000) / 10;
+    return (v % 1 === 0 ? v.toFixed(0) : v.toFixed(1));
+  }
+
+  /** 적용 기준·권역 한 줄 요약 (탭 2·3 안내와 공제율 표에 사용) */
+  function zoneSummary(year, zone) {
+    var r = S.zoneRatesFor(year, zone);
+    if (r.year === '2026') return '2026년 기부분(종전) · 권역 무관 40% / 15%';
+    return '2027년 기부분 · ' + r.zoneLabel + ' · 10만~20만 ' + r.midText + ' · 20만 초과 ' + r.highText;
+  }
+
+  function zoneNoteHtml() {
+    if (state.year === '2026') return '';
+    var r = S.zoneRatesFor('2027', state.hometown.zone);
+    var z = S.zoneObject(state.hometown.zone);
+    return '지금 선택: <strong>' + z.label + '</strong> (' + z.hint + ') → 10만~20만원 <strong>' + r.midText + '</strong> · 20만원 초과 <strong>' + r.highText + '</strong> (지방세 포함 ' + r.effective + '). 같은 해 둘 이상 지자체에 기부하면 합계액으로 구간을 나누며, 지역별 적용순서는 시행령에서 정합니다(2027-01-03 현재 공포 전이라 이 계산기는 한 권역 기준으로 계산합니다).';
+  }
+
+  function initRegionSelect() {
+    if (!el.hsRegionSelect) return;
+    var html = '<option value="">시·군·구를 고르면 권역이 자동 선택됩니다</option>';
+    S.ZONES.forEach(function (z) {
+      html += '<optgroup label="' + z.label + ' · ' + z.hint + '">';
+      S.zoneRegions(z.id).forEach(function (name) {
+        html += '<option value="' + name + '">' + name + '</option>';
+      });
+      html += '</optgroup>';
+    });
+    el.hsRegionSelect.innerHTML = html;
+  }
+
   function hometownInput() {
     return {
       amount: state.hometown.amount,
       prior: state.hometown.prior,
       incomeTax: state.hometown.incomeTax,
-      disaster: state.hometown.disaster
+      disaster: state.hometown.disaster,
+      year: state.year,
+      zone: state.hometown.zone
     };
   }
 
@@ -419,6 +472,16 @@
     el.hsPriorBadge.textContent = wonShort(state.hometown.prior);
     el.hsIncomeTaxBadge.textContent = wonShort(state.hometown.incomeTax);
     syncGroup(el.hsDisasterGroup, 'hs-disaster', state.hometown.disaster ? 1 : 0);
+    syncGroup(el.hsYearGroup, 'hs-year', state.year);
+    syncGroup(el.hsZoneGroup, 'hs-zone', S.zoneGroupId(state.hometown.zone));
+    if (el.hsRegionSelect) el.hsRegionSelect.value = state.hometown.region || '';
+    if (el.hsZoneBlock) el.hsZoneBlock.hidden = state.year === '2026';
+    if (el.hsZoneNote) el.hsZoneNote.innerHTML = zoneNoteHtml();
+    if (el.hsBandHint) el.hsBandHint.textContent = state.year === '2027' ? '2027년 기부분 · 권역별' : '2026년 기부분(종전)';
+    if (el.hsScaleHint) el.hsScaleHint.textContent = state.year === '2027' ? '2027년 누적 · ' + S.zoneObject(state.hometown.zone).label : '2026년 누적(종전)';
+    if (el.alZoneNote) el.alZoneNote.textContent = zoneSummary(state.year, state.hometown.zone) + ' — 권역은 탭 1에서 바꿉니다.';
+    if (el.ztZoneNote) el.ztZoneNote.textContent = zoneSummary(state.year, state.hometown.zone) + ' — 권역은 탭 1에서 바꿉니다.';
+    if (el.alRuleHint) el.alRuleHint.textContent = state.year === '2027' ? '2027년 기부분 · 권역별' : '2026년 기부분(종전)';
     syncChips('hs-amount', state.hometown.amount);
     syncChips('hs-tax', state.hometown.incomeTax);
   }
@@ -426,23 +489,25 @@
   function renderHometown() {
     var m = S.hometownPlan(hometownInput());
     var capped = m.capped;
+    var midP = pct0(m.midRate), midL = pct0(m.midRate * 1.1);
+    var highP = pct0(m.highRate), highL = pct0(m.highRate * 1.1);
 
     el.hsTotal.textContent = won(m.applied);
     el.hsSub.textContent = '기부 ' + wonShort(m.amount) + ' · 계산상 공제 ' + wonShort(m.total) +
       (capped ? ' · 산출세액 한도로 ' + wonShort(m.lost) + ' 소멸' : ' · 전액 반영') +
-      ' · 연 누적 ' + wonShort(m.cumulative);
+      ' · 연 누적 ' + wonShort(m.cumulative) + (m.year === '2027' ? ' · ' + m.zoneLabel : ' · 2026년 기부분');
 
     if (m.overCap > 0) setBadge(el.hsVerdict, '연 한도 초과', 3);
     else if (capped) setBadge(el.hsVerdict, '산출세액 초과', 3);
-    else if (m.cumulative <= S.RULES.hometown.mid && m.cumulative > S.RULES.hometown.first) setBadge(el.hsVerdict, '44% 구간', 1);
+    else if (m.cumulative <= S.RULES.hometown.mid && m.cumulative > S.RULES.hometown.first) setBadge(el.hsVerdict, midL + '% 구간', 1);
     else if (m.cumulative <= S.RULES.hometown.first) setBadge(el.hsVerdict, '기부금 전액 공제', 1);
-    else setBadge(el.hsVerdict, '16.5% 구간', 2);
+    else setBadge(el.hsVerdict, highL + '% 구간', 2);
 
     el.hsRefund.textContent = (m.net >= 0 ? '+' : '−') + won(Math.abs(m.net)) + '원';
 
     var html = '';
     html += row('이번 기부금', won(m.amount) + '원', m.prior > 0 ? '올해 누적 ' + wonShort(m.cumulative) : '연 2,000만원 한도', 'is-dim');
-    html += row('소득세 세액공제', won(m.credit) + '원', '구간별 100/110 · 40% · ' + (m.disaster ? '30%' : '15%'));
+    html += row('소득세 세액공제', won(m.credit) + '원', '구간별 100/110 · ' + midP + '% · ' + (m.disaster ? '30%' : highP + '%'));
     html += row('지방소득세 공제', won(m.local) + '원', '소득세 공제의 10%');
     if (capped) {
       html += row('산출세액 한도 초과', '−' + won(m.lost) + '원', '이월되지 않음', 'is-dim');
@@ -474,15 +539,18 @@
         won(m.lost) + '원은 사라집니다(이월 없음). 기부 금액을 줄이거나, 세금이 남은 가족 명의로 나눠 기부하는 편이 낫습니다.';
     } else if (m.cumulative <= S.RULES.hometown.mid) {
       nextTitle = '20만원까지가 가장 이득';
-      next = '20만원까지는 지방세 포함 <strong>44%</strong>가 돌아오고 답례품 30%까지 붙습니다. 지금 기부는 <strong>' +
-        won(m.net) + '원</strong> 이익입니다. 20만원을 넘기면 초과분은 16.5%로 떨어집니다.';
+      next = '20만원까지는 지방세 포함 <strong>' + midL + '%</strong>가 돌아오고 답례품 30%까지 붙습니다. 지금 기부는 <strong>' +
+        won(m.net) + '원</strong> 이익입니다. 20만원을 넘기면 초과분은 ' + highL + '%' +
+        (m.zone === '4' && m.year === '2027' ? '(지방세 포함 ' + highL + '%)' : '(지방세 포함 ' + highL + '%)') + '로 떨어집니다.';
     } else if (m.amount <= 200000) {
       nextTitle = '20만원 구간을 채우세요';
       next = '올해 누적이 ' + wonShort(m.cumulative) + '입니다. 20만원까지 <strong>' + wonShort(Math.max(0, S.RULES.hometown.mid - m.cumulative)) +
-        '</strong>을 더 넣으면 그 금액의 44%(지방세 포함)가 돌아옵니다.';
+        '</strong>을 더 넣으면 그 금액의 ' + midL + '%(지방세 포함)가 돌아옵니다.';
     } else {
-      nextTitle = '20만원 초과분은 16.5%';
-      next = '20만원을 넘는 금액은 16.5%(특별재난지역 33%)만 돌아옵니다. 세금 혜택보다 <strong>기부 자체의 뜻</strong>으로 판단하는 구간입니다.' +
+      nextTitle = '20만원 초과분은 ' + highL + '%';
+      next = '20만원을 넘는 금액은 ' + highL + '%(특별재난지역 33%)만 돌아옵니다' +
+        (m.year === '2027' ? ' — 지금 권역(' + m.zoneLabel + ')의 20만원 초과 공제율은 ' + highP + '%입니다' : '') +
+        '. 세금 혜택보다 <strong>기부 자체의 뜻</strong>으로 판단하는 구간입니다.' +
         (m.disasterGain > 0 ? ' 특별재난지역 요건을 충족하면 ' + won(m.disasterGain) + '원을 더 돌려받습니다.' : '');
     }
     el.hsNextTitle.textContent = nextTitle;
@@ -498,12 +566,14 @@
         '연말정산 미리보기에서 남은 세금을 먼저 확인하세요.';
       setInsight(el.hsInsight, ins, 'is-warn');
     } else if (m.disaster) {
-      ins = '특별재난지역 기부는 20만원 초과분이 30%(지방세 포함 33%)입니다. 같은 금액이라도 일반 지역보다 <strong>' +
-        won(m.disasterGain) + '원</strong> 더 돌려받습니다. 선포일부터 3개월 이내 기부분만 해당합니다.';
+      ins = '특별재난지역 기부는 20만원 초과분이 30%(지방세 포함 33%)입니다. 지금 권역(' + m.zoneLabel + ')의 일반 공제율 ' + highP +
+        '%보다 <strong>' + won(m.disasterGain) + '원</strong> 더 돌려받습니다(4권역처럼 30%가 더 낮으면 차액 없음). 선포일부터 3개월 이내 기부분만 해당합니다.';
       setInsight(el.hsInsight, ins, 'is-ok');
     } else {
+      var c20 = S.hometownCredit(200000, false, { year: m.year, zone: m.zone });
       ins = '10만원 이하는 <strong>110분의 100</strong>이라 지방소득세까지 합치면 기부액과 거의 같아집니다(원 단위 절사로 1원 차이). ' +
-        '10만~20만원은 40%가 새로 생겨, 20만원 기부 시 세금 14만 4,000원 + 답례품 6만원이 됩니다. ' +
+        '10만~20만원은 <strong>' + midP + '%</strong>(지방세 포함 ' + midL + '%)가 붙어, 20만원 기부 시 세금 ' + won(c20.total) + '원 + 답례품 6만원이 됩니다. ' +
+        (m.year === '2027' ? '2027년부터는 기부한 지자체의 지방우대권역에 따라 공제율이 달라집니다(현재 ' + m.zoneLabel + '). ' : '') +
         '답례품은 세액공제를 줄이지 않습니다.';
       setInsight(el.hsInsight, ins, 'is-ok');
     }
@@ -524,7 +594,7 @@
     /* 금액별 비교 */
     var st = '';
     m.scale.forEach(function (amt) {
-      var p = S.hometownPlan({ amount: amt, prior: m.prior, disaster: m.disaster, incomeTax: m.incomeTax });
+      var p = S.hometownPlan({ amount: amt, prior: m.prior, disaster: m.disaster, incomeTax: m.incomeTax, year: m.year, zone: m.zone });
       st += '<tr' + (amt === m.amount ? ' class="is-now"' : '') + '>' +
         '<th scope="row">' + wonShort(m.prior + amt) + '</th>' +
         '<td>' + wonShort(p.total) + '</td>' +
@@ -536,7 +606,7 @@
 
   function hometownShareText() {
     var m = S.hometownPlan(hometownInput());
-    return '[고향사랑기부제 2026]\n' +
+    return '[고향사랑기부제 ' + m.year + (m.year === '2027' ? ' · ' + m.zoneLabel : ' · 종전') + ']\n' +
       '기부 ' + wonShort(m.amount) + (m.prior > 0 ? ' (올해 누적 ' + wonShort(m.cumulative) + ')' : '') + '\n' +
       '세액공제 ' + won(m.credit) + '원 + 지방소득세 ' + won(m.local) + '원 = ' + won(m.total) + '원\n' +
       '답례품(30%) ' + won(m.gift) + '원 · ' + (m.net >= 0 ? '순이익 +' : '실제 부담 ') + won(Math.abs(m.net)) + '원\n' +
@@ -553,7 +623,9 @@
       special: state.all.special,
       general: state.all.general,
       religion: state.all.religion,
-      disaster: state.all.disaster
+      disaster: state.all.disaster,
+      year: state.year,
+      hometownZone: state.hometown.zone
     };
   }
 
@@ -577,6 +649,7 @@
   function renderAll() {
     var a = S.allDonations(allInput());
 
+    if (el.alResultLabel) el.alResultLabel.textContent = state.year + '년 기부금 세액공제 합계';
     el.alIncomeHelp.innerHTML = '근로소득금액은 <strong>' + won(S.earnedIncome(a.salary)) + '원</strong>으로 계산됩니다' +
       '(근로소득공제 ' + wonShort(S.earnedDeduction(a.salary)) + ').';
 
@@ -596,7 +669,8 @@
       html += row(S.typeMeta(t.key).short + ' 기부금', won(t.amount) + '원',
         '인정 ' + wonShort(t.allowed) + (t.over > 0 ? ' · 초과 ' + wonShort(t.over) : ''));
       html += row('　└ 세액공제', won(t.credit) + '원',
-        t.key === 'general' || t.key === 'religion' ? '15%·30% 합산 풀' : S.typeMeta(t.key).rateLabel);
+        t.key === 'general' || t.key === 'religion' ? '15%·30% 합산 풀'
+          : (t.key === 'hometown' ? zoneSummary(state.year, state.hometown.zone) : S.typeMeta(t.key).rateLabel));
     });
     if (a.totalAmount === 0) html += row('기부 내역', '0원', '금액을 넣어 주세요', 'is-dim');
     html += row('세액공제 합계', won(a.totalCredit) + '원', '소득세');
@@ -664,8 +738,14 @@
     /* 공제율 표 */
     var rules = '';
     S.TYPES.forEach(function (t) {
+      var label = t.rateLabel;
+      if (t.key === 'hometown') {
+        var hr = S.zoneRatesFor(state.year, state.hometown.zone);
+        label = '10만원까지 100/110 · 10만~20만 ' + hr.midText + ' · 20만원 초과 ' + hr.highText + ' (특별재난 30%)' +
+          (hr.year === '2027' ? ' · ' + hr.zoneLabel : ' · 2026년 종전');
+      }
       rules += '<tr><th scope="row">' + t.short + '</th>' +
-        '<td>' + t.rateLabel + '</td>' +
+        '<td>' + label + '</td>' +
         '<td>' + t.limitLabel + '</td>' +
         '<td>' + (t.carry ? '10년' : '없음') + '</td></tr>';
     });
@@ -674,7 +754,7 @@
 
   function allShareText() {
     var a = S.allDonations(allInput());
-    return '[2026 기부금 세액공제]\n' +
+    return '[' + a.year + ' 기부금 세액공제]\n' +
       '총급여 ' + wonShort(a.salary) + ' · 근로소득금액 ' + wonShort(a.income) + '\n' +
       '기부 ' + wonShort(a.totalAmount) + ' → 인정 ' + wonShort(a.allowedTotal) + '\n' +
       '세액공제 ' + won(a.totalCredit) + '원 · 지방세 포함 ' + won(a.total) + '원\n' +
@@ -689,7 +769,9 @@
       otherCredit: state.zero.other,
       hometown: state.zero.hometown,
       political: state.zero.political,
-      general: state.zero.general
+      general: state.zero.general,
+      year: state.year,
+      hometownZone: state.hometown.zone
     };
   }
 
@@ -794,7 +876,7 @@
     $('tbody', el.ztTypeTable).innerHTML = tbody;
 
     var capRows = '';
-    S.capacityTable({ hometown: state.zero.hometown, political: state.zero.political, general: state.zero.general }).forEach(function (c) {
+    S.capacityTable({ hometown: state.zero.hometown, political: state.zero.political, general: state.zero.general, year: state.year, hometownZone: state.hometown.zone }).forEach(function (c) {
       capRows += '<tr' + (c.capacity === z.capacity ? ' class="is-now"' : '') + '>' +
         '<th scope="row">' + wonShort(c.capacity) + '</th>' +
         '<td>' + wonShort(c.applied) + '</td>' +
@@ -1089,6 +1171,39 @@
       renderHometown();
       saveState();
     });
+    bindGroup(el.hsYearGroup, 'hs-year', function (v) {
+      state.year = S.normYear(v);
+      syncHometownForm();
+      refresh();
+      saveState();
+    });
+    bindGroup(el.hsZoneGroup, 'hs-zone', function (v) {
+      var g = S.zoneGroupOf(v);
+      if (g.id === '12') {
+        if (state.hometown.zone !== '1' && state.hometown.zone !== '2') state.hometown.zone = '1';
+        if (state.hometown.region && (S.zoneOfRegion(state.hometown.region) === '3' || S.zoneOfRegion(state.hometown.region) === '4')) state.hometown.region = '';
+      } else {
+        state.hometown.zone = g.id;
+        state.hometown.region = '';
+      }
+      syncHometownForm();
+      refresh();
+      saveState();
+    });
+    if (el.hsRegionSelect) {
+      el.hsRegionSelect.addEventListener('change', function () {
+        var name = el.hsRegionSelect.value;
+        if (!name) {
+          state.hometown.region = '';
+        } else {
+          var z = S.zoneOfRegion(name);
+          if (z) { state.hometown.zone = z; state.hometown.region = name; }
+        }
+        syncHometownForm();
+        refresh();
+        saveState();
+      });
+    }
     $$('.chips [data-hs-amount]').forEach(function (b) {
       b.addEventListener('click', function () {
         state.hometown.amount = Number(b.getAttribute('data-hs-amount'));
@@ -1186,6 +1301,7 @@
   /* ── 시작 ─────────────────────────────────────────────── */
   function init() {
     cacheEls();
+    initRegionSelect();
     loadState();
     if (el.dataDate && S.RULES.verifiedAt) el.dataDate.textContent = S.RULES.verifiedAt;
     if (el.appVersion && CFG.version) el.appVersion.textContent = CFG.version;

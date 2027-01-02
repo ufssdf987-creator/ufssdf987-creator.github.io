@@ -1,5 +1,5 @@
 /*!
- * app.js — 2026 본인부담상한제 환급 & 실손보험 최종 부담 계산기
+ * app.js — 본인부담상한제 환급 & 실손보험 최종 부담 계산기 (2026년 진료분 확정 상한액 + 2027년 진료분 안내)
  * 계산은 calc.js, 수익화 설정은 config.js 로 분리되어 있습니다.
  */
 (function () {
@@ -244,6 +244,8 @@
     el.findPrev = $('#findPrev');
     el.findInsight = $('#findInsight');
     el.capTable = $('#capTable');
+    el.est2027Table = $('#est2027Table');
+    el.est2027Note = $('#est2027Note');
     el.refTable = $('#refTable');
     el.excludeTable = $('#excludeTable');
     el.applyBand = $('#applyBand');
@@ -506,7 +508,7 @@
           ? '실손보험금 ' + won(p.insurancePaid) + '원까지 받으면 ' + won(p.totalMedical) + '원 병원비 중 '
           : won(p.totalMedical) + '원 병원비 중 ') +
         '<strong>' + won(p.finalPay) + '원</strong>만 내면 됩니다.' +
-        (p.insurancePaid > 0 ? ' 실손은 상한제 환급금을 빼고 계산했으므로 두 돈이 겹치지 않습니다.' : '');
+        (p.insurancePaid > 0 ? ' 실손은 상한제 환급금을 빼고 계산했으므로 두 돈이 겹치지 않습니다.' : ' 실손보험에 가입하지 않았다면 남은 금액은 모두 본인 부담입니다.');
       setInsight(el.calcInsight, ins, 'is-ok');
     } else if (p.ins.enrolled) {
       ins = '아직 상한액 ' + manwon(p.ceiling) + '을 넘지 않아 공단 환급은 없습니다. ' +
@@ -545,7 +547,7 @@
   function calcShareText() {
     var p = S.totalPlan(calcInput());
     var gen = S.genOf(state.generation);
-    return '[본인부담상한제 2026]\n' +
+    return '[본인부담상한제 2026년 진료분]\n' +
       p.bandLabel + ' · 상한액 ' + won(p.ceiling) + '원' + (p.nursingOver ? ' (요양병원 120일 초과)' : '') + '\n' +
       '급여 본인부담 ' + won(p.cap.eligible) + '원 · 병원비 합계 ' + won(p.totalMedical) + '원\n' +
       '공단 환급 예상 ' + won(p.refundPost) + '원\n' +
@@ -612,6 +614,29 @@
       exBody += '<tr><th scope="row">' + item.name + '</th><td>' + item.note + '</td></tr>';
     });
     $('tbody', el.excludeTable).innerHTML = exBody;
+
+    /* 2027년 진료분 상한액 — 고시 전 산식 계산값 (계산 엔진에는 쓰지 않음) */
+    if (el.est2027Table) {
+      var p27 = S.RULES.pending2027;
+      var estBody = '';
+      S.BANDS.forEach(function (b) {
+        var row = null;
+        p27.bands.forEach(function (r) { if (r.key === b.key) row = r; });
+        if (!row) return;
+        estBody += '<tr><th scope="row">' + b.label + '</th>' +
+          '<td>' + man(b.normal) + '</td>' +
+          '<td><strong>' + man(row.normal) + '</strong></td>' +
+          '<td>' + man(b.nursing) + '</td>' +
+          '<td>' + man(row.nursing) + '</td></tr>';
+      });
+      $('tbody', el.est2027Table).innerHTML = estBody;
+      if (el.est2027Note) {
+        el.est2027Note.innerHTML = '2027년 진료분 상한액은 <strong>' + p27.status + '</strong>입니다. 위 2027년 칸은 ' +
+          '전년도 금액 × (1 + 2026년 전국소비자물가변동률 ' + pct(p27.cpi, 1) + ') 산식에 ' +
+          pct(p27.cpi, 1) + '를 넣어 1만원 미만을 버린 <strong>계산값</strong>이며 확정 금액이 아닙니다. ' +
+          p27.note;
+      }
+    }
   }
 
   function syncCapForm() {
