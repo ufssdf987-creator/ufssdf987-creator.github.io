@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.2.3';
+  var VERSION = '1.2.4';
   var KEY = 'lifeLedger.v1';
   var SIDE_KEY = 'sideLedger.v1';   // 같은 사이트의 /side-ledger/ 저장 키 (읽기 전용)
   var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
@@ -1208,7 +1208,11 @@
   /* ── 전월 남은 현금 자동 이월 ──────────────────────────
      이번 기간의 ‘실제 남은 현금’ = 전월 이월(carryIn) + 수입 − 즉시 출금 − 저축.
      carryIn은 재귀 호출 없이, 가장 이른 ‘현금 기록이 있는 달’부터 직전 기간까지
-     for 문으로 한 달씩 차례로 monthBalance(수입 − 즉시 출금 − 저축)를 누적해 구합니다.
+     for 문으로 한 달씩 ‘그 달의 최종 예상 잔액’(remainingAfter)을 누적해 구합니다.
+     · 최종 예상 잔액 = 수입 − 변동 현금/체크 지출 − 고정지출 전체(완료+예정)
+       − 전월 카드 대금 전체(완료+예정) − 저축 전체(완료+예정).
+       출금 완료 체크를 하지 않은 고정지출·카드 대금·고정저축도 그 달에 나간 돈으로 보고 빼므로,
+       체크하지 않은 금액이 ‘남은 현금’으로 쌓여 실제 잔액이 부풀지 않습니다(v1.2.4).
      · 신용카드 사용만 있는 달은 통장에서 돈이 아직 나가지 않았으므로 이월 사슬에 넣지 않습니다.
        그 사용액은 다음 달 ‘전월 카드 대금’에서 한 번만 빠지므로 이중 집계도 없습니다.
      · 기록이 전혀 없는 빈 달은 건너뜁니다 — 설정 월급이 빈 과거 달까지 가짜로 쌓이지 않게.
@@ -1307,7 +1311,13 @@
         var total = open, months = 0, cur = start, guard = 0, fromMk = '';
         while (cur < mk && guard < 600) {
           if (c.active[cur] === undefined) c.active[cur] = hasCashActivity(cur);
-          if (c.active[cur]) { total += baseTotals(cur).remaining; months++; fromMk = cur; }
+          if (c.active[cur]) {
+            /* 지나간 달은 ‘출금 완료 체크 여부와 무관하게’ 고정지출·카드 대금·저축까지 반영한
+               최종 예상 잔액(remainingAfter)을 넘깁니다. 체크하지 않은 예정 출금을 빼지 않은
+               remaining을 쓰면 그 금액이 매달 ‘남은 현금’으로 쌓여 잔액이 부풀었습니다. */
+            var curBase = c.base[cur] || (c.base[cur] = baseTotals(cur));
+            total += curBase.remainingAfter; months++; fromMk = cur;
+          }
           cur = nextMonthKey(cur);
           guard++;
         }
@@ -1494,8 +1504,8 @@
       var cy = T.carry;
       var fromLabel = monthLabel(cy.fromMk || prevMonthKey(mk));
       var carrySub;
-      if (T.carryIn > 0) carrySub = fromLabel + ' 남은 현금에서 넘어옴' + (cy.open ? ' · 시작 잔액 포함' : '');
-      else if (T.carryIn < 0) carrySub = fromLabel + ' 마이너스 이월' + (cy.open ? ' · 시작 잔액 포함' : '');
+      if (T.carryIn > 0) carrySub = fromLabel + ' 최종 예상 잔액에서 넘어옴' + (cy.open ? ' · 시작 잔액 포함' : '');
+      else if (T.carryIn < 0) carrySub = fromLabel + ' 최종 예상 잔액 마이너스 이월' + (cy.open ? ' · 시작 잔액 포함' : '');
       else if (cy.before) carrySub = '이월 시작월 ' + cy.start + ' 이전';
       else if (cy.first) carrySub = cy.open ? '시작 잔액 0원' : '첫 달이라 이월 없음';
       else carrySub = '전월 남은 현금 0원';
