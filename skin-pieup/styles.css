@@ -3359,83 +3359,9 @@ html .hero--v3 { padding: 6px 2px 14px; }
 .tldr-box .tldr li p { flex: 1 1 auto; margin: 0; min-width: 0; }
 .tldr-box .tldr li strong { color: var(--ink); font-weight: 800; }
 
-/* 큰 숫자 3개 */
-.big3__cap {
-  margin: 10px 0 6px;
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: .06em;
-  color: var(--ink-3);
-}
-.big3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin: 0 0 6px;
-}
-.big3__card {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  padding: 12px 12px 11px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--surface);
-  box-shadow: var(--shadow-s);
-}
-.big3__card--total {
-  border-color: color-mix(in srgb, var(--rose) 42%, var(--line));
-  background: linear-gradient(180deg, var(--surface), var(--rose-soft));
-}
-.big3__label {
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: .04em;
-  color: var(--ink-3);
-}
-.big3__num {
-  font-size: clamp(17px, 4.9vw, 24px);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -.035em;
-  color: var(--plum);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.big3__card--total .big3__num { color: var(--rose-deep); }
-.big3__sub {
-  font-size: 10.3px;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--ink-2);
-}
-.big3__join {
-  margin: 4px 0 10px;
-  font-size: 11.8px;
-  line-height: 1.5;
-  color: var(--ink-2);
-  text-align: center;
-}
-.big3__join b { color: var(--rose-deep); font-weight: 800; }
+/* 큰 숫자 자세히(접힘) — v3.2.2 첫 화면 큰 숫자 3장 카드·실계좌 인증 박스는 제거하고 상세 서랍만 유지 */
 .big3__detail { margin: 0 0 14px; }
 .big3__detail .fold__body > .myacct__stats:first-child { margin-top: 12px; }
-
-@media (max-width: 520px) {
-  .big3 { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .big3__card {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: baseline;
-    column-gap: 10px;
-    row-gap: 0;
-    padding: 9px 13px 8px;
-  }
-  .big3__label { grid-column: 1; font-size: 11px; }
-  .big3__num { grid-column: 2; text-align: right; font-size: 22px; }
-  .big3__sub { grid-column: 2; text-align: right; font-size: 10.3px; }
-  .big3__card--days .big3__num { color: var(--plum); }
-}
 
 /* 접힘(아코디언) — v3 기본 화면 다이어트 */
 html .fold { margin: 0 0 8px; }
@@ -3860,8 +3786,8 @@ html .hero-cta.hero-cta--pair .hero__capture { margin: 0; padding: 10px 12px; bo
   html .hero-cta.hero-cta--pair .hero__capture { flex: 1 1 0; }
 }
 
-/* P3 — (v3.1.5 제거) 접힘선 위 입금 캡처 1장(.hero-proof)은 첫 화면에서 뺐다 — 아래 #proof 갤러리에 유지 */
-html .hero--v3 .big3__cap { margin: 8px 0 5px; }
+/* P3 — (v3.1.5 제거) 접힘선 위 입금 캡처 1장(.hero-proof)은 첫 화면에서 뺐다 — 아래 #proof 갤러리에 유지
+   (v3.2.2 — 첫 화면 큰 숫자 3장 카드·실계좌 인증 캡션 규칙은 전부 제거) */
 
 /* P5 — 하단 고정 바: 가입(1차) + 캡처 보기(2차) + 카톡(3차 링크) */
 html .sticky-cta { padding: 7px max(12px, env(safe-area-inset-left)) 6px; }
@@ -3893,7 +3819,8 @@ body.has-sticky .app { padding-bottom: 132px; }
 
 /* ══════════════════════════════════════════════════════════════
    v3.2.0 (2027-01-01) — 초간단 전환형
-   · 첫 화면: H1 "회사매출을 나눠주는 부업, 파이업." (v3.2.1 · 모바일 2줄) → 서브 1줄 → 큰 숫자 3장 → 버튼 2개(골드 가입 · 수익인증)
+   · 첫 화면: H1 "회사매출을 나눠주는 부업, 파이업." (v3.2.1 · 모바일 2줄) → 서브 1줄 → 버튼 2개(골드 가입 · 수익인증)
+     (v3.2.2 — ‘실계좌 인증’ 캡션·큰 숫자 3장 카드 박스 제거)
    · 둘째 화면: 체감 비용 카드 + "그래서 뭔데?" 3줄
    · 기존 상세(수익인증 71장 · 구조·세금 2.2%·다단계 반론 · 가입 3단계 · 9단계·FAQ · 미래성 · 공유)는
      전부 <details class="fold fold--drawer"> 서랍 안에 보존
@@ -3906,10 +3833,15 @@ html .hero--v32 h1 .h1-line { display: block; width: fit-content; }
 @media (min-width: 960px) {
   html .hero--v32 h1 .h1-line { display: inline; }
 }
-.hero--v32 .hero__sub { margin: 0 0 14px; max-width: none; font-size: 14.6px; line-height: 1.5; color: var(--ink-2); }
-.hero--v32 .hero__sub strong { color: var(--ink); font-weight: 800; }
-.hero--v32 .big3__cap { margin: 0 0 6px; }
-html .big3--v32 { margin: 0 0 14px; }
+/* v3.2.2 — 첫 화면 유혹 카피: 메인 훅(.hero__sub) → 보조 1줄(.hero__hook) → 버튼 2개 → 단서(.hero__caveat) → 고지 */
+.hero--v32 .hero__sub { margin: 0 0 7px; max-width: none; font-size: clamp(18px, 5vw, 23px); font-weight: 800; line-height: 1.32; letter-spacing: -.035em; color: var(--plum); word-break: keep-all; }
+.hero--v32 .hero__sub strong { color: var(--rose-deep); font-weight: 800; }
+/* v3.2.2 — 모바일에서는 ‘수익은 매일 나와요.’ 앞에서 두 줄, 960px 이상은 한 줄 */
+.hero--v32 .hero__sub .hero__sub-br { display: block; }
+@media (min-width: 960px) {
+  .hero--v32 .hero__sub .hero__sub-br { display: inline; }
+}
+.hero--v32 .hero__hook { margin: 0 0 18px; max-width: none; font-size: 14.2px; font-weight: 700; line-height: 1.5; letter-spacing: -.015em; color: var(--ink-2); word-break: keep-all; }
 html .hero-cta.hero-cta--v32 { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin: 0 0 10px; }
 html .hero-cta.hero-cta--v32 .hero-cta__primary,
 html .hero-cta.hero-cta--v32 .hero__capture {
@@ -3953,6 +3885,7 @@ html .hero-cta.hero-cta--v32 .hero__capture {
 }
 html .hero-cta.hero-cta--v32 .hero__capture:hover,
 html .hero-cta.hero-cta--v32 .hero__capture:focus-visible { border-color: var(--rose); transform: translateY(-1px); }
+html .hero--v32 .hero__caveat { margin: 0 0 6px; font-size: 11px; font-weight: 700; line-height: 1.45; color: var(--ink-2); text-align: center; word-break: keep-all; }
 html .hero--v32 .hero__disc { margin: 0; font-size: 11px; line-height: 1.5; color: var(--ink-3); text-align: center; }
 
 /* ── 둘째 화면 — 체감 비용 카드 + 그래서 뭘데 3줄 ───────────── */
@@ -4027,7 +3960,8 @@ html .fold.fold--drawer .fold { margin-bottom: 8px; }
 
 @media (max-width: 380px) {
   html .hero--v32 h1 { font-size: 25px; }
-  .hero--v32 .hero__sub { font-size: 13.4px; }
+  .hero--v32 .hero__sub { font-size: 18px; }
+  .hero--v32 .hero__hook { font-size: 13px; }
   .costcard__row { font-size: 11.8px; }
   .costcard__row b { font-size: 13.2px; }
 }

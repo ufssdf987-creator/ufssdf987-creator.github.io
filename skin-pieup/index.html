@@ -60,7 +60,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=3.2.1">
+<link rel="stylesheet" href="styles.css?v=3.2.2">
 <script>
   /* 첫 화면 깜빡임 방지: 저장된 테마를 CSS 적용 전에 반영 */
   (function () {
@@ -215,35 +215,18 @@
   </nav>
 
   <main>
-  <!-- ══════════════════════ 1. 첫 화면 (v3.2.0 초간단 전환형 · v3.2.1 H1 문구 교체) — H1 → 서브 1줄 → 큰 숫자 3장 → 버튼 2개 ══════════════════════ -->
+  <!-- ══════════════════════ 1. 첫 화면 (v3.2.0 초간단 전환형 · v3.2.1 H1 문구 교체 · v3.2.2 실계좌 인증 박스 제거 + 유혹 카피) — H1 → 훅 1줄 → 보조 1줄 → 버튼 2개 → 단서 → 고지 ══════════════════════ -->
   <section class="sec hero-wrap" id="system">
     <div class="hero hero--v32">
       <h1><span class="h1-line">회사매출을 나눠주는</span> <span class="hl h1-line">부업, 파이업.</span></h1>
-      <p class="hero__sub">60일째 실측 <strong>1,687,541원</strong> · 2027년 세금 <strong>2.2%</strong></p>
-
-      <p class="big3__cap">실계좌 인증 · 01/01 04:05 기준</p>
-      <div class="big3 big3--v32" role="group" aria-label="실계좌 인증 핵심 숫자 3개">
-        <div class="big3__card big3__card--days">
-          <span class="big3__label">시작일부터</span>
-          <strong class="big3__num">60일째</strong>
-          <span class="big3__sub">2026-11-03 ~ 01-01</span>
-        </div>
-        <div class="big3__card big3__card--total">
-          <span class="big3__label">총 수익</span>
-          <strong class="big3__num">1,687,541원</strong>
-          <span class="big3__sub">확정 1,505,973원 · 대기 181,568원</span>
-        </div>
-        <div class="big3__card big3__card--out">
-          <span class="big3__label">출금 가능</span>
-          <strong class="big3__num">1,135,973원</strong>
-          <span class="big3__sub">출금 시 2027-01-08(금) 지급</span>
-        </div>
-      </div>
+      <p class="hero__sub">모집 없어도, <strong>내 매출 0원인 날에도 <span class="hero__sub-br">수익은 매일 나와요.</span></strong></p>
+      <p class="hero__hook">늦기 전에 가입하고 시작하세요.</p>
 
       <div class="hero-cta hero-cta--v32">
         <a class="hero-cta__primary" href="https://pie-up.com/signup?ref=BTETPK9Z" target="_blank" rel="sponsored noopener noreferrer" data-ga-cta data-ga-kind="signup" data-ga-pos="hero-direct-signup">가입하고 시작하기 →</a>
         <a class="hero__capture hero__capture--v32" href="#proof" data-ga-cta data-ga-kind="proof" data-ga-pos="hero-proof">실제 수익인증 먼저 보기</a>
       </div>
+      <p class="hero__caveat">가입만으로는 수익이 나지 않아요 · 크리에이터 신청 완료 후 시작</p>
 
       <p class="hero__disc">이 링크는 추천 링크라, 가입·구매 시 운영자에게 회사 기준에 따라 적립이 제공될 수 있습니다. 수익·원금 보장 아님.</p>
     </div>
@@ -1501,7 +1484,7 @@
     <p class="footer-meta">
       <span>기준일 <time id="dataDate" datetime="2027-01-01">2027-01-01</time></span>
       <span aria-hidden="true">·</span>
-      <span>v<span id="appVersion">3.2.1</span></span>
+      <span>v<span id="appVersion">3.2.2</span></span>
       <span aria-hidden="true">·</span>
       <span>입력값은 기기 안에만 저장됩니다</span>
     </p>
@@ -1541,8 +1524,8 @@
   </div>
 </noscript>
 
-<script src="config.js?v=3.2.1"></script>
-<script src="app.js?v=3.2.1"></script>
+<script src="config.js?v=3.2.2"></script>
+<script src="app.js?v=3.2.2"></script>
 <script src="../pk-theme.js" defer></script>
 <script>
 /* pk-enhance/v3 — 결과 요약 복사 · 친구에게 공유 · 제휴 카드 배치
