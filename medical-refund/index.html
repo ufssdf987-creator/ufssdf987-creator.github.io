@@ -519,12 +519,13 @@
           <table class="data-table data-table--num" id="est2027Table">
             <caption class="sr-only">2027년 진료분 본인부담상한액 고시 전 계산값 (2026년 확정 금액과 비교)</caption>
             <thead>
-              <tr><th scope="col">분위</th><th scope="col">2026 확정<br>일반</th><th scope="col">2027 계산값<br>일반(고시 전)</th><th scope="col">2026 확정<br>요양 120일 초과</th><th scope="col">2027 계산값<br>요양(고시 전)</th></tr>
+              <tr><th scope="col">분위</th><th scope="col">2026<br>일반</th><th scope="col">2027*<br>일반</th><th scope="col">2026<br>요양</th><th scope="col">2027*<br>요양</th></tr>
             </thead>
             <tbody></tbody>
           </table>
         </div>
         <p class="field-help" id="est2027Note">2027년 진료분 상한액은 고시 전입니다.</p>
+        <p class="field-help">* 2027년 숫자는 고시 전 계산값이며 확정 금액이 아닙니다. 단위: 만원. ‘요양’은 요양병원 120일 초과 입원 상한액입니다.</p>
       </section>
 
       <section class="card">
@@ -967,6 +968,12 @@
 </div>
 
 <style>
+  /* 2027년 진료분 상한액 표 — 390px에서 5열이 들어가도록 머리글 줄바꿈 허용 */
+  #est2027Table { font-size: 11.5px; }
+  #est2027Table thead th { white-space: normal; font-size: 10px; padding: 7px 4px; line-height: 1.25; text-align: center; }
+  #est2027Table th, #est2027Table td { padding: 8px 4px; }
+  #est2027Table tbody th { font-size: 11px; }
+  #est2027Table tbody td { text-align: center; }
   /* 입력값 초기화 — 이 기기에 저장된 값만 지웁니다 */
   .reset-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 20px 2px 8px; }
   .reset-btn { padding: 9px 14px; min-height: 40px; border-radius: 10px; border: 1px solid rgba(125,140,160,.45); background: transparent; color: inherit; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
