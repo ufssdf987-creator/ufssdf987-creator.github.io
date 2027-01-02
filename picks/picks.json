@@ -1,11 +1,11 @@
 {
-  "updated": "2027-01-02T22:45:00+09:00",
+  "updated": "2027-01-03T00:55:00+09:00",
   "title": "이안아빠의 살림·꿀템 픽",
   "subtitle": "영상에서 보신 번호나 제품명으로 바로 찾아보세요",
-  "lead": "영상에서 보신 번호·제품명으로 바로 찾고, 카테고리·상황별 칩으로 골라 보세요. 실제 구매로 이어진 살림·꿀템 7종과 오늘의 핫딜을 모았습니다.",
+  "lead": "영상에서 보신 번호·제품명으로 바로 찾고, 카테고리·상황별 칩으로 골라 보세요. 실제 구매로 이어진 살림·꿀템 7종과 1월·설 시즌 추천템 10종, 그리고 오늘의 핫딜을 모았습니다.",
   "categories": ["가전", "주방", "생활", "육아", "차량", "선물"],
-  "situations": ["겨울나기", "집안일", "아이방"],
-  "tip": "새 영상에서 소개한 제품은 다음 번호(#08…)로 이어서 올라갑니다. #03~#07은 2026년 12월~2027년 1월 쿠팡 파트너스 실적에서 실제 구매가 일어난 제품을 기준으로 정리했습니다. 가격·재고는 쿠팡에서 실시간으로 확인하세요. 주방·선물 카테고리는 실제 판매가 확인되는 상품부터 순서대로 채웁니다.",
+  "situations": ["겨울나기", "집안일", "아이방", "설선물", "신학기", "새해"],
+  "tip": "새 영상에서 소개한 제품은 다음 번호(#18…)로 이어서 올라갑니다. #03~#07은 2026년 12월~2027년 1월 쿠팡 파트너스 실적에서 실제 구매가 일어난 제품, #08~#17은 1월·설 시즌에 맞춰 검증한 추천템입니다. 가격·재고는 쿠팡에서 실시간으로 확인하세요. 주방 카테고리는 실제 판매가 확인되는 상품부터 순서대로 채웁니다.",
   "disclosureNote": "표시된 가격·혜택·재고는 판매처 사정에 따라 달라질 수 있습니다. 가격·옵션·재고는 쿠팡에서 실시간으로 확인하세요. 아래 링크를 통해 구매하시면 이 페이지 운영자에게 일정액의 수수료가 지급될 수 있습니다.",
   "platforms": {
     "naver": {
@@ -173,6 +173,220 @@
       "keywords": [
         "털슬리퍼", "방한슬리퍼", "겨울신발", "슬리퍼", "방한화", "프로월드컵", "털신",
         "실내화", "남녀공용", "겨울", "보온", "생활"
+      ]
+    },
+    {
+      "id": "laserre-touch-fleece-sports-gloves",
+      "no": "08",
+      "name": "라세르 스마트폰 터치 기모 스포츠 방한 장갑",
+      "brand": "라세르(LASERRE)",
+      "category": "생활",
+      "situations": ["겨울나기"],
+      "platform": "coupang",
+      "image": "../img/picks/08-laserre-gloves.jpg",
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF2135897&pageKey=8354359389",
+      "added": "2027-01-03",
+      "points": [
+        "스마트폰 터치 가능 · 기모 안감 · 블랙계열",
+        "상품평 1,355개 · 한 달간 2,000명 이상 구매",
+        "가격·재고는 쿠팡에서 실시간 확인"
+      ],
+      "keywords": [
+        "방한장갑", "기모장갑", "터치장갑", "스마트폰", "장갑", "라세르", "laserre", "겨울", "방한", "기모",
+        "스포츠", "오토바이", "자전거", "등산", "블랙", "선물"
+      ]
+    },
+    {
+      "id": "lumena-wireless-humidifier",
+      "no": "09",
+      "name": "루메나 무선 가습기 (500ml · 코튼필터 2개 · 미스트 캡 · C타입 케이블)",
+      "brand": "루메나(LUMENA)",
+      "category": "가전",
+      "situations": ["겨울나기", "아이방"],
+      "platform": "coupang",
+      "image": "../img/picks/09-lumena-humidifier.jpg",
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF2135897&pageKey=8388304373",
+      "added": "2027-01-03",
+      "points": [
+        "무선 초음파식 · 500ml · 소비전력 2.5W · 물부족 알림",
+        "코튼필터 2개 · 미스트 캡 · C타입 케이블",
+        "상품평 500개 · 한 달간 300명 이상 구매 · 가격은 쿠팡에서 실시간 확인"
+      ],
+      "keywords": [
+        "가습기", "무선가습기", "미니가습기", "루메나", "lumena", "아이방", "건조", "겨울", "난방", "초음파",
+        "500ml", "무드등", "사무실", "책상", "육아"
+      ]
+    },
+    {
+      "id": "cocomond-kids-peach-fleece-loungewear",
+      "no": "10",
+      "name": "코코몽드 KC인증 아동용 40수 도톰한 방한 피치기모 면 스판 겨울 긴팔 실내복 상하의 세트CC-810256",
+      "brand": "코코몽드(COCO MONDE)",
+      "category": "육아",
+      "situations": ["겨울나기", "아이방"],
+      "platform": "coupang",
+      "image": "../img/picks/10-cocomond-loungewear.jpg",
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF2135897&pageKey=9136341639",
+      "added": "2027-01-03",
+      "points": [
+        "KC인증 · 40수 피치기모 · 면혼방 스판 · 상하의 세트",
+        "상품평 219개 · 200명 이상 만족",
+        "가격·옵션은 쿠팡에서 실시간 확인"
+      ],
+      "keywords": [
+        "아동실내복", "유아내복", "실내복", "상하세트", "피치기모", "기모", "겨울내복", "코코몽드", "KC인증", "아이방",
+        "육아", "겨울", "등원복", "아기옷"
+      ]
+    },
+    {
+      "id": "jeongsam-red-ginseng-365-stick-gift",
+      "no": "11",
+      "name": "정원삼 6년근 고려홍삼정 365 스틱 선물세트 + 쇼핑백, 300g, 1개",
+      "brand": "정원삼",
+      "category": "선물",
+      "situations": ["설선물"],
+      "platform": "coupang",
+      "image": "../img/picks/11-jeongsam-redginseng.jpg",
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF2135897&pageKey=7481220910",
+      "added": "2027-01-03",
+      "points": [
+        "6년근 고려홍삼정 365 스틱 300g + 쇼핑백",
+        "상품평 80,909개 · 평점 4.7 · 로켓배송",
+        "가격·재고는 쿠팡에서 실시간 확인"
+      ],
+      "rating": { "score": 4.7, "count": 80909 },
+      "keywords": [
+        "홍삼", "홍삼정", "홍삼스틱", "정원삼", "고려홍삼정", "365", "선물세트", "쇼핑백", "설", "명절",
+        "설선물", "부모님", "선물", "건강식품", "6년근"
+      ]
+    },
+    {
+      "id": "todaynut-nutinhajum-premium-gift-30",
+      "no": "12",
+      "name": "투데이넛 너트한줌 프리미엄 견과 선물세트 30개입 600g, 1세트",
+      "brand": "투데이넛",
+      "category": "선물",
+      "situations": ["설선물"],
+      "platform": "coupang",
+      "image": "../img/picks/12-todaynut-gift.jpg",
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF2135897&pageKey=2534209",
+      "added": "2027-01-03",
+      "points": [
+        "30개입 · 600g · 선물세트 1세트",
+        "상품평 148,187개 · 평점 4.7 · 로켓배송 무료배송",
+        "가격·재고는 쿠팡에서 실시간 확인"
+      ],
+      "rating": { "score": 4.7, "count": 148187 },
+      "keywords": [
+        "견과", "견과류", "견과선물세트", "너트한줌", "투데이넛", "하루견과", "선물세트", "설", "명절", "설선물",
+        "부모님", "선물", "600g", "30개입"
+      ]
+    },
+    {
+      "id": "homeplanet-neck-shoulder-massager",
+      "no": "13",
+      "name": "홈플래닛 더 가벼운 무선 목 어깨 마사지기 어버이날 선물세트",
+      "brand": "홈플래닛",
+      "category": "선물",
+      "situations": ["설선물"],
+      "platform": "coupang",
+      "image": "../img/picks/13-homeplanet-massager.jpg",
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF2135897&pageKey=8082808018",
+      "added": "2027-01-03",
+      "points": [
+        "무선 · 목/어깨 사용부위 · 1개 구성",
+        "상품평 2,546개 · 한 달간 1,000명 이상 구매",
+        "가격·재고는 쿠팡에서 실시간 확인"
+      ],
+      "keywords": [
+        "마사지기", "목마사지기", "어깨마사지기", "목어깨", "무선마사지기", "홈플래닛", "부모님", "선물", "설", "명절",
+        "설선물", "어버이날", "안마기"
+      ]
+    },
+    {
+      "id": "hanil-carbon-electric-blanket-hld205",
+      "no": "14",
+      "name": "한일의료기 탄소열선 고급 전기요 HL-D205(25) (싱글/더블 옵션)",
+      "brand": "한일의료기",
+      "category": "가전",
+      "situations": ["겨울나기"],
+      "platform": "coupang",
+      "image": "../img/picks/14-hanil-electric-blanket.jpg",
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF2135897&pageKey=9150828084",
+      "added": "2027-01-03",
+      "points": [
+        "탄소열선 전기요 HL-D205(25) · 국내생산 · KC 안전인증",
+        "상품평 6.8만 개 이상 · 로켓배송",
+        "가격·옵션은 쿠팡에서 실시간 확인"
+      ],
+      "rating": { "score": 4.6, "count": 68869 },
+      "keywords": [
+        "전기요", "전기매트", "전기장판", "탄소열선", "탄소매트", "한일의료기", "HL-D205", "난방", "겨울", "한파",
+        "침대", "싱글", "더블", "KC인증"
+      ]
+    },
+    {
+      "id": "bullson-all-season-antifreeze-3l",
+      "no": "15",
+      "name": "불스원 사계절 물없이 바로쓰는 부동액, 1개, 3L",
+      "brand": "불스원",
+      "category": "차량",
+      "situations": ["겨울나기"],
+      "platform": "coupang",
+      "image": "../img/picks/15-bullson-antifreeze.jpg",
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF2135897&pageKey=7276600397",
+      "added": "2027-01-03",
+      "points": [
+        "사계절용 바로 쓰는 부동액 3L · 1개",
+        "상품평 14,796개 · 로켓배송",
+        "가격·재고는 쿠팡에서 실시간 확인"
+      ],
+      "keywords": [
+        "부동액", "불스원", "사계절부동액", "냉각수", "차량관리", "자동차", "겨울", "한파", "워셔액", "3L",
+        "차량용품"
+      ]
+    },
+    {
+      "id": "ablefactory-kids-eva-indoor-shoes",
+      "no": "16",
+      "name": "에이블팩토리 아동용 EVA 학교 실내화",
+      "brand": "에이블팩토리",
+      "category": "육아",
+      "situations": ["신학기"],
+      "platform": "coupang",
+      "image": "../img/picks/16-ablefactory-indoor-shoes.jpg",
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF2135897&pageKey=8421621380",
+      "added": "2027-01-03",
+      "points": [
+        "아동용 EVA 학교 실내화 · 사이즈 옵션",
+        "상품평 59,504개 · 평점 4.8 · 로켓배송",
+        "가격·옵션은 쿠팡에서 실시간 확인"
+      ],
+      "rating": { "score": 4.8, "count": 59504 },
+      "keywords": [
+        "실내화", "초등실내화", "유아실내화", "학교실내화", "에이블팩토리", "EVA", "신학기", "입학", "준비물", "실내화주머니",
+        "아동화", "로켓배송"
+      ]
+    },
+    {
+      "id": "indigo-2027-dated-ledger",
+      "no": "17",
+      "name": "인디고 2027 기본 날짜형 1년 가계부, 1개, 아이보리",
+      "brand": "인디고",
+      "category": "생활",
+      "situations": ["새해"],
+      "platform": "coupang",
+      "image": "../img/picks/17-indigo-2027-ledger.jpg",
+      "url": "https://link.coupang.com/re/AFFSDP?lptag=AF2135897&pageKey=9739894962",
+      "added": "2027-01-03",
+      "points": [
+        "2027년 날짜형 1년 가계부 · 아이보리",
+        "상품평 70개 · 로켓배송",
+        "가격·재고는 쿠팡에서 실시간 확인"
+      ],
+      "keywords": [
+        "가계부", "2027가계부", "날짜형", "1년가계부", "인디고", "용돈기입장", "생활비", "장부", "새해", "목표",
+        "다이어리", "기록", "절약"
       ]
     }
   ]
