@@ -8,8 +8,8 @@
  * 3) siteUrl 은 공유 문구에 쓰는 실제 배포 주소입니다.
  */
 window.APP_CONFIG = {
-  version: '1.0.6',
-  siteName: '2026 알바·투잡 실수령 & N잡 세금 계산기',
+  version: '1.0.7',
+  siteName: '2027 알바·투잡 실수령 & N잡 세금 계산기',
   siteUrl: 'https://ufssdf987-creator.github.io/alba-twojob/',
 
   adsense: {
@@ -27,7 +27,7 @@ window.APP_CONFIG = {
     // 공정위 문구는 카드·푸터에 그대로 노출됩니다. 검증된 파트너스 링크만 넣습니다.
     disclosure: '쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     heading: '야간·새벽 알바, 야식은 라면과 생수로',
-    subheading: '3.3% 떼고 남는 실수령 확인한 뒤, 꺼내 먹기 좋은 라면 세트·생수와 부업용 그램 노트북.',
+    subheading: '2.2% 떼고 남는 실수령 확인한 뒤, 꺼내 먹기 좋은 라면 세트·생수와 부업용 그램 노트북.',
     items: [
       { name: '봉지라면 세트 신라면·안성탕면·진라면·너구리·짜파게티·라면스틱', tag: '6종 세트 · 29,900원', emoji: '🍜', url: 'https://link.coupang.com/a/jEaAJAXjWe', cta: '쿠팡에서 보기' },
       { name: '평창수 무라벨 생수 2L × 30개', tag: '2L × 30개 · 20,210원', emoji: '💧', url: 'https://link.coupang.com/a/jEawTkIRum', cta: '쿠팡에서 보기' },

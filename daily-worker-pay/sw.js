@@ -5,7 +5,7 @@
  */
 'use strict';
 
-var VERSION = '1.0.4';
+var VERSION = '1.0.5';
 var CACHE_NAME = 'dwp-v' + VERSION;
 var CORE_ASSETS = [
   './',

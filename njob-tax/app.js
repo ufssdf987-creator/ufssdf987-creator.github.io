@@ -42,7 +42,8 @@
     propertyBase: 0,
     extraIncome: 0,
     propertyPoints: 0,
-    year: "2026",
+    year: "2027",
+    yearPinned: false,
     withholdingException: false
   };
 
@@ -249,7 +250,7 @@
         return '<div class="' + cls + '" data-key="' + t.key + '"><b>' + t.label + " — " + t.status + "</b><span>" + t.detail + "</span></div>";
       }).join("");
     }
-    setText("judge-rate-note", "원천징수 " + C.percent(res.side.withholdingRate, 1) + (res.sideType === "business" && res.rulesYear === 2027 && res.side.withholdingRate === 0.022 ? " (2027년 지급분 인적용역 2.2%, 법률 제22151호)" : res.sideType === "business" && res.rulesYear === 2027 ? " (3.3% 예외 업종)" : ""));
+    setText("judge-rate-note", "원천징수 " + C.percent(res.side.withholdingRate, 1) + (res.sideType === "business" && res.rulesYear === 2027 && res.side.withholdingRate === 0.022 ? " (2027년 지급분 인적용역, 법률 제22151호)" : res.sideType === "business" && res.rulesYear === 2027 ? " (2027년 지급분 3.3% 예외 업종)" : res.sideType === "business" ? " (2026년 귀속)" : ""));
   }
 
   /* ── 탭1 렌더 ────────────────────────────────────────────── */
@@ -668,6 +669,7 @@
     all("[data-year]").forEach(function (b) {
       on(b, "click", function () {
         state.year = b.getAttribute("data-year") === "2027" ? "2027" : "2026";
+        state.yearPinned = true;
         paintYear();
         save();
         renderAll();
@@ -910,7 +912,7 @@
     ctx.fillText("N잡 세금 계산기", 84, 128);
     ctx.font = '24px ' + font;
     ctx.fillStyle = "rgba(207,232,223,0.7)";
-    ctx.fillText((t.rulesYear || 2026) + "년 귀속 기준", 84, 168);
+    ctx.fillText((t.rulesYear || 2027) + "년 귀속 기준", 84, 168);
 
     var headline = t.balance.isZero ? "정산 없음" : (t.balance.isRefund ? "환급" : "5월에 더 낼 세금");
     ctx.fillStyle = "#ffffff";
@@ -1063,7 +1065,7 @@
   function init() {
     load();
     clampState();
-    if (state.year !== "2027") state.year = "2026";
+    if (!state.yearPinned || (state.year !== "2026" && state.year !== "2027")) state.year = "2027";
     paintYear();
     renderIndustryChips();
     bindEvents();

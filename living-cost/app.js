@@ -5,7 +5,7 @@
    ========================================================================= */
 'use strict';
 
-const APP_VERSION = '1.0.1';
+const APP_VERSION = '1.0.2';
 const AS_OF = '2026-11-25';
 
 /* ------------------------------------------------------------------ *
@@ -355,7 +355,7 @@ const OPTIONS = {
   worker: [
     { value: 'employee', label: '직장인' },
     { value: 'self', label: '자영업·사업자' },
-    { value: 'freelance', label: '프리랜서·부업(3.3%)' },
+    { value: 'freelance', label: '프리랜서·부업(2.2%)' },
     { value: 'none', label: '주부·학생·무직' }
   ],
   age: [
