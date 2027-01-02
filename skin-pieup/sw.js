@@ -11,7 +11,7 @@
  */
 'use strict';
 
-var VERSION = '3.2.5';
+var VERSION = '3.2.6';
 var CACHE_NAME = 'sp-v' + VERSION;
 
 var CORE_ASSETS = [
@@ -28,7 +28,7 @@ var CORE_ASSETS = [
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
   './icons/og-image.png',
-  './og-evergreen-v12.jpg'
+  './og-hook-a.jpg'
 ];
 
 // 새 배포를 바로 반영해야 하는 파일(HTML·CSS·JS) 판별
