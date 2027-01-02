@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════
-   2026 자동차세 연납·겨울 유류비 계산기 — 화면 (app.js)
+   2027 자동차세 연납·겨울 유류비 계산기 — 화면 (app.js)
    - 입력값은 이 기기의 localStorage 에만 저장합니다(서버 전송 없음).
    - 계산은 calc.js(window.CarTaxCalc)가 담당합니다.
    ══════════════════════════════════════════════════════════════ */
@@ -23,12 +23,12 @@
     cc: 1998,
     regYear: 2022,
     regMonth: 3,
-    taxYear: 2026,
+    taxYear: 2027,
     applyMonth: 1,
     fuel: "gasoline",
     eff: 12.0,
     km: 1200,
-    price: 1854
+    price: 1801
   };
 
   var state = {};
@@ -78,8 +78,8 @@
     state.cc = clamp(C.toNumber(state.cc, 1998), 0, 20000);
     state.regYear = clamp(Math.round(C.toNumber(state.regYear, 2022)), 1990, 2027);
     state.regMonth = clamp(Math.round(C.toNumber(state.regMonth, 1)), 1, 12);
-    state.taxYear = [2026, 2027].indexOf(Math.round(C.toNumber(state.taxYear, 2026))) >= 0
-      ? Math.round(C.toNumber(state.taxYear, 2026)) : 2026;
+    state.taxYear = [2026, 2027].indexOf(Math.round(C.toNumber(state.taxYear, 2027))) >= 0
+      ? Math.round(C.toNumber(state.taxYear, 2027)) : 2027;
     state.applyMonth = [1, 3, 6, 9].indexOf(Math.round(C.toNumber(state.applyMonth, 1))) >= 0
       ? Math.round(C.toNumber(state.applyMonth, 1)) : 1;
     if (!C.FUELS[state.fuel]) state.fuel = "gasoline";
@@ -231,8 +231,8 @@
     setText("age-note", ageNote);
 
     setText("window-note", r.taxYear === 2026
-      ? "2026년 연납 창구는 9월 30일로 모두 마감됐습니다. 지금 계산한 금액은 2027년 1월 창구를 준비할 때 그대로 쓰시면 됩니다."
-      : "2027년 연납 공제율은 2026년 12월 시행령 개정 전까지 5%로 보고 계산했습니다. 신청 전 위택스 안내를 확인하세요.");
+      ? "2026년 연납 창구는 9월 30일로 모두 마감됐습니다. 2027년 1월 창구에서 다시 계산해 보세요."
+      : "2027년 1월 연납 신청·납부 기간은 1월 16일~2월 1일입니다(1월 31일이 일요일이라 하루 연장). 공제율은 연 5%가 유지돼 연세액의 약 4.58%를 아낍니다. 서울 차량은 서울시 이택스, 그 밖은 위택스에서 신청하세요.");
 
   }
 
@@ -304,7 +304,7 @@
     b.push(row("월 주행거리", comma(r.monthlyKm) + "km", "한 달 기준"));
     b.push(row("연비", r.efficiency.toFixed(1) + f.effUnit, "내 차 실연비 기준"));
     b.push(row("월 사용량", comma(r.unitsPerMonth) + f.unit, comma(r.monthlyKm) + "km ÷ " + r.efficiency.toFixed(1)));
-    b.push(row("유가", comma(r.unitPrice) + "원/" + f.unit, "2026-11-25 기준"));
+    b.push(row("유가", comma(r.unitPrice) + "원/" + f.unit, "2027-01-01 기준"));
     b.push(row("월 " + costWord, won(r.monthly), "사용량 × 단가", "sum"));
     b.push(row("연 " + costWord, won(r.annual), "월 " + costWord + " × 12", "sum"));
     b.push(row("겨울 −15% 월 유류비", won(w15.monthly), "연비 " + (r.efficiency * 0.85).toFixed(1) + f.effUnit));

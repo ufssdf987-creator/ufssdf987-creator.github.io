@@ -120,7 +120,7 @@
     days: 22,
     mileage: 12,
     fuel: DEFAULT_FUEL,
-    price: 1853
+    price: 1801
   };
 
   var L = S.LIMITS;
@@ -436,7 +436,7 @@
     ctx.fillText('ufssdf987-creator.github.io/fuel-cost', pad, H - 148);
     f('600', 20);
     ctx.fillStyle = 'rgba(255,255,255,.45)';
-    ctx.fillText('2026.12.4 기준 · 유가 ' + won(r.price) + '원/L · 연비 ' + r.mileage + 'km/L', pad, H - 106);
+    ctx.fillText('2027.1.1 기준 · 유가 ' + won(r.price) + '원/L · 연비 ' + r.mileage + 'km/L', pad, H - 106);
     ctx.fillText('주차비·통행료 제외 · 이안이아빠 생활 계산기', pad, H - 68);
 
     return cv;

@@ -284,7 +284,7 @@
     if (document.activeElement !== el.extra) el.extra.value = moneyText(state.extraCost);
 
     el.exemptionChk.checked = state.applyExemption;
-    el.cc.disabled = kind.id === 'ev';
+    el.cc.disabled = kind.id === 'ev' || kind.id === 'hydrogen';
 
     el.rentChk.checked = state.rentOn;
     el.rentFields.hidden = !state.rentOn;
@@ -306,7 +306,8 @@
     var kindText = kind.examples;
     if (kind.id === 'passenger') kindText = '아반떼·쏘나타·그랜저 같은 일반 승용차 기준입니다. 취득세 7%, 자동차세는 배기량으로 계산합니다.';
     else if (kind.id === 'compact') kindText = '경차는 ' + kind.examples + '. 취득세 4%에 75만원 감면(2027-12-31까지)을 적용합니다.';
-    else if (kind.id === 'ev') kindText = '전기차는 140만원(2026-12-31까지), 수소차는 140만원(2027-12-31까지) 감면합니다. 자동차세는 배기량과 상관없이 연 13만원입니다.';
+    else if (kind.id === 'ev') kindText = '전기차는 2027년 취득분 90만원(2028~2029년 70만원) 한도로 감면합니다. 자동차세는 배기량과 상관없이 연 13만원입니다.';
+    else if (kind.id === 'hydrogen') kindText = '수소차는 140만원(2027-12-31까지) 한도로 감면합니다. 자동차세는 배기량과 상관없이 연 13만원입니다.';
     else kindText = '승합·화물차는 취득세 5%입니다. 감면은 없습니다.';
     el.kindHelp.textContent = kindText;
 
@@ -316,7 +317,7 @@
       wonKo(Math.max(0, state.price - down)) + '</strong>';
 
     var annual = C.annualAutoTax({ cc: state.cc, kindId: state.kindId, ageYears: 1 });
-    if (kind.id === 'ev') {
+    if (kind.id === 'ev' || kind.id === 'hydrogen') {
       el.ccHelp.textContent = '전기·수소 승용차는 배기량과 상관없이 연 자동차세 130,000원(교육세 포함)입니다.';
     } else if (state.cc <= 0) {
       el.ccHelp.textContent = '배기량을 입력하면 연 자동차세(지방교육세 포함)가 계산됩니다.';
@@ -585,7 +586,7 @@
     rows.push(['취득세 과세표준', '출고가 ÷ 1.1, 부가세 제외', won(acq.base) + '원']);
     rows.push(['취득세율', kind.label + ' 기준', numNice(acq.rate, 1) + '%']);
     rows.push(['산출세액', won(acq.base) + ' × ' + numNice(acq.rate, 1) + '%', won(acq.gross) + '원']);
-    if (acq.exemption > 0) rows.push(['취득세 감면', kind.id === 'compact' ? '경차 75만원 한도' : '전기·수소 140만원 한도', '−' + won(acq.exemption) + '원']);
+    if (acq.exemption > 0) rows.push(['취득세 감면', kind.id === 'compact' ? '경차 75만원 한도' : (kind.id === 'ev' ? '전기차 90만원 한도' : '수소차 140만원 한도'), '−' + won(acq.exemption) + '원']);
     rows.push(['납부 취득세', '등록할 때 현금 납부', manRounded(acq.payable)]);
     if (annual.isFlat) {
       rows.push(['자동차세 (연)', '전기·수소 승용 정액 10만원 + 교육세 30%', manRounded(annual.total)]);
@@ -599,7 +600,7 @@
     }).join('');
 
     var bits = [];
-    if (acq.exemption > 0) bits.push(kind.id === 'compact' ? '경차 취득세 75만원 감면을 반영했습니다.' : '전기·수소차 취득세 140만원 감면을 반영했습니다.');
+    if (acq.exemption > 0) bits.push(kind.id === 'compact' ? '경차 취득세 75만원 감면을 반영했습니다.' : (kind.id === 'ev' ? '전기차 취득세 90만원 감면을 반영했습니다.' : '수소차 취득세 140만원 감면을 반영했습니다.'));
     if (acq.rate !== kind.rate) bits.push('세율은 직접 입력한 ' + numNice(acq.rate, 1) + '%를 적용했습니다.');
     bits.push('자동차 취득세에는 지방교육세와 농어촌특별세가 붙지 않습니다.');
     bits.push('공채 매입 할인·번호판 비용은 지역과 차종에 따라 달라 ‘기타 등록비’로 직접 넣어 주세요.');

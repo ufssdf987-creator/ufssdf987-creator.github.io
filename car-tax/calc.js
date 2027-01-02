@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════
-   2026 자동차세 연납·겨울 유류비 계산기 — 계산 엔진 (calc.js)
+   2027 자동차세 연납·겨울 유류비 계산기 — 계산 엔진 (calc.js)
    - 자동차세: 지방세법 제127조·제128조, 같은 법 시행령 제122조·제125조
    - 유류비: 주행거리 ÷ 연비 × 단가 (겨울철 연비 저하 반영)
    화면과 분리된 순수 함수만 둡니다. window.CarTaxCalc 로 노출합니다.
@@ -21,7 +21,7 @@
     ageStep: 0.05,      // 1년마다 5%p
     ageCap: 12,         // 12년을 넘으면 12년으로 계산
     ageMax: 0.5,        // 최대 50%
-    prepayRate: 0.05,   // 2026년 연납 공제 이자율 (시행령 제125조⑥)
+    prepayRate: 0.05,   // 2027년 연납 공제 이자율 5% 유지 (시행령 제125조⑥)
     // 납부기한 다음 날 ~ 12월 31일까지 남은 일수로 계산 (연납분 기준, 윤년은 366)
     windows: [
       { month: 1, days: 334, denom: 365, covers: "2월~12월분" },
@@ -31,22 +31,22 @@
     ]
   };
 
-  /* ── 유종별 기본값 (2026-11-25 확인) ────────────────────────── */
+  /* ── 유종별 기본값 (2027-01-01 확인) ────────────────────────── */
   var FUELS = {
     gasoline: {
       label: "휘발유", unit: "L", effUnit: "km/L",
-      eff: 12.0, price: 1854,
-      priceNote: "2026-11-25 전국 평균 1,853.88원/L"
+      eff: 12.0, price: 1801,
+      priceNote: "2027-01-01 전국 평균 1,800.78원/L"
     },
     diesel: {
       label: "경유", unit: "L", effUnit: "km/L",
-      eff: 14.0, price: 1841,
-      priceNote: "2026-11-25 전국 평균 1,840.57원/L"
+      eff: 14.0, price: 1794,
+      priceNote: "2027-01-01 전국 평균 1,794.27원/L"
     },
     lpg: {
       label: "LPG(부탄)", unit: "L", effUnit: "km/L",
       eff: 9.0, price: 1178,
-      priceNote: "2026-11-25 전국 평균 1,178.07원/L"
+      priceNote: "2027-01-01 전국 평균 1,177.81원/L"
     },
     ev: {
       label: "전기", unit: "kWh", effUnit: "km/kWh",
@@ -91,7 +91,7 @@
   function ageOf(regYear, regMonth, taxYear, half) {
     var ry = clamp(num(regYear, taxYear), 1900, 2100);
     var rm = clamp(num(regMonth, 1), 1, 12);
-    var ty = clamp(num(taxYear, 2026), 1900, 2100);
+    var ty = clamp(num(taxYear, 2027), 1900, 2100);
     var age;
     if (rm <= 6) {
       age = ty - ry + 1;
@@ -112,7 +112,7 @@
   function calcCarTax(input) {
     var o = input || {};
     var type = o.type === "ev" ? "ev" : "ice";
-    var taxYear = clamp(num(o.taxYear, 2026), 2000, 2100);
+    var taxYear = clamp(num(o.taxYear, 2027), 2000, 2100);
     var applyMonth = [1, 3, 6, 9].indexOf(num(o.applyMonth, 1)) >= 0 ? num(o.applyMonth, 1) : 1;
 
     var cc = clamp(num(o.cc, 0), 0, 20000);

@@ -1310,6 +1310,10 @@ body.has-sticky { padding-bottom: 86px; }
 .segmented-5 button { padding: 7px 2px; font-size: 15px; font-weight: 800; }
 .segmented-5 button span { font-size: 9.5px; margin-top: 0; }
 
+/* 차종 5분할(승용·경차·전기차·수소차·승합·화물) */
+.kind-5 button { padding: 7px 1px; font-size: 12px; letter-spacing: -.05em; }
+.kind-5 button span { font-size: 9.5px; margin-top: 1px; }
+
 /* 선수금 원/% + 금액 한 줄 */
 .segmented-2 button { min-height: 44px; font-size: 12.5px; }
 .down-row { display: flex; gap: 8px; align-items: stretch; }

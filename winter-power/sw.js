@@ -4,7 +4,7 @@
  */
 'use strict';
 
-var VERSION = '1.0.28';
+var VERSION = '1.0.29';
 var CACHE_NAME = 'wpc-v' + VERSION;
 var CORE_ASSETS = [
   './',

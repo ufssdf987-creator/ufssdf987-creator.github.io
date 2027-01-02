@@ -3,7 +3,7 @@
  * 법령·요율은 calc.js 가 단일 출처입니다. 이 파일은 버전·검증일만 둡니다.
  */
 window.LEAVE_CONFIG = {
-  version: '1.0.1',
+  version: '1.0.2',
   verifiedAt: '2026-12-17',
   basis: [
     '근로기준법 제60조 (2026-12-10 시행 본문 기준)',

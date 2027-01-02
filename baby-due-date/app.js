@@ -49,7 +49,7 @@
     declining: 'none',
     multiple: false,
     weakArea: false,
-    plan: '2026',
+    plan: '2027',
     preferRegion: false,
     homeCare: true,
     checks: {},
@@ -75,7 +75,7 @@
     if (raw.declining && C.DECLINING[raw.declining]) state.declining = raw.declining;
     state.multiple = !!raw.multiple;
     state.weakArea = !!raw.weakArea;
-    state.plan = raw.plan === '2027' ? '2027' : '2026';
+    state.plan = raw.plan === '2026' ? '2026' : '2027';
     state.preferRegion = !!raw.preferRegion;
     state.homeCare = raw.homeCare !== false;
     if (raw.checks && typeof raw.checks === 'object') {

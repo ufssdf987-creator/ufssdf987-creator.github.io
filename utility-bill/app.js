@@ -1,5 +1,5 @@
 /*!
- * app.js — 2026 전기요금·도시가스·복지할인 계산기
+ * app.js — 2027 전기요금·도시가스·복지할인 계산기
  * 계산은 calc.js, 수익화 설정은 config.js 로 분리되어 있습니다.
  */
 (function () {
@@ -723,7 +723,7 @@
         apply.push('도시가스 요금경감은 도시가스사 고객센터·정부24·주민센터에서 신청하면 다음 날 사용분부터 적용됩니다.');
       }
       if (r.voucherEligible) {
-        apply.push('에너지바우처는 2026년 6월 15일~12월 31일 주민센터나 복지로에서 신청할 수 있습니다.');
+        apply.push('에너지바우처는 2026년도 사업 신청이 2026년 12월 31일 마감됐고 사용기간은 2027년 5월 31일까지입니다. 2027년도 신청 일정은 아직 공고 전이니 주민센터나 복지로에서 확인하세요.');
       }
       apply.push('이사하거나 자녀·소득이 바뀌면 자격이 달라지므로 새로 신청해야 합니다.');
     } else {
@@ -931,7 +931,7 @@
   function shareElec() {
     var e = state.elec;
     var b = S.electricityBill(elecOpts());
-    return '[2026 전기요금] ' + b.typeLabel + ' ' + nf.format(b.usage) + 'kWh · ' + b.season + '\n' +
+    return '[2027 전기요금] ' + b.typeLabel + ' ' + nf.format(b.usage) + 'kWh · ' + b.season + '\n' +
       '청구금액 ' + won(b.total) + '원 (' + b.tierLabel + ')\n' +
       '기본 ' + won(b.baseFee) + ' + 전력량 ' + won(b.energyFee) + ' + 기후환경 ' + won(b.climateFee) + ' + 연료비 ' + won(b.fuelFee) + '\n' +
       '부가세 ' + won(b.vat) + ' + 기금 ' + won(b.fund) + ' · kWh당 ' + won(b.avgRate) + '원\n' +
@@ -941,7 +941,7 @@
   function shareGas() {
     var g = state.gas;
     var b = S.gasBill(gasOpts());
-    return '[2026 도시가스] ' + b.regionLabel + ' ' + mjNum(b.mj) + 'MJ(' + mjNum(b.cubic) + '㎥) · ' + b.seasonLabel + '\n' +
+    return '[2027 도시가스] ' + b.regionLabel + ' ' + mjNum(b.mj) + 'MJ(' + mjNum(b.cubic) + '㎥) · ' + b.seasonLabel + '\n' +
       '청구금액 ' + won(b.total) + '원\n' +
       '사용요금 ' + won(b.usageCharge) + ' + 기본요금 ' + won(b.baseFee) + ' + 부가세 ' + won(b.vat) + '\n' +
       'MJ당 ' + b.perMj.toFixed(2) + '원 · ㎥당 ' + won(b.perCubic) + '원\n' +
@@ -950,7 +950,7 @@
 
   function shareWelfare() {
     var r = S.welfareSummary(welfareOpts());
-    return '[2026 복지할인] 1년 예상 혜택 ' + won(r.annual) + '원\n' +
+    return '[2027 복지할인] 1년 예상 혜택 ' + won(r.annual) + '원\n' +
       '전기 연 ' + won(r.elec.annualDiscount) + '(월 기타 ' + won(r.elec.generalDiscount) + '·여름 ' + won(r.elec.summerDiscount) + ')\n' +
       '가스 연 ' + won(r.gas.annualDiscount) + '(동절기 월 ' + won(r.gas.winter.discountAmount) + ')\n' +
       (r.voucherAnnual ? '에너지바우처 ' + won(r.voucherAnnual) + '\n' : '') +

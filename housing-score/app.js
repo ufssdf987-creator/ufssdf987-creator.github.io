@@ -1,5 +1,5 @@
 /*!
- * app.js — 2026 주택청약 가점·분양자금 계산기 (51호)
+ * app.js — 2027 주택청약 가점·분양자금 계산기 (51호)
  * 계산은 calc.js, 수익화 설정은 config.js 로 분리되어 있습니다.
  */
 (function () {
@@ -759,7 +759,7 @@
     var ver = $('#appVersion');
     if (ver) ver.textContent = CFG.version || '1.0.0';
     var date = $('#dataDate');
-    if (date) date.textContent = '2026-12-01';
+    if (date) date.textContent = '2027-01-02';
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
