@@ -126,6 +126,42 @@
     });
   }
 
+  /* 검색엔진·미리보기용 구조화 데이터 — ebooks.json 이 바뀌면 함께 갱신됩니다 */
+  var PAGE_URL = 'https://ufssdf987-creator.github.io/ebooks/';
+  function injectJsonLd(books) {
+    var old = document.getElementById('ebooksJsonLd');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var canon = document.querySelector('link[rel="canonical"]');
+    var desc = document.querySelector('meta[name="description"]');
+    var ld = {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: document.title,
+      description: desc ? desc.getAttribute('content') : '',
+      url: canon ? canon.getAttribute('href') : PAGE_URL,
+      inLanguage: 'ko-KR',
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: books.length,
+        itemListElement: books.map(function (b, i) {
+          var url = (b.status === 'sale' && b.kmong) ? b.kmong : (PAGE_URL + '#' + b.id);
+          return {
+            '@type': 'ListItem',
+            position: i + 1,
+            name: b.title,
+            description: b.blurb,
+            url: url
+          };
+        })
+      }
+    };
+    var s = document.createElement('script');
+    s.type = 'application/ld+json';
+    s.id = 'ebooksJsonLd';
+    s.textContent = JSON.stringify(ld);
+    document.head.appendChild(s);
+  }
+
   chips.addEventListener('click', function (e) {
     var btn = e.target.closest('.chip');
     if (!btn) return;
@@ -167,21 +203,24 @@
       state.books = (data.books || []).slice().sort(byStatus);
       state.cats = data.categories || [{ key: 'all', label: '전체' }];
       state.services = data.services || [];
-      var total = document.getElementById('statTotal');
-      if (total) total.textContent = state.books.length;
       var counts = { sale: 0, review: 0, store: 0 };
       state.books.forEach(function (b) { if (counts[b.status] !== undefined) counts[b.status] += 1; });
       [['statSale', counts.sale], ['statReview', counts.review], ['statStore', counts.store]].forEach(function (pair) {
         var el = document.getElementById(pair[0]);
         if (el) el.textContent = pair[1];
       });
+      var chipSale = document.getElementById('chipSale');
+      if (chipSale) chipSale.textContent = counts.sale;
       if (data.updated) {
         var d = document.getElementById('dataDate');
         if (d) { d.textContent = data.updated; d.setAttribute('datetime', data.updated); }
+        var chipDate = document.getElementById('chipDate');
+        if (chipDate) chipDate.textContent = data.updated.replace(/-/g, '.') + ' 기준';
       }
       renderChips();
       render();
       renderServices();
+      injectJsonLd(state.books);
     })
     .catch(function () {
       grid.innerHTML = '<li class="loading">목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.</li>';
