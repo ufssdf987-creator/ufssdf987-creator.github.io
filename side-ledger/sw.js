@@ -4,7 +4,7 @@
  */
 'use strict';
 
-var VERSION = '1.1.12';
+var VERSION = '1.1.13';
 var CACHE_NAME = 'sldg-v' + VERSION;
 var CORE_ASSETS = [
   './',

@@ -342,7 +342,7 @@
         if (r.mode === 'daily') {
           parts.push('일용직 본업은 일용근로소득(분리과세)이라 5월 종소세에 부업 소득과 합산되지 않지만, 건강보험은 세금과 별도로 이 계산처럼 보수 외 소득 2,000만 원 초과분에 소득월액보험료가 붙습니다. 일급 기준 보수월액보험료는 사업장 고지서에 따로 나옵니다.');
         }
-        if (r.capped) parts.push('월 보험료 상한 4,591,740원이 적용되었습니다.');
+        if (r.capped) { var capYear = SH.RULES.years[String(r.year)] || SH.RULES.years['2027']; parts.push('월 보험료 상한 ' + fmtKrw(capYear.premiumMax) + '이 적용되었습니다.'); }
       }
     }
     paintInsight('calcInsight', parts.join(' '));

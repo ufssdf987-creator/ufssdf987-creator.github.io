@@ -4,7 +4,7 @@
  */
 'use strict';
 
-var VERSION = '1.0.31';
+var VERSION = '1.0.32';
 var CACHE_NAME = 'sln-v' + VERSION;
 var CORE_ASSETS = [
   './',
