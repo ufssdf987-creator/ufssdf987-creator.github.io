@@ -29,13 +29,13 @@
 (function (root) {
   'use strict';
 
-  var DATA_DATE = '2026-11-28';
+  var DATA_DATE = '2027-01-02';
   var MIN_RATE = 0.1;
 
-  /* ── 2026년 하반기 스트레스 DSR 규칙 ───────────────────────── */
+  /* ── 2027년 상반기 스트레스 DSR 규칙 (2026년 하반기와 가산금리 동일) ── */
   var RULES = {
-    period: '2026-07-01 ~ 2026-12-31',
-    periodLabel: '2026년 하반기',
+    period: '2027-01-01 ~ 2027-06-30',
+    periodLabel: '2027년 상반기',
     stress: {
       capital: { base: 3.0, baseRatio: 1.0, level: 3, label: '수도권·규제지역 주담대' },
       local: { base: 1.5, baseRatio: 0.5, level: 2, label: '지방(규제지역 外) 주담대' },

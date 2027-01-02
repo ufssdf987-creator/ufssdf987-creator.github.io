@@ -434,7 +434,7 @@
       annualRate: m.rate, method: m.method, tax: m.tax
     });
     var lines = [
-      '2026 ' + r.productLabel + ' 만기 계산 (세후, 모의 계산)',
+      '2027 ' + r.productLabel + ' 만기 계산 (세후, 모의 계산)',
       '· ' + (r.product === 'installment' ? '월 ' + won(r.amount) + '원 × ' + r.months + '개월' : '예치 원금 ' + won(r.amount) + '원 · ' + r.months + '개월'),
       '· 연 ' + percent(r.annualRate) + ' ' + r.methodLabel + ' · ' + r.taxLabel + ' ' + r.taxShort,
       '· 세전 이자 ' + won(r.grossInterest) + '원 · 세금 ' + won(r.taxAmount) + '원',
@@ -534,7 +534,7 @@
     var c = state.cmp;
     var r = S.compare({ total: c.total, months: c.months, annualRate: c.rate, method: c.method, tax: c.tax });
     var lines = [
-      '2026 예금 vs 적금 비교 (같은 총납입액, 모의 계산)',
+      '2027 예금 vs 적금 비교 (같은 총납입액, 모의 계산)',
       '· 총 ' + wonShort(r.total) + ' · ' + r.months + '개월 · 연 ' + percent(r.annualRate) + ' ' + r.methodLabel +
         ' · ' + r.taxLabel + ' ' + r.taxShort,
       '· 예금(거치) 만기 ' + won(r.lump.maturity) + '원',
@@ -617,7 +617,7 @@
     var g = state.gl;
     var r = S.goal({ target: g.target, months: g.months, annualRate: g.rate, method: g.method, tax: g.tax });
     var lines = [
-      '2026 목돈 역산 (세후 목표, 모의 계산)',
+      '2027 목돈 역산 (세후 목표, 모의 계산)',
       '· 목표 ' + wonShort(r.target) + ' · ' + r.months + '개월 · 연 ' + percent(r.annualRate) + ' ' + r.methodLabel +
         ' · ' + r.taxLabel + ' ' + r.taxShort,
       '· 필요 월 납입액 ' + won(r.monthlyUp) + '원',

@@ -417,7 +417,7 @@
     el.taxAmount.textContent = won(t.tax);
     el.taxResultLabel.textContent = t.input.planned > 0
       ? '예정 손실까지 반영한 양도소득세'
-      : '2026년 양도소득세';
+      : '2027년 양도소득세';
     el.taxSub.textContent = empty
       ? '금액을 넣으면 세금이 바로 계산됩니다'
       : '양도소득금액 ' + wonShort(t.net) + ' · 과세표준 ' + wonShort(t.taxable);
@@ -513,7 +513,7 @@
   function taxShareText() {
     var t = C.calc(opts());
     var lines = [
-      '2026 해외주식 양도소득세 계산 (모의 계산)',
+      '2027 해외주식 양도소득세 계산 (모의 계산)',
       '· 실현 양도차익 ' + won(t.input.gain) + '원 · 양도차손 ' + won(t.input.loss) + '원 · 수수료 ' + won(t.input.fees) + '원',
       '· 확정 양도소득금액 ' + won(t.confirmed.net) + '원',
       '· 연말 매도 예정 손실 ' + won(t.input.planned) + '원',
@@ -640,7 +640,7 @@
   function saveShareText() {
     var t = C.calc(opts());
     var lines = [
-      '2026 해외주식 연말 손익통산 (모의 계산)',
+      '2027 해외주식 연말 손익통산 (모의 계산)',
       '· 확정 양도소득금액 ' + won(t.confirmed.net) + '원 · 확정 세금 ' + won(t.confirmed.tax) + '원',
       '· 실현할 손실 ' + won(t.input.planned) + '원 → 세금 ' + won(t.tax) + '원',
       '· 절세액 ' + won(t.saving) + '원',
@@ -735,7 +735,7 @@
   function giftShareText() {
     var g = C.gift(giftOpts());
     var lines = [
-      '2026 주식 증여 이월과세 비교 (모의 계산)',
+      '2027 주식 증여 이월과세 비교 (모의 계산)',
       '· 증여일 ' + g.input.giftDate + ' · 양도일 ' + g.input.saleDate + ' (' + g.days + '일)',
       '· 증여자 취득가 ' + won(g.input.donorCost) + '원 · 증여재산가액 ' + won(g.input.giftValue) + '원 · 양도가 ' + won(g.input.salePrice) + '원',
       '· 일반 계산 세금 ' + won(g.normal.tax) + '원',

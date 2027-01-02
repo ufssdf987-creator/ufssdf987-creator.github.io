@@ -509,7 +509,7 @@
   function shareText() {
     var dt = D.evaluate(inputs());
     var lines = [
-      '🏦 스트레스 DSR 대출한도 (2026 하반기)',
+      '🏦 스트레스 DSR 대출한도 (2027 상반기)',
       '· ' + (dt.product === 'mortgage' ? '주담대 · ' + (dt.region === 'capital' ? '수도권·규제지역' : '지방') : '신용대출') +
         ' · ' + dt.stress.rateTypeLabel + ' · ' + dt.termYears + '년 · ' + dt.methodLabel,
       '· 연소득 ' + wonShort(dt.income) + ' · 금리 ' + dt.rate.toFixed(2) + '% → 심사 ' + dt.judgeRate.toFixed(2) + '% (+' + dt.appliedAddOn.toFixed(2) + '%p)',

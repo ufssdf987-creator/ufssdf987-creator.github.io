@@ -514,7 +514,7 @@
     var d = r.deductions;
     var inp = r.input;
     var lines = [
-      '🏛️ 상속세 모의계산 (2026)',
+      '🏛️ 상속세 모의계산 (2027)',
       '· 상속재산 ' + wonShort(d.grossEstate) + ' (부동산 ' + wonShort(inp.realEstate) + ' · 금융 ' + wonShort(inp.financial) + ')',
       '· 배우자 ' + (inp.hasSpouse ? '있음' : '없음') + ' · 자녀 ' + inp.children + '명 · 채무 ' + wonShort(inp.debt),
       '· 과세가액 ' + wonShort(d.successionValue) + ' − 상속공제 ' + wonShort(r.deductionTotal) + ' = 과세표준 ' + wonShort(r.taxBase),

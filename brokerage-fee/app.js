@@ -607,7 +607,7 @@
   function saleShareText() {
     var r = S.saleFee(saleInput());
     var head = r.kind === 'presale' ? '분양권' : '매매';
-    return '[복비 계산 2026]\n' + head + ' ' + wonShort(r.amount) + ' → 1인당 상한 ' + won(r.fee) + '원' +
+    return '[복비 계산 2027]\n' + head + ' ' + wonShort(r.amount) + ' → 1인당 상한 ' + won(r.fee) + '원' +
       (r.vat > 0 ? ' + 부가세 ' + won(r.vat) + '원 = ' + won(r.total) + '원' : '') +
       '\n적용 ' + r.bracketLabel + ' ' + pct(r.capRate * 100) +
       (r.capAmount != null ? ' · 한도 ' + won(r.capAmount) + '원' : '') +
@@ -744,7 +744,7 @@
   function leaseShareText() {
     var r = S.leaseFee(leaseInput());
     var head = r.monthly > 0 ? '월세 보증금 ' + wonShort(r.deposit) + ' / 월세 ' + wonShort(r.monthly) : '전세 ' + wonShort(r.deposit);
-    return '[복비 계산 2026]\n' + head + ' → 환산 ' + wonShort(r.amount) +
+    return '[복비 계산 2027]\n' + head + ' → 환산 ' + wonShort(r.amount) +
       (r.used70 ? ' (×70 특례)' : '') +
       '\n1인당 상한 ' + won(r.fee) + '원' + (r.vat > 0 ? ' + 부가세 ' + won(r.vat) + '원 = ' + won(r.total) + '원' : '') +
       '\n적용 ' + r.bracketLabel + ' ' + pct(r.capRate * 100) +
@@ -837,7 +837,7 @@
   function moveShareText() {
     var r = S.movingTotal(moveInput());
     var dealLabel = r.deal === 'sale' ? '매매' : (r.deal === 'monthly' ? '월세' : '전세');
-    var lines = ['[이사 총비용 2026]', dealLabel + ' · ' + r.move.pyeong + '평 · ' + r.move.methodLabel];
+    var lines = ['[이사 총비용 2027]', dealLabel + ' · ' + r.move.pyeong + '평 · ' + r.move.methodLabel];
     r.items.forEach(function (it) {
       lines.push('· ' + it.label + ' ' + (it.min === it.max ? won(it.min) : won(it.min) + '~' + won(it.max)) + '원');
     });

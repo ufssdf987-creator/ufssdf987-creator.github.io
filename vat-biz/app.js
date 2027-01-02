@@ -464,7 +464,7 @@
   function genShareText() {
     var r = S.general(genInput());
     var lines = [
-      '2026 부가가치세 모의 계산(일반과세)',
+      '2027 부가가치세 모의 계산(일반과세)',
       '· 매출 공급가액 ' + won(r.sales) + '원 · 매입 공급가액 ' + won(r.purchases) + '원',
       '· 매출세액 ' + won(r.saleTax) + '원 − 공제 매입세액 ' + won(r.deductible) + '원'
     ];
@@ -594,7 +594,7 @@
   function simShareText() {
     var r = S.simple(simInput());
     var lines = [
-      '2026 간이과세 부가세 모의 계산',
+      '2027 간이과세 부가세 모의 계산',
       '· 업종 ' + r.industryLabel + ' (부가가치율 ' + percent(r.rate * 100, 0) + ')',
       '· 연 매출(공급대가) ' + won(r.sales) + '원 · 세금계산서 매입 ' + won(r.purchases) + '원'
     ];
@@ -701,7 +701,7 @@
     var r = S.compare(cmpInput());
     var name = r.better === 'simple' ? '간이과세' : (r.better === 'general' ? '일반과세' : '차이 없음');
     var lines = [
-      '2026 간이 vs 일반 부가세 비교',
+      '2027 간이 vs 일반 부가세 비교',
       '· 업종 ' + r.industryLabel + ' · 연 매출 ' + won(r.sales) + '원 · 연 매입 ' + won(r.purchases) + '원',
       '· 일반과세 ' + (r.generalRefund > 0 ? '환급 ' : '') + won(r.generalRefund > 0 ? r.generalRefund : r.generalPayable) +
         '원 · 간이과세 ' + won(r.simplePayable) + '원',
@@ -806,7 +806,7 @@
   function yelShareText() {
     var r = S.yellow(yelInput());
     var lines = [
-      '2026 노란우산공제 절세 모의 계산',
+      '2027 노란우산공제 절세 모의 계산',
       '· 연 사업소득금액 ' + won(r.income) + '원 · 연 납입 ' + won(r.payment) + '원',
       '· 소득공제 한도 ' + won(r.limit) + '원 · 인정 공제 ' + won(r.deduction) + '원',
       '· 과세표준 ' + won(r.taxBase) + '원 → ' + won(r.taxBaseAfter) + '원',

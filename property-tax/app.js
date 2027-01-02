@@ -472,7 +472,7 @@
   function acqShareText() {
     var r = S.acquisition(acqInput());
     var lines = [
-      '2026 취득세 모의 계산',
+      '2027 취득세 모의 계산',
       '· 취득가액 ' + wonShort(r.price) + ' · ' + r.houses + '주택 · ' + (r.adjust ? '조정대상지역' : '조정대상지역 아님'),
       '· ' + (r.over85 ? '전용 85㎡ 초과' : '전용 85㎡ 이하') + ' · 세율 ' + percent(r.ratePct, 4),
       '· 취득세 ' + won(r.acq) + '원 · 지방교육세 ' + won(r.edu) + '원 · 농특세 ' + won(r.rural) + '원'
@@ -606,7 +606,7 @@
   function gainShareText() {
     var r = S.transfer(gainInput());
     var lines = [
-      '2026 양도소득세 모의 계산',
+      '2027 양도소득세 모의 계산',
       '· 양도 ' + wonShort(r.sale) + ' · 취득 ' + wonShort(r.buy) + ' · 필요경비 ' + wonShort(r.expenses),
       '· 보유 ' + r.holdMonths + '개월 · 거주 ' + r.liveMonths + '개월 · ' + (r.oneHouse ? '1세대 1주택' : '다주택')
     ];
@@ -719,7 +719,7 @@
   function giftShareText() {
     var r = S.gift(giftInput());
     var lines = [
-      '2026 증여세 모의 계산',
+      '2027 증여세 모의 계산',
       '· 증여재산가액 ' + wonShort(r.amount) + ' · ' + r.relationLabel,
       '· 증여재산공제 ' + won(r.baseDeduction) + '원' + (r.extraDeduction > 0 ? ' + 혼인·출산 공제 ' + won(r.extraDeduction) + '원' : ''),
       '· 과세표준 ' + won(r.taxBase) + '원 · 산출세액 ' + won(r.tax) + '원'

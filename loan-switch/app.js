@@ -482,7 +482,7 @@
   function refiShareText() {
     var r = S.refinance(state.rf);
     var lines = [
-      '2026 대출 갈아타기 손익 (모의 계산)',
+      '2027 대출 갈아타기 손익 (모의 계산)',
       '· 잔액 ' + wonShort(r.balance) + ' · 남은 ' + r.months + '개월 · ' + r.methodLabel,
       '· 금리 연 ' + percent(r.oldRate) + ' → ' + percent(r.newRate) + ' (차이 ' + percent(r.rateGap) + 'p)',
       '· 기존 총 이자 ' + won(r.oldTotalInterest) + '원 → 새 총 이자 ' + won(r.newTotalInterest) + '원',
@@ -643,7 +643,7 @@
       principal: p.principal, exemptionPct: p.exempt,
       startDate: p.startDate, payDate: p.payDate
     });
-    var lines = ['2026 중도상환수수료 (모의 계산)'];
+    var lines = ['2027 중도상환수수료 (모의 계산)'];
     if (!r.valid) {
       lines.push('· ' + (r.reason || '입력값 확인 필요'));
       return lines.join('\n');
@@ -770,7 +770,7 @@
       mode: p.mode, feeRate: p.feeRate, feeRatio: p.feeRatio
     });
     var lines = [
-      '2026 일부 중도상환 손익 (모의 계산)',
+      '2027 일부 중도상환 손익 (모의 계산)',
       '· 잔액 ' + wonShort(r.balance) + ' 중 ' + won(r.repay) + '원 상환 · ' + r.months + '개월 · 연 ' + percent(r.annualRate),
       '· ' + r.modeLabel + ' · 수수료 ' + won(r.fee) + '원',
       '· 이자 절감 ' + won(r.interestSaved) + '원 → 순' + (r.netSaving < 0 ? '손실 ' : '이익 ') + won(Math.abs(r.netSaving)) + '원',
