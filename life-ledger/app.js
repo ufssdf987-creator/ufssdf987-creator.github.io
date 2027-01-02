@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.2.2';
+  var VERSION = '1.2.3';
   var KEY = 'lifeLedger.v1';
   var SIDE_KEY = 'sideLedger.v1';   // 같은 사이트의 /side-ledger/ 저장 키 (읽기 전용)
   var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
@@ -60,7 +60,7 @@
     var t = todayDate();
     return {
       v: 1,
-      settings: { startDay: 1, salary: 0, sideAuto: true, sideStatus: 'paid', lastType: 'expense', lastMethod: 'cash' },
+      settings: { startDay: 1, salary: 0, sideAuto: true, sideStatus: 'paid', lastType: 'expense', lastMethod: 'cash', carryOver: true, openingBalance: 0, carryStartMonth: '' },
       methods: clone(DEFAULT_METHODS),
       cards: clone(DEFAULT_CARDS),
       tags: clone(DEFAULT_TAGS),
@@ -100,6 +100,12 @@
     s.startDay = clampInt(s.startDay, 1, 28, 1);
     s.salary = Math.max(0, Math.round(Number(s.salary) || 0));
     s.sideAuto = s.sideAuto !== false;
+    /* 2027-01-02: 전월 남은 현금 자동 이월 — 예전 저장 데이터에는 값이 없으므로 기본 켜짐으로 안전하게 채웁니다. */
+    s.carryOver = s.carryOver !== false;
+    var ob = Math.round(Number(s.openingBalance) || 0);
+    if (!isFinite(ob) || ob < 0) ob = 0;
+    s.openingBalance = Math.min(1000000000000, ob);
+    s.carryStartMonth = validMonth(s.carryStartMonth) ? String(s.carryStartMonth) : '';
     if (!TYPES[s.lastType]) s.lastType = 'expense';
     s.lastMethod = String(s.lastMethod || 'cash');
     if (['paid', 'confirmed_paid', 'all'].indexOf(s.sideStatus) < 0) s.sideStatus = 'paid';
@@ -409,11 +415,23 @@
     var d = new Date(p.y, p.m - 1 + delta, 1);
     return monthKeyOf(d);
   }
+  function prevMonthKey(mk) { return addMonths(mk, -1); }
+  function nextMonthKey(mk) { return addMonths(mk, 1); }
   function todayISO() { return isoOf(todayDate()); }
 
   function won(n) {
     n = Math.round(Number(n) || 0);
     return n.toLocaleString('ko-KR') + '원';
+  }
+  /* 부호를 붙인 금액 — 이월 현금(+/−)처럼 방향이 중요한 곳에 씁니다. */
+  function signedWon(n) {
+    n = Math.round(Number(n) || 0);
+    return (n > 0 ? '+' : n < 0 ? '-' : '') + Math.abs(n).toLocaleString('ko-KR') + '원';
+  }
+  /* 보고 있는 기간 기준 ‘12월’ 같은 짧은 달 이름(해가 다르면 ‘2026년 12월’) */
+  function monthLabel(mk) {
+    var p = parseMK(mk), q = parseMK(ui.month || mk);
+    return (p.y !== q.y ? p.y + '년 ' : '') + p.m + '월';
   }
   function compact(n) {
     n = Math.round(Number(n) || 0);
@@ -716,7 +734,7 @@
     settleMemo[mk] = { stamp: stamp, val: val };
     return val;
   }
-  function resetSettleMemo() { settleMemo = {}; }
+  function resetSettleMemo() { settleMemo = {}; resetCarryMemo(); }
   /* 이 내역이 체크 항목(카드 대금·고정지출·고정저축)으로 이미 잡혔는지 */
   function settleTx(t) {
     if (!t) return '';
@@ -992,16 +1010,20 @@
     return '';
   }
 
-  /* /side-ledger/ 실수령 수입 읽기 (같은 출처의 localStorage) */
+  /* /side-ledger/ 실수령 수입 읽기 (같은 출처의 localStorage) — 이월 계산에서 달마다 다시 부르므로 원문이 같으면 파싱 결과를 재사용합니다. */
+  var sideRawMemo = { raw: null, data: null };
   function readSide() {
     var raw = null;
     try { raw = localStorage.getItem(SIDE_KEY); } catch (e) { return null; }
     if (!raw) return null;
+    if (sideRawMemo.raw === raw) return sideRawMemo.data;
+    var parsed = null;
     try {
       var d = JSON.parse(raw);
-      if (!d || !Array.isArray(d.entries)) return null;
-      return d;
-    } catch (e) { return null; }
+      if (d && Array.isArray(d.entries)) parsed = d;
+    } catch (e) { parsed = null; }
+    sideRawMemo = { raw: raw, data: parsed };
+    return parsed;
   }
   function normRate(v) {
     var n = Number(v);
@@ -1104,7 +1126,8 @@
     return s.indexOf('월급') >= 0 || s.indexOf('급여') >= 0;
   }
 
-  function totals(mk) {
+  /* 기간 하나의 현금 계산(이월 전). 전월 이월은 아래 totals()에서 더합니다. */
+  function baseTotals(mk) {
     var fixedItemsList = fixedIn(mk);
     var fixed = fixedItemsList.reduce(function (a, f) { return a + f.amount; }, 0);
     var fixedSavingItems = fixedSavingsIn(mk);
@@ -1180,6 +1203,135 @@
       savingGoalPct: savingGoal > 0 ? (saving / savingGoal) * 100 : 0,
       budget: variableBudget(mk)
     };
+  }
+
+  /* ── 전월 남은 현금 자동 이월 ──────────────────────────
+     이번 기간의 ‘실제 남은 현금’ = 전월 이월(carryIn) + 수입 − 즉시 출금 − 저축.
+     carryIn은 재귀 호출 없이, 가장 이른 ‘현금 기록이 있는 달’부터 직전 기간까지
+     for 문으로 한 달씩 차례로 monthBalance(수입 − 즉시 출금 − 저축)를 누적해 구합니다.
+     · 신용카드 사용만 있는 달은 통장에서 돈이 아직 나가지 않았으므로 이월 사슬에 넣지 않습니다.
+       그 사용액은 다음 달 ‘전월 카드 대금’에서 한 번만 빠지므로 이중 집계도 없습니다.
+     · 기록이 전혀 없는 빈 달은 건너뜁니다 — 설정 월급이 빈 과거 달까지 가짜로 쌓이지 않게.
+     · 설정의 carryOver=false면 이월 0, carryStartMonth·openingBalance로 시작점을 직접 정할 수 있습니다. */
+  var carryMemo = null;
+  function resetCarryMemo() { carryMemo = null; }
+  function carryCache() {
+    if (!carryMemo) carryMemo = { active: {}, base: {}, carry: {}, autoStartReady: false, autoStart: '' };
+    return carryMemo;
+  }
+
+  /* 이 기간에 통장이 실제로 움직인(즉시 출금·입금·저축·체크 완료) 기록이 있는지 */
+  function hasCashActivity(mk) {
+    for (var i = 0; i < state.tx.length; i++) {
+      var t = state.tx[i];
+      if (!t || !dateInPeriod(t.date, mk)) continue;
+      if (t.type === 'income' || t.type === 'saving') return true;
+      if (t.type === 'expense' && !isDeferred(t.methodId)) return true;   // 현금·체크카드·계좌이체는 바로 출금
+    }
+    function anyTrue(row) {
+      if (!row || typeof row !== 'object') return false;
+      for (var k in row) { if (row[k]) return true; }
+      return false;
+    }
+    function anyAmt(row) {
+      if (!row || typeof row !== 'object') return false;
+      for (var k in row) { if (Number(row[k]) > 0) return true; }
+      return false;
+    }
+    function anyOv(row) {
+      if (!row || typeof row !== 'object') return false;
+      for (var k in row) {
+        var o = row[k];
+        if (o && (o.skip || Object.prototype.hasOwnProperty.call(o, 'amount'))) return true;
+      }
+      return false;
+    }
+    if (anyTrue(state.fixedPaid[mk])) return true;
+    if (anyTrue(state.cardPaid[mk])) return true;
+    if (anyAmt(state.cardAdjust[mk])) return true;
+    if (anyOv(state.fixedOverrides[mk])) return true;
+    if (sideIncome(mk).amount > 0) return true;
+    return false;
+  }
+
+  /* 자동 시작월 — 현금 기록이 있는 가장 이른 기간 */
+  function autoCarryStart() {
+    var c = carryCache();
+    if (c.autoStartReady) return c.autoStart;
+    var cand = {};
+    state.tx.forEach(function (t) { if (t && validDate(t.date)) cand[periodMkOf(t.date)] = 1; });
+    [state.fixedPaid, state.cardPaid, state.cardAdjust, state.fixedOverrides].forEach(function (map) {
+      Object.keys(map || {}).forEach(function (mk) { if (validMonth(mk)) cand[mk] = 1; });
+    });
+    if (state.settings.sideAuto) {
+      var side = readSide();
+      if (side) {
+        (side.entries || []).forEach(function (e) {
+          if (!e) return;
+          var d = (e.paidDate && validDate(e.paidDate)) ? e.paidDate : e.date;
+          if (validDate(d)) cand[periodMkOf(d)] = 1;
+        });
+        (side.payouts || []).forEach(function (p) { if (p && validDate(p.date)) cand[periodMkOf(p.date)] = 1; });
+      }
+    }
+    var keys = Object.keys(cand).sort();
+    var start = '';
+    for (var i = 0; i < keys.length; i++) {
+      if (hasCashActivity(keys[i])) { start = keys[i]; break; }
+    }
+    c.autoStart = start;
+    c.autoStartReady = true;
+    return start;
+  }
+
+  /* mk 기간으로 넘어오는 전월 이월액 */
+  function carryInfo(mk) {
+    var c = carryCache();
+    if (c.carry[mk]) return c.carry[mk];
+    var s = state.settings;
+    var open = Math.round(Number(s.openingBalance) || 0);
+    if (!isFinite(open) || open < 0) open = 0;
+    var res;
+    if (!s.carryOver) {
+      res = { on: false, amount: 0, start: '', open: 0, first: false, before: false, months: 0, fromMk: '' };
+    } else {
+      var start = validMonth(s.carryStartMonth) ? s.carryStartMonth : autoCarryStart();
+      if (!start) {
+        /* 기록이 하나도 없는 첫 사용 — 이번 달이 시작 달입니다. */
+        res = { on: true, amount: open, start: mk, open: open, first: true, before: false, months: 0, fromMk: '' };
+      } else if (mk < start) {
+        res = { on: true, amount: 0, start: start, open: 0, first: false, before: true, months: 0, fromMk: '' };
+      } else if (mk === start) {
+        res = { on: true, amount: open, start: start, open: open, first: true, before: false, months: 0, fromMk: '' };
+      } else {
+        var total = open, months = 0, cur = start, guard = 0, fromMk = '';
+        while (cur < mk && guard < 600) {
+          if (c.active[cur] === undefined) c.active[cur] = hasCashActivity(cur);
+          if (c.active[cur]) { total += baseTotals(cur).remaining; months++; fromMk = cur; }
+          cur = nextMonthKey(cur);
+          guard++;
+        }
+        res = { on: true, amount: total, start: start, open: open, first: false, before: false, months: months, fromMk: fromMk };
+      }
+    }
+    c.carry[mk] = res;
+    return res;
+  }
+
+  /* 이번 기간 합계 — 여기에 전월 이월을 더해 ‘실제 남은 현금’을 만듭니다. */
+  function totals(mk) {
+    var c = carryCache();
+    var base = c.base[mk] || (c.base[mk] = baseTotals(mk));
+    var carry = carryInfo(mk);
+    var out = Object.assign({}, base);
+    out.baseRemaining = base.remaining;
+    out.carryIn = carry.amount;
+    out.carry = carry;
+    if (carry.amount) {
+      out.remaining = base.remaining + carry.amount;
+      out.remainingAfter = base.remainingAfter + carry.amount;
+    }
+    return out;
   }
 
   /* ── 금액 행 HTML ─────────────────────────────────── */
@@ -1282,6 +1434,7 @@
 
   /* ── 요약 ─────────────────────────────────────────── */
   function renderSummary() {
+    resetCarryMemo();   /* 화면을 그릴 때마다 이월·기본 합계를 새로 계산합니다. */
     var mk = ui.month;
     var T = totals(mk);
 
@@ -1289,8 +1442,9 @@
     var neg = T.remaining < 0;
     $('sumRemain').textContent = (neg ? '-' : '') + Math.abs(Math.round(T.remaining)).toLocaleString('ko-KR');
     $('sumRemain').parentNode.classList.toggle('is-neg', neg);
-    $('sumSub').textContent = (T.income > 0 || T.expense > 0)
-      ? '수입 ' + won(T.income) + ' − 현금·체크 지출 ' + won(T.varCash + T.varCheck) + ' − 출금 완료 ' + won(T.fixedInstantPaid + T.bills.paidTotal) + ' − 저축 ' + won(T.savingNow)
+    $('sumSub').textContent = (T.income > 0 || T.expense > 0 || T.carryIn !== 0)
+      ? (T.carryIn !== 0 ? '전월 이월 ' + signedWon(T.carryIn) + ' + ' : '')
+        + '수입 ' + won(T.income) + ' − 현금·체크 지출 ' + won(T.varCash + T.varCheck) + ' − 출금 완료 ' + won(T.fixedInstantPaid + T.bills.paidTotal) + ' − 저축 ' + won(T.savingNow)
       : '본업 월급이나 수입을 넣으면 이번 기간에 실제로 남는 현금이 나옵니다.';
     var planBits = [];
     if (T.fixedInstantUnpaid > 0) planBits.push('고정지출 ' + won(T.fixedInstantUnpaid));
@@ -1336,6 +1490,17 @@
     $('sumCashOut').textContent = won(T.cashOutNow);
     $('sumCashOutSub').textContent = '지금까지 실제로 나간 돈 · 예정 ' + won(T.cashOutPlanned) + '은 아직 통장에 있습니다';
     var cash = '';
+    if (T.carry && T.carry.on) {
+      var cy = T.carry;
+      var fromLabel = monthLabel(cy.fromMk || prevMonthKey(mk));
+      var carrySub;
+      if (T.carryIn > 0) carrySub = fromLabel + ' 남은 현금에서 넘어옴' + (cy.open ? ' · 시작 잔액 포함' : '');
+      else if (T.carryIn < 0) carrySub = fromLabel + ' 마이너스 이월' + (cy.open ? ' · 시작 잔액 포함' : '');
+      else if (cy.before) carrySub = '이월 시작월 ' + cy.start + ' 이전';
+      else if (cy.first) carrySub = cy.open ? '시작 잔액 0원' : '첫 달이라 이월 없음';
+      else carrySub = '전월 남은 현금 0원';
+      cash += '<li class="cash-row is-carry' + (T.carryIn < 0 ? ' is-neg' : '') + (T.carryIn === 0 ? ' is-zero' : '') + '"><div>전월 이월 현금<small>' + escapeHtml(carrySub) + '</small></div><b>' + signedWon(T.carryIn) + '</b></li>';
+    }
     cash += '<li class="cash-row"><div>현금·계좌이체 변동 지출<small>바로 나가는 돈</small></div><b>' + won(T.varCash) + '</b></li>';
     cash += '<li class="cash-row"><div>체크카드 변동 지출<small>바로 나가는 돈</small></div><b>' + won(T.varCheck) + '</b></li>';
     if (T.fixedInstantPaid || T.fixedInstantUnpaid) {
@@ -2131,6 +2296,12 @@
     if ($('setSalary').value !== formatAmount(s.salary)) $('setSalary').value = formatAmount(s.salary);
     $('setSideAuto').checked = !!s.sideAuto;
     $('setSideStatus').value = s.sideStatus;
+    if ($('setCarryOver')) $('setCarryOver').checked = s.carryOver !== false;
+    if ($('setCarryStartMonth')) $('setCarryStartMonth').value = s.carryStartMonth || '';
+    if ($('setOpeningBalance')) {
+      var obText = s.openingBalance > 0 ? formatAmount(s.openingBalance) : '';
+      if ($('setOpeningBalance').value !== obText) $('setOpeningBalance').value = obText;
+    }
 
     $('methodCount').textContent = state.methods.length + '개';
     $('methodList').innerHTML = state.methods.map(function (m) {
@@ -4144,6 +4315,25 @@
       state.settings.sideStatus = this.value;
       render();
     });
+    $('setCarryOver').addEventListener('change', function () {
+      state.settings.carryOver = this.checked;
+      render();
+      toast(state.settings.carryOver ? '전월 남은 현금 이월을 켰습니다. 지난달 남은 현금이 이번 달로 넘어옵니다.' : '전월 남은 현금 이월을 껐습니다. 이번 달 수입·지출만으로 계산합니다.');
+    });
+    $('setCarryStartMonth').addEventListener('change', function () {
+      var v = String(this.value || '').trim();
+      state.settings.carryStartMonth = validMonth(v) ? v : '';
+      if (v && !validMonth(v)) this.value = '';
+      render();
+      toast(state.settings.carryStartMonth ? '이월 시작월을 ' + state.settings.carryStartMonth + '(으)로 정했습니다.' : '이월 시작월을 자동(첫 현금 기록 달)으로 되돌렸습니다.');
+    });
+    $('setOpeningBalance').addEventListener('change', function () {
+      var v = Math.min(1000000000000, parseAmount(this.value));
+      state.settings.openingBalance = v;
+      this.value = v > 0 ? formatAmount(v) : '';
+      render();
+      toast(v > 0 ? '이월 시작 잔액을 ' + won(v) + '으로 저장했습니다.' : '이월 시작 잔액을 비웠습니다(0원부터).');
+    });
 
     $('methodForm').addEventListener('submit', function (ev) {
       ev.preventDefault();
@@ -4538,9 +4728,10 @@
     lines.push('📒 ' + p.y + '년 ' + p.m + '월 생활 가계부 결산');
     lines.push('(' + rangeLabel + ' · ' + periodDays(mk) + '일)');
     lines.push('');
-    if (!T.income && !T.expense && !T.saving) {
+    if (!T.income && !T.expense && !T.saving && !T.carryIn) {
       lines.push('▪ 아직 이번 기간 기록이 없습니다.');
     } else {
+      if (T.carryIn) lines.push('▪ 전월 이월 현금 ' + signedWon(T.carryIn));
       lines.push('▪ 실제 남은 현금 ' + won(T.remaining)
         + (T.cashOutPlanned > 0 ? ' (예정 출금 반영 후 ' + won(T.remainingAfter) + ')' : ''));
       lines.push('▪ 수입 ' + won(T.income) + ' / 지출 ' + won(T.expense));
@@ -4645,6 +4836,11 @@
     fitFont(g, remainText, W - X * 2, 92, 'bold', SANS);
     g.fillStyle = T.remaining < 0 ? '#D97757' : '#E4CDA0';
     g.fillText(remainText, X, 452);
+    if (T.carryIn) {
+      g.fillStyle = '#A39A8E';
+      g.font = '24px ' + SANS;
+      g.fillText('전월 이월 ' + signedWon(T.carryIn) + ' 포함', X, 498);
+    }
 
     var cols = [
       { label: '수입', value: won(T.income), color: '#F2EDE4' },
@@ -4915,6 +5111,7 @@
 
     attachMoneyFormat($('inAmount'));
     attachMoneyFormat($('setSalary'));
+    attachMoneyFormat($('setOpeningBalance'));
     attachMoneyFormat($('budgetInput'));
     $('inDate').value = todayISO();
     syncAddForm();

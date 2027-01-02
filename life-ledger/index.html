@@ -82,6 +82,7 @@
     "연도·월·윤년·요일·주차를 자동 계산하는 무지출 Day 달력",
     "급여일 등 가계부 시작일(1~28일) 설정과 기간 자동 산출",
     "본업 급여·부업 자동 연동·기타 수입 합산과 저축률 계산",
+    "전월 남은 현금 자동 이월(시작월·시작 잔액 설정)",
     "고정비/비고정비 분리와 지난달 고정비 불러오기",
     "주간 예산 대비 지출 추이와 잔액 표시",
     "결제수단·태그별 집계와 대분류별 월 목표 게이지",
@@ -91,7 +92,7 @@
   "author": { "@type": "Person", "name": "이안이아빠", "url": "https://ufssdf987-creator.github.io/about/" },
   "publisher": { "@type": "Person", "name": "이안이아빠", "url": "https://ufssdf987-creator.github.io/about/" },
   "isPartOf": { "@type": "WebSite", "name": "이안이아빠 생활 계산기", "url": "https://ufssdf987-creator.github.io/" },
-  "dateModified": "2026-12-22"
+  "dateModified": "2027-01-02"
 }
 </script>
 <script type="application/ld+json">
@@ -458,14 +459,14 @@
         <p class="flow-total-sub" id="sumCashOutSub">당월 즉시 출금 + 전월 신용카드 대금</p>
         <ul class="cash-list" id="cashList"></ul>
         <div class="cash-left">
-          <span>지금 통장 남은 현금 <small>수입 − 나간 돈 − 저축</small></span>
+          <span>지금 통장 남은 현금 <small>이월 + 수입 − 나간 돈 − 저축</small></span>
           <strong class="mono" id="cashLeft">0원</strong>
         </div>
         <div class="cash-left is-after">
           <span>예정 출금까지 내면 <small>미체크 고정지출·카드 대금·고정저축 반영</small></span>
           <strong class="mono" id="cashAfter">0원</strong>
         </div>
-        <p class="fine">전월 신용카드 대금은 지난달 소비라서 이번 달 소비 합계에 다시 넣지 않습니다. ‘신용카드 대금’으로 입력한 실제 청구액은 이 영역에서만 한 번 빠집니다. 저축 이체는 자산으로 옮기는 돈이라 출금 합계와 따로 계산합니다.</p>
+        <p class="fine">전월 신용카드 대금은 지난달 소비라서 이번 달 소비 합계에 다시 넣지 않습니다. ‘신용카드 대금’으로 입력한 실제 청구액은 이 영역에서만 한 번 빠집니다. 저축 이체는 자산으로 옮기는 돈이라 출금 합계와 따로 계산합니다. 전월에 남은 현금은 <b>전월 이월 현금</b>으로 자동 이월되며, 설정의 <b>전월 남은 현금 이월</b>에서 끄거나 시작월·시작 잔액을 정할 수 있습니다.</p>
       </section>
 
       <section class="card fixed-check-card" id="fixedCheckCard">
@@ -758,6 +759,26 @@
         </label>
         <p class="fine">매 기간 수입에 자동으로 들어갑니다. 수입 기록의 소분류가 ‘월급·급여’인 건도 본업 급여로 함께 합산합니다.</p>
         <div class="field">
+          <span>전월 남은 현금 이월</span>
+          <label class="switch-row">
+            <input type="checkbox" id="setCarryOver">
+            <span>이번 기간에 남은 현금을 다음 기간 통장 가용액으로 넘김</span>
+          </label>
+        </div>
+        <p class="fine">이월을 켜면 <b>전월 남은 현금</b>이 이번 기간 ‘실제 남은 현금’과 <b>지금 통장 남은 현금</b>에 더해집니다. 신용카드 사용만 있는 달은 통장 출금이 없어 이월에 넣지 않고(다음 달 카드 대금으로 한 번만 빠짐), 기록이 없는 빈 달은 건너뜁니다.</p>
+        <label class="field">
+          <span>이월 시작월 (선택)</span>
+          <input type="month" id="setCarryStartMonth" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>이월 시작 잔액 (선택)</span>
+          <span class="money-field">
+            <input type="text" id="setOpeningBalance" inputmode="numeric" autocomplete="off" placeholder="예: 500,000">
+            <span class="money-unit" aria-hidden="true">원</span>
+          </span>
+        </label>
+        <p class="fine">시작월을 비우면 <b>현금 기록이 처음 있는 달</b>부터 자동으로 계산합니다. 시작 잔액은 그 시작월을 시작할 때 통장에 이미 있던 돈으로, 비워 두면 0원부터 쌓입니다.</p>
+        <div class="field">
           <span>부업 자동 연동</span>
           <label class="switch-row">
             <input type="checkbox" id="setSideAuto">
@@ -859,6 +880,10 @@
         <details class="faq">
           <summary>부업 가계부 수입은 어떻게 합산되나요?</summary>
           <p>같은 사이트의 부업·N잡 수입 가계부(/side-ledger/)에 기록한 이번 기간의 수입을 읽어와 더합니다. 세율 0%·2.2%·3.3%·8.8%를 뺀 현금 실수령만 쓰고, 환불 처리한 건과 제품협찬(현물)은 빠집니다. 확정·입금완료를 기본으로 더하며 설정에서 입금완료만 또는 예정 포함 전체로 바꿀 수 있습니다. 자동 연동은 끌 수 있습니다.</p>
+        </details>
+        <details class="faq">
+          <summary>전월 남은 현금 이월은 어떻게 계산되나요?</summary>
+          <p>이번 기간의 ‘실제 남은 현금’은 전월 이월 현금 + 수입 − 즉시 출금 − 저축입니다. 전월 이월 현금은 현금 기록이 처음 있는 달부터 직전 기간까지, 달마다 (수입 − 즉시 출금 − 저축)을 차례로 더해 구합니다. 신용카드 사용만 있는 달은 통장에서 돈이 아직 나가지 않으므로 이월에 넣지 않고, 그 사용액은 다음 달 전월 카드 대금으로 한 번만 빠집니다. 기록이 전혀 없는 빈 달도 건너뜁니다. 설정에서 이월을 끄거나 이월 시작월·이월 시작 잔액을 직접 정할 수 있습니다.</p>
         </details>
         <details class="faq">
           <summary>고정지출은 어떻게 관리하나요?</summary>
