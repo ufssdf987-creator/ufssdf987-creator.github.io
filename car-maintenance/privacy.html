@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개인정보처리방침 — 자동차 소모품 교체 주기 계산기·정비 기록장</title>
+<meta name="description" content="자동차 소모품 교체 주기 계산기·정비 기록장(/car-maintenance/)의 개인정보처리방침입니다. 누적 주행거리·정비 이력 같은 입력값은 이 기기의 브라우저에만 저장되며 서버로 전송되지 않습니다.">
+<meta name="theme-color" content="#141311">
+<meta name="robots" content="index,follow">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .doc { max-width: 680px; margin: 0 auto; padding: 28px 18px 60px; }
+  .doc h1 { font-size: 24px; font-weight: 600; letter-spacing: -.02em; margin: 8px 0 4px; font-family: var(--serif); }
+  .doc h2 { font-size: 15px; font-weight: 700; margin: 22px 0 6px; color: var(--ink); }
+  .doc p, .doc li { font-size: 13px; line-height: 1.75; color: var(--muted); }
+  .doc ul { list-style: disc; padding-left: 18px; margin: 6px 0; }
+  .doc li { margin: 4px 0; }
+  .doc a { color: var(--brand); }
+  .doc-meta { font-size: 12px; color: var(--muted-2); margin-bottom: 18px; }
+  .doc-back { font-size: 13px; font-weight: 700; }
+  .doc-back a { text-decoration: none; }
+  .doc-note {
+    margin-top: 26px; padding: 12px 14px;
+    border: 1px solid var(--line); border-radius: 12px;
+    background: var(--card-2);
+  }
+</style>
+</head>
+<body>
+<main class="doc">
+  <p class="doc-back"><a href="./">← 자동차 소모품 교체 주기 계산기·정비 기록장으로 돌아가기</a></p>
+  <h1>개인정보처리방침</h1>
+  <p class="doc-meta">시행일 2027년 1월 1일</p>
+
+  「자동차 소모품 교체 주기 계산기·정비 기록장」 (이하 “이 앱”)은 차량의 연료·주행거리로 소모품 교체 시기와 예상 비용을 계산하고 정비 이력을 기록하는 도구입니다. 이 앱은 회원가입·로그인이 없고, 이용자가 입력한 내용은 <strong>이용자의 기기(브라우저) 안에만</strong> 저장됩니다.
+
+  <h2>1. 수집하지 않는 정보</h2>
+  <p>이 앱은 성명, 주민등록번호, 휴대전화번호, 이메일 주소, 카드 번호·계좌번호·결제 수단 정보, 주소 등 개인을 식별할 수 있는 정보를 <strong>수집하지 않습니다</strong>. 입력값을 서버로 전송하거나 운영자가 보관하는 기능도 없습니다.</p>
+
+  <h2>2. 기기 안에 저장되는 내용</h2>
+  <ul>
+    <li>정비 이력: 정비 날짜, 소모품 이름, 주행거리(km), 비용(원), 메모, 저장 시각, 기기 안에서만 쓰는 임의의 번호</li>
+    <li>차량 정보: 연료 구분(가솔린·디젤·하이브리드·전기차), 국산차·수입차 구분, 주행 조건(일반·가혹), 누적 주행거리, 월평균 주행거리</li>
+    <li>소모품별 마지막 교체 정보: 마지막 교체 주행거리(km)와 날짜</li>
+    <li>화면 설정: 다크·라이트 테마 선택</li>
+  </ul>
+  <p>이 값들은 브라우저의 로컬 저장소(localStorage, 키 이름 carMaintenance.v1)에만 보관됩니다. 이용자가 브라우저 데이터를 지우거나 이 앱의 ‘전체 초기화’를 누르면 함께 사라지며, 운영자는 열람할 수 없습니다.</p>
+
+  <h2>3. 입력값의 성격과 주의</h2>
+  <p>정비 이력에 적는 날짜·주행거리·비용·메모와 차량 정보는 개인을 식별하지 않을 수 있지만, 차량 운행 습관과 정비 이력을 알 수 있는 생활 기록입니다. 이 앱은 그러한 값을 어떤 서버·클라우드·광고 사업자에게도 보내지 않으며, 기기 밖으로 나가는 경로는 이용자가 직접 누르는 ‘CSV 내보내기’, ‘JSON 내보내기’뿐입니다. 다만 내보낸 파일은 이용자가 다른 앱·메신저·클라우드에 올릴 수 있으므로, 공유 범위는 이용자가 직접 정하게 됩니다.</p>
+
+  <h2>4. 참고용 계산·기록 도구이며 정비소 점검을 대신하지 않습니다</h2>
+  <p>이 앱은 일반 제조사 매뉴얼 평균치와 시중 정비 시세를 바탕으로 소모품 교체 주기·남은 km·예상 교체일·예상 비용을 계산하는 <strong>참고용 생활 기록 도구</strong>입니다. 차종·주행환경·부품 등급·정비소에 따라 실제 주기와 비용은 달라질 수 있으므로, 정확한 주기와 작업은 본인 차량 취급설명서와 정비소에서 확인하세요. 이 앱은 차량 고장이나 안전 문제를 진단·치료하지 않으며 정비소 점검을 대신하지 않습니다. 경고등이 켜지거나 소음·진동·냄새가 느껴지면 가까운 정비소나 서비스센터에서 점검받으세요.</p>
+
+  <h2>5. 쿠키 및 광고</h2>
+  <p>이 앱은 Google AdSense를 통해 광고를 표시할 수 있습니다. Google을 비롯한 제3자 광고 사업자는 쿠키를 사용하여 이용자가 이 사이트 또는 다른 사이트를 방문한 기록에 기반한 광고를 제공할 수 있습니다.</p>
+  <ul>
+    <li>Google의 광고 쿠키 사용에 대한 자세한 내용과 거부 방법은 <a href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noopener">Google 광고 정책</a>에서 확인할 수 있습니다.</li>
+    <li>이용자는 <a href="https://www.google.com/settings/ads?hl=ko" target="_blank" rel="noopener">Google 광고 설정</a>에서 맞춤 광고를 끌 수 있습니다.</li>
+    <li>광고 차단 도구를 사용하거나 쿠키를 거부해도 소모품 교체 주기 계산과 정비 이력 기록장 기능은 그대로 이용할 수 있습니다.</li>
+  </ul>
+
+  <h2>6. 제휴 링크</h2>
+  <p>이 앱에는 쿠팡 파트너스 등 제휴 링크가 포함될 수 있습니다. 쿠팡 파트너스 링크에는 운영자의 추적 코드(lptag)가 붙어 있으며, 링크를 눌러 상품을 구매하면 운영자가 일정액의 수수료를 받을 수 있습니다. 이용자가 지불하는 금액은 달라지지 않습니다. 제휴 링크를 누르면 쿠팡의 쿠키가 사용될 수 있고, 이 앱은 구매 내역을 받지 않습니다.</p>
+
+  <h2>7. 외부 링크</h2>
+  <p>이 앱에는 기관 사이트로 연결되는 외부 링크가 없습니다. ‘함께 많이 쓰는 계산기’ 카드는 이 사이트 안의 다른 계산기로 연결됩니다. 제휴 링크는 6항, 운영 블로그는 13항을 따릅니다.</p>
+
+  <h2>8. 접속 기록</h2>
+  <p>이 앱은 자체적으로 접속 로그를 수집·보관하지 않습니다. 다만 호스팅 사업자(예: GitHub Pages), 방문 통계 도구(Google Analytics), 광고 사업자가 서비스 운영을 위해 접속 정보(IP 주소, 브라우저 정보, 방문 페이지 등)를 처리할 수 있으며, 이는 각 사업자의 개인정보처리방침을 따릅니다. 이러한 접속 정보에는 이 앱에 입력한 주행거리·정비 이력·메모가 포함되지 않습니다.</p>
+
+  <h2>9. 백업 파일</h2>
+  <p>‘JSON 내보내기’와 ‘CSV 내보내기’는 이용자가 버튼을 누를 때만 이 기기에서 파일을 만들어 내려받으며, 어디에도 자동 전송하지 않습니다. 백업 파일과 CSV에는 정비 이력(날짜·소모품·주행거리·비용·메모)과 차량 정보·마지막 교체 입력이 들어 있으므로 다른 사람과 공유하거나 공공장소 기기에 두지 않도록 주의해 주세요.</p>
+
+  <h2>10. 아동의 개인정보</h2>
+  <p>이 앱은 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 수집하지 않습니다. 보호자가 자녀의 차량 정비 이력을 남기더라도 그 내용은 보호자 기기의 브라우저에만 저장됩니다.</p>
+
+  <h2>11. 이용자의 권리</h2>
+  <p>브라우저 설정에서 저장된 데이터를 언제든지 삭제할 수 있습니다. 앱의 ‘데이터 관리 · 내보내기’에서 JSON·CSV로 내려받거나 ‘전체 초기화’로 모든 정비 이력과 차량 정보·마지막 교체 입력을 지울 수도 있습니다. 하나만 지우려면 정비 이력 목록에서 해당 기록의 ‘✕ 삭제’를 누르면 됩니다.</p>
+
+  <h2>12. 고지의 의무</h2>
+  <p>이 방침의 내용이 변경되면 이 페이지에 게시합니다. 중요한 변경이 있는 경우 시행일을 함께 표시합니다.</p>
+
+  <h2>13. 문의</h2>
+  <p>이 앱과 관련한 문의는 운영 블로그(<a href="https://blog.naver.com/ufssdf987" target="_blank" rel="noopener">이안이아빠의 공간</a>) 댓글로 남겨 주세요.</p>
+
+  <p class="doc-note">계산 안내: 남은 km = 마지막 교체 주행거리 + 교체 주기 − 현재 누적 주행거리입니다. 예상 교체일은 마지막 교체 날짜 + 교체 주기(개월, 달력 기준)와 오늘 + 남은 km ÷ 월평균 주행거리 × 30.4375일 중 더 먼저 오는 날짜이며, 남은 km가 0 이하이거나 예상 교체일이 오늘 이전·당일이면 🔴 교체 시급, 남은 km가 교체 주기의 10% 이내이거나 예상 교체일까지 30일 이내이면 🟡 곧 점검, 그 밖에는 🟢 여유로 표시합니다. 교체 주기는 일반 제조사 매뉴얼 평균치 기준이며 차종·주행환경에 따라 다릅니다. 정확한 주기는 본인 차량 취급설명서를 확인하세요.</p>
+</main>
+</body>
+</html>
