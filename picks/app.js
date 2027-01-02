@@ -9,7 +9,7 @@
   var DEALS_URL = '../deals/deals.json';
   var state = {
     picks: null, deals: null,
-    view: 'picks', filter: '전체', query: '', pending: ''
+    view: 'picks', filter: '전체', situation: '전체', query: '', pending: ''
   };
   var DEFAULT_HERO = { title: '', lead: '' };
 
@@ -190,15 +190,55 @@
 
   function renderChips() {
     var box = $('filterChips');
+    var all = currentItems();
+    var counts = {};
+    all.forEach(function (it) { if (it.category) counts[it.category] = (counts[it.category] || 0) + 1; });
     box.innerHTML = categories().map(function (c) {
-      return '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="' + (c === state.filter) + '">' + esc(c) + '</button>';
+      var n = c === '전체' ? all.length : (counts[c] || 0);
+      return '<button type="button" class="chip' + (n ? '' : ' chip-empty') + '" data-cat="' + esc(c) + '" aria-pressed="' + (c === state.filter) + '">' + esc(c) +
+        '<span class="chip-n" aria-hidden="true">' + n + '</span></button>';
     }).join('');
+    renderSituationChips();
+  }
+
+  /* 상황별 칩(겨울나기·집안일·아이방 …) — picks.json 의 items[].situations 에서 만듭니다. 핫딜 탭에서는 숨김 */
+  function situationList() {
+    var p = state.picks || {};
+    var base = (p.situations || []).slice();
+    (p.items || []).forEach(function (it) {
+      (it.situations || []).forEach(function (s) { if (base.indexOf(s) < 0) base.push(s); });
+    });
+    return base;
+  }
+
+  function renderSituationChips() {
+    var box = $('situationChips');
+    if (!box) return;
+    var list = isDeals() ? [] : situationList();
+    if (!list.length) {
+      box.hidden = true;
+      box.innerHTML = '';
+      return;
+    }
+    var items = (state.picks && state.picks.items) || [];
+    var counts = {};
+    items.forEach(function (it) {
+      (it.situations || []).forEach(function (s) { counts[s] = (counts[s] || 0) + 1; });
+    });
+    box.hidden = false;
+    box.innerHTML = '<span class="sits-label" aria-hidden="true">상황별</span>' +
+      ['전체'].concat(list).map(function (s) {
+        var n = s === '전체' ? items.length : (counts[s] || 0);
+        return '<button type="button" class="chip sit-chip' + (n ? '' : ' chip-empty') + '" data-sit="' + esc(s) + '" aria-pressed="' + (s === state.situation) + '">' + esc(s) +
+          '<span class="chip-n" aria-hidden="true">' + n + '</span></button>';
+      }).join('');
   }
 
   function visible() {
     var toks = tokens(state.query);
     return currentItems().filter(function (it) {
       if (state.filter !== '전체' && it.category !== state.filter) return false;
+      if (!isDeals() && state.situation !== '전체' && (it.situations || []).indexOf(state.situation) < 0) return false;
       return isDeals() ? dealMatches(it, toks) : matches(it, pickPlatform(it), toks);
     });
   }
@@ -231,30 +271,40 @@
         ? list.map(dealCardHtml).join('')
         : list.map(pickCardHtml).join('');
       var catPart = state.filter === '전체' ? '' : '‘' + state.filter + '’ ';
+      var sitPart = (!dealView && state.situation !== '전체') ? '‘' + state.situation + '’ ' : '';
       if (q) {
-        meta.textContent = '‘' + q + '’ ' + catPart + '검색 결과 ' + list.length + '개';
-      } else if (state.filter === '전체') {
+        meta.textContent = '‘' + q + '’ ' + catPart + sitPart + '검색 결과 ' + list.length + '개';
+      } else if (state.filter === '전체' && (dealView || state.situation === '전체')) {
         meta.textContent = dealView
           ? '전체 ' + list.length + '개 · 오늘 쓰기 좋은 순서입니다.'
           : '전체 ' + list.length + '개 · 영상에서 소개한 순서대로입니다.';
       } else {
-        meta.textContent = state.filter + ' ' + list.length + '개';
+        meta.textContent = catPart + sitPart + list.length + '개';
       }
     } else {
       var title, sub;
-      if (q && state.filter !== '전체') {
-        title = '‘' + q + '’ · ‘' + state.filter + '’에서 맞는 ' + noun + '이 없어요.';
-        sub = '‘' + state.filter + '’ 카테고리 안에서만 찾았습니다. 카테고리를 ‘전체’로 바꾸면 다른 곳에서 찾힐 수 있어요.';
+      var cond = [];
+      if (state.filter !== '전체') cond.push('‘' + state.filter + '’');
+      if (!dealView && state.situation !== '전체') cond.push('‘' + state.situation + '’');
+      if (q && cond.length) {
+        title = '‘' + q + '’ · ' + cond.join(' · ') + '에서 맞는 ' + noun + '이 없어요.';
+        sub = cond.join(' · ') + ' 조건 안에서만 찾았습니다. 필터를 ‘전체’로 바꾸면 다른 곳에서 찾힐 수 있어요.';
       } else if (q) {
         title = '‘' + q + '’에 맞는 ' + noun + '이 없어요.';
         sub = dealView
           ? '상품명 일부(예: 프라이팬)나 카테고리 칩으로 다시 찾아보세요. 오늘 들어온 상품만 보여 줍니다.'
           : '번호(#01)나 제품명 일부로 다시 찾아보세요. 띄어쓰기를 바꾸면 찾히는 경우도 있습니다(예: 샤크 청소기).';
       } else {
-        title = state.filter + ' 카테고리' + (dealView ? '에는 오늘 상품이 없어요.' : '는 아직 준비 중이에요.');
-        sub = dealView
-          ? '내일 아침 7시에 새 골드박스로 바뀝니다. ‘전체’로 보면 오늘 상품이 모두 나옵니다.'
-          : '다음 영상에서 소개되는 대로 이 자리에 올라갑니다.';
+        if (dealView) {
+          title = state.filter + ' 카테고리에는 오늘 상품이 없어요.';
+          sub = '내일 아침 7시에 새 골드박스로 바뀝니다. ‘전체’로 보면 오늘 상품이 모두 나옵니다.';
+        } else if (state.situation !== '전체' && state.filter === '전체') {
+          title = '‘' + state.situation + '’ 상황 제품은 아직 준비 중이에요.';
+          sub = '다음 영상에서 소개되는 대로 이 자리에 올라갑니다. ‘전체’로 보면 지금 올라온 제품을 모두 볼 수 있어요.';
+        } else {
+          title = state.filter + ' 카테고리는 아직 준비 중이에요.';
+          sub = '다음 영상에서 소개되는 대로 이 자리에 올라갑니다. ‘전체’로 보면 지금 올라온 제품을 모두 볼 수 있어요.';
+        }
       }
       box.innerHTML = emptyHtml(title, sub);
       meta.textContent = '';
@@ -298,6 +348,7 @@
     }
     document.title = (p.title || '살림·꿀템 픽') + ' | 영상에 나온 번호로 바로 찾기';
     renderDisclosure();
+    injectJsonLd();
   }
 
   /* 이 페이지에 실제로 걸린 플랫폼의 고지만 모아서 표시 (네이버 + 쿠팡 둘 다) */
@@ -312,13 +363,59 @@
 
     var box = $('disclosureList');
     var parts = [];
+    var labels = [];
     seen.forEach(function (key) {
-      if (key === 'coupang' && d && d.disclosure) { parts.push(d.disclosure); return; }
       var plat = (p.platforms || {})[key] || {};
+      if (plat.label) labels.push(plat.label);
+      if (key === 'coupang' && d && d.disclosure) { parts.push(d.disclosure); return; }
       if (plat.disclosure) parts.push(plat.disclosure);
     });
     box.innerHTML = parts.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
       (p.disclosureNote ? '<p class="note">' + esc(p.disclosureNote) + '</p>' : '');
+
+    /* 스크롤 전 첫 화면에서도 대가성 고지를 바로 보게 — 목록 위 짧은 고지 */
+    var top = $('disclosureTop');
+    if (top) {
+      var names = labels.length ? labels.join('·') + ' 활동의 일환으로, ' : '';
+      top.innerHTML = '<span class="dt-badge">광고</span>' +
+        '<span class="dt-text">이 페이지는 ' + esc(names) + '구매 시 일정액의 수수료를 제공받습니다. <a href="#disclosure">고지 전문</a></span>';
+      top.hidden = !labels.length;
+    }
+  }
+
+  /* 검색엔진·미리보기용 구조화 데이터 — picks.json 이 바뀌면 함께 갱신됩니다 */
+  function injectJsonLd() {
+    var p = state.picks;
+    if (!p) return;
+    var old = document.getElementById('picksJsonLd');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var canon = document.querySelector('link[rel="canonical"]');
+    var desc = document.querySelector('meta[name="description"]');
+    var ld = {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: p.title,
+      description: desc ? desc.getAttribute('content') : '',
+      url: canon ? canon.getAttribute('href') : location.href.split('#')[0],
+      inLanguage: 'ko-KR',
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: (p.items || []).length,
+        itemListElement: (p.items || []).map(function (it, i) {
+          return {
+            '@type': 'ListItem',
+            position: i + 1,
+            name: it.name,
+            url: it.url
+          };
+        })
+      }
+    };
+    var s = document.createElement('script');
+    s.type = 'application/ld+json';
+    s.id = 'picksJsonLd';
+    s.textContent = JSON.stringify(ld);
+    document.head.appendChild(s);
   }
 
   function syncViewUi() {
@@ -359,7 +456,7 @@
 
   function setView(view) {
     var next = view === 'deals' ? 'deals' : 'picks';
-    if (state.view !== next) state.filter = '전체';
+    if (state.view !== next) { state.filter = '전체'; state.situation = '전체'; }
     state.view = next;
     try { localStorage.setItem('picks.view', next); } catch (e) { /* 저장 불가 시 무시 */ }
     syncViewUi();
@@ -407,6 +504,7 @@
   function resetAll() {
     state.query = '';
     state.filter = '전체';
+    state.situation = '전체';
     $('searchInput').value = '';
     $('clearBtn').hidden = true;
     renderChips();
@@ -445,11 +543,27 @@
       var btn = e.target.closest('.chip');
       if (!btn) return;
       state.filter = btn.getAttribute('data-cat');
-      Array.prototype.forEach.call(this.querySelectorAll('.chip'), function (c) {
-        c.setAttribute('aria-pressed', String(c === btn));
-      });
+      renderChips();
       renderList();
     });
+    var sits = $('situationChips');
+    if (sits) {
+      sits.addEventListener('click', function (e) {
+        var btn = e.target.closest('.sit-chip');
+        if (!btn) return;
+        state.situation = btn.getAttribute('data-sit');
+        renderSituationChips();
+        renderList();
+      });
+    }
+    var hotJump = $('hotJump');
+    if (hotJump) {
+      hotJump.addEventListener('click', function () {
+        setView('deals');
+        var anchor = $('viewTabs') || $('main');
+        if (anchor && anchor.scrollIntoView) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
     ['pickList', 'dealList'].forEach(function (id) {
       $(id).addEventListener('click', function (e) {
         if (e.target.closest('[data-reset]')) resetAll();
